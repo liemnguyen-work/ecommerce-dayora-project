@@ -140,7 +140,7 @@ git check-ignore -v apps/api/.env apps/web/.env
 
 Cần thấy quy tắc `.gitignore` áp dụng cho cả hai file.
 
-Giữ mật khẩu, JWT secret, khóa VNPay và chuỗi kết nối trong cấu hình cục bộ hoặc kênh riêng. Che các giá trị này khi gửi ảnh, log hoặc nhờ hỗ trợ.
+Giữ mật khẩu, JWT secret, khóa webhook SePay và chuỗi kết nối trong cấu hình cục bộ hoặc kênh riêng. Che các giá trị này khi gửi ảnh, log hoặc nhờ hỗ trợ.
 
 ## 4. Kiểm tra schema, migration và seed
 

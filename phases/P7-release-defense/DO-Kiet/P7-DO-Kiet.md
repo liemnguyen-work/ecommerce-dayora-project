@@ -39,7 +39,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Kiệt, vai trò DevOps trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P7 - Đóng gói, báo cáo và bảo vệ.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
@@ -59,7 +59,7 @@ Bắt đầu bằng việc hỏi tôi đã biết gì về <chủ đề đầu t
 
 ### 3. Checklist ngày bảo vệ
 ```text
-Viết checklist 30 phút trước buổi bảo vệ online (MS Teams) cho DAYORA: đánh thức Render, kiểm tra đăng nhập demo, VNPay sandbox, dữ liệu demo, mở sẵn VS Code + repo, camera/mic, video dự phòng.
+Viết checklist 30 phút trước buổi bảo vệ online (MS Teams) cho DAYORA: đánh thức Render, kiểm tra đăng nhập demo, SePay Test mode, dữ liệu demo, mở sẵn VS Code + repo, camera/mic, video dự phòng.
 ```
 
 ### 4. Phụ lục link

@@ -2,6 +2,9 @@
 tags: [testing]
 ---
 
+> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+
+
 # Ca kiểm thử AC03–AC07 và ca thử tay
 
 QA viết ca trước khi code (xem [ROADMAP](../ROADMAP.md) bước 3), người làm task viết test tương ứng. Cột **Actual** ghi kết quả quan sát được. Điền ngày chạy và ghi commit của bản đã test nếu xác định được. Cột **Test**: tên file và tên ca test, hoặc "thử tay".

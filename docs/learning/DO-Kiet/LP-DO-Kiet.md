@@ -20,7 +20,7 @@ Bạn phải giải thích và tự sửa được các phần này khi GV hỏi
 |---|---|---|
 | [P1](LP-DO-Kiet-P1.md) | Tự dựng được project trên máy mới và hiểu cấu hình deploy. | `LP-DO-Kiet-P1.md` |
 | [P2](LP-DO-Kiet-P2.md) | Chuẩn bị dữ liệu demo an toàn. | `LP-DO-Kiet-P2.md` |
-| [P3](LP-DO-Kiet-P3.md) | Chuẩn bị cấu hình VNPay cho deploy. | `LP-DO-Kiet-P3.md` |
+| [P3](LP-DO-Kiet-P3.md) | Chuẩn bị cấu hình SePay cho deploy. | `LP-DO-Kiet-P3.md` |
 | [P4](LP-DO-Kiet-P4.md) | Dựng CI chạy lint, test, build. | `LP-DO-Kiet-P4.md` |
 | [P5](LP-DO-Kiet-P5.md) | Deploy và kiểm tra sau deploy. | `LP-DO-Kiet-P5.md` |
 | [P6](LP-DO-Kiet-P6.md) | Quản lý khóa API của dịch vụ AI: lưu ở đâu, ai thấy, đổi model không cần sửa code, theo dõi hết lượt. | `LP-DO-Kiet-P6.md` |
@@ -34,7 +34,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 | PRJ-P0-DO-2 | P0 | CI chạy lint + test + build mỗi PR | — | PRJ-P0-DO-1 |
 | PRJ-P1-DO-1 | P1 | Supabase riêng cho nhóm + hướng dẫn cài máy mới | — | PRJ-P0-BD2-1 |
 | PRJ-P2-DO-1 | P2 | Checklist dữ liệu demo | — | PRJ-P2-BD2-3 |
-| PRJ-P3-DO-1 | P3 | Cấu hình VNPay Sandbox (env, IPN URL) | — | PRJ-P3-BD1-2 |
+| PRJ-P3-DO-1 | P3 | Cấu hình SePay Test mode (env, webhook URL) | — | PRJ-P3-BD1-2 |
 | PRJ-P4-DO-1 | P4 | Cấu hình deploy | — | — |
 | PRJ-P5-DO-1 | P5 | Deploy + trust proxy + biên bản kiểm tra | — | PRJ-P5-BD2-2 |
 | PRJ-P6-DO-1 | P6 | Cấu hình khóa AI trên Render + biên bản | — | PRJ-P6-BD1-1 |
@@ -69,7 +69,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 ## Lỗi hay gặp bạn nên đọc kỹ
 - [E1. Chưa commit thì không có điểm quay lại](../PITFALLS.md#e1)
 - [B4. Chạy lại seed làm sai tồn kho](../PITFALLS.md#b4)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [E3. Test pass chưa chắc đúng: mock và database thật](../PITFALLS.md#e3)
 - [C6. Rate limit sau proxy](../PITFALLS.md#c6)
 

@@ -28,7 +28,7 @@ Mỗi chức năng đủ 11 mục: mô tả · requirement · design · database
 | Tài khoản, đánh giá | FR04, FR05 | | |
 | Kit Builder | FR06–FR08, R01–R05 | | [AC02-KIT-CASES](testing/AC02-KIT-CASES.md) |
 | Giỏ, voucher, phí giao | FR09, FR10, FR12, FR13 | | [TEST-CASES](testing/TEST-CASES.md) AC06 |
-| Thanh toán VNPay | FR11 | | AC05 |
+| Thanh toán SePay | FR11 | | AC05 |
 | Đơn hàng, tồn kho | FR15, D06–D08 | | AC04 |
 | Quản trị, RuleSet, dashboard | FR14, FR16, FR17 | | AC03 |
 | Innovation (nếu làm) | FR18 hoặc D11 | | |

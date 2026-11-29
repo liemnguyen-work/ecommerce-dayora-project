@@ -9,7 +9,7 @@ Người điều phối: PM Liêm. Người ghi: QA Ngọc. Người sửa UX: P
 - Website: <URL-web-cua-nhom> (gọi `/api/health` trước 1 phút để Render thức dậy).
 - 8 người tham gia, chưa từng dùng DAYORA; ghi tuổi, nhóm (sinh viên, đi làm), thiết bị (máy tính 1366 px hay điện thoại).
 - Tối thiểu 3 người dùng điện thoại, 3 người dùng máy tính.
-- Mỗi người một tài khoản thử dạng `ut<số>@example.com`, tạo ngay trong buổi. Thanh toán dùng thẻ test VNPay NCB `9704198526191432198`, NGUYEN VAN A, 07/15, OTP `123456`. Nói rõ với người tham gia: không có tiền thật.
+- Mỗi người một tài khoản thử dạng `ut<số>@example.com`, tạo ngay trong buổi. Thanh toán dùng QR và giao dịch mô phỏng SePay Test mode do nhóm chuẩn bị; không chuyển tiền thật. Chỉ ghi nhận ca thành công khi API đã xử lý webhook và trả trạng thái PAID.
 - Không ghi họ tên thật, số điện thoại thật vào phiếu (dùng mã UT01–UT08).
 
 ## Lời dẫn (đọc nguyên văn)
@@ -22,7 +22,7 @@ Người điều phối: PM Liêm. Người ghi: QA Ngọc. Người sửa UX: P
 | N2 | Tạo bộ đồ cho nhóm 5 người đi biển, ngân sách 800.000đ | Bộ hiện đủ món thiết yếu, không vượt ngân sách | FR06–FR08 |
 | N3 | Đổi bình nước trong bộ sang mẫu khác | Bộ cập nhật tổng tiền | R05 |
 | N4 | Đưa bộ vào giỏ, áp mã DAYORA10 | Giỏ hiện giảm giá | FR09, FR13 |
-| N5 | Đặt hàng giao nội thành TP.HCM và thanh toán VNPay | Trang "Thanh toán thành công", đơn "Đã thanh toán" | FR10–FR12 |
+| N5 | Đặt hàng giao nội thành TP.HCM và thanh toán SePay Test mode | Trang "Thanh toán thành công", đơn "Đã thanh toán" | FR10–FR12 |
 | N6 | Xem lại đơn vừa đặt trong tài khoản | Mở được chi tiết đơn | FR04, FR15 |
 
 ## Ghi nhận mỗi nhiệm vụ

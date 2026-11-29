@@ -15,7 +15,7 @@ dates: "09/12 – 15/12/2026"
 - [ ] Sửa bug backend khách
 - [ ] Nếu làm FR18: API checklist, đăng ký nhắc (chỉ đơn của mình), đổi ngày, hủy
 - [ ] Chạy toàn bộ test, bổ sung test cho bug đã sửa
-- [ ] Ôn bảo vệ: VNPay + Kit + voucher
+- [ ] Ôn bảo vệ: SePay + Kit + voucher
 
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
@@ -37,7 +37,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Hoàn, vai trò Backend 1 — khách hàng và giao dịch trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P6 - Kiểm thử tổng, usability, Innovation có điều kiện.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
@@ -64,7 +64,7 @@ Hướng dẫn tôi viết test Vitest tái hiện (fail), xác định dòng l�
 
 ### 4. Luyện bảo vệ nâng cao
 ```text
-Ra cho tôi 3 yêu cầu sửa nâng cao kiểu giảng viên trên module voucher/checkout/VNPay của DAYORA. Với mỗi bài, tôi phải nói: phân tích, file, giải thích, sửa, test. Chấm tôi.
+Ra cho tôi 3 yêu cầu sửa nâng cao kiểu giảng viên trên module voucher/checkout/SePay của DAYORA. Với mỗi bài, tôi phải nói: phân tích, file, giải thích, sửa, test. Chấm tôi.
 ```
 
 ### 5. Luyện bảo vệ (cuối phase)

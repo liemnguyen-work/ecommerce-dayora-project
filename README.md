@@ -64,7 +64,7 @@ Khách hàng mục tiêu quan tâm đến tính tiện dụng, số lượng ph�
 
 * Quản lý giỏ hàng, áp dụng voucher và đặt hàng.
 
-* Thanh toán thử nghiệm qua VNPay Sandbox.
+* Thanh toán thử nghiệm qua SePay Test mode.
 
 * Xem phí giao hàng, lịch sử và trạng thái đơn của mình.
 
@@ -196,7 +196,7 @@ Các nghiệp vụ quan trọng về giá, voucher, đơn hàng, thanh toán và
 
 
 
-VNPay Sandbox phục vụ tích hợp và kiểm thử thanh toán, xác thực kết quả và cập nhật trạng thái giao dịch.
+SePay Test mode phục vụ tích hợp và kiểm thử thanh toán, xác thực kết quả và cập nhật trạng thái giao dịch.
 
 
 
