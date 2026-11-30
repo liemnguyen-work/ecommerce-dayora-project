@@ -1,6 +1,6 @@
 # Triển khai frontend DAYORA trên Vercel
 
-Task: SETUP-ACCOUNTS-PM. Cập nhật 01/12/2026: frontend đã deploy Production trên Vercel Hobby do Liêm quản lý tại https://ecommerce-dayora-project.vercel.app; API Render do Kiệt quản lý. Giá trị Site URL/redirect Supabase và URL Meta hiện hành đã được kiểm tra lại, xem RUNBOOK. OAuth chưa kiểm thử; nghiệm thu phạm vi demo Facebook đang chờ Minh xác nhận theo đề xuất Ngọc.
+Task: SETUP-ACCOUNTS-PM. Cập nhật 01/12/2026: frontend đã deploy Production trên Vercel Hobby do Liêm quản lý tại https://ecommerce-dayora-project.vercel.app; API Render do Kiệt quản lý. Giá trị Site URL/redirect Supabase và URL Meta hiện hành đã được kiểm tra lại, xem RUNBOOK. OAuth chưa kiểm thử; Liêm báo Minh đã xác nhận chấp nhận phạm vi demo Facebook nội bộ bằng Tester ở P6 theo đề xuất Ngọc ngày 01/12/2026. Phạm vi này không chứng minh Facebook Live hoặc OAuth đã đạt.
 
 ## Cấu hình import repo
 
