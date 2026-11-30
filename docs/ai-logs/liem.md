@@ -6447,3 +6447,50 @@ AI kiểm main/upstream, phạm vi file, định dạng và mẫu bí mật trư
 - origin/main eda4d7a chứa cấu hình Vercel đã merge; các file bàn giao/log không có thay đổi upstream so với nhánh cũ trước switch.
 - Chuẩn bị stage đúng năm file, chạy git diff --check và quét phần thêm trước commit; PNG cuối đã kiểm 1024x1024/alpha/dung lượng ở mục 042.
 - Tại thời điểm ghi chưa tạo commit mới/PR; không ghi SHA/URL chưa tồn tại. Không merge hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-049
+
+* Thời gian ghi: 2026-12-01T02:48:23+07:00
+* Thời gian thực hiện: Lượt kiểm tra và đẩy nhánh bàn giao ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-048; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI, npm lint/build và kiểm tra PNG/đóng gói bằng Node.
+
+### Mục đích
+
+Xác nhận commit bàn giao đã push, ghi kết quả kiểm tra thực tế và chuẩn bị PR để reviewer xem.
+
+### Prompt
+
+Liêm yêu cầu tiếp tục sau thông báo AI đang push và tạo PR tài liệu bàn giao.
+
+### Kết quả đề xuất
+
+Commit dd81a85 đã tạo với đúng năm file task và push thành công lên origin/docs/accounts-handoff-urls. GitHub chưa có PR trùng ở lần kiểm tra. Đọc mẫu PR, chạy npm run lint -w web đạt và npm run build -w web đạt; build giữ cảnh báo chunk JS hơn 500 kB như trước. Bản nền trắng thử chưa được commit được chuyển ra thư mục tạm ngoài web; build lại đạt. Kiểm PNG trong dist giống byte nguồn bản trong suốt, không còn bản trắng thử trong dist. Nối mục 049 để ghi kết quả, chuẩn bị commit/push log bổ sung và tạo PR; chưa có URL PR tại thời điểm ghi.
+
+### Phản biện
+
+Không chạy kiểm thử nghiệp vụ API vì thay đổi chỉ gồm tài liệu, log và PNG, không thay code nghiệp vụ. Không coi lint/build là OAuth hoặc Facebook Live đã đạt. Tài liệu trạng thái vẫn chờ Minh chốt demo, chưa có nghiệm thu cuối của Ngọc. Bản thử chỉ chuyển tệp do AI tạo, không xóa ảnh gốc hoặc đụng thay đổi người khác. Không force push hoặc merge main.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tiếp tục đưa kết quả lên review. Phạm vi vẫn là tài khoản/bàn giao đã chuẩn bị; không thay quyết định về phạm vi demo, quyền truy cập hoặc đóng issue.
+
+### Người kiểm tra
+
+AI kiểm phạm vi stage, mẫu bí mật, byte tiền tố log, lint, build và tài nguyên đóng gói. Reviewer chưa duyệt PR mới.
+
+### Kiểm tra và minh chứng
+
+- Commit dd81a85: docs(accounts): record verified deployment URLs and Facebook limits; nhánh origin/docs/accounts-handoff-urls đã nhận.
+- Quét phần thêm không khớp mẫu khóa/chuỗi DB/private recipient; kiểm bảng tài khoản hợp lệ, logo 1024x1024 RGBA dưới 5 MB và log cũ giữ nguyên.
+- npm run lint -w web, npm run build -w web: exit 0. Dist có đúng PNG cuối, không chứa bản logo trắng thử. Không cần kiểm responsive mới vì không đổi giao diện ứng dụng.
+- Mục log chỉ nối thêm; kết quả PR/CI báo sau khi tồn tại. Chưa merge hoặc đóng SETUP-ACCOUNTS-PM.
