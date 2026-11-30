@@ -150,4 +150,57 @@ Khóa Apikey đúng chỉ xác thực nguồn gửi theo cơ chế nhóm chọn;
 
 ## 5. Kết quả kiểm tra và việc còn chờ
 
-Phần PRJ-P3-PM-1.3 sẽ ghi lệnh đã chạy, kết quả thật và các ca SePay còn thiếu. Tại bước lập luồng này chưa chạy kiểm thử chức năng, chưa xác nhận SePay Test mode hoạt động xuyên suốt.
+### 5.1. Kiểm tra thực sự đã chạy ngày 01/12/2026
+
+Mã nguồn và test dùng mốc `9a0c51ca3648110a4d348311d153c2069a44976a`; nhánh báo cáo chỉ thay đổi tài liệu và nhật ký Liêm. Lệnh chạy từ gốc repo nhóm.
+
+| Kiểm tra | Kết quả quan sát | Giới hạn |
+|---|---|---|
+| `npm test -w api -- payments sepay` — lần đầu | Thoát 1: thiếu `src/generated/prisma/client.js`; 8 ca lỗi và một suite không nạp được | Lỗi chuẩn bị môi trường, chưa đánh giá được nghiệp vụ |
+| `npm run build` | Thoát 0; prebuild sinh Prisma Client, sau đó API và web build thành công | Có cảnh báo chunk web lớn hơn 500 kB; không chạy migration hoặc ghi database |
+| `npm test -w api -- payments sepay` — chạy lại sau build | Thoát 0: **3 file, 13/13 ca đạt** | Cả ba file ở module VNPay; không có test SePay |
+| `npm run lint` | Thoát 0 cho API và web | Kiểm tra tĩnh, không chứng minh thanh toán chạy thực tế |
+| Phân tích hai sơ đồ bằng Mermaid trong môi trường DOM tạm | Sequence và stateDiagram đều parse thành công | Kiểm cú pháp, chưa xác nhận hình hiển thị trên mọi trình đọc Markdown |
+
+Ba file thực sự được Vitest chạy là [payments.spec.ts](../../apps/api/src/payments/payments.spec.ts) (8 ca), [payments-contract.spec.ts](../../apps/api/src/payments/payments-contract.spec.ts) (2 ca) và [vnpay.spec.ts](../../apps/api/src/payments/vnpay.spec.ts) (3 ca). Lệnh có từ `sepay` nhưng vẫn chọn các file nằm trong thư mục `payments`; **13 ca đạt không phải kết quả kiểm thử SePay**.
+
+| Minh chứng hiện có của VNPay | Kết quả chạy lại | Điều không được suy ra |
+|---|---|---|
+| Thành công xác nhận đơn và giảm tồn, IPN lặp không trừ lần hai | Ca tương ứng trong payments.spec.ts đạt | Webhook SePay cũng xử lý đúng |
+| Sai chữ ký, không truy cập DB | Ca tương ứng trong payments.spec.ts đạt | Xác thực Apikey của SePay đã được kiểm thử |
+| Sai tiền, không cập nhật đơn | Ca tương ứng trong payments.spec.ts đạt | SePay đã ghi đối soát và trả HTTP 200 theo thiết kế mới |
+| Return không ghi nhận thanh toán; route tạo thanh toán có guard | Ca service/HTTP tương ứng đạt | Web đã có QR/polling hoặc người dùng đã thanh toán thật |
+
+Test service dùng Prisma mock và fixture trong bộ nhớ; test HTTP dùng ứng dụng Nest thử cùng Prisma mock. Không có kết nối PostgreSQL thật trong các ca này, không có giao dịch Test mode SePay gọi về API công khai. Các ca này không chứng minh khóa dòng, unique hoặc rollback của DB khi chạy đồng thời.
+
+### 5.2. Ca SePay cần có bằng chứng trước khi chốt bước 3
+
+Bảng sau là **kế hoạch đối chiếu theo yêu cầu**, không phải kết quả đã chạy hoặc mã ca QA đã duyệt.
+
+| Tình huống | Kết quả cần kiểm chứng theo thiết kế | Kết quả SePay hiện tại |
+|---|---|---|
+| Đúng khóa, tiền vào đúng tài khoản/mã đơn/số tiền, còn giữ hàng | PAID/CONFIRMED, stock và reserved giảm một lần, có log, HTTP 200 | Chưa chạy; chưa có route/test SePay ở mốc nguồn |
+| Sai khóa Apikey | HTTP 401; không cập nhật đơn, tiền hoặc tồn | Chưa chạy |
+| Sai số tiền dù khóa đúng | Không tự xác nhận PAID; ghi đối soát Payment/OrderStatusLog, HTTP 200 sau xử lý | Chưa chạy |
+| Cùng id giao dịch gửi lại | HTTP 200; không ghi tiền, trừ tồn hoặc ghi log thành công lần hai | Chưa chạy |
+| Tiền ra, sai tài khoản hoặc không tìm thấy mã đơn | Không ghi nhận thanh toán nhầm; backend/QA thống nhất phản hồi cho từng trường hợp | Chưa chạy |
+| Tiền đến sau hết hạn | Còn tồn: xác nhận an toàn; hết tồn: CANCELLED/PAID, cần hoàn thủ công | Chưa chạy |
+| Hai webhook đồng thời trên PostgreSQL | Unique/khóa dòng/transaction ngăn xử lý trùng hoặc cập nhật một phần | Chưa chạy trên DB thật |
+
+Khi có backend và QA, bổ sung tên ca, commit code/test, lệnh chạy, thời gian, kết quả trước/sau và mức kiểm thử (mock, DB hay toàn luồng). Không đưa khóa, chuỗi kết nối hoặc dữ liệu cá nhân thật vào minh chứng.
+
+### 5.3. Việc còn chờ và trạng thái bàn giao
+
+| Phần việc | Phụ trách | Cần bổ sung |
+|---|---|---|
+| Backend SePay | Hoàn, PRJ-P3-BD1-SEPAY | Merge/deploy route QR/webhook, xác thực và lưu giao dịch, test SePay |
+| Giao diện SePay | Thành, PRJ-P3-FD1-SEPAY | QR, hỏi trạng thái đơn và trang kết quả dựa trên dữ liệu API |
+| Môi trường Test mode và webhook công khai | Kiệt, PRJ-P3-DO-SEPAY | Cấu hình nhận thông báo, chạy và lưu minh chứng giao dịch thử; API health 200 riêng lẻ chưa chứng minh thanh toán |
+| Ca kiểm thử SePay | Ngọc, PRJ-P3-QA-SEPAY | Thay ca VNPay cũ bằng ca SePay và xác nhận kết quả thực chạy |
+| Báo cáo bước 3 | Liêm, PRJ-P3-PM-1.3 | Nhận/đối chiếu minh chứng trên, thay trạng thái Chưa chạy bằng kết quả có căn cứ |
+
+Ngày 01/12/2026 khi kiểm tra, repo nhóm không có PR mở; công việc backend và QA SePay tại nguồn giao việc còn mở. Đây là ảnh chụp trạng thái tại thời điểm viết, không phải xác nhận các thành viên chưa làm trên máy riêng.
+
+**Kết luận phạm vi PM:** Bước 1 đã có mô tả luồng, sơ đồ và nguồn; bước 2 đã có giải thích xác thực/chống trùng, chờ reviewer đối chiếu. Bước 3 mới ghi nhận hiện trạng và kiểm tra VNPay, **chưa đạt tiêu chí dẫn chứng thành công/sai Apikey/sai tiền của SePay**. Chưa đóng task cha hoặc tuyên bố toàn P3 hoàn tất.
+
+Bước PRJ-P3-PM-1.4 kiểm tra kiến thức là không bắt buộc theo cập nhật ngày 26/11/2026 được Liêm cung cấp và đã đối chiếu lại. Không tạo câu trả lời cá nhân hoặc tự ghi reviewer đã hỏi/đã đạt. Liêm có thể tự ôn riêng trước buổi bảo vệ.

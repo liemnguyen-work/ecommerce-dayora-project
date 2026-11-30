@@ -6675,3 +6675,50 @@ AI đối chiếu schema và kiến trúc; chờ Liêm/Ngọc review báo cáo.
 ### Kiểm tra và minh chứng
 
 Hai sơ đồ Mermaid đã parse thành công bằng bộ phân tích thật; 13 liên kết nội bộ của bước 1 tồn tại, tiếng Việt hợp lệ, tiền tố log giữ nguyên. Lint toàn repo đã pass. Lượt test đầu thiếu generated Prisma Client, build đã sinh client; đang chờ kết quả build/test chạy lại, chưa ghi đạt trước khi lệnh xong.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-003
+
+* Thời gian ghi: 2026-12-01T03:27:12.263+07:00
+* Thời gian thực hiện: Lượt chạy kiểm tra và ghi kết quả ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P3-PM-1.3; LIEM-20261201-PAYMENT-R74-002; commits 43b2819, 9ab91c2
+
+### Công cụ
+
+Codex, npm/Vitest, ESLint, Nest/Vite build, Git và Mermaid parser.
+
+### Mục đích
+
+Ghi bằng chứng kiểm thử thật và xác định phần còn thiếu để chốt chương thanh toán SePay.
+
+### Prompt
+
+Tóm lược yêu cầu Liêm: tiếp tục hoàn thành P3, theo các bước thanh toán đã chuyển sang SePay.
+
+### Kết quả đề xuất
+
+Bổ sung mục 5 báo cáo: lần test đầu lỗi thiếu Prisma Client; npm run build sinh client và build thành công; chạy lại npm test -w api -- payments sepay đạt 3 file/13 ca. npm run lint thoát 0. Build có cảnh báo chunk trên 500 kB; không che hoặc sửa cảnh báo ngoài phạm vi tài liệu. Liệt kê đúng ba file test VNPay, phân loại Prisma mock/HTTP mock, lập bảng ca SePay chưa chạy và việc cần Hoàn/Thành/Kiệt/Ngọc bổ sung. Bước 3 là tiến độ còn chờ, không tuyên bố hoàn thành.
+
+### Phản biện
+
+Từ sepay trong lệnh không chứng minh có test SePay: Vitest chọn cả thư mục payments, hiện chỉ có ba file VNPay. Không dùng 13/13 thay bằng chứng thành công/sai Apikey/sai tiền; không tự đánh dấu QA hoặc thực hiện giao dịch tiền thật. Backend/QA nguồn giao việc OPEN và repo nhóm không có PR mở tại lần kiểm tra; không suy ra chưa làm cục bộ. Bước kiến thức cập nhật không bắt buộc, không viết hộ câu trả lời cá nhân.
+
+### Quyết định của nhóm
+
+Thực hiện phần có thể kiểm chứng trong phạm vi Liêm giao. Chưa có quyết định bỏ nghiệm thu SePay, chưa có xác nhận hoàn thành P3 hoặc yêu cầu tự merge/đóng issue.
+
+### Người kiểm tra
+
+AI chạy và đọc kết quả thật, đối chiếu code/test tại main 9a0c51c; chờ Liêm và reviewer Ngọc kiểm báo cáo, cần bổ sung bằng chứng SePay.
+
+### Kiểm tra và minh chứng
+
+- npm test -w api -- payments sepay: lần đầu exit 1 do thiếu generated Prisma Client, chạy lại sau build exit 0, 13/13 ca ở 3 file VNPay.
+- npm run lint: exit 0. npm run build: exit 0, cảnh báo chunk lớn. Không dùng database, không chạy migration, không gửi webhook/tiền thật.
+- Mermaid sequence và stateDiagram parse hợp lệ trong môi trường tạm; dependency repo không thay đổi.
+- Bước 1/2 có commit riêng; chuẩn bị commit tiến độ bước 3, kiểm liên kết/diff/test nguyên vẹn/log chỉ nối thêm trước push. Chưa có review/merge mới.
