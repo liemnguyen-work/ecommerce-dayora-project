@@ -5,7 +5,6 @@
 - **Ngày kiểm tra:** 16/11/2026
 - **Nhánh:** `prj/p1-pd-2`
 - **Commit nhóm:** `31b0451`
-- **Code mẫu:** https://github.com/NguyenTienMinh2510/dayora
 - **Người thực hiện:** Đạt (PD)
 - **Reviewer:** Thành (FD1)
 - **Phạm vi:** Trang chủ, Sản phẩm, Chi tiết sản phẩm, Đăng nhập và Về chúng tôi
