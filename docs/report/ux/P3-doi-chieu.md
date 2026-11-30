@@ -90,3 +90,65 @@ Bước này tập trung đối chiếu giao diện bốn tab và trạng thái 
 ### 2.4. Kết luận bước 2
 
 Đã khảo sát đủ bốn tab ở 1366 px và 390 px, cùng trạng thái Đơn hàng rỗng và Chờ đánh giá rỗng. Trên mobile, việc chuyển tab rõ ràng và không quan sát thấy tràn ngang. Danh sách đơn hiển thị thông tin chính và liên kết mở được trang chi tiết. Hai điểm cần cải thiện hoặc xác minh là cách phân biệt trạng thái đơn với trạng thái thanh toán và khả năng tìm thấy thao tác Đăng xuất.
+
+## 3. Đề xuất cải thiện trải nghiệm
+
+Các đề xuất dưới đây tổng hợp từ kết quả đối chiếu trang chi tiết đơn ở mục 1 và bốn tab tài khoản ở mục 2. Mức **Cao (Chặn)** dành cho lỗi đã xác nhận làm người mua không thể hoàn thành thao tác chính; **Trung bình (Nên sửa)** dành cho thông tin quan trọng chưa đủ rõ hoặc khó tìm; **Thấp (Cải tiến trải nghiệm)** dành cho thay đổi giúp giao diện dễ đọc và dễ sử dụng hơn. Trong phạm vi đã kiểm tra, chưa xác nhận lỗi mức Chặn.
+
+| # | Vấn đề và minh chứng | Mức độ | Phương án sửa cụ thể | Người đề xuất xử lý |
+|---|---|---|---|---|
+| 1 | Trang chi tiết đơn hiển thị “Chờ thanh toán” và “Chưa thanh toán”; danh sách đơn hiển thị “Đã hủy” và “Hết hạn thanh toán”. Các huy hiệu có màu và câu chữ riêng nhưng thiếu nhãn giải thích chúng thuộc hai trục trạng thái khác nhau (mục 1.2, dòng 1; mục 2.2, dòng 2). | **Trung bình — Nên sửa** | Đặt nhãn “Trạng thái đơn” trước huy hiệu `status` và “Thanh toán” trước huy hiệu `paymentStatus` ở cả trang chi tiết lẫn thẻ đơn. Giữ màu sắc nhất quán, không dùng màu làm dấu hiệu phân biệt duy nhất. Khi đơn đã hủy do quá hạn, câu chữ nên giúp người mua hiểu mối liên hệ giữa hai trạng thái. | FD1 Thành phối hợp FD2 Phúc |
+| 2 | Đơn chờ thanh toán có lời nhắc đang giữ hàng nhưng không hiển thị thời điểm hết hạn hoặc thời gian còn lại (mục 1.2, dòng 3). | **Trung bình — Nên sửa** | Lấy thời hạn giữ hàng từ dữ liệu đơn và hiển thị gần hành động thanh toán, chẳng hạn “Giữ hàng đến 15:30 ngày 30/11”. Nếu chưa có thời hạn từ server, không tự tính một mốc giả trên giao diện. Khi quá hạn, thay lời nhắc và vô hiệu hóa hành động thanh toán theo trạng thái thực tế. | FD1 Thành; phối hợp backend nếu API chưa trả thời hạn |
+| 3 | Ảnh ngày 22/11 ghi nhận nút “Thanh toán qua VNPay” điều hướng được tới VNPay Sandbox. Nhóm đã quyết định chuyển sang SePay từ ngày 26/11; ảnh cũ chưa chứng minh luồng chuyển khoản QR (mục 1.2, dòng 4; mục 1.3). | **Trung bình — Nên sửa khi tích hợp luồng mới** | Đối chiếu giao diện mới với quyết định SePay: dùng nhãn hành động phù hợp, ví dụ “Thanh toán bằng chuyển khoản QR”, và kiểm tra nút dẫn tới đúng màn hình QR. Chỉ ghi kết quả hoạt động sau khi kiểm thử trên phiên bản đã tích hợp; giữ ảnh VNPay với chú thích minh chứng lịch sử. | FD1 Thành phối hợp người phụ trách SePay |
+| 4 | Trên desktop, khối tổng tiền nằm dưới khối người nhận, tạo khoảng trắng lớn bên trái phần cuối trang (mục 1.2, dòng 5). | **Thấp — Cải tiến trải nghiệm** | Cân lại bố cục hai cột: đặt khối tổng tiền ngay sau thông tin người nhận trong cột bên phải, hoặc để hai cột cân chiều cao hơn. Trên mobile vẫn xếp một cột theo thứ tự sản phẩm → người nhận → tổng tiền. | FD1 Thành |
+| 5 | Timeline đã có đủ bốn mốc, mốc hiện tại nổi bật và chuyển từ ngang sang dọc trên mobile (mục 1.2, dòng 2). | **Thấp — Cải tiến trải nghiệm** | Giữ cấu trúc và trạng thái đang hoạt động. Có thể thêm biểu tượng đồng hồ, hộp hàng, xe giao hàng và dấu hoàn tất cạnh nhãn tương ứng; biểu tượng chỉ hỗ trợ nhận biết, không thay thế chữ. | FD1 Thành |
+| 6 | Trạng thái Đơn hàng rỗng đã có nút xem sản phẩm; chưa bấm kiểm tra đích của nút. Tab Chờ đánh giá rỗng chưa có dữ liệu để kiểm tra biểu mẫu đánh giá (mục 2.2, dòng 3–4). | **Thấp — Cải tiến trải nghiệm** | Giữ CTA ở Đơn hàng rỗng và kiểm tra riêng đường dẫn tới `/san-pham`. Ở Chờ đánh giá rỗng, dùng lời giải thích ngắn về điều kiện đánh giá sau khi đơn thanh toán và giao xong; nếu thêm gợi ý sản phẩm, không để nội dung gợi ý che mất thông báo chính. | FD2 Phúc |
+| 7 | Trong lần khảo sát đầu, chưa tìm thấy thao tác Đăng xuất; phiên đăng nhập vẫn còn khi mở lại web (mục 2.2, dòng 8). Chưa xác nhận đã kiểm tra hết mọi vị trí có thể chứa nút này. | **Trung bình — Cần xác minh trước khi sửa** | Rà soát toàn bộ trang tài khoản và menu tài khoản trên desktop/mobile. Nếu thao tác đã có, làm vị trí và nhãn dễ thấy hơn; nếu chưa có, bổ sung nút “Đăng xuất” và kiểm tra việc kết thúc phiên. Không kết luận đây là lỗi thiếu chức năng trước khi xác minh. | FD2 Phúc |
+
+### 3.1. Gợi ý triển khai giao diện
+
+**Nhãn trạng thái.** Ở trang chi tiết và từng thẻ đơn, nhóm mỗi huy hiệu với nhãn của trục trạng thái. Có thể dùng cấu trúc gợi ý sau; tên class và dữ liệu cần điều chỉnh theo component thực tế:
+
+```tsx
+<div className="order-state-group">
+  <span className="order-state-group__title">Trạng thái đơn</span>
+  <span className="order-state-group__badge">{statusLabel}</span>
+</div>
+<div className="order-state-group">
+  <span className="order-state-group__title">Thanh toán</span>
+  <span className="order-state-group__badge">{paymentLabel}</span>
+</div>
+```
+
+```css
+.order-state-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.order-state-group__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.order-state-group__badge {
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+}
+```
+
+Màu của huy hiệu cần dùng token hiện có trong hệ thống thiết kế và vẫn phải đọc được khi bỏ màu hoặc xem bằng công cụ hỗ trợ. Không gán màu chỉ dựa trên chữ hiển thị; component nên nhận trạng thái nghiệp vụ tương ứng.
+
+**Thời hạn giữ hàng.** Đặt dòng thông tin ngắn ngay trước nút thanh toán, dùng thời hạn do server trả. Nếu thời hạn không có trong dữ liệu đơn, chỉ hiển thị lời nhắc hiện tại cho đến khi có hợp đồng dữ liệu rõ ràng. Với đơn đã hủy hoặc hết hạn, không tiếp tục hiển thị lời mời thanh toán.
+
+**Timeline và bố cục.** Có thể thêm icon bên cạnh tên bốn mốc, nhưng giữ nguyên chữ “Chờ xử lý”, “Đang chuẩn bị”, “Đang giao”, “Đã giao”. Trên desktop, điều chỉnh lưới khu vực sản phẩm và thông tin bên phải để giảm khoảng trắng; trên mobile giữ thứ tự đọc hiện tại và không ép hai cột.
+
+### 3.2. Thứ tự xử lý và kiểm tra lại
+
+1. Làm rõ hai trục trạng thái ở trang chi tiết và danh sách đơn; kiểm tra với đơn chờ thanh toán và đơn đã hủy/quá hạn.
+2. Hiển thị thời hạn giữ hàng nếu dữ liệu server hỗ trợ; kiểm tra trạng thái trước và sau khi hết hạn.
+3. Kiểm tra lại nhãn và đích đến của hành động thanh toán khi giao diện SePay/QR được tích hợp.
+4. Xác minh vị trí Đăng xuất trước khi quyết định thay đổi giao diện.
+5. Sau các mục trên, cân bố cục desktop và bổ sung icon timeline hoặc gợi ý ở trạng thái rỗng.
