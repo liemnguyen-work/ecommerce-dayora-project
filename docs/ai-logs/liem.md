@@ -5663,3 +5663,322 @@ AI kiểm tra nhánh, danh sách file, diff và mẫu bí mật. Liêm cho phép
 - git diff --check đạt; build/lint và desktop/mobile đã ghi ở mục 029.
 - Rà phần thêm của 7 file theo các mẫu nêu trên không có kết quả khớp; không in giá trị bí mật.
 - Chỉ stage đúng 7 file, kiểm tra staged diff trước commit. Không dùng add toàn bộ, force push, merge main hoặc đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-032
+
+* Thời gian ghi: 2026-11-30T17:16:05+07:00
+* Thời gian thực hiện: Lượt chuẩn bị tin nhắn bàn giao ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-031; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, GitHub CLI đọc cấu hình triển khai, trình duyệt Supabase và tìm kiếm tài liệu trong repo; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị tin nhắn bàn giao cụ thể cho Hoàn/Phúc thay vì chỉ thông báo đã tạo tài khoản, làm rõ dữ liệu đã có và phần chưa thể cung cấp.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu nội dung đầy đủ để gửi Hoàn và Phúc một lần sau nhiều lượt làm rõ cách xác nhận nhận thông tin.
+
+### Kết quả đề xuất
+
+AI xác minh Supabase Google/Facebook Enabled, dự án DAYORA và mục Publishable key mặc định có sẵn trong API Keys. Chỉ lấy đúng khóa publishable phục vụ frontend vào bản nháp gửi riêng; không lấy secret key, service_role hoặc Gemini key, không ghi giá trị khóa vào repo. Đối chiếu tên biến và route trong lộ trình P6: SUPABASE_URL, VITE_SUPABASE_URL, GEMINI_API_KEY, GEMINI_MODEL, /login/callback. Dự kiến tin nhắn phân biệt cấu hình provider callback với callback frontend, điều kiện cần thêm redirect thật và trạng thái chưa kiểm thử. GitHub metadata đã kiểm tra cho thấy homepage trỏ session3 và Pages build main; chưa thấy URL React/API được xác minh. Chưa coi các URL mẫu/local là URL triển khai.
+
+### Phản biện
+
+Các bản nháp trước chưa bàn giao đủ cấu hình public nên không thể yêu cầu người nhận xác nhận đã đủ. Khóa Gemini đã lưu nhưng Hoàn chưa được bàn giao trực tiếp; SePay webhook/key và URL deploy chưa xác minh. Không bịa giá trị còn thiếu, không đọc khóa bí mật để dán chat và không tự gửi tin cho thành viên. Publishable key không thay thế kiểm tra RLS/quyền truy cập DB hoặc chứng minh OAuth hoạt động.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu chuẩn bị tin nhắn đầy đủ một lần, chưa cho phép gửi qua công cụ hoặc mở rộng quyền tài khoản. Chỉ bàn giao cấu hình public và chỉ rõ nơi lưu/tình trạng cần bàn giao bí mật; không tạo lời mời, khóa hoặc cấu hình redirect mới trong lượt này.
+
+### Người kiểm tra
+
+AI quan sát metadata/provider và trang API Keys, đối chiếu lộ trình. Hoàn/Phúc chưa xác nhận nhận hoặc sử dụng các thông tin trong bản nháp; Liêm cần gửi và thu phản hồi thực tế.
+
+### Kiểm tra và minh chứng
+
+- Supabase provider Google/Facebook Enabled; API Keys có Publishable key default, không tạo hoặc đổi khóa.
+- Project ref rpxssdjhcfemkjtmekpn, provider callback dùng Supabase; redirect localhost lưu trước đó chỉ có trang gốc, route frontend /login/callback còn cần allowlist trước thử.
+- Không chạy OAuth, Gemini/SePay, gửi tin/email, đổi quyền, sửa URL cấu hình hoặc deploy. Không ghi giá trị khóa vào log.
+- Commit/push trước đã thành công: 9b4a93d trên setup/accounts-pm; PR 738 được người dùng mở, lần kiểm tra gần nhất còn Open. Mục log này nối thêm sau commit đó; chưa commit/push mục mới.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-033
+
+* Thời gian ghi: 2026-11-30T17:37:09+07:00
+* Thời gian thực hiện: Lượt cập nhật xác nhận bàn giao ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-028, LIEM-20261129-ACCOUNTS-H82-032; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex đọc ảnh Liêm cung cấp, sửa tài liệu và Git; model chưa xác minh.
+
+### Mục đích
+
+Ghi đúng phản hồi mới của người nhận để không tiếp tục báo Ngọc/Hoàn/Phúc chưa xác nhận.
+
+### Prompt
+
+Liêm xác nhận Ngọc đã truy cập kho chung thành công và Phúc, Hoàn cũng xác nhận đủ thông tin.
+
+### Kết quả đề xuất
+
+Ảnh trước đó của Ngọc cho thấy kho DAYORA - Kho chung có ba mục, mở được ghi chú Facebook OAuth và điều khiển Chỉnh sửa. AI không sao chép ảnh hoặc giá trị khóa vào repo. Cập nhật bảy mô tả nơi lưu trong bảng RUNBOOK từ chờ cả hai thành Ngọc đã truy cập, Kiệt chưa có xác nhận mới. Sửa đúng một tổng kết ở ACCOUNTS-HANDOFF và thêm bảng ghi nguồn xác nhận từng người; log nối thêm thay vì sửa mục cũ.
+
+### Phản biện
+
+Hoàn/Phúc được ghi nhận theo phản hồi của Liêm, không tự suy ra kết quả test hoặc cấp thêm quyền tài khoản. Ngọc truy cập được kho chưa chứng minh Google/Facebook/Gemini/SePay chạy thành công hoặc PR đã được review. Phản hồi không nói Kiệt đã nhận đủ hay URL triển khai đã có nên vẫn để chờ. Không đưa giá trị App Secret trong ảnh vào tài liệu hoặc yêu cầu người dùng gửi thêm ảnh khóa.
+
+### Quyết định của nhóm
+
+Liêm cung cấp xác nhận nhận thông tin của ba người; cập nhật phần bàn giao tương ứng. Chưa có yêu cầu mới merge, deploy, mở rộng quyền, đổi khóa hoặc đóng issue. Tiêu chí tài khoản không gộp với hoàn thành mọi task lập trình/QA.
+
+### Người kiểm tra
+
+Liêm chuyển ảnh/xác nhận của Ngọc và báo kết quả Hoàn/Phúc. AI đối chiếu ảnh và cập nhật tài liệu. Kiệt chưa có phản hồi mới; không xác nhận thay người nhận.
+
+### Kiểm tra và minh chứng
+
+- ACCOUNTS-HANDOFF có bảng Ngọc/Hoàn/Phúc đã xác nhận theo đúng nguồn, Kiệt đang chờ.
+- RUNBOOK cập nhật đúng bảy chuỗi trong bảng và nối một ghi chú; AI log giữ nguyên nội dung cũ và nối mục mới. Không lưu khóa hoặc email mời riêng.
+- Kiểm tra git diff --check cho ba tài liệu; không thay code nên không chạy lại build/lint. Chưa commit/push các cập nhật mới này hoặc đóng task.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-034
+
+* Thời gian ghi: 2026-11-30T18:19:26+07:00
+* Thời gian thực hiện: Lượt phản hồi chi tiết của Hoàn ngày 30/11/2026; thời điểm thử kết nối của Hoàn chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Đính chính
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-033; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex đọc nội dung do Liêm chuyển, sửa tài liệu và Git; model chưa xác minh.
+
+### Mục đích
+
+Cập nhật tình trạng bàn giao Hoàn theo phản hồi cụ thể, không giữ xác nhận tổng quát đủ thông tin khi người nhận đã nêu phần thiếu.
+
+### Prompt
+
+Liêm chuyển nguyên văn Hoàn báo đã nhận thông tin Supabase, phép thử DB chỉ đọc lỗi chứng chỉ, chưa nhận Gemini/SePay và còn chờ URL triển khai, tài liệu SePay trên main; chưa xác nhận các luồng thành công.
+
+### Kết quả đề xuất
+
+AI thay đúng hai đoạn trạng thái hiện hành ở ACCOUNTS-HANDOFF, nối chi tiết mới và RUNBOOK; Hoàn chuyển thành đã nhận một phần. Ghi đã nhận URL/publishable key, lỗi SELF_SIGNED_CERT_IN_CHAIN theo báo cáo, chưa nhận Gemini key/model chưa chốt, cấu hình SePay và URL công khai chưa có xác nhận. Không đọc biến môi trường, thử lại kết nối DB, xác minh khóa hoặc chẩn đoán nguyên nhân lỗi. Phân biệt việc bàn giao với task tích hợp/DO/QA riêng.
+
+### Phản biện
+
+Mục 033 ghi theo xác nhận tổng quát Liêm cung cấp, nay được phản hồi chi tiết của Hoàn thay thế. Không sửa/xóa mục 033. Không yêu cầu tắt xác minh chứng chỉ để cho kết nối chạy, không coi lỗi DB là bằng chứng tài khoản Supabase sai. Chưa đọc trạng thái PR mới; nhận xét tài liệu chưa ở main được ghi đúng là nguồn Hoàn báo. Không suy ra Ngọc/Phúc thay đổi trạng thái hoặc mọi kiểm thử phải xong mới đóng task tài khoản.
+
+### Quyết định của nhóm
+
+Liêm cung cấp kết quả chi tiết để cập nhật. PM/Kiệt cần bàn giao thông tin còn thiếu qua kênh riêng, phối hợp URL triển khai; phần chứng chỉ và tích hợp do owner theo task xử lý. Chưa có quyết định đóng issue, đổi bảo mật, merge hoặc gửi tin qua công cụ.
+
+### Người kiểm tra
+
+Hoàn thực hiện đối chiếu/thử kết nối theo nội dung Liêm chuyển; AI không tự nhận là người chạy thử. AI kiểm tra và sửa ghi nhận tài liệu; phản hồi Kiệt và kết quả khắc phục chưa có.
+
+### Kiểm tra và minh chứng
+
+- Nguồn: nội dung Hoàn do Liêm dán trong lượt hiện tại; chỉ ghi tên biến và mã lỗi, không chuỗi kết nối/giá trị khóa.
+- ACCOUNTS-HANDOFF đổi đúng hai đoạn hiện hành, nối chi tiết; RUNBOOK và AI log chỉ nối thêm. Kiểm tra git diff --check; không thay code hoặc chạy test chức năng.
+- Chưa commit/push, merge/deploy hoặc đóng issue trong lượt này.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-035
+
+* Thời gian ghi: 2026-11-30T18:29:59+07:00
+* Thời gian thực hiện: Lượt chuẩn bị bàn giao riêng ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-034; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Proton Pass qua trình duyệt, tra cứu tài liệu Proton và Google Contacts; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị bàn giao Gemini riêng cho Hoàn, không cấp quyền xem các khóa Google/Facebook không cần thiết và không đăng ký gói trả phí.
+
+### Prompt
+
+Liêm yêu cầu đại diện bàn giao bổ sung, sau đó báo đã mở khóa Proton và cung cấp riêng email tài khoản Proton của Hoàn.
+
+### Kết quả đề xuất
+
+Tìm liên hệ Hoàn không có kết quả, AI hỏi email, Liêm đã cung cấp. Giao diện Proton Free chặn chia sẻ riêng mục bằng màn nâng gói, tạo kho thêm cũng báo hết giới hạn. AI xác minh Personal có 0 mục và đổi tên thành DAYORA - Backend. Mở Duplicate của Gemini API - DAYORA, chọn kho backend làm đích để chuẩn bị; bước Create note bị tự động từ chối vì chưa được duyệt cụ thể lưu bản sao bí mật ở kho mới. Biểu mẫu còn mở, chưa lưu bản sao hoặc mời Hoàn.
+
+### Phản biện
+
+Yêu cầu bàn giao chung chưa được bộ kiểm tra coi là phê duyệt cụ thể lưu bản sao khóa sang kho khác. AI dừng ở thao tác bị từ chối, không dùng clipboard, đọc khóa ra chat hoặc thử đường khác. Không coi email đã cung cấp là đã cấp quyền; cần xác nhận cụ thể bản sao và phạm vi chia sẻ kho trước khi tiếp tục. Kho backend thay thế kho Personal trống nhưng chưa có thông tin được lưu mới. Quyền kho chung và bản gốc Gemini giữ nguyên.
+
+### Quyết định của nhóm
+
+Liêm cho phép chuẩn bị bàn giao, dùng gói miễn phí và đã cung cấp người nhận. Chờ xác nhận cụ thể sao chép Gemini vào kho backend và mời Hoàn chỉ xem; chưa được coi là đã duyệt hoặc đã gửi. Nếu được chia sẻ kho, người nhận xem được các mục thêm sau này; phải nêu rõ trong yêu cầu xác nhận.
+
+### Người kiểm tra
+
+AI kiểm tra UI giới hạn gói, kho Personal trống, kho đích và biểu mẫu chưa lưu. Liêm tự mở khóa và cung cấp email; Hoàn chưa có xác nhận nhận Gemini mới.
+
+### Kiểm tra và minh chứng
+
+- Giao diện chia sẻ riêng mục hiển thị Pass Plus; Create vault báo đạt giới hạn; không mua/nâng gói.
+- Personal 0 items được đổi tên DAYORA - Backend. Duplicate form chọn đúng kho backend, Create note còn mở sau khi thao tác bị từ chối.
+- Nguồn: https://proton.me/support/secure-link-sharing-browser và https://proton.me/support/pass-browser-share; khả năng thực tế đối chiếu theo UI.
+- Không ghi email Hoàn hoặc giá trị khóa vào repo; không đổi quyền, gửi lời mời hoặc gửi tin tới thành viên. Tài liệu/log nối thêm, kiểm tra git diff --check; chưa commit/push.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-036
+
+* Thời gian ghi: 2026-11-30T18:33:04+07:00
+* Thời gian thực hiện: Lượt gửi lời mời Gemini ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-035; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Proton Pass qua trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Thực hiện bàn giao Gemini riêng cho Hoàn sau khi Liêm đã xác nhận cụ thể việc sao chép khóa và phạm vi truy cập kho.
+
+### Prompt
+
+Liêm trả lời đồng ý sau câu hỏi xác nhận sao chép Gemini vào DAYORA - Backend và mời đúng email Hoàn với quyền chỉ xem toàn kho, gồm mục thêm sau.
+
+### Kết quả đề xuất
+
+AI kiểm tra biểu mẫu còn đúng đích backend, bấm Create note thành công. Bản sao có tên Gemini API - DAYORA (copy), backend 1 mục, kho chung giữ 3 mục. Mở Share của đúng kho backend, điền email người nhận do Liêm cung cấp riêng, xác minh Viewer ở bước quyền và Review and share. Sau Share vault, Proton hiển thị Invitation sent và người nhận chưa chấp nhận; Members chỉ có Liêm Owner. Cập nhật dòng Hoàn trong bảng bàn giao, nối ghi chú RUNBOOK và log.
+
+### Phản biện
+
+Đây là thao tác sau xác nhận mới, không thử vượt từ chối trước đó. Không đọc/xuất giá trị khóa hoặc chụp note. Lời mời gửi thành công chưa chứng minh Hoàn nhận hoặc sử dụng được khóa. Không mở kho Google/Facebook cho Hoàn, không mua gói trả phí, cấu hình model hoặc khai webhook/URL giả.
+
+### Quyết định của nhóm
+
+Liêm đồng ý hai hành động được mô tả cụ thể; quyền Viewer đúng phạm vi đã duyệt. Chờ Hoàn Accept và xác nhận xem được Gemini; chưa đóng task hoặc chuyển trạng thái nhận đủ cho Hoàn.
+
+### Người kiểm tra
+
+Liêm phê duyệt phạm vi; AI đối chiếu người nhận/Viewer/kho backend trước gửi và Invitation sent sau gửi. Hoàn chưa có phản hồi chấp nhận hoặc đọc được mục trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- DAYORA - Backend: 1 mục Gemini API - DAYORA (copy); DAYORA - Kho chung: 3 mục giữ nguyên.
+- Lời mời Viewer gửi đúng email Hoàn đã cung cấp; UI Invitation sent và chưa chấp nhận. Không ghi email riêng hoặc khóa vào repo.
+- ACCOUNTS-HANDOFF sửa đúng một dòng, nối ghi chú; RUNBOOK/log nối thêm. Kiểm tra git diff --check; chưa commit/push hoặc đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-037
+
+* Thời gian ghi: 2026-11-30T20:34:56+07:00
+* Thời gian thực hiện: Lượt xác nhận nhận Gemini ngày 30/11/2026; thời điểm Hoàn chấp nhận chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-036; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex đọc phản hồi Liêm, sửa tài liệu và Git; model chưa xác minh.
+
+### Mục đích
+
+Ghi nhận Hoàn đã nhận khóa Gemini, không giữ trạng thái chờ lời mời sau khi có xác nhận thực tế của người dùng.
+
+### Prompt
+
+Liêm báo Hoàn đã join thành công và nhận được khóa.
+
+### Kết quả đề xuất
+
+Cập nhật đúng một dòng hiện hành của Hoàn trong ACCOUNTS-HANDOFF thành đã nhận Supabase URL/publishable key và Gemini key, đã tham gia kho backend theo xác nhận Liêm. Nối ghi chú mới trong bảng bàn giao, RUNBOOK và log; không sửa mục lịch sử 036.
+
+### Phản biện
+
+Xác nhận nhận khóa không chứng minh gọi Gemini thành công hoặc toàn bộ backend đã tích hợp. Chưa có thông tin mới về model, cấu hình SePay, URL triển khai hoặc lỗi chứng chỉ DB nên không tự đổi các phần đó. Không yêu cầu đưa khóa/ảnh bí mật vào chat để xác minh; không giả là đã tự quan sát phiên Hoàn.
+
+### Quyết định của nhóm
+
+Liêm cung cấp xác nhận nhận khóa; ghi phần bàn giao Gemini cho Hoàn hoàn tất theo nguồn này. Chưa có quyết định đóng task, merge, deploy hoặc đổi quyền.
+
+### Người kiểm tra
+
+Liêm chuyển xác nhận của Hoàn; AI cập nhật tài liệu theo phản hồi. Không gọi Gemini hoặc chạy test chức năng trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Nguồn: Liêm xác nhận trong hội thoại Hoàn đã join thành công và nhận khóa.
+- ACCOUNTS-HANDOFF sửa đúng một dòng, các ghi chú và log nối thêm, giữ nội dung cũ; git diff --check cho ba tài liệu.
+- Không ghi giá trị khóa/email riêng, không thay code hoặc quyền truy cập; chưa commit/push hoặc đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-038
+
+* Thời gian ghi: 2026-11-30T23:55:00+07:00
+* Thời gian thực hiện: Lượt chuẩn bị frontend Vercel sau phản hồi Kiệt ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-037; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node/npm, HTTP GET health, trình duyệt Vercel và tài liệu Vercel; model chưa xác minh.
+
+### Mục đích
+
+Hoàn thiện phần chuẩn bị triển khai frontend để có domain và URL chính sách cho task tài khoản, ghi đúng quyền quản lý và thông tin đã nhận theo phản hồi Kiệt.
+
+### Prompt
+
+Tóm lược: Liêm chuyển phản hồi Kiệt đã vào kho đủ ba mục, xác nhận Liêm/Kiệt Owner Supabase, Kiệt quản lý Render Free; API Live và health 200; hai PR đã merge, frontend cần Liêm kết nối repo Vercel và bổ sung rewrite trước triển khai.
+
+### Kết quả đề xuất
+
+AI xác minh PR 737/738 MERGED qua GitHub CLI và main chưa có vercel.json ở gốc/apps/web. GET https://ecommerce-dayora-project.onrender.com/api/health nhận HTTP 200 với status ok, service dayora-api. Tạo worktree dayora-vercel-deploy trên setup/vercel-frontend từ origin/main 60b7066, giữ nguyên bản VS Code cũ cùng thay đổi .obsidian. So sánh main với 9b4a93d chứng minh ba file bàn giao/log không có khác biệt upstream trước khi copy phần chưa commit 032–037 sang worktree; giữ nguyên nguồn và tiền tố log main. Cập nhật chủ Render Kiệt, quyền Supabase theo nguồn Kiệt và tình trạng nhận kho. Thêm vercel.json ở gốc, build web workspace/output dist, proxy /api tới Render, no-store API, trang tĩnh chính sách và fallback SPA. API_BASE production mặc định /api; checkout dùng cùng API_BASE, dev/override env giữ hỗ trợ. Thêm VERCEL-DEPLOY.md hướng dẫn import/kiểm tra. Vercel hiện màn đăng nhập, chưa biết có project hay chưa.
+
+### Phản biện
+
+Kiểm tra bundle ban đầu phát hiện CheckoutPage còn hardcode localhost riêng; đã sửa và chạy lại build/lint, kiểm tra cuối không còn URL localhost trong JS production. Lượt ghi log Render trước đó bị bộ duyệt hết hạn mức nên không được thực thi; không có mục 038 cũ hoặc lời mời Render được gửi. Không mua Pro hoặc mời Kiệt trái giới hạn Hobby; quyền thực tế Render/Supabase ghi theo Kiệt, không giả đã tự kiểm tra UI quyền. Health không chứng minh DB/OAuth/SePay đạt. JSON/build kiểm tra cục bộ không chứng minh rewrite/cookie hoạt động trên Vercel; cần deployment để kiểm URL công khai. Không đưa khóa, .env hoặc email mời riêng lên repo. Chưa đăng nhập/cấp GitHub access/deploy hoặc cập nhật URL Supabase/Meta.
+
+### Quyết định của nhóm
+
+Liêm đã yêu cầu làm tiếp phần độc lập để hoàn thiện task; phương án Kiệt quản lý Render Hobby/Free được phản hồi là đã thống nhất. Chuẩn bị cấu hình trên nhánh riêng và PR để review, không tự merge main hoặc đóng issue. Việc kết nối GitHub/Vercel và các bước cấp quyền/điều khoản cần xác nhận đúng phạm vi khi đến bước đó. Chưa có domain frontend chính thức hoặc kết quả kiểm thử công khai.
+
+### Người kiểm tra
+
+Kiệt cung cấp tình trạng truy cập/quyền/API. AI kiểm tra lại PR, health, code, build, lint và output. Liêm cần đăng nhập Vercel; reviewer/người phối hợp chưa review cấu hình mới trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- npm ci thành công theo lockfile; npm run build -w web và npm run lint -w web đạt sau sửa checkout. Build có cảnh báo bundle hơn 500 kB như trước.
+- Kiểm tra JSON, build/output settings, đích HTML của chính sách và bản JS production không còn http://localhost:3000/api: đạt. Chưa kiểm rewrite thực tế trên Vercel.
+- API Render health HTTP 200, JSON status ok/service dayora-api; web tool không fetch được URL này, sau đó kiểm bằng HTTP client thành công. Không gọi endpoint có tác dụng ghi.
+- Nguồn: https://vercel.com/docs/frameworks/frontend/vite; https://vercel.com/docs/rewrites; https://vercel.com/docs/project-configuration/vercel-json.
+- git diff --check, rà phần thêm không chứa mẫu bí mật, chỉ stage file của task trước commit. Kết quả commit/push/PR báo sau khi lệnh thực hiện; tại thời điểm ghi chưa có frontend deployment hoặc quyết định đóng task.

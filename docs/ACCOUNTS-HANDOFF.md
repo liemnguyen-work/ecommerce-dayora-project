@@ -19,7 +19,7 @@ Cập nhật 30/11/2026. Người phụ trách: Liêm. Tình trạng tài khoả
 | Hoàn | Nhận thông tin cần cho backend hoặc nêu phần thiếu. SePay backend ở PRJ-P3-BD1-SEPAY; Supabase OAuth ở PRJ-P6-BD1-2 và Gemini ở PRJ-P6-BD1-1 là task lập trình riêng | Xác nhận thật sự có thông tin để làm; không yêu cầu hoàn tất OAuth/Gemini hoặc toàn bộ backend trước khi bàn giao tài khoản. Khóa SePay do DO bàn giao riêng khi có |
 | Phúc | Tài khoản chuẩn bị cho PRJ-P6-FD2-2: URL Supabase, khóa public phù hợp, redirect để làm nút Google/Facebook và /login/callback. Hiện P3 có task PRJ-P3-FD2-SEPAY kiểm trang admin với dữ liệu SePay; không nhận khóa Gemini, App Secret hoặc webhook key | Chỉ xác nhận đủ thông tin sau khi đã kiểm tra; nếu chưa tới P6 ghi rõ chưa tới, chưa coi thông báo đã biết là đã nhận đủ. Task OAuth frontend phụ thuộc PRJ-P6-BD1-2 và PRJ-P1-FD2-1 |
 
-Không yêu cầu tất cả task lập trình của các bạn hoàn thành mới lập tài liệu. Riêng tiêu chí bàn giao cần phản hồi thực tế của người nhận; hiện chưa có đủ phản hồi.
+Không yêu cầu tất cả task lập trình hoàn thành để bàn giao tài khoản. Tình trạng mới nhất 30/11/2026: Ngọc đã vào kho; Phúc xác nhận đủ thông tin; Hoàn đã nhận Supabase và bổ sung Gemini key; Kiệt xác nhận vào kho và quyền quản lý. API Render có health 200; frontend/domain chính sách/cấu hình URL công khai còn chờ triển khai và xác minh.
 
 ## Sau khi Kiệt có URL web HTTPS
 
@@ -62,3 +62,53 @@ Không yêu cầu tất cả task lập trình của các bạn hoàn thành m�
 - Trang quyền riêng tư do PM chuẩn bị có liên quan trang PrivacyPage của task P6 Phúc. Bàn giao nội dung và đường dẫn hiện có để Phúc dùng lại/thống nhất khi tích hợp, không dựng hai chính sách khác nhau. Chưa coi trang tĩnh là đã hoàn thành task OAuth của Phúc.
 - Supabase URL/khóa public dành cho frontend; App Secret và khóa đặc quyền không vào frontend. SePay QR/webhook backend là Hoàn, môi trường/webhook/khóa là Kiệt, kiểm thử là Ngọc; admin đơn hàng là Phúc, còn màn hình QR/kết quả thanh toán khách thuộc Thành.
 - Mô tả task triển khai API cũ còn VNPay; áp dụng cập nhật chuyển SePay đã chốt, không yêu cầu tạo thêm tài khoản/khóa VNPay. Không sửa task hoặc tài liệu cá nhân của thành viên khác trong lượt kiểm tra này.
+
+## Xác nhận bàn giao mới nhất — 30/11/2026
+
+| Người | Kết quả đã ghi nhận | Nguồn minh chứng |
+|---|---|---|
+| Ngọc | Đã truy cập DAYORA - Kho chung, thấy ba mục và mở được Facebook OAuth | Ảnh Liêm cung cấp cho thấy phiên Ngọc, sau đó Liêm xác nhận bằng tin nhắn; không sao chép ảnh có khóa vào repo |
+| Hoàn | Đã nhận URL/publishable key Supabase và Gemini key; đã tham gia DAYORA - Backend theo xác nhận mới của Liêm. Model, SePay, URL API và lỗi chứng chỉ DB còn chờ; OAuth chưa kiểm thử | Liêm báo Hoàn đã join thành công và nhận khóa; ghi nhận bàn giao Gemini, không suy ra API Gemini hoặc toàn bộ tích hợp đã chạy |
+| Phúc | Đã xác nhận đủ thông tin để làm | Liêm báo trực tiếp trong cuộc trao đổi; không suy ra đã tích hợp OAuth hoặc hoàn thành task P6 |
+| Kiệt | Đã vào kho chung, thấy Google OAuth/Facebook OAuth/Gemini; xác nhận Liêm và Kiệt Owner Supabase; Kiệt quản lý Render Hobby/Free. API public đã có; frontend Vercel và URL chính sách còn chờ | Phản hồi Kiệt do Liêm cung cấp; AI kiểm tra API health HTTP 200. Quyền Supabase ghi theo nguồn Kiệt, chưa kiểm tra UI quyền trong lượt này |
+
+Phản hồi trên thay thế phần chưa có xác nhận của Ngọc/Hoàn/Phúc ở các ghi chú kiểm tra trước. Chưa xác nhận URL web/API triển khai, quyền quản lý thực tế còn chờ, cấu hình URL công khai và các yêu cầu Meta đã hoàn tất. Chưa đóng SETUP-ACCOUNTS-PM. Review/merge PR và triển khai vẫn theo quy trình riêng.
+
+## Phản hồi chi tiết mới của Hoàn — 30/11/2026
+
+- Đã nhận URL và publishable key Supabase. Hoàn báo các biến kết nối DB trên máy có project ref DAYORA; phép thử chỉ đọc lỗi SELF_SIGNED_CERT_IN_CHAIN nên chưa xác nhận kết nối thành công. Không ghi chuỗi kết nối vào repo, không yêu cầu tắt xác minh chứng chỉ để vượt lỗi; Kiệt phối hợp kiểm tra chứng chỉ/kết nối. Đây là phản hồi từ Hoàn, chưa được AI chạy lại hoặc chẩn đoán nguyên nhân.
+- Google/Facebook Enabled theo thông tin PM cung cấp, chưa kiểm thử OAuth từ DAYORA.
+- Hoàn chưa nhận GEMINI_API_KEY; GEMINI_MODEL chưa được chốt. PM/Kiệt bàn giao key đã chuẩn bị qua kênh riêng, model thống nhất khi chuẩn bị tích hợp P6; không đọc khóa ra chat/repo để hoàn tất hình thức.
+- Hoàn chưa nhận tài khoản nhận tiền và khóa webhook SePay, đang chờ URL API công khai; phần này thuộc phối hợp PRJ-P3-DO-SEPAY và PRJ-P3-DO-FIX2. Hoàn báo tài liệu SePay chưa có trên main tại lần kiểm tra của mình và chờ merge để tiếp tục backend; không tự suy ra trạng thái PR hiện tại từ lời báo đó.
+- URL web/API triển khai chưa được Hoàn xác minh. API local không được ghi là webhook công khai.
+- Trạng thái hiện hành của Hoàn là đã nhận một phần, chưa đủ để xác nhận toàn bộ cấu hình. Không đổi lại mục AI log cũ: phần bổ sung này thay thế ghi nhận tổng quát trước đó. Ngọc/Phúc không bị đổi trạng thái vì phản hồi này.
+- Bàn giao key còn thiếu và cấu hình URL là phần cần theo dõi của task tài khoản. Xử lý lỗi DB, chạy OAuth và kiểm thử SePay theo task tích hợp/DO/QA riêng; không thêm điều kiện phải hoàn thành toàn bộ các task này để chốt việc bàn giao.
+
+## Chuẩn bị bàn giao riêng Gemini cho Hoàn — 30/11/2026
+
+Liêm yêu cầu đại diện bàn giao bổ sung, sau đó tự mở khóa Proton và cung cấp riêng email Proton của Hoàn. Không ghi email này vào repo. Kiểm tra giao diện: chia sẻ một mục trực tiếp và tạo kho thêm đều yêu cầu nâng gói. Kho Personal hiện không có mục, đã được đổi tên thành DAYORA - Backend; không thay đổi kho chung hoặc quyền hiện có của Kiệt/Ngọc.
+
+Đã mở Duplicate của Gemini API - DAYORA và chọn đích DAYORA - Backend. Bước Create note bị kiểm tra tự động từ chối vì chưa có phê duyệt cụ thể sao chép khóa sang kho mới. Chưa lưu bản sao, chưa gửi lời mời, chưa coi Hoàn đã nhận khóa. Đang chờ Liêm xác nhận cụ thể việc lưu bản sao và chia sẻ kho backend cho đúng email Hoàn với quyền chỉ xem. Kho dự kiến chỉ chứa Gemini; người được chia sẻ kho sẽ xem được cả các mục có thể thêm vào kho đó sau này.
+
+Không chọn gói trả phí, đọc/xuất giá trị khóa, lấy clipboard hoặc dùng cách khác để vượt bước bị từ chối. SePay, model và URL triển khai vẫn theo trạng thái đang chờ trước đó.
+
+## Đã gửi lời mời bàn giao Gemini riêng — 30/11/2026
+
+Sau khi được giải thích phạm vi, Liêm đồng ý sao chép Gemini vào DAYORA - Backend và mời đúng email Proton Hoàn đã cung cấp với quyền chỉ xem toàn kho, kể cả mục có thể thêm sau. AI bấm Create note thành công; bản lưu có tên Gemini API - DAYORA (copy). Kho backend có 1 mục; kho chung giữ nguyên 3 mục. Không xuất hoặc ghi giá trị khóa.
+
+AI chuẩn bị lời mời đúng người nhận, xác minh Viewer trong Set access level và Review and share rồi bấm Share vault. Proton hiển thị Invitation sent và người nhận chưa chấp nhận; Members chỉ có Liêm Owner. Hoàn cần mở email, Accept invitation, tìm kho DAYORA - Backend và xác nhận đọc được mục Gemini. Nếu hệ thống yêu cầu chủ kho xác nhận tiếp thì kiểm tra đúng yêu cầu; không tự coi đã bàn giao xong khi mới gửi lời mời. Không yêu cầu gửi lại khóa/ảnh khóa để chứng minh.
+
+Mục trước về Create note bị từ chối là lịch sử chuẩn bị; kết quả mới này có xác nhận cụ thể của Liêm trước khi thực hiện, không vượt hoặc lách bước từ chối. Không đổi quyền kho chung, mua gói trả phí, cấu hình model/SePay hoặc URL trong lượt này.
+
+## Hoàn xác nhận nhận Gemini — 30/11/2026
+
+Liêm báo Hoàn đã tham gia DAYORA - Backend thành công và nhận được khóa Gemini. Ghi nhận phần bàn giao Gemini đã hoàn tất theo phản hồi này, thay thế tình trạng chờ chấp nhận/đọc được mục ở ghi chú trước. Không yêu cầu Hoàn gửi lại khóa hoặc ảnh chứa khóa. Chưa có kết quả gọi Gemini, quyết định model, khắc phục chứng chỉ DB, bàn giao SePay hoặc URL triển khai mới trong phản hồi này; các phần đó giữ trạng thái đang chờ và theo task tương ứng.
+
+## Cập nhật từ Kiệt và chuẩn bị Vercel — 30/11/2026
+
+- Kiệt xác nhận truy cập kho chung đủ ba mục, quyền Owner Supabase cho Liêm và Kiệt, quản lý Render bằng tài khoản Kiệt theo Hobby/Free. Các quyền này ghi theo phản hồi Kiệt; không cấp thêm quyền hoặc yêu cầu chia sẻ mật khẩu.
+- API: https://ecommerce-dayora-project.onrender.com; AI kiểm tra GET /api/health nhận HTTP 200 với status ok, service dayora-api. Không suy ra DB/OAuth/SePay đã được nghiệm thu từ health.
+- GitHub CLI xác minh PR 737 và 738 đã merge ngày 30/11/2026. Main chưa có vercel.json ở gốc hoặc apps/web. Các bản ghi cũ chưa merge/chưa có xác nhận được thay thế bằng cập nhật này, lịch sử AI log giữ nguyên.
+- Đã chuẩn bị nhánh setup/vercel-frontend từ main mới nhất trong worktree riêng, giữ nguyên thay đổi ngoài phạm vi ở bản VS Code cũ. Bổ sung vercel.json cho build frontend, API proxy Render, trang chính sách và fallback React Router; production API mặc định /api, local dev giữ localhost.
+- Xem [VERCEL-DEPLOY.md](VERCEL-DEPLOY.md) để import cấu hình đúng Root Directory. Vercel hiện yêu cầu đăng nhập; chưa xác minh đã có project DAYORA, chưa import repo hoặc deploy.
+- Frontend domain và hai URL chính sách chưa có kết quả công khai; chỉ sau khi xác minh mới cập nhật Supabase/Meta. Webhook SePay và Gemini P6 theo task riêng, không chờ mọi tính năng hoàn thành mới bàn giao tài khoản.
