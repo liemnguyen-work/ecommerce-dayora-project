@@ -12,7 +12,7 @@ dates: "16/12 – 22/12/2026"
 **Mục tiêu chung của phase:** Đóng băng code, deploy ổn định, hoàn thiện báo cáo Word theo cấu trúc môn học, phụ lục đủ, slide, video dự phòng, tập dượt bảo vệ và sửa code trực tiếp.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Viết Chương 3/4: luồng checkout, VNPay, voucher, Kit engine (giải thích source code)
+- [ ] Viết Chương 3/4: luồng checkout, SePay, voucher, Kit engine (giải thích source code)
 - [ ] Viết mục 4.5 phân tích 3 luồng: sản phẩm, giỏ, checkout (+ Kit)
 - [ ] Tập sửa code nâng cao: voucher logic, checkout, API integration
 - [ ] Chuẩn bị sơ đồ sequence để giải thích nhanh
@@ -38,7 +38,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Hoàn, vai trò Backend 1 — khách hàng và giao dịch trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P7 - Đóng gói, báo cáo và bảo vệ.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
@@ -92,7 +92,7 @@ Sau đó **tự viết** các phần còn trống bằng lời của bạn và *
 
 ## 6. Câu hỏi GV có thể hỏi — tự trả lời được thì đạt
 1. Đi qua luồng checkout từ nút bấm tới DB.
-2. VNPay IPN xác thực những gì?
+2. SePay webhook xác thực những gì?
 
 ## Liên kết
 [REQUIREMENTS](../../../REQUIREMENTS.md) · [ARCHITECTURE](../../../docs/ARCHITECTURE.md) · [DECISIONS](../../../docs/DECISIONS.md) · [DESIGN-SYSTEM](../../../docs/DESIGN-SYSTEM.md) · [PROJECT](../../../PROJECT.md)

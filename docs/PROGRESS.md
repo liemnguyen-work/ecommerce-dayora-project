@@ -52,7 +52,7 @@ Bài tập: 10/10 · Đồ án: 6/78
 - PRJ-P2-BD1-1 (BD1) Tính tiền thuần (voucher, phí giao) · #62
 - PRJ-P2-QA-1 (QA) Ca kiểm thử P2 (gồm tranh tồn) · #70
 - PRJ-P2-PM-1 (PM) Chương checkout/voucher · #71
-- PRJ-P3-BD1-1 (BD1) Ký và kiểm chữ ký VNPay · #74
+- PRJ-P3-BD1-1 (BD1) Xác thực khóa webhook SePay · #74
 - PRJ-P3-QA-1 (QA) Ca kiểm thử P3 (thanh toán, trạng thái, đánh giá) · #82
 - PRJ-P3-PM-1 (PM) Chương thanh toán · #83
 - PRJ-P4-DO-1 (DO) Cấu hình deploy · #84
@@ -65,3 +65,5 @@ Bài tập: 10/10 · Đồ án: 6/78
 - PRJ-P5-PD-1 (PD) Kiểm tương phản + nguồn ảnh · #100
 - PRJ-P5-QA-1 (QA) Ca kiểm thử bảo mật + chương kiểm thử · #101
 - PRJ-P5-PM-1 (PM) Chương bảo mật + bảng đóng góp từ git log · #102
+
+> Tên thanh toán đã được đồng bộ theo K12. Khi sinh lại báo cáo, cần đối chiếu tiêu đề issue nguồn để tránh khôi phục tên cổng cũ; số liệu tiến độ không được suy ra là đã triển khai SePay.

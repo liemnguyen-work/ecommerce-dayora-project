@@ -56,7 +56,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 - [D3. Gửi thừa trường bị 400](../PITFALLS.md#d3)
 - [D5. Lỗi build TS1294](../PITFALLS.md#d5)
 - [C2. Không tin giá trình duyệt gửi lên](../PITFALLS.md#c2)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [D6. Giữ bộ Kit khi phải đi đăng nhập](../PITFALLS.md#d6)
 - [E4. "Báo đã click" không phải bằng chứng](../PITFALLS.md#e4)
 

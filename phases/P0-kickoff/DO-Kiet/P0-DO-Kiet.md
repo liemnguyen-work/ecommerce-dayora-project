@@ -30,7 +30,7 @@ dates: "28/10 – 03/11/2026"
 |---|---|---|---|---|
 | 1 | Git remote, push, branch protection | Bạn quản trị repo | [Tài liệu](https://docs.github.com/en/pull-requests) | Bật rule "Require a pull request before merging" |
 | 2 | Biến môi trường trên Vercel/Render | Secret chỉ nằm ở đây | [Tài liệu](https://vercel.com/docs/frameworks/vite) | Đặt VITE_API_URL trỏ tới Render |
-| 3 | Deploy NestJS lên Render | API phải có HTTPS cho VNPay IPN | [Tài liệu](https://render.com/docs/deploy-nestjs) | Mở https://<app>.onrender.com/api/health |
+| 3 | Deploy NestJS lên Render | API phải có HTTPS cho SePay webhook | [Tài liệu](https://render.com/docs/deploy-nestjs) | Mở https://<app>.onrender.com/api/health |
 | 4 | GitHub Actions CI | Tự kiểm tra build mỗi PR | [Tài liệu](https://docs.github.com/en/actions/get-started/quickstart) | PR có dấu tick xanh |
 
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
@@ -42,7 +42,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Kiệt, vai trò DevOps trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P0 - Khởi động và nền móng.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;

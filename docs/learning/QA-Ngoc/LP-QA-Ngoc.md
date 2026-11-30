@@ -55,7 +55,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 - [E4. "Báo đã click" không phải bằng chứng](../PITFALLS.md#e4)
 - [C1. Hai người cùng mua món cuối cùng](../PITFALLS.md#c1)
 - [C2. Không tin giá trình duyệt gửi lên](../PITFALLS.md#c2)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [C3. Kit Builder chọn hàng "rẻ" mà tổng lại đắt](../PITFALLS.md#c3)
 - [C5. Tài khoản bị khóa nhưng token cũ còn hạn](../PITFALLS.md#c5)
 - [C6. Rate limit sau proxy](../PITFALLS.md#c6)
