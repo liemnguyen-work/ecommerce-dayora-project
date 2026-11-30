@@ -26,6 +26,14 @@ export class OrdersService {
     private readonly cart: CartService,
   ) {}
 
+  async list(userId: string) {
+    return this.prisma.order.findMany({
+      where: { userId },
+      select: { id: true, code: true, createdAt: true, status: true, paymentStatus: true, total: true },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    });
+  }
+
   async preview(userId: string, dto: PreviewDto) {
     // Đọc giỏ hàng thuộc đúng người dùng.
     const cart = await this.cart.get(userId);
@@ -182,16 +190,16 @@ const saleDiscount = 0;
 const shippingFee = pricing.shippingFee;
 const shippingIsEstimate = pricing.shippingEstimated;
 const total = pricing.total;
-
-    return {
-      lines,
-      subtotal,
-      saleDiscount,
-      voucher,
-      shippingFee,
-      shippingIsEstimate,
-      total,
-      warnings,
-    };
+return {
+  lines,
+  subtotal,
+  saleDiscount,
+  voucher,
+  shippingFee,
+  shippingIsEstimate,
+  zone,
+  total,
+  warnings,
+};
   }
 }
