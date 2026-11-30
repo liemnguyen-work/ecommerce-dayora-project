@@ -27,6 +27,8 @@ export default function SiteFooter() {
               <li><Link to="/ve-chung-toi">Về chúng tôi</Link></li>
               <li><Link to="/gio-hang">Giỏ hàng</Link></li>
               <li><Link to="/tai-khoan">Tài khoản</Link></li>
+              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Quyền riêng tư</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}data-deletion/`}>Yêu cầu xóa dữ liệu</a></li>
             </ul>
           </nav>
         </div>
