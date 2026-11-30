@@ -6541,3 +6541,49 @@ AI đọc log Vercel thật, so sánh Git, kiểm workflow và Preview qua trìn
 - Các check của head mới pass; Vercel dashboard Ready, nguồn đúng a6a29ae. Preview /api/health trả status ok/service dayora-api, /privacy-policy/ đúng trang, /san-pham có 26 sản phẩm.
 - PR 742 tồn tại, đúng nhánh docs/accounts-handoff-urls và năm file; head 005ed36 đã có CI/Vercel xanh trước phần log mới.
 - Không sửa service secrets, quyền truy cập, production deployment hoặc log người khác. Log chỉ nối thêm, giữ byte tiền tố; git diff --check trước commit phần ghi nhận mới. Chưa merge hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-051
+
+* Thời gian ghi: 2026-12-01T03:07:34+07:00
+* Thời gian thực hiện: Lượt ghi nhận Minh đồng ý ngày 01/12/2026; mốc trao đổi riêng chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-050; SETUP-ACCOUNTS-PM; PR 741; PR 742
+
+### Công cụ
+
+Codex, Git/GitHub CLI và cập nhật tài liệu Markdown.
+
+### Mục đích
+
+Ghi lại xác nhận phạm vi demo của Minh để tài liệu hiện hành không còn báo thiếu phê duyệt, chuẩn bị minh chứng chốt nghiệm thu phần thiết lập.
+
+### Prompt
+
+Liêm báo Minh đã đồng ý và xác nhận với Liêm, trong ngữ cảnh đề nghị demo Facebook Login nội bộ bằng tài khoản Tester ở P6, chấp nhận Facebook chưa Live và OAuth chưa kiểm thử.
+
+### Kết quả đề xuất
+
+Fetch main, xác nhận PR 742 đã MERGED tại eb48c6f, worktree sạch và các file mục tiêu không có khác biệt upstream. Kiểm tra issue tài khoản vẫn OPEN. Tạo nhánh docs/accounts-demo-scope từ origin/main; cập nhật trạng thái hiện hành trong RUNBOOK, ACCOUNTS-HANDOFF và VERCEL-DEPLOY từ chờ Minh sang đã đồng ý theo phản hồi Liêm. Nối ghi chú có nguồn ở hai tài liệu bàn giao và nối mục log mới; giữ ghi chú/log cũ như lịch sử. Chuẩn bị commit/PR để reviewer xem thay đổi; chưa có SHA/URL mới ở thời điểm ghi.
+
+### Phản biện
+
+Không tự nhận AI đọc được phê duyệt trực tiếp/comment GitHub của Minh. Chỉ ghi xác nhận Liêm chuyển trong phạm vi đã hỏi, không mở rộng thành Live, truy cập người ngoài, OAuth pass hoặc đã có Tester. Ngọc đã đồng ý phần thiết lập theo Liêm nhưng AI chưa đóng issue hoặc gửi bình luận thay người dùng. Không cần kiểm thử lại chức năng khi chỉ ghi quyết định tài liệu; các giới hạn triển khai P6/callback giữ nguyên.
+
+### Quyết định của nhóm
+
+Theo phản hồi Liêm, Minh đồng ý phạm vi demo nội bộ bằng tài khoản có vai trò Tester ở P6 và chấp nhận giới hạn Facebook chưa Live/OAuth chưa kiểm thử. Liêm đã báo Ngọc đồng ý phần thiết lập. Có căn cứ để đề nghị Ngọc chốt nghiệm thu phần thiết lập theo phạm vi này; không thay tiêu chí ngoài phạm vi hoặc tự đóng task.
+
+### Người kiểm tra
+
+Liêm cung cấp xác nhận Minh/Ngọc; AI kiểm trạng thái GitHub và tính nhất quán của tài liệu. Chưa có review PR mới hoặc kết quả nghiệm thu OAuth.
+
+### Kiểm tra và minh chứng
+
+- PR 742 MERGED; origin/main eb48c6f. Issue SETUP-ACCOUNTS-PM OPEN tại lần kiểm tra.
+- Nguồn xác nhận là lời Liêm trong hội thoại, không lưu nội dung trao đổi riêng/ảnh hoặc tự tạo link phê duyệt.
+- Chỉ sửa bốn tài liệu, giữ byte tiền tố AI log; kiểm tra diff/định dạng và nội dung trước commit. Không đổi cấu hình dịch vụ, quyền truy cập hoặc code nghiệp vụ; chưa commit/push/merge mới hoặc đóng issue ở thời điểm ghi.
