@@ -1630,3 +1630,19 @@ Kiểm tra giao diện chi tiết đơn hàng trên desktop và mobile, đồng 
 - Chuyển hướng sang môi trường thanh toán thử nghiệm thành công.
 - Có đủ ảnh minh chứng desktop và mobile.
 - Các điểm cần cải thiện đã được ghi trong báo cáo.
+
+---
+
+## P3 — Đối chiếu giao diện đơn hàng và tài khoản
+
+- **Ngày ghi:** 30/11/2026
+- **Người thực hiện:** Đạt (PD)
+- **Phạm vi:** PRJ-P3-PD-1, nhánh `prj/p3-pd-1`
+
+### Công việc và kết quả
+
+Đạt khảo sát trang chi tiết đơn hàng và bốn tab tài khoản tại viewport 1366 px, 390 px; thao tác trên giao diện, chụp ảnh minh chứng và ghi nhận các trạng thái có dữ liệu, trạng thái rỗng. Báo cáo `docs/report/ux/P3-doi-chieu.md` tổng hợp các điểm cần cải thiện, mức ưu tiên và phương án xử lý. Ảnh VNPay được ghi rõ là minh chứng lịch sử trước quyết định chuyển sang SePay, không dùng để kết luận luồng QR đã hoạt động.
+
+### AI hỗ trợ
+
+ChatGPT hỗ trợ sắp xếp kết quả khảo sát, đề xuất cách diễn đạt báo cáo, bảng ưu tiên, bản nháp câu trả lời kiểm tra kiến thức và các bước kiểm tra Git. Đạt cung cấp kết quả quan sát, thực hiện thao tác, lưu file, commit và push trên nhánh của mình. Phần kiến thức cần được Đạt đọc lại và luyện giải thích trước khi xác nhận hoàn thành checklist ở issue cha.
