@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build -w web",
+  "outputDirectory": "apps/web/dist",
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "private, no-store" }]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://ecommerce-dayora-project.onrender.com/api/:path*"
+    },
+    { "source": "/privacy-policy", "destination": "/privacy-policy/index.html" },
+    { "source": "/privacy-policy/", "destination": "/privacy-policy/index.html" },
+    { "source": "/data-deletion", "destination": "/data-deletion/index.html" },
+    { "source": "/data-deletion/", "destination": "/data-deletion/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
