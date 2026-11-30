@@ -6631,3 +6631,47 @@ AI đối chiếu tài liệu, code và trạng thái GitHub. Chờ Liêm và QA
 ### Kiểm tra và minh chứng
 
 Đọc ARCHITECTURE 4.4, DECISIONS K12/D06–D08, schema, payments controller/service, CheckoutPage, PaymentResultPage và admin-orders. Chưa chạy test chức năng ở bước này. Kiểm tra liên kết, diff, nhật ký nối thêm trước commit; chưa push/merge hay đóng issue.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-002
+
+* Thời gian ghi: 2026-12-01T03:25:40.932+07:00
+* Thời gian thực hiện: Lượt giải thích xác thực webhook ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-PM-1.2; LIEM-20261201-PAYMENT-R74-001; commit 43b2819
+
+### Công cụ
+
+Codex, Git, Node.js và Mermaid trong thư mục tạm ngoài repository.
+
+### Mục đích
+
+Giải thích xác thực SePay thay IPN VNPay và cách tránh xử lý trùng.
+
+### Prompt
+
+Tóm lược yêu cầu đang tiếp tục của Liêm: hoàn thành phần PM P3; dùng cập nhật SePay của bước 2 thay mô tả VNPay cũ.
+
+### Kết quả đề xuất
+
+Bổ sung mục 4 báo cáo: Authorization Apikey/timingSafeEqual khác HMAC, kiểm tiền vào/tài khoản/mã đơn/số tiền/id, HTTP 200 khác PAID, unique provider/txnNo, transaction/khóa dòng, xử lý lặp và đến muộn. Tất cả được ghi là thiết kế cần backend thực hiện, không mô tả đã triển khai SePay. Bước 1 đã commit riêng 43b2819.
+
+### Phản biện
+
+Không đưa khóa thật, không tái dùng hệ số tiền VNPay hoặc chỉ đổi tên IPN. Không coi unique, test mock hay HTTP 200 là bằng chứng tích hợp thành công. Không tự đặt mã lỗi cho tình huống kiến trúc chưa quy định. Mermaid parse lần đầu trong Node thiếu DOM cho sơ đồ trạng thái; sau khi bổ sung môi trường DOM tạm, cả sequence và stateDiagram parse hợp lệ. Không thay dependency đồ án.
+
+### Quyết định của nhóm
+
+Giữ phạm vi tài liệu theo K12 và ARCHITECTURE 4.4; không sửa backend của Hoàn, test của Ngọc hay tiêu chí nghiệm thu. Chưa có quyết định chung mới.
+
+### Người kiểm tra
+
+AI đối chiếu schema và kiến trúc; chờ Liêm/Ngọc review báo cáo.
+
+### Kiểm tra và minh chứng
+
+Hai sơ đồ Mermaid đã parse thành công bằng bộ phân tích thật; 13 liên kết nội bộ của bước 1 tồn tại, tiếng Việt hợp lệ, tiền tố log giữ nguyên. Lint toàn repo đã pass. Lượt test đầu thiếu generated Prisma Client, build đã sinh client; đang chờ kết quả build/test chạy lại, chưa ghi đạt trước khi lệnh xong.

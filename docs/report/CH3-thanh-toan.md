@@ -112,7 +112,41 @@ Nguồn code để reviewer đối chiếu riêng phần hiện có: [checkout.s
 
 ## 4. Xác thực và chống xử lý lặp
 
-Phần PRJ-P3-PM-1.2 bổ sung riêng sau khi đối chiếu yêu cầu webhook SePay.
+Phần này giải thích yêu cầu của [ARCHITECTURE 4.4](../ARCHITECTURE.md), không xác nhận backend SePay đã thực hiện các bước dưới đây. Code tại mốc đối chiếu vẫn xác thực IPN VNPay; không đổi tên IPN thành webhook rồi coi như đã chuyển cổng.
+
+### 4.1. Xác thực nguồn gửi
+
+Webhook dự kiến nhận header `Authorization: Apikey <khóa>` và đối chiếu với `SEPAY_WEBHOOK_KEY` chỉ lưu tại API. Không ghi giá trị khóa vào báo cáo, Git, web, ảnh hoặc log.
+
+API phải từ chối header thiếu, sai kiểu xác thực hoặc sai khóa bằng HTTP 401, không cập nhật dữ liệu. Việc biết URL webhook không chứng minh người gửi là SePay. Theo thiết kế nhóm, khóa được so bằng `timingSafeEqual`: chuyển thành hai vùng byte có cùng độ dài trước khi gọi; độ dài khác thì từ chối an toàn, tránh lỗi do hàm yêu cầu hai đầu vào cùng kích thước. Đây là kiểm tra bí mật dùng chung, **không phải chữ ký HMAC của payload**. Cần HTTPS khi triển khai để bảo vệ header và nội dung trên đường truyền.
+
+### 4.2. Kiểm tra nghiệp vụ sau khi xác thực
+
+| Kiểm tra | Ý nghĩa và kết quả yêu cầu |
+|---|---|
+| `transferType` | Chỉ ghi nhận giao dịch tiền vào có giá trị `in`; không lấy tiền ra làm thanh toán |
+| Số tài khoản | Khớp `SEPAY_ACCOUNT_NUMBER` đã cấu hình; khóa đúng không thay thế kiểm tra người nhận |
+| Mã đơn | Đọc theo quy tắc nhóm từ `content` hoặc `code`, tra đúng đơn trong DB; không tự tạo đơn từ webhook lạ |
+| Số tiền | Khớp `order.total` do server tính; ví dụ tổng 500.000 đồng thì đối chiếu 500.000, không tái dùng phép nhân 100 của VNPay |
+| Trạng thái và giữ tồn | Phân biệt đơn còn hạn, đã trả tiền, đã hủy hoặc hết hạn; tiền đến muộn đi theo D07, không xác nhận tất cả đơn bằng một nhánh |
+| Mã giao dịch `id` | Có mã hợp lệ để lưu vào `Payment.txnNo` và phát hiện giao dịch đã xử lý |
+
+Sai số tiền, kể cả thừa: theo kiến trúc hiện hành, không tự chuyển đơn sang PAID; ghi Payment và OrderStatusLog phục vụ đối soát, trả HTTP 200 sau khi ghi nhận xử lý thành công để tránh gửi lại vô hạn. HTTP 200 chỉ là đã tiếp nhận/xử lý thông báo, **không đồng nghĩa đơn đã thanh toán thành công**. Backend/QA còn cần xác nhận cấu trúc lưu và kết quả cụ thể cho từng ca không hợp lệ khác; báo cáo không tự đặt thêm mã lỗi.
+
+### 4.3. Transaction và chống webhook lặp
+
+SePay có thể gửi lại thông báo khi chưa nhận phản hồi thành công. Mất mạng còn có thể xảy ra sau khi API đã commit nhưng trước khi SePay nhận được HTTP 200. Vì vậy, xử lý cùng một giao dịch nhiều lần phải có tác động nghiệp vụ như xử lý một lần.
+
+1. Dùng mã giao dịch SePay `id` làm `txnNo` cùng provider SePay. [Schema hiện có](../../apps/api/prisma/schema.prisma) đặt `@@unique([provider, txnNo])`; không chỉ chống lặp theo mã đơn vì một đơn có thể nhận nhiều giao dịch khác nhau cần đối soát.
+2. Trong transaction, khóa dòng đơn bằng `SELECT ... FOR UPDATE`, đọc lại trạng thái và xác định giao dịch đã xử lý hay chưa. Chỉ một lần được ghi nhận thanh toán, thay đổi trạng thái, trừ tồn và ghi log thành công.
+3. Nếu cùng mã giao dịch đã được xử lý hợp lệ, trả HTTP 200 mà không trừ stock/reserved hoặc ghi nhận tiền lần hai. Việc kiểm tra rồi ghi ở hai thao tác rời nhau chưa đủ chống hai webhook đồng thời; unique và transaction phải cùng bảo vệ.
+4. Nếu có tranh chấp unique hoặc lỗi DB, phải rollback và xử lý dựa trên trạng thái đã lưu. Không nuốt mọi lỗi rồi trả thành công; cần test chứng minh không mất giao dịch và không phát sinh tác động một phần.
+
+Đơn còn giữ hàng: giảm `stock` và `reserved` một lần. Đơn đã giải phóng giữ tồn mà tiền đến muộn: kiểm lại tồn khả dụng; đủ thì xác nhận và trừ hàng, thiếu thì giữ đơn CANCELLED nhưng ghi nhận PAID và cần hoàn tiền thủ công. Không tự tuyên bố đã hoàn tiền hoặc đã có API hoàn tiền.
+
+### 4.4. Giới hạn kiểm chứng
+
+Khóa Apikey đúng chỉ xác thực nguồn gửi theo cơ chế nhóm chọn; vẫn phải kiểm tra tài khoản, đơn, tiền và trùng giao dịch. Unique trong schema không chứng minh toàn bộ giải thuật SePay đã chạy. Cần ca kiểm thử sai khóa, sai tiền, webhook lặp và hai yêu cầu đồng thời trên PostgreSQL để kiểm chứng triển khai; test mock không chứng minh khóa dòng hoặc rollback thật.
 
 ## 5. Kết quả kiểm tra và việc còn chờ
 
