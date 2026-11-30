@@ -6587,3 +6587,47 @@ Liêm cung cấp xác nhận Minh/Ngọc; AI kiểm trạng thái GitHub và tí
 - PR 742 MERGED; origin/main eb48c6f. Issue SETUP-ACCOUNTS-PM OPEN tại lần kiểm tra.
 - Nguồn xác nhận là lời Liêm trong hội thoại, không lưu nội dung trao đổi riêng/ảnh hoặc tự tạo link phê duyệt.
 - Chỉ sửa bốn tài liệu, giữ byte tiền tố AI log; kiểm tra diff/định dạng và nội dung trước commit. Không đổi cấu hình dịch vụ, quyền truy cập hoặc code nghiệp vụ; chưa commit/push/merge mới hoặc đóng issue ở thời điểm ghi.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-001
+
+* Thời gian ghi: 2026-12-01T03:22:04.561+07:00
+* Thời gian thực hiện: Lượt đối chiếu và lập luồng ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-PM-1.1; LIEM-20261129-ACCOUNTS-H82-051
+
+### Công cụ
+
+Codex, Git/GitHub CLI, đọc mã nguồn và soạn Markdown.
+
+### Mục đích
+
+Tiếp tục hoàn thành chương thanh toán P3 theo quyết định đổi sang SePay.
+
+### Prompt
+
+Liêm: “oke trước mắt là hoàn thành P3 đi”. Phạm vi đã trao đổi trước: chương thanh toán PRJ-P3-PM-1, mỗi bước một commit, làm ở repo nhóm.
+
+### Kết quả đề xuất
+
+Tạo nhánh prj/p3-pm-1 từ main 9a0c51ca3648110a4d348311d153c2069a44976a; giữ nguyên nhánh tài khoản và repo VS Code gốc. Tạo docs/report/CH3-thanh-toan.md: mốc nguồn, hiện trạng VNPay, bảy bước SePay theo kiến trúc, sơ đồ tương tác, phân biệt webhook/trang kết quả, ba trục trạng thái và sơ đồ nhánh chính. Đọc yêu cầu bước kiểm tra kiến thức mới nhất: không bắt buộc. Chưa tạo câu trả lời cá nhân thay Liêm.
+
+### Phản biện
+
+Code main vẫn VNPay và chưa có PR SePay mở trong repo nhóm khi kiểm tra; backend SePay và QA SePay còn OPEN tại nguồn giao việc. Không mô tả route SePay như đã triển khai hoặc lấy test VNPay chứng minh SePay. D06–D08 còn nhãn đề xuất; không tự đổi thành đã duyệt. Đóng task P3 vẫn cần minh chứng và reviewer.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tiếp tục công việc P3. K12 ngày 26/11/2026 là căn cứ thiết kế SePay; chưa có quyết định mới của nhóm về hoàn thành hay bỏ kiểm thử.
+
+### Người kiểm tra
+
+AI đối chiếu tài liệu, code và trạng thái GitHub. Chờ Liêm và QA Ngọc kiểm nội dung, chưa có review cho báo cáo mới.
+
+### Kiểm tra và minh chứng
+
+Đọc ARCHITECTURE 4.4, DECISIONS K12/D06–D08, schema, payments controller/service, CheckoutPage, PaymentResultPage và admin-orders. Chưa chạy test chức năng ở bước này. Kiểm tra liên kết, diff, nhật ký nối thêm trước commit; chưa push/merge hay đóng issue.
