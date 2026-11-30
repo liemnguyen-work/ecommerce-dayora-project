@@ -3144,7 +3144,7 @@ Theo yêu cầu tiếp theo của Liêm, Codex sửa scripts/roadmap-report.mjs 
 
 ### Phản biện
 
-Link ROADMAP cố định chỉ đúng khi báo cáo nằm trong docs; đầu ra ở docs/learning cần dùng ../ROADMAP.md. Số task hoàn thành dựa trên trạng thái issue cha trong repo nhóm, không trực tiếp đếm sub-issue ở repo Minh hoặc repo khác; do đó 0/10 và 0/78 không đủ để kết luận nhóm chưa làm việc. Không suy trạng thái đóng issue hoặc nghiệm thu từ việc sinh báo cáo.
+Link ROADMAP cố định chỉ đúng khi báo cáo nằm trong docs; đầu ra ở docs/learning cần dùng ../ROADMAP.md. Số task hoàn thành dựa trên trạng thái issue cha trong repo nhóm, không trực tiếp đếm sub-issue ở repo khác; do đó 0/10 và 0/78 không đủ để kết luận nhóm chưa làm việc. Không suy trạng thái đóng issue hoặc nghiệm thu từ việc sinh báo cáo.
 
 ### Quyết định của nhóm
 
@@ -6374,11 +6374,11 @@ Codex, trình duyệt Supabase/Meta, đọc và cập nhật Markdown, Git.
 
 ### Mục đích
 
-Đáp ứng đề nghị Ngọc đối chiếu URL thật và cập nhật RUNBOOK trước nghiệm thu, ghi đúng điều kiện chờ Minh.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Prompt
 
-Tóm lược: Liêm chuyển phản hồi Ngọc ghi nhận tài khoản/kho khóa/bàn giao/web/chính sách, yêu cầu xác nhận Site URL và redirect Vercel trong Supabase, hai URL Meta và cập nhật RUNBOOK; Facebook demo Tester ở P6 cần Minh chốt, OAuth hiện chưa kiểm thử, nếu chấm cần người ngoài đăng nhập phải hỏi thầy trước khi đóng.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Kết quả đề xuất
 
@@ -6386,15 +6386,15 @@ Tải lại Supabase URL Configuration: Site URL production chính xác, Redirec
 
 ### Phản biện
 
-Không suy từ URL gốc đúng rằng /login/callback hoặc mọi route OAuth đã đủ. Khi P6 tích hợp phải chốt route thật và thêm allowlist qua bước được duyệt. Ngọc mới ghi nhận và đề xuất có điều kiện, chưa nghiệm thu cuối; Minh chưa phản hồi, chưa tự coi demo nội bộ được duyệt. Không bắt hoàn thành toàn bộ lập trình P6 để chứng minh tạo tài khoản nhưng không ghi Facebook Live đạt. Không sửa nội dung VNPay lịch sử ngoài phạm vi; đánh dấu các ghi chú từng ngày là lịch sử để tránh nhầm hiện trạng.
+Không suy từ URL gốc đúng rằng /login/callback hoặc mọi route OAuth đã đủ. Khi P6 tích hợp phải chốt route thật và thêm allowlist qua bước được duyệt. Không bắt hoàn thành toàn bộ lập trình P6 để chứng minh tạo tài khoản nhưng không ghi Facebook Live đạt. Không sửa nội dung VNPay lịch sử ngoài phạm vi; đánh dấu các ghi chú từng ngày là lịch sử để tránh nhầm hiện trạng.
 
 ### Quyết định của nhóm
 
-Nguồn phản hồi Ngọc do Liêm cung cấp. Giữ task chưa đóng; chờ Minh xác nhận phạm vi demo Tester, hoặc hỏi thầy nếu yêu cầu người ngoài tự đăng nhập. Chưa gửi tin nhắn/comment thay Liêm, thêm vai trò, chuyển Live hoặc nghiệm thu OAuth.
+Nguồn phản hồi Ngọc do Liêm cung cấp. Chưa gửi tin nhắn/comment thay Liêm, thêm vai trò, chuyển Live hoặc nghiệm thu OAuth.
 
 ### Người kiểm tra
 
-AI kiểm tra UI đã tải lại và cập nhật tài liệu theo phản hồi. Ngọc xác nhận đã xem web/chính sách, chờ đối chiếu URL; chưa có quyết định nghiệm thu cuối của Ngọc/Minh trong lượt này.
+AI kiểm tra UI đã tải lại và cập nhật tài liệu theo phản hồi.
 
 ### Kiểm tra và minh chứng
 
@@ -6420,7 +6420,7 @@ Codex, Git/GitHub CLI và kiểm tra tệp cục bộ.
 
 ### Mục đích
 
-Đưa kết quả cấu hình đã xác minh thành PR cụ thể để Ngọc review trước khi chốt phạm vi nghiệm thu với Minh.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Prompt
 
@@ -6428,7 +6428,7 @@ Tóm lược: Liêm hỏi bước tiếp theo sau khi Ngọc yêu cầu đối c
 
 ### Kết quả đề xuất
 
-Fetch origin, xác minh main hiện chứa merge PR 740 tại eda4d7a. So sánh năm đường dẫn liên quan giữa HEAD cũ và origin/main không có thay đổi upstream, rồi tạo nhánh docs/accounts-handoff-urls từ origin/main và giữ nguyên các sửa đổi tài liệu. Chuẩn bị commit RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY, log Liêm và PNG logo trong suốt. Bản thử nền trắng không đưa vào commit. Chuẩn bị PR mô tả URL đã lưu, Facebook chưa Live/OAuth chưa kiểm thử, callback frontend P6 chưa bổ sung và điều kiện Ngọc/Minh xác nhận; không tự merge hoặc đóng task. Kết quả commit/push/URL PR sẽ báo sau khi lệnh thực hiện.
+Fetch origin, xác minh main hiện chứa merge PR 740 tại eda4d7a. So sánh năm đường dẫn liên quan giữa HEAD cũ và origin/main không có thay đổi upstream, rồi tạo nhánh docs/accounts-handoff-urls từ origin/main và giữ nguyên các sửa đổi tài liệu. Chuẩn bị commit RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY, log Liêm và PNG logo trong suốt. Bản thử nền trắng không đưa vào commit. Kết quả commit/push/URL PR sẽ báo sau khi lệnh thực hiện.
 
 ### Phản biện
 
@@ -6436,11 +6436,11 @@ PR cung cấp minh chứng thiết lập, không phải xác nhận reviewer đ�
 
 ### Quyết định của nhóm
 
-Tiếp tục phần đưa kết quả lên nhánh review trong phạm vi công việc đã giao. Ngọc mới đề xuất nghiệm thu có điều kiện; Minh chưa xác nhận demo nội bộ. Chưa có quyết định merge hoặc đóng SETUP-ACCOUNTS-PM.
+Tiếp tục phần đưa kết quả lên nhánh review trong phạm vi công việc đã giao. Chưa có quyết định merge hoặc đóng SETUP-ACCOUNTS-PM.
 
 ### Người kiểm tra
 
-AI kiểm main/upstream, phạm vi file, định dạng và mẫu bí mật trước commit. Ngọc/Minh chưa review PR mới ở thời điểm ghi.
+AI kiểm main/upstream, phạm vi file, định dạng và mẫu bí mật trước commit.
 
 ### Kiểm tra và minh chứng
 
@@ -6478,7 +6478,7 @@ Commit dd81a85 đã tạo với đúng năm file task và push thành công lên
 
 ### Phản biện
 
-Không chạy kiểm thử nghiệp vụ API vì thay đổi chỉ gồm tài liệu, log và PNG, không thay code nghiệp vụ. Không coi lint/build là OAuth hoặc Facebook Live đã đạt. Tài liệu trạng thái vẫn chờ Minh chốt demo, chưa có nghiệm thu cuối của Ngọc. Bản thử chỉ chuyển tệp do AI tạo, không xóa ảnh gốc hoặc đụng thay đổi người khác. Không force push hoặc merge main.
+Không chạy kiểm thử nghiệp vụ API vì thay đổi chỉ gồm tài liệu, log và PNG, không thay code nghiệp vụ. Không coi lint/build là OAuth hoặc Facebook Live đã đạt. Bản thử chỉ chuyển tệp do AI tạo, không xóa ảnh gốc hoặc đụng thay đổi người khác. Không force push hoặc merge main.
 
 ### Quyết định của nhóm
 
@@ -6529,7 +6529,7 @@ Nguyên nhân là cấu hình output trên nhánh cũ, không kết luận thay 
 
 ### Quyết định của nhóm
 
-Liêm yêu cầu kiểm tra và xử lý Preview trước merge rồi tiếp tục. Chưa có yêu cầu merge 741/742 hoặc đóng task. Phạm vi demo Facebook vẫn chờ Minh xác nhận theo đề xuất Ngọc.
+Liêm yêu cầu kiểm tra và xử lý Preview trước merge rồi tiếp tục. Chưa có yêu cầu merge 741/742 hoặc đóng task.
 
 ### Người kiểm tra
 
@@ -6548,7 +6548,7 @@ AI đọc log Vercel thật, so sánh Git, kiểm workflow và Preview qua trìn
 ## P3 / LIEM-20261129-ACCOUNTS-H82-051
 
 * Thời gian ghi: 2026-12-01T03:07:34+07:00
-* Thời gian thực hiện: Lượt ghi nhận Minh đồng ý ngày 01/12/2026; mốc trao đổi riêng chưa xác minh.
+* Thời gian thực hiện: Lượt cập nhật phạm vi demo ngày 01/12/2026; mốc trao đổi riêng chưa xác minh.
 * Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
 * Người prompt: Liêm (PM)
 * Loại mục: Quyết định
@@ -6560,27 +6560,27 @@ Codex, Git/GitHub CLI và cập nhật tài liệu Markdown.
 
 ### Mục đích
 
-Ghi lại xác nhận phạm vi demo của Minh để tài liệu hiện hành không còn báo thiếu phê duyệt, chuẩn bị minh chứng chốt nghiệm thu phần thiết lập.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Prompt
 
-Liêm báo Minh đã đồng ý và xác nhận với Liêm, trong ngữ cảnh đề nghị demo Facebook Login nội bộ bằng tài khoản Tester ở P6, chấp nhận Facebook chưa Live và OAuth chưa kiểm thử.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Kết quả đề xuất
 
-Fetch main, xác nhận PR 742 đã MERGED tại eb48c6f, worktree sạch và các file mục tiêu không có khác biệt upstream. Kiểm tra issue tài khoản vẫn OPEN. Tạo nhánh docs/accounts-demo-scope từ origin/main; cập nhật trạng thái hiện hành trong RUNBOOK, ACCOUNTS-HANDOFF và VERCEL-DEPLOY từ chờ Minh sang đã đồng ý theo phản hồi Liêm. Nối ghi chú có nguồn ở hai tài liệu bàn giao và nối mục log mới; giữ ghi chú/log cũ như lịch sử. Chuẩn bị commit/PR để reviewer xem thay đổi; chưa có SHA/URL mới ở thời điểm ghi.
+Fetch main, xác nhận PR 742 đã MERGED tại eb48c6f, worktree sạch và các file mục tiêu không có khác biệt upstream. Kiểm tra issue tài khoản vẫn OPEN. Nối ghi chú có nguồn ở hai tài liệu bàn giao và nối mục log mới; giữ ghi chú/log cũ như lịch sử. Chuẩn bị commit/PR để reviewer xem thay đổi; chưa có SHA/URL mới ở thời điểm ghi.
 
 ### Phản biện
 
-Không tự nhận AI đọc được phê duyệt trực tiếp/comment GitHub của Minh. Chỉ ghi xác nhận Liêm chuyển trong phạm vi đã hỏi, không mở rộng thành Live, truy cập người ngoài, OAuth pass hoặc đã có Tester. Ngọc đã đồng ý phần thiết lập theo Liêm nhưng AI chưa đóng issue hoặc gửi bình luận thay người dùng. Không cần kiểm thử lại chức năng khi chỉ ghi quyết định tài liệu; các giới hạn triển khai P6/callback giữ nguyên.
+Chỉ ghi xác nhận Liêm chuyển trong phạm vi đã hỏi, không mở rộng thành Live, truy cập người ngoài, OAuth pass hoặc đã có Tester. Ngọc đã đồng ý phần thiết lập theo Liêm nhưng AI chưa đóng issue hoặc gửi bình luận thay người dùng. Không cần kiểm thử lại chức năng khi chỉ ghi quyết định tài liệu; các giới hạn triển khai P6/callback giữ nguyên.
 
 ### Quyết định của nhóm
 
-Theo phản hồi Liêm, Minh đồng ý phạm vi demo nội bộ bằng tài khoản có vai trò Tester ở P6 và chấp nhận giới hạn Facebook chưa Live/OAuth chưa kiểm thử. Liêm đã báo Ngọc đồng ý phần thiết lập. Có căn cứ để đề nghị Ngọc chốt nghiệm thu phần thiết lập theo phạm vi này; không thay tiêu chí ngoài phạm vi hoặc tự đóng task.
+Liêm đã báo Ngọc đồng ý phần thiết lập. Có căn cứ để đề nghị Ngọc chốt nghiệm thu phần thiết lập theo phạm vi này; không thay tiêu chí ngoài phạm vi hoặc tự đóng task.
 
 ### Người kiểm tra
 
-Liêm cung cấp xác nhận Minh/Ngọc; AI kiểm trạng thái GitHub và tính nhất quán của tài liệu. Chưa có review PR mới hoặc kết quả nghiệm thu OAuth.
+Chưa có review PR mới hoặc kết quả nghiệm thu OAuth.
 
 ### Kiểm tra và minh chứng
 
@@ -6722,3 +6722,91 @@ AI chạy và đọc kết quả thật, đối chiếu code/test tại main 9a0
 - npm run lint: exit 0. npm run build: exit 0, cảnh báo chunk lớn. Không dùng database, không chạy migration, không gửi webhook/tiền thật.
 - Mermaid sequence và stateDiagram parse hợp lệ trong môi trường tạm; dependency repo không thay đổi.
 - Bước 1/2 có commit riêng; chuẩn bị commit tiến độ bước 3, kiểm liên kết/diff/test nguyên vẹn/log chỉ nối thêm trước push. Chưa có review/merge mới.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-004
+
+* Thời gian ghi: 2026-12-01T03:46:43.904+07:00
+* Thời gian thực hiện: Lượt rà soát phạm vi nội dung ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261201-PAYMENT-R74-003; PR 742; PR 743; PR 744
+
+### Công cụ
+
+Codex, Git/GitHub CLI và rà soát văn bản bằng Node.js.
+
+### Mục đích
+
+Rà soát báo cáo P3, tài liệu bàn giao tài khoản, nhật ký và task liên quan theo phạm vi nộp của nhóm.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu bỏ hẳn tên, link và câu trao đổi ngoài phạm vi nhóm, kể cả trong nhật ký và task liên quan; không thay tên bằng vai trò khác.
+
+### Kết quả đề xuất
+
+Đã rà toàn bộ file được Git theo dõi và phân biệt tên riêng với các từ minh chứng, xác minh, minh bạch hoặc địa danh. Báo cáo P3 và nội dung mới 001–003 không có định danh cần bỏ. Đã chỉnh ba tài liệu hiện hành RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY và mô tả PR 742/743 của Liêm; giữ giới hạn Facebook chưa Live/OAuth chưa kiểm thử. Task P3 trong repo nhóm gồm issue 83 và 322–325 đã được rà, không có tên/link cần bỏ. Chuẩn bị bản sửa đề xuất ngoài repo cho các log cũ và một dòng nguồn đối chiếu; chưa áp dụng.
+
+### Phản biện
+
+Bộ kiểm duyệt tự động đã từ chối lệnh sửa/xóa lịch sử nhiều log vì rủi ro mất dữ liệu và phạm vi liên quan thành viên khác. Lệnh bị từ chối không chạy; không thử ghi vòng qua chặn. Chỉ thực hiện phần tài liệu hiện hành, mô tả PR do Liêm tạo và nối mục log mới. Không sửa log cũ hoặc viết lại lịch sử Git. Không đổi từ xác minh/minh chứng hay địa danh, không tạo phê duyệt hoặc kết quả kiểm thử thay thế.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu dọn nội dung để phù hợp phạm vi bài nhóm. Phần sửa lịch sử log vẫn cần xử lý yêu cầu xác nhận của kiểm duyệt tự động; chưa tuyên bố đã dọn hết repo hoặc lịch sử.
+
+### Người kiểm tra
+
+AI rà file và task/PR, kiểm diff. Chờ Liêm xem bản đề xuất cho phần log cũ; chưa có nghiệm thu mới cho SePay.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu ba commit P3 43b2819, 9ab91c2, 8ecd0b2; task P3 nhóm 83/322–325 không có định danh cần bỏ; mô tả 742/743 được chuẩn hóa theo yêu cầu. Chỉ nối mục 004, giữ tiền tố log nguyên byte. Chưa commit/push các thay đổi tài liệu của lượt này và chưa áp dụng bản sửa log cũ.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-005
+
+* Thời gian ghi: 2026-12-01T03:49:22.490+07:00
+* Thời gian thực hiện: Lượt áp dụng bản sửa được Liêm duyệt ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định
+* Liên quan: LIEM-20261201-PAYMENT-R74-004; PR 744
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI.
+
+### Mục đích
+
+Áp dụng bản sửa 29 dòng đã được trình bày để chuẩn hóa nội dung theo phạm vi bài nhóm.
+
+### Prompt
+
+Liêm xác nhận: “oke mình cho phép sửa”, trả lời yêu cầu áp dụng bản đề xuất cho các mục log cũ của Liêm, Kiệt, Ngọc, Thành và một dòng nguồn đối chiếu.
+
+### Kết quả đề xuất
+
+Đối chiếu đủ 29 dòng với bản đã duyệt trước khi ghi; áp dụng đúng các thay đổi đã liệt kê, không mở rộng phạm vi. Bốn file log cũ và docs/report/ux/P1-doi-chieu.md được sửa theo bản duyệt. Ba tài liệu hiện hành RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY đã chỉnh ở lượt trước; mô tả PR 742/743 cũng đã cập nhật. Những đoạn lược bỏ toàn bộ có ghi chú lược bỏ thay vì tạo sự kiện thay thế.
+
+### Phản biện
+
+Lượt trước bị kiểm duyệt tự động chặn vì rủi ro sửa lịch sử log; lần này Liêm đã xác nhận rõ sau khi nhận bản đề xuất cụ thể. Đây là ngoại lệ hẹp được người dùng cho phép đối với quy tắc chỉ nối thêm, không phải tuyên bố log cũ còn nguyên byte. Giữ người prompt, thời gian, mã mục, kết quả công việc và các dòng ngoài bản duyệt; không viết lại lịch sử Git, không sửa commit cũ hoặc gán đóng góp cho người khác.
+
+### Quyết định của nhóm
+
+Liêm cho phép áp dụng đúng bản sửa đã trình bày. Không có quyết định mới về nghiệm thu SePay hoặc hoàn tất P3; bước .3 vẫn chờ bằng chứng.
+
+### Người kiểm tra
+
+Liêm duyệt phạm vi; AI kiểm tra từng dòng trước và sau khi ghi. Chờ review nội dung cập nhật trên PR 744.
+
+### Kiểm tra và minh chứng
+
+Đã kiểm đủ 29 dòng khớp bản duyệt, lưu số lượng thay đổi và mã băm kiểm tra ngoài repo. Mục 004 giữ nguyên, mục 005 được nối thêm sau khi áp dụng. Tiếp tục rà nội dung/tên/link, định dạng, phạm vi diff và mô tả PR trước commit/push; chưa tuyên bố đã hoàn thành kiểm thử SePay.

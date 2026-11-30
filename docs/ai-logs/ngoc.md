@@ -1221,7 +1221,7 @@ Chưa có quyết định chung mới hoặc xác nhận nghiệm thu toàn bộ
 
 Ngọc chạy lệnh trên máy và cung cấp ảnh Terminal. ChatGPT hỗ trợ đọc kết quả, đối chiếu nội dung và hướng dẫn thao tác.
 
-Tiến Minh có góp ý về mã FR, đường dẫn tài liệu và mô tả PR. Chưa có xác nhận nghiệm thu thực nghiệm tranh tồn trong các minh chứng của mục này.
+Chưa có xác nhận nghiệm thu thực nghiệm tranh tồn trong các minh chứng của mục này.
 
 ### Kiểm tra và minh chứng
 
