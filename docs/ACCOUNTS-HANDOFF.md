@@ -1,6 +1,6 @@
 # Bàn giao tài khoản ngoài — SETUP-ACCOUNTS-PM
 
-Cập nhật 30/11/2026. Người phụ trách: Liêm. Tình trạng tài khoản và kho bí mật: [RUNBOOK](RUNBOOK.md#tài-khoản-ngoài--theo-dõi-pm). Không đưa khóa vào tài liệu, issue, ảnh hoặc commit.
+Cập nhật 01/12/2026. Người phụ trách: Liêm. Tình trạng tài khoản và kho bí mật: [RUNBOOK](RUNBOOK.md#tài-khoản-ngoài--theo-dõi-pm). Không đưa khóa vào tài liệu, issue, ảnh hoặc commit.
 
 ## Phần đã chuẩn bị độc lập
 
@@ -19,7 +19,7 @@ Cập nhật 30/11/2026. Người phụ trách: Liêm. Tình trạng tài khoả
 | Hoàn | Nhận thông tin cần cho backend hoặc nêu phần thiếu. SePay backend ở PRJ-P3-BD1-SEPAY; Supabase OAuth ở PRJ-P6-BD1-2 và Gemini ở PRJ-P6-BD1-1 là task lập trình riêng | Xác nhận thật sự có thông tin để làm; không yêu cầu hoàn tất OAuth/Gemini hoặc toàn bộ backend trước khi bàn giao tài khoản. Khóa SePay do DO bàn giao riêng khi có |
 | Phúc | Tài khoản chuẩn bị cho PRJ-P6-FD2-2: URL Supabase, khóa public phù hợp, redirect để làm nút Google/Facebook và /login/callback. Hiện P3 có task PRJ-P3-FD2-SEPAY kiểm trang admin với dữ liệu SePay; không nhận khóa Gemini, App Secret hoặc webhook key | Chỉ xác nhận đủ thông tin sau khi đã kiểm tra; nếu chưa tới P6 ghi rõ chưa tới, chưa coi thông báo đã biết là đã nhận đủ. Task OAuth frontend phụ thuộc PRJ-P6-BD1-2 và PRJ-P1-FD2-1 |
 
-Không yêu cầu tất cả task lập trình hoàn thành để bàn giao tài khoản. Tình trạng mới nhất 30/11/2026: Ngọc đã vào kho; Phúc xác nhận đủ thông tin; Hoàn đã nhận Supabase và bổ sung Gemini key; Kiệt xác nhận vào kho và quyền quản lý. API Render có health 200; frontend/domain chính sách/cấu hình URL công khai còn chờ triển khai và xác minh.
+Không yêu cầu tất cả task lập trình hoàn thành để bàn giao tài khoản. Tình trạng 01/12/2026: Ngọc/Kiệt vào kho; Phúc xác nhận đủ thông tin; Hoàn nhận Supabase và Gemini. Web Vercel, API Render và hai trang chính sách đã được kiểm tra; Site URL/redirect gốc Supabase và hai URL Meta đã tải lại để đối chiếu. Giá trị đầy đủ ở RUNBOOK, mục URL đã đối chiếu để QA nghiệm thu. OAuth chưa kiểm thử, /login/callback chưa thêm vì chờ route tích hợp P6. Ngọc ghi nhận phần chuẩn bị và đề xuất demo bằng Tester; nghiệm thu cuối/đóng task chờ Minh xác nhận phạm vi hoặc hỏi thầy nếu cần người ngoài đăng nhập.
 
 ## Sau khi Kiệt có URL web HTTPS
 
@@ -112,3 +112,57 @@ Liêm báo Hoàn đã tham gia DAYORA - Backend thành công và nhận được
 - Đã chuẩn bị nhánh setup/vercel-frontend từ main mới nhất trong worktree riêng, giữ nguyên thay đổi ngoài phạm vi ở bản VS Code cũ. Bổ sung vercel.json cho build frontend, API proxy Render, trang chính sách và fallback React Router; production API mặc định /api, local dev giữ localhost.
 - Xem [VERCEL-DEPLOY.md](VERCEL-DEPLOY.md) để import cấu hình đúng Root Directory. Vercel hiện yêu cầu đăng nhập; chưa xác minh đã có project DAYORA, chưa import repo hoặc deploy.
 - Frontend domain và hai URL chính sách chưa có kết quả công khai; chỉ sau khi xác minh mới cập nhật Supabase/Meta. Webhook SePay và Gemini P6 theo task riêng, không chờ mọi tính năng hoàn thành mới bàn giao tài khoản.
+
+
+## Frontend Vercel đã triển khai — 01/12/2026
+
+- Project ecommerce-dayora-project, workspace DAYORA (dayora4), Hobby; chủ tài khoản Liêm. Production branch main, tự triển khai khi push/merge main theo dashboard Vercel.
+- Web: https://ecommerce-dayora-project.vercel.app
+- Privacy Policy: https://ecommerce-dayora-project.vercel.app/privacy-policy/
+- Data Deletion Instructions: https://ecommerce-dayora-project.vercel.app/data-deletion/
+- API qua web: https://ecommerce-dayora-project.vercel.app/api/health — HTTP 200 JSON status ok/service dayora-api. API gốc Render do Kiệt quản lý giữ nguyên.
+- PR 740 đã merge, commit eda4d7ace2c5fdc79ea9363781da7426b068c7ec. Vercel hiển thị Ready/Production, deployment ecommerce-dayora-project-ktcz1ixm5-dayora4.vercel.app.
+- HTTP GET không đăng nhập: trang chủ, /san-pham và hai trang chính sách đều 200; JS/CSS trả đúng loại nội dung. Trình duyệt tải catalog 26 sản phẩm, chi tiết một sản phẩm có giá/biến thể/tồn; chưa kiểm thử đặt hàng, đăng nhập, cookie, OAuth hoặc thanh toán.
+- Các ghi chú trước về chưa có frontend/domain là lịch sử. URL công khai đã được xác minh nhưng chưa lưu Site URL/redirect mới vào Supabase hoặc policy URL vào Meta; chưa phát hành Meta hoặc đóng SETUP-ACCOUNTS-PM.
+
+
+## URL Supabase và Meta đã lưu — 01/12/2026
+
+- Sau xác nhận cụ thể của Liêm, Site URL Supabase DAYORA đã đổi thành https://ecommerce-dayora-project.vercel.app. Redirect allowlist có đúng hai URL: http://localhost:5173 và https://ecommerce-dayora-project.vercel.app. UI báo Successfully updated site URL và Successfully added 1 URL. Phiên dashboard hiện TuanKiet-coder1; không thay quyền hoặc người đứng tên.
+- Chưa thêm /login/callback hoặc wildcard; khi tích hợp OAuth P6 cần đối chiếu route thực tế và bổ sung theo phạm vi được duyệt. Callback provider Google/Facebook tiếp tục dùng callback Supabase đã cấu hình.
+- Meta app DAYORA: đã lưu Privacy Policy URL https://ecommerce-dayora-project.vercel.app/privacy-policy/ và Data Deletion Instructions URL https://ecommerce-dayora-project.vercel.app/data-deletion/, hạng mục Mua sắm. UI xác nhận Đã lưu thay đổi; không chọn callback xóa dữ liệu.
+- Banner thông tin cơ bản Meta chỉ còn thiếu biểu tượng ứng dụng 1024 x 1024. Logo PNG hiện có ở assets/images/logo.png và apps/web/public/brand/logo-badge-480.png là 480 x 481; chưa upload hoặc sửa ảnh. Chưa nộp xét duyệt/chuyển Live, chưa thử đăng nhập Google/Facebook, chưa đóng SETUP-ACCOUNTS-PM.
+
+
+## Meta app icon đã lưu — 01/12/2026
+
+- Liêm đã đồng ý chuẩn bị logo vuông và tải lên Meta. Bản cuối: apps/web/public/brand/meta-app-icon-1024-transparent.png (1024 x 1024 PNG, 1.950.289 byte, có alpha trong suốt). Logo gốc của repo giữ nguyên.
+- AI dùng công cụ chỉnh ảnh để tăng kích thước/căn logo và tách nền, sau đó chuẩn hóa kích thước PNG. Đây là biến thể từ logo hiện có, không phải bản sao pixel nguyên trạng của nguồn 480 x 481.
+- Bản nền trắng bị Meta từ chối với thông báo Hình ảnh có nền trắng. Đã chuyển sang bản trong suốt; khung crop bao toàn bộ ảnh, không cắt chữ/viền. UI Meta hiện Replace app icon, đúng tên file và Đã lưu thay đổi; banner thiếu App icon không còn.
+- Ứng dụng vẫn Chưa đăng. Trang Đăng có nút Đăng bị vô hiệu hóa và yêu cầu Xác minh doanh nghiệp. Mở Bắt đầu xác minh cho thấy cần Kết nối với Meta Business Suite, xác minh trang quản lý tài sản doanh nghiệp để truy cập dữ liệu của người ngoài; màn này chỉ có Tạo tài khoản mới/Hủy. Chưa tạo business account, cung cấp thông tin/giấy tờ, gửi xét duyệt hoặc bật Live.
+- SETUP-ACCOUNTS-PM chưa đóng. Phần Meta phát hành cần Liêm quyết định và hoàn tất quy trình với thông tin thật; không coi tạo app/khóa, logo và URL là đã được duyệt Facebook Login công khai.
+
+
+## Hồ sơ Meta Business Suite Dayora đã tồn tại — 01/12/2026
+
+- Sau lỗi tên, AI đọc thông báo thực tế là Trùng tên: tên cung cấp đang được dùng, không phải kết luận tên sai vì viết hoa. Không tiếp tục đổi tên hoặc tạo thêm hồ sơ.
+- Trong danh sách Business Suite của tài khoản, đã có Dayora với 0 tài sản doanh nghiệp. Trang People hiển thị Liêm Nguyễn (bạn), Quyền truy cập đầy đủ/Mọi thứ. Thời điểm/thao tác tạo thành công trước đó chưa được AI quan sát; chỉ ghi nhận hồ sơ hiện tồn tại.
+- Nạp lại trang Meta Developers rồi mở xác minh: Dayora hiện trong Select a business, trạng thái Unverified. AI chọn radio Dayora để chuẩn bị; chưa bấm Select & verify later hoặc Bắt đầu xác minh doanh nghiệp, chưa xác nhận kết nối app.
+- Cần Liêm phê duyệt kết nối ứng dụng DAYORA với hồ sơ này trước bước tiếp theo. Không cấp thêm quyền thành viên hoặc đọc/ghi tài sản ngoài DAYORA. Chưa xác minh, phát hành app hoặc đóng task.
+
+
+## Ứng dụng DAYORA đã kết nối hồ sơ Dayora — 01/12/2026
+
+- Liêm phê duyệt cụ thể kết nối ứng dụng DAYORA với hồ sơ Dayora và mở xác minh. Sau thao tác, Meta Developers hiển thị liên kết Dayora, trạng thái Chưa xác minh, có nút Gỡ; kết nối được xác nhận qua UI.
+- Trung tâm bảo mật hiển thị Đủ điều kiện xác minh cho trường hợp ứng dụng cần quyền Meta for Developers. Hướng dẫn yêu cầu chứng minh tổ chức tồn tại và quan hệ hợp pháp, cung cấp tên, địa chỉ, điện thoại, email, website và có thể cần giấy tờ nếu không tìm thấy tổ chức.
+- Đã mở xem tới Chọn quốc gia; chưa chọn quốc gia hoặc điền/gửi thông tin xác minh. Quốc gia mặc định của biểu mẫu không được coi là thông tin của DAYORA. Cần Liêm xác nhận DAYORA là đồ án hay có tổ chức/hộ kinh doanh thật làm căn cứ trước khi tiếp tục.
+- Kết nối không đồng nghĩa đã xác minh, nộp hồ sơ, được duyệt Facebook Login hoặc Live. Chưa đổi quyền bảo mật, thêm quản trị viên, gửi giấy tờ, phát hành hoặc đóng SETUP-ACCOUNTS-PM.
+
+
+## DAYORA là đồ án sinh viên; hướng Facebook thử nghiệm — 01/12/2026
+
+- Liêm xác nhận DAYORA chỉ là đồ án sinh viên, chưa có doanh nghiệp/hộ kinh doanh đăng ký thật. Đã thoát luồng xác minh doanh nghiệp ở bước chọn quốc gia; chưa nhập hoặc gửi thông tin/giấy tờ. Liên kết app với hồ sơ Dayora giữ nguyên, trạng thái Chưa đăng/Chưa xác minh.
+- Trang Vai trò của ứng dụng xác nhận Dayora quản lý app, hiện có Liêm với vai trò Quản trị viên. Chưa thêm hoặc mời thành viên khác.
+- Hướng đề xuất cho P6: phát triển/kiểm thử Facebook Login bằng người có vai trò app (admin/developer/tester), theo tài liệu Meta Managing Development Cycles. Sau khi code OAuth sẵn sàng, nhóm thống nhất danh sách người thử, xin xác nhận quyền riêng và chạy luồng thật; không mặc nhiên coi khách truy cập bất kỳ đăng nhập được. Nguồn: https://developers.facebook.com/docs/apps/managing-development-cycle.
+- Đối chiếu task SETUP-ACCOUNTS-PM: tiêu chí Xong khi là bảng owner/nơi lưu, tài khoản/provider/key đã tạo, Kiệt/Hoàn/Phúc nhận đủ thông tin, không lộ khóa; phần mô tả Facebook có nhu cầu Live và bắt đầu duyệt. Phần thiết lập/bàn giao đã có bằng chứng, nhưng Live hiện chưa đạt. Cần nhóm/reviewer chốt cách nghiệm thu hoặc ghi rõ hạng mục chờ; AI chưa tự đổi yêu cầu, tuyên bố task Done hay đóng issue.
+- Kết quả web/API/URL chính sách đã kiểm tra ở các mục trước vẫn giữ. Chưa có kết quả chạy OAuth DAYORA, không gộp việc lập trình P6 vào tiêu chí tạo tài khoản.

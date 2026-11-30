@@ -5982,3 +5982,562 @@ Kiệt cung cấp tình trạng truy cập/quyền/API. AI kiểm tra lại PR, 
 - API Render health HTTP 200, JSON status ok/service dayora-api; web tool không fetch được URL này, sau đó kiểm bằng HTTP client thành công. Không gọi endpoint có tác dụng ghi.
 - Nguồn: https://vercel.com/docs/frameworks/frontend/vite; https://vercel.com/docs/rewrites; https://vercel.com/docs/project-configuration/vercel-json.
 - git diff --check, rà phần thêm không chứa mẫu bí mật, chỉ stage file của task trước commit. Kết quả commit/push/PR báo sau khi lệnh thực hiện; tại thời điểm ghi chưa có frontend deployment hoặc quyết định đóng task.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-039
+
+* Thời gian ghi: 2026-12-01T00:13:18+07:00
+* Thời gian thực hiện: Lượt thiết lập Vercel ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-038; SETUP-ACCOUNTS-PM; PR 740
+
+### Công cụ
+
+Codex, trình duyệt Vercel/GitHub, GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Kết nối repo nhóm với Vercel miễn phí và chuẩn bị triển khai frontend.
+
+### Prompt
+
+Tóm lược: Liêm hỏi chọn tiếp trên Vercel và đồng ý cài GitHub App cho đúng repo ecommerce-dayora-project sau khi được thông báo phạm vi quyền.
+
+### Kết quả đề xuất
+
+Hoàn tất onboarding Personal Projects, Web App, Hobby và workspace DAYORA (dayora4). Xác nhận tài khoản GitHub liemnguyen-work; chọn Only select repositories với duy nhất ecommerce-dayora-project. Sau xác nhận của Liêm, bấm Install; cửa sổ GitHub đóng và Vercel hiện repo trong danh sách import. Chưa tạo project hoặc deployment. Màn hình import đọc main, tự nhận Services; AI chọn Vite để chuẩn bị frontend, backend tiếp tục ở Render. PR 740 vẫn OPEN, draft, REVIEW_REQUIRED; CI check và contract-check SUCCESS. Commit e65dcd5ff17f2449622a68974c53be6ae5b7daa9 đã có trên setup/vercel-frontend. Thử nhập URL nhánh này trong ô Git Repository URL bị báo không truy cập được repo; chưa deploy main thiếu cấu hình.
+
+### Phản biện
+
+Không chọn All repositories, không mua Pro/trial. Quyền GitHub App có đọc actions/metadata và đọc/ghi quản trị repo, checks, code, trạng thái commit, deployments, issues, pull requests, hooks và workflows theo màn hình đã xác nhận. CI xanh không thay review hoặc chứng minh deployment hoạt động. Chưa có domain frontend, chưa sửa URL Supabase/Meta, chưa chạy OAuth/SePay. Lỗi nhập nhánh không chứng minh repo mất quyền vì repo vẫn hiện qua kết nối vừa cài.
+
+### Quyết định của nhóm
+
+Liêm xác nhận cài Vercel cho đúng repo tại thời điểm cấp quyền. Chưa có xác nhận review/merge PR 740 hoặc đóng task; giữ main nguyên trạng. Tiếp tục deploy sau khi cấu hình được review và merge hoặc có cách preview được xác minh.
+
+### Người kiểm tra
+
+AI kiểm tra UI và GitHub CLI. Liêm duyệt bước cấp quyền; reviewer chưa duyệt PR trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Vercel hiện repo nhóm sau Install; workspace DAYORA Hobby, chưa có deployment được xác minh.
+- PR https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/740: OPEN, draft, REVIEW_REQUIRED; check và contract-check SUCCESS qua gh.
+- Không ghi khóa, mật khẩu, email riêng hoặc query xác thực. Không merge hoặc đóng issue.
+- Cập nhật VERCEL-DEPLOY.md; log chỉ nối thêm và giữ nguyên byte nội dung cũ. Kiểm tra diff sau khi ghi.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-040
+
+* Thời gian ghi: 2026-12-01T00:23:42+07:00
+* Thời gian thực hiện: Lượt deploy ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-039; SETUP-ACCOUNTS-PM; PR 740
+
+### Công cụ
+
+Codex, trình duyệt Vercel/DAYORA, GitHub CLI và HTTP GET công khai qua Node.
+
+### Mục đích
+
+Deploy frontend sau khi Liêm báo merge PR và xác minh domain, API proxy, hai URL chính sách.
+
+### Prompt
+
+Tóm lược: Liêm báo đã merge và sau đó báo hoàn tất xác minh email Vercel, yêu cầu tiếp tục công việc.
+
+### Kết quả đề xuất
+
+gh xác nhận PR 740 MERGED, commit eda4d7ace2c5fdc79ea9363781da7426b068c7ec, main có vercel.json. Import repo gốc, chọn Vite/Hobby; bấm Deploy. Vercel yêu cầu mã email, AI gửi mã rồi bàn giao Liêm tự xác minh. Sau khi Liêm báo xong, dashboard hiển thị Deployed to Production/Ready tại ecommerce-dayora-project.vercel.app, nguồn đúng main và commit trên. Cập nhật RUNBOOK, ACCOUNTS-HANDOFF và VERCEL-DEPLOY với URL/thực trạng. Giữ lại mục log cũ, nối mục 040.
+
+### Phản biện
+
+Build/deploy không chứng minh tất cả nghiệp vụ đạt. Không tạo thêm backend Vercel, không đổi Render/DB, không gửi đơn hàng hoặc thanh toán. Chưa chỉnh Supabase Site URL/redirect, URL Meta, phát hành Facebook hay đóng issue. Không đưa mã email, khóa hoặc dữ liệu khách hàng vào log. Mục 039 về chưa merge/deploy là trạng thái trước, được mục này bổ sung.
+
+### Quyết định của nhóm
+
+Liêm báo tự merge PR; AI không merge thay. Liêm tự hoàn tất xác minh email trước khi AI tiếp tục. Triển khai trong phạm vi web demo Hobby đã yêu cầu; chưa có quyết định đóng SETUP-ACCOUNTS-PM hoặc công nhận OAuth/SePay chạy thành công.
+
+### Người kiểm tra
+
+AI quan sát dashboard, kiểm URL công khai không đăng nhập bằng HTTP GET và giao diện browser. Liêm xác minh email. Chưa có reviewer nghiệm thu các luồng chức năng trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Trang chủ, /san-pham, /privacy-policy/, /data-deletion/: HTTP 200 HTML, không bị chuyển tới đăng nhập Vercel; policy có đúng tiêu đề tiếng Việt.
+- /api/health: HTTP 200 JSON status ok/service dayora-api. Asset JS/CSS: HTTP 200 đúng content-type.
+- Browser catalog tải 26 sản phẩm, mở chi tiết một sản phẩm có giá/biến thể/tồn. Trang quyền riêng tư hiển thị CSS/nội dung/link đúng; chưa chạy toàn bộ QA hoặc kiểm responsive theo kích thước cố định.
+- Dashboard project: https://vercel.com/dayora4/ecommerce-dayora-project; public web: https://ecommerce-dayora-project.vercel.app.
+- Log giữ nguyên byte tiền tố; kiểm tra git diff --check sau ghi. Chưa commit/push tài liệu mới trong lượt này.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-041
+
+* Thời gian ghi: 2026-12-01T00:27:45+07:00
+* Thời gian thực hiện: Lượt cấu hình URL ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-040; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Supabase/Meta, đọc kích thước PNG bằng System.Drawing; model chưa xác minh.
+
+### Mục đích
+
+Hoàn thiện URL triển khai trong cấu hình tài khoản sau khi web đã được xác minh công khai.
+
+### Prompt
+
+Liêm trả lời đồng ý trước đề nghị đổi Site URL và thêm Redirect URL Supabase thành domain web chính thức, giữ localhost hiện có.
+
+### Kết quả đề xuất
+
+Lưu Site URL Supabase thành https://ecommerce-dayora-project.vercel.app; UI báo Successfully updated site URL. Thêm đúng URL gốc này, UI báo Successfully added 1 URL và Total URLs 2 cùng localhost giữ nguyên. Meta app DAYORA đã lưu URL quyền riêng tư và hướng dẫn xóa dữ liệu dưới domain này, chọn Mua sắm; UI Đã lưu thay đổi, banner chỉ còn thiếu App icon 1024x1024. Kiểm tra logo PNG trong repo là 480x481, bản nhỏ 128x128; chưa biến đổi ảnh/upload. Nối trạng thái thực tế vào RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY và log.
+
+### Phản biện
+
+Không thêm wildcard hoặc /login/callback khi chưa đối chiếu tích hợp P6. Không thay callback provider Supabase, không mở rộng scope/quyền hoặc đọc App Secret. Phiên Supabase là TuanKiet-coder1; không ghi là tự xác minh phiên Liêm. Meta còn Chưa đăng; URL và hạng mục đủ không chứng minh đủ mọi bước review, OAuth hoặc yêu cầu phát hành. Không bịa thông tin doanh nghiệp/DPO hoặc dùng URL hướng dẫn làm endpoint callback xóa. Thông báo Không thể tải lên thoáng xuất hiện ở ô icon khi save, sau đó UI lưu thành công URL/hạng mục; chưa có upload nào được thực hiện.
+
+### Quyết định của nhóm
+
+Liêm phê duyệt cụ thể Site URL/redirect tại thời điểm lưu. URL chính sách/hạng mục cập nhật trong phạm vi chuẩn bị tài khoản Meta đã giao; chưa có quyết định nộp review, chuyển Live, upload logo, đổi quyền hoặc đóng task.
+
+### Người kiểm tra
+
+AI xác minh UI thông báo thành công, giá trị Site URL/allowlist và Meta URL/hạng mục. Liêm xác nhận thay đổi Supabase; chưa có nghiệm thu OAuth từ nhóm trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Supabase DAYORA URL Configuration: Site URL production; allowlist đúng 2 địa chỉ, giữ localhost.
+- Meta app 2338507426729763: URL chính sách/hướng dẫn xóa và Mua sắm đã lưu; thông tin cơ bản còn thiếu icon 1024x1024, trạng thái Chưa đăng.
+- Logo hiện có kiểm tra kích thước, chỉ đọc; không sửa hoặc gửi file. Không đọc khóa/mật khẩu hay ghi thông tin riêng vào repo.
+- Log chỉ nối thêm, giữ nguyên byte tiền tố; kiểm tra git diff --check sau ghi. Chưa commit/push phần ghi nhận mới hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-042
+
+* Thời gian ghi: 2026-12-01T00:36:40+07:00
+* Thời gian thực hiện: Lượt chuẩn bị/upload app icon ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-041; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, image_gen tích hợp (hai lượt chỉnh ảnh), System.Drawing chuẩn hóa kích thước/kiểm alpha, trình duyệt Meta và Git.
+
+### Mục đích
+
+Chuẩn bị biểu tượng ứng dụng đủ kích thước, tải lên Meta theo phê duyệt của Liêm và kiểm yêu cầu phát hành còn lại.
+
+### Prompt
+
+Liêm đồng ý dùng logo DAYORA hiện có, căn thành ảnh vuông và tải lên Meta. Prompt chỉnh ảnh tóm lược: giữ huy hiệu/chữ DAYORA và D, căn giữa trên canvas vuông 1024x1024, không cắt viền. Sau lỗi Meta, prompt thứ hai yêu cầu chỉ bỏ nền trắng bên ngoài huy hiệu thành alpha trong suốt, giữ nội dung bên trong.
+
+### Kết quả đề xuất
+
+Đọc logo nguồn 480x481, dùng image_gen tạo biến thể tăng kích thước và chuẩn hóa PNG 1024x1024 bằng System.Drawing; nguồn gốc giữ nguyên. Upload bằng file chooser Meta; chỉnh khung crop toàn ảnh. Meta từ chối bản nền trắng. Dùng image_gen tách nền, tạo bản cuối meta-app-icon-1024-transparent.png, chuẩn hóa 1024x1024, 1.950.289 byte, alpha góc 0. Upload/crop toàn ảnh/lưu lại thành công. Meta hiện tên file/Replace app icon và toast Đã lưu thay đổi, banner thiếu biểu tượng biến mất. Xem trang Đăng: còn Xác minh doanh nghiệp, nút Đăng vô hiệu hóa. Mở xem bước xác minh yêu cầu kết nối Meta Business Suite; chưa tạo tài khoản mới hoặc gửi hồ sơ. Nối kết quả vào ba tài liệu bàn giao/hướng dẫn và mục log này.
+
+### Phản biện
+
+Khung crop mặc định cắt mất viền/chữ; đã mở rộng tới toàn bộ ảnh, xác minh crop box bằng chiều rộng/cao bằng ảnh và offset 0. Bản nền trắng không được chấp nhận, nên không ghi upload lần đầu thành công. Chỉnh ảnh tạo biến thể có thể khác chi tiết với nguồn, không tuyên bố giữ nguyên từng pixel. Bản nguồn và các phiên bản chuẩn bị không bị ghi đè. Không coi thông tin cơ bản đủ là đã Live, xét duyệt OAuth hoặc hoàn tất task. Không tạo thông tin doanh nghiệp/DPO hay tải giấy tờ thay Liêm. Không đọc/xuất App Secret.
+
+### Quyết định của nhóm
+
+Liêm phê duyệt cụ thể việc chuẩn bị/upload logo. Chưa có quyết định tạo Meta Business Suite, chấp nhận điều khoản tài khoản mới, gửi giấy tờ/xét duyệt, phát hành app hoặc đóng SETUP-ACCOUNTS-PM.
+
+### Người kiểm tra
+
+AI kiểm kích thước, dung lượng, alpha, ảnh hiển thị, crop, trạng thái lưu Meta và màn yêu cầu phát hành. Liêm duyệt mục đích upload; chưa có reviewer duyệt biến thể ảnh hoặc nghiệm thu OAuth trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- File cuối apps/web/public/brand/meta-app-icon-1024-transparent.png: 1024x1024, PNG có alpha, dưới 5 MB; xem ảnh trước upload.
+- Meta DAYORA: Replace app icon và tên bản trong suốt; toast Đã lưu thay đổi. Thông tin cơ bản không còn banner thiếu icon, trạng thái Chưa đăng.
+- Meta go_live: nút Đăng vô hiệu hóa; xác minh dẫn tới Kết nối với Meta Business Suite/Tạo tài khoản mới. Chưa bấm tạo.
+- Log chỉ nối thêm, giữ byte tiền tố. Kiểm tra git diff --check sau khi ghi. Chưa commit/push tài liệu mới hoặc đóng issue trong lượt này.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-043
+
+* Thời gian ghi: 2026-12-01T00:39:41+07:00
+* Thời gian thực hiện: Lượt xem biểu mẫu Meta Business Suite ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-042; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex và trình duyệt Meta.
+
+### Mục đích
+
+Tiếp tục bước Meta Business Suite, xác định thông tin phải do Liêm cung cấp và thao tác tạo hồ sơ còn chờ.
+
+### Prompt
+
+Tóm lược: Liêm hỏi bước tiếp theo sau khi logo và cấu hình cơ bản đã lưu.
+
+### Kết quả đề xuất
+
+Mở Tạo tài khoản mới trong hộp xác minh, tới biểu mẫu Tạo trang quản lý tài sản doanh nghiệp. Các trường gồm Tên hồ sơ doanh nghiệp, Tên, Họ, Email doanh nghiệp; nút Tạo hồ sơ đang vô hiệu hóa vì chưa nhập. Meta thông báo thông tin liên hệ hiển thị với người được thêm vào hồ sơ, và tạo hồ sơ đồng ý chính sách quyền riêng tư. Chưa điền thông tin hoặc tạo hồ sơ. Chuẩn bị bàn giao Liêm tự nhập họ tên thật, tên công khai DAYORA và email đứng tên đã chốt, đọc điều kiện rồi tự quyết định tạo.
+
+### Phản biện
+
+Không suy họ tên pháp lý từ tài khoản GitHub hoặc bịa thông tin doanh nghiệp. Tạo hồ sơ Business Suite không đồng nghĩa đã xác minh doanh nghiệp, được Meta duyệt Facebook Login hoặc hoàn tất SETUP-ACCOUNTS-PM. Không yêu cầu gửi giấy tờ hay mật khẩu qua chat.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tiếp tục. Chưa có quyết định chấp nhận điều kiện/tạo hồ sơ; bước nhập thông tin và xác nhận tạo được bàn giao để Liêm thực hiện.
+
+### Người kiểm tra
+
+AI đọc biểu mẫu thực tế; Liêm chưa nhập/xác nhận trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Biểu mẫu Meta DAYORA có đúng bốn trường và nút Tạo hồ sơ chưa khả dụng; chưa truyền thông tin cá nhân mới.
+- Chỉ nối mục log mới, giữ nguyên byte tiền tố; chưa commit/push hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-044
+
+* Thời gian ghi: 2026-12-01T00:45:49+07:00
+* Thời gian thực hiện: Lượt kiểm tra tên trùng ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-043; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, tìm tài liệu web và trình duyệt Meta Developers/Business Suite.
+
+### Mục đích
+
+Xác định đúng lỗi tên hồ sơ và dùng hồ sơ đã có, tránh tạo trùng.
+
+### Prompt
+
+Tóm lược: Liêm báo tên doanh nghiệp không hợp lệ, nói tên đã được cung cấp và yêu cầu xem thông báo đang hiện ở khung bên cạnh.
+
+### Kết quả đề xuất
+
+Trong lúc Liêm thao tác thủ công, AI đã gợi ý thử cách viết Dayora, chưa khẳng định nguyên nhân. Khi Liêm yêu cầu xem UI, AI đọc đúng lỗi Trùng tên: tên đã được dùng. Mở Business Suite, selector đã có Dayora, 0 tài sản; trang People ghi Liêm Nguyễn (bạn) với Quyền truy cập đầy đủ/Mọi thứ. Chỉ xem thông tin quản lý liên quan, không mở nội dung/tin nhắn tài sản khác. Nạp lại Meta Developers làm mới danh sách hồ sơ: Dayora xuất hiện, Unverified. Chọn radio để chuẩn bị; chưa bấm nút kết nối/xác minh. Nối thông tin vào RUNBOOK, ACCOUNTS-HANDOFF và log này.
+
+### Phản biện
+
+Đính chính hướng kiểm tra trước: không có bằng chứng lỗi do viết hoa. Đổi cách viết không phải kết quả sửa đã xác minh. Hồ sơ thực tế đã tồn tại nên không cần đặt tên khác hoặc tạo thêm. Không biết chính xác lần nào người dùng tạo thành công; không nhận là AI tạo. Unverified không đồng nghĩa bị từ chối xác minh hoặc đã được duyệt. Không dùng hồ sơ/tài sản khác để vượt lỗi.
+
+### Quyết định của nhóm
+
+Liêm cho AI xem thông báo và tiếp tục kiểm tra. Chưa có phê duyệt cụ thể kết nối ứng dụng vào hồ sơ, cung cấp giấy tờ, xác minh hoặc phát hành; giữ bước xác nhận trước khi liên kết hệ thống quản lý.
+
+### Người kiểm tra
+
+AI quan sát lỗi, danh sách hồ sơ, quyền Liêm và lựa chọn Unverified. Liêm chưa duyệt kết nối trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Meta Developers: lỗi Trùng tên có nguyên văn tên đang được dùng; sau reload có lựa chọn Dayora.
+- Business Suite: Dayora, 0 tài sản; Liêm có Full Control theo People. Không đưa email riêng hoặc định danh hồ sơ vào repo.
+- Radio Dayora đã chọn; hai nút Select & verify later/Bắt đầu xác minh doanh nghiệp khả dụng nhưng chưa bấm. Chưa tự tạo hoặc chuyển tài sản.
+- Log chỉ nối thêm và giữ nguyên byte tiền tố; git diff --check sau ghi. Chưa commit/push hay đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-045
+
+* Thời gian ghi: 2026-12-01T00:47:49+07:00
+* Thời gian thực hiện: Lượt kết nối Meta ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-044; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Meta Developers/Business Suite và Git.
+
+### Mục đích
+
+Kết nối đúng ứng dụng với hồ sơ đã có theo phê duyệt Liêm, xác định yêu cầu xác minh thật trước khi cung cấp thông tin.
+
+### Prompt
+
+Liêm đồng ý với yêu cầu kết nối ứng dụng DAYORA với hồ sơ Dayora đã tìm thấy và mở bước xác minh tiếp theo.
+
+### Kết quả đề xuất
+
+AI bấm Bắt đầu xác minh doanh nghiệp khi radio Dayora đã chọn. Meta Developers sau chuyển trang hiển thị Dayora, Chưa xác minh và nút Gỡ: kết nối đã có. Tab Trung tâm bảo mật mở, trạng thái Đủ điều kiện xác minh. Mở hướng dẫn và bước Chọn quốc gia; chưa chọn giá trị hoặc bấm tiếp từ bước quốc gia. Hướng dẫn cần chứng minh tổ chức tồn tại/quan hệ hợp pháp, tên, địa chỉ, điện thoại, email, website và có thể giấy tờ. Cập nhật RUNBOOK, ACCOUNTS-HANDOFF và log theo trạng thái này.
+
+### Phản biện
+
+Đủ điều kiện chỉ cho phép bắt đầu, không chứng minh đã xác minh hoặc xét duyệt. Quốc gia mặc định Hoa Kỳ của form không phải dữ liệu do người dùng cung cấp, chưa lưu. Chưa có căn cứ DAYORA có tổ chức đăng ký thực tế; cần hỏi Liêm trước khi chọn cách tiếp tục. Không bịa tên pháp lý/địa chỉ/giấy tờ hoặc coi thông tin đồ án là đăng ký doanh nghiệp. Không đổi passkey/2FA, thêm quản trị viên, gửi giấy tờ hoặc phát hành app.
+
+### Quyết định của nhóm
+
+Liêm duyệt cụ thể việc kết nối và mở bước xác minh. Phê duyệt này không bao gồm truyền dữ liệu cá nhân/giấy tờ, khai thông tin tổ chức chưa được cung cấp hoặc nộp xét duyệt. Chờ thông tin thực tế của Liêm để xác định bước tiếp.
+
+### Người kiểm tra
+
+AI quan sát liên kết hồ sơ trên Meta Developers và yêu cầu xác minh trong Business Suite. Liêm phê duyệt kết nối; chưa có kết quả xác minh hoặc nghiệm thu Facebook Login.
+
+### Kiểm tra và minh chứng
+
+- Meta Developers DAYORA có Dayora/Chưa xác minh/nút Gỡ sau kết nối. Trung tâm bảo mật Dayora: Đủ điều kiện xác minh.
+- Biểu mẫu hiện ở Chọn quốc gia, chưa nhập hoặc gửi thông tin xác minh; không đọc hoặc ghi khóa.
+- Log chỉ nối thêm, giữ nguyên byte tiền tố; git diff --check sau ghi. Chưa commit/push phần cập nhật hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-046
+
+* Thời gian ghi: 2026-12-01T00:50:28+07:00
+* Thời gian thực hiện: Lượt xác nhận đồ án sinh viên ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-045; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, tài liệu Meta chính thức, GitHub CLI đọc tiêu chí task và trình duyệt Meta.
+
+### Mục đích
+
+Xác định cách xử lý bước xác minh khi DAYORA chưa có tổ chức đăng ký và giữ đúng phạm vi nghiệm thu task tài khoản.
+
+### Prompt
+
+Liêm xác nhận DAYORA chỉ là đồ án sinh viên, chưa có doanh nghiệp hoặc hộ kinh doanh đăng ký thật.
+
+### Kết quả đề xuất
+
+Đọc lại tiêu chí gốc qua GitHub CLI. Xong khi yêu cầu tài khoản/provider/key, bảng bàn giao, ba người nhận và không lộ khóa; bối cảnh có Facebook Live. Kiểm tài liệu Meta Managing Development Cycles: người có vai trò app có thể dùng app trong development. Thoát luồng xác minh ở chọn quốc gia bằng Có, thoát, không điền/gửi dữ liệu. Mở Vai trò: app do Dayora quản lý và Liêm là Quản trị viên; chưa thêm người. Đề xuất thử nghiệm có giới hạn bằng app roles khi code P6 sẵn sàng, ghi rõ Live chưa đạt và chờ nhóm/reviewer chốt nghiệm thu. Nối ghi chú vào RUNBOOK, ACCOUNTS-HANDOFF và log này.
+
+### Phản biện
+
+Không biến xác nhận đồ án thành dữ liệu pháp lý của doanh nghiệp. Chưa khẳng định mọi hướng xác minh cá nhân đều không thể; chỉ dừng luồng hiện tại đang yêu cầu chứng minh tổ chức mà nhóm chưa có căn cứ. Tài liệu Meta có phần UI/thuật ngữ cũ, nên dùng nguyên tắc giới hạn vai trò kết hợp UI thật; không suy từ FAQ/API lịch sử rằng DAYORA hiện được phép Live. Không coi cấu hình provider/roles là kết quả OAuth chạy thành công. Không tự hạ tiêu chí nhiệm vụ hoặc ép hoàn thành toàn bộ P6 để chốt tạo tài khoản.
+
+### Quyết định của nhóm
+
+Liêm xác nhận tình trạng pháp lý của đồ án. Chưa có quyết định chung thay yêu cầu Live bằng demo giới hạn, chấp nhận ngoại lệ, thêm testers hoặc đóng task. Tạm giữ app Chưa đăng và không gửi hồ sơ xác minh chưa có căn cứ.
+
+### Người kiểm tra
+
+Liêm cung cấp tình trạng thực tế; AI đối chiếu tiêu chí, tài liệu chính thức và vai trò app. Chờ reviewer/nhóm chốt cách nghiệm thu phần Facebook Live.
+
+### Kiểm tra và minh chứng
+
+- Nguồn: https://developers.facebook.com/docs/apps/managing-development-cycle; trang Vai trò DAYORA hiển thị Quản trị viên Liêm và hồ sơ Dayora quản lý.
+- Luồng quốc gia đã đóng; chưa gửi thông tin/giấy tờ và chưa thêm quyền. Task vẫn OPEN theo GitHub CLI.
+- Log nối thêm, giữ nguyên byte tiền tố; kiểm tra git diff --check sau ghi. Chưa commit/push hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-047
+
+* Thời gian ghi: 2026-12-01T01:02:28+07:00
+* Thời gian thực hiện: Lượt đối chiếu URL sau phản hồi Ngọc ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-046; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Supabase/Meta, đọc và cập nhật Markdown, Git.
+
+### Mục đích
+
+Đáp ứng đề nghị Ngọc đối chiếu URL thật và cập nhật RUNBOOK trước nghiệm thu, ghi đúng điều kiện chờ Minh.
+
+### Prompt
+
+Tóm lược: Liêm chuyển phản hồi Ngọc ghi nhận tài khoản/kho khóa/bàn giao/web/chính sách, yêu cầu xác nhận Site URL và redirect Vercel trong Supabase, hai URL Meta và cập nhật RUNBOOK; Facebook demo Tester ở P6 cần Minh chốt, OAuth hiện chưa kiểm thử, nếu chấm cần người ngoài đăng nhập phải hỏi thầy trước khi đóng.
+
+### Kết quả đề xuất
+
+Tải lại Supabase URL Configuration: Site URL production chính xác, Redirect URLs Total 2 gồm localhost và URL gốc Vercel, Save changes vô hiệu hóa. Mở lại Meta Basic: đúng hai URL quyền riêng tư/hướng dẫn xóa đã lưu, logo và Mua sắm còn hiện, Chưa đăng. Không đổi cấu hình ngoài. Thêm bảng URL dễ tra ở đầu mục tài khoản RUNBOOK, cập nhật các dòng hiện hành Facebook/Supabase/Gemini/Vercel/SePay và checkbox đã có bằng chứng; tách nhận Gemini key khỏi cấu hình P6. Ghi phạm vi allowlist chỉ hai URL gốc, callback frontend P6 chưa thêm/chưa kiểm thử. Cập nhật tóm tắt ACCOUNTS-HANDOFF và VERCEL-DEPLOY; không xóa ghi chú lịch sử hoặc sửa log cũ.
+
+### Phản biện
+
+Không suy từ URL gốc đúng rằng /login/callback hoặc mọi route OAuth đã đủ. Khi P6 tích hợp phải chốt route thật và thêm allowlist qua bước được duyệt. Ngọc mới ghi nhận và đề xuất có điều kiện, chưa nghiệm thu cuối; Minh chưa phản hồi, chưa tự coi demo nội bộ được duyệt. Không bắt hoàn thành toàn bộ lập trình P6 để chứng minh tạo tài khoản nhưng không ghi Facebook Live đạt. Không sửa nội dung VNPay lịch sử ngoài phạm vi; đánh dấu các ghi chú từng ngày là lịch sử để tránh nhầm hiện trạng.
+
+### Quyết định của nhóm
+
+Nguồn phản hồi Ngọc do Liêm cung cấp. Giữ task chưa đóng; chờ Minh xác nhận phạm vi demo Tester, hoặc hỏi thầy nếu yêu cầu người ngoài tự đăng nhập. Chưa gửi tin nhắn/comment thay Liêm, thêm vai trò, chuyển Live hoặc nghiệm thu OAuth.
+
+### Người kiểm tra
+
+AI kiểm tra UI đã tải lại và cập nhật tài liệu theo phản hồi. Ngọc xác nhận đã xem web/chính sách, chờ đối chiếu URL; chưa có quyết định nghiệm thu cuối của Ngọc/Minh trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Supabase Site URL https://ecommerce-dayora-project.vercel.app; allowlist http://localhost:5173 và https://ecommerce-dayora-project.vercel.app, đúng Total URLs 2.
+- Meta Privacy Policy https://ecommerce-dayora-project.vercel.app/privacy-policy/; Data Deletion Instructions https://ecommerce-dayora-project.vercel.app/data-deletion/, đã đọc lại từ biểu mẫu.
+- Không nhập/lấy khóa, đổi quyền hoặc gửi thông tin xác minh. Log giữ nguyên byte tiền tố; kiểm tra git diff --check sau ghi. Chưa commit/push hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-048
+
+* Thời gian ghi: 2026-12-01T01:04:42+07:00
+* Thời gian thực hiện: Lượt chuẩn bị commit/PR bàn giao ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-047; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI và kiểm tra tệp cục bộ.
+
+### Mục đích
+
+Đưa kết quả cấu hình đã xác minh thành PR cụ thể để Ngọc review trước khi chốt phạm vi nghiệm thu với Minh.
+
+### Prompt
+
+Tóm lược: Liêm hỏi bước tiếp theo sau khi Ngọc yêu cầu đối chiếu URL và cập nhật RUNBOOK; phiên làm việc đã có yêu cầu commit/push phần công việc được chuẩn bị đầy đủ.
+
+### Kết quả đề xuất
+
+Fetch origin, xác minh main hiện chứa merge PR 740 tại eda4d7a. So sánh năm đường dẫn liên quan giữa HEAD cũ và origin/main không có thay đổi upstream, rồi tạo nhánh docs/accounts-handoff-urls từ origin/main và giữ nguyên các sửa đổi tài liệu. Chuẩn bị commit RUNBOOK, ACCOUNTS-HANDOFF, VERCEL-DEPLOY, log Liêm và PNG logo trong suốt. Bản thử nền trắng không đưa vào commit. Chuẩn bị PR mô tả URL đã lưu, Facebook chưa Live/OAuth chưa kiểm thử, callback frontend P6 chưa bổ sung và điều kiện Ngọc/Minh xác nhận; không tự merge hoặc đóng task. Kết quả commit/push/URL PR sẽ báo sau khi lệnh thực hiện.
+
+### Phản biện
+
+PR cung cấp minh chứng thiết lập, không phải xác nhận reviewer đã duyệt phạm vi demo nội bộ. Không sửa AI log cũ, tài liệu thành viên khác, .obsidian hoặc .env. Không đổi code nghiệp vụ hoặc quyền dịch vụ. Không đưa bản nền trắng bị Meta từ chối vào bản chọn cuối. Không công bố khóa/định danh riêng hoặc viết Closes sang repo giao bài.
+
+### Quyết định của nhóm
+
+Tiếp tục phần đưa kết quả lên nhánh review trong phạm vi công việc đã giao. Ngọc mới đề xuất nghiệm thu có điều kiện; Minh chưa xác nhận demo nội bộ. Chưa có quyết định merge hoặc đóng SETUP-ACCOUNTS-PM.
+
+### Người kiểm tra
+
+AI kiểm main/upstream, phạm vi file, định dạng và mẫu bí mật trước commit. Ngọc/Minh chưa review PR mới ở thời điểm ghi.
+
+### Kiểm tra và minh chứng
+
+- origin/main eda4d7a chứa cấu hình Vercel đã merge; các file bàn giao/log không có thay đổi upstream so với nhánh cũ trước switch.
+- Chuẩn bị stage đúng năm file, chạy git diff --check và quét phần thêm trước commit; PNG cuối đã kiểm 1024x1024/alpha/dung lượng ở mục 042.
+- Tại thời điểm ghi chưa tạo commit mới/PR; không ghi SHA/URL chưa tồn tại. Không merge hoặc đóng issue.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-049
+
+* Thời gian ghi: 2026-12-01T02:48:23+07:00
+* Thời gian thực hiện: Lượt kiểm tra và đẩy nhánh bàn giao ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-048; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI, npm lint/build và kiểm tra PNG/đóng gói bằng Node.
+
+### Mục đích
+
+Xác nhận commit bàn giao đã push, ghi kết quả kiểm tra thực tế và chuẩn bị PR để reviewer xem.
+
+### Prompt
+
+Liêm yêu cầu tiếp tục sau thông báo AI đang push và tạo PR tài liệu bàn giao.
+
+### Kết quả đề xuất
+
+Commit dd81a85 đã tạo với đúng năm file task và push thành công lên origin/docs/accounts-handoff-urls. GitHub chưa có PR trùng ở lần kiểm tra. Đọc mẫu PR, chạy npm run lint -w web đạt và npm run build -w web đạt; build giữ cảnh báo chunk JS hơn 500 kB như trước. Bản nền trắng thử chưa được commit được chuyển ra thư mục tạm ngoài web; build lại đạt. Kiểm PNG trong dist giống byte nguồn bản trong suốt, không còn bản trắng thử trong dist. Nối mục 049 để ghi kết quả, chuẩn bị commit/push log bổ sung và tạo PR; chưa có URL PR tại thời điểm ghi.
+
+### Phản biện
+
+Không chạy kiểm thử nghiệp vụ API vì thay đổi chỉ gồm tài liệu, log và PNG, không thay code nghiệp vụ. Không coi lint/build là OAuth hoặc Facebook Live đã đạt. Tài liệu trạng thái vẫn chờ Minh chốt demo, chưa có nghiệm thu cuối của Ngọc. Bản thử chỉ chuyển tệp do AI tạo, không xóa ảnh gốc hoặc đụng thay đổi người khác. Không force push hoặc merge main.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tiếp tục đưa kết quả lên review. Phạm vi vẫn là tài khoản/bàn giao đã chuẩn bị; không thay quyết định về phạm vi demo, quyền truy cập hoặc đóng issue.
+
+### Người kiểm tra
+
+AI kiểm phạm vi stage, mẫu bí mật, byte tiền tố log, lint, build và tài nguyên đóng gói. Reviewer chưa duyệt PR mới.
+
+### Kiểm tra và minh chứng
+
+- Commit dd81a85: docs(accounts): record verified deployment URLs and Facebook limits; nhánh origin/docs/accounts-handoff-urls đã nhận.
+- Quét phần thêm không khớp mẫu khóa/chuỗi DB/private recipient; kiểm bảng tài khoản hợp lệ, logo 1024x1024 RGBA dưới 5 MB và log cũ giữ nguyên.
+- npm run lint -w web, npm run build -w web: exit 0. Dist có đúng PNG cuối, không chứa bản logo trắng thử. Không cần kiểm responsive mới vì không đổi giao diện ứng dụng.
+- Mục log chỉ nối thêm; kết quả PR/CI báo sau khi tồn tại. Chưa merge hoặc đóng SETUP-ACCOUNTS-PM.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-050
+
+* Thời gian ghi: 2026-12-01T02:55:06+07:00
+* Thời gian thực hiện: Lượt xử lý Preview PR QA P2 và tiếp tục bàn giao ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-049; PR 741; PR 742; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI/API, trình duyệt Vercel và Preview DAYORA.
+
+### Mục đích
+
+Kiểm tra phản hồi Ngọc về CI xanh nhưng Vercel đỏ trên PR P2, sửa nguyên nhân triển khai trong phạm vi được giao rồi tiếp tục PR bàn giao tài khoản.
+
+### Prompt
+
+Tóm lược: Liêm chuyển Ngọc báo CI 741 đã pass, nhánh P2 chưa có vercel.json của main, yêu cầu kiểm tra log Vercel để xác định cập nhật nhánh/chạy lại Preview trước merge và tiếp tục công việc.
+
+### Kết quả đề xuất
+
+PR tài khoản 742 đã tạo tại https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/742, head 005ed36, đúng năm file, CI/contract-check/Vercel đều SUCCESS khi kiểm tra. PR 741 head cũ 1b0ec4c chỉ đổi một dòng TC-P2-07; CI pass, Vercel deployment 9m2ewhD62LrzfmZSzVAyRwSQjVcV thất bại. Đọc log cho thấy API/web build đã chạy xong, Vercel báo STATIC_BUILD_NO_OUT_DIR vì tìm dist gốc. Fetch đối chiếu nhánh thiếu vercel.json, main có build web/output apps/web/dist. Cập nhật nhánh PR 741 bằng main qua update-branch với expected head SHA cũ, không merge PR vào main. Head mới a6a29ae; xác minh cấu hình trùng blob main, main là tổ tiên, dòng TC-P2-07 nguyên byte và diff PR vẫn chỉ một dòng một file. Vercel tạo deployment 4J3z96AKGWdLL2FpqmdJJCRJH5p5; theo dõi tới CI check pass 1m23s, contract-check pass 13s, Vercel pass/Ready. Mở Preview kiểm tra API health, trang chính sách, catalog. Nối hướng xử lý vào VERCEL-DEPLOY và log Liêm; không sửa log của Ngọc.
+
+### Phản biện
+
+Nguyên nhân là cấu hình output trên nhánh cũ, không kết luận thay đổi Expected của QA gây lỗi build. Không chỉ Redeploy commit thiếu config, đổi output settings chung, bỏ qua check hoặc force push. Update branch không đồng nghĩa đã merge vào main; không tự đóng task hoặc thay kết quả retest thủ công của Ngọc. Chỉ kiểm triển khai/routing, chưa chạy lại TC-P2-07 UI/API hoặc OAuth/thanh toán. Contract check SUCCESS là trạng thái workflow, không khẳng định baseline hợp đồng không có cảnh báo/lỗi được cho phép. Kết quả CI 742 nêu trên thuộc head 005ed36, sau khi push log bổ sung phải đối chiếu head mới.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu kiểm tra và xử lý Preview trước merge rồi tiếp tục. Chưa có yêu cầu merge 741/742 hoặc đóng task. Phạm vi demo Facebook vẫn chờ Minh xác nhận theo đề xuất Ngọc.
+
+### Người kiểm tra
+
+AI đọc log Vercel thật, so sánh Git, kiểm workflow và Preview qua trình duyệt. Ngọc cung cấp cảnh báo và reviewer hiện ghi APPROVED; vẫn cần review head cập nhật theo quy trình nhóm.
+
+### Kiểm tra và minh chứng
+
+- PR 741 head a6a29ae1d2048676b89c4019840fc33834d49fe0; vercel.json giống main, TC-P2-07 nguyên vẹn; diff chỉ docs/testing/TEST-CASES.md một dòng.
+- Các check của head mới pass; Vercel dashboard Ready, nguồn đúng a6a29ae. Preview /api/health trả status ok/service dayora-api, /privacy-policy/ đúng trang, /san-pham có 26 sản phẩm.
+- PR 742 tồn tại, đúng nhánh docs/accounts-handoff-urls và năm file; head 005ed36 đã có CI/Vercel xanh trước phần log mới.
+- Không sửa service secrets, quyền truy cập, production deployment hoặc log người khác. Log chỉ nối thêm, giữ byte tiền tố; git diff --check trước commit phần ghi nhận mới. Chưa merge hoặc đóng issue.
