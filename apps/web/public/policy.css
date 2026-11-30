@@ -1,0 +1,25 @@
+:root { color-scheme: light; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: #23412e; background: #fffdf7; line-height: 1.75; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #a93a30; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #a93a30; outline-offset: 4px; border-radius: 2px; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; padding: .75rem; background: #fffdf7; }
+.skip-link:focus { top: 1rem; }
+header { border-bottom: 1px solid #dde8c9; }
+.nav { max-width: 960px; margin: auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { color: #23412e; font-size: 1.25rem; font-weight: 800; text-decoration: none; letter-spacing: .06em; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+nav a { font-size: .9rem; }
+main { max-width: 800px; margin: auto; padding: 2.5rem 1.5rem 4rem; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.25; margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.25rem; line-height: 1.5; margin: 2rem 0 .75rem; }
+p, li { overflow-wrap: anywhere; }
+li + li { margin-top: .5rem; }
+ol, ul { padding-left: 1.5rem; }
+.notice { background: #eef3e5; border-left: 4px solid #63824d; border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; }
+.contact { background: #f5f2e8; border: 1px solid #dde8c9; border-radius: 16px; padding: 1.25rem; margin-top: 1.5rem; }
+.contact p { margin: .5rem 0; }
+footer { border-top: 1px solid #dde8c9; max-width: 960px; margin: auto; padding: 1.5rem; font-size: .9rem; }
+@media (max-width: 480px) { main { padding-top: 1.75rem; } .nav { align-items: flex-start; flex-direction: column; } nav { gap: .5rem 1rem; } }

@@ -3796,3 +3796,1870 @@ AI đọc file và góp ý; Liêm đã trả lời câu hỏi luyện tập tron
 
 - Commit đã push: `7cc8d6a`.
 - Chưa xác nhận hoàn thành phần reviewer hỏi và checklist kiến thức của issue cha.
+
+---
+
+## P2 — Luồng checkout / LIEM-20261125-CHECKOUT-F52-001
+
+* Thời gian ghi: 2026-11-25T23:46:21+07:00
+* Thời gian thực hiện: 25/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261125-CHECKOUT-F52.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P2-PM-1.1.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị tài liệu mô tả luồng giỏ hàng và checkout cho bước .1 của task P2.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp nội dung giao việc PRJ-P2-PM-1.1 và yêu cầu tiếp tục task này sau khi cập nhật repo.
+
+### Kết quả đề xuất
+
+AI tạo nhánh `prj/p2-pm-1` và soạn `docs/report/CH3-checkout-voucher.md` với năm bước checkout, sơ đồ Mermaid, các đường dẫn mã nguồn và khung dành cho các bước tiếp theo.
+
+### Phản biện
+
+Chờ Liêm tự kiểm tra và bổ sung nhận xét. AI lưu ý D04/D06 trong DECISIONS vẫn là đề xuất; link mã nguồn không chứng minh luồng đã được nghiệm thu.
+
+### Quyết định của nhóm
+
+Chưa có quyết định nhóm mới được xác nhận trong lượt này; D04/D06 đang được tài liệu DECISIONS ghi là đề xuất.
+
+### Người kiểm tra
+
+AI đối chiếu tài liệu và mã hiện có; chờ Liêm và QA Ngọc kiểm tra nội dung và kết quả chạy thực tế.
+
+### Kiểm tra và minh chứng
+
+- Đọc lộ trình P2 của PM, hướng dẫn phase, DECISIONS và mã checkout liên quan.
+- Chưa chạy kiểm thử chức năng, chưa commit hoặc push trong lúc ghi mục này.
+
+---
+
+## P2 — Sửa sơ đồ checkout / LIEM-20261125-CHECKOUT-F52-002
+
+* Thời gian ghi: 2026-11-25T23:49:46+07:00
+* Thời gian thực hiện: 25/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261125-CHECKOUT-F52.
+* Người prompt: Liêm (PM).
+* Loại mục: Đính chính.
+* Liên quan: LIEM-20261125-CHECKOUT-F52-001; PRJ-P2-PM-1.1.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Sửa lỗi hiển thị sơ đồ Mermaid trong báo cáo checkout.
+
+### Prompt
+
+Tóm lược: Liêm gửi ảnh cho thấy VS Code báo lỗi phân tích sơ đồ và hỏi sơ đồ đã ổn chưa.
+
+### Kết quả đề xuất
+
+AI thay dấu chấm phẩy trong nội dung một thông điệp Mermaid bằng từ nối để tránh cú pháp bị tách sai.
+
+### Phản biện
+
+Liêm cung cấp ảnh lỗi hiển thị; việc kiểm tra sự tồn tại của khối Mermaid trước đó chưa chứng minh sơ đồ hiển thị được.
+
+### Quyết định của nhóm
+
+Chưa có quyết định nhóm mới.
+
+### Người kiểm tra
+
+Liêm đã phát hiện lỗi qua ảnh xem trước; chờ kiểm tra lại sơ đồ sau khi sửa.
+
+### Kiểm tra và minh chứng
+
+- Ảnh xem trước báo lỗi phân tích tại dòng 12, ngay sau thông điệp có dấu chấm phẩy.
+- Chưa xác nhận kết quả hiển thị sau khi sửa; chưa commit hoặc push.
+
+---
+
+## P2 — Quy tắc voucher và phí giao / LIEM-20261125-CHECKOUT-F52-003
+
+* Thời gian ghi: 2026-11-25T23:54:01+07:00
+* Thời gian thực hiện: 25/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261125-CHECKOUT-F52.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P2-PM-1.2; LIEM-20261125-CHECKOUT-F52-001.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Bổ sung điều kiện voucher, phí giao và ví dụ tính tiền vào báo cáo P2.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp mô tả bước PRJ-P2-PM-1.2 và yêu cầu tiếp tục task.
+
+### Kết quả đề xuất
+
+AI bổ sung mục 2 của `docs/report/CH3-checkout-voucher.md`: sáu điều kiện, bảng phí ba vùng, miễn phí giao tại TP.HCM và hai ví dụ số. Đối chiếu tên trường thực tế `startsAt`, `endsAt` và cách đếm lượt dùng trong code.
+
+### Phản biện
+
+AI lưu ý D02/D03 vẫn là đề xuất, các ví dụ giả sử voucher đủ điều kiện và không chứng minh dữ liệu thực tế đang áp dụng. Chờ Liêm tự kiểm tra và bổ sung ý kiến.
+
+### Quyết định của nhóm
+
+Chưa có quyết định nhóm mới được xác nhận; chưa tự chuyển trạng thái D02/D03 sang chốt.
+
+### Người kiểm tra
+
+AI đối chiếu task, DECISIONS, mã tính giá và schema; chờ Liêm và QA Ngọc kiểm tra nội dung cùng kết quả chạy thực tế.
+
+### Kiểm tra và minh chứng
+
+- Đối chiếu `apps/api/src/pricing/pricing.ts`, `apps/api/prisma/schema.prisma` và dữ liệu seed; ví dụ tính tay 380.000đ và 550.000đ.
+- Chưa chạy test chức năng hoặc đặt đơn; chưa commit hay push tại thời điểm ghi mục này.
+
+---
+
+## P2 — Bảo vệ giá và tranh tồn / LIEM-20261125-CHECKOUT-F52-004
+
+* Thời gian ghi: 2026-11-25T23:58:10+07:00
+* Thời gian thực hiện: 25/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261125-CHECKOUT-F52.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P2-PM-1.3; LIEM-20261125-CHECKOUT-F52-001.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Phân tích cách kiểm tra giá tại máy chủ, giữ tồn và minh chứng ca tranh tồn cho báo cáo checkout.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp mô tả bước .3, yêu cầu tiếp tục và cho biết đã đóng .1, .2.
+
+### Kết quả đề xuất
+
+AI bổ sung mục 3 trong `docs/report/CH3-checkout-voucher.md`: giải thích giá dự kiến để đối chiếu, tính lại phía server, phản hồi 409, giao dịch và cập nhật giữ tồn có điều kiện; dẫn test cùng giới hạn của test mock.
+
+### Phản biện
+
+AI phân biệt preview cảnh báo với 409 khi tạo đơn; `OUT_OF_STOCK` có thể xảy ra khi điều kiện cập nhật khác không còn khớp, không chỉ do hết tồn. Test tranh tồn dùng mock nên chưa chứng minh chạy đồng thời trên PostgreSQL thật. Chờ Liêm tự kiểm tra và phản biện.
+
+### Quyết định của nhóm
+
+Chưa ghi nhận quyết định nhóm mới. Issue phụ thuộc hiển thị đã đóng trên bảng giao việc, còn issue tương ứng tại repo nhóm hiện mở; cần đối chiếu khi cập nhật trạng thái.
+
+### Người kiểm tra
+
+AI đọc code và chạy test; chờ Liêm và QA kiểm tra báo cáo và minh chứng thực tế.
+
+### Kiểm tra và minh chứng
+
+- Chạy `npm.cmd test -w api -- checkout.service`: 1 file, 11/11 ca đạt; ca tranh tồn dùng Prisma/transaction giả lập.
+- Chưa chạy thử hai giao dịch đồng thời trên PostgreSQL thật; chưa commit hoặc push lúc ghi mục này.
+
+---
+
+## P2 — Chuẩn bị tự đánh giá / LIEM-20261126-P2PM-E43-001
+
+* Thời gian ghi: 2026-11-26T00:02:03+07:00
+* Thời gian thực hiện: 26/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261126-P2PM-E43.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P2-PM-1.4; LIEM-20261125-CHECKOUT-F52-004.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị file câu hỏi để Liêm tự đánh giá kiến thức về checkout và voucher.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp yêu cầu bước .4 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+AI tạo khung `docs/learning/PM-Liem/kiem-tra/PRJ-P2-PM-1.md`, giữ bốn câu hỏi và để trống câu trả lời để Liêm tự viết.
+
+### Phản biện
+
+Chờ Liêm tự kiểm tra và bổ sung nhận xét; việc tạo khung chưa chứng minh đã nắm kiến thức.
+
+### Quyết định của nhóm
+
+Chưa có quyết định nhóm mới được xác nhận.
+
+### Người kiểm tra
+
+AI kiểm tra file chưa tồn tại trước khi tạo; chờ Liêm tự trả lời và reviewer kiểm tra.
+
+### Kiểm tra và minh chứng
+
+- Bước .3 có commit `c0d67fb`; Liêm chưa xác nhận trạng thái đóng sub-issue .3 trong lượt này.
+- Chưa có câu trả lời tự đánh giá; chưa commit hoặc push bước .4.
+
+---
+
+## P3 — Bản nháp luồng thanh toán / LIEM-20261126-P3PAY-D37-001
+
+* Thời gian ghi: 2026-11-26T00:16:54+07:00
+* Thời gian thực hiện: 26/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261126-P3PAY-D37.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P3-PM-1.1.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị bản nháp tài liệu luồng VNPay và phân biệt Return URL với IPN.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp yêu cầu bước .1, sau đó cho biết nhóm đang gặp lỗi VNPay và dự kiến hỏi giảng viên về cổng thanh toán khác.
+
+### Kết quả đề xuất
+
+AI tạo nhánh `prj/p3-pm-1`, soạn `docs/report/CH3-thanh-toan.md` theo mã VNPay hiện có, thêm ghi chú bản nháp chờ nhóm xác nhận phương án thanh toán. Sơ đồ Mermaid đã hiển thị trong VS Code.
+
+### Phản biện
+
+Liêm cho biết tích hợp VNPay đang gặp lỗi; chưa xác định nguyên nhân hoặc cổng thay thế. Tài liệu mô tả code và luồng dự kiến, chưa chứng minh giao dịch Sandbox thực tế thành công.
+
+### Quyết định của nhóm
+
+Chưa có thông tin nhóm hoặc giảng viên quyết định đổi cổng thanh toán.
+
+### Người kiểm tra
+
+AI đối chiếu code và xem trước sơ đồ; chờ Liêm, nhóm và giảng viên xác nhận phương án.
+
+### Kiểm tra và minh chứng
+
+- Kiểm tra mã controller, service, hàm ký và trang kết quả thanh toán; chưa chạy thanh toán Sandbox.
+- Chưa commit hoặc push bản nháp trong lượt này.
+
+---
+
+## P3 — Hoàn tác bản nháp / LIEM-20261126-P3PAY-D37-002
+
+* Thời gian ghi: 2026-11-26T00:18:42+07:00
+* Thời gian thực hiện: 26/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261126-P3PAY-D37.
+* Người prompt: Liêm (PM).
+* Loại mục: Đính chính.
+* Liên quan: LIEM-20261126-P3PAY-D37-001; PRJ-P3-PM-1.1.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Khôi phục phần việc Phase 3 vừa chuẩn bị theo yêu cầu của Liêm.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu phục hồi trạng thái như trước khi làm task Phase 3.
+
+### Kết quả đề xuất
+
+AI xóa bản nháp `docs/report/CH3-thanh-toan.md` chưa commit, quay về nhánh `prj/p2-pm-1` và xóa nhánh cục bộ `prj/p3-pm-1` vừa tạo, không có commit mới.
+
+### Phản biện
+
+Giữ lịch sử AI log theo quy tắc nối thêm; mục trước là ghi nhận hoạt động đã xảy ra, không phải báo cáo rằng task đã hoàn thành.
+
+### Quyết định của nhóm
+
+Chưa có quyết định về việc đổi cổng thanh toán được xác nhận.
+
+### Người kiểm tra
+
+AI thực hiện hoàn tác; chờ Liêm kiểm tra.
+
+### Kiểm tra và minh chứng
+
+- Bản nháp và nhánh Phase 3 chưa được commit hoặc push.
+- Các thay đổi cá nhân và AI log trước đó được giữ lại.
+
+---
+
+## P3 — Kiểm tra hợp đồng trong CI / LIEM-20261126-CONTRACT-J41-001
+
+* Thời gian ghi: 2026-11-26T00:21:55+07:00
+* Thời gian thực hiện: 26/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261126-CONTRACT-J41.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P3-PM-CONTRACT.
+
+### Công cụ
+
+Codex, Node.js và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Thêm công cụ đối chiếu schema và route với hợp đồng, chạy thử và chuẩn bị kiểm tra CI cho pull request.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp nội dung task kiểm schema và route trong CI và yêu cầu thực hiện.
+
+### Kết quả đề xuất
+
+AI tạo nhánh `prj/p3-pm-contract`, sao chép hai script vào `tools/`, đặc tả vào `docs/API-CONTRACT.md`, thêm workflow `.github/workflows/contract-check.yml` cho PR vào main. Bước so sánh tạm thời không chặn khi công cụ trả mã 1 do phát hiện sai lệch; lỗi thực thi khác được chuyển thành lỗi job.
+
+### Phản biện
+
+Không tự sửa đặc tả hoặc kết luận job xanh nghĩa là schema và route không có lỗi. Công cụ sử dụng phân tích cú pháp dựa trên biểu thức chính quy, vì vậy cần review thủ công và không coi kết quả là bằng chứng đầy đủ cho hành vi API.
+
+### Quyết định của nhóm
+
+Chưa ghi nhận quyết định nhóm mới; chế độ không chặn ban đầu theo nội dung task được Liêm cung cấp.
+
+### Người kiểm tra
+
+AI đối chiếu hash ba file với nguồn, kiểm tra cú pháp script và chạy lệnh kiểm hợp đồng tại máy; chờ Liêm và QA review PR.
+
+### Kiểm tra và minh chứng
+
+- Ba file sao chép khớp nội dung gốc; `node --check` đạt cho hai script.
+- Lệnh task chạy trên code nhánh báo 8 lỗi và 11 ghi chú, exit 1 do sai lệch hợp đồng.
+- Chưa xác nhận kết quả chạy GitHub Actions, chưa có PR hoặc commit tại thời điểm ghi mục này.
+
+---
+
+## P3 — Kết quả CI kiểm hợp đồng / LIEM-20261126-CONTRACT-J41-002
+
+* Thời gian ghi: 2026-11-26T00:25:39+07:00
+* Thời gian thực hiện: 26/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261126-CONTRACT-J41.
+* Người prompt: Liêm (PM).
+* Loại mục: Kiểm tra.
+* Liên quan: LIEM-20261126-CONTRACT-J41-001; PRJ-P3-PM-CONTRACT.
+
+### Công cụ
+
+Codex và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Xác minh workflow kiểm hợp đồng và CI chung chạy trên PR của task.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp task, trong đó yêu cầu mở PR thử và kiểm tra log CI.
+
+### Kết quả đề xuất
+
+AI commit `3bd2c33`, push nhánh và mở PR #736 ở repo nhóm. Job contract-check chạy thành công về mặt kỹ thuật, log ghi 8 lỗi và 11 ghi chú; job CI chung đã vượt qua các bước cài đặt, lint, test và build. PR được chuyển sang sẵn sàng review.
+
+### Phản biện
+
+Job contract-check xanh vì đang cho phép lỗi đối chiếu mã 1, không có nghĩa hợp đồng đã khớp. Chưa kiểm tra lại sau khi thành viên xử lý các sai lệch. Chờ Liêm và QA xem xét.
+
+### Quyết định của nhóm
+
+Chưa ghi nhận duyệt hoặc quyết định merge của nhóm trong lượt này.
+
+### Người kiểm tra
+
+AI đọc kết quả GitHub Actions và log; chờ Liêm và QA review.
+
+### Kiểm tra và minh chứng
+
+- PR #736; job contract-check 45664287828 và CI chung 45664287259 đều báo thành công.
+- Chưa merge PR; AI log này chưa commit hoặc push.
+
+---
+
+## P3 — Đồng bộ tài liệu lõi SePay / LIEM-20261129-SEPAY-K73-001
+
+* Thời gian ghi: 2026-11-29T22:06:39+07:00
+* Thời gian thực hiện: 29/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261129-SEPAY-K73.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: PRJ-P3-PM-SEPAY, mục 1.
+
+### Công cụ
+
+Codex, Node.js và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Kiểm tra bản dự án đang mở và bắt đầu đồng bộ tài liệu lõi theo quyết định chuyển thanh toán sang SePay.
+
+### Prompt
+
+Tóm lược: Liêm cho biết đã mở VS Code, yêu cầu kiểm tra cập nhật và bắt đầu làm theo thứ tự đã phân tích từ các task SePay.
+
+### Kết quả đề xuất
+
+AI tải thông tin main mới, tạo nhánh `prj/p3-pm-sepay`, cập nhật AGENTS.md, PROJECT.md, REQUIREMENTS.md, docs/DECISIONS.md, docs/ARCHITECTURE.md, phần thay đổi đích trong docs/API-CONTRACT.md và ghi CHANGELOG ngày quyết định 26/11/2026. Giữ nguyên khối contract-data để BD1 sinh lại theo task của họ.
+
+### Phản biện
+
+Tài liệu nguồn có các khác biệt ngoài thanh toán như quyết định giao diện và phiên bản stack; AI chỉ chuyển phần liên quan SePay, không ghi đè các quyết định riêng của repo nhóm. Sơ đồ là thiết kế đích, không phải bằng chứng SePay đã chạy. Chưa có xác nhận phản hồi giảng viên hoặc giao dịch Test mode thành công.
+
+### Quyết định của nhóm
+
+SePay được nhóm chọn theo cập nhật ngày 26/11/2026 mà Liêm cung cấp và tài liệu đã đối chiếu. Không chốt thêm tài khoản đứng tên hay chính sách ngoài phạm vi.
+
+### Người kiểm tra
+
+AI đối chiếu tài liệu và thay đổi; chờ Liêm và QA Ngọc kiểm tra.
+
+### Kiểm tra và minh chứng
+
+- Kiểm tra 7 file, 27 liên kết nội bộ và sự hiện diện của 2 khối Mermaid; chưa xác nhận hiển thị sơ đồ bằng trình xem trước trong lượt này.
+- So sánh khối contract-data với HEAD: giữ nguyên, JSON hợp lệ.
+- Công cụ kiểm hợp đồng vẫn báo 8 lỗi, 11 ghi chú do code/schema hiện có; chưa sửa các lỗi này trong lượt tài liệu.
+- Chưa commit, push hoặc merge. Phần tài liệu kế hoạch, nộp, phase/học tập của task còn cần tiếp tục; tài khoản SePay do DO phối hợp xử lý.
+
+---
+
+## P3 — Đồng bộ kế hoạch và hướng dẫn SePay / LIEM-20261129-SEPAY-K73-002
+
+* Thời gian ghi: 2026-11-29T22:16:07+07:00
+* Thời gian thực hiện: 29/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261129-SEPAY-K73.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: LIEM-20261129-SEPAY-K73-001; PRJ-P3-PM-SEPAY.
+
+### Công cụ
+
+Codex, Node.js và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Tiếp tục đồng bộ tài liệu còn lại của task SePay trên nhánh có PR #737.
+
+### Prompt
+
+Tóm lược: Liêm cho biết đã mở PR phần lõi, yêu cầu tiếp tục và cung cấp link PR #737.
+
+### Kết quả đề xuất
+
+AI cập nhật kế hoạch, tài liệu demo/nộp, tình huống C4 trong PITFALLS và hướng dẫn P3 của PM. Thêm banner ở các hướng dẫn P3 của thành viên khác, đổi tên cổng trong các bảng tổng quan và phần stack của hướng dẫn phase khác. Bảng kết quả QA cũ được giữ nguyên và có banner giải thích không dùng kết quả cổng cũ để kết luận SePay đã đạt.
+
+### Phản biện
+
+Không đổi kết quả kiểm thử lịch sử thành kết quả SePay; không tự ghi nhận backend, frontend hoặc môi trường đã chuyển xong. RUNBOOK và cấu hình môi trường thanh toán thuộc phần DO vẫn chờ phối hợp. CASE-STUDIES.md, REBUILD.md và docs/source/BAO-CAO-DRAFT.md chưa có trên bản repo đang làm; C4 nằm trong PITFALLS.md.
+
+### Quyết định của nhóm
+
+Không có quyết định nhóm mới; cập nhật theo K12 ngày 26/11/2026. Chưa có phản hồi giảng viên hoặc xác nhận bàn giao của thành viên được cung cấp trong lượt này.
+
+### Người kiểm tra
+
+AI kiểm tra diff, phạm vi file và các liên kết mới; chờ Liêm và QA Ngọc review.
+
+### Kiểm tra và minh chứng
+
+- 95 file Markdown thay đổi; 15 file chỉ thêm banner. Giữ nguyên nội dung cũ trong các file banner và các kết quả QA.
+- Phạm vi code, RUNBOOK, log các thành viên khác, câu trả lời tự đánh giá và khối contract-data không thay đổi.
+- Đã quét tài liệu hiện hành PM vừa sửa: không còn VNPay/VNP_/IPN; các hướng dẫn cũ có banner và bằng chứng lịch sử vẫn giữ tên gốc.
+- Chưa merge PR và chưa xác nhận đủ điều kiện đóng toàn bộ task.
+
+---
+
+## P3 — Xác nhận PR tài liệu SePay / LIEM-20261129-SEPAY-K73-003
+
+* Thời gian ghi: 2026-11-29T22:18:36+07:00
+* Thời gian thực hiện: 29/11/2026.
+* Mã phiên nhật ký: LIEM-20261129-SEPAY-K73.
+* Người prompt: Liêm (PM).
+* Loại mục: Kiểm tra.
+* Liên quan: LIEM-20261129-SEPAY-K73-002; PRJ-P3-PM-SEPAY.
+
+### Công cụ
+
+Codex và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Xác nhận cập nhật đã lên PR và CI chạy trên commit mới.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục task trên PR #737 đã mở.
+
+### Kết quả đề xuất
+
+AI commit `5c0c121`, push vào nhánh PR #737 và cập nhật mô tả PR theo phạm vi cuối cùng. CI chung đã đạt lint, test, build; contract-check chạy thành công về mặt kỹ thuật.
+
+### Phản biện
+
+Log contract-check vẫn có 8 lỗi, 11 ghi chú hiện có; chế độ không chặn không chứng minh hợp đồng đã khớp. Chưa có bằng chứng thanh toán SePay chạy trọn vẹn từ bên ngoài.
+
+### Quyết định của nhóm
+
+Chưa có duyệt hoặc quyết định merge mới được xác nhận.
+
+### Người kiểm tra
+
+AI đọc log GitHub Actions; chờ Liêm và Ngọc review.
+
+### Kiểm tra và minh chứng
+
+- PR #737, commit 5c0c121.
+- CI 46277508611 đạt; contract-check 46277508579 đạt về mặt kỹ thuật, log 8 lỗi và 11 ghi chú.
+- AI log đang cục bộ, chưa commit hoặc push; PR chưa được merge trong lượt này.
+
+---
+
+## P3 — Chuẩn bị bảng tài khoản ngoài / LIEM-20261129-ACCOUNTS-H82-001
+
+* Thời gian ghi: 2026-11-29T22:25:13+07:00
+* Thời gian thực hiện: 29/11/2026, trong phiên làm việc này.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82.
+* Người prompt: Liêm (PM).
+* Loại mục: Hoạt động.
+* Liên quan: SETUP-ACCOUNTS-PM.
+
+### Công cụ
+
+Codex và GitHub CLI; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị phần quản lý tài khoản ngoài song song với PR tài liệu SePay đang chờ review.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục các task đã phân tích từ email.
+
+### Kết quả đề xuất
+
+AI kiểm tra RUNBOOK, tạo nhánh `setup/accounts-pm` từ main và nối khung theo dõi bảy nhóm tài khoản vào RUNBOOK. Người đứng tên, nơi lưu khóa và tình trạng thực hiện để chưa xác nhận; đã hỏi Liêm cung cấp thông tin.
+
+### Phản biện
+
+Không suy ra tài khoản đã tạo hoặc khóa đã bàn giao từ việc có mã tích hợp. Không sửa phần cấu hình thanh toán thuộc nhiệm vụ DO trong lượt này.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới về người đứng tên hoặc nơi lưu khóa chung.
+
+### Người kiểm tra
+
+AI đọc tài liệu hiện có; chờ Liêm và các thành viên xác nhận bảng.
+
+### Kiểm tra và minh chứng
+
+- PR tài liệu SePay #737 còn mở và chờ review tại lúc kiểm tra.
+- Chưa tạo tài khoản, nhập khóa, cấu hình provider hoặc gửi thông tin cho người khác.
+- Chưa commit hoặc push bảng tài khoản; chưa đủ điều kiện hoàn tất task.
+
+---
+
+## P3 — Xác nhận thông tin tài khoản / LIEM-20261129-ACCOUNTS-H82-003
+
+* Thời gian ghi: 2026-11-29T22:38:28+07:00
+* Thời gian thực hiện: 29/11/2026.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82.
+* Người prompt: Liêm (PM).
+* Loại mục: Quyết định.
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-001; SETUP-ACCOUNTS-PM.
+
+### Công cụ
+
+Codex; model chưa xác minh.
+
+### Mục đích
+
+Ghi nhận thông tin đứng tên chính để chuẩn bị các tài khoản ngoài.
+
+### Prompt
+
+Tóm lược: Liêm xác nhận dùng tài khoản cá nhân gắn với GitHub, cung cấp email đứng tên và chọn Kiệt, Ngọc cùng quản lý; SePay và nơi lưu khóa chưa có.
+
+### Kết quả đề xuất
+
+AI cập nhật RUNBOOK theo xác nhận trực tiếp. Chưa tạo tài khoản ngoài hoặc cấp quyền. Mục bổ sung xác nhận trước đó chưa ghi được do hệ thống duyệt tự động tạm hết hạn mức, nên thông tin được ghi hồi cứu tại đây.
+
+### Phản biện
+
+Email đứng tên không chứng minh từng dịch vụ đã tạo tài khoản, bàn giao khóa hoặc cấu hình xong. Không suy ra tất cả dịch vụ đều đăng nhập bằng GitHub.
+
+### Quyết định của nhóm
+
+Theo xác nhận Liêm: Liêm đứng chính; Kiệt và Ngọc cùng quản lý. Nơi lưu khóa và quyền từng dịch vụ vẫn chưa chốt.
+
+### Người kiểm tra
+
+Liêm xác nhận thông tin; AI đối chiếu bảng hiện có.
+
+### Kiểm tra và minh chứng
+
+- RUNBOOK đã ghi nhận email và tài khoản GitHub được Liêm cung cấp.
+- Chưa tạo tài khoản, bàn giao khóa, commit hoặc push bảng tài khoản.
+
+## LIEM-20261129-ACCOUNTS-H82-004 — Đăng ký SePay và mục đích sử dụng
+
+* Thời gian thực hiện: 29/11/2026 22:43:49 +07:00.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82.
+* Người prompt: Liêm (PM).
+* Loại mục: Triển khai và kiểm tra.
+* Liên quan: SETUP-ACCOUNTS-PM; SePay Test mode.
+
+### Công cụ
+
+Codex và trình duyệt; model chưa xác minh.
+
+### Mục đích
+
+Tiếp tục tạo tài khoản SePay đứng tên Liêm và kiểm tra chế độ thử nghiệm của đồ án.
+
+### Prompt
+
+Liêm báo đã đăng ký và hỏi lựa chọn mục đích sử dụng.
+
+### Kết quả đề xuất
+
+Liêm tự hoàn tất nhập mật khẩu, điều khoản và bước xác minh. AI quan sát trang quản trị đã đăng nhập, chọn Bán hàng online và lưu. Thử bật Test mode: công tắc ban đầu bật rồi tự trở về tắt; trang yêu cầu đăng ký gói dịch vụ. Đã cập nhật tình trạng thực tế trong RUNBOOK.
+
+### Phản biện
+
+Tài khoản đã tạo không đồng nghĩa Test mode, webhook hoặc quyền thành viên đã sẵn sàng. Chưa chọn gói vì trang có thông tin tính phí vượt giới hạn; không kết luận thử nghiệm đã hoạt động.
+
+### Quyết định của nhóm
+
+DAYORA dùng SePay cho website bán hàng; Liêm đứng tên chính theo xác nhận trước. Chưa chốt gói, nơi lưu khóa hoặc cấp quyền thực tế.
+
+### Người kiểm tra
+
+Liêm tự thực hiện bước tài khoản; AI đối chiếu trạng thái giao diện và bảng RUNBOOK.
+
+### Kiểm tra và minh chứng
+
+- Trang Gói dịch vụ đã đăng nhập và hộp mục đích đã đóng sau khi lưu.
+- Test mode vẫn tắt sau lần thử bật; chưa tạo webhook, khóa hoặc giao dịch.
+- Không ghi mật khẩu, số điện thoại, mã xác minh hoặc khóa vào tài liệu. Chưa commit hoặc push thay đổi tài khoản.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-005
+
+* Thời gian ghi: 2026-11-29T22:48:22+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; không xác minh mốc bắt đầu.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-004; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Tiếp tục chuẩn bị SePay Test mode cho nhóm sau khi Liêm chọn gói miễn phí.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu chọn miễn phí, báo đã bấm tiếp tục, và xác nhận nhóm chưa có URL API công khai vì Liêm đang chuẩn bị SePay trước.
+
+### Kết quả đề xuất
+
+AI mở đúng gói Free 0đ và đưa Liêm tiếp quản trước bước chấp nhận điều khoản, đồng thời báo điều kiện phí vượt giới hạn. Sau phản hồi của Liêm, AI quan sát Đặt hàng thành công và Gói: Free, bật Test mode rồi xác nhận trang dashboard Test mode. AI tạo một tài khoản ngân hàng giả lập với tên DAYORA TEST và nhãn nhận diện đồ án. Đã cập nhật bảng tài khoản và ghi phần chuẩn bị thực tế trong RUNBOOK; chưa sửa code hoặc cấu hình thanh toán thật.
+
+### Phản biện
+
+AI phân biệt kích hoạt tài khoản với tích hợp thanh toán hoàn chỉnh. Chưa có URL API công khai theo phản hồi Liêm; không khai webhook bằng URL giả, không tạo khóa khi chưa chốt nơi lưu và bàn giao. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm chọn gói Free và tự thực hiện bước chấp nhận điều khoản. Liêm xác nhận đang chuẩn bị SePay trước các phần khác. Chưa có quyết định chung mới về nơi lưu bí mật, quyền thành viên hay URL triển khai.
+
+### Người kiểm tra
+
+AI quan sát trạng thái thành công, Test mode và danh sách một tài khoản ngân hàng giả lập. Liêm xác nhận thao tác gói dịch vụ; Kiệt, Hoàn và Ngọc chưa xác nhận tích hợp hoặc bàn giao.
+
+### Kiểm tra và minh chứng
+
+- SePay hiển thị Gói: Free, Đặt hàng thành công; Test mode bật và có dashboard riêng.
+- Tài khoản giả lập được liệt kê; hướng dẫn thiết lập tăng từ 0/8 lên 1/8. Danh sách webhook trước khi mở biểu mẫu có 0 webhook; chưa lưu webhook mới.
+- Chưa mô phỏng giao dịch, chưa kiểm tra backend hoặc DB, chưa chứng minh đơn được đánh dấu PAID.
+- RUNBOOK chỉ ghi thông tin giả lập và tiến độ, không chứa khóa hoặc mật khẩu. Nhật ký nối thêm; chưa commit hoặc push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-006
+
+* Thời gian ghi: 2026-11-29T22:55:38+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-005; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Chuẩn bị Google OAuth trên tài khoản đứng tên Liêm để tiếp tục task tài khoản ngoài trong khi SePay chờ API công khai.
+
+### Prompt
+
+Tóm lược: Liêm báo đã đăng nhập sau khi được hướng dẫn chuyển sang email đứng tên cá nhân và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+AI xác minh email đúng trên Google Cloud, kiểm tra danh sách dự án và tạo DAYORA (dayora-516215). Thông báo Create Project đã hoàn tất và dashboard hiển thị đúng dự án. AI mở Google Auth Platform, điền tên DAYORA, email hỗ trợ/liên hệ và chọn External ở chế độ thử nghiệm. Dừng tại bước đồng ý Google API Services: User Data Policy để Liêm đọc và xác nhận. Đã cập nhật tình trạng trong RUNBOOK.
+
+### Phản biện
+
+AI chưa coi dự án Cloud là OAuth đã hoạt động. Chưa lưu cấu hình Google Auth, tạo client/secret, thêm test user hoặc cấp quyền. Cần Callback URL của Supabase hiện có trước khi tạo client; không suy đoán redirect URL từ tài liệu cũ. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Theo xác nhận trước của Liêm, dùng email cá nhân đã chốt và tên dự án DAYORA. Chưa có quyết định mới của cả nhóm về Supabase, nơi lưu bí mật hoặc quyền thành viên.
+
+### Người kiểm tra
+
+AI kiểm tra trạng thái tài khoản, thông báo tạo dự án, dashboard và biểu mẫu Google Auth. Liêm đã xác nhận đăng nhập; đang chờ Liêm đọc chính sách và thành viên kiểm tra cấu hình tích hợp.
+
+### Kiểm tra và minh chứng
+
+- Dashboard Google Cloud hiển thị DAYORA và Project ID dayora-516215 trong đúng email đứng tên.
+- Google Auth còn ở bước Finish với ô đồng ý chính sách chưa chọn; chưa tạo OAuth client hoặc bí mật.
+- Không đăng ký free trial, thêm thanh toán hay sửa code ứng dụng trong lượt này.
+- RUNBOOK được cập nhật; nhật ký chỉ nối thêm. Chưa commit, push hoặc đánh dấu task hoàn thành.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-007
+
+* Thời gian ghi: 2026-11-29T22:58:20+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-006; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Kiểm tra Google Auth đã lưu và chuẩn bị kết nối OAuth với Supabase hiện có.
+
+### Prompt
+
+Tóm lược: Liêm báo đã bấm Create sau bước tự đọc và xác nhận chính sách Google.
+
+### Kết quả đề xuất
+
+AI quan sát OAuth Overview đã được cấu hình, có thông báo chưa có OAuth client. AI mở biểu mẫu client, chọn Web application và điền tên DAYORA Web - Supabase. Chưa bấm Create vì chưa xác minh Callback URL. AI mở Supabase Dashboard để tìm dự án hiện có; trang yêu cầu đăng nhập. RUNBOOK được cập nhật từ trạng thái chờ chính sách sang đã lưu cấu hình Google Auth.
+
+### Phản biện
+
+Không suy ra Google login đã chạy từ việc lưu cấu hình ứng dụng. Chưa có callback, client/secret hoặc bằng chứng provider Supabase bật; không điền URI suy đoán hoặc tạo dự án Supabase thay thế. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận đã tạo cấu hình Google Auth. Chưa có xác nhận mới về dự án Supabase, nơi lưu bí mật, quyền thành viên hoặc redirect URL.
+
+### Người kiểm tra
+
+Liêm xác nhận thao tác Create; AI kiểm tra OAuth Overview và biểu mẫu web client. Cấu hình Supabase và đăng nhập thực tế chờ kiểm tra.
+
+### Kiểm tra và minh chứng
+
+- OAuth Overview của dự án dayora-516215 hiển thị chưa có OAuth client, thay cho bước khởi tạo trước đó.
+- Biểu mẫu web client có loại Web application và tên DAYORA Web - Supabase; chưa có URI và chưa lưu.
+- Supabase Dashboard đang ở trang Sign in; chưa đăng nhập, tạo mới hoặc thay đổi dự án Supabase.
+- Không tạo hoặc ghi bí mật vào repo; log nối thêm, chưa commit hoặc push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-008
+
+* Thời gian ghi: 2026-11-29T23:16:29+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-007; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt, tài liệu chính thức Supabase và Git; model chưa xác minh.
+
+### Mục đích
+
+Lấy Callback URL từ Supabase hiện có và chuẩn bị Google OAuth client đúng dự án của nhóm.
+
+### Prompt
+
+Tóm lược: Liêm báo đã đăng nhập Supabase và yêu cầu tiếp tục công việc đang làm.
+
+### Kết quả đề xuất
+
+AI quan sát tổ chức DAYORA Team và dự án DAYORA (rpxssdjhcfemkjtmekpn), phiên hiển thị TuanKiet-coder1. Google và Facebook provider đang tắt. AI đọc Callback URL trực tiếp từ Google provider, điền vào Authorized redirect URIs của biểu mẫu Google web client; thêm origin thử http://localhost:5173 theo web phát triển của nhóm. Chưa bấm Create, tạo bí mật hoặc bật provider. RUNBOOK được cập nhật bằng trạng thái đã quan sát.
+
+### Phản biện
+
+Site URL của Supabase vẫn là http://localhost:3000 và không có Redirect URLs. Cần chốt URL web phù hợp, quyền đứng tên của Liêm và nơi lưu bí mật; không suy ra đăng nhập đã hoạt động hoặc Liêm đã có quyền quản lý từ phiên tài khoản Kiệt. Không thay cấu hình đăng nhập Supabase trong lượt đọc này. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Tiếp tục dùng dự án DAYORA hiện có theo phạm vi đã giao. Chưa có xác nhận chung mới về chuyển quyền, URL web công khai, nơi lưu khóa hoặc kết quả đăng nhập.
+
+### Người kiểm tra
+
+AI đối chiếu callback, trạng thái provider và URL Configuration trên giao diện; Liêm xác nhận đã đăng nhập. Cấu hình client/provider sau bước nhập bí mật và kết quả đăng nhập thực tế còn chờ kiểm tra.
+
+### Kiểm tra và minh chứng
+
+- Callback quan sát được: https://rpxssdjhcfemkjtmekpn.supabase.co/auth/v1/callback; khớp trường redirect trên biểu mẫu Google client.
+- Google web client vẫn ở biểu mẫu, chưa tạo. Google/Facebook ở Supabase vẫn tắt trong lần kiểm tra; nonce checks và yêu cầu email được giữ nguyên.
+- Đã đối chiếu https://supabase.com/docs/guides/auth/social-sign-in/auth-google và cấu hình Vite hiện có. Không lấy hoặc ghi client secret, khóa API hay chuỗi kết nối.
+- Log chỉ nối thêm, chưa commit, push hoặc đánh dấu task hoàn thành.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-009
+
+* Thời gian ghi: 2026-11-29T23:18:43+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-008; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Kiểm tra kết quả tạo OAuth client và hướng dẫn bước nhập bí mật vào Supabase.
+
+### Prompt
+
+Tóm lược: Liêm hỏi màn hình hiện ra sau khi tự bấm Create có đúng không.
+
+### Kết quả đề xuất
+
+AI quan sát thông báo OAuth client created, trạng thái Enabled của client và cảnh báo chỉ hiển thị Client Secret trong hộp kết quả này. Google cũng thông báo OAuth đang giới hạn cho test users. RUNBOOK được cập nhật thành client đã tạo. AI hướng dẫn Liêm tự lưu bí mật riêng và nhập Client ID/Client Secret vào Google provider của Supabase.
+
+### Phản biện
+
+Enabled của OAuth client không chứng minh provider Supabase đã bật hoặc đăng nhập trên DAYORA đã chạy. Chưa kiểm tra các bước nhập bí mật, Site URL, Redirect URLs, test users hoặc đăng nhập thực tế. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm tự thực hiện Create và yêu cầu kiểm tra kết quả. Chưa có xác nhận mới về nơi lưu bí mật, quyền quản lý hoặc cấu hình provider Supabase hoàn tất.
+
+### Người kiểm tra
+
+AI kiểm tra thông báo tạo client thành công. Liêm sẽ tự thao tác lưu/nhập bí mật; chưa có kết quả kiểm thử chức năng từ QA.
+
+### Kiểm tra và minh chứng
+
+- Hộp kết quả có tiêu đề OAuth client created và trạng thái client Enabled.
+- Không sao chép giá trị Client Secret hoặc tệp thông tin xác thực vào repo, nhật ký hoặc câu trả lời.
+- Chưa đóng hộp trước khi Liêm lưu bí mật. RUNBOOK cập nhật, log nối thêm; chưa commit hoặc push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-010
+
+* Thời gian ghi: 2026-11-29T23:24:12+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-009; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh Google provider đã lưu và chuẩn bị URL phát triển cho chuyển hướng đăng nhập.
+
+### Prompt
+
+Tóm lược: Liêm xác nhận đã thực hiện ba bước lưu thông tin client, nhập vào Supabase và bật Google rồi Save.
+
+### Kết quả đề xuất
+
+AI kiểm tra danh sách provider hiển thị Google ENABLED; Enable Sign in with Google bật, Skip nonce checks và Allow users without an email tắt, nút Save bị vô hiệu hóa. AI chỉ xuất trạng thái các công tắc khi kiểm tra hộp provider. Site URL còn http://localhost:3000 và Redirect URLs trống; AI điền bản nháp Site URL và redirect chính xác http://localhost:5173 để Liêm xác nhận lưu. RUNBOOK được cập nhật; chưa bấm lưu URL.
+
+### Phản biện
+
+Google provider bật không chứng minh đăng nhập trên web chạy hoàn chỉnh. Cần cấu hình URL phù hợp, kiểm tra test users và phần tích hợp ứng dụng. URL localhost chỉ dành cho phát triển; URL công khai, nơi lưu khóa chung và quyền Liêm còn chưa chốt. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận đã tự thực hiện ba bước cấu hình provider. Chưa có quyết định chung mới về URL web công khai, quyền quản lý hoặc bàn giao bí mật.
+
+### Người kiểm tra
+
+Liêm xác nhận thao tác; AI kiểm tra trạng thái provider và URL đã lưu. QA chưa xác nhận đăng nhập hoàn chỉnh.
+
+### Kiểm tra và minh chứng
+
+- Google ENABLED và ba công tắc đúng trạng thái mong đợi; Facebook vẫn DISABLED trong danh sách.
+- Site URL đã lưu được đọc là localhost:3000, Redirect URLs chưa có. Hai giá trị localhost:5173 đang ở bản nháp chờ người dùng lưu.
+- Không sao chép giá trị bí mật vào repo hoặc câu trả lời. Log nối thêm; chưa commit, push hoặc đánh dấu task hoàn tất.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-011
+
+* Thời gian ghi: 2026-11-29T23:26:59+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-010; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh các URL đã được lưu sau phản hồi của Liêm.
+
+### Prompt
+
+Tóm lược: Liêm báo đã save cấu hình URL.
+
+### Kết quả đề xuất
+
+AI quan sát Redirect URLs có đúng một địa chỉ http://localhost:5173; Site URL vẫn là http://localhost:3000. AI điền bản nháp Site URL http://localhost:5173 và thử Save changes, nhưng thao tác bị duyệt tự động chặn. Chưa lưu Site URL; AI giữ trang để Liêm tự xác nhận, cập nhật RUNBOOK và nối nhật ký.
+
+### Phản biện
+
+Lý do từ chối tự động: người dùng mới xác nhận lưu redirect URL, cần xác nhận riêng việc đổi persistent Site URL. AI không thử lại hoặc dùng đường vòng. Site URL quyết định địa chỉ chuyển hướng mặc định sau đăng nhập; không coi việc lưu redirect là đã hoàn tất Site URL.
+
+### Quyết định của nhóm
+
+Liêm báo đã save; kết quả quan sát chỉ xác minh redirect URL đã lưu. Chưa có xác nhận riêng mới về Site URL hoặc URL web công khai.
+
+### Người kiểm tra
+
+AI đối chiếu hai phần URL trên giao diện. Liêm sẽ trực tiếp xác nhận Save changes; QA chưa kiểm thử đăng nhập.
+
+### Kiểm tra và minh chứng
+
+- Redirect URLs hiển thị Total URLs: 1 và http://localhost:5173.
+- Site URL được đọc trước khi sửa là http://localhost:3000; sau khi nhập là bản nháp http://localhost:5173. Save changes bị chặn nên không báo đã lưu.
+- Không thay dữ liệu hoặc khóa. Log chỉ nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-012
+
+* Thời gian ghi: 2026-11-29T23:29:09+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-011; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh Site URL đã lưu và rà soát scope Google cơ bản cho đăng nhập.
+
+### Prompt
+
+Tóm lược: Liêm báo đã tự lưu Site URL theo bước bàn giao trước đó.
+
+### Kết quả đề xuất
+
+AI quan sát Site URL http://localhost:5173, đúng một Redirect URL cùng địa chỉ và nút Save changes bị vô hiệu hóa. AI kiểm tra Google Data Access thấy các danh sách scope chưa có dòng nào, mở hộp Update selected scopes và chọn đúng ba quyền userinfo.email, userinfo.profile, openid. Chưa Update hoặc Save; để Liêm duyệt trước khi lưu. RUNBOOK đã cập nhật theo kết quả mới.
+
+### Phản biện
+
+URL đã lưu chỉ là cấu hình phát triển, không chứng minh đăng nhập trên ứng dụng hoàn chỉnh. Ba scope đang chọn chỉ phục vụ định danh, email và hồ sơ; không thêm quyền Cloud, BigQuery, email nội dung hoặc lưu trữ. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm tự xác nhận và lưu Site URL. Chưa có xác nhận mới về các scope, test users, URL web công khai hoặc kết quả đăng nhập.
+
+### Người kiểm tra
+
+AI đối chiếu URL và các ô scope trên giao diện. Liêm sẽ đọc và xác nhận phạm vi dữ liệu; QA chưa kiểm thử đăng nhập.
+
+### Kiểm tra và minh chứng
+
+- Site URL và Redirect URL cùng http://localhost:5173; không còn bản nháp URL trong lần kiểm tra.
+- Trong hộp scope, ba dòng email/profile/openid được chọn; các quyền khác không chọn. Chưa lưu scope.
+- Không đọc hoặc ghi giá trị bí mật trong lượt này. Log chỉ nối thêm; chưa commit/push hoặc đánh dấu task hoàn tất.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-013
+
+* Thời gian ghi: 2026-11-29T23:32:01+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-012; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh scope đã lưu và chuẩn bị tài khoản thử cho Google OAuth.
+
+### Prompt
+
+Tóm lược: Liêm báo đã bấm Update và Save phần quyền Google.
+
+### Kết quả đề xuất
+
+AI quan sát Data access changes saved, đúng ba dòng email/profile/openid trong non-sensitive scopes và không có dòng sensitive/restricted. Audience hiển thị Testing, External và chưa có test user. AI mở Add users, điền email đứng tên đã được Liêm cung cấp, xác nhận email đã thành một mục trong biểu mẫu; chưa bấm Save. RUNBOOK cập nhật scope đã lưu, test user còn chờ xác nhận.
+
+### Phản biện
+
+Quyền đã cấu hình không chứng minh tích hợp frontend/backend và đăng nhập hoàn chỉnh. Không publish ứng dụng hoặc cấp vai trò quản trị cho ai. Tài khoản thử chỉ được chuẩn bị trong biểu mẫu, chưa báo đã thêm. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm tự xác nhận lưu ba quyền cơ bản. Chưa có xác nhận mới về thêm test user, xuất bản ứng dụng, URL công khai hoặc nơi lưu bí mật chung.
+
+### Người kiểm tra
+
+AI kiểm tra thông báo lưu scope và Audience; Liêm sẽ xác nhận Save test user. Chưa có kiểm thử đăng nhập thực tế của QA.
+
+### Kiểm tra và minh chứng
+
+- Data Access có đúng ba scope cơ bản đã lưu; Save bị vô hiệu hóa.
+- Audience hiển thị Testing/External, danh sách đã lưu trống. Hộp Add users có một email đứng tên, chưa Save.
+- Không sao chép bí mật hoặc thay quyền quản trị. Log nối thêm; chưa commit/push hoặc đóng task.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-014
+
+* Thời gian ghi: 2026-11-29T23:35:13+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-013; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh test user Google và tiếp tục chuẩn bị Gemini theo task tài khoản ngoài.
+
+### Prompt
+
+Tóm lược: Liêm báo đã Save test user theo bước bàn giao trước đó; tiếp tục phạm vi task tài khoản ngoài đã giao.
+
+### Kết quả đề xuất
+
+AI quan sát Audience hiển thị đúng một test user là email đứng tên; ứng dụng vẫn Testing/External. AI mở AI Studio, chuyển sang đúng tài khoản cá nhân đã chọn và xác minh email hiển thị. Sau khi mở bước lấy API key, trang chuyển sang onboarding yêu cầu xác nhận điều kiện sử dụng và chấp nhận điều khoản. AI chưa tích ô hoặc Continue; giữ trang để Liêm tự đọc và quyết định. RUNBOOK đã cập nhật test user và Gemini còn chờ onboarding.
+
+### Phản biện
+
+Cấu hình Google/Supabase đã có các mục phát triển đã quan sát nhưng chưa chứng minh đăng nhập trên ứng dụng hoàn chỉnh. Chưa tạo Gemini API key, đăng ký gói trả phí, thay quyền quản trị hoặc gửi khóa. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm đã tự xác nhận Save email của mình làm test user. Tiếp tục dùng email cá nhân đứng tên theo quyết định trước; điều kiện và điều khoản AI Studio còn chờ Liêm tự xác nhận. Chưa chốt nơi lưu bí mật chung.
+
+### Người kiểm tra
+
+AI đối chiếu test user và email AI Studio trên giao diện. Liêm tự duyệt bước onboarding; QA chưa kiểm thử đăng nhập hoặc Gemini.
+
+### Kiểm tra và minh chứng
+
+- Audience hiển thị 1 user (1 test, 0 other) và đúng email đứng tên.
+- AI Studio hiển thị email đứng tên, sau đó ở trang onboarding; ô điều kiện và email tiếp thị chưa chọn, Continue chưa khả dụng.
+- Chưa tạo hoặc ghi khóa mới. Log nối thêm; chưa commit/push hoặc đánh dấu task hoàn tất.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-015
+
+* Thời gian ghi: 2026-11-29T23:39:52+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-014; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Hoàn tất phần chọn mục đích AI Studio và chuẩn bị tạo Gemini API key đúng dự án DAYORA.
+
+### Prompt
+
+Tóm lược: Liêm báo đã bấm Continue sau phần tự đọc và chấp nhận điều kiện/điều khoản AI Studio.
+
+### Kết quả đề xuất
+
+AI quan sát bước chọn mục đích, chọn Develop with Gemini API và tiếp tục vào AI Studio. AI mở Dashboard/API Keys, thấy danh sách khóa chưa có dòng; hộp Import projects hiển thị DAYORA (dayora-516215) đã Imported và Free tier. AI mở Create a new key, điền tên DAYORA Gemini API, xác minh Project DAYORA; chưa bấm Create key. RUNBOOK cập nhật onboarding hoàn tất và khóa còn chờ Liêm tạo.
+
+### Phản biện
+
+Không xem nhãn PRO của tài khoản Google là bằng chứng Gemini API được dùng không giới hạn hoặc miễn mọi phí. Không đăng ký billing, gọi mô hình hoặc tạo thêm Cloud project trong lượt này. Nơi lưu và bàn giao khóa chung chưa chốt; chưa báo Gemini tích hợp hoàn tất. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm báo đã Continue phần điều khoản và tiếp tục phạm vi task tạo tài khoản ngoài. Dùng dự án DAYORA đã chuẩn bị; việc tạo khóa, lưu riêng và nơi bàn giao còn chờ Liêm xác nhận/thực hiện.
+
+### Người kiểm tra
+
+AI kiểm tra dự án, nhãn Free tier và biểu mẫu khóa. Liêm sẽ tự tạo và lưu bí mật; Kiệt/Ngọc/Hoàn chưa xác nhận nhận khóa hoặc tích hợp.
+
+### Kiểm tra và minh chứng
+
+- Đã vào AI Studio và trang API Keys bằng email đứng tên.
+- Biểu mẫu có tên DAYORA Gemini API và project DAYORA; chưa Create key, không có giá trị khóa mới được sao chép.
+- Chưa chạy kiểm thử Gemini hoặc sửa code. Log nối thêm; chưa commit/push hay đóng task.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-016
+
+* Thời gian ghi: 2026-11-29T23:42:00+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-015; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, nguồn chính thức của Proton và Bitwarden, Git; model chưa xác minh.
+
+### Mục đích
+
+Chọn nơi lưu và bàn giao khóa chung phù hợp ba người quản lý của nhóm.
+
+### Prompt
+
+Tóm lược: Khi được hỏi nơi lưu khóa chung, Liêm giao AI đề xuất phương án tốt và triển khai.
+
+### Kết quả đề xuất
+
+AI đối chiếu hướng dẫn và bảng giá chính thức, chọn Proton Pass Free vì chia sẻ kho cho ba người kể cả chủ kho. Đã cập nhật bảy hàng nơi lưu trong RUNBOOK thành phương án Proton Pass Free / DAYORA - Kho chung, ghi rõ chưa tạo/chia sẻ. Đề xuất Liêm đứng tên, Kiệt/Ngọc dùng tài khoản riêng; đã hỏi email chính xác để chuẩn bị lời mời. Chưa tạo tài khoản Proton, kho, nhập bí mật hoặc mời người nhận.
+
+### Phản biện
+
+Phương án được chọn chưa đồng nghĩa kho đã hoạt động. Bitwarden Free organization giới hạn hai người theo nguồn chính thức đã đối chiếu, không khớp ba người quản lý hiện tại. Chưa kiểm tra giao diện Proton thực tế; cần xác minh email/quyền người nhận trước khi chia sẻ và giữ các mật khẩu tài khoản cá nhân do từng chủ quản lý. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm ủy quyền AI chọn phương án phù hợp; AI chọn Proton Pass Free cho phần chuẩn bị. Chưa có xác nhận email Proton, quyền cụ thể, tài khoản/kho đã tạo hoặc bàn giao thực tế. Phạm vi người quản lý vẫn theo xác nhận trước: Liêm, Kiệt và Ngọc.
+
+### Người kiểm tra
+
+AI đối chiếu tính năng/giá qua nguồn chính thức. Liêm sẽ tự thiết lập thông tin đăng nhập và nhập bí mật; người nhận chưa kiểm tra quyền truy cập.
+
+### Kiểm tra và minh chứng
+
+- Nguồn: https://proton.me/support/pass-browser-share và https://proton.me/pass/pricing; đối chiếu https://bitwarden.com/help/password-manager-plans/.
+- Bảy hàng RUNBOOK được ghi là phương án dự kiến, chưa tạo/chia sẻ. Không có giá trị bí mật trong nội dung mới.
+- Trình duyệt vẫn chờ Liêm tự tạo khóa Gemini từ bước trước; không có thao tác trình duyệt mới trong lúc người dùng tiếp quản. Log nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-017
+
+* Thời gian ghi: 2026-11-29T23:46:25+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-016; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh khóa Gemini đã tạo và chuẩn bị tài khoản Proton Pass dùng cho kho chung.
+
+### Prompt
+
+Tóm lược: Liêm báo đã Create key và cung cấp riêng hai email của Kiệt và Ngọc để chuẩn bị chia sẻ kho.
+
+### Kết quả đề xuất
+
+AI kiểm tra AI Studio theo các dòng tên/trạng thái, quan sát API key details và tên DAYORA Gemini API; không xuất giá trị khóa vào cuộc trao đổi. AI mở Proton Pass, vào đăng ký, chuyển gói mặc định trả phí sang Free 0 USD và điền email đứng tên. Dừng trước mật khẩu và bước chấp nhận điều khoản để Liêm tự thực hiện. RUNBOOK cập nhật khóa đã tạo và tài khoản/kho Proton còn chờ đăng ký.
+
+### Phản biện
+
+Chưa coi khóa đã bàn giao hoặc chạy được từ việc tạo thành công. Hai email chỉ được dùng để chuẩn bị người nhận, chưa xác minh người nhận có tài khoản Proton; không công khai địa chỉ cá nhân trong RUNBOOK/log hoặc tự gửi lời mời. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận đã tạo khóa Gemini và cung cấp người nhận Kiệt/Ngọc, tiếp tục phương án Proton Pass Free đã chọn. Mật khẩu Proton, điều khoản, quyền chia sẻ và việc bàn giao thực tế còn chờ Liêm tự thực hiện/xác nhận.
+
+### Người kiểm tra
+
+Liêm xác nhận Create key; AI kiểm tra tên khóa, gói Free và email đứng tên trên biểu mẫu. Người nhận và QA chưa xác nhận đọc được khóa hoặc tích hợp thành công.
+
+### Kiểm tra và minh chứng
+
+- AI Studio có hộp API key details và tên DAYORA Gemini API; không sao chép giá trị khóa.
+- Proton Pass Sign-up hiển thị Free US$0 được chọn, Pass Plus không chọn. Chưa nhập mật khẩu, thông tin thanh toán hoặc bấm tạo tài khoản.
+- RUNBOOK chỉ ghi tên người nhận và trạng thái, không ghi email riêng hoặc khóa. Log nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-018
+
+* Thời gian ghi: 2026-11-29T23:50:51+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 29/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-017; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Hướng dẫn bước tiếp theo sau đăng ký Proton Pass để chuẩn bị kho chung.
+
+### Prompt
+
+Tóm lược: Liêm hỏi bước tiếp theo ở màn hình đăng ký Proton.
+
+### Kết quả đề xuất
+
+AI quan sát trang Install Proton Pass, mở bản web, bấm Sign in with Proton và chọn đúng email đứng tên từ bộ chọn tài khoản. Proton yêu cầu xác minh danh tính bằng mật khẩu Proton; dừng để Liêm tự nhập. RUNBOOK cập nhật trạng thái đang xác minh, chưa vào kho.
+
+### Phản biện
+
+Trang mời cài tiện ích không chứng minh kho đã tạo hoặc chia sẻ. Chưa cài extension, tạo kho, nhập khóa hoặc gửi lời mời. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Tiếp tục phương án Proton Pass Free đã chọn, sử dụng bản web. Liêm tự xác minh tài khoản; quyền chia sẻ vẫn chưa cấp.
+
+### Người kiểm tra
+
+AI kiểm tra email trong bộ chọn và màn hình xác minh danh tính. Liêm sẽ tự thực hiện bước xác minh; chưa có xác nhận của người nhận.
+
+### Kiểm tra và minh chứng
+
+- Proton nhận diện email đứng tên và yêu cầu Proton Account password tại bước xác minh.
+- Không nhập, đọc hoặc ghi mật khẩu; không cài phần mềm mới. Chưa tạo kho hoặc chia sẻ khóa.
+- RUNBOOK cập nhật, nhật ký chỉ nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-019
+
+* Thời gian ghi: 2026-11-29T23:57:57+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-018; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Tạo kho chung và chuẩn bị bàn giao khóa cho Kiệt, Ngọc theo quyền Liêm xác nhận.
+
+### Prompt
+
+Tóm lược: Liêm báo đã hoàn tất xác minh Proton. Khi được hỏi riêng trước khi gửi, Liêm chọn đồng ý gửi cả hai lời mời quyền Editor tới đúng email đã cung cấp của Kiệt và Ngọc.
+
+### Kết quả đề xuất
+
+AI kiểm tra đúng email đứng tên và Proton Free, tạo DAYORA - Kho chung. AI điền hai người nhận và quyền Editor trong Review and share, hỏi xác nhận cụ thể trước nút Share vault. Sau khi Liêm đồng ý, AI bấm gửi, quan sát 2 invites successfully sent và Invitation sent cho từng người; Liêm là Owner. AI mở ghi chú mã hóa mới trong kho, điền tên Gemini API - DAYORA, để nội dung trống và chưa Create note để Liêm tự dán/lưu khóa. RUNBOOK được cập nhật thành kho đã tạo và lời mời đang chờ chấp nhận.
+
+### Phản biện
+
+Lời mời đã gửi không chứng minh người nhận đã chấp nhận, đọc được khóa hoặc tích hợp thành công. Kho vẫn có 0 mục đã lưu; ghi chú mới chỉ là bản nháp. Quyền Editor áp dụng mọi mục và khóa thêm vào kho sau này; phạm vi đã được giải thích khi Liêm xác nhận. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận riêng cho AI gửi lời mời Editor cho Kiệt và Ngọc tới hai email đã cung cấp; AI thực hiện đúng xác nhận. Liêm đứng tên Owner. Việc nhập bí mật và người nhận chấp nhận còn chờ thực hiện, chưa đánh dấu bàn giao hoàn tất.
+
+### Người kiểm tra
+
+AI kiểm tra trạng thái tạo kho và gửi lời mời qua giao diện. Liêm tự nhập bí mật; Kiệt/Ngọc chưa xác nhận chấp nhận hoặc truy cập mục.
+
+### Kiểm tra và minh chứng
+
+- Có thông báo Vault DAYORA - Kho chung successfully created; tài khoản hiển thị Proton Free.
+- Sau gửi, hai người nhận có Invitation sent, thông tin cho biết chưa chấp nhận; Owner là email đứng tên Liêm.
+- Bản nháp ghi chú đúng kho, tên Gemini API - DAYORA; chưa có giá trị khóa hoặc mục được lưu.
+- Không ghi email riêng của người nhận, mật khẩu hoặc khóa vào repo/chat. Log nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-020
+
+* Thời gian ghi: 2026-11-30T03:39:13+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-019; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Ghi nhận khóa Gemini đã được Liêm lưu và chuẩn bị ghi chú Google OAuth để bàn giao qua kho chung.
+
+### Prompt
+
+Tóm lược: Liêm báo đã lưu khóa Gemini vào Proton và yêu cầu tiếp tục công việc.
+
+### Kết quả đề xuất
+
+AI kiểm tra metadata: tên Gemini API - DAYORA có trong trạng thái trang, không còn biểu mẫu Create note và có nút Edit. Không xuất nội dung ghi chú hoặc khóa. AI mở ghi chú mới trong kho, điền tên Google OAuth - DAYORA và hai nhãn Client ID, Client Secret còn trống. AI mở Google provider Supabase để Liêm tự sao chép hai thông tin vào kho; chưa Reveal hoặc sao chép giá trị bí mật, chưa Create note. RUNBOOK cập nhật Gemini đã lưu theo xác nhận Liêm, OAuth còn bản nháp.
+
+### Phản biện
+
+Tên mục và trạng thái lưu không chứng minh giá trị khóa đúng hoặc API hoạt động. Chưa có xác nhận Kiệt/Ngọc chấp nhận lời mời hay đọc được mục. Google OAuth mới ở bản nháp, không báo đã bàn giao. Chưa có phản biện riêng từ thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận lưu Gemini và tiếp tục chuẩn bị tài khoản ngoài. Kho và quyền người nhận giữ theo xác nhận Editor trước đó. Liêm tự nhập bí mật trực tiếp vào kho; chưa có quyết định hoặc kết quả tích hợp mới.
+
+### Người kiểm tra
+
+Liêm xác nhận thao tác lưu Gemini; AI kiểm tra metadata và biểu mẫu OAuth. QA/người nhận chưa xác nhận hoạt động hoặc bàn giao.
+
+### Kiểm tra và minh chứng
+
+- Gemini API - DAYORA có trạng thái mục đã lưu với Edit; AI chỉ xuất tên/trạng thái.
+- Bản nháp Google OAuth - DAYORA có hai nhãn trống, chưa Create note. Supabase Google provider vẫn bật; không bật Skip nonce checks hoặc Allow users without an email.
+- Không sao chép giá trị bí mật vào repo/chat. Log nối thêm; chưa commit/push hoặc đóng task.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-021
+
+* Thời gian ghi: 2026-11-30T03:43:05+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-020; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh Google OAuth đã lưu trong kho và bắt đầu chuẩn bị ứng dụng Facebook.
+
+### Prompt
+
+Tóm lược: Liêm báo đã lưu ghi chú Google OAuth theo bước tự nhập thông tin bí mật trước đó.
+
+### Kết quả đề xuất
+
+AI kiểm tra metadata: tên Google OAuth - DAYORA có trong trang, không có biểu mẫu Create note và có nút Edit; không xuất nội dung ghi chú. AI mở Meta for Developers, đi theo Login và Continue with Facebook, tới trang đăng nhập Facebook. Dừng để Liêm tự đăng nhập/xác minh. RUNBOOK được cập nhật OAuth đã lưu theo xác nhận Liêm và Facebook đang chờ đăng nhập.
+
+### Phản biện
+
+Mục ghi chú đã lưu không chứng minh giá trị Client Secret đúng, người nhận đã đọc được hoặc đăng nhập ứng dụng chạy hoàn chỉnh. Chưa tạo Facebook app, khai chính sách, gửi xét duyệt hoặc đổi Live; URL công khai còn chưa xác minh. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Liêm xác nhận đã lưu Google OAuth. Tiếp tục phạm vi tài khoản ngoài đã giao; Liêm tự đăng nhập Facebook cá nhân, email liên hệ ứng dụng dự kiến theo email đứng tên đã chốt. Chưa có xác nhận mới về cấu hình app hoặc quyền quản lý.
+
+### Người kiểm tra
+
+AI kiểm tra tên/trạng thái mục OAuth và bước đăng nhập Meta. Liêm tự đăng nhập; QA và người nhận chưa xác nhận tích hợp hoặc bàn giao hoàn tất.
+
+### Kiểm tra và minh chứng
+
+- Metadata Google OAuth - DAYORA: title present, Create note absent, Edit present; không sao chép bí mật.
+- Meta for Developers chuyển tới trang Facebook Log in sau thao tác Continue with Facebook; chưa nhập mật khẩu hoặc tạo app.
+- Nhánh vẫn setup/accounts-pm; chỉ RUNBOOK và nhật ký trong phạm vi được cập nhật, giữ nguyên thay đổi Obsidian. Log nối thêm, git diff --check đạt; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-022
+
+* Thời gian ghi: 2026-11-30T03:48:59+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-021; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Tiếp tục chuẩn bị tài khoản Meta for Developers sau bước Liêm tự đăng nhập Facebook.
+
+### Prompt
+
+Tóm lược: Liêm báo đã hoàn tất đăng nhập Facebook theo bước bàn giao trước đó.
+
+### Kết quả đề xuất
+
+AI kiểm tra Meta for Developers, thấy Bắt đầu thay cho Login và mở quy trình đăng ký. Trang có bốn bước Register, Verify account, Contact info, About you. Bước Register nêu tiếp tục đồng nghĩa chấp nhận Điều khoản nền tảng và Chính sách nhà phát triển. AI chưa bấm Tiếp tục; để Liêm tự đọc/xác nhận và hoàn tất các bước xác minh, thông tin cá nhân. RUNBOOK được cập nhật thành đang đăng ký developer.
+
+### Phản biện
+
+Đăng nhập Facebook chưa chứng minh tài khoản developer đã đăng ký hoặc app đã tạo. Chưa chấp nhận điều khoản thay Liêm, nhập số điện thoại/mã xác minh, tạo app, cấp quyền hoặc nộp xét duyệt. Chưa có phản biện riêng của thành viên khác.
+
+### Quyết định của nhóm
+
+Tiếp tục phạm vi tạo tài khoản/app Facebook đã giao; email liên hệ theo email đứng tên đã chốt. Điều khoản và xác minh do Liêm tự quyết định/thực hiện; chưa có xác nhận mới về app hoặc trạng thái Live.
+
+### Người kiểm tra
+
+Liêm xác nhận đăng nhập; AI kiểm tra các bước đăng ký. Liêm sẽ tự hoàn tất đăng ký; QA/người phối hợp chưa xác nhận app hoạt động.
+
+### Kiểm tra và minh chứng
+
+- Meta hiện trang Tạo tài khoản Meta for Developers; Register chưa hoàn tất, các bước sau đang chờ.
+- Nút Tiếp tục ở bước điều khoản chưa được AI bấm; không đọc hoặc ghi mật khẩu, mã xác minh.
+- RUNBOOK cập nhật, nhật ký nối thêm; git diff --check đạt, chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-023
+
+* Thời gian ghi: 2026-11-30T03:52:41+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-022; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, tìm kiếm web và tài liệu Meta; model chưa xác minh.
+
+### Mục đích
+
+Làm rõ thông báo thiết bị khi Liêm tự đăng ký Meta Developer.
+
+### Prompt
+
+Tóm lược: Liêm báo thông báo nói về thiết bị không hay sử dụng, chưa cung cấp nguyên văn.
+
+### Kết quả đề xuất
+
+AI hỏi nội dung đầy đủ và bước gặp thông báo; đối chiếu hướng dẫn bảo mật chung chính thức của Meta về thiết bị chưa nhận diện. Đề xuất thử bước xác minh bằng thiết bị/trình duyệt Liêm dùng Facebook thường xuyên, nêu là hướng kiểm tra chưa bảo đảm giải quyết. RUNBOOK cập nhật tình trạng cần làm rõ, không báo đăng ký đã hoàn tất.
+
+### Phản biện
+
+Chưa có nguyên văn nên không kết luận lỗi cụ thể, nguyên nhân hoặc thời gian chờ. Không áp dụng hướng dẫn từ diễn đàn để thay đổi mật khẩu/2FA hoặc vượt bước xác minh. Trình duyệt vẫn đang chờ người dùng hoàn tất bước thủ công; AI không điều khiển lại khi chỉ nhận câu hỏi bên lề.
+
+### Quyết định của nhóm
+
+Liêm cung cấp mô tả sơ bộ; chưa có quyết định hoặc kết quả mới về tài khoản developer. Giữ nguyên cấu hình, chờ thông tin cụ thể trước thao tác phụ thuộc.
+
+### Người kiểm tra
+
+AI đối chiếu hướng dẫn chung; Liêm cần cung cấp nguyên văn và tự thực hiện xác minh. Chưa quan sát được kết quả khắc phục.
+
+### Kiểm tra và minh chứng
+
+- Nguồn chính thức: https://www.meta.com/safety/topics/safety-basics/tools/security/.
+- Không gọi công cụ điều khiển trình duyệt trong lúc chờ người dùng hoàn tất xác minh; không đọc mật khẩu hoặc mã.
+- RUNBOOK cập nhật theo phản hồi chưa đầy đủ, log nối thêm; chưa commit/push hoặc đóng task.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-024
+
+* Thời gian ghi: 2026-11-30T03:54:24+07:00
+* Thời gian thực hiện: Trong lượt trao đổi hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-023; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex đọc ảnh Liêm cung cấp và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác định chính xác bước bị Meta hạn chế sau khi có ảnh thông báo.
+
+### Prompt
+
+Liêm gửi ảnh đăng ký Meta Developer đang báo không thể thực hiện thay đổi trên thiết bị không thường dùng.
+
+### Kết quả đề xuất
+
+AI quan sát Register đã có dấu hoàn tất, Contact info đang ở bước nhập mã email và bị hộp thông báo tạm chặn vì thiết bị không thường dùng. About you còn chờ. AI hướng dẫn Liêm thử hoàn tất trên thiết bị/profile trình duyệt thường dùng Facebook; nếu vẫn bị hạn chế thì theo thời gian chờ Meta áp dụng. RUNBOOK cập nhật trạng thái dựa trên ảnh thay cho mô tả chưa rõ ở mục trước.
+
+### Phản biện
+
+Thông báo không nêu thời hạn cụ thể nên không khẳng định phải chờ 24 hoặc 48 giờ. Đây là hạn chế đăng ký/xác minh của Meta, không có căn cứ sửa code DAYORA để giải quyết. Chưa có kết quả khắc phục; không thay đổi hoặc giảm bảo mật tài khoản.
+
+### Quyết định của nhóm
+
+Liêm cung cấp ảnh làm rõ bước bị chặn. Giữ phần Facebook chưa hoàn tất; người dùng tự thực hiện xác minh trên môi trường quen thuộc. Chưa tạo app hoặc có quyết định mới về người đứng tên.
+
+### Người kiểm tra
+
+AI đối chiếu trực tiếp ảnh; Liêm tự thực hiện hướng xử lý. Chưa có xác nhận của Meta hoặc nhóm về đăng ký thành công.
+
+### Kiểm tra và minh chứng
+
+- Nguồn: ảnh Liêm đính kèm trong lượt trao đổi ngày 30/11/2026; không sao chép ảnh hoặc thông tin xác minh vào repo.
+- Register hoàn tất; Contact info / mã email bị hạn chế do thiết bị không thường dùng; không có thời hạn cụ thể.
+- Không gọi công cụ điều khiển trình duyệt khi đang chờ người dùng xác minh. RUNBOOK cập nhật, log nối thêm; chưa commit/push.
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-025
+
+* Thời gian ghi: 2026-11-30T04:08:53+07:00
+* Thời gian thực hiện: Lượt trao đổi ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Triển khai và kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-024; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Meta for Developers, ảnh Liêm cung cấp và Git; model chưa xác minh.
+
+### Mục đích
+
+Tạo ứng dụng Facebook Login sau khi Liêm hoàn tất xác minh và cập nhật tình trạng tài khoản ngoài.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp ảnh About you/My Apps, mở tab để AI tiếp tục, tự xác nhận tạo ứng dụng rồi đồng ý cụ thể lưu callback Supabase và thêm quyền email.
+
+### Kết quả đề xuất
+
+AI chuẩn bị app DAYORA, email đứng tên đã chốt, chỉ chọn Facebook Login, chưa kết nối doanh nghiệp; dừng ở điều khoản để Liêm tự bấm Tạo ứng dụng. AI xác minh dashboard DAYORA, App ID 2338507426729763, Chưa đăng. Sau xác nhận của Liêm, đã lưu callback Supabase và thêm email; Meta báo Đã lưu thay đổi, email/public_profile Sẵn sàng thử nghiệm.
+
+### Phản biện
+
+Tạo app chưa chứng minh đăng nhập hoạt động hoặc đủ điều kiện phát hành. Meta liệt kê xác minh doanh nghiệp và xét duyệt; URL chính sách/website công khai chưa xác minh. Supabase Facebook chưa bật. Không đọc App Secret, cấp quyền thành viên, nộp xét duyệt hoặc giảm bảo vệ tài khoản. Bộ kiểm tra tự động từ chối cách thay toàn bộ phần sau tiêu đề Facebook vì rủi ro xóa mục phía sau; lệnh bị từ chối chưa chạy. Phương án an toàn giữ nguyên phần cũ, thay đúng một chuỗi trạng thái và nối thêm ghi chú mới.
+
+### Quyết định của nhóm
+
+Liêm tự chấp nhận điều khoản Meta và xác nhận lưu callback đúng dự án Supabase, thêm email để DAYORA xin email khi người dùng đăng nhập Facebook. Chưa có xác nhận Live hoặc bàn giao tích hợp.
+
+### Người kiểm tra
+
+Liêm xác nhận bước thủ công và phạm vi quyền; AI quan sát trực tiếp dashboard, thông báo lưu và trạng thái quyền. Nhóm chưa xác nhận kiểm thử đăng nhập.
+
+### Kiểm tra và minh chứng
+
+- Dashboard: https://developers.facebook.com/apps/2338507426729763/dashboard/; DAYORA, trạng thái Chưa đăng.
+- Callback Supabase đã lưu; email và public_profile Sẵn sàng thử nghiệm. Không cấp các quyền khác.
+- RUNBOOK chỉ thay đúng một trạng thái và nối thêm ghi chú, log nối thêm; kiểm tra git diff --check. Không chạy test chức năng, chưa commit/push/đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-026
+
+* Thời gian ghi: 2026-11-30T04:13:25+07:00
+* Thời gian thực hiện: Lượt trao đổi ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-025; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Supabase/Meta và Git; model chưa xác minh.
+
+### Mục đích
+
+Xác minh Facebook provider sau khi Liêm tự nhập thông tin xác thực và lưu.
+
+### Prompt
+
+Liêm báo đã lưu sau hướng dẫn tự nhập Facebook App Secret vào Supabase, bật provider và giữ tùy chọn cho phép thiếu email ở trạng thái tắt.
+
+### Kết quả đề xuất
+
+AI xác minh danh sách provider hiển thị Facebook Enabled, sau đó mở lại biểu mẫu: Facebook enabled bật, Allow users without an email tắt, Save bị vô hiệu hóa. AI chỉ xuất các giá trị boolean kiểm tra, không xuất nội dung trường khóa; đóng biểu mẫu sau kiểm tra. RUNBOOK cập nhật đúng hai trạng thái hiện hành và nối thêm ghi chú, giữ nguyên lịch sử chuẩn bị.
+
+### Phản biện
+
+Provider Enabled chỉ xác nhận cấu hình đã lưu, chưa chứng minh OAuth từ giao diện DAYORA hoạt động. App Meta chưa đăng, URL công khai/xét duyệt chưa hoàn tất. Chưa xác minh Facebook App Secret đã có trong Proton hoặc thành viên đã nhận quyền/khóa. Không suy ra task tài khoản ngoài đã hoàn thành.
+
+### Quyết định của nhóm
+
+Liêm tự nhập và lưu bí mật theo phạm vi đã xác nhận. Tiếp tục chuẩn bị lưu thông tin Facebook vào kho chung; không công khai khóa, không cấp quyền mới hoặc đóng issue khi chưa đủ minh chứng.
+
+### Người kiểm tra
+
+Liêm xác nhận đã lưu; AI đối chiếu trạng thái provider và công tắc trực tiếp trên Supabase. Chưa có xác nhận kiểm thử/bàn giao từ QA hoặc người tích hợp.
+
+### Kiểm tra và minh chứng
+
+- Supabase DAYORA: Facebook Enabled, Facebook enabled bật, Allow users without an email tắt, Save disabled sau mở lại.
+- Không chạy thử đăng nhập hay API; không đọc/xuất giá trị App Secret vào chat hoặc repo.
+- RUNBOOK thay đúng hai chuỗi trạng thái và nối ghi chú; log nối thêm, kiểm tra git diff --check; chưa commit/push/đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-027
+
+* Thời gian ghi: 2026-11-30T04:18:06+07:00
+* Thời gian thực hiện: Lượt trao đổi ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Triển khai và kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-026; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, trình duyệt Proton Pass và Git; model chưa xác minh.
+
+### Mục đích
+
+Lưu thông tin Facebook OAuth vào kho bí mật dùng chung đã được Liêm duyệt và xác minh trạng thái lưu.
+
+### Prompt
+
+Tóm lược: Liêm báo đã mở khóa Proton, sau đó báo đã lưu ghi chú Facebook OAuth theo hướng dẫn tự nhập App Secret và bấm Create note.
+
+### Kết quả đề xuất
+
+AI tạo biểu mẫu Note trong DAYORA - Kho chung, điền tên Facebook OAuth - DAYORA, App ID công khai 2338507426729763, callback Supabase và thông tin phụ trách. App Secret chỉ có chỗ giữ để Liêm tự thay. AI bàn giao để Liêm nhập/lưu; sau phản hồi đã lưu, chỉ xuất boolean kiểm tra tên ghi chú, nút Edit, không còn Create note, đúng kho chung. Cả bốn dấu hiệu đều phù hợp việc đã lưu.
+
+### Phản biện
+
+Không xác minh giá trị App Secret hoặc thử gọi dịch vụ; tên mục và nút Edit chỉ chứng minh ghi chú đã lưu. Chưa xác nhận Kiệt/Ngọc nhận lời mời hoặc đọc được mục; không cấp thêm quyền. Facebook chưa đăng công khai, chưa kiểm thử OAuth từ DAYORA. Không coi SETUP-ACCOUNTS-PM đã xong.
+
+### Quyết định của nhóm
+
+Liêm tự lưu khóa Facebook vào kho chung đã thống nhất. Quyền kho theo xác nhận trước cho Kiệt/Ngọc Editor; không có thay đổi quyền hoặc gửi lời mời mới trong lượt này. RUNBOOK cập nhật trạng thái hiện hành và nối ghi chú bàn giao.
+
+### Người kiểm tra
+
+Liêm xác nhận đã lưu; AI kiểm tra metadata, không đọc/xuất nội dung khóa. Người nhận và QA chưa xác nhận bàn giao hoặc kiểm thử chức năng.
+
+### Kiểm tra và minh chứng
+
+- Facebook OAuth - DAYORA hiện có trong DAYORA - Kho chung, Edit có sẵn, Create note không còn.
+- RUNBOOK thay đúng một trạng thái và nối ghi chú; AI log nối thêm, giữ nguyên nội dung cũ. Kiểm tra git diff --check cho hai file.
+- Không chạy test chức năng; chưa commit/push/đóng issue. Các thay đổi ngoài phạm vi được giữ nguyên.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-028
+
+* Thời gian ghi: 2026-11-30T16:22:48+07:00
+* Thời gian thực hiện: Lượt trao đổi ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-027; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Proton Pass qua trình duyệt và Git; model chưa xác minh.
+
+### Mục đích
+
+Kiểm tra phản hồi Ngọc chưa truy cập được kho chung và thực hiện xác nhận nếu có yêu cầu hợp lệ.
+
+### Prompt
+
+Liêm chuyển ảnh phản hồi Ngọc chờ chủ kho xác nhận, tự mở khóa Proton khi được yêu cầu, rồi xác nhận đồng ý cho Ngọc truy cập kho với quyền Editor.
+
+### Kết quả đề xuất
+
+AI mở Manage access đúng DAYORA - Kho chung. Ban đầu thấy Confirm access dưới email Ngọc, chưa bấm và hỏi xác nhận cụ thể vì kho có các khóa. Sau khi Liêm đồng ý, nút không còn; cả khi đóng/mở lại Manage access và đợi tải xong vẫn Invitation sent với mô tả người nhận chưa chấp nhận. Menu riêng của lời mời Ngọc chỉ có Resend invitation và Remove access. Chưa thực hiện được Confirm access; không gửi lại hoặc xóa lời mời.
+
+### Phản biện
+
+Trạng thái khác giữa các lần đọc không đủ để kết luận Ngọc đã được cấp quyền hoặc đã nhận kho. Không suy ra đăng nhập Proton đồng nghĩa chấp nhận lời mời. Phạm vi xác nhận của Liêm là Ngọc Editor trong kho hiện tại; không áp dụng cho người nhận khác, quyền rộng hơn hoặc gửi lời mời mới. Giá trị khóa không được đưa vào tài liệu.
+
+### Quyết định của nhóm
+
+Liêm đồng ý xác nhận Ngọc quyền Editor. Giữ nguyên lời mời hiện tại và cần Ngọc kiểm tra đúng tài khoản, mở/nhận lời mời; chưa báo bàn giao thành công hoặc đóng task.
+
+### Người kiểm tra
+
+AI kiểm tra trực tiếp Manage access và menu của Ngọc. Liêm xác nhận phạm vi truy cập; Ngọc chưa xác nhận xem được các mục.
+
+### Kiểm tra và minh chứng
+
+- Kho DAYORA - Kho chung có 3 mục; Members chỉ có Liêm Owner, Kiệt/Ngọc vẫn ở Invitations trong lần kiểm tra cuối.
+- Nút Confirm access không có trong lần kiểm tra sau khi Liêm đồng ý; menu của Ngọc chỉ có gửi lại và gỡ quyền, chưa chọn thao tác nào.
+- RUNBOOK và log chỉ nối thêm kết quả, kiểm tra git diff --check; không commit/push hoặc đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-029
+
+* Thời gian ghi: 2026-11-30T16:43:39+07:00
+* Thời gian thực hiện: Lượt trao đổi ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-028; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git, Node/npm, trình duyệt cục bộ và tài liệu chính thức Meta/Supabase; model chưa xác minh.
+
+### Mục đích
+
+Hoàn thiện những phần không phụ thuộc phản hồi thành viên: trang quyền riêng tư, hướng dẫn xóa dữ liệu, liên kết chân trang và tài liệu bàn giao theo task tài khoản.
+
+### Prompt
+
+Tóm lược: sau khi làm rõ không cần chờ cả bốn người để tiếp tục, Liêm yêu cầu làm cho xong những phần có thể làm ngay.
+
+### Kết quả đề xuất
+
+AI đọc AGENTS, quy tắc log, App/footer/auth/cart/schema và tài liệu chính thức. Tạo apps/web/public/privacy-policy/index.html, apps/web/public/data-deletion/index.html và policy.css; thêm hai liên kết footer bằng BASE_URL. Chọn trang tĩnh để không cần API, đăng nhập hoặc JavaScript và có thể mở trực tiếp khi deploy. Tạo docs/ACCOUNTS-HANDOFF.md, nối RUNBOOK với phân công và phần còn chờ. Nội dung tách đăng nhập liên kết đã chuẩn bị khỏi việc chưa kiểm thử; hướng dẫn tiếp nhận email thủ công, không thêm endpoint xóa hoặc tác động dữ liệu.
+
+### Phản biện
+
+Mã nhánh hiện tại chưa có SDK/luồng đăng nhập Supabase trên frontend. Provider Enabled không chứng minh tích hợp thành công. Không tự triển khai OAuth thay Hoàn/Phúc, đổi cấu trúc DB, đặt SLA lưu/xóa, thực hiện xóa dữ liệu, phát hành Meta hoặc khai URL giả. Chính sách là nội dung chuẩn bị cần PM/QA rà soát trước công bố, không phải kết luận tuân thủ pháp luật. Ngọc/Kiệt chưa có xác nhận truy cập kho mới; không đổi trạng thái bàn giao.
+
+### Quyết định của nhóm
+
+Liêm cho phép làm tiếp phần độc lập trong phạm vi tài khoản/chính sách đã thảo luận. Chưa có quyết định chung mới về thời hạn lưu dữ liệu, quy trình backup, deploy hoặc đóng task. Chưa có xác nhận rà soát nội dung từ Ngọc.
+
+### Người kiểm tra
+
+AI kiểm tra build, lint và trình duyệt; Liêm/Ngọc chờ rà soát nội dung trước công bố. Các thành viên chưa xác nhận kết quả tích hợp hoặc nhận đủ cấu hình.
+
+### Kiểm tra và minh chứng
+
+- npm run build -w web: đạt. Cảnh báo bundle ứng dụng hơn 500 kB; build không lỗi.
+- npm run lint -w web: đạt.
+- Trình duyệt: hai trang ở 1366×768 và 390×844, không tràn ngang; CSS hiển thị. Liên kết qua lại, từ footer React và tải lại trực tiếp trang quyền riêng tư hoạt động.
+- Đối chiếu URL mailto bằng DOM, không gửi thư; không gọi OAuth/SePay hoặc thao tác xóa. Preview chỉ bind 127.0.0.1:4175 để xem tại máy.
+- Nguồn: https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/data-deletion-callback và https://supabase.com/docs/guides/auth/social-sign-in/auth-facebook.
+- RUNBOOK và log nối thêm; git diff --check trong bước kiểm tra cuối. Không commit/push/deploy/đóng issue; giữ nguyên thay đổi .obsidian và cấu hình bí mật.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-030
+
+* Thời gian ghi: 2026-11-30T16:56:18+07:00
+* Thời gian thực hiện: Lượt đối chiếu hiện tại ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Đính chính
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-029; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, GitHub CLI đọc issue, tìm kiếm tệp và Git; model chưa xác minh. Web fetch không đọc được issue, sau đó CLI đọc thành công.
+
+### Mục đích
+
+Kiểm tra đúng trách nhiệm các thành viên sau phản hồi của Phúc và sửa hướng dẫn bàn giao đã gộp quá nhiều điều kiện lập trình/QA.
+
+### Prompt
+
+Tóm lược: Liêm cung cấp ảnh Phúc báo chưa làm các phần được nhắc, hỏi Phúc cần làm gì rồi yêu cầu kiểm tra những người khác.
+
+### Kết quả đề xuất
+
+AI đọc lại issue gốc SETUP-ACCOUNTS-PM, task backend SePay, DO SePay, QA SePay, admin SePay và API công khai; đối chiếu Roadmap/lộ trình P6. Xác minh Phúc có PRJ-P6-FD2-2 cho nút Google/Facebook, callback, chính sách; Hoàn có API OAuth và Gemini P6, Kiệt có cấu hình Gemini P6. SePay hiện tại chia Hoàn backend, Kiệt môi trường/webhook, Ngọc QA, Phúc admin. Sửa đúng bốn dòng phân công trong ACCOUNTS-HANDOFF, nối phần làm rõ và RUNBOOK; không sửa lịch sử log hoặc tài liệu cá nhân của người khác.
+
+### Phản biện
+
+Các câu trả lời trước và bảng bàn giao ở mục 029 đã gộp kết quả deploy, tích hợp và QA với xác nhận nhận tài khoản, dễ gây hiểu nhầm phải chờ bốn người làm xong toàn bộ. Tiêu chí gốc chỉ liệt kê Kiệt/Hoàn/Phúc xác nhận có thông tin để làm; Ngọc phối hợp quản lý theo quyết định Liêm. Phúc chưa làm Google/Facebook trước đây không phủ nhận task P6 đã được phân công. Báo đã biết task chưa tương đương đã nhận đủ cấu hình. Issue Open không chứng minh chưa có code; lượt này không kiểm chứng merge hoặc chạy tích hợp.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu rà soát; AI sửa phần hướng dẫn của PM theo nguồn đã kiểm tra, không tự giao thêm công việc hoặc tuyên bố đổi phân công. Chưa có xác nhận nhận thông tin của các thành viên hoặc đồng thuận mới về hoàn thành task.
+
+### Người kiểm tra
+
+AI đối chiếu trực tiếp mô tả issue và Roadmap/lộ trình. Phản hồi Phúc do Liêm cung cấp qua ảnh; chưa có phản hồi mới của Kiệt/Hoàn/Ngọc, PM còn cần trao đổi và xác nhận bàn giao thực tế.
+
+### Kiểm tra và minh chứng
+
+- Roadmap PRJ-P6-BD1-1/BD1-2, FD2-2, DO-1; docs/learning/BD1-Hoan/LP-BD1-Hoan-P6.md, FD2-Phuc/LP-FD2-Phuc-P6.md, DO-Kiet/LP-DO-Kiet-P6.md.
+- GitHub CLI đọc thành công mô tả/tiêu chí các issue; không bình luận, gửi tin, đổi trạng thái hoặc quyền.
+- ACCOUNTS-HANDOFF thay đúng bốn dòng, RUNBOOK và log chỉ nối thêm. Kiểm tra git diff --check; không đổi code nên không chạy lại build/lint; chưa commit/push/đóng issue.
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-031
+
+* Thời gian ghi: 2026-11-30T17:01:13+07:00
+* Thời gian thực hiện: Lượt chuẩn bị commit ngày 30/11/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-029, LIEM-20261129-ACCOUNTS-H82-030; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git và Node.js kiểm tra phần thay đổi; model chưa xác minh.
+
+### Mục đích
+
+Kiểm tra và chuẩn bị đưa phần tài khoản, trang chính sách và hướng dẫn bàn giao lên nhánh setup/accounts-pm theo yêu cầu Liêm.
+
+### Prompt
+
+Liêm yêu cầu commit và push sau khi được giải thích quy trình nhánh, PR, review rồi mới merge/deploy.
+
+### Kết quả đề xuất
+
+AI xác minh đúng nhánh setup/accounts-pm và remote repo nhóm, nhánh đích chưa có trên remote tại lần kiểm tra. Danh sách chuẩn bị gồm hai trang HTML, policy.css, SiteFooter.tsx, ACCOUNTS-HANDOFF.md, RUNBOOK.md và AI log Liêm. Quét phần thêm bằng các mẫu khóa Google/Gemini, token GitHub/JWT, private key, URL DB có mật khẩu, email mời riêng và tham chiếu repo ngoài: chưa thấy mẫu khớp. Giữ các thay đổi .obsidian ngoài commit. Commit/push sẽ thực hiện sau mục kiểm tra này; chưa ghi SHA hoặc kết quả khi lệnh chưa chạy.
+
+### Phản biện
+
+Quét mẫu không bảo đảm phát hiện mọi bí mật; đã giới hạn vào tệp liên quan và không đưa .env hoặc giá trị khóa vào phần thay đổi. Build/lint và kiểm tra giao diện đã đạt ở mục 029, code chưa đổi thêm nên không chạy lặp. Push nhánh không có nghĩa đã merge, deploy hoặc hoàn thành SETUP-ACCOUNTS-PM.
+
+### Quyết định của nhóm
+
+Liêm cho phép commit và push nhánh này. Chưa yêu cầu merge main hoặc đóng issue; phần nội dung chính sách/bàn giao và xác nhận người nhận vẫn cần review theo tài liệu.
+
+### Người kiểm tra
+
+AI kiểm tra nhánh, danh sách file, diff và mẫu bí mật. Liêm cho phép đẩy nhánh; reviewer chưa duyệt nội dung PR trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- git diff --check đạt; build/lint và desktop/mobile đã ghi ở mục 029.
+- Rà phần thêm của 7 file theo các mẫu nêu trên không có kết quả khớp; không in giá trị bí mật.
+- Chỉ stage đúng 7 file, kiểm tra staged diff trước commit. Không dùng add toàn bộ, force push, merge main hoặc đóng issue.
