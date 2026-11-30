@@ -60,3 +60,12 @@ Nguồn kỹ thuật: [Vite SPA trên Vercel](https://vercel.com/docs/frameworks
 - Bản nền trắng bị Meta từ chối với thông báo Hình ảnh có nền trắng. Đã chuyển sang bản trong suốt; khung crop bao toàn bộ ảnh, không cắt chữ/viền. UI Meta hiện Replace app icon, đúng tên file và Đã lưu thay đổi; banner thiếu App icon không còn.
 - Ứng dụng vẫn Chưa đăng. Trang Đăng có nút Đăng bị vô hiệu hóa và yêu cầu Xác minh doanh nghiệp. Mở Bắt đầu xác minh cho thấy cần Kết nối với Meta Business Suite, xác minh trang quản lý tài sản doanh nghiệp để truy cập dữ liệu của người ngoài; màn này chỉ có Tạo tài khoản mới/Hủy. Chưa tạo business account, cung cấp thông tin/giấy tờ, gửi xét duyệt hoặc bật Live.
 - SETUP-ACCOUNTS-PM chưa đóng. Phần Meta phát hành cần Liêm quyết định và hoàn tất quy trình với thông tin thật; không coi tạo app/khóa, logo và URL là đã được duyệt Facebook Login công khai.
+
+
+## Preview của nhánh cũ không tìm thấy dist — đối chiếu 01/12/2026
+
+Trường hợp đã xác minh ở PR 741: Vercel build hoàn tất rồi báo STATIC_BUILD_NO_OUT_DIR, không tìm thấy dist ở gốc. Nhánh prj/p2-qa-1 chưa có vercel.json đã merge trên main; npm build workspace tạo output web ở apps/web/dist. Chạy lại deployment của cùng commit cũ không bổ sung được cấu hình đang thiếu.
+
+Đã cập nhật nhánh PR bằng main (không merge PR vào main), dùng kiểm tra expected head để tránh ghi đè cập nhật đồng thời. Commit mới a6a29ae có vercel.json giống main, giữ nguyên byte dòng TC-P2-07 và diff PR vẫn chỉ một dòng TEST-CASES.md. Vercel tự tạo deployment mới 4J3z96AKGWdLL2FpqmdJJCRJH5p5, trạng thái Ready; CI check/contract-check và Vercel đều pass.
+
+Preview nhánh: https://ecommerce-dayora-project-git-prj-p2-qa-1-dayora4.vercel.app. Đã mở /api/health nhận JSON status ok/service dayora-api, /privacy-policy/ có đúng trang riêng, /san-pham tải 26 sản phẩm. Đây là kiểm tra triển khai/routing, không phải chạy lại toàn bộ ca nghiệm thu P2; reviewer vẫn cần đối chiếu commit mới trước merge. Không đổi cài đặt Vercel chung hoặc bỏ qua check đỏ.

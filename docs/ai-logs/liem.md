@@ -6494,3 +6494,50 @@ AI kiểm phạm vi stage, mẫu bí mật, byte tiền tố log, lint, build v�
 - Quét phần thêm không khớp mẫu khóa/chuỗi DB/private recipient; kiểm bảng tài khoản hợp lệ, logo 1024x1024 RGBA dưới 5 MB và log cũ giữ nguyên.
 - npm run lint -w web, npm run build -w web: exit 0. Dist có đúng PNG cuối, không chứa bản logo trắng thử. Không cần kiểm responsive mới vì không đổi giao diện ứng dụng.
 - Mục log chỉ nối thêm; kết quả PR/CI báo sau khi tồn tại. Chưa merge hoặc đóng SETUP-ACCOUNTS-PM.
+
+
+---
+
+## P3 / LIEM-20261129-ACCOUNTS-H82-050
+
+* Thời gian ghi: 2026-12-01T02:55:06+07:00
+* Thời gian thực hiện: Lượt xử lý Preview PR QA P2 và tiếp tục bàn giao ngày 01/12/2026; mốc bắt đầu chưa xác minh.
+* Mã phiên nhật ký: LIEM-20261129-ACCOUNTS-H82
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261129-ACCOUNTS-H82-049; PR 741; PR 742; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, Git/GitHub CLI/API, trình duyệt Vercel và Preview DAYORA.
+
+### Mục đích
+
+Kiểm tra phản hồi Ngọc về CI xanh nhưng Vercel đỏ trên PR P2, sửa nguyên nhân triển khai trong phạm vi được giao rồi tiếp tục PR bàn giao tài khoản.
+
+### Prompt
+
+Tóm lược: Liêm chuyển Ngọc báo CI 741 đã pass, nhánh P2 chưa có vercel.json của main, yêu cầu kiểm tra log Vercel để xác định cập nhật nhánh/chạy lại Preview trước merge và tiếp tục công việc.
+
+### Kết quả đề xuất
+
+PR tài khoản 742 đã tạo tại https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/742, head 005ed36, đúng năm file, CI/contract-check/Vercel đều SUCCESS khi kiểm tra. PR 741 head cũ 1b0ec4c chỉ đổi một dòng TC-P2-07; CI pass, Vercel deployment 9m2ewhD62LrzfmZSzVAyRwSQjVcV thất bại. Đọc log cho thấy API/web build đã chạy xong, Vercel báo STATIC_BUILD_NO_OUT_DIR vì tìm dist gốc. Fetch đối chiếu nhánh thiếu vercel.json, main có build web/output apps/web/dist. Cập nhật nhánh PR 741 bằng main qua update-branch với expected head SHA cũ, không merge PR vào main. Head mới a6a29ae; xác minh cấu hình trùng blob main, main là tổ tiên, dòng TC-P2-07 nguyên byte và diff PR vẫn chỉ một dòng một file. Vercel tạo deployment 4J3z96AKGWdLL2FpqmdJJCRJH5p5; theo dõi tới CI check pass 1m23s, contract-check pass 13s, Vercel pass/Ready. Mở Preview kiểm tra API health, trang chính sách, catalog. Nối hướng xử lý vào VERCEL-DEPLOY và log Liêm; không sửa log của Ngọc.
+
+### Phản biện
+
+Nguyên nhân là cấu hình output trên nhánh cũ, không kết luận thay đổi Expected của QA gây lỗi build. Không chỉ Redeploy commit thiếu config, đổi output settings chung, bỏ qua check hoặc force push. Update branch không đồng nghĩa đã merge vào main; không tự đóng task hoặc thay kết quả retest thủ công của Ngọc. Chỉ kiểm triển khai/routing, chưa chạy lại TC-P2-07 UI/API hoặc OAuth/thanh toán. Contract check SUCCESS là trạng thái workflow, không khẳng định baseline hợp đồng không có cảnh báo/lỗi được cho phép. Kết quả CI 742 nêu trên thuộc head 005ed36, sau khi push log bổ sung phải đối chiếu head mới.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu kiểm tra và xử lý Preview trước merge rồi tiếp tục. Chưa có yêu cầu merge 741/742 hoặc đóng task. Phạm vi demo Facebook vẫn chờ Minh xác nhận theo đề xuất Ngọc.
+
+### Người kiểm tra
+
+AI đọc log Vercel thật, so sánh Git, kiểm workflow và Preview qua trình duyệt. Ngọc cung cấp cảnh báo và reviewer hiện ghi APPROVED; vẫn cần review head cập nhật theo quy trình nhóm.
+
+### Kiểm tra và minh chứng
+
+- PR 741 head a6a29ae1d2048676b89c4019840fc33834d49fe0; vercel.json giống main, TC-P2-07 nguyên vẹn; diff chỉ docs/testing/TEST-CASES.md một dòng.
+- Các check của head mới pass; Vercel dashboard Ready, nguồn đúng a6a29ae. Preview /api/health trả status ok/service dayora-api, /privacy-policy/ đúng trang, /san-pham có 26 sản phẩm.
+- PR 742 tồn tại, đúng nhánh docs/accounts-handoff-urls và năm file; head 005ed36 đã có CI/Vercel xanh trước phần log mới.
+- Không sửa service secrets, quyền truy cập, production deployment hoặc log người khác. Log chỉ nối thêm, giữ byte tiền tố; git diff --check trước commit phần ghi nhận mới. Chưa merge hoặc đóng issue.
