@@ -16,7 +16,7 @@ Công nghệ sử dụng:
 
 * Lưu ảnh: Supabase Storage.
 
-* Thanh toán thử nghiệm: VNPay Sandbox.
+* Thanh toán thử nghiệm: SePay (QR chuyển khoản, Test mode; theo DECISIONS K12).
 
 * Quản lý mã nguồn và công việc: Git, GitHub và GitHub Issues.
 
@@ -161,7 +161,7 @@ Cuối công việc, nêu tệp log và mã mục đã thêm, kết quả kiểm
 
 ## 5. Security
 
-Không đưa mật khẩu, token, khóa VNPay, khóa Supabase có quyền cao hoặc chuỗi kết nối vào mã nguồn công khai.
+Không đưa mật khẩu, token, khóa webhook SePay, khóa Supabase có quyền cao hoặc chuỗi kết nối vào mã nguồn công khai.
 
 Thông tin bí mật được quản lý bằng biến môi trường. Tệp cấu hình mẫu chỉ chứa giá trị minh họa.
 
@@ -173,7 +173,7 @@ Kiểm tra đăng nhập, quyền quản trị và quyền sở hữu tài nguy�
 
 Không tin giá, mức giảm, tồn kho hoặc trạng thái thanh toán gửi từ trình duyệt.
 
-Xác thực kết quả VNPay và kiểm tra đơn, số tiền, trạng thái trước khi ghi nhận thanh toán. Không chỉ dựa vào trang chuyển hướng trình duyệt.
+Xác thực khóa webhook SePay và kiểm tra giao dịch tiền vào, số tài khoản, mã đơn, số tiền và trạng thái trước khi ghi nhận thanh toán. Chống trùng theo id giao dịch; trình duyệt chỉ hỏi lại trạng thái đơn, không tự đánh dấu đã trả tiền.
 
 Xử lý sự kiện lặp và cập nhật đồng thời để tránh đơn, tiền, tồn kho hoặc lượt voucher bị ghi nhận sai.
 

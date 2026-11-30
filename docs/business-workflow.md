@@ -4,7 +4,7 @@
 
 DAYORA có hai luồng chính: tạo bộ và mua bằng Kit Builder; mua từng sản phẩm. Hai luồng dùng chung giỏ hàng, checkout, thanh toán và xử lý đơn.
 
-Các bên tham gia: khách chưa đăng nhập hoặc khách hàng, hệ thống DAYORA, VNPay Sandbox và quản trị viên. Quyền truy cập theo [user-roles.md](user-roles.md); phạm vi và tiêu chí nghiệm thu theo [REQUIREMENTS.md](../REQUIREMENTS.md).
+Các bên tham gia: khách chưa đăng nhập hoặc khách hàng, hệ thống DAYORA, SePay Test mode và quản trị viên. Quyền truy cập theo [user-roles.md](user-roles.md); phạm vi và tiêu chí nghiệm thu theo [REQUIREMENTS.md](../REQUIREMENTS.md).
 
 Khách chưa đăng nhập được xem sản phẩm và dùng Builder, cần đăng nhập trước khi thêm giỏ và đặt hàng. Hệ thống giữ lựa chọn qua đăng nhập và kiểm tra lại dữ liệu trước thao tác tiếp theo.
 
@@ -51,13 +51,13 @@ Kiểm tra và cập nhật tồn, voucher theo chính sách được thống nh
 
 Thời điểm giữ, trừ, hoàn tồn và thời hạn đơn chờ phải được chốt trước khi lập trình; tài liệu này không tự đặt giá trị thời hạn.
 
-### 4.3. Thanh toán VNPay Sandbox
+### 4.3. Thanh toán SePay Test mode
 
-Backend tạo yêu cầu thanh toán gắn đúng đơn và số tiền, sau đó chuyển khách sang VNPay Sandbox.
+Backend tạo thông tin QR chuyển khoản cho đơn của khách, kèm số tiền và nội dung mã đơn. Khách thực hiện giao dịch mô phỏng trong SePay Test mode khi phát triển.
 
-Khi nhận kết quả, Backend kiểm tra chữ ký, thông tin đơn, số tiền và trạng thái trước khi cập nhật. Kết quả chuyển hướng trên trình duyệt không được dùng như căn cứ duy nhất để ghi nhận tiền hoặc hủy đơn.
+Khi nhận webhook, Backend xác thực khóa Apikey, giao dịch tiền vào, số tài khoản, mã đơn, số tiền và trạng thái trước khi cập nhật. Trình duyệt chỉ hỏi lại trạng thái đơn từ API; không tự ghi nhận đã trả tiền.
 
-Thông báo lặp phải được xử lý nhất quán, không ghi nhận tiền hoặc cập nhật tồn nhiều lần. Các trường hợp thất bại, khách hủy, mất kết nối, không quay lại website hoặc kết quả đến muộn được xử lý theo trạng thái thực tế và chính sách đã chốt.
+Thông báo lặp phải được xử lý nhất quán, không ghi nhận tiền hoặc cập nhật tồn nhiều lần. Nếu khách không chuyển khoản thì không có webhook thành công; đơn hết hạn hoặc bị hủy theo trạng thái thực tế. Webhook đến muộn được xử lý theo D07.
 
 ### 4.4. Xử lý và giao hàng
 

@@ -55,7 +55,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 - [A6. Watermark trong video và ảnh](../PITFALLS.md#a6)
 - [A10. Font phải đọc được tiếng Việt](../PITFALLS.md#a10)
 - [A9. Trang danh mục phải "vừa một màn hình"](../PITFALLS.md#a9)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [D6. Giữ bộ Kit khi phải đi đăng nhập](../PITFALLS.md#d6)
 - [D4. Dấu tiếng Việt bị cắt ở tiêu đề có hiệu ứng](../PITFALLS.md#d4)
 

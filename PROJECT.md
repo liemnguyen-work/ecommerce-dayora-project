@@ -13,7 +13,7 @@ tags: [harness, project]
 ## Stack (kế hoạch, chốt ở [DECISIONS](docs/DECISIONS.md) K01–K07)
 - `apps/web`: React + TypeScript + Vite + Tailwind CSS.
 - `apps/api`: NestJS (Express) + ORM + PostgreSQL trên Supabase.
-- Thanh toán: VNPay Sandbox. Deploy: web → Vercel, API → Render, DB → Supabase.
+- Thanh toán: SePay (QR chuyển khoản, Test mode; theo DECISIONS K12 từ 26/11/2026). Deploy: web → Vercel, API → Render, DB → Supabase.
 - Chi tiết: [ARCHITECTURE](docs/ARCHITECTURE.md).
 
 ## Lệnh
@@ -40,4 +40,4 @@ Có sẵn ngay:
 ## Không bao giờ
 - Không dùng dữ liệu cá nhân thật, tài khoản thật; dữ liệu mẫu ghi rõ nguồn.
 - Không dùng ảnh/mã không rõ quyền; ghi nguồn ở [SOURCE-INVENTORY](docs/SOURCE-INVENTORY.md).
-- Không để khóa bí mật (VNPay hash secret, Supabase service key, JWT secret) trong frontend hay git.
+- Không để khóa bí mật (khóa webhook SePay, Supabase service key, JWT secret) trong frontend hay git.

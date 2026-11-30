@@ -49,7 +49,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Ngọc, vai trò QA/Tester trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P5 - Quản trị quy tắc, dashboard, bảo mật.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
@@ -69,7 +69,7 @@ Bắt đầu bằng việc hỏi tôi đã biết gì về <chủ đề đầu t
 
 ### 3. Ca kiểm thử bảo mật
 ```text
-Viết 12 ca kiểm thử bảo mật cho DAYORA (XSS, SQLi, CSRF, IDOR, phân quyền admin, lộ secret, brute-force, IPN giả): bước, dữ liệu, kết quả mong đợi, cách chụp minh chứng. Chỉ dùng trên môi trường của nhóm.
+Viết 12 ca kiểm thử bảo mật cho DAYORA (XSS, SQLi, CSRF, IDOR, phân quyền admin, lộ secret, brute-force, webhook giả): bước, dữ liệu, kết quả mong đợi, cách chụp minh chứng. Chỉ dùng trên môi trường của nhóm.
 ```
 
 ### 4. Chọn bộ hồi quy

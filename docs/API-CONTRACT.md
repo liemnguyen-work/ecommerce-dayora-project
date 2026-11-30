@@ -360,6 +360,17 @@
 - `POST /payments/vnpay/:orderId`
 - `POST /reviews`
 
+## Thay đổi đã chốt, chưa có trong code: cổng thanh toán SePay
+
+Từ 26/11/2026 nhóm dùng SePay thay VNPay (DECISIONS K12). Bảng route ở trên và khối dữ liệu bên dưới vẫn là của VNPay cho đến khi PR của BD1 (PRJ-P3-BD1-SEPAY) merge; PR đó phải sinh lại hợp đồng bằng công cụ, không sửa tay. Route đích:
+
+| Route | Xác thực | Vào | Ra |
+|---|---|---|---|
+| `POST /payments/sepay/:orderId` | JWT, đúng chủ đơn | không có body | `{ qrUrl, accountNumber, accountName, bank, amount, content, expiresAt }`; 404 sai chủ đơn, 409 đơn không còn thanh toán được |
+| `POST /payments/sepay/webhook` | header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>` | JSON SePay: `id`, `gateway`, `transactionDate`, `accountNumber`, `subAccount`, `code`, `content`, `transferType`, `transferAmount`, `accumulated`, `referenceCode` | 200 `{ "success": true }` khi đã nhận (kể cả trùng hoặc lệch tiền, để SePay không gửi lại); 401 sai khóa |
+
+Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payments/vnpay/ipn`. Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id` có sẵn. Bảng `Payment` giữ nguyên: `provider = 'SEPAY'`, `txnNo` = `id` của SePay.
+
 ## Dữ liệu cho công cụ kiểm tra (không sửa tay)
 
 ```json contract-data

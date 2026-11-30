@@ -19,7 +19,7 @@ Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (
 - [ ] Không có `.env`, khóa, mật khẩu trong git (`git ls-files | grep -i env` chỉ ra `.env.example`)
 
 ## Chức năng (không còn lỗi chặn mua)
-- [ ] AC01 đi trọn: chọn hàng → giỏ → checkout → VNPay Sandbox → IPN → đơn "Đã thanh toán"
+- [ ] AC01 đi trọn: chọn hàng → giỏ → checkout → QR → giao dịch SePay Test mode → webhook → đơn "Đã thanh toán"
 - [ ] Kit Builder đưa bộ vào giỏ, kể cả khi chưa đăng nhập
 - [ ] Không còn lỗi Critical/High mở sau usability ([USABILITY](testing/USABILITY.md))
 - [ ] Tài khoản demo khách + admin ghi trong phụ lục, mật khẩu riêng cho buổi chấm

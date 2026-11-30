@@ -12,7 +12,7 @@ dates: "09/12 – 15/12/2026"
 **Mục tiêu chung của phase:** Chạy toàn bộ bộ test, test đồng thời, thử nghiệm 8 người dùng; sửa lỗi; nếu core đạt thì làm FR18 checklist + email nhắc.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Chạy toàn bộ ca kiểm thử (≥ 24 Kit + checkout + voucher + VNPay + bảo mật), ghi actual cuối
+- [ ] Chạy toàn bộ ca kiểm thử (≥ 24 Kit + checkout + voucher + SePay + bảo mật), ghi actual cuối
 - [ ] Viết smoke Playwright cho 3 luồng chính (cùng FD1)
 - [ ] Retest mọi bug; báo cáo lỗi còn tồn trước demo
 - [ ] Hỗ trợ buổi usability (ghi chép)
@@ -39,7 +39,7 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Ngọc, vai trò QA/Tester trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
 Tôi chưa có nền tảng lập trình. Phase hiện tại: P6 - Kiểm thử tổng, usability, Innovation có điều kiện.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
