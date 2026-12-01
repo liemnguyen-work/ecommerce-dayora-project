@@ -199,7 +199,7 @@ Khi có backend và QA, bổ sung tên ca, commit code/test, lệnh chạy, th�
 | Ca kiểm thử SePay | Ngọc, PRJ-P3-QA-SEPAY | Thay ca VNPay cũ bằng ca SePay và xác nhận kết quả thực chạy |
 | Báo cáo bước 3 | Liêm, PRJ-P3-PM-1.3 | Nhận/đối chiếu minh chứng trên, thay trạng thái Chưa chạy bằng kết quả có căn cứ |
 
-Ngày 01/12/2026 khi kiểm tra, repo nhóm không có PR mở; công việc backend và QA SePay tại nguồn giao việc còn mở. Đây là ảnh chụp trạng thái tại thời điểm viết, không phải xác nhận các thành viên chưa làm trên máy riêng.
+Lần đối chiếu cập nhật ngày 01/12/2026: main repo nhóm là 9a0c51c; PR mở gồm 744 (báo cáo PM) và 745 (ca kiểm thử QA), chưa thấy PR backend SePay mở. Đây là ảnh chụp trạng thái lúc kiểm tra, không phải xác nhận các thành viên chưa làm trên máy riêng. Thông tin Render/Test mode do Kiệt cung cấp được ghi riêng ở mục 5.5.
 
 **Kết luận phạm vi PM:** Bước 1 đã có mô tả luồng, sơ đồ và nguồn; bước 2 đã có giải thích xác thực/chống trùng, chờ reviewer đối chiếu. Bước 3 mới ghi nhận hiện trạng và kiểm tra VNPay, **chưa đạt tiêu chí dẫn chứng thành công/sai Apikey/sai tiền của SePay**. Chưa đóng task cha hoặc tuyên bố toàn P3 hoàn tất.
 
@@ -225,3 +225,19 @@ Ngày 01/12/2026, Liêm chuyển câu hỏi của Hoàn: yêu cầu lưu Payment
 Phần việc tiếp theo: Hoàn/Châu thống nhất model, migration và cách sinh lại hợp đồng; Hoàn bổ sung test không có đơn, gửi lặp và lưu DB lỗi bên cạnh ba ca nghiệm thu PM tối thiểu. Ngọc chạy đúng SHA backend và ghi rõ mock/DB/Test mode. Liêm cập nhật báo cáo từ kết quả đã xác minh. Đã cập nhật D12, kiến trúc và phần bổ sung viết tay của API-CONTRACT; chưa đổi schema, migration hoặc backend, chưa có kết quả kiểm thử SePay.
 
 Kiệt cần kiểm tra/bật gửi lại khi API trả status ngoài 2xx: SePay không tự retry mọi trường hợp 5xx nếu tùy chọn chưa bật. HTTP 200 có success true dùng sau khi đã lưu/xử lý; chi tiết theo [tài liệu webhook SePay](https://docs.sepay.vn/tich-hop-webhooks.html). Cấu hình này mới được nêu để phối hợp, chưa xác nhận đã bật trên tài khoản nhóm.
+
+
+### 5.5. Cập nhật môi trường do Kiệt cung cấp — 01/12/2026
+
+Nguồn là phản hồi Kiệt do Liêm chuyển; chưa phải kết quả AI kiểm tra dashboard hoặc nghiệm thu giao dịch. Chi tiết bàn giao ở [RUNBOOK](../RUNBOOK.md).
+
+| Hạng mục | Kết quả đã báo | Giới hạn |
+|---|---|---|
+| Backend | SePay chưa trên main/chưa deploy | Chưa có bằng chứng route SePay chạy công khai |
+| Render | Live tại commit 60b7066; health 200 ngày 01/12 | Không chứng minh thanh toán hoặc webhook hoạt động |
+| Webhook | Dự kiến POST https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook | Chưa khai trong Test mode; chưa xác nhận endpoint nhận được thông báo |
+| Cấu hình API | Bốn biến SEPAY_* chưa có trên service theo Kiệt | Chưa xác nhận khóa/tài khoản nhận tiền đã cấu hình; không ghi giá trị bí mật |
+| Giao dịch Test mode | Chưa có kết quả thử | Giữ Chưa chạy |
+| Test mock SePay | Hoàn/Ngọc có thể chạy trên nhánh backend khi code/test sẵn sàng | Cần PR/nhánh và SHA backend; không ghi đạt khi chưa có output, không thay bằng 13 ca VNPay cũ |
+
+Việc tiếp theo: Hoàn/Châu hoàn thiện backend và migration theo D12; Ngọc kiểm đúng SHA và báo mức kiểm thử; Kiệt chuẩn bị cấu hình, deploy sau merge rồi phối hợp khai webhook/chạy Test mode. Bước .3 chỉ cập nhật khi có bằng chứng tương ứng; các kết quả mock, DB và toàn luồng được tách rõ, không tự đánh dấu môi trường công khai đã đạt.

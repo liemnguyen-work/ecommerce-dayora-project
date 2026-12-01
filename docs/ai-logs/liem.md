@@ -6898,3 +6898,47 @@ Liêm chốt phạm vi; AI đối chiếu tài liệu và bảo toàn phần h�
 ### Kiểm tra và minh chứng
 
 Bảo toàn nguyên nội dung từ mục Dữ liệu cho công cụ kiểm tra của API-CONTRACT, không sửa code/schema/migration; log 006 giữ nguyên và chỉ nối 007. Kiểm liên kết, diff và định danh theo yêu cầu bài nhóm trước commit/push; các kết quả CI cũ không tự áp cho commit mới.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-008
+
+* Thời gian ghi: 2026-12-01T20:24:49.452+07:00
+* Thời gian thực hiện: Lượt ghi nhận cập nhật Kiệt ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261201-PAYMENT-R74-007; D12; PRJ-P3-PM-1.3; PR 744; PR 745
+
+### Công cụ
+
+Codex, Git/GitHub CLI và chỉnh tài liệu Markdown.
+
+### Mục đích
+
+Ghi đúng trạng thái môi trường SePay và tách kết quả kiểm thử mock với Test mode để phối hợp tiếp.
+
+### Prompt
+
+Tóm lược phản hồi Kiệt do Liêm chuyển: backend SePay chưa trên main; Render Live ở 60b7066, health 200; webhook Test mode chưa khai; bốn biến SEPAY_* chưa có trên service; chưa có giao dịch thử. Kiệt sẽ cấu hình/deploy khi backend merge, phối hợp QA và gửi SHA/thời gian/mã đơn/mã giao dịch/kết quả đã che bí mật.
+
+### Kết quả đề xuất
+
+Cập nhật hai dòng trạng thái Render/SePay trong RUNBOOK, thêm ghi chú nguồn và quy trình phối hợp; bổ sung mục 5.5 báo cáo. Sửa ảnh chụp trạng thái PR cũ cho đúng lần kiểm tra mới: main 9a0c51c, PR mở 744 và 745; chưa có PR backend SePay mở tại lần đọc. Tách thông tin Kiệt cung cấp với việc AI tự đối chiếu GitHub, không coi health là kiểm thử thanh toán.
+
+### Phản biện
+
+Không tự nhận AI đã xem dashboard Render hoặc bốn giá trị biến môi trường. URL webhook mới là dự kiến; không gửi POST công khai, không tạo giao dịch, không cấu hình khóa. Có thể chuẩn bị kiểm thử mock trên nhánh backend trước deploy, nhưng chưa có output thì giữ Chưa chạy. Không yêu cầu kết quả mock chứng minh giao dịch công khai; không tự đóng .3 hoặc task DO.
+
+### Quyết định của nhóm
+
+Giữ D12 đã chốt. Chưa có quyết định nghiệm thu mới hoặc thay tiêu chí .3; Hoàn/Châu xử lý code/schema, Ngọc kiểm theo SHA, Kiệt xử lý môi trường theo bàn giao.
+
+### Người kiểm tra
+
+Kiệt cung cấp kết quả Render/health qua Liêm. AI đọc trạng thái GitHub và tính nhất quán của tài liệu. Ngọc chưa có kết quả kiểm thử SePay trong phản hồi này.
+
+### Kiểm tra và minh chứng
+
+GitHub main 9a0c51ca3648110a4d348311d153c2069a44976a; PR mở 744/745. Commit Render 60b7066 và cấu hình chưa có là thông tin Kiệt báo, chưa được AI xác minh trực tiếp. Chỉ thay RUNBOOK/báo cáo và nối mục 008, tiền tố log nguyên byte; tiếp tục kiểm diff/liên kết và phạm vi trước commit/push.
