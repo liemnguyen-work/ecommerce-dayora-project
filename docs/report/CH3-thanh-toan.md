@@ -82,8 +82,8 @@ Theo [DECISIONS D06–D08](../DECISIONS.md), thiết kế giữ riêng `status`,
 | Webhook hợp lệ, còn giữ hàng | CONFIRMED | PAID | NOT_SHIPPED | Giảm stock và reserved một lần |
 | Hết hạn khi chưa trả tiền | CANCELLED | EXPIRED | NOT_SHIPPED | Giải phóng reserved |
 | Khách hủy đơn chưa trả tiền | CANCELLED | UNPAID | NOT_SHIPPED | Giải phóng reserved |
-| Tiền đến muộn, vẫn đủ tồn khả dụng | CONFIRMED | PAID | NOT_SHIPPED | Kiểm tra lại tồn và trừ hàng an toàn |
-| Tiền đến muộn, không đủ tồn | CANCELLED | PAID | NOT_SHIPPED | Không tạo hàng âm; ghi nhận cần hoàn tiền thủ công |
+| Tiền đến muộn trên đơn EXPIRED, đủ tồn và điều kiện voucher | CONFIRMED | PAID | NOT_SHIPPED | Kiểm tra lại tồn và trừ hàng an toàn |
+| Tiền đến muộn trên đơn EXPIRED, không đủ tồn | CANCELLED | PAID | NOT_SHIPPED | Không tạo hàng âm; ghi nhận cần hoàn tiền thủ công |
 | Giao hàng hoàn tất | COMPLETED | PAID | DELIVERED | Không trừ tồn lần nữa khi chỉ đổi trạng thái giao |
 
 Sơ đồ sau chỉ mô tả nhánh thanh toán và giao thành công của thiết kế, không thay toàn bộ quy tắc admin/hủy/trả hàng:
@@ -100,7 +100,7 @@ stateDiagram-v2
     state "COMPLETED / PAID / DELIVERED" as HoanTat
     ChoThanhToan --> DaThanhToan: Webhook hợp lệ
     ChoThanhToan --> HetHan: Quá hạn chưa trả tiền
-    HetHan --> DaThanhToan: Tiền đến muộn, đủ tồn
+    HetHan --> DaThanhToan: Đủ điều kiện xác nhận lại
     HetHan --> ChoHoanTien: Tiền đến muộn, hết tồn
     DaThanhToan --> ChuanBi: Admin chuẩn bị
     ChuanBi --> DangGiao: Admin giao hàng
@@ -142,7 +142,7 @@ SePay có thể gửi lại thông báo khi chưa nhận phản hồi thành cô
 3. Nếu cùng mã giao dịch đã được xử lý hợp lệ, trả HTTP 200 mà không trừ stock/reserved hoặc ghi nhận tiền lần hai. Việc kiểm tra rồi ghi ở hai thao tác rời nhau chưa đủ chống hai webhook đồng thời; unique và transaction phải cùng bảo vệ.
 4. Nếu có tranh chấp unique hoặc lỗi DB, phải rollback và xử lý dựa trên trạng thái đã lưu. Không nuốt mọi lỗi rồi trả thành công; cần test chứng minh không mất giao dịch và không phát sinh tác động một phần.
 
-Đơn còn giữ hàng: giảm `stock` và `reserved` một lần. Đơn đã giải phóng giữ tồn mà tiền đến muộn: kiểm lại tồn khả dụng; đủ thì xác nhận và trừ hàng, thiếu thì giữ đơn CANCELLED nhưng ghi nhận PAID và cần hoàn tiền thủ công. Không tự tuyên bố đã hoàn tiền hoặc đã có API hoàn tiền.
+Đơn còn giữ hàng: giảm `stock` và `reserved` một lần. Theo yêu cầu backend PRJ-P3-BD1-SEPAY được đối chiếu ngày 01/12/2026, chỉ đơn hết hạn có `paymentStatus = EXPIRED` mới được xét xác nhận lại khi tiền đến muộn: kiểm tồn khả dụng và xử lý lại VoucherUsage theo phương án ghi rõ trong PR; đủ điều kiện thì xác nhận, nếu không thì ghi nhận đã nhận tiền và cần đối soát/hoàn thủ công. Đơn khách đã hủy tay (`CANCELLED / UNPAID`) không được tự sống lại: giữ CANCELLED, ghi PAID và log cần hoàn tiền thủ công khi nhận giao dịch hợp lệ. Không tự tuyên bố đã hoàn tiền hoặc đã có API hoàn tiền.
 
 ### 4.4. Giới hạn kiểm chứng
 
@@ -204,3 +204,24 @@ Ngày 01/12/2026 khi kiểm tra, repo nhóm không có PR mở; công việc bac
 **Kết luận phạm vi PM:** Bước 1 đã có mô tả luồng, sơ đồ và nguồn; bước 2 đã có giải thích xác thực/chống trùng, chờ reviewer đối chiếu. Bước 3 mới ghi nhận hiện trạng và kiểm tra VNPay, **chưa đạt tiêu chí dẫn chứng thành công/sai Apikey/sai tiền của SePay**. Chưa đóng task cha hoặc tuyên bố toàn P3 hoàn tất.
 
 Bước PRJ-P3-PM-1.4 kiểm tra kiến thức là không bắt buộc theo cập nhật ngày 26/11/2026 được Liêm cung cấp và đã đối chiếu lại. Không tạo câu trả lời cá nhân hoặc tự ghi reviewer đã hỏi/đã đạt. Liêm có thể tự ôn riêng trước buổi bảo vệ.
+
+
+### 5.4. Giao dịch chưa tìm thấy đơn — phương án PM chốt ngày 01/12/2026
+
+Ngày 01/12/2026, Liêm chuyển câu hỏi của Hoàn: yêu cầu lưu Payment và OrderStatusLog cho giao dịch không tìm thấy đơn mâu thuẫn với yêu cầu giữ nguyên schema. Kiểm tra schema hiện có cho thấy cả hai model đều có orderId bắt buộc và quan hệ tới Order; không có bảng webhook/audit độc lập để lưu trường hợp này. Ngọc phản hồi giữ SePay ở trạng thái Chưa chạy, chờ link PR/nhánh và SHA backend để kiểm trên đúng phiên bản.
+
+**PM Liêm đã chốt phương án bảng riêng ngày 01/12/2026**, xem [DECISIONS D12](../DECISIONS.md): thêm PaymentWebhookEvent để lưu bền vững thông báo đã xác thực nhưng chưa đối chiếu được đơn; giữ nguyên ràng buộc bắt buộc của Payment và OrderStatusLog. Đây là thay đổi bổ sung schema, không còn là yêu cầu giữ nguyên toàn bộ schema; Hoàn triển khai, Châu review model/migration/hợp đồng trước merge. Không tạo đơn giả, không gắn giao dịch vào đơn khác và không tự đổi orderId của hai bảng hiện có thành nullable. Chưa xác nhận schema/code đã triển khai.
+
+| Nội dung | Quy tắc theo phương án PM chốt |
+|---|---|
+| Dữ liệu tối thiểu | provider, txnNo từ id SePay, số tiền, mã đơn nhận được, thời điểm nhận, kết quả UNMATCHED và lý do. Nếu có orderId thì cho phép rỗng ở bảng sự kiện mới; không lưu khóa Authorization |
+| Chống trùng | Unique theo provider/txnNo; gửi lại cùng giao dịch đã lưu không tạo bản ghi hoặc tác động nghiệp vụ lần hai |
+| Chưa tìm thấy đơn | Sau khi xác thực khóa, loại giao dịch, tài khoản và dữ liệu bắt buộc: lưu sự kiện UNMATCHED; không tạo Payment/OrderStatusLog, không đổi đơn hoặc tồn |
+| Phản hồi webhook | Chỉ trả HTTP 200 success true sau khi lưu thành công; lỗi lưu/DB trả lỗi máy chủ để bên gửi có thể thử lại; không trả thành công khi mất thông tin đối soát |
+| Sai khóa | Giữ HTTP 401, không ghi dữ liệu nghiệp vụ |
+| Có đơn nhưng lệch tiền | Tiếp tục quy tắc đối soát Payment/OrderStatusLog của thiết kế hiện hành, không tự đánh dấu PAID |
+| Đối soát về sau | Giữ bản ghi chưa khớp để xử lý có kiểm soát; không tự gắn đơn hoặc tự chạy lại thanh toán khi mã đơn xuất hiện về sau. Giao diện đối soát và thao tác hoàn tiền chưa thuộc đề xuất triển khai này |
+
+Phần việc tiếp theo: Hoàn/Châu thống nhất model, migration và cách sinh lại hợp đồng; Hoàn bổ sung test không có đơn, gửi lặp và lưu DB lỗi bên cạnh ba ca nghiệm thu PM tối thiểu. Ngọc chạy đúng SHA backend và ghi rõ mock/DB/Test mode. Liêm cập nhật báo cáo từ kết quả đã xác minh. Đã cập nhật D12, kiến trúc và phần bổ sung viết tay của API-CONTRACT; chưa đổi schema, migration hoặc backend, chưa có kết quả kiểm thử SePay.
+
+Kiệt cần kiểm tra/bật gửi lại khi API trả status ngoài 2xx: SePay không tự retry mọi trường hợp 5xx nếu tùy chọn chưa bật. HTTP 200 có success true dùng sau khi đã lưu/xử lý; chi tiết theo [tài liệu webhook SePay](https://docs.sepay.vn/tich-hop-webhooks.html). Cấu hình này mới được nêu để phối hợp, chưa xác nhận đã bật trên tài khoản nhóm.

@@ -6810,3 +6810,91 @@ Liêm duyệt phạm vi; AI kiểm tra từng dòng trước và sau khi ghi. Ch
 ### Kiểm tra và minh chứng
 
 Đã kiểm đủ 29 dòng khớp bản duyệt, lưu số lượng thay đổi và mã băm kiểm tra ngoài repo. Mục 004 giữ nguyên, mục 005 được nối thêm sau khi áp dụng. Tiếp tục rà nội dung/tên/link, định dạng, phạm vi diff và mô tả PR trước commit/push; chưa tuyên bố đã hoàn thành kiểm thử SePay.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-006
+
+* Thời gian ghi: 2026-12-01T12:13:54.949+07:00
+* Thời gian thực hiện: Lượt đối chiếu phản hồi backend/QA ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: LIEM-20261201-PAYMENT-R74-005; PRJ-P3-BD1-SEPAY; PRJ-P3-QA-SEPAY; PRJ-P3-PM-1.3; PR 744; PR 745
+
+### Công cụ
+
+Codex, Git/GitHub CLI, đọc schema và tài liệu hợp đồng.
+
+### Mục đích
+
+Làm rõ cách đối soát giao dịch không có đơn và điều kiện để QA tiếp tục kiểm thử SePay.
+
+### Prompt
+
+Tóm lược phản hồi do Liêm chuyển: Hoàn nêu cả Payment/OrderStatusLog bắt buộc orderId nên không thể lưu khi không có đơn; Ngọc chờ link PR/nhánh và SHA backend, sẽ ghi Expected/Actual, Pass/Fail cùng môi trường, hiện giữ Chưa chạy.
+
+### Kết quả đề xuất
+
+Xác nhận schema không có bảng audit/webhook độc lập. Yêu cầu backend vừa giữ schema vừa ghi hai bản ghi có quan hệ đơn cho trường hợp không có đơn là mâu thuẫn. Bổ sung mục 5.4 trong báo cáo: đề xuất bảng PaymentWebhookEvent độc lập, chống trùng provider/txnNo, lưu UNMATCHED rồi mới trả 200; lỗi DB không được trả thành công. Giữ hai bảng hiện có và không tạo đơn giả. Ghi rõ đây là đề xuất cần chốt, chưa thay schema/code. Đồng thời làm rõ tiền đến muộn: không phục hồi đơn hủy tay; chỉ xét đơn EXPIRED và cần xử lý VoucherUsage theo yêu cầu backend đã đối chiếu.
+
+### Phản biện
+
+Không tự coi phản hồi của Hoàn là lỗi lập trình hoặc đề xuất của AI là quyết định nhóm. Bổ sung bảng vẫn là thay đổi schema, không thể nói giữ nguyên toàn bộ schema; cần phạm vi được Liêm chốt và Châu review. Không coi HTTP 200 hoặc log máy chủ tạm thời là bằng chứng đã lưu bền vững giao dịch. Không sửa hợp đồng tự sinh, chạy migration hoặc ghi dữ liệu thật. Không gán kết quả kiểm thử cho Ngọc.
+
+### Quyết định của nhóm
+
+Chưa có quyết định về nơi lưu giao dịch chưa tìm thấy đơn. Chờ Liêm/Châu chốt phương án; bước .3 tiếp tục chờ bằng chứng SePay.
+
+### Người kiểm tra
+
+AI đối chiếu schema, yêu cầu backend và tài liệu; Hoàn/Ngọc phản hồi qua Liêm. Châu chưa review phương án mới, chưa có test SePay được AI chạy trong lượt này.
+
+### Kiểm tra và minh chứng
+
+Payment.orderId và OrderStatusLog.orderId đều là String bắt buộc, liên kết Order; không có model webhook/audit độc lập. PR 745 của QA thay TEST-CASES và log Ngọc tại SHA dccdca32d9f3c6147f9a07662255d7e95c8d3c44, chưa chứng minh backend/test đã chạy. Chỉ đổi báo cáo và nối mục 006; kiểm tra tiền tố log giữ nguyên, diff và nguồn tham chiếu trước bàn giao. Chưa commit/push phần đề xuất hoặc đổi schema.
+
+
+---
+
+## P3 / LIEM-20261201-PAYMENT-R74-007
+
+* Thời gian ghi: 2026-12-01T12:17:06.511+07:00
+* Thời gian thực hiện: Lượt ghi nhận quyết định bảng riêng ngày 01/12/2026.
+* Mã phiên nhật ký: LIEM-20261201-PAYMENT-R74
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định
+* Liên quan: LIEM-20261201-PAYMENT-R74-006; D12; PRJ-P3-BD1-SEPAY; PRJ-P3-PM-1.3; PR 744
+
+### Công cụ
+
+Codex, Git, Node.js và tra cứu tài liệu webhook chính thức của SePay.
+
+### Mục đích
+
+Chốt phương án đối soát để Hoàn phối hợp Châu triển khai, cung cấp tiêu chí cho Ngọc kiểm thử.
+
+### Prompt
+
+Liêm trả lời câu hỏi chốt phương án: “Đồng ý phương án bảng riêng”. Phương án đã trình: thêm bảng đối soát cho webhook chưa tìm thấy đơn, giữ nguyên Payment và OrderStatusLog, Hoàn phối hợp Châu triển khai.
+
+### Kết quả đề xuất
+
+Ghi D12 với người chốt PM Liêm và ngày thực tế; cập nhật ARCHITECTURE 4.4, mục 5.4 báo cáo và phần bổ sung viết tay API-CONTRACT. PaymentWebhookEvent lưu giao dịch UNMATCHED có unique provider/txnNo, không tạo đơn giả hoặc nới ràng buộc orderId hiện có; chỉ trả 200 sau khi lưu thành công, lỗi DB trả 5xx. Châu review model/migration/hợp đồng, Hoàn bổ sung test, Ngọc kiểm đúng SHA; không tự triển khai phần code của Hoàn hoặc chạy migration.
+
+### Phản biện
+
+Xác nhận này thay trạng thái chờ ở mục 006 trong phạm vi quyết định kỹ thuật của PM, không khẳng định Châu đã review hoặc QA đã đạt. Tra cứu https://docs.sepay.vn/tich-hop-webhooks.html xác nhận API Key header và việc retry lỗi HTTP ngoài 2xx phụ thuộc bật tùy chọn; cần Kiệt kiểm cấu hình, không coi 5xx luôn được tự gửi lại. Không thay đổi cấu hình SePay trong lượt này.
+
+### Quyết định của nhóm
+
+PM Liêm chốt bổ sung bảng riêng theo phản hồi trực tiếp. D12 là ngoại lệ với yêu cầu giữ nguyên toàn bộ schema; hai bảng Payment/OrderStatusLog giữ quan hệ bắt buộc. Châu chưa review triển khai, bước .3 vẫn chờ code/test và kết quả Ngọc.
+
+### Người kiểm tra
+
+Liêm chốt phạm vi; AI đối chiếu tài liệu và bảo toàn phần hợp đồng tự sinh. Chưa có review của Châu, kết quả QA hoặc giao dịch Test mode mới.
+
+### Kiểm tra và minh chứng
+
+Bảo toàn nguyên nội dung từ mục Dữ liệu cho công cụ kiểm tra của API-CONTRACT, không sửa code/schema/migration; log 006 giữ nguyên và chỉ nối 007. Kiểm liên kết, diff và định danh theo yêu cầu bài nhóm trước commit/push; các kết quả CI cũ không tự áp cho commit mới.
