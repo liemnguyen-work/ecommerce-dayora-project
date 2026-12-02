@@ -6879,3 +6879,95 @@ Webhook hợp lệ, gửi lặp/đồng thời, sai khóa, sai tiền, không c�
 ### Kiểm tra và minh chứng
 
 Ở commit cdca296, test API mặc định lần đầu 155/157 do hai ca timeout; chạy riêng 7/7 và chạy lại mặc định 157/157. Contract-check phạm vi thanh toán 0 lỗi, 0 ghi chú. PR #747 đã ghi kết quả local; cần cập nhật và review các thay đổi sau commit mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-01
+
+* Thời gian ghi: 2026-12-02T21:08:07+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1
+
+### Công cụ
+
+Codex, Git và Vitest.
+
+### Mục đích
+
+Chuẩn bị test trước cho Kit Engine theo các tiêu chí R01–R05.
+
+### Prompt
+
+Hoàn cung cấp bước viết test và nội dung các bước chức năng tiếp theo.
+
+### Kết quả đề xuất
+
+Tạo nhánh P4 từ main và đề xuất 10 ca về khấu trừ, đóng gói, tồn, giá dòng, ngân sách và điều chỉnh.
+
+### Phản biện
+
+Chưa có engine nên cả 10 ca dừng tại import và chưa chạy assertion. Cách gọi buildKitSnapshot và cấu trúc dữ liệu test là giả định cần kiểm tra; hướng dẫn phase nhắc hơn 33 ca, bộ hiện tại chưa bao phủ số đó và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Chưa có quyết định duyệt bộ test hoặc xác nhận giao diện hàm; chờ Hoàn và QA xem lại.
+
+### Người kiểm tra
+
+Codex chạy test cục bộ; chờ Hoàn và QA.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 10/10 ca FAIL do chưa có kit-engine.ts. Chưa viết code chức năng.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-02
+
+* Thời gian ghi: 2026-12-02T21:15:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-02
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1, hoan-20261202-kit-test-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tài liệu yêu cầu của nhóm.
+
+### Mục đích
+
+Mở rộng test trước cho các quy tắc và ranh giới của Kit Engine.
+
+### Prompt
+
+Hoàn đồng ý rà soát hợp đồng dự kiến và bổ sung test trước khi viết chức năng.
+
+### Kết quả đề xuất
+
+Bổ sung các ca tham số cho khấu trừ, đóng gói, tồn, ngân sách và từ chối điều chỉnh; thêm ca giá sale, hàng ngừng bán và tổng tiền. Có 38 ca Vitest nhận diện.
+
+### Phản biện
+
+Giao diện buildKitSnapshot(input, rules, skus) và một số tên trường vẫn là đề xuất, không phải hợp đồng đã xác nhận. Phí giao tạm 30000 theo hướng dẫn bước ngân sách; cần đối chiếu trước khi áp dụng thực tế. Chưa có engine nên assertion chưa được thực thi, chưa chứng minh cả 38 ca hợp lệ và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Hoàn đồng ý chuẩn bị và xem lại bộ test; chưa có xác nhận của QA về hợp đồng hoặc test.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và QA xem bộ test.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 FAIL vì chưa có kit-engine.ts. npx eslint src/kit/kit-engine.spec.ts: pass. Chưa viết chức năng và chưa commit.
