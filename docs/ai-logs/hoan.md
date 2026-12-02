@@ -7017,3 +7017,49 @@ Codex kiểm tra cục bộ; chờ Hoàn và reviewer xem lại.
 ### Kiểm tra và minh chứng
 
 Hai ca khấu trừ chính: 2/2 pass; lint file engine pass. Toàn bộ kit-engine: 6 pass, 32 fail vì chức năng còn đang triển khai; chưa sửa test đã commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-packaging-01
+
+* Thời gian ghi: 2026-12-02T21:24:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-packaging
+* Mã mục: hoan-20261202-kit-packaging-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.3, hoan-20261202-kit-deduction-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính số gói sau khấu trừ và khấu trừ sức chứa đồ dùng chung.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước làm tròn đóng gói và kiểm tra sức chứa dùng chung.
+
+### Kết quả đề xuất
+
+Tính số gói bằng phép chia làm tròn lên theo quy cách hoặc sức chứa; tính thành tiền với giá sale nếu có. Đồ dùng chung đã có được quy đổi theo sức chứa.
+
+### Phản biện
+
+Việc chọn SKU hiện mới lấy SKU hoạt động đầu tiên có đúng công dụng và sức chứa hợp lệ, chưa xét tồn khả dụng hoặc tổng tiền nhỏ nhất. Chưa thể dùng engine như tính năng hoàn chỉnh; các quy tắc đó thuộc bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+Hai ca đóng gói và khấu trừ sức chứa: 2/2 pass; lint file engine pass. Cả bộ kit-engine: 22 pass, 16 fail; các ca còn đỏ cần các bước chức năng tiếp theo. Chưa sửa test nghiệm thu.

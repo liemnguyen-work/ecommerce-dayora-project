@@ -1,7 +1,7 @@
 export interface KitInput {
   scenario: string;
   people: number;
-  owned?: Array<{ useType: string; quantity?: number }>;
+  owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
 }
 
 export interface KitRule {
@@ -13,18 +13,31 @@ export interface KitRule {
   perPerson: number;
 }
 
-/** First step: compute personal needs. SKU selection is implemented later. */
-export function buildKitSnapshot(input: KitInput, rules: KitRule[], _skus: unknown[]) {
-  // SKU data is accepted for the planned contract but not used in this step.
-  void _skus;
+export interface KitSku {
+  id: string;
+  code: string;
+  useType: string;
+  price: number;
+  salePrice?: number | null;
+  unitQty: number;
+  capacityPeople?: number | null;
+  status: string;
+}
+
+/** Intermediate step: SKU selection will be refined to account for stock. */
+export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
   const lines = rules
-    .filter((rule) => rule.scenario === input.scenario && rule.mode === 'personal')
+    .filter((rule) => rule.scenario === input.scenario)
     .map((rule) => {
       const required = rule.perPerson * input.people;
       const owned = (input.owned ?? [])
         .filter((item) => item.useType === rule.useType)
-        .reduce((total, item) => total + (item.quantity ?? 0), 0);
+        .reduce((total, item) => total + (item.quantity ?? 0) * (rule.mode === 'shared' ? (item.capacityPeople ?? 0) : 1), 0);
       const toBuy = Math.max(0, required - owned);
+      const unitCapacity = (sku: KitSku) => rule.mode === 'shared' ? sku.capacityPeople ?? 0 : sku.unitQty;
+      const selected = toBuy > 0 ? skus.find((sku) => sku.useType === rule.useType && sku.status === 'ACTIVE' && unitCapacity(sku) > 0) ?? null : null;
+      const quantity = selected ? Math.ceil(toBuy / unitCapacity(selected)) : 0;
+      const lineTotal = selected ? quantity * (selected.salePrice ?? selected.price) : 0;
 
       return {
         ruleId: rule.id,
@@ -33,8 +46,9 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], _skus: unkno
         owned,
         toBuy,
         reason: `Công dụng ${rule.useType}: cần ${required}, đã có ${owned}; còn thiếu ${toBuy}.`,
-        // No SKU or package has been selected in this step.
-        quantity: 0,
+        sku: selected,
+        quantity,
+        lineTotal,
       };
     });
 
