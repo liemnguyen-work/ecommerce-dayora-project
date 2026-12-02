@@ -6852,3 +6852,30 @@ Codex kiểm tra cục bộ; chờ Châu và QA.
 ### Kiểm tra và minh chứng
 
 `node tools/contract-check.mjs apps/api --models Payment,PaymentWebhookEvent --routes /payments`: 0 lỗi, 0 ghi chú. Hai migration đã được áp dụng; Prisma status và diff xác nhận database khớp schema.
+
+
+---
+
+## Phase 3 / hoan-20261202-sepay-qa-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-qa-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ và mục đích
+
+Codex, PostgreSQL QA cục bộ, API HTTP, Vitest và contract-check; kiểm tra webhook SePay và rà soát tiêu chí task.
+
+### Prompt và quyết định
+
+Hoàn yêu cầu dùng database thử nghiệm riêng và kiểm tra các phần có thể tự thực hiện. Dùng PostgreSQL cục bộ và dữ liệu giả; không sử dụng đơn thật hay khóa SePay thật.
+
+### Kết quả và phản biện
+
+Webhook hợp lệ, gửi lặp/đồng thời, sai khóa, sai tiền, không có đơn, tiền ra, sai tài khoản, rollback và thanh toán muộn đã được kiểm tra qua API local với PostgreSQL QA. Voucher hết hạn còn lượt và giới hạn bằng 0 được mô phỏng; không coi đây là kiểm thử SePay Test mode. Hướng dẫn SePay được bổ sung; giữ câu trả lời VNPay cũ như lịch sử. Frontend và cấu hình mẫu còn VNPay do phần tích hợp của thành viên khác phụ trách.
+
+### Kiểm tra và minh chứng
+
+Ở commit cdca296, test API mặc định lần đầu 155/157 do hai ca timeout; chạy riêng 7/7 và chạy lại mặc định 157/157. Contract-check phạm vi thanh toán 0 lỗi, 0 ghi chú. PR #747 đã ghi kết quả local; cần cập nhật và review các thay đổi sau commit mới.
