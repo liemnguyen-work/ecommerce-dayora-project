@@ -22,10 +22,14 @@ export interface KitSku {
   unitQty: number;
   capacityPeople?: number | null;
   status: string;
+  stock: number;
+  reserved: number;
 }
 
-/** Intermediate step: SKU selection will be refined to account for stock. */
+/** Compute the kit from the provided rules and stock snapshot. */
 export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
+  const used = new Map<string, number>();
+  const warnings: string[] = [];
   const lines = rules
     .filter((rule) => rule.scenario === input.scenario)
     .map((rule) => {
@@ -35,9 +39,20 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         .reduce((total, item) => total + (item.quantity ?? 0) * (rule.mode === 'shared' ? (item.capacityPeople ?? 0) : 1), 0);
       const toBuy = Math.max(0, required - owned);
       const unitCapacity = (sku: KitSku) => rule.mode === 'shared' ? sku.capacityPeople ?? 0 : sku.unitQty;
-      const selected = toBuy > 0 ? skus.find((sku) => sku.useType === rule.useType && sku.status === 'ACTIVE' && unitCapacity(sku) > 0) ?? null : null;
+      const needed = (sku: KitSku) => Math.ceil(toBuy / unitCapacity(sku));
+      const candidates = skus.filter((sku) =>
+        sku.useType === rule.useType && sku.status === 'ACTIVE' && unitCapacity(sku) > 0 &&
+        sku.stock - sku.reserved - (used.get(sku.id) ?? 0) >= needed(sku),
+      );
+      candidates.sort((a, b) => {
+        const totalDifference = needed(a) * (a.salePrice ?? a.price) - needed(b) * (b.salePrice ?? b.price);
+        return totalDifference || needed(a) - needed(b) || a.code.localeCompare(b.code);
+      });
+      const selected = toBuy > 0 ? candidates[0] ?? null : null;
       const quantity = selected ? Math.ceil(toBuy / unitCapacity(selected)) : 0;
       const lineTotal = selected ? quantity * (selected.salePrice ?? selected.price) : 0;
+      if (selected) used.set(selected.id, (used.get(selected.id) ?? 0) + quantity);
+      if (toBuy > 0 && !selected && rule.kind === 'ESSENTIAL') warnings.push(`Thiếu hạng mục thiết yếu: ${rule.useType}`);
 
       return {
         ruleId: rule.id,
@@ -52,5 +67,5 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       };
     });
 
-  return { lines };
+  return { lines, complete: warnings.length === 0, warnings };
 }

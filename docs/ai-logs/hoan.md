@@ -7063,3 +7063,49 @@ Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
 ### Kiểm tra và minh chứng
 
 Hai ca đóng gói và khấu trừ sức chứa: 2/2 pass; lint file engine pass. Cả bộ kit-engine: 22 pass, 16 fail; các ca còn đỏ cần các bước chức năng tiếp theo. Chưa sửa test nghiệm thu.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-stock-01
+
+* Thời gian ghi: 2026-12-02T21:27:59+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-stock
+* Mã mục: hoan-20261202-kit-stock-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.4, hoan-20261202-kit-packaging-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tsx.
+
+### Mục đích
+
+Chọn SKU đủ tồn khả dụng và so sánh theo tổng tiền dòng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước chọn SKU khác khi tồn bị giữ.
+
+### Kết quả đề xuất
+
+Tính tồn bằng stock trừ reserved và số lượng đã dùng trong kit, lọc SKU phù hợp, ưu tiên tổng tiền dòng, số gói rồi mã SKU. Báo thiếu nếu món thiết yếu không có SKU đủ hàng.
+
+### Phản biện
+
+Engine dùng snapshot đầu vào và không giữ hàng thật; việc tranh tồn khi đặt đơn cần xử lý tại checkout. Ngân sách và thay món thuộc các bước sau, chưa hoàn thiện.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+8 ca chọn SKU/tồn pass; kiểm tra độc lập dùng tồn giữa các dòng và phân định khi bằng giá pass; lint engine pass. Bộ kit-engine 27 pass, 11 fail. Script kiểm tra độc lập chỉ ở máy local, chưa commit.
