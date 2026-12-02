@@ -6971,3 +6971,49 @@ Codex kiểm tra cục bộ; chờ Hoàn và QA xem bộ test.
 ### Kiểm tra và minh chứng
 
 npm test -w api -- kit-engine: 38/38 FAIL vì chưa có kit-engine.ts. npx eslint src/kit/kit-engine.spec.ts: pass. Chưa viết chức năng và chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-deduction-01
+
+* Thời gian ghi: 2026-12-02T21:20:38+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-deduction
+* Mã mục: hoan-20261202-kit-deduction-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.2, hoan-20261202-kit-test-02
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Khấu trừ đồ cá nhân đúng công dụng và không cho số lượng còn thiếu âm.
+
+### Prompt
+
+Hoàn gửi nội dung bước 1.2 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Thêm hàm thuần tính required, owned, toBuy theo useType và tình huống, kèm reason. Chưa chọn SKU, chưa tính quy cách hoặc đồ dùng chung.
+
+### Phản biện
+
+Hợp đồng hàm vẫn theo đề xuất của bộ test. Quantity tạm là 0 vì chưa chọn SKU, không thể dùng kết quả làm đề xuất mua hàng hoàn chỉnh; các bước sau cần bổ sung. Test đầu vào và tính tiền chưa hoàn thành.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer xem lại.
+
+### Kiểm tra và minh chứng
+
+Hai ca khấu trừ chính: 2/2 pass; lint file engine pass. Toàn bộ kit-engine: 6 pass, 32 fail vì chức năng còn đang triển khai; chưa sửa test đã commit.
