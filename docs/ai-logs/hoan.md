@@ -7247,3 +7247,49 @@ Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
 ### Kiểm tra và minh chứng
 
 npm test -w api -- kit-dto kit-engine: 47/47 pass; lint các file kit và build API pass. Chưa commit hoặc push thay đổi mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-knowledge-01
+
+* Thời gian ghi: 2026-12-02T21:38:36+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-knowledge
+* Mã mục: hoan-20261202-kit-knowledge-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.7, hoan-20261202-kit-dto-01
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị tự đánh giá kiến thức Kit Engine theo yêu cầu task.
+
+### Prompt
+
+Hoàn cung cấp nội dung bước tự kiểm tra và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Tạo khung câu hỏi trong file tự kiểm tra để Hoàn tự trả lời.
+
+### Phản biện
+
+Đây là bước tự đánh giá; câu trả lời và dấu hoàn thành phải do Hoàn cung cấp. Không viết hộ và không coi bước này đã đạt khi chưa trả lời.
+
+### Quyết định của nhóm
+
+Chưa có câu trả lời hoặc xác nhận hoàn thành của Hoàn.
+
+### Người kiểm tra
+
+Chờ Hoàn tự trả lời; sau đó Codex có thể nhận xét và hỏi thêm.
+
+### Kiểm tra và minh chứng
+
+Khung câu hỏi được tạo; chưa commit, push hoặc đóng issue.
