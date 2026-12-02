@@ -6389,3 +6389,466 @@ Codex chạy test, lint và build API; chờ Hoàn, Phúc và reviewer xem xét.
 ### Kiểm tra và minh chứng
 
 Test orders-list và orders-validation: 7/7 pass; lint và build API pass. Không thay schema hoặc dữ liệu.
+---
+
+## Phase 3 / hoan-20261201-sepay-qr-c21-01
+
+* Thời gian ghi: 2026-12-01T10:17:59+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Git, Prisma, Vitest và ESLint.
+
+### Mục đích
+
+> Chuẩn bị tạo QR SePay cho đơn đủ điều kiện.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp task SePay và chọn chờ Liêm quyết định cách lưu đối soát khi không tìm thấy đơn.
+
+### Kết quả đề xuất
+
+Tạo service QR và test mock độc lập: kiểm tra chủ đơn, trạng thái và hạn; khóa đơn, dùng lại payment chưa thanh toán và tạo URL QR theo yêu cầu. Chưa đăng ký route vào ứng dụng.
+
+### Phản biện
+
+Chưa kiểm tra với SePay hoặc PostgreSQL thật; chưa có cấu hình tài khoản và webhook. Schema yêu cầu orderId cho Payment và OrderStatusLog nên chưa thể lưu giao dịch không có đơn theo mô tả mà vẫn giữ schema.
+
+### Quyết định của nhóm
+
+Hoàn chọn chờ Liêm thống nhất cách xử lý giao dịch không tìm thấy đơn; chưa có quyết định của Liêm về nội dung này.
+
+### Người kiểm tra
+
+Codex chạy test QR và lint API; chờ Hoàn, QA và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-qr.spec.ts`: 1/1 pass; lint API pass. Chưa kiểm tra webhook, contract hay luồng thanh toán thực tế.
+---
+
+## Phase 3 / hoan-20261201-sepay-unmatched-c21-02
+
+* Thời gian ghi: 2026-12-01T16:23:42+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-qr-c21-01
+
+### Công cụ
+
+Codex, Prisma và Vitest.
+
+### Mục đích
+
+> Chuẩn bị lưu giao dịch chưa khớp đơn theo quyết định D12.
+
+### Prompt
+
+Tóm lược: Hoàn chuyển quyết định D12 của Liêm về bảng PaymentWebhookEvent và test lưu, lặp, lỗi DB.
+
+### Kết quả đề xuất
+
+Kiểm tra schema và migration đã có trong nhánh; tạo Prisma Client cục bộ, thêm service lưu sự kiện UNMATCHED và test mock cho lưu thành công, trùng và lỗi.
+
+### Phản biện
+
+Service chưa nối vào webhook, chưa kiểm tra xác thực HTTP hoặc database thật; migration chưa áp dụng. Cần Châu review schema và migration.
+
+### Quyết định của nhóm
+
+Liêm chốt D12 tại commit b7878b8 theo nội dung Hoàn cung cấp; chưa có xác nhận review triển khai.
+
+### Người kiểm tra
+
+Codex chạy test mock; chờ Hoàn, Châu và QA kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-unmatched.spec.ts sepay-qr.spec.ts`: 4/4 pass. Không áp migration, không ghi dữ liệu Supabase.
+---
+
+## Phase 3 / hoan-20261201-sepay-qr-http-c21-03
+
+* Thời gian ghi: 2026-12-01T17:02:24+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-qr-c21-01
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Nối route tạo QR SePay và kiểm tra xác thực qua HTTP.
+
+### Prompt
+
+Tóm lược: Hoàn yêu cầu làm các phần có thể thực hiện của mục tạo QR, chờ Kiệt bàn giao Test mode.
+
+### Kết quả đề xuất
+
+Đăng ký controller/service QR, bảo vệ bằng JWT; thêm test HTTP cho 401, 404, 409, 503, phản hồi và tái sử dụng payment.
+
+### Phản biện
+
+Test giả lập Prisma và dịch vụ xác thực; chưa kiểm tra PostgreSQL đồng thời, SePay Test mode hay QR thực tế. Tài liệu SePay hiện minh họa URL vietqr.app; task yêu cầu qr.sepay.vn, cần xác nhận URL khi tích hợp. Tên biến cấu hình cần phối hợp Kiệt.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu triển khai phần có thể làm; chưa có xác nhận QA hoặc reviewer.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn, QA và reviewer.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-qr`: 3/3 pass; lint và build API pass. Chưa tích hợp webhook và chưa áp migration.
+---
+
+## Phase 3 / hoan-20261201-sepay-webhook-c21-04
+
+* Thời gian ghi: 2026-12-01T17:28:47+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-unmatched-c21-02
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Chuẩn bị webhook SePay và các nhánh xử lý thanh toán, đối soát và voucher.
+
+### Prompt
+
+Tóm lược: Hoàn xác nhận Liêm đồng ý phương án voucher và yêu cầu thực hiện phần có thể trước khi có cấu hình từ Kiệt.
+
+### Kết quả đề xuất
+
+Thêm route và service webhook, xác thực khóa, lưu sự kiện idempotency, xử lý đơn, SKU, thanh toán muộn và voucher; bổ sung test mock và HTTP. Giữ nguyên thay đổi schema/migration đã có trong nhánh.
+
+### Phản biện
+
+Test mock không xác minh khóa dòng, rollback, transaction đồng thời hoặc tích hợp SePay. Kiểm tra contract hiện báo 34 lỗi và 22 ghi chú, gồm nhiều model/route ngoài SePay; cần đối chiếu và phối hợp nhóm. VNPay cũ và tài liệu chưa được gỡ/cập nhật. Chưa áp migration.
+
+### Quyết định của nhóm
+
+Hoàn cho biết Liêm duyệt phương án voucher; chưa có xác nhận QA hoặc reviewer về triển khai.
+
+### Người kiểm tra
+
+Codex chạy test mock, lint và build API; chờ Châu, Ngọc và Liêm đánh giá.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay`: 20/20 pass; lint API và build API pass trước khi bổ sung ba ca test biên. Contract check hiện 34 lỗi. Chưa test PostgreSQL thật hoặc SePay Test mode.
+---
+
+## Phase 3 / hoan-20261202-sepay-overdue-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-overdue-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Rà soát webhook và xử lý giao dịch tới khi đơn đã quá hạn nhưng job hết hạn chưa chạy.
+
+### Prompt
+
+Hoàn yêu cầu xử lý phần có thể làm, hướng dẫn những việc cần phối hợp.
+
+### Kết quả đề xuất
+
+Trong transaction khóa đơn, trả giữ tồn và đánh dấu hết hạn trước khi áp dụng quy tắc thanh toán muộn; thêm test hết hạn và lỗi trả tồn.
+
+### Phản biện
+
+Test dùng mock, chưa chứng minh rollback hoặc giao dịch đồng thời trên PostgreSQL; chưa thử SePay Test mode hay áp migration. Cần reviewer xem thứ tự khóa và quy tắc thanh toán muộn.
+
+### Quyết định của nhóm
+
+Áp dụng phương án xử lý voucher thanh toán muộn mà Hoàn cho biết Liêm đã duyệt; chờ reviewer kiểm tra code.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-webhook`: 16/16 pass bằng mock. Lint và build API pass trước chỉnh sửa cuối cùng về thời điểm kiểm tra; chưa kiểm tra database thật.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-remove-vnpay-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-remove-vnpay-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, NestJS, Vitest và Supertest.
+
+### Mục đích
+
+Thay module thanh toán backend bằng các route SePay và kiểm tra hợp đồng HTTP.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục gỡ phần thanh toán cũ.
+
+### Kết quả đề xuất
+
+Gỡ controller, service và test chữ ký cũ khỏi API; thay test thanh toán bằng kiểm tra route và phản hồi SePay.
+
+### Phản biện
+
+Frontend vẫn gọi route cũ, cần phối hợp Thành khi tích hợp. File mẫu môi trường do Kiệt phụ trách; hợp đồng API chưa được cập nhật. Test dùng mock; chưa chạy PostgreSQL hoặc SePay Test mode.
+
+### Quyết định của nhóm
+
+Task yêu cầu dùng SePay; giữ phần frontend và file cấu hình của người phụ trách khác.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- payments sepay --maxWorkers=1`: 25/25 pass. Lint và build API pass. Contract check còn 37 lỗi, gồm 3 route cũ và sai lệch tồn tại từ trước.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-contract-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-contract-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex và công cụ đối chiếu hợp đồng.
+
+### Mục đích
+
+Đồng bộ hợp đồng route thanh toán và model sự kiện SePay theo code.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước cập nhật hợp đồng API.
+
+### Kết quả đề xuất
+
+Sinh phần contract-data liên quan SePay từ parser hiện có, cập nhật danh sách route và mô tả D12; giữ nguyên các yêu cầu khác.
+
+### Phản biện
+
+Contract toàn dự án vẫn có 34 lỗi, gồm Payment.responseCode, Payment.rawPayload và các model, route ngoài phạm vi. Không tự xóa các yêu cầu này chỉ để công cụ xanh; cần nhóm đối chiếu. Chưa kiểm thử database thật hoặc SePay Test mode.
+
+### Quyết định của nhóm
+
+Theo K12 và D12; cần reviewer kiểm tra hợp đồng cập nhật.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer.
+
+### Kiểm tra và minh chứng
+
+`node tools/contract-check.mjs apps/api --models PaymentWebhookEvent --routes /payments`: 0 lỗi, 0 ghi chú. Kiểm tra toàn bộ: 34 lỗi, 19 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-migration-review-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-migration-review-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma và contract-check.
+
+### Mục đích
+
+Đối chiếu model và migration sự kiện webhook với quyết định D12.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục kiểm tra contract và migration.
+
+### Kết quả đề xuất
+
+Schema hợp lệ; migration tạo bảng độc lập và unique provider/txnNo. Thêm dòng CHANGELOG và giữ Payment.orderId bắt buộc.
+
+### Phản biện
+
+Chưa áp hoặc kiểm tra migration trên PostgreSQL; Châu cần review. Contract Payment còn thiếu responseCode và rawPayload, cần nhóm thống nhất vì task yêu cầu giữ schema Payment. Máy chưa có công cụ PostgreSQL hoặc Docker được tìm thấy trong PATH. D12 có tại commit b7878b8 nhưng chưa là tổ tiên HEAD đang làm.
+
+### Quyết định của nhóm
+
+Liêm chốt D12; chưa có xác nhận review model/migration.
+
+### Người kiểm tra
+
+Codex kiểm tra schema và SQL cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`npm run prisma:validate -w api` pass; kiểm tra contract Payment và PaymentWebhookEvent còn 2 lỗi và 2 ghi chú. Chưa chạy migration.
+
+- Kiểm tra bổ sung: `npm test -w api -- --maxWorkers=1` pass 157/157; các test thanh toán hiện dùng mock.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-migrations-applied-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-migrations-applied-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma Migrate, Supabase và contract-check.
+
+### Mục đích
+
+Đồng bộ Payment theo contract và áp dụng hai migration SePay.
+
+### Prompt
+
+Hoàn yêu cầu thêm hai trường Payment, xác nhận Châu đã review model/migration sự kiện và cho phép áp dụng database.
+
+### Kết quả đề xuất
+
+Thêm responseCode tùy chọn và rawPayload JSON bắt buộc mặc định đối tượng rỗng; tạo migration riêng. Áp dụng migration bảng sự kiện và migration hai trường bằng migrate deploy lên project DAYORA.
+
+### Phản biện
+
+Mặc định rỗng giữ tương thích dữ liệu cũ; chưa có bằng chứng webhook lưu nội dung đầy đủ vào rawPayload. Châu mới được Hoàn xác nhận review migration sự kiện, không suy ra đã review migration Payment. Chưa kiểm thử giao dịch SePay thật.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thêm hai trường và áp dụng migration; báo Châu đã review model/migration sự kiện.
+
+### Người kiểm tra
+
+Codex kiểm tra schema và trạng thái migration; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+Prisma validate pass; migrate status xác nhận 2 migration chờ, diff trước chỉ gồm bảng và hai trường; migrate deploy thành công; status up to date và diff sau không còn khác biệt. Contract Payment và route thanh toán 0 lỗi, 2 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-contract-reviewable-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-contract-reviewable-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hợp đồng API
+
+### Công cụ
+
+Codex, NestJS, Vitest và contract-check.
+
+### Mục đích
+
+Rà soát các lỗi contract còn lại và xử lý route đã có nghiệp vụ tương đương.
+
+### Prompt
+
+Hoàn đề nghị sửa toàn bộ lỗi contract.
+
+### Kết quả đề xuất
+
+Thêm route đăng nhập GET /me/reviewable gọi cùng service với route hiện có; kiểm tra chỉ dùng danh tính người đăng nhập.
+
+### Phản biện
+
+Thay đổi thuộc chức năng đánh giá ngoài SePay, cần reviewer xem phạm vi. Các sai lệch còn lại gồm model và API khác, không nên sửa contract hoặc tạo API rỗng chỉ để công cụ xanh. Chưa triển khai phần còn lại.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu xử lý lỗi contract; cần Liêm xác nhận thiết kế những phần chưa khớp và các API chưa có.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- reviews-contract-alias`: 1/1 pass; contract-check còn 31 lỗi, 19 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-draft-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-draft-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Git, Vitest và contract-check.
+
+### Mục đích
+
+Chuẩn bị PR draft SePay sau khi migration đã áp dụng lên database nhóm.
+
+### Prompt
+
+Hoàn chuyển quyết định của Liêm: kiểm contract thanh toán riêng, loại route đánh giá trùng và đưa code/migration lên draft sớm.
+
+### Kết quả đề xuất
+
+Bổ sung referenceCode và paidAt vào contract Payment, loại route đánh giá đã thêm, giữ công việc contract ngoài thanh toán cho task riêng.
+
+### Phản biện
+
+Chưa kiểm thử SePay Test mode, webhook với PostgreSQL thử nghiệm hay review migration hai trường Payment. Nhánh main của repo nhóm tại thời điểm kiểm tra chưa có bản contract #618; cần phối hợp tích hợp khi bản đó được đưa vào repo.
+
+### Quyết định của nhóm
+
+Theo thông tin Hoàn cung cấp, Liêm đổi tiêu chí kiểm tra theo phạm vi thanh toán và yêu cầu mở draft PR; không đưa route đánh giá trùng vào PR.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`node tools/contract-check.mjs apps/api --models Payment,PaymentWebhookEvent --routes /payments`: 0 lỗi, 0 ghi chú. Hai migration đã được áp dụng; Prisma status và diff xác nhận database khớp schema.
