@@ -7109,3 +7109,49 @@ Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
 ### Kiểm tra và minh chứng
 
 8 ca chọn SKU/tồn pass; kiểm tra độc lập dùng tồn giữa các dòng và phân định khi bằng giá pass; lint engine pass. Bộ kit-engine 27 pass, 11 fail. Script kiểm tra độc lập chỉ ở máy local, chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-budget-01
+
+* Thời gian ghi: 2026-12-02T21:30:33+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-budget
+* Mã mục: hoan-20261202-kit-budget-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.5, hoan-20261202-kit-stock-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính tổng tạm tính và kiểm tra vượt ngân sách.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước ngân sách bằng tổng không vượt.
+
+### Kết quả đề xuất
+
+Tính subtotal, cộng phí giao 30000 tạm tính, tính overBy không âm và overBudget khi overBy lớn hơn 0. Giữ các món thiết yếu khi vượt ngân sách; đánh dấu phí là tạm tính.
+
+### Phản biện
+
+Phí giao 30000 theo hướng dẫn bước này chỉ là ước tính, cần tính lại theo địa chỉ và quy tắc giao hàng thực tế ở checkout. Chức năng điều chỉnh món còn ở bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+7 ca ngân sách và tổng tiền pass, lint file engine pass. Bộ kit-engine có 34 pass và 4 fail về điều chỉnh món. Test nghiệm thu không sửa.

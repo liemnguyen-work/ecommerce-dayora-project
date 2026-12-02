@@ -1,6 +1,7 @@
 export interface KitInput {
   scenario: string;
   people: number;
+  budget?: number;
   owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
 }
 
@@ -67,5 +68,11 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       };
     });
 
-  return { lines, complete: warnings.length === 0, warnings };
+  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+  // The actual shipping charge depends on the delivery address at checkout.
+  const shippingFee = 30000;
+  const total = subtotal + shippingFee;
+  const overBy = input.budget === undefined ? 0 : Math.max(0, total - input.budget);
+
+  return { lines, complete: warnings.length === 0, warnings, subtotal, shippingFee, shippingFeeEstimated: true, total, overBy, overBudget: overBy > 0 };
 }
