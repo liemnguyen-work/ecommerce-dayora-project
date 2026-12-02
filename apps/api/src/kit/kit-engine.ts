@@ -3,6 +3,7 @@ export interface KitInput {
   people: number;
   budget?: number;
   owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
+  lines?: Array<{ ruleId: string; skuId?: string | null; quantity?: number; selected: boolean }>;
 }
 
 export interface KitRule {
@@ -27,12 +28,26 @@ export interface KitSku {
   reserved: number;
 }
 
+export class KitAdjustmentError extends Error {
+  constructor(public readonly ruleId: string, message: string) {
+    super(message);
+    this.name = 'KitAdjustmentError';
+  }
+}
+
 /** Compute the kit from the provided rules and stock snapshot. */
 export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
   const used = new Map<string, number>();
   const warnings: string[] = [];
-  const lines = rules
-    .filter((rule) => rule.scenario === input.scenario)
+  const scenarioRules = rules.filter((rule) => rule.scenario === input.scenario);
+  const adjustments = new Map<string, NonNullable<KitInput['lines']>[number]>();
+  for (const adjustment of input.lines ?? []) {
+    if (!scenarioRules.some((rule) => rule.id === adjustment.ruleId) || adjustments.has(adjustment.ruleId)) {
+      throw new KitAdjustmentError(adjustment.ruleId, 'Hạng mục điều chỉnh không hợp lệ hoặc bị trùng.');
+    }
+    adjustments.set(adjustment.ruleId, adjustment);
+  }
+  const lines = scenarioRules
     .map((rule) => {
       const required = rule.perPerson * input.people;
       const owned = (input.owned ?? [])
@@ -49,8 +64,27 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         const totalDifference = needed(a) * (a.salePrice ?? a.price) - needed(b) * (b.salePrice ?? b.price);
         return totalDifference || needed(a) - needed(b) || a.code.localeCompare(b.code);
       });
-      const selected = toBuy > 0 ? candidates[0] ?? null : null;
-      const quantity = selected ? Math.ceil(toBuy / unitCapacity(selected)) : 0;
+      const adjustment = adjustments.get(rule.id);
+      let selected = toBuy > 0 ? candidates[0] ?? null : null;
+      let quantity = selected ? needed(selected) : 0;
+      if (adjustment?.selected) {
+        const requested = skus.find((sku) => sku.id === adjustment.skuId);
+        if (!requested || requested.useType !== rule.useType || requested.status !== 'ACTIVE' || unitCapacity(requested) <= 0) {
+          throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
+        }
+        const requestedQuantity = adjustment.quantity ?? needed(requested);
+        if (!Number.isSafeInteger(requestedQuantity) || requestedQuantity < 0 || requestedQuantity * unitCapacity(requested) < toBuy) {
+          throw new KitAdjustmentError(rule.id, 'Số lượng hoặc sức chứa không đủ đáp ứng nhu cầu.');
+        }
+        if (requestedQuantity > requested.stock - requested.reserved - (used.get(requested.id) ?? 0)) {
+          throw new KitAdjustmentError(rule.id, 'Số lượng vượt tồn khả dụng.');
+        }
+        selected = requested;
+        quantity = requestedQuantity;
+      } else if (adjustment && !adjustment.selected) {
+        selected = null;
+        quantity = 0;
+      }
       const lineTotal = selected ? quantity * (selected.salePrice ?? selected.price) : 0;
       if (selected) used.set(selected.id, (used.get(selected.id) ?? 0) + quantity);
       if (toBuy > 0 && !selected && rule.kind === 'ESSENTIAL') warnings.push(`Thiếu hạng mục thiết yếu: ${rule.useType}`);

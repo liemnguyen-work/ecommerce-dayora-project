@@ -7155,3 +7155,95 @@ Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
 ### Kiểm tra và minh chứng
 
 7 ca ngân sách và tổng tiền pass, lint file engine pass. Bộ kit-engine có 34 pass và 4 fail về điều chỉnh món. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-adjust-01
+
+* Thời gian ghi: 2026-12-02T21:34:32+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-adjust
+* Mã mục: hoan-20261202-kit-adjust-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.6, hoan-20261202-kit-budget-01
+
+### Công cụ
+
+Codex, Vitest, ESLint, TypeScript và Vite.
+
+### Mục đích
+
+Kiểm tra thay SKU, số lượng, sức chứa và tồn khả dụng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước từ chối thay thiếu sức chứa.
+
+### Kết quả đề xuất
+
+Thêm KitAdjustmentError, xử lý input.lines; từ chối SKU sai công dụng, không hoạt động, thiếu sức chứa, số lượng không hợp lệ hoặc vượt tồn. Khi bỏ món thiết yếu, trả kit chưa đầy đủ.
+
+### Phản biện
+
+Bộ test đã có vẫn không bao quát mọi đầu vào; kiểm tra bổ sung hợp lệ và bỏ món bằng script local chưa commit. DTO giới hạn số người và tích hợp API chưa được bước này thực hiện. Phí giao 30000 vẫn là tạm tính. Chưa đối chiếu code mẫu và chưa có review/QA.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 pass. Script local xác nhận chọn đủ sức chứa, bỏ món thiết yếu, rule lạ và số lượng không nguyên. npm run lint pass; npm run build thành công nhưng Vite cảnh báo chunk lớn hơn 500 kB. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-dto-01
+
+* Thời gian ghi: 2026-12-02T21:37:01+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-dto
+* Mã mục: hoan-20261202-kit-dto-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1, hoan-20261202-kit-adjust-01
+
+### Công cụ
+
+Codex, class-validator, Vitest, ESLint và Nest build.
+
+### Mục đích
+
+Chuẩn bị DTO kiểm tra dữ liệu Kit Builder và xác định phạm vi tích hợp API.
+
+### Prompt
+
+Hoàn hỏi có thể làm luôn kiểm tra DTO và tích hợp API không.
+
+### Kết quả đề xuất
+
+Thêm BuildKitDto, AdjustKitDto và kiểm thử riêng cho số người 1–8, tình huống, ngân sách và dữ liệu lồng nhau. Roadmap phân công Kit service và API /kits cho PRJ-P4-BD2-1 của Châu.
+
+### Phản biện
+
+DTO mới được kiểm tra trực tiếp bằng class-validator, chưa được nối vào controller và chưa kiểm thử HTTP; hình dạng adjust còn cần đối chiếu khi tích hợp với Châu. Không coi DTO có sẵn là API hoạt động.
+
+### Quyết định của nhóm
+
+Chưa có review QA hoặc xác nhận hợp đồng tích hợp của Châu.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-dto kit-engine: 47/47 pass; lint các file kit và build API pass. Chưa commit hoặc push thay đổi mới.
