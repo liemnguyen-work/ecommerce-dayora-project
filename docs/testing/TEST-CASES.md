@@ -301,10 +301,10 @@ Các bộ trạng thái trong bảng ghi theo thứ tự `status` / `paymentStat
 
 | Trục | Giá trị đại diện | Giá trị biên / không hợp lệ |
 |---|---|---|
-| Tình huống | Picnic (`PICNIC`), Hẹn hò (`DATE`), Đi biển (`BEACH`) | Thiếu tình huống trong yêu cầu tạo bộ. |
-| Số người | 2, 4, 6 người | 1 và 8 là biên hợp lệ. 0, 9 và -1 không hợp lệ. |
+| Tình huống | Picnic (`PICNIC`), Hẹn hò (`DATE`), Đi biển (`BEACH`) | Thiếu tình huống trong yêu cầu tạo bộ. Mã ngoài `PICNIC`, `DATE`, `BEACH`, ví dụ `OTHER`, không hợp lệ. |
+| Số người | 2, 4, 6 người | 1 và 8 là biên hợp lệ. 0, 9 và -1 không hợp lệ. Số người không nguyên, ví dụ 1,5, không hợp lệ. |
 | Ngân sách (VND) | 100.000, 200.000, 600.000, 1.000.000 và 2.500.000 là các mốc thử hợp lệ. | 0 và số âm không hợp lệ. Với ngân sách hợp lệ, sẽ kiểm ba trường hợp thấp hơn, bằng và cao hơn tổng dự kiến. |
-| Đồ đã có | Chưa có đồ hoặc đã có đồ phù hợp và đủ nhu cầu, ví dụ nhóm 4 người đã có thảm đủ cho 4 người. | Đã có đồ phù hợp nhưng thiếu sức chứa, ví dụ nhóm 4 người đã có thảm đủ cho 2 người. |
+| Đồ đã có | Chưa có đồ hoặc đã có đồ phù hợp và đủ nhu cầu, ví dụ nhóm 4 người đã có thảm đủ cho 4 người. | Đã có đồ phù hợp nhưng thiếu sức chứa, ví dụ nhóm 4 người đã có thảm đủ cho 2 người. Số lượng đồ đã có âm, ví dụ `-1`, không hợp lệ. |
 
 Tổng dự kiến = tiền hàng − khoản giảm hợp lệ + phí giao. Khi chưa có địa chỉ giao hàng, ghi rõ tổng là tạm tính. Chỉ tính khoản giảm khi ca kiểm thử có khai báo.
 
