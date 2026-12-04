@@ -7308,3 +7308,18 @@ Châu đề nghị giữ buildKitSnapshot, chia sẻ bộ lọc SKU và hỗ tr�
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration`: 50/50 pass. Test dùng dữ liệu giả lập. Mapping RuleSet, dữ liệu SKU và Product.scenarios chờ nhóm thống nhất.
+
+---
+
+## Phase 4 / hoan-20261205-kit-scenario-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, phối hợp KitService
+
+### Quyết định và thực hiện
+
+Theo quyết định Liêm, SKU đề xuất và thay thế phải thuộc scenario của sản phẩm. Codex bổ sung scenarios vào KitSku, áp dụng cùng eligible cho build và adjust; thêm kiểm thử sai scenario, khăn vải không thay giấy và làm tròn gói sau khấu trừ. Fixture test nghiệm thu được thêm scenarios để phù hợp interface; các assertion giữ nguyên. Mapping và dữ liệu thực tế do nhóm tiếp tục thống nhất.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 52/52 pass bằng dữ liệu giả lập.
