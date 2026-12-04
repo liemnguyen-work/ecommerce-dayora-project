@@ -206,4 +206,29 @@ export class AdminRuleSetsService {
       return published;
     });
   }
+
+  async list() {
+    return this.prisma.ruleSet.findMany({
+      orderBy: { version: 'desc' },
+    });
+  }
+
+  async detail(id: string) {
+    const ruleSet = await this.prisma.ruleSet.findUnique({
+      where: { id },
+      include: {
+        logs: {
+          orderBy: { createdAt: 'desc' },
+        },
+      },
+    });
+
+    if (!ruleSet) {
+      throw new NotFoundException(
+        'Không tìm thấy bộ quy tắc',
+      );
+    }
+
+    return ruleSet;
+  }
 }
