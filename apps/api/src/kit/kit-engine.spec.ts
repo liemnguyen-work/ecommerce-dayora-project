@@ -1,0 +1,168 @@
+import { describe, expect, it } from 'vitest';
+
+// TDD: the engine will be supplied in the next steps. Each case imports it
+// separately so Vitest reports which acceptance cases cannot run yet.
+const loadEngine = () => import('./kit-engine.js');
+
+const rules = [
+  { id: 'PICNIC:drink', scenario: 'PICNIC', useType: 'drink', mode: 'personal', kind: 'ESSENTIAL', perPerson: 1 },
+  { id: 'PICNIC:cup', scenario: 'PICNIC', useType: 'cup', mode: 'personal', kind: 'ESSENTIAL', perPerson: 1 },
+  { id: 'PICNIC:tissue', scenario: 'PICNIC', useType: 'tissue', mode: 'personal', kind: 'ESSENTIAL', perPerson: 5 },
+  { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 },
+];
+
+const sku = (id: string, useType: string, price: number, extra: Record<string, unknown> = {}) => ({
+  id, code: id, useType, price, salePrice: null, unitQty: 1, capacityPeople: null,
+  stock: 100, reserved: 0, status: 'ACTIVE', ...extra,
+});
+const skus = [sku('drink', 'drink', 100), sku('cup', 'cup', 100), sku('paper', 'tissue', 1000, { unitQty: 100 }), sku('seat', 'seating', 1000, { capacityPeople: 4 })];
+const input = (people = 4, extra: Record<string, unknown> = {}) => ({ scenario: 'PICNIC', people, ...extra });
+const line = (result: { lines: Array<{ useType: string }> }, type: string) => {
+  const found = result.lines.find((item) => item.useType === type);
+  expect(found).toBeDefined();
+  return found!;
+};
+
+describe('Kit engine R01–R05 — PRJ-P4-BD1-1', () => {
+  it('khấu trừ cá nhân đúng công dụng', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(4, { owned: [{ useType: 'drink', quantity: 2 }, { useType: 'cup', quantity: 9 }] }), rules, skus);
+    expect(line(result, 'drink')).toMatchObject({ required: 4, owned: 2, toBuy: 2 });
+    expect(line(result, 'cup')).toMatchObject({ required: 4, owned: 9, toBuy: 0 });
+  });
+
+  it('khấu trừ dư không âm', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(1, { owned: [{ useType: 'drink', quantity: 3 }] }), rules, skus);
+    expect(line(result, 'drink')).toMatchObject({ toBuy: 0, quantity: 0 });
+  });
+
+  it('làm tròn đóng gói sau khấu trừ', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(4, { owned: [{ useType: 'tissue', quantity: 7 }] }), rules, skus);
+    expect(line(result, 'tissue')).toMatchObject({ required: 20, owned: 7, toBuy: 13, quantity: 1, lineTotal: 1000 });
+  });
+
+  it('khấu trừ sức chứa đồ dùng chung', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(5, { owned: [{ useType: 'seating', quantity: 1, capacityPeople: 2 }] }), rules, skus);
+    expect(line(result, 'seating')).toMatchObject({ required: 5, owned: 2, toBuy: 3, quantity: 1 });
+  });
+
+  it('chọn SKU khác khi tồn bị giữ', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const candidates = [...skus.filter((s) => s.useType !== 'drink'), sku('drink', 'drink', 100, { stock: 20, reserved: 20 }), sku('backup', 'drink', 200, { stock: 20 })];
+    const result = buildKitSnapshot(input(), rules, candidates);
+    expect(line(result, 'drink')).toMatchObject({ sku: { id: 'backup' }, quantity: 4 });
+  });
+
+  it('chọn SKU theo tổng tiền dòng thay vì đơn giá', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const candidates = [...skus.filter((s) => s.useType !== 'drink'), sku('single', 'drink', 5000), sku('sixpack', 'drink', 24000, { unitQty: 6 })];
+    const result = buildKitSnapshot(input(3), rules, candidates);
+    expect(line(result, 'drink')).toMatchObject({ sku: { id: 'single' }, quantity: 3, lineTotal: 15000 });
+  });
+
+  it('thiếu thiết yếu đánh dấu chưa đầy đủ', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(), rules, skus.filter((s) => s.useType !== 'drink'));
+    expect(result.complete).toBe(false);
+    expect(line(result, 'drink')).toMatchObject({ sku: null, quantity: 0 });
+    expect(result.warnings.length).toBeGreaterThan(0);
+  });
+
+  it('ngân sách bằng tổng không vượt', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const withoutBudget = buildKitSnapshot(input(1), rules, skus);
+    const result = buildKitSnapshot(input(1, { budget: withoutBudget.total }), rules, skus);
+    expect(result).toMatchObject({ overBudget: false, overBy: 0, total: withoutBudget.total });
+  });
+
+  it('báo vượt ngân sách không bỏ thiết yếu', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(1, { budget: 0 }), rules, skus);
+    expect(result).toMatchObject({ overBudget: true, complete: true });
+    expect(result.overBy).toBe(result.total);
+    expect(line(result, 'drink')).toMatchObject({ quantity: 1 });
+  });
+
+  it('thay thiếu sức chứa bị từ chối', async () => {
+    const { buildKitSnapshot, KitAdjustmentError } = await loadEngine();
+    const request = input(8, { lines: [{ ruleId: 'PICNIC:seating', skuId: 'seat', quantity: 1, selected: true }] });
+    expect(() => buildKitSnapshot(request, rules, skus)).toThrow(KitAdjustmentError);
+  });
+
+  it.each([
+    [1, 0, 1], [1, 1, 0], [1, 2, 0], [4, 0, 4], [4, 1, 3], [4, 4, 0], [8, 3, 5], [8, 9, 0],
+  ])('khấu trừ bình cho %i người, đã có %i, còn %i', async (people, owned, remaining) => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(people, { owned: [{ useType: 'drink', quantity: owned }] }), rules, skus);
+    expect(line(result, 'drink')).toMatchObject({ required: people, owned, toBuy: remaining, quantity: remaining });
+  });
+
+  it.each([
+    [1, 0, 5, 1], [4, 7, 13, 1], [4, 19, 1, 1], [4, 20, 0, 0], [4, 21, 0, 0],
+  ])('đóng gói khăn: %i người, có %i, thiếu %i, mua %i gói', async (people, owned, remaining, packets) => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(people, { owned: [{ useType: 'tissue', quantity: owned }] }), rules, skus);
+    expect(line(result, 'tissue')).toMatchObject({ toBuy: remaining, quantity: packets, lineTotal: packets * 1000 });
+  });
+
+  it.each([
+    [4, 0, true], [5, 1, true], [4, 1, false], [20, 20, false],
+  ])('tồn drink: stock %i, reserved %i, đủ hàng %s', async (stock, reserved, enough) => {
+    const { buildKitSnapshot } = await loadEngine();
+    const options = [...skus.filter((s) => s.useType !== 'drink'), sku('drink', 'drink', 100, { stock, reserved })];
+    const result = buildKitSnapshot(input(4), rules, options);
+    if (enough) expect(line(result, 'drink')).toMatchObject({ sku: { id: 'drink' }, quantity: 4 });
+    else { expect(result.complete).toBe(false); expect(line(result, 'drink')).toMatchObject({ sku: null, quantity: 0 }); }
+  });
+
+  it.each([
+    [-100, true], [-1, true], [0, false], [1, false],
+  ])('ngân sách chênh tổng %i: vượt %s', async (difference, overBudget) => {
+    const { buildKitSnapshot } = await loadEngine();
+    const baseline = buildKitSnapshot(input(1), rules, skus);
+    const adjustedBudget = baseline.total + difference;
+    const result = buildKitSnapshot(input(1, { budget: adjustedBudget }), rules, skus);
+    expect(result.overBudget).toBe(overBudget);
+    expect(result.overBy).toBe(Math.max(0, baseline.total - adjustedBudget));
+    expect(result.complete).toBe(true);
+  });
+
+  it.each([
+    ['thay sai công dụng bị từ chối', 'PICNIC:drink', 'seat', 1],
+    ['thay vượt tồn bị từ chối', 'PICNIC:drink', 'drink', 101],
+    ['thay thiếu số lượng cá nhân bị từ chối', 'PICNIC:drink', 'drink', 1],
+  ])('%s', async (_name, ruleId, skuId, quantity) => {
+    const { buildKitSnapshot, KitAdjustmentError } = await loadEngine();
+    const request = input(4, { lines: [{ ruleId, skuId, quantity, selected: true }] });
+    expect(() => buildKitSnapshot(request, rules, skus)).toThrow(KitAdjustmentError);
+  });
+
+  it('cộng các vật dụng đã có cùng công dụng', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(4, { owned: [{ useType: 'drink', quantity: 1 }, { useType: 'drink', quantity: 2 }] }), rules, skus);
+    expect(line(result, 'drink')).toMatchObject({ owned: 3, toBuy: 1, quantity: 1 });
+  });
+
+  it('tổng tiền gồm phí giao hàng tạm tính', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const result = buildKitSnapshot(input(1), rules, skus);
+    expect(result).toMatchObject({ subtotal: 2200, shippingFee: 30000, total: 32200 });
+  });
+
+  it('dùng giá sale khi so tổng tiền dòng', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const candidates = [...skus.filter((s) => s.useType !== 'drink'), sku('regular', 'drink', 100), sku('sale', 'drink', 150, { salePrice: 50 })];
+    const result = buildKitSnapshot(input(4), rules, candidates);
+    expect(line(result, 'drink')).toMatchObject({ sku: { id: 'sale' }, quantity: 4, lineTotal: 200 });
+  });
+
+  it('không chọn SKU đã ngừng kinh doanh', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const candidates = [...skus.filter((s) => s.useType !== 'drink'), sku('inactive', 'drink', 1, { status: 'INACTIVE' }), sku('backup', 'drink', 200)];
+    const result = buildKitSnapshot(input(), rules, candidates);
+    expect(line(result, 'drink')).toMatchObject({ sku: { id: 'backup' } });
+  });
+});

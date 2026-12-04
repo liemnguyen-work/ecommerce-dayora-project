@@ -1,43 +1,29 @@
 import 'reflect-metadata';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { Test } from '@nestjs/testing';
 import type { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
 import request from 'supertest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { JwtAuthGuard } from '../auth/auth.guard.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import { PaymentsController } from './payments.controller.js';
-import { PaymentsService } from './payments.service.js';
-import { vnpSign } from './vnpay.js';
+import { AuthService } from '../auth/auth.service.js';
+import { PrismaService as MockedPrismaService } from '../prisma/prisma.service.js';
+import { PaymentsModule } from './payments.module.js';
+import { SepayQrService } from './sepay-qr.service.js';
 
-describe('VNPay HTTP routes', () => {
+describe('SePay payment HTTP contract', () => {
   let app: INestApplication;
-  const prisma = { order: { findUnique: vi.fn().mockResolvedValue({ id: 'order-a', code: 'ORDER-A', total: 100 }) } };
-  const secret = 'test-secret';
+  const result = { qrUrl: 'https://qr.sepay.vn/img?acc=123', accountNumber: '123', accountName: 'TEST', bank: 'TEST', amount: 10000, content: 'ORDER1', expiresAt: '2026-12-03T00:00:00.000Z' };
+  const qr = { create: vi.fn().mockResolvedValue(result) };
   beforeAll(async () => {
-    vi.stubEnv('VNP_HASH_SECRET', secret);
-    const module = await Test.createTestingModule({
-      controllers: [PaymentsController],
-      providers: [PaymentsService, { provide: PrismaService, useValue: prisma }],
-    }).overrideGuard(JwtAuthGuard).useValue({ canActivate: () => false }).compile();
-    app = module.createNestApplication();
-    app.setGlobalPrefix('api');
-    await app.init();
-  });
-  afterAll(async () => { await app.close(); vi.unstubAllEnvs(); });
-
-  it('return validates signature and does not change the order', async () => {
-    const params = { vnp_TxnRef: 'ORDER-A', vnp_Amount: '10000', vnp_ResponseCode: '00', vnp_TransactionStatus: '00' };
-    const result = await request(app.getHttpServer()).get('/api/payments/vnpay/return')
-      .query({ ...params, vnp_SecureHash: vnpSign(params, secret) }).expect(200);
-    expect(result.body).toMatchObject({ valid: true, success: true, orderId: 'order-a' });
-    expect(prisma.order.findUnique).toHaveBeenCalledWith({ where: { code: 'ORDER-A' }, select: { id: true, code: true, total: true } });
-    await request(app.getHttpServer()).get('/api/payments/vnpay/return')
-      .query({ ...params, vnp_SecureHash: '0'.repeat(128) }).expect(200).expect(({ body }) => {
-        expect(body).toMatchObject({ valid: false, success: false });
-      });
-  });
-
-  it('requires authentication to create a payment URL', async () => {
-    await request(app.getHttpServer()).post('/api/payments/vnpay/order-a').expect(403);
+    const module = await Test.createTestingModule({ imports: [PaymentsModule] })
+      .overrideProvider(AuthService).useValue({})
+      .overrideProvider(MockedPrismaService).useValue({ $transaction: vi.fn() })
+      .overrideProvider(SepayQrService).useValue(qr)
+      .overrideGuard(JwtAuthGuard).useValue({ canActivate: (ctx: { switchToHttp: () => { getRequest: () => { user: { id: string } } } }) => { ctx.switchToHttp().getRequest().user = { id: 'user-1' }; return true; } }).compile();
+    app = module.createNestApplication(); app.setGlobalPrefix('api'); await app.init();
+  }, 20000);
+  afterAll(async () => { if (app) await app.close(); });
+  it('returns the agreed QR fields for the authenticated owner', async () => {
+    await request(app.getHttpServer()).post('/api/payments/sepay/order-1').expect(201).expect(result);
+    expect(qr.create).toHaveBeenCalledWith('user-1', 'order-1');
   });
 });
