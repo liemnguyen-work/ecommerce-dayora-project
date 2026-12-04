@@ -1050,3 +1050,105 @@ Chưa có kết quả review P3 của Châu trong phiên này.
 - Chạy toàn bộ với `npm run test -w api -- --maxWorkers=1` lúc 01:07:33: 114/114 pass trên 20 file, tổng thời gian 77,31 giây.
 - Kết quả gợi ý tải khi chạy song song có thể ảnh hưởng thời gian test. Nguyên nhân timeout cần BD tiếp tục điều tra.
 - Giao dịch VNPay Sandbox và IPN public vẫn chờ kiểm tra thực tế.
+
+---
+
+## P3 — Cấu hình SePay Test mode / KIET-20261201-C7D2-001
+
+* Thời gian ghi: 2026-12-01T23:20:34+07:00
+* Thời gian thực hiện: Phiên rà GitHub và chuẩn bị bản nháp cấu hình.
+* Mã phiên nhật ký: KIET-20261201-C7D2
+* Người prompt: Mã Tuấn Kiệt
+* Loại mục: Hoạt động
+* Liên quan: [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611), [#609](https://github.com/NguyenTienMinh2510/dayora/issues/609)
+
+### Công cụ
+
+Codex, Git và GitHub.
+
+### Mục đích
+
+Tiếp tục phần cấu hình môi trường thanh toán thử P3 của Kiệt trong repo nhóm.
+
+### Prompt
+
+Tóm lược: Kiệt đã tạo khóa Test mode, muốn tiếp tục công việc và hỏi cách quay về task Sandbox P3 trên Git.
+
+### Kết quả đề xuất
+
+Tạo nhánh cục bộ prj/p3-do-sepay từ main. Chuẩn bị bản nháp bốn biến mẫu trong apps/api/.env.example và cập nhật quy trình cấu hình, triển khai và kiểm thử trong docs/SETUP.md và docs/RUNBOOK.md.
+
+### Phản biện
+
+Bản main được kiểm tra vẫn dùng controller VNPay. Cần đối chiếu cấu hình mẫu với PR #609 trước khi đưa bản nháp vào main. Chưa có review của Châu.
+
+### Quyết định của nhóm
+
+K12 chuyển thanh toán thử sang SePay Test mode. Issue #611 giao Kiệt phần môi trường và quy định làm ở nhánh prj/p3-do-sepay.
+
+### Người kiểm tra
+
+Codex đối chiếu tên biến và kiểm tra diff cục bộ. Chờ Kiệt và Châu kiểm tra bản nháp.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra git diff --check. Đối chiếu bốn biến mẫu với #611 và kiểm tra không còn tiền tố cấu hình VNPay trong ba tệp được cập nhật. Chưa kiểm thử webhook hoặc giao dịch Test mode. Chưa xác minh Hoàn và Ngọc đã đọc được khóa.
+
+---
+
+## P3 — Kiểm tra bản nháp SePay trên main / KIET-20261204-9AF2-001
+
+* Thời gian ghi: 2026-12-04T06:58:43+07:00
+* Thời gian thực hiện: Phiên đối chiếu mã nguồn khi Kiệt chuyển thiết bị.
+* Mã phiên nhật ký: KIET-20261204-9AF2
+* Người prompt: Mã Tuấn Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: KIET-20261201-C7D2-001, issue #611 và PR #747.
+
+### Công cụ
+
+Codex, Git, GitHub, npm, Prisma và Vitest.
+
+### Mục đích
+
+Đưa bản nháp cấu hình môi trường SePay sang máy mới và bắt đầu từ main của repo nhóm.
+
+### Prompt
+
+( cd /c/Dayora_projectCK/DAYORA-Phase3 || cd "$HOME/Desktop/Dayora_projectCK/DAYORA-Phase3" ) && pwd
+cd /c/Dayora_projectCK/DAYORA-Phase3 || cd "$HOME/Desktop/Dayora_projectCK/DAYORA-Phase3"
+git status --short --branch
+git diff --cached --name-only
+test "$(git branch --show-current)" = "prj/p3-do-sepay" &&
+node --version &&
+npm.cmd --version &&
+npm.cmd ci &&
+npm.cmd run prisma:generate -w api &&
+npm.cmd test -w api -- sepay --maxWorkers=1 &&
+git diff --cached --check &&
+git commit -m "docs(deploy): document SePay test environment" \
+  -m "Task: PRJ-P3-DO-SEPAY (NguyenTienMinh2510/dayora#611)" &&
+git push -u origin prj/p3-do-sepay &&
+git log -1 --oneline
+
+### Kết quả đề xuất
+
+Áp thử bản nháp cấu hình SePay lên main tại b731e61 và chuẩn bị bản vá để Kiệt chuyển sang máy mới. Cập nhật RUNBOOK theo trạng thái PR #747 đã merge.
+
+### Phản biện
+
+Code trên main đã có webhook SePay, nhưng chưa xác minh bản đó đang Live trên Render. Kết quả kiểm thử cục bộ không thay thế giao dịch SePay Test mode.
+
+### Quyết định của nhóm
+
+PR #747 đã merge backend SePay. Phần cấu hình môi trường, bàn giao khóa và kiểm thử Test mode thuộc issue #611 của Kiệt.
+
+### Người kiểm tra
+
+Codex chạy lệnh kiểm tra trên bản làm việc riêng. Chờ Kiệt rà diff và Châu review.
+
+### Kiểm tra và minh chứng
+
+- Cài thư viện và sinh Prisma Client thành công.
+- Lệnh npm test -w api -- sepay --maxWorkers=1 đạt 22/22 trên 5 tệp. Ca mô phỏng lỗi DB in log mong đợi và vẫn trong kết quả pass.
+- Kiểm tra git diff --check và áp dụng bản vá trên b731e61. Chưa chạy migration, deploy hoặc giao dịch Test mode.
