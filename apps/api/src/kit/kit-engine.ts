@@ -4,6 +4,7 @@ export interface KitInput {
   budget?: number;
   owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
   lines?: Array<{ ruleId: string; skuId?: string | null; quantity?: number; selected: boolean }>;
+  change?: { ruleId: string; skuId: string };
 }
 
 export interface KitRule {
@@ -28,6 +29,11 @@ export interface KitSku {
   reserved: number;
 }
 
+export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
+  return skus.filter((sku) => sku.useType === rule.useType && sku.status === 'ACTIVE' &&
+    (rule.mode === 'shared' ? (sku.capacityPeople ?? 0) : sku.unitQty) > 0 && sku.stock - sku.reserved > 0);
+}
+
 export class KitAdjustmentError extends Error {
   constructor(public readonly ruleId: string, message: string) {
     super(message);
@@ -47,6 +53,13 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
     }
     adjustments.set(adjustment.ruleId, adjustment);
   }
+  if (input.change) {
+    const { ruleId, skuId } = input.change;
+    if (!scenarioRules.some((rule) => rule.id === ruleId)) {
+      throw new KitAdjustmentError(ruleId, 'H?ng m?c ?i?u ch?nh kh?ng h?p l?.');
+    }
+    adjustments.set(ruleId, { ...adjustments.get(ruleId), ruleId, skuId, selected: true });
+  }
   const lines = scenarioRules
     .map((rule) => {
       const required = rule.perPerson * input.people;
@@ -56,8 +69,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       const toBuy = Math.max(0, required - owned);
       const unitCapacity = (sku: KitSku) => rule.mode === 'shared' ? sku.capacityPeople ?? 0 : sku.unitQty;
       const needed = (sku: KitSku) => Math.ceil(toBuy / unitCapacity(sku));
-      const candidates = skus.filter((sku) =>
-        sku.useType === rule.useType && sku.status === 'ACTIVE' && unitCapacity(sku) > 0 &&
+      const candidates = eligible(rule, skus).filter((sku) =>
         sku.stock - sku.reserved - (used.get(sku.id) ?? 0) >= needed(sku),
       );
       candidates.sort((a, b) => {

@@ -7293,3 +7293,18 @@ Chờ Hoàn tự trả lời; sau đó Codex có thể nhận xét và hỏi th�
 ### Kiểm tra và minh chứng
 
 Khung câu hỏi được tạo; chưa commit, push hoặc đóng issue.
+
+---
+
+## Phase 4 / hoan-20261204-kit-interface-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, tích hợp KitService
+
+### Mục đích và quyết định
+
+Châu đề nghị giữ buildKitSnapshot, chia sẻ bộ lọc SKU và hỗ trợ change trong request điều chỉnh. Codex đề xuất export eligible theo công dụng, trạng thái, sức chứa và tồn khả dụng; engine vẫn kiểm tra thêm số lượng cần mua. DTO nhận change và engine áp dụng thay đổi vào dòng tương ứng.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 50/50 pass. Test dùng dữ liệu giả lập. Mapping RuleSet, dữ liệu SKU và Product.scenarios chờ nhóm thống nhất.

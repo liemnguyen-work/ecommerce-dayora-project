@@ -63,4 +63,19 @@ export class BuildKitDto {
   lines?: KitLineAdjustmentDto[];
 }
 
-export class AdjustKitDto extends BuildKitDto {}
+export class KitChangeDto {
+  @IsString()
+  @IsNotEmpty()
+  ruleId!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  skuId!: string;
+}
+
+export class AdjustKitDto extends BuildKitDto {
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => KitChangeDto)
+  change?: KitChangeDto;
+}
