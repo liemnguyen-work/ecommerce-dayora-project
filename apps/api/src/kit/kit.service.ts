@@ -68,7 +68,10 @@ export class KitService {
 
     return {
       rules: ruleset.rules,
-      skus,
+      skus: skus.map((sku) => ({
+        ...sku,
+        scenarios: sku.product.scenarios,
+      })),
       version: ruleset.version,
     };
   }

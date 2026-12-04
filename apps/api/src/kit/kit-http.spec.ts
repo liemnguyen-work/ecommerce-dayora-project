@@ -119,6 +119,16 @@ describe('Kit HTTP routes', () => {
         matSku,
         bottleSku,
         foodSku,
+        {
+          ...matSku,
+          id: 'beach-only-mat',
+          code: 'MAT-BEACH',
+          price: 1000,
+          product: {
+            ...matSku.product,
+            scenarios: ['BEACH'],
+          },
+        },
       ]),
     },
   };
@@ -327,4 +337,25 @@ describe('Kit HTTP routes', () => {
 
     expect(response.status).toBe(400);
   });
+
+  it('POST /api/kits/adjust rejects a replacement outside the scenario', async () => {
+    const response = await post('adjust', {
+      scenario: 'PICNIC',
+      people: 4,
+      change: {
+        ruleId: 'PICNIC:seating',
+        skuId: 'beach-only-mat',
+      },
+    });
+
+    expect(response.status).toBe(422);
+
+    const body: unknown = await response.json();
+
+    expect(body).toMatchObject({
+      ruleId: 'PICNIC:seating',
+      message: expect.any(String),
+    });
+  });
+
 });

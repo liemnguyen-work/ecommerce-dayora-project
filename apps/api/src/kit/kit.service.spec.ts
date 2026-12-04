@@ -101,6 +101,11 @@ describe('KitService.data', () => {
         id: 'sku-1',
         code: 'MAT-01',
         status: 'ACTIVE',
+        product: {
+          name: 'Tham picnic',
+          status: 'ACTIVE',
+          scenarios: ['PICNIC', 'DATE'],
+        },
       },
     ];
 
@@ -116,7 +121,12 @@ describe('KitService.data', () => {
 
     expect(result).toEqual({
       rules,
-      skus,
+      skus: [
+        {
+          ...skus[0],
+          scenarios: ['PICNIC', 'DATE'],
+        },
+      ],
       version: 2,
     });
   });
@@ -523,5 +533,123 @@ describe('KitService.options', () => {
     await expect(
       service.options('PICNIC', 'PICNIC:unknown'),
     ).rejects.toBeInstanceOf(NotFoundException);
+  });
+});
+
+
+describe('KitService scenario filtering', () => {
+  const beachOnlyMat = {
+    ...matSku,
+    id: 'beach-only-mat',
+    code: 'MAT-BEACH',
+    price: 1000,
+    product: {
+      ...matSku.product,
+      scenarios: ['BEACH'],
+    },
+  };
+
+  it('excludes products outside the requested scenario in build', async () => {
+    const { service } = setup(
+      {
+        version: 1,
+        rules: picnicRules,
+      },
+      [beachOnlyMat, matSku, bottleSku, cupSku],
+    );
+
+    const result = await service.build({
+      scenario: 'PICNIC',
+      people: 4,
+    });
+
+    expect(
+      result.lines.find(
+        (line) => line.ruleId === 'PICNIC:seating',
+      ),
+    ).toMatchObject({
+      sku: {
+        id: 'mat-1',
+      },
+    });
+  });
+
+  it('rejects an adjustment to a product outside the scenario', async () => {
+    const { service } = setup(
+      {
+        version: 1,
+        rules: picnicRules,
+      },
+      [matSku, beachOnlyMat],
+    );
+
+    await expect(
+      service.build({
+        scenario: 'PICNIC',
+        people: 4,
+        change: {
+          ruleId: 'PICNIC:seating',
+          skuId: 'beach-only-mat',
+        },
+      }),
+    ).rejects.toMatchObject({
+      status: 422,
+      response: expect.objectContaining({
+        ruleId: 'PICNIC:seating',
+      }),
+    });
+  });
+
+  it('excludes products outside the requested scenario in options', async () => {
+    const { service } = setup(
+      {
+        version: 1,
+        rules: picnicRules,
+      },
+      [beachOnlyMat, matSku],
+    );
+
+    const result = await service.options(
+      'PICNIC',
+      'PICNIC:seating',
+    );
+
+    expect(result.map((sku) => sku.id)).toEqual([
+      'mat-1',
+    ]);
+  });
+
+  it('still deducts customer-owned items by use type and capacity', async () => {
+    const { service } = setup(
+      {
+        version: 1,
+        rules: picnicRules,
+      },
+      [beachOnlyMat],
+    );
+
+    const result = await service.build({
+      scenario: 'PICNIC',
+      people: 4,
+      owned: [
+        {
+          useType: 'seating',
+          quantity: 1,
+          capacityPeople: 4,
+        },
+      ],
+    });
+
+    expect(
+      result.lines.find(
+        (line) => line.ruleId === 'PICNIC:seating',
+      ),
+    ).toMatchObject({
+      required: 4,
+      owned: 4,
+      toBuy: 0,
+      quantity: 0,
+      sku: null,
+    });
   });
 });
