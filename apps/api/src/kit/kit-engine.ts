@@ -20,6 +20,7 @@ export interface KitSku {
   id: string;
   code: string;
   useType: string;
+  scenarios: string[];
   price: number;
   salePrice?: number | null;
   unitQty: number;
@@ -30,7 +31,7 @@ export interface KitSku {
 }
 
 export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
-  return skus.filter((sku) => sku.useType === rule.useType && sku.status === 'ACTIVE' &&
+  return skus.filter((sku) => sku.useType === rule.useType && sku.scenarios.includes(rule.scenario) && sku.status === 'ACTIVE' &&
     (rule.mode === 'shared' ? (sku.capacityPeople ?? 0) : sku.unitQty) > 0 && sku.stock - sku.reserved > 0);
 }
 
@@ -81,7 +82,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       let quantity = selected ? needed(selected) : 0;
       if (adjustment?.selected) {
         const requested = skus.find((sku) => sku.id === adjustment.skuId);
-        if (!requested || requested.useType !== rule.useType || requested.status !== 'ACTIVE' || unitCapacity(requested) <= 0) {
+        if (!requested || !eligible(rule, [requested]).length) {
           throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
         }
         const requestedQuantity = adjustment.quantity ?? needed(requested);

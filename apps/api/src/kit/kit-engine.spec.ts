@@ -12,7 +12,7 @@ const rules = [
 ];
 
 const sku = (id: string, useType: string, price: number, extra: Record<string, unknown> = {}) => ({
-  id, code: id, useType, price, salePrice: null, unitQty: 1, capacityPeople: null,
+  id, code: id, useType, scenarios: ['PICNIC'], price, salePrice: null, unitQty: 1, capacityPeople: null,
   stock: 100, reserved: 0, status: 'ACTIVE', ...extra,
 });
 const skus = [sku('drink', 'drink', 100), sku('cup', 'cup', 100), sku('paper', 'tissue', 1000, { unitQty: 100 }), sku('seat', 'seating', 1000, { capacityPeople: 4 })];
