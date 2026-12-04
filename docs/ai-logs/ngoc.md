@@ -1393,3 +1393,50 @@ Ngọc kiểm tra diff và phạm vi file đã stage trên máy. ChatGPT đối 
 - Cả 12 ca để trống Actual và Ngày, trạng thái `Chưa chạy`.
 - Phản hồi API, tác vụ hết hạn 15 phút, dữ liệu trạng thái trong CSDL và `OrderStatusLog` sẽ được kiểm chứng ở bước chạy ca.
 - Minh chứng [commit `d8bb3e9` trên nhánh `prj/p3-qa-1`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/d8bb3e9).
+
+---
+
+## P4 / ngoc-20261204-30e9-01
+
+* Thời gian ghi: 2026-12-04T16:02:13+07:00
+* Thời gian thực hiện: 2026-12-04
+* Mã phiên nhật ký: `ngoc-20261204-30e9`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.1` — #305](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/305)
+
+### Công cụ
+
+ChatGPT để góp ý nội dung và rà bản đã chỉnh. VS Code và Git để sửa tài liệu, kiểm tra diff, commit và push.
+
+### Mục đích
+
+Hoàn thiện ma trận phân loại đầu vào cho Kit Builder theo AC02 và R01–R05 trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Ngọc nhờ ChatGPT xem phần ma trận đang soạn, góp ý cách chia nhóm dữ liệu và đối chiếu với yêu cầu của task. Ngọc cung cấp ảnh giao diện DAYORA và phản hồi của Liêm về ngân sách và dữ liệu QA. Sau khi chỉnh, Ngọc gửi lại diff để ChatGPT rà phần thay đổi trước khi commit.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý chia ma trận theo bốn trục gồm tình huống, số người, ngân sách và đồ đã có. Ngọc dùng gợi ý bổ sung giá trị biên cho số người, so ngân sách ở ba mức dưới, bằng và trên tổng dự kiến, đồng thời tách trường hợp đồ đã có đủ sức chứa với trường hợp mới đáp ứng một phần nhu cầu.
+
+### Phản biện
+
+Ngọc đối chiếu ảnh giao diện và chỉnh ba tình huống thành Picnic, Hẹn hò và Đi biển. Sau khi Liêm xác nhận FR06 yêu cầu ngân sách dương, Ngọc giữ 200.000đ làm mốc thử và bổ sung ví dụ ngân sách hợp lệ dưới mốc này. Ngọc để phần SKU, số lượng và số tiền cụ thể chờ RuleSet và snapshot SKU cùng mốc được xác nhận.
+
+### Quyết định của nhóm
+
+Theo xác nhận của Liêm, tổng dự kiến được tính bằng tiền hàng trừ khoản giảm hợp lệ cộng phí giao. Khi chưa có địa chỉ, tổng được ghi là tạm tính. Chỉ tính khoản giảm khi ca kiểm thử có khai báo. Tồn khả dụng được tính bằng `stock − reserved`.
+
+Sau khi rà lại diff với ChatGPT, Ngọc chốt phần ma trận đầu vào cho bước `PRJ-P4-QA-1.1`. Kiểm thử chức năng Kit Builder chưa chạy.
+
+### Người kiểm tra
+
+Ngọc chỉnh tài liệu và kiểm tra diff trên máy. ChatGPT rà lại diff Ngọc gửi và xác nhận phần thay đổi chỉ bổ sung mục P4. Liêm xác nhận cách hiểu yêu cầu về ngân sách và dữ liệu QA.
+
+### Kiểm tra và minh chứng
+
+- `git diff --check` và `git diff --cached --check` không báo lỗi khoảng trắng.
+- Diff staged chỉ có `docs/testing/TEST-CASES.md`, thêm 15 dòng.
+- Đã push commit [`daddbb6`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/daddbb6) lên nhánh `prj/p4-qa-1`.
