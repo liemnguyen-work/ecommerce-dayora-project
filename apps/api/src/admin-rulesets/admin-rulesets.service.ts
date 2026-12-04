@@ -146,4 +146,64 @@ export class AdminRuleSetsService {
       return updated;
     });
   }
+
+  async publish(id: string, actorId: string) {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`
+        SELECT pg_advisory_xact_lock(704002)
+      `;
+
+      const current = await tx.ruleSet.findUnique({
+        where: { id },
+      });
+
+      if (!current) {
+        throw new NotFoundException(
+          'Không tìm thấy bộ quy tắc',
+        );
+      }
+
+      if (current.status !== 'DRAFT') {
+        throw new ConflictException(
+          'Chỉ được phát hành bản nháp DRAFT',
+        );
+      }
+
+      const errors = validateRules(current.rules);
+
+      if (errors.length > 0) {
+        throw new UnprocessableEntityException({
+          message: 'Dữ liệu quy tắc không hợp lệ',
+          errors,
+        });
+      }
+
+      await tx.ruleSet.updateMany({
+        where: {
+          status: 'PUBLISHED',
+        },
+        data: {
+          status: 'ARCHIVED',
+        },
+      });
+
+      const published = await tx.ruleSet.update({
+        where: { id },
+        data: {
+          status: 'PUBLISHED',
+          publishedAt: new Date(),
+        },
+      });
+
+      await tx.ruleChangeLog.create({
+        data: {
+          ruleSetId: id,
+          actorId,
+          action: 'PUBLISH',
+        },
+      });
+
+      return published;
+    });
+  }
 }
