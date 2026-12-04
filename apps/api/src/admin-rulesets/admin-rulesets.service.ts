@@ -2,10 +2,19 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  ConflictException,
+  UnprocessableEntityException,
 } from '@nestjs/common';
 
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+
+import { validateRules } from './validate-rules.js';
+
+type UpdateRuleSetInput = {
+  rules: unknown;
+  note?: string;
+};
 
 type CreateRuleSetInput = {
   fromVersion?: number;
@@ -73,6 +82,68 @@ export class AdminRuleSetsService {
           },
         },
       });
+    });
+  }
+
+  async update(
+    id: string,
+    dto: UpdateRuleSetInput,
+    actorId: string,
+  ) {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`
+        SELECT pg_advisory_xact_lock(704002)
+      `;
+
+      const current = await tx.ruleSet.findUnique({
+        where: { id },
+      });
+
+      if (!current) {
+        throw new NotFoundException(
+          'Không tìm thấy bộ quy tắc',
+        );
+      }
+
+      if (current.status !== 'DRAFT') {
+        throw new ConflictException(
+          'Chỉ có thể sửa bản nháp DRAFT',
+        );
+      }
+
+      const errors = validateRules(dto.rules);
+
+      if (errors.length > 0) {
+        throw new UnprocessableEntityException({
+          message: 'Dữ liệu quy tắc không hợp lệ',
+          errors,
+        });
+      }
+
+      const nextRules =
+        dto.rules as Prisma.InputJsonValue;
+
+      const updated = await tx.ruleSet.update({
+        where: { id },
+        data: {
+          rules: nextRules,
+          note: dto.note,
+        },
+      });
+
+      await tx.ruleChangeLog.create({
+        data: {
+          ruleSetId: id,
+          actorId,
+          action: 'UPDATE',
+          diff: {
+            before: current.rules,
+            after: nextRules,
+          },
+        },
+      });
+
+      return updated;
     });
   }
 }
