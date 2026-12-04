@@ -653,3 +653,46 @@ describe('KitService scenario filtering', () => {
     });
   });
 });
+
+
+describe('KitService persisted mode mapping', () => {
+  const baseRule = {
+    scenario: 'PICNIC',
+    useType: 'seating',
+    essential: true,
+    perPerson: 1,
+  };
+
+  it.each([
+    ['shared', 'shared'],
+    ['per_person', 'personal'],
+  ])('maps DB mode %s to engine mode %s', (dbMode, engineMode) => {
+    const { service } = setup(null);
+
+    const result = service['normalizeRules']([
+      { ...baseRule, mode: dbMode },
+    ]);
+
+    expect(result).toEqual([
+      expect.objectContaining({
+        id: 'PICNIC:seating',
+        mode: engineMode,
+        kind: 'ESSENTIAL',
+        perPerson: 1,
+      }),
+    ]);
+  });
+
+  it.each(['personal', 'unknown', undefined])(
+    'rejects invalid persisted mode %s',
+    (mode) => {
+      const { service } = setup(null);
+
+      expect(() =>
+        service['normalizeRules']([
+          { ...baseRule, mode },
+        ]),
+      ).toThrow(ServiceUnavailableException);
+    },
+  );
+});
