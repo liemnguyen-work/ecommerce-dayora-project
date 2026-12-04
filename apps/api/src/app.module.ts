@@ -3,7 +3,7 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { CartModule } from './cart/cart.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-
+import { KitModule } from './kit/kit.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { CatalogModule } from './catalog/catalog.module';
@@ -32,6 +32,7 @@ import { AdminOrdersModule } from './admin-orders/admin-orders.module.js';
     AdminOrdersModule,
     PaymentsModule,
     ReviewsModule,
+    KitModule,
   ],
   controllers: [AppController],
 })
