@@ -91,6 +91,19 @@ Sao chép hai chuỗi kết nối thật từ Supabase hoặc kênh riêng của
 - Nếu Transaction URL đã có tham số sau dấu `?`, thêm `&pgbouncer=true`.
 - Ký tự đặc biệt trong mật khẩu phải được percent-encode trong URL.
 
+### Cấu hình SePay Test mode
+
+Dùng các biến này trên bản API đã tích hợp SePay. Tài khoản phải là tài khoản giả lập trong Test mode.
+
+| Biến | Giá trị cần điền |
+| --- | --- |
+| `SEPAY_ACCOUNT_NUMBER` | Số tài khoản giả lập dạng chuỗi, giữ các số 0 ở đầu |
+| `SEPAY_ACCOUNT_NAME` | Tên tài khoản giả lập |
+| `SEPAY_BANK` | Mã ngân hàng dùng để tạo ảnh QR, ví dụ `VCB` |
+| `SEPAY_WEBHOOK_KEY` | Khóa Test mode trong kho được cấp quyền, trùng với API Key của webhook |
+
+Đặt giá trị thật trong `apps/api/.env` khi chạy cục bộ hoặc trong **Render → Environment** khi deploy. Xem quy trình nhập biến, áp dụng migration và kiểm thử trong [RUNBOOK](RUNBOOK.md).
+
 ### Sinh JWT secret trên máy cá nhân
 
 `AuthService` bắt buộc có `JWT_SECRET`. Mỗi môi trường tự sinh một giá trị riêng.
