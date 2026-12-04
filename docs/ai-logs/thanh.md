@@ -5236,3 +5236,149 @@ Thành kiểm tra thủ công trên localhost; Codex đối chiếu ảnh và di
 ### Kiểm tra và minh chứng
 
 Trang đơn hoàn tất, đã thanh toán hiển thị đúng `Đỏ đất · Bình · DAY-BL-003`. `git diff --check` không báo lỗi trước commit.
+
+## P3 / thanh-20261204-sepay-01
+
+* Thời gian ghi: 2026-12-04T00:03:47+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-FD1-SEPAY #610
+
+### Công cụ
+
+Codex, Git và npm.
+
+### Mục đích
+
+Chuyển giao diện thanh toán đơn sang SePay theo K12.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu triển khai rồi gửi cách kiểm tra.
+
+### Kết quả đề xuất
+
+Codex sửa hai trang thanh toán, CSS và bổ sung phần hướng dẫn SePay vào ba tài liệu P3 của Thành.
+
+### Phản biện
+
+Chưa nhận phản hồi giao diện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+K12 chọn SePay. Phiên này chưa có quyết định mới.
+
+### Người kiểm tra
+
+Codex kiểm mã nguồn. Thành chưa thử luồng QR.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra diff và tìm tham chiếu cổng cũ trong mã nguồn web. Chưa nghiệm thu trình duyệt, webhook Test mode hoặc ảnh 1366 px.
+
+---
+
+## P3 / thanh-20261204-sepay-02
+
+* Thời gian ghi: 2026-12-04T07:50:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: #610, thanh-20261204-sepay-01.
+
+### Công cụ
+Codex, PowerShell, Node.js và Vite.
+
+### Mục đích
+Bật web và API giả lập cục bộ để Thành kiểm tra giao diện thanh toán QR.
+
+### Prompt
+Tóm lược: Chạy API và web, gửi đường dẫn và từng bước kiểm tra.
+
+### Kết quả đề xuất
+Web chạy cổng 5175, mock chạy cổng 3005 từ tệp tạm. Có hai đơn thử cho kịch bản thanh toán và hết hạn.
+
+### Phản biện
+Chưa có cấu hình SePay Test mode của nhóm. Hình QR là ảnh minh họa dành cho kiểm giao diện.
+
+### Quyết định của nhóm
+Issue #610 cho phép dữ liệu giả. Thành chọn kiểm bằng dữ liệu giả trong lượt này.
+
+### Người kiểm tra
+Codex kiểm HTTP, Thành kiểm trình duyệt sau bàn giao.
+
+### Kiểm tra và minh chứng
+Vite trả HTTP 200. API mock trả 169.000 đồng và đổi UNPAID sang PAID khi bấm điều khiển tương ứng. Đã đặt lại dữ liệu thử. Chờ xác minh chuyển trang trên trình duyệt và ảnh 1366 px.
+
+---
+
+## P3 / thanh-20261204-sepay-03
+
+* Thời gian ghi: 2026-12-04T07:56:36+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: #610, thanh-20261204-sepay-02.
+
+### Công cụ
+Codex, PowerShell, ESLint và Vite.
+
+### Mục đích
+Chỉnh bố cục QR và tăng độ tương phản của nút sao chép.
+
+### Prompt
+Tóm lược: Thành gửi ảnh màn hình, góp ý bố cục và nút sao chép bị mờ, yêu cầu chỉnh để test lại.
+
+### Kết quả đề xuất
+Chỉnh OrderPage.tsx và catalog.css, nhóm QR với đồng hồ, làm nổi số tiền và nội dung, đổi nút thành nền xanh đậm chữ trắng.
+
+### Phản biện
+Ảnh Thành gửi cho thấy nút màu nhạt giống nút bị khóa.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build web. Chờ Thành kiểm tra lại giao diện và clipboard.
+
+### Kiểm tra và minh chứng
+Lint và build web thành công. Vite có cảnh báo kích thước bundle.
+
+---
+
+## P3 / thanh-20261204-sepay-04
+
+* Thời gian ghi: 2026-12-04T08:04:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: #610, thanh-20261204-sepay-03.
+
+### Công cụ
+Codex, Git, trình duyệt và API giả lập cục bộ.
+
+### Mục đích
+Ghi nhận kết quả kiểm tra giao diện SePay trước khi commit.
+
+### Prompt
+Tóm lược: Thành xác nhận nút sao chép và gửi ảnh QR, trang thành công, trạng thái hết hạn.
+
+### Kết quả đề xuất
+Dùng hai ảnh 1366 px làm minh chứng cho PR, ghi rõ dữ liệu giả lập.
+
+### Phản biện
+Ảnh hết hạn hiện cảnh báo và nút tải lại QR bị khóa, nhãn đơn vẫn hiển thị trạng thái backend được tải trước đó.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Thành xác nhận sao chép được SEPAY-DEMO và gửi ảnh kết quả. Codex đối chiếu ảnh và kiểm tra diff.
+
+### Kiểm tra và minh chứng
+Ảnh QR và kết quả ở 1366 px, ảnh cảnh báo hết hạn. Chưa kiểm thử webhook SePay Test mode.
