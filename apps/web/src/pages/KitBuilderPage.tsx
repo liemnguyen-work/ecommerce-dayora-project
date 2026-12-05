@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
 
-interface KitLine { essential: boolean; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { code: string; product?: { name: string } } | null }
-interface Kit { lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
+interface KitLine { essential: boolean; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
+interface Kit { complete: boolean; ruleSetVersion: number; lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
 
 type Scenario = 'PICNIC' | 'DATE' | 'BEACH';
 const scenarios: [Scenario, string, string][] = [
@@ -24,6 +25,8 @@ const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'curren
 
 export default function KitBuilderPage() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const initialPeople = Number(params.get('people'));
   const initialBudget = params.get('budget') ?? '';
   const [scenario, setScenario] = useState<Scenario>(scenarios.find(([id]) => id === params.get('scenario'))?.[0] ?? 'PICNIC');
@@ -33,6 +36,64 @@ export default function KitBuilderPage() {
   const [kit, setKit] = useState<Kit | null>(null);
   const [buildError, setBuildError] = useState('');
   const [building, setBuilding] = useState(false);
+  const [adjusting, setAdjusting] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [options, setOptions] = useState<Record<string, { id: string; name: string; price: number }[]>>({});
+  async function loadOptions(line: KitLine) {
+    if (!kitInput) return;
+    setActionError('');
+    try {
+      const query = new URLSearchParams({ scenario: kitInput.scenario, ruleId: line.ruleId });
+      const result = await api<{ id: string; name: string; price: number }[]>('/kits/options?' + query.toString());
+      setOptions((previous) => ({ ...previous, [line.ruleId]: result }));
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'Không thể tải lựa chọn.'); }
+  }
+  async function chooseSku(line: KitLine, skuId: string) {
+    if (!kit || !kitInput || adjusting) return;
+    setAdjusting(true);
+    setActionError('');
+    try {
+      const lines = kit.lines.filter((item) => item.ruleId !== line.ruleId && item.sku).map((item) => ({ ruleId: item.ruleId, skuId: item.sku!.id, selected: true, quantity: item.quantity }));
+      setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines, change: { ruleId: line.ruleId, skuId } }) }));
+      setOptions((previous) => { const next = { ...previous }; delete next[line.ruleId]; return next; });
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'Không thể đổi món.'); }
+    finally { setAdjusting(false); }
+  }
+  const [kitInput, setKitInput] = useState<{ scenario: Scenario; people: number; budget?: number; owned: { useType: string; quantity: number }[] } | null>(null);
+  async function adjustLine(target: KitLine, selected: boolean, quantity: number) {
+    if (!kit || !kitInput || adjusting) return;
+    setAdjusting(true);
+    setActionError('');
+    try {
+      const lines = kit.lines.filter((line) => line.ruleId === target.ruleId || line.sku).map((line) => ({
+        ruleId: line.ruleId,
+        ...(line.sku ? { skuId: line.sku.id } : {}),
+        selected: line.ruleId === target.ruleId ? selected : Boolean(line.sku),
+        ...(line.sku ? { quantity: line.ruleId === target.ruleId ? quantity : line.quantity } : {}),
+      }));
+      setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines }) }));
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Không thể cập nhật bộ.');
+    } finally {
+      setAdjusting(false);
+    }
+  }
+  async function addKit() {
+    if (!kit || adjusting) return;
+    if (!user) { setActionError('Vui lòng đăng nhập để thêm bộ vào giỏ hàng.'); return; }
+    const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
+    if (!items.length) { setActionError('Hãy chọn ít nhất một món.'); return; }
+    setAdjusting(true);
+    setActionError('');
+    try {
+      await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }) });
+      navigate('/gio-hang');
+    } catch (error) {
+      setActionError(error instanceof Error ? error.message : 'Không thể thêm bộ vào giỏ.');
+    } finally {
+      setAdjusting(false);
+    }
+  }
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBuilding(true);
@@ -47,10 +108,12 @@ export default function KitBuilderPage() {
       const unmapped = owned.filter((name) => !ownedTypes[name]);
       if (unmapped.length) throw new Error('Chưa thể tính món mang sẵn: ' + unmapped.join(', ') + '. Hãy bỏ chọn món này để tiếp tục.');
       if (owned.includes('Thảm picnic')) throw new Error('Hãy bỏ chọn thảm mang sẵn trong lúc nhóm bổ sung thông tin sức chứa.');
+      const input = { scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: 1 })) };
       const result = await api<Kit>('/kits/build', {
         method: 'POST',
-        body: JSON.stringify({ scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: 1 })) }),
+        body: JSON.stringify(input),
       });
+      setKitInput(input);
       setKit(result);
     } catch (error) {
       setBuildError(error instanceof Error ? error.message : 'Không thể tạo bộ. Vui lòng thử lại.');
@@ -73,7 +136,16 @@ export default function KitBuilderPage() {
       {kit.warnings.map((warning) => <p role="alert" key={warning}>{warning}</p>)}
       <div className="kit-result-layout">
         <div className="kit-result-lines">{kit.lines.map((line) => <article className="kit-result-card" key={line.ruleId}>
-          <div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p></div>
+          {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p>
+            {line.sku && <div className="kit-demo-quantity">
+              <button type="button" aria-label={"Giảm " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity <= 1} onClick={() => void adjustLine(line, true, line.quantity - 1)}>−</button>
+              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
+              <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
+            </div>}
+            <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting} onClick={() => void loadOptions(line)}>Chọn món</button>
+            {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}>{option.name} · {money(option.price)}</button>)}
+            {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
+          </div>
           <strong>{money(line.lineTotal)}</strong>
         </article>)}</div>
         <aside className="kit-summary"><h3>Chi phí dự kiến</h3>
@@ -81,6 +153,8 @@ export default function KitBuilderPage() {
           <p><span>Phí giao ước tính</span><strong>{money(kit.shippingFee)}</strong></p>
           <p className="kit-summary-total"><span>Tổng chi phí</span><strong>{money(kit.total)}</strong></p>
           {kit.overBudget && <p role="alert">Bộ đang vượt ngân sách {money(kit.overBy)}.</p>}
+          {actionError && <p role="alert">{actionError}</p>}
+          <button className="kit-submit" type="button" disabled={adjusting || !kit.complete} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : "Đưa cả bộ vào giỏ hàng"}</button>
         </aside>
       </div>
     </section>}
