@@ -5382,3 +5382,325 @@ Thành xác nhận sao chép được SEPAY-DEMO và gửi ảnh kết quả. Co
 
 ### Kiểm tra và minh chứng
 Ảnh QR và kết quả ở 1366 px, ảnh cảnh báo hết hạn. Chưa kiểm thử webhook SePay Test mode.
+
+## P4 / thanh-20261128-kit-input-01
+
+* Thời gian ghi: 2026-11-28T20:38:18+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kit-input
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1 #338
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị giao diện nhập chuyến đi cho Kit Builder.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu làm giao diện bước 1, cho kiểm tra trước và chưa commit.
+
+### Kết quả đề xuất
+
+Codex tạo trang nhập tình huống, số người, ngân sách và lựa chọn đồ có sẵn; nối route và CSS. Nút tạo bộ chỉ thông báo bước tiếp theo chưa kết nối.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lần đầu chạy lint và build chưa thành công vì folder chưa có thư viện; đang cài dependencies. API Kit và dữ liệu đồ có sẵn chưa kết nối.
+
+
+---
+
+## P4 / thanh-20261205-kit-01
+
+* Thời gian ghi: 2026-12-05T12:09:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1, thanh-20261128-kit-input-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Đồng bộ main và commit riêng form nhập chuyến đi.
+
+### Prompt
+Tóm lược: Cập nhật main vào nhánh Kit Builder đã làm trước và commit theo sub-issue.
+
+### Kết quả đề xuất
+Fast-forward đến 24cadb0, tách route, form và CSS bước 1, giữ bản nháp các bước sau.
+
+### Phản biện
+API Kit chưa có trên main. Luồng tạo bộ và giỏ hàng cần kiểm tra tích hợp sau.
+
+### Quyết định của nhóm
+Mỗi bước một commit theo issue.
+
+### Người kiểm tra
+Thành đã xem bản form trước. Codex chạy kiểm tra sau cập nhật.
+
+### Kiểm tra và minh chứng
+Prisma xác nhận database đồng bộ. Lint và build web pass cho bản form.
+
+---
+
+## P4 / thanh-20261205-kit-02
+
+* Thời gian ghi: 2026-12-05T12:29:52+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.2.
+
+### Công cụ
+Codex, Git, ESLint, Vite và API cục bộ.
+
+### Mục đích
+Nối form tạo bộ với API Kit.
+
+### Prompt
+Thành xác nhận bước backend cần thiết đã hoàn thành và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+Merge nhánh backend Kit và thêm lời gọi build, hiển thị số tiền cùng lý do từ API.
+
+### Phản biện
+API hiện trả 503 do thiếu RuleSet được phát hành. Response chưa chứa loại món và ảnh. Form chưa thu thập sức chứa thảm đã có.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy kiểm tra tự động. Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo kích thước bundle. API trả 503, chưa thử được kết quả tạo bộ với dữ liệu thật.
+
+---
+
+## P4 / thanh-20261205-kit-03
+
+* Thời gian ghi: 2026-12-05T12:34:15+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-1.2, thanh-20261205-kit-02.
+
+### Công cụ
+Codex, PowerShell, Prisma và API cục bộ.
+
+### Mục đích
+Xác định nguyên nhân API Kit trả lỗi.
+
+### Prompt
+Thành yêu cầu kiểm tra kết nối, lỗi API và thông tin cần trao đổi với Châu.
+
+### Kết quả đề xuất
+Đọc dữ liệu bằng Prisma, nhận thấy bảng RuleSet không có dòng nào và có 30 SKU đang hoạt động. API trả HTTP 503 do chưa có RuleSet được phát hành.
+
+### Phản biện
+Kết quả chỉ phản ánh database đang cấu hình trong môi trường hiện tại.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex thực hiện kiểm tra chỉ đọc. Chờ Châu xác minh và chuẩn bị dữ liệu.
+
+### Kiểm tra và minh chứng
+API chạy ở cổng 3000, truy vấn database thành công và trả kết quả trên.
+
+---
+
+## P4 / thanh-20261205-kit-04
+
+* Thời gian ghi: 2026-12-05T12:45:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex, PowerShell và ESLint.
+
+### Mục đích
+Làm cảnh báo khi bỏ món thiết yếu dễ thấy hơn.
+
+### Prompt
+Thành báo không thấy cảnh báo khi bỏ món thiết yếu trong bản mẫu.
+
+### Kết quả đề xuất
+Thêm cảnh báo ngay dưới ô chọn món thiết yếu bị bỏ, giữ cảnh báo tổng ở đầu bộ mẫu.
+
+### Phản biện
+Vị trí cảnh báo tổng ở đầu danh sách có thể nằm ngoài vùng đang nhìn khi thao tác.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra mã và lint. Chờ Thành kiểm tra lại trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint web pass. Chưa kiểm tra luồng với API Kit thật.
+
+---
+
+## P4 / thanh-20261205-kit-05
+
+* Thời gian ghi: 2026-12-05T23:44:10+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-1.2, thanh-20261205-kit-03.
+
+### Công cụ
+Codex, API cục bộ, ESLint và Vite.
+
+### Mục đích
+Kiểm tra API Kit sau khi nhóm bổ sung RuleSet.
+
+### Prompt
+Thành yêu cầu kiểm tra lại dữ liệu và chuẩn bị test bước 1.2.
+
+### Kết quả đề xuất
+API trả bộ picnic bốn người, ruleSetVersion 1. Hiển thị loại thiết yếu theo trường essential, xóa kết quả cũ khi thay đổi form.
+
+### Phản biện
+Response Kit hiện thiếu ảnh và lý do chứa mã công dụng. Thảm tự mang chưa có trường nhập sức chứa.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex gọi API và chạy lint, build. Chờ Thành thử giao diện.
+
+### Kiểm tra và minh chứng
+API trả tổng 1.731.000 đồng tại thời điểm kiểm tra. Lint và build web pass, build cảnh báo bundle lớn. Chưa test đầy đủ các lựa chọn đồ mang sẵn.
+
+---
+
+## P4 / thanh-20261205-kit-06
+
+* Thời gian ghi: 2026-12-05T23:52:42+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Nối thao tác chỉnh bộ và đưa bộ vào giỏ.
+
+### Prompt
+Thành cung cấp issue bước 1.3 và yêu cầu tiếp tục theo quy trình test trước commit.
+
+### Kết quả đề xuất
+Thêm nút thay đổi số lượng, bỏ món, chọn SKU và gửi bulk vào giỏ cho người đã đăng nhập.
+
+### Phản biện
+Chưa kiểm tra trọn luồng trên trình duyệt, luồng giữ bộ qua đăng nhập thuộc bước tiếp theo.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass. Build cảnh báo bundle lớn. Chưa xác minh API chỉnh bộ và thêm giỏ trong giao diện.
+
+---
+
+## P4 / thanh-20261205-kit-07
+
+* Thời gian ghi: 2026-12-05T23:54:24+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex và ESLint.
+
+### Mục đích
+Cải thiện giao diện kết quả Kit theo bản demo.
+
+### Prompt
+Thành góp ý bố cục thật khác bản demo, nút dính nhau và đề nghị tận dụng lại giao diện.
+
+### Kết quả đề xuất
+Thêm ảnh theo mã SKU khi tài nguyên có sẵn và chỉnh nút, khoảng cách, danh sách lựa chọn.
+
+### Phản biện
+Ảnh Kit chưa được backend trả về; đường dẫn ảnh theo SKU có thể không tồn tại và được ẩn khi lỗi.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint. Chờ Thành xem giao diện.
+
+### Kiểm tra và minh chứng
+Lint web pass; chưa kiểm tra toàn bộ ảnh SKU.
+
+---
+
+## P4 / thanh-20261206-kit-01
+
+* Thời gian ghi: 2026-12-06T00:01:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ bộ thật khi khách đăng nhập rồi tiếp tục đưa vào giỏ.
+
+### Prompt
+Thành cung cấp issue bước 1.4 và yêu cầu tiếp tục theo quy trình kiểm tra trước commit.
+
+### Kết quả đề xuất
+Lưu items và phiên bản RuleSet trong sessionStorage, chuyển đăng nhập và gọi bulk sau khi quay về, giữ dữ liệu khi báo lỗi.
+
+### Phản biện
+Nếu mạng ngắt sau khi server đã xử lý, kết quả có thể không rõ; API bulk chưa được xác minh có hỗ trợ chống gửi lặp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra lint và build. Chờ Thành thử luồng trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, Vite cảnh báo kích thước bundle. Chưa kiểm thử luồng đăng nhập và thêm giỏ thực tế.
