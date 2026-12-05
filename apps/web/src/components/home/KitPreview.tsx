@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import './kit-preview.css';
 
 type Scenario = 'PICNIC' | 'DATE' | 'BEACH';
@@ -178,6 +179,6 @@ export default function KitPreview() {
     <p className="home-kicker">LỘ TRÌNH CHỌN ĐỒ</p><h2 id="kit-preview-title">Một chuyến đi, một bộ đồ thật vừa vặn.</h2>
     <p className="kit-preview-intro">Chọn một câu chuyện mẫu để khám phá cách bắt đầu chuẩn bị cho chuyến đi.</p>
     <div className="kit-preview-layout"><div className="kit-preview-choices" aria-label="Chọn chuyến đi mẫu">{demos.map((item, i) => <button type="button" key={item.scenario} aria-pressed={index === i} onClick={() => setIndex(i)}><span>0{i + 1}</span>{item.text}</button>)}</div>
-      <div className="kit-preview-card"><div className="kit-preview-banner"><img src={tripImages[demo.scenario]} alt="" /><div><p>CHUYẾN ĐI MẪU</p><h3>{demo.label}</h3></div><span aria-hidden="true">✳</span></div><dl><div><dt>Số người</dt><dd>{demo.people} người</dd></div><div><dt>Ngân sách</dt><dd>{demo.budget === null ? 'Không giới hạn' : `${demo.budget.toLocaleString('vi-VN')} ₫`}</dd></div><div><dt>Đã có</dt><dd>{demo.owned ?? 'Chưa có đồ mang sẵn'}</dd></div></dl><Simulation key={demo.scenario} demo={demo} active={inView} reduced={reduced} />{demo.owned && <small>Hãy chọn lại đồ đã có trong trang tạo bộ.</small>}</div></div>
+      <div className="kit-preview-card"><div className="kit-preview-banner"><img src={tripImages[demo.scenario]} alt="" /><div><p>CHUYẾN ĐI MẪU</p><h3>{demo.label}</h3></div><span aria-hidden="true">✳</span></div><dl><div><dt>Số người</dt><dd>{demo.people} người</dd></div><div><dt>Ngân sách</dt><dd>{demo.budget === null ? 'Không giới hạn' : `${demo.budget.toLocaleString('vi-VN')} ₫`}</dd></div><div><dt>Đã có</dt><dd>{demo.owned ?? 'Chưa có đồ mang sẵn'}</dd></div></dl><Simulation key={demo.scenario} demo={demo} active={inView} reduced={reduced} /><Link className="kit-preview-open" to={`/tao-bo?${new URLSearchParams({ scenario: demo.scenario, people: String(demo.people), ...(demo.budget === null ? {} : { budget: String(demo.budget) }), ...(demo.owned ? { ownedSeatingCapacity: "4" } : {}) }).toString()}`}>Mở bộ này trong Kit Builder <span aria-hidden="true">→</span></Link></div></div>
   </section>;
 }

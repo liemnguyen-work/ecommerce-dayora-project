@@ -5850,3 +5850,73 @@ Codex kiểm tra mã, lint và build. Chờ Thành kiểm tra lại giao diện.
 
 ### Kiểm tra và minh chứng
 Lint, build web pass; build có cảnh báo bundle. Chưa chụp ảnh 1366 và 390 px.
+
+---
+
+## P4 / thanh-20261206-preview-04
+
+* Thời gian ghi: 2026-12-06T00:36:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-2.3.
+
+### Công cụ
+Codex, Git và ESLint.
+
+### Mục đích
+Kiểm tra liên kết từ chuyến đi mẫu sang Kit Builder.
+
+### Prompt
+Thành cung cấp issue bước 2.3 để tiếp tục.
+
+### Kết quả đề xuất
+Đối chiếu liên kết scenario, people, budget với form Kit Builder. Đồ mang sẵn chưa được truyền, có nhắc chọn lại trên giao diện.
+
+### Phản biện
+Cần test điều hướng và giá trị hiển thị thực tế trên trình duyệt.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex đọc code và chạy lint. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint web pass. Chưa xác minh thao tác bấm từng câu mẫu.
+
+---
+
+## P4 / thanh-20261206-preview-05
+
+* Thời gian ghi: 2026-12-06T00:40:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.3, thanh-20261206-preview-04.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ thông tin thảm đã có khi chuyển từ chuyến mẫu sang Kit Builder.
+
+### Prompt
+Thành báo câu đi biển không tự chọn thảm mang sẵn.
+
+### Kết quả đề xuất
+Truyền sức chứa thảm qua URL, chọn sẵn thảm trong form, thêm ô nhập sức chứa và gửi thông tin cho API.
+
+### Phản biện
+Form trước đó chưa có sức chứa nên không thể gửi chính xác số chỗ thảm đáp ứng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint, build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo bundle. Web thử ở cổng 5177 trỏ tới API Kit cổng 3001.
