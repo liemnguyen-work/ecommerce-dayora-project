@@ -39,6 +39,15 @@ export type ApprovedPreview = {
   };
 };
 
+export const APPROVED_ADMIN_ID =
+  'cfda7380-b266-4122-8550-ed5d1b24acae';
+
+export function assertApprovedAdminId(adminId: string) {
+  if (adminId !== APPROVED_ADMIN_ID) {
+    throw new Error('Admin ID is not the approved actor');
+  }
+}
+
 const expectedSkuChanges = {
   'DAY-VS-001': 'trash_bag',
   'DAY-VS-002': 'tissue',
@@ -179,10 +188,17 @@ export async function applyKitP4(
     'A real approved Admin UUID is required',
   );
 
+  assertApprovedAdminId(adminId);
+
   // Same lock namespace as AdminRuleSetsService.
   await tx.$queryRaw`
     SELECT 1::int AS locked
     FROM pg_advisory_xact_lock(704002)
+  `;
+
+  await tx.$executeRaw`
+    LOCK TABLE "RuleSet", "Product", "Sku"
+    IN SHARE ROW EXCLUSIVE MODE
   `;
 
   const existing = await tx.ruleSet.findFirst({

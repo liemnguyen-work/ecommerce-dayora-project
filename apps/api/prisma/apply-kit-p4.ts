@@ -5,6 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import {
   applyKitP4,
+  assertApprovedAdminId,
   validatePreview,
   type ApprovedPreview,
 } from './apply-kit-p4-core.js';
@@ -72,6 +73,8 @@ async function main() {
     );
   }
 
+  assertApprovedAdminId(adminId);
+
   const connectionString = process.env.DATABASE_URL;
 
   if (!connectionString) {
@@ -86,7 +89,7 @@ async function main() {
     const result = await prisma.$transaction(
       (tx) => applyKitP4(tx, preview, adminId),
       {
-        isolationLevel: 'Serializable',
+        isolationLevel: 'ReadCommitted',
         maxWait: 10000,
         timeout: 30000,
       },

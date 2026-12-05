@@ -2,13 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Prisma } from '../generated/prisma/client.js';
 import {
   applyKitP4,
+  APPROVED_ADMIN_ID,
   validatePreview,
   type ApprovedPreview,
 } from '../../prisma/apply-kit-p4-core.js';
 import { rules } from '../../prisma/kit-rules-v1.js';
 
-const adminId =
-  '00000000-0000-4000-8000-000000000001';
+const adminId = APPROVED_ADMIN_ID;
 
 const codes = [
   'DAY-BL-001',
@@ -93,6 +93,7 @@ function fixture() {
 
   const tx = {
     $queryRaw: vi.fn().mockResolvedValue([]),
+    $executeRaw: vi.fn().mockResolvedValue(0),
 
     user: {
       findUnique: vi.fn().mockResolvedValue({
@@ -189,6 +190,33 @@ describe('Kit P4 approved preview', () => {
 });
 
 describe('Kit P4 apply safety', () => {
+
+  it('rejects another active ADMIN outside the approved actor', async () => {
+    const f = fixture();
+
+    const otherAdminId =
+      '00000000-0000-4000-8000-000000000002';
+
+    f.tx.user.findUnique.mockResolvedValue({
+      id: otherAdminId,
+      role: 'ADMIN',
+      isActive: true,
+    });
+
+    await expect(
+      applyKitP4(
+        f.tx as unknown as Prisma.TransactionClient,
+        f.preview,
+        otherAdminId,
+      ),
+    ).rejects.toThrow('Admin ID is not the approved actor');
+
+    expect(f.tx.$queryRaw).not.toHaveBeenCalled();
+    expect(f.tx.user.findUnique).not.toHaveBeenCalled();
+
+    f.expectNoWrites();
+  });
+
   it('rejects the Admin placeholder', async () => {
     const f = fixture();
 
