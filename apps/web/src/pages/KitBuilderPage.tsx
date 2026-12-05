@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
@@ -22,11 +22,13 @@ const ownedOptions = [
   { name: 'Túi đựng đồ', icon: '◇', detail: 'Sắp xếp đồ gọn gàng' },
 ];
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
+const PENDING_KIT = 'dayora:pending-kit';
 
 export default function KitBuilderPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const location = useLocation();
+  const { user, loading } = useAuth();
   const initialPeople = Number(params.get('people'));
   const initialBudget = params.get('budget') ?? '';
   const [scenario, setScenario] = useState<Scenario>(scenarios.find(([id]) => id === params.get('scenario'))?.[0] ?? 'PICNIC');
@@ -37,6 +39,30 @@ export default function KitBuilderPage() {
   const [buildError, setBuildError] = useState('');
   const [building, setBuilding] = useState(false);
   const [adjusting, setAdjusting] = useState(false);
+  const pendingStarted = useRef(false);
+  const [pendingMessage, setPendingMessage] = useState('');
+  const [pendingRetry, setPendingRetry] = useState(0);
+  useEffect(() => {
+    if (loading || !user || pendingStarted.current) return;
+    let raw: string | null;
+    try { raw = sessionStorage.getItem(PENDING_KIT); }
+    catch { queueMicrotask(() => setPendingMessage('Không thể đọc bộ đã lưu trên trình duyệt.')); return; }
+    if (!raw) return;
+    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion: number };
+    try {
+      payload = JSON.parse(raw);
+      if (!Array.isArray(payload.items) || !payload.items.length || !Number.isInteger(payload.ruleSetVersion) ||
+          !payload.items.every((item) => typeof item.skuId === 'string' && item.skuId && Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 99)) throw new Error();
+    } catch { queueMicrotask(() => setPendingMessage('Bộ đã lưu không hợp lệ. Vui lòng tạo lại bộ.')); return; }
+    pendingStarted.current = true;
+    api('/cart/items/bulk', { method: 'POST', body: JSON.stringify(payload) }).then(() => {
+      sessionStorage.removeItem(PENDING_KIT);
+      navigate('/gio-hang', { replace: true });
+    }).catch((error: unknown) => {
+      pendingStarted.current = false;
+      setPendingMessage(error instanceof Error ? error.message : 'Không thể thêm bộ vào giỏ. Vui lòng thử lại.');
+    });
+  }, [loading, user, navigate, pendingRetry]);
   const [actionError, setActionError] = useState('');
   const [options, setOptions] = useState<Record<string, { id: string; name: string; price: number }[]>>({});
   async function loadOptions(line: KitLine) {
@@ -80,9 +106,15 @@ export default function KitBuilderPage() {
   }
   async function addKit() {
     if (!kit || adjusting) return;
-    if (!user) { setActionError('Vui lòng đăng nhập để thêm bộ vào giỏ hàng.'); return; }
     const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
     if (!items.length) { setActionError('Hãy chọn ít nhất một món.'); return; }
+    if (!user) {
+      try {
+        sessionStorage.setItem(PENDING_KIT, JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }));
+        navigate('/dang-nhap?next=' + encodeURIComponent(location.pathname + location.search));
+      } catch { setActionError('Không thể lưu bộ trên trình duyệt. Vui lòng thử lại.'); }
+      return;
+    }
     setAdjusting(true);
     setActionError('');
     try {
@@ -123,6 +155,7 @@ export default function KitBuilderPage() {
   }
   return <main className="kit-page">
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
+    {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
     <form className="kit-form" onChange={() => { setKit(null); setBuildError(""); }} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { setScenario(value); }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
       <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => setPeople(people - 1)}>−</button><output aria-live="polite">{people}</output><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => setPeople(people + 1)}>+</button></div></section>

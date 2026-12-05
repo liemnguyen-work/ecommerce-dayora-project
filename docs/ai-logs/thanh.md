@@ -5522,3 +5522,38 @@ Codex chạy lint. Chờ Thành xem giao diện.
 
 ### Kiểm tra và minh chứng
 Lint web pass; chưa kiểm tra toàn bộ ảnh SKU.
+
+---
+
+## P4 / thanh-20261206-kit-01
+
+* Thời gian ghi: 2026-12-06T00:01:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ bộ thật khi khách đăng nhập rồi tiếp tục đưa vào giỏ.
+
+### Prompt
+Thành cung cấp issue bước 1.4 và yêu cầu tiếp tục theo quy trình kiểm tra trước commit.
+
+### Kết quả đề xuất
+Lưu items và phiên bản RuleSet trong sessionStorage, chuyển đăng nhập và gọi bulk sau khi quay về, giữ dữ liệu khi báo lỗi.
+
+### Phản biện
+Nếu mạng ngắt sau khi server đã xử lý, kết quả có thể không rõ; API bulk chưa được xác minh có hỗ trợ chống gửi lặp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra lint và build. Chờ Thành thử luồng trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, Vite cảnh báo kích thước bundle. Chưa kiểm thử luồng đăng nhập và thêm giỏ thực tế.
