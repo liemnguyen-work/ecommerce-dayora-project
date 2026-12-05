@@ -1485,3 +1485,46 @@ Ngọc cung cấp yêu cầu, chỉnh bảng ca và nhờ ChatGPT rà lại. Cha
 - Bảng có 17 ca. Các ca có đầu vào, thao tác và Expected để đối chiếu khi chạy.
 - Actual và Ngày để trống. Trạng thái của các ca là **Chưa chạy**.
 - Kết quả trên là rà nội dung tài liệu. Tại thời điểm ghi, commit bước `.2` chưa được xác nhận. Theo dõi thay đổi trên [PR Draft #751](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/751).
+
+## P4 / ngoc-20261205-6b2f-01
+
+* Thời gian ghi: [thời điểm ghi thực tế]
+* Thời gian thực hiện: 2026-12-05
+* Mã phiên nhật ký: `ngoc-20261205-6b2f`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.3` — #308](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/308), mục `ngoc-20261205-967c-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại ca kiểm thử Kit Builder.
+
+### Mục đích
+
+Hoàn thiện bảng 24 ca AC02 trong `docs/testing/TEST-CASES.md`. Bổ sung ca kiểm tra giá trị biên và dữ liệu không hợp lệ, đồng thời rà lại cách đặt mã và kết quả kỳ vọng.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước 1.3 và gửi phần bảng đang làm để ChatGPT rà. Ngọc yêu cầu kiểm tra phạm vi, cách đặt tên, dữ liệu đầu vào và Expected của từng ca, theo cách trình bày đã dùng ở các phase trước.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất Markdown cho 10 ca `KB-15` đến `KB-24`, góp ý đưa ba ca R06–R07 vào bảng riêng và bổ sung SKU, số lượng, tổng tạm tính còn thiếu ở một số ca đã viết từ bước 1.2. Ngọc áp dụng phần phù hợp vào file trên VS Code rồi gửi bản đã sửa để rà lại.
+
+### Phản biện
+
+Ngọc yêu cầu làm rõ ca nào được thêm ở bước 1.3 và vì sao góp ý mới ảnh hưởng đến các ca đã commit ở bước 1.2. Sau khi đối chiếu lại, Ngọc giữ ngân sách hiện tại và giữ hai lượt của `KB-02` vì chúng kiểm tra định mức theo số người. Phần chỉnh ở các ca cũ tập trung vào việc ghi rõ Expected để có thể đối chiếu khi chạy.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước 1.3. Bảng AC02 gồm 14 ca đã soạn ở bước 1.2 và 10 ca bổ sung ở bước 1.3. Ba ca R06–R07 được giữ ở bảng riêng.
+
+### Người kiểm tra
+
+Ngọc chỉnh tài liệu, gửi lại bản đã chỉnh và kiểm tra diff trên máy. ChatGPT rà mã ca, phạm vi và các phép tính trong nội dung Ngọc gửi, sau đó chỉ ra những dòng cần bổ sung.
+
+### Kiểm tra và minh chứng
+
+- `git diff --check HEAD` đã chạy và không báo lỗi khoảng trắng.
+- Tại lần kiểm tra trước khi bổ sung nhật ký, `git diff --stat HEAD` ghi nhận chỉ `docs/testing/TEST-CASES.md` thay đổi.
+- Chưa chạy kiểm thử chức năng Kit Builder. Cột Actual và Ngày vẫn để trống, trạng thái các ca là **Chưa chạy**.
