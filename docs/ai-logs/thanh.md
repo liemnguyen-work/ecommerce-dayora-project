@@ -5920,3 +5920,38 @@ Codex chạy lint, build. Chờ Thành kiểm tra trên trình duyệt.
 
 ### Kiểm tra và minh chứng
 Lint và build web pass, build cảnh báo bundle. Web thử ở cổng 5177 trỏ tới API Kit cổng 3001.
+
+---
+
+## P4 / thanh-20261206-preview-06
+
+* Thời gian ghi: 2026-12-06T00:44:02+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Hoàn thiện bố cục và giảm chuyển động của khối xem trước.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.4 để kiểm tra 1366 px, 390 px và giảm chuyển động.
+
+### Kết quả đề xuất
+Bổ sung kiểu focus cho liên kết, điều chỉnh khoảng cách màn hình nhỏ và ngừng hiệu ứng hover khi giảm chuyển động.
+
+### Phản biện
+Chưa kiểm tra trực quan ở hai kích thước và chế độ giảm chuyển động.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass; build cảnh báo bundle. Chưa có ảnh minh chứng.

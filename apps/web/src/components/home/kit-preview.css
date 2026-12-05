@@ -10,3 +10,17 @@
 .kit-preview .kit-simulation li b { color: #315b3b; font-size: 1.1rem; }
 .kit-preview .kit-simulation-total { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin: 16px 0 0; padding: 16px; border-radius: 14px; background: #e2edcf; color: #23412e; font-weight: 700; }
 .kit-preview .kit-simulation-total strong { font-size: 1.25rem; }
+
+/* Giữ khung và các nút dễ thao tác khi nội dung dài trên màn hình nhỏ. */
+.kit-preview-open:focus-visible { outline: 3px solid #e9bd62; outline-offset: 4px; }
+.kit-preview .kit-simulation li > span:nth-child(2) { min-width: 0; }
+@media (max-width: 768px) {
+  .kit-preview .kit-preview-layout { gap: 20px; }
+  .kit-preview .kit-preview-card { padding-inline: 20px; }
+  .kit-preview .kit-preview-banner { margin-inline: -20px; padding-inline: 20px; }
+  .kit-preview .kit-simulation-total { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit-preview .kit-simulation li { animation: none; }
+  .kit-preview .kit-preview-choices button:hover { transform: none; }
+}
