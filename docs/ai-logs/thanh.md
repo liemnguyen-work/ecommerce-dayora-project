@@ -5704,3 +5704,79 @@ Codex kiểm tra lint và build. Chờ Thành thử luồng trên trình duyệt
 
 ### Kiểm tra và minh chứng
 Lint và build web pass, Vite cảnh báo kích thước bundle. Chưa kiểm thử luồng đăng nhập và thêm giỏ thực tế.
+
+## P4 / thanh-20261128-kitpreview-01
+
+* Thời gian ghi: 2026-11-28T21:11:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kitpreview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1 #363
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị khối xem trước thông tin chuyến đi trên trang chủ.
+
+### Prompt
+
+Tóm lược: Thành gửi issue #363, yêu cầu làm trong folder mới và kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Codex tạo KitPreview với ba tình huống và bảng thông tin, kết nối vào trang chủ và thêm CSS responsive. Chưa có danh sách sản phẩm hay tổng từ Kit Engine.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu thử trước, chưa commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Chưa kiểm tra thủ công; đang cài thư viện trong folder mới. API Kit và dữ liệu chụp thực tế từ engine chưa được xác minh.
+
+---
+
+## P4 / thanh-20261206-preview-01
+
+* Thời gian ghi: 2026-12-06T00:17:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1, thanh-20261128-kitpreview-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Cập nhật nhánh và chuẩn bị kiểm tra dữ liệu mẫu trên trang chủ.
+
+### Prompt
+Thành yêu cầu cập nhật main mới nhất rồi cùng làm subtask đầu tiên.
+
+### Kết quả đề xuất
+Fast-forward đến 0c6eb5b, giữ code xem trước và nối lại mục nhật ký. Bật web cổng 5176.
+
+### Phản biện
+Bản nháp có hiệu ứng và lối vào của các bước tiếp theo, cần tách khi commit từng subtask.
+
+### Quyết định của nhóm
+Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+Codex chạy migration, lint, build. Chờ Thành kiểm tra ba câu mẫu trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Migration báo database đồng bộ, lint và build web pass, build cảnh báo kích thước bundle.
