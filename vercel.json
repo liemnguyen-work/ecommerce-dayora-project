@@ -19,6 +19,6 @@
     { "source": "/privacy-policy/", "destination": "/privacy-policy/index.html" },
     { "source": "/data-deletion", "destination": "/data-deletion/index.html" },
     { "source": "/data-deletion/", "destination": "/data-deletion/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
