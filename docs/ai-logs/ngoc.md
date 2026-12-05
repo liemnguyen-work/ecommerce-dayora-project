@@ -1440,3 +1440,48 @@ Ngọc chỉnh tài liệu và kiểm tra diff trên máy. ChatGPT rà lại dif
 - `git diff --check` và `git diff --cached --check` không báo lỗi khoảng trắng.
 - Diff staged chỉ có `docs/testing/TEST-CASES.md`, thêm 15 dòng.
 - Đã push commit [`daddbb6`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/daddbb6) lên nhánh `prj/p4-qa-1`.
+
+---
+
+## P4 / ngoc-20261205-967c-01
+
+* Thời gian ghi: 2026-12-05T01:16:02+07:00
+* Thời gian thực hiện: 2026-12-05
+* Mã phiên nhật ký: `ngoc-20261205-967c`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.2` — #307](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/307), mục `ngoc-20261204-30e9-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại nội dung ca kiểm thử.
+
+### Mục đích
+
+Hoàn thiện bảng ca kiểm thử theo quy tắc R01–R07 của Kit Builder trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.2` và nhờ ChatGPT rà phần ca kiểm thử đã viết. Ngọc yêu cầu đối chiếu phạm vi và Expected của từng ca, đồng thời giữ cách trình bày đã dùng ở P2 và P3.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý tách tiền điều kiện, bước thao tác và dữ liệu đầu vào thành các cột riêng, đồng thời đặt phần tính tay trong Expected. ChatGPT đưa bản Markdown đề xuất để Ngọc đối chiếu khi chỉnh bảng.
+
+### Phản biện
+
+Ngọc sửa lại theo góp ý và yêu cầu rà lần nữa xem các ca có đúng phạm vi và kỳ vọng hay không. Lượt rà sau tập trung vào hai ca checkout. Với ca đổi giá, khách phải xác nhận lại tổng mới trước khi tạo đơn. Với ca hai khách cùng đặt SKU cuối, chỉ một đơn được giữ hàng. Ngọc giữ R06 và R07 trong phạm vi các luồng liên quan đến bộ Kit Builder.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm về RuleSet và SKU dùng để chạy 17 ca. Theo xác nhận trước của Liêm, 200.000 đ là mốc thử và phí giao khi chưa có địa chỉ là tạm tính.
+
+### Người kiểm tra
+
+Ngọc cung cấp yêu cầu, chỉnh bảng ca và nhờ ChatGPT rà lại. ChatGPT đối chiếu bản nội dung sau khi chỉnh với yêu cầu của bước `.2` và kiểm tra phần tính tay trong Expected. Bản rà đạt phạm vi soạn ca R01–R07.
+
+### Kiểm tra và minh chứng
+
+- Bảng có 17 ca. Các ca có đầu vào, thao tác và Expected để đối chiếu khi chạy.
+- Actual và Ngày để trống. Trạng thái của các ca là **Chưa chạy**.
+- Kết quả trên là rà nội dung tài liệu. Tại thời điểm ghi, commit bước `.2` chưa được xác nhận. Theo dõi thay đổi trên [PR Draft #751](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/751).
