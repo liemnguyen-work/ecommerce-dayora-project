@@ -803,6 +803,94 @@ function Orders() {
   );
 }
 
+type Rule = {
+  scenario: string;
+  useType: string;
+  essential: boolean;
+  mode: 'shared' | 'per_person';
+  perPerson: number;
+  unit: string;
+};
+
+type RuleSetHeader = {
+  id: string;
+  version: number;
+  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  note: string | null;
+  ruleCount: number;
+  publishedAt: string | null;
+};
+
+const ruleSetStatus = { DRAFT: 'Nháp', PUBLISHED: 'Đang dùng', ARCHIVED: 'Lưu trữ' };
+const ruleScenarios: Record<string, string> = { PICNIC: 'Dã ngoại', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
+
+function RuleSetDetail({ id }: { id: string }) {
+  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[] }>(
+    `/admin/rulesets/${encodeURIComponent(id)}`,
+  );
+
+  if (loading) return <p role="status">Đang tải chi tiết phiên bản…</p>;
+  if (error) return <div><p role="alert" className="text-red-700">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại chi tiết</button></div>;
+  if (!current) return null;
+
+  return (
+    <section className="space-y-3" aria-label={`Chi tiết quy tắc phiên bản ${current.version}`}>
+      <h2 className="text-lg font-bold">Phiên bản v{current.version} · {ruleSetStatus[current.status]}{current.status !== 'DRAFT' && ' (chỉ xem)'}</h2>
+      {current.note && <p className="whitespace-pre-wrap">{current.note}</p>}
+      <p>{current.ruleCount} quy tắc{current.publishedAt && ` · Phát hành: ${new Date(current.publishedAt).toLocaleString('vi-VN')}`}</p>
+      {current.rules.length === 0 ? <p>Phiên bản này chưa có quy tắc.</p> : (
+        <div className="admin-table-wrap">
+          <table className="admin-table admin-cards">
+            <caption className="sr-only">Định mức của phiên bản v{current.version}</caption>
+            <thead><tr>{['Chuyến đi', 'Hạng mục', 'Cách tính', 'Định mức / người', 'Thiết yếu'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+            <tbody>{current.rules.map((rule, index) => (
+              <tr key={`${rule.scenario}-${rule.useType}-${index}`}>
+                <td data-label="Chuyến đi">{ruleScenarios[rule.scenario] ?? rule.scenario}</td>
+                <th scope="row" data-label="Hạng mục">{rule.useType}{rule.unit && ` (${rule.unit})`}</th>
+                <td data-label="Cách tính">{rule.mode === 'shared' ? 'Dùng chung' : 'Cá nhân'}</td>
+                <td data-label="Định mức / người">{rule.perPerson}</td>
+                <td data-label="Thiết yếu">{rule.essential ? 'Thiết yếu' : 'Tùy chọn'}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function RuleSets() {
+  const { data, error, loading, reload } = useLoad<RuleSetHeader[]>('/admin/rulesets');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  return (
+    <div className="mt-6 space-y-4" aria-busy={loading}>
+      {loading && <p role="status">Đang tải phiên bản quy tắc…</p>}
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {!loading && !error && data && (data.length === 0 ? <p>Chưa có phiên bản quy tắc.</p> : (
+        <>
+          <div className="chips admin-chips flex flex-wrap gap-2" aria-label="Chọn phiên bản quy tắc">
+            {data.map(ruleSet => (
+              <button key={ruleSet.id} type="button" className="admin-button"
+                aria-pressed={selectedId === ruleSet.id}
+                style={selectedId === ruleSet.id ? { background: 'var(--color-ink)', color: 'var(--color-paper)' } : undefined}
+                onClick={() => setSelectedId(ruleSet.id)}>
+                v{ruleSet.version} · {ruleSetStatus[ruleSet.status]}
+              </button>
+            ))}
+          </div>
+          {selectedId && data.some(ruleSet => ruleSet.id === selectedId)
+            ? <RuleSetDetail key={selectedId} id={selectedId} />
+            : <p>Chọn một phiên bản để xem chi tiết quy tắc.</p>}
+        </>
+      ))}
+      <button type="button" className="admin-button" disabled={loading} onClick={() => { void reload(); }}>
+        {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại danh sách'}
+      </button>
+    </div>
+  );
+}
+
 export default function AdminPage() {
   const { user, loading } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -858,7 +946,9 @@ export default function AdminPage() {
                 ? <Vouchers />
                 : section === 'khuyen-mai'
                   ? <Promotions />
-                  : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
+                  : section === 'quy-tac'
+                    ? <RuleSets />
+                    : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
         </section>
       </div>
     </main>
