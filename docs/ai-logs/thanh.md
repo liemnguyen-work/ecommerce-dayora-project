@@ -5780,3 +5780,73 @@ Codex chạy migration, lint, build. Chờ Thành kiểm tra ba câu mẫu trên
 
 ### Kiểm tra và minh chứng
 Migration báo database đồng bộ, lint và build web pass, build cảnh báo kích thước bundle.
+
+---
+
+## P4 / thanh-20261206-preview-02
+
+* Thời gian ghi: 2026-12-06T00:28:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.2.
+
+### Công cụ
+Codex, API Kit cục bộ, ESLint và Vite.
+
+### Mục đích
+Chuẩn bị danh sách và tổng mẫu từ Kit Engine.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.2 để làm tiếp theo quy trình test trước commit.
+
+### Kết quả đề xuất
+Chụp kết quả ba chuyến từ API Kit RuleSet v1, hiển thị tuần tự các món, lý do và tổng đã gồm phí giao ước tính.
+
+### Phản biện
+Giá và tồn có thể thay đổi, ảnh chụp chỉ phản ánh thời điểm lấy dữ liệu. Mẫu biển có hai công dụng chưa tìm được SKU phù hợp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex gọi API và chạy lint, build. Chờ Thành kiểm tra hiệu ứng và chuyển câu mẫu.
+
+### Kiểm tra và minh chứng
+API trả dữ liệu cho ba chuyến; lint và build web pass sau sửa lỗi TypeScript, build cảnh báo bundle.
+
+---
+
+## P4 / thanh-20261206-preview-03
+
+* Thời gian ghi: 2026-12-06T00:31:19+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.2, thanh-20261206-preview-02.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Sửa số thứ tự và cải thiện khả năng đọc danh sách mẫu.
+
+### Prompt
+Thành báo thiếu số và yêu cầu làm nổi bật nội dung, kiểm tra tính đúng đắn.
+
+### Kết quả đề xuất
+Hiện số theo từng dòng, chuyển tên công dụng sang tiếng Việt, đổi màu thẻ và làm nổi bật tổng. Giữ nội dung số lượng và tổng từ ảnh chụp API.
+
+### Phản biện
+Ảnh cho thấy số từ món thứ tư bị thiếu. Hai dòng chưa có SKU trong mẫu biển được đánh dấu riêng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra mã, lint và build. Chờ Thành kiểm tra lại giao diện.
+
+### Kiểm tra và minh chứng
+Lint, build web pass; build có cảnh báo bundle. Chưa chụp ảnh 1366 và 390 px.
