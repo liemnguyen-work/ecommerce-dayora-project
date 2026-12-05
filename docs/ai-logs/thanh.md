@@ -5236,3 +5236,79 @@ Thành kiểm tra thủ công trên localhost; Codex đối chiếu ảnh và di
 ### Kiểm tra và minh chứng
 
 Trang đơn hoàn tất, đã thanh toán hiển thị đúng `Đỏ đất · Bình · DAY-BL-003`. `git diff --check` không báo lỗi trước commit.
+## P4 / thanh-20261128-kit-input-01
+
+* Thời gian ghi: 2026-11-28T20:38:18+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kit-input
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1 #338
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị giao diện nhập chuyến đi cho Kit Builder.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu làm giao diện bước 1, cho kiểm tra trước và chưa commit.
+
+### Kết quả đề xuất
+
+Codex tạo trang nhập tình huống, số người, ngân sách và lựa chọn đồ có sẵn; nối route và CSS. Nút tạo bộ chỉ thông báo bước tiếp theo chưa kết nối.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lần đầu chạy lint và build chưa thành công vì folder chưa có thư viện; đang cài dependencies. API Kit và dữ liệu đồ có sẵn chưa kết nối.
+
+
+---
+
+## P4 / thanh-20261205-kit-01
+
+* Thời gian ghi: 2026-12-05T12:09:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1, thanh-20261128-kit-input-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Đồng bộ main và commit riêng form nhập chuyến đi.
+
+### Prompt
+Tóm lược: Cập nhật main vào nhánh Kit Builder đã làm trước và commit theo sub-issue.
+
+### Kết quả đề xuất
+Fast-forward đến 24cadb0, tách route, form và CSS bước 1, giữ bản nháp các bước sau.
+
+### Phản biện
+API Kit chưa có trên main. Luồng tạo bộ và giỏ hàng cần kiểm tra tích hợp sau.
+
+### Quyết định của nhóm
+Mỗi bước một commit theo issue.
+
+### Người kiểm tra
+Thành đã xem bản form trước. Codex chạy kiểm tra sau cập nhật.
+
+### Kiểm tra và minh chứng
+Prisma xác nhận database đồng bộ. Lint và build web pass cho bản form.
