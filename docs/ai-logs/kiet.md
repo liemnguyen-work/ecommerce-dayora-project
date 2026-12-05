@@ -1152,3 +1152,63 @@ Codex chạy lệnh kiểm tra trên bản làm việc riêng. Chờ Kiệt rà 
 - Cài thư viện và sinh Prisma Client thành công.
 - Lệnh npm test -w api -- sepay --maxWorkers=1 đạt 22/22 trên 5 tệp. Ca mô phỏng lỗi DB in log mong đợi và vẫn trong kết quả pass.
 - Kiểm tra git diff --check và áp dụng bản vá trên b731e61. Chưa chạy migration, deploy hoặc giao dịch Test mode.
+## P4 — Cấu hình deploy DAYORA / PRJ-P4-DO-1
+
+### Công cụ
+
+Git Bash, VS Code, GitHub và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cấu hình build web trên Vercel, chỉnh rewrite, tạo Blueprint cho API trên Render và hoàn thành bài tự đánh giá kiến thức. Codex hỗ trợ đối chiếu yêu cầu với repo, đọc log khi gặp lỗi và gợi ý cách kiểm tra.
+
+### Prompt
+
+#### Bước 1.1 — Cấu hình build web
+
+- Kiểm tra `vercel.json` trên nhánh `prj/p4-do-1` và chỉ ra những dòng cần sửa để Vercel cài dependencies và build đúng workspace `web`.
+- Hướng dẫn chạy build trong Git Bash với `VITE_API_URL=/api` và kiểm tra `apps/web/dist` có `index.html` cùng thư mục `assets`.
+- Đọc kết quả build và phân biệt cảnh báo với lỗi làm build thất bại.
+
+#### Bước 1.2 — Cấu hình rewrite
+
+- Kiểm tra các rewrite hiện có và chỉ ra cách chỉnh quy tắc cuối để `/api/` không bị chuyển về `index.html`.
+- Giữ đường dẫn API Render của nhóm và các rewrite cho `/privacy-policy` và `/data-deletion`.
+- Hướng dẫn kiểm tra cú pháp JSON, xem diff trước khi commit và kiểm tra `/api/health` cùng một route web sau khi deploy.
+
+#### Bước 1.3 — Cấu hình API
+
+- Đối chiếu yêu cầu trong issue với `apps/api/package.json` để chọn lệnh khởi động phù hợp cho `render.yaml`.
+- Đọc log NestJS và Prisma khi API local chưa mở được `/api/health`. Xác định nguyên nhân thiếu `JWT_SECRET` và `DATABASE_URL`, rồi đề xuất cách chạy lại.
+- Hướng dẫn lấy cấu hình `.env` thử nghiệm từ máy cũ sang máy mới qua kênh riêng và kiểm tra lại `/api/health` bằng `curl`.
+
+#### Bước 1.4 — Kiểm tra kiến thức
+
+- Đọc yêu cầu bước tự đánh giá và hướng dẫn tạo file `PRJ-P4-DO-1.md` đúng thư mục.
+- Gợi ý các ý cần ôn cho bốn câu hỏi về build web, rewrite, cấu hình API và lỗi gặp khi khởi động local.
+- Tổng hợp quá trình thực hiện, phần hỗ trợ xử lý lỗi và kết quả kiểm tra của cả bốn bước vào nhật ký.
+
+### Kết quả đề xuất
+
+- **Bước 1.1.** Cài dependencies cho workspace `web` và workspace gốc, đặt `VITE_API_URL=/api` khi build và dùng `apps/web/dist` làm thư mục đầu ra.
+- **Bước 1.2.** Đặt quy tắc chuyển `/api/:path*` tới Render trước các quy tắc dành cho web. Loại `/api/` khỏi SPA fallback ở cuối danh sách.
+- **Bước 1.3.** Khai báo lệnh build, lệnh khởi động, đường dẫn `/api/health` và các biến môi trường trong `render.yaml`. Log local lần lượt chỉ ra thiếu `JWT_SECRET` và `DATABASE_URL`.
+- **Bước 1.4.** Gợi ý liên hệ từng phần cấu hình với chức năng tương ứng và dùng lỗi khởi động đã gặp làm ví dụ để giải thích.
+
+### Phản biện và quyết định thực hiện
+
+- **Bước 1.1.** Kiệt đối chiếu file hiện có và thấy `outputDirectory` đã đúng. Kiệt chỉ sửa `installCommand` và `buildCommand`, sau đó tự chạy build và kiểm tra thư mục đầu ra.
+- **Bước 1.2.** Cấu hình của nhóm đã có URL Render cùng các rewrite riêng cho `/privacy-policy` và `/data-deletion`. Kiệt giữ các mục đó và chỉ sửa quy tắc SPA fallback cuối cùng.
+- **Bước 1.3.** Issue minh họa `start:prod`, còn `apps/api/package.json` trên nhánh P4 khai báo `start` để chạy `node dist/main.js`. Kiệt dùng `npm run start -w api` trong Blueprint. Sau khi xem log, Kiệt tạo khóa JWT tạm, điền chuỗi kết nối database thử nghiệm vào `apps/api/.env` và khởi động lại. Kết quả HTTP 200 được ghi nhận cho lần chạy local.
+- **Bước 1.4.** Kiệt hoàn thành file tự đánh giá và đưa lên nhánh P4. Các ý gợi ý được dùng để ôn lại mục đích của từng cấu hình và cách giải thích lỗi đã gặp.
+
+### Người kiểm tra
+
+Kiệt trực tiếp sửa file, chạy kiểm tra local và đẩy commit lên nhánh `prj/p4-do-1`. Codex hỗ trợ đối chiếu yêu cầu, đề xuất chỉnh sửa và phân tích log lỗi.
+
+### Kiểm tra và minh chứng
+
+- **1.1.** Build web thành công trong 2,68 giây, tạo `apps/web/dist/index.html` và `apps/web/dist/assets/`. `git diff --check` không báo lỗi.
+- **1.2.** Quy tắc SPA fallback đã cập nhật trên nhánh `prj/p4-do-1`. Nhật ký này chưa ghi nhận kết quả kiểm tra rewrite trên bản deploy Vercel.
+- **1.3.** API local khởi động thành công. `/api/health` trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Commit Blueprint: `66df9fe`. Chưa xác minh bản deploy bằng Blueprint trên Render trong phiên này.
+- **1.4.** File `docs/learning/DO-Kiet/kiem-tra/PRJ-P4-DO-1.md` đã lên nhánh P4 tại commit `dd5ce84`. Phần hỏi đáp với reviewer được ghi nhận trong PR khi thực hiện.
