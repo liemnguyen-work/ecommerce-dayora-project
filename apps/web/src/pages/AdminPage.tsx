@@ -828,6 +828,39 @@ function RuleSetDetail({ id }: { id: string }) {
   const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[] }>(
     `/admin/rulesets/${encodeURIComponent(id)}`,
   );
+  const [editedRules, setEditedRules] = useState<Rule[] | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const saveLock = useRef(false);
+  const rules = editedRules ?? current?.rules ?? [];
+
+  function edit(index: number, patch: Partial<Rule>) {
+    if (current?.status !== 'DRAFT' || saveLock.current) return;
+    setEditedRules(previous => (previous ?? current.rules).map((rule, i) => i === index ? { ...rule, ...patch } : rule));
+    setMessage('');
+    setSaveError('');
+  }
+
+  async function save() {
+    if (current?.status !== 'DRAFT' || saveLock.current) return;
+    saveLock.current = true;
+    setSaving(true);
+    setMessage('');
+    setSaveError('');
+    try {
+      await api(`/admin/rulesets/${encodeURIComponent(id)}`, {
+        method: 'PATCH', body: JSON.stringify({ rules }),
+      });
+      setMessage('Đã lưu bản nháp.');
+    } catch (error: unknown) {
+      const body = (error as { body?: { errors?: { path: string; message: string }[] } } | null)?.body;
+      setSaveError([errText(error), ...(Array.isArray(body?.errors) ? body.errors.map(item => `${item.path}: ${item.message}`) : [])].join('\n'));
+    } finally {
+      saveLock.current = false;
+      setSaving(false);
+    }
+  }
 
   if (loading) return <p role="status">Đang tải chi tiết phiên bản…</p>;
   if (error) return <div><p role="alert" className="text-red-700">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại chi tiết</button></div>;
@@ -838,23 +871,35 @@ function RuleSetDetail({ id }: { id: string }) {
       <h2 className="text-lg font-bold">Phiên bản v{current.version} · {ruleSetStatus[current.status]}{current.status !== 'DRAFT' && ' (chỉ xem)'}</h2>
       {current.note && <p className="whitespace-pre-wrap">{current.note}</p>}
       <p>{current.ruleCount} quy tắc{current.publishedAt && ` · Phát hành: ${new Date(current.publishedAt).toLocaleString('vi-VN')}`}</p>
-      {current.rules.length === 0 ? <p>Phiên bản này chưa có quy tắc.</p> : (
+      {message && <p role="status">{message}</p>}
+      {saveError && <p role="alert" className="whitespace-pre-wrap text-red-700">{saveError}</p>}
+      {rules.length === 0 ? <p>Phiên bản này chưa có quy tắc.</p> : (
         <div className="admin-table-wrap">
           <table className="admin-table admin-cards">
             <caption className="sr-only">Định mức của phiên bản v{current.version}</caption>
             <thead><tr>{['Chuyến đi', 'Hạng mục', 'Cách tính', 'Định mức / người', 'Thiết yếu'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-            <tbody>{current.rules.map((rule, index) => (
+            <tbody>{rules.map((rule, index) => (
               <tr key={`${rule.scenario}-${rule.useType}-${index}`}>
                 <td data-label="Chuyến đi">{ruleScenarios[rule.scenario] ?? rule.scenario}</td>
                 <th scope="row" data-label="Hạng mục">{rule.useType}{rule.unit && ` (${rule.unit})`}</th>
                 <td data-label="Cách tính">{rule.mode === 'shared' ? 'Dùng chung' : 'Cá nhân'}</td>
-                <td data-label="Định mức / người">{rule.perPerson}</td>
-                <td data-label="Thiết yếu">{rule.essential ? 'Thiết yếu' : 'Tùy chọn'}</td>
+                <td data-label="Định mức / người"><input type="number" className="admin-input" min={0} step={1}
+                  aria-label={`Định mức dòng ${index + 1}: ${rule.useType}`}
+                  value={rule.perPerson} disabled={current.status !== 'DRAFT' || saving}
+                  onChange={event => edit(index, { perPerson: Number(event.target.value) })} /></td>
+                <td data-label="Thiết yếu"><label className="inline-flex min-h-11 items-center gap-2">
+                  <input type="checkbox" checked={rule.essential} disabled={current.status !== 'DRAFT' || saving}
+                    aria-label={`Thiết yếu dòng ${index + 1}: ${rule.useType}`}
+                    onChange={event => edit(index, { essential: event.target.checked })} />
+                  {rule.essential ? 'Thiết yếu' : 'Tùy chọn'}
+                </label></td>
               </tr>
             ))}</tbody>
           </table>
         </div>
       )}
+      {current.status === 'DRAFT' && <button type="button" className="admin-button" disabled={saving}
+        onClick={() => { void save(); }}>{saving ? 'Đang lưu…' : 'Lưu nháp'}</button>}
     </section>
   );
 }
@@ -862,9 +907,36 @@ function RuleSetDetail({ id }: { id: string }) {
 function RuleSets() {
   const { data, error, loading, reload } = useLoad<RuleSetHeader[]>('/admin/rulesets');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState('');
+  const createLock = useRef(false);
+
+  async function newDraft() {
+    if (createLock.current) return;
+    createLock.current = true;
+    setCreating(true);
+    setCreateError('');
+    try {
+      const draft = await api<{ id: string }>('/admin/rulesets', {
+        method: 'POST', body: JSON.stringify({ note: 'Bản nháp mới' }),
+      });
+      setSelectedId(draft.id);
+      await reload();
+    } catch (error: unknown) {
+      setCreateError(errText(error));
+    } finally {
+      createLock.current = false;
+      setCreating(false);
+    }
+  }
 
   return (
     <div className="mt-6 space-y-4" aria-busy={loading}>
+      <div className="admin-actions">
+        <button type="button" className="admin-button" disabled={creating || loading || !data?.some(ruleSet => ruleSet.status === 'PUBLISHED')}
+          onClick={() => { void newDraft(); }}>{creating ? 'Đang tạo bản nháp…' : 'Tạo bản nháp từ bản đang dùng'}</button>
+      </div>
+      {createError && <p role="alert" className="text-red-700">{createError}</p>}
       {loading && <p role="status">Đang tải phiên bản quy tắc…</p>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {!loading && !error && data && (data.length === 0 ? <p>Chưa có phiên bản quy tắc.</p> : (
