@@ -208,9 +208,16 @@ export class AdminRuleSetsService {
   }
 
   async list() {
-    return this.prisma.ruleSet.findMany({
+    const ruleSets = await this.prisma.ruleSet.findMany({
       orderBy: { version: 'desc' },
     });
+
+    return ruleSets.map((ruleSet) => ({
+      ...ruleSet,
+      ruleCount: Array.isArray(ruleSet.rules)
+        ? ruleSet.rules.length
+        : 0,
+    }));
   }
 
   async detail(id: string) {
@@ -229,6 +236,11 @@ export class AdminRuleSetsService {
       );
     }
 
-    return ruleSet;
+    return {
+      ...ruleSet,
+      ruleCount: Array.isArray(ruleSet.rules)
+        ? ruleSet.rules.length
+        : 0,
+    };
   }
 }
