@@ -283,7 +283,7 @@ hai thư mục giống nhau chưa tự chứng minh ảnh hiển thị đúng.
 
 ### Quyết định của nhóm
 
-Kiệt yêu cầu tạm dừng đồ án ở bước 1.7 để chờ Minh gửi public,
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 chuyển sang bài tập Buổi 3.
 
 Theo thứ tự Kiệt cung cấp: làm bước 1 và 2 trước,
@@ -603,7 +603,7 @@ ChatGPT hướng dẫn:
 ### Kết quả đề xuất
 Tạo apps/api/.env.example với DATABASE_URL, WEB_ORIGIN, PORT;
 apps/web/.env.example với VITE_API_URL, các giá trị đều để trống.
-Chép nguyên tài sản public từ repo Minh.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 Chuyển icons.svg thừa sang thư mục dự phòng ngoài repo.
 
 ### Phản biện
@@ -627,7 +627,7 @@ ChatGPT đối chiếu đầu ra.
 - git status không liệt kê hai .env thật.
 - Hai .env.example chỉ có tên biến, không có giá trị thật.
 - npm run build -w web: thành công.
-- Không chỉnh sửa repo Minh; chưa xác nhận commit/push bước 1.7.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 ## P0 — CI / KIET-20261108-CI7F2A-001
 
 - Thời gian ghi: 2026-11-08T14:00:06+07:00
