@@ -1663,3 +1663,48 @@ Ngọc xem bản đề xuất, hỏi lại về thứ tự soạn báo cáo và 
 - Bản Markdown có đủ mục 4.1–4.7, 18 yêu cầu chức năng và 5 yêu cầu phi chức năng.
 - Đã đối chiếu kết quả lịch sử P1–P2 với tài liệu kiểm thử. Danh sách 10 ca P5 giữ trạng thái **Chưa chạy**.
 - Kết quả trên là rà nội dung tài liệu. Chưa chạy kiểm thử P5 và chưa xác nhận commit của bước `.3`.
+
+---
+
+## P6 / ngoc-20261207-8c4f-01
+
+* Thời gian ghi: 2026-12-07T02:55:21+07:00
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-8c4f`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P6-QA-1.1` — #281](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/281)
+
+### Công cụ
+
+ChatGPT để góp ý, hoàn thiện file test và rà kết quả Vitest.
+
+### Mục đích
+
+Hoàn thiện bộ test nghiệm thu viết trước cho `POST /api/kits/ai-parse` trong `apps/api/src/kit/kit-ai.spec.ts` và xác nhận kết quả Red trên nhánh `prj/p6-qa-1`.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước 1.1 và gửi đoạn TypeScript đang làm, gồm ca kiểm tra `text` và ca ngân sách `800k`. Ngọc nhờ ChatGPT rà lại, sửa thiết lập giả lập và gộp toàn bộ ca vào một bản hoàn chỉnh để cập nhật file một lần.
+
+### Kết quả đề xuất
+
+ChatGPT bổ sung RuleSet giả lập, mở rộng ca kiểm tra độ dài `text` và hoàn thiện các ca lọc `useType`, làm sạch `note`, xử lý lỗi Gemini và giới hạn lượt gọi. Bản cuối có thêm ca Gemini trả JSON hỏng (`502`) và ca số người ngoài khoảng 1–8 (`422`). Ngọc cập nhật file trong VS Code, lưu và chạy toàn bộ bảy ca.
+
+### Phản biện
+
+Ngọc yêu cầu gộp các thay đổi vào một file để rà và chạy cùng lúc. Khi đối chiếu lại, ChatGPT sửa kỳ vọng thành công từ `200` sang `201` theo mã của controller. Sau khi Ngọc chạy và gửi kết quả, ChatGPT rà lại từng lỗi để xác nhận cả bảy ca đều dừng tại bước kiểm tra mã HTTP.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung mới cho bước 1.1.
+
+### Người kiểm tra
+
+Ngọc lưu file và chạy Vitest trên máy. ChatGPT đối chiếu ảnh Terminal với các kỳ vọng trong file test và xác nhận kết quả Red của bước viết test trước.
+
+### Kiểm tra và minh chứng
+
+- `npm test -w api -- kit-ai` chạy đủ 7 ca. Vitest báo `7 failed (7)` và lệnh trả mã thoát `1`.
+- Lần chạy đối chiếu ghi nhận cả 7 ca nhận HTTP `404` tại dòng kiểm tra mã phản hồi vì route chưa có trên nhánh hiện tại.
+- Kết quả xác nhận bước Red. Kiểm thử hành vi của API sẽ được thực hiện khi có phần triển khai.
