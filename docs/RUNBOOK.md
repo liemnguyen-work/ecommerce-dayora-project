@@ -1,6 +1,6 @@
 ## Cấu hình thanh toán SePay Test mode
 
-Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611).
+Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo PRJ-P3-DO-SEPAY.
 
 ### Chuẩn bị API trên Render
 
@@ -16,7 +16,7 @@ Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/
 
 ### Chạy thử cùng QA
 
-Phối hợp với Ngọc theo [#613](https://github.com/NguyenTienMinh2510/dayora/issues/613). Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
+Phối hợp với Ngọc theo PRJ-P3-QA-SEPAY. Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
 
 | Ca | Kết quả mong đợi |
 | --- | --- |
