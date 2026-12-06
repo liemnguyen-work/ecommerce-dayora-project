@@ -6942,3 +6942,884 @@ Kiệt cung cấp kết quả Render/health qua Liêm. AI đọc trạng thái G
 ### Kiểm tra và minh chứng
 
 GitHub main 9a0c51ca3648110a4d348311d153c2069a44976a; PR mở 744/745. Commit Render 60b7066 và cấu hình chưa có là thông tin Kiệt báo, chưa được AI xác minh trực tiếp. Chỉ thay RUNBOOK/báo cáo và nối mục 008, tiền tố log nguyên byte; tiếp tục kiểm diff/liên kết và phạm vi trước commit/push.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-001
+
+* Thời gian ghi: 2026-12-04T15:39:13.830+07:00
+* Thời gian thực hiện: Lượt đối chiếu câu hỏi QA Kit Builder ngày 04/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-QA-1; PRJ-P4-PM-1; PRJ-P4-BD2-1; PR 748
+
+### Công cụ
+
+Codex, Git/GitHub CLI và đọc tài liệu/code theo mốc Git.
+
+### Mục đích
+
+Làm rõ ngưỡng ngân sách, cách tính đủ ngân sách và bộ dữ liệu chuẩn để Ngọc tính Expected P4.
+
+### Prompt
+
+Tóm lược phản hồi Ngọc do Liêm chuyển: QA bám R01–R05 với Picnic/Hẹn hò/Đi biển; hỏi 200.000 đồng là mức tối thiểu hay mốc test, so tiền hàng hay tổng gồm phí giao, dùng RuleSet phiên bản nào và dữ liệu SKU từ đâu; hỏi trách nhiệm Châu.
+
+### Kết quả đề xuất
+
+REQUIREMENTS FR06 yêu cầu ngân sách dương, không đặt mức tối thiểu 200.000 đồng; R04 tính tổng dự kiến sau giảm hợp lệ cộng phí giao, trước địa chỉ phải ghi tạm tính. Các ca dưới 200.000 nhưng dương cần tách tính hợp lệ đầu vào với khả năng đủ tiền, ngân sách bằng tổng không vượt. RuleSet v1 trong seed main có 21 rule cho PICNIC/DATE/BEACH; KIT-RULES-PROPOSAL và SKU-INVENTORY vẫn là khung, D01 còn đề xuất. Châu phụ trách seed/RuleSet và API, PM phối hợp chốt định mức; cần snapshot v1 PUBLISHED và SKU theo cùng môi trường/mốc trước khi chốt Expected số tiền/SKU cụ thể.
+
+### Phản biện
+
+Không coi dữ liệu mẫu frontend hoặc fixture engine là bản sao DB thật. Seed chỉ khởi tạo stock 50/reserved 0 khi tạo SKU mới, không reset tồn của SKU đã có; RuleSet còn phụ thuộc seed admin nên chưa chứng minh v1 được publish trên môi trường QA. PR 748 DTO dùng IsOptional/Min(0), khác điều kiện ngân sách dương trong FR06, cần Hoàn đối chiếu trước nghiệm thu. Engine nhánh này đang cộng 30.000 phí giao ước tính; đây chưa phải code đã merge hoặc quyết định phí cuối cùng. Seed dùng essential trong khi engine nhận id/kind, cần Châu/Hoàn bảo đảm mapping khi tạo snapshot cho API/web.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mới về ngưỡng tối thiểu, xuất bản RuleSet hay bộ snapshot QA. Đề xuất bám REQUIREMENTS hiện hành, giữ mức 200.000 như dữ liệu test khi chưa có thay đổi được chốt; chờ Châu xác nhận dữ liệu để PM/QA đối chiếu.
+
+### Người kiểm tra
+
+AI đọc yêu cầu, seed, task Châu/Ngọc và code PR 748. Chưa có xác nhận snapshot từ Châu, chưa chạy test/seed, chưa đọc DB hoặc ghi dữ liệu.
+
+### Kiểm tra và minh chứng
+
+- Main baf8cde294f030ac29cab4c5336483df858eee9e: REQUIREMENTS FR06/R04, seed RuleSet v1, cơ chế upsert SKU, hai file catalog khung.
+- PR 748 SHA 6c197e736135c4e5aa203599fc9a1fda58619d4e: DTO Min(0), tổng subtotal + shippingFee 30000, overBy so total; không lấy logic chưa merge làm chuẩn nghiệm thu mới.
+- Nhóm issue 85 ghi BD2 Châu làm Kit service/API; phase P4 Châu phụ trách RuleSet v1/seed. Không gửi tin nhắn thay người dùng, không sửa tài liệu chính sách/code của các thành viên. Chỉ nối log này; chưa commit/push.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-002
+
+* Thời gian ghi: 2026-12-05T00:18:32.688+07:00
+* Thời gian thực hiện: Lượt đối chiếu dữ liệu Kit ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: LIEM-20261204-P4QA-U61-001; D01; PRJ-P4-BD2-1; PR 748; PR 751
+
+### Công cụ
+
+Codex, Git/GitHub CLI, TypeScript AST để đọc dữ liệu seed tĩnh và lập bản đề xuất ngoài repo.
+
+### Mục đích
+
+Giải quyết phản hồi Châu về RuleSet chưa có và taxonomy/scenario không khớp trước khi seed dữ liệu QA.
+
+### Prompt
+
+Tóm lược Châu báo qua Liêm: Supabase RuleSet trống, thiếu môi trường Admin; seed dùng tissue/trash_bag nhưng SKU dùng cleaning/waste_bag; DATE thiếu bình cá nhân. Châu đề nghị chốt cách seed, chuẩn công dụng và vai trò Product.scenarios; chưa sửa dữ liệu chung.
+
+### Kết quả đề xuất
+
+Đối chiếu seed và KitService: xác nhận hai công dụng rule chưa có SKU khớp; DATE còn thiếu cả nhãn túi rác nếu bắt buộc scenario. Lập phương án hẹp DAY-VS-002 sang tissue, VS-001/004 sang trash_bag, giữ VS-003 cleaning để không lấy khăn vải thay giấy. Đề xuất thêm DATE cho Product của DAY-BL-001 và DAY-VS-001; lọc Product.scenarios cho SKU đề xuất/thay thế, không áp vào đồ khách đã có. Châu chuẩn bị bước khởi tạo v1 riêng, dùng Admin hợp lệ, kiểm 21 rule và xuất snapshot; chưa ghi thành quyết định đã duyệt.
+
+### Phản biện
+
+Không tự đổi cleaning toàn bộ thành tissue vì có khăn vải, không coi cuộn/gói là từng tờ/túi. Không chạy toàn bộ seed lên DB chung vì còn ghi các trường giá/sản phẩm/tài khoản/voucher khác. Không mặc định thêm biến Admin rồi cấp quyền/tạo user mới. Product.scenarios là điểm cần PM chốt, KitService hiện chưa lọc nên không coi là đã triển khai. Seed v1 tồn tại trong code không chứng minh PUBLISHED trong DB.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mới; chờ Liêm chốt bản đề xuất cụ thể. Châu chưa áp dữ liệu, AI không chạy DB hoặc sửa seed. Phần thực thi chung cần xem trước delta thật và xác nhận riêng.
+
+### Người kiểm tra
+
+Châu cung cấp thông tin Supabase qua Liêm. AI đối chiếu mã và phân tích AST, chưa đọc DB trực tiếp hoặc chạy test Kit. Ngọc chưa có snapshot chuẩn để nghiệm thu.
+
+### Kiểm tra và minh chứng
+
+Main baf8cde: SKU DAY-VS-002 cleaning/gói 100; VS-003 cleaning/khăn; VS-001/004 waste_bag/cuộn 20/15. Product bình 750 ml và hai túi rác chưa có DATE. PR 748 head 5886d4c; nhánh p4-bd2-1 KitService chỉ lọc ACTIVE. Bản đề xuất DAYORA-P4-data-plan.md nằm ngoài repo; chỉ nối log này, giữ mục 001 và log cũ nguyên byte. Chưa commit/push, không sửa dữ liệu hoặc khóa.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-003
+
+* Thời gian ghi: 2026-12-05T00:33:04.343+07:00
+* Thời gian thực hiện: Lượt cập nhật phản hồi KitService ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: LIEM-20261204-P4QA-U61-002; PRJ-P4-BD2-1; PRJ-P4-BD1-1; PRJ-P4-QA-1
+
+### Công cụ
+
+Codex, Git/GitHub CLI và đối chiếu TypeScript.
+
+### Mục đích
+
+Bổ sung mapping RuleSet–engine vào phương án chuẩn hóa dữ liệu theo bản cập nhật mới của Châu.
+
+### Prompt
+
+Tóm lược Châu báo qua Liêm: KitService và ba API build/adjust/options đã kết nối, backend khởi động nhưng trả 503 do chưa có RuleSet PUBLISHED hợp lệ; đề nghị chốt v1 21 rule, useType, scenario và essential/id/kind/mode; Châu chưa sửa Supabase chung.
+
+### Kết quả đề xuất
+
+Đọc KitService mới nhất trên nhánh p4-bd2-1 sau fetch. normalizeRules đang tạo id scenario:useType, essential sang ESSENTIAL/OPTIONAL, shared sang shared và per_person sang personal; API trả riêng ruleSetVersion. Bổ sung mục mapping vào bản phương án ngoài repo, giữ raw RuleSet có essential/mode/perPerson/unit và service làm chuyển đổi. Chưa ghi các lựa chọn taxonomy/scenario thành quyết định được PM duyệt.
+
+### Phản biện
+
+Không bỏ kiểm tra hoặc thêm fallback giả để biến 503 thành thành công. Việc backend khởi động không chứng minh API đã nghiệm thu; 503 được Châu cung cấp, AI chưa gọi thử. Đọc trạng thái ACTIVE không đồng nghĩa đã lọc Product.scenarios. Giữ cảnh báo DATE thiếu cả bình và túi rác theo mapping seed; không chuyển khăn vải thành giấy. Không sửa seed, schema, env hoặc Supabase.
+
+### Quyết định của nhóm
+
+Bản trước chưa nhận xác nhận chốt; đây là bản đề xuất cập nhật đầy đủ bốn điểm để Liêm xem và quyết định. Không coi lời Châu xin xác nhận là PM đã cho chạy dữ liệu chung.
+
+### Người kiểm tra
+
+AI đối chiếu code; Châu cung cấp kết quả runtime qua Liêm. Chưa có quyết định dữ liệu chính thức hoặc kết quả QA sau seed.
+
+### Kiểm tra và minh chứng
+
+Main vẫn baf8cde; nhánh p4-bd2-1 sau fetch ở 36166a2, PR engine 748 head 5886d4c. Một lần đọc ref song song trước đó trả mốc cũ ca71c3a nên dùng mốc sau fetch cho bản code đã đọc. Chỉ sửa bản phương án ngoài repo và nối log 003, giữ mục 001–002 và lịch sử nguyên byte. Chưa commit/push hoặc thực thi DB.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-004
+
+* Thời gian ghi: 2026-12-05T01:54:22.054+07:00
+* Thời gian thực hiện: Lượt review preview P4 ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-003; PRJ-P4-BD2-1; commit 1d5e427
+
+### Công cụ
+
+Codex, Node.js, TypeScript AST và Git/GitHub CLI.
+
+### Mục đích
+
+Đối chiếu file preview Châu bàn giao với phạm vi dữ liệu đã thống nhất và xác định điều kiện chọn Admin publish.
+
+### Prompt
+
+Tóm lược Liêm chuyển cập nhật Châu: engine fc0a0b1 đã tích hợp, chuẩn hóa dữ liệu/scenario, validate 21 rule, báo Kit 82/82 và Backend 239/239 cùng lint/build pass; gửi preview để duyệt phạm vi và chọn Admin. Châu chưa ghi Supabase/seed/migration, chờ chuẩn bị script apply riêng và nghiệm thu API.
+
+### Kết quả đề xuất
+
+Review JSON dayora-p4-preview-review.json bằng bộ kiểm tra tĩnh tự viết, đối chiếu dữ liệu literal trong module quy tắc của commit 1d5e427. Preview có năm dòng SKU nhưng chỉ ba dòng thật sự đổi useType; hai dòng giữ nguyên. Hai Product chỉ thêm DATE và danh sách SKU ảnh hưởng không có biến thể ngoài hai mã đã nêu. Có đủ 21 rule, 7 mỗi scenario, essential/mode/định mức/đơn vị khớp nguồn. File ở PREVIEW_ONLY, databaseWritten false. Tạo bản review ngoài repo; chưa thực thi DB.
+
+### Phản biện
+
+Giá/stock/reserved nằm trong mục unchanged của preview chỉ là giá trị trước và ý định giữ nguyên; chưa có script apply hoặc hậu kiểm để kết luận dữ liệu đã được giữ sau cập nhật. 82/82 và 239/239 là Châu báo, AI chưa chạy lại. activeAdminCount bằng 2 nhưng không có id/email từng Admin; createdById vẫn là chuỗi chờ duyệt, không thể chọn người publish hoặc dùng placeholder làm audit actor. Không suy Admin ứng dụng từ Gmail/GitHub của Liêm và không đọc env chứa bí mật.
+
+### Quyết định của nhóm
+
+Phạm vi preview khớp phương án đã trao đổi, đủ để Liêm xem xét duyệt phạm vi. Chưa chỉ định Admin, chưa duyệt hoặc chạy apply. Cần Châu gửi danh sách Admin nhận diện được và script apply riêng trước thao tác Supabase chung.
+
+### Người kiểm tra
+
+AI kiểm dữ liệu/nguồn code; Châu cung cấp preview và kết quả test qua Liêm. Chưa có review script apply hoặc nghiệm thu runtime API.
+
+### Kiểm tra và minh chứng
+
+Commit 1d5e427b72373e4815a4d4a29cfa3399cf846c85; preview capturedAt 2026-12-04T17:39:23.845Z, tương ứng 05/12 00:39:23 UTC+07. Đã kiểm 24 điều kiện cấu trúc/phạm vi, đều đạt; báo cáo audit lưu ngoài repo, không chứa khóa. Chỉ nối log 004 và giữ mục cũ nguyên byte; chưa commit/push hoặc ghi database.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-005
+
+* Thời gian ghi: 2026-12-05T03:19:52.741+07:00
+* Thời gian thực hiện: Lượt đối chiếu danh sách Admin ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-004; RuleSet v1; PRJ-P4-BD2-2
+
+### Công cụ
+
+Codex và Node.js đọc JSON do người dùng cung cấp.
+
+### Mục đích
+
+Đối chiếu danh tính Admin đủ điều kiện để đề xuất actor publish RuleSet v1.
+
+### Prompt
+
+Liêm chuyển file hai Admin active của Châu, đề nghị chọn createdById; Châu báo validator 8/8 và backend 171/171 ở commit 026f62d, đang chuẩn bị script apply và chưa ghi Supabase chung.
+
+### Kết quả đề xuất
+
+File có hai Admin active. Đề xuất dùng tài khoản ứng dụng dayora.admin@gmail.com, id cfda7380-b266-4122-8550-ed5d1b24acae, role ADMIN/isActive true theo file. createdById của RuleSet và actorId của log PUBLISH cần cùng Admin được Liêm chỉ định; trước apply script phải đọc lại đúng tài khoản còn ACTIVE/ADMIN. Không suy danh tính Admin từ Gmail/GitHub của Liêm, không dùng placeholder cũ.
+
+### Phản biện
+
+File chỉ là snapshot Châu gửi, không chứng minh trạng thái DB còn nguyên tại thời điểm apply. Chưa có script apply đã review hoặc lệnh publish được phép thực thi. Các số test Châu báo thuộc lượt 026f62d, chưa được AI chạy lại và không thay thế bằng chứng KitService ở commit khác. Không đưa danh sách ứng viên đầy đủ, mật khẩu hoặc token vào repo.
+
+### Quyết định của nhóm
+
+Đây là đề xuất lựa chọn để Liêm xác nhận/gửi Châu. Chưa ghi nhận cho phép chạy Supabase hoặc publish; vẫn chờ review script apply riêng.
+
+### Người kiểm tra
+
+AI đối chiếu duy nhất một bản ghi đúng email, role và trạng thái trong file. Châu cung cấp snapshot; Liêm là người chỉ định cuối cùng và chưa xác nhận apply.
+
+### Kiểm tra và minh chứng
+
+Đã đọc dayora-admin-candidates.json chỉ với id/email/role/isActive, xác nhận id cfda7380-b266-4122-8550-ed5d1b24acae là ứng viên hợp lệ theo file. Chỉ nối mục 005, giữ nguyên log cũ; không đọc env, không đăng nhập bằng tài khoản Admin hoặc gọi API/database. Chưa commit/push.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-006
+
+* Thời gian ghi: 2026-12-05T18:46:42.329+07:00
+* Thời gian thực hiện: Lượt review apply/locking/rollback ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-005; commit 90bed95e184d7876b9ccdcb3314a0715f1fe9601; PRJ-P4-BD2-1
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js/Vitest và tài liệu PostgreSQL chính thức.
+
+### Mục đích
+
+Review script apply riêng theo yêu cầu Châu qua Liêm, tập trung SQL lock, transaction và kế hoạch rollback thật trước khi xin phép ghi Supabase chung.
+
+### Prompt
+
+Liêm chuyển commit 90bed95 và kết quả Châu báo 24/24 mock apply, 5/5 mapping, 268/268 backend, lint/build pass; yêu cầu review script/locking/transaction, thống nhất cách kiểm rollback thực tế. Châu chưa chạy apply hoặc ghi DB chung.
+
+### Kết quả đề xuất
+
+Hash file preview 6841 byte khớp a2bddf31ab907e6eace8a2fbd950735d01bbb8f48eabfb858d81f898dd45e16c trong wrapper. Đọc toàn bộ core/wrapper, xác nhận phạm vi ba SKU/hai Product/v1 cùng nested PUBLISH log trong transaction. Trích đúng ba file core/rules/test vào thư mục tạm, chạy lại 24/24 mock pass. Probe tạm riêng 1 pass xác nhận một Admin ACTIVE khác vẫn được core chấp nhận, chưa pin với actor được chọn. Lập bản review và kế hoạch DB cô lập/rollback nhiều điểm/concurrency ngoài repo.
+
+### Phản biện
+
+Không coi 24 mock là đã chạy SQL hoặc rollback PostgreSQL. Rủi ro snapshot Serializable được thiết lập bởi SELECT advisory trước khi chờ lock cần test hai kết nối, nhất là writer khác không đặt isolation riêng; đây là phân tích chưa tái hiện PG thật. Đề nghị ràng buộc actor với bundle đã duyệt và test sai Admin active; không khẳng định tài khoản đã được dùng sai ngoài DB thật. Chưa chạy lại 268 backend hoặc lint/build; các số đó thuộc báo cáo Châu. Không chạy wrapper --apply.
+
+### Quyết định của nhóm
+
+Chưa duyệt thực thi Supabase chung. Đề xuất Châu bổ sung ràng buộc Admin và bằng chứng PG cô lập; cần review lại commit/PR trước PM quyết định apply. Không tự thay script nhánh Châu.
+
+### Người kiểm tra
+
+AI đọc code, đối chiếu hash và chạy mock trong bản sao tạm với DATABASE_URL/DIRECT_URL rỗng. Châu cung cấp kết quả còn lại. Chưa có kiểm chứng rollback/lock thật hoặc phê duyệt thực thi mới từ Liêm.
+
+### Kiểm tra và minh chứng
+
+- Nguồn 90bed95: wrapper nhận KIT_ADMIN_ID bất kỳ, core kiểm UUID/Admin/active; probe mock nhận Admin UUID test khác và ghi actor tương ứng.
+- Cùng namespace advisory 704002 với AdminRuleSetsService trên nhánh Admin; dữ liệu read/write guard và Serializable đã review tĩnh.
+- PostgreSQL docs /docs/17/applevel-consistency.html và /transaction-iso.html dùng để đối chiếu snapshot/locking, không lấy nguồn thứ cấp.
+- Báo cáo DAYORA-P4-apply-review-90bed95.md và output test ở thư mục tạm; không sao chép env, dùng Prisma mock, không kết nối hoặc ghi DB. Chỉ nối mục log 006 và giữ lịch sử nguyên byte, chưa commit/push.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-007
+
+* Thời gian ghi: 2026-12-05T19:02:36.054+07:00
+* Thời gian thực hiện: Lượt kiểm tra commit, PR và hạn chế tài khoản ngày 05/12/2026.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-006; PRJ-P4-BD2-1; PRJ-P4-BD2-2; PR nhóm #746 và #752
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js và tài liệu hỗ trợ GitHub chính thức.
+
+### Mục đích
+
+Kiểm tra hai nhánh Châu đã push, phân biệt conflict với PR bị hạn chế hiển thị và thực hiện merge nếu GitHub cho phép theo yêu cầu Liêm.
+
+### Prompt
+
+Tóm lược: Liêm chuyển báo cáo tài khoản nbchau571 bị flagged; yêu cầu kiểm tra hai commit 90bed95 và 026f62d, merge hai phần và xử lý trở ngại tạo PR.
+
+### Kết quả đề xuất
+
+Cả hai commit và nhánh đều đọc được trên repo nhóm, tác giả vẫn nbchau571. Git merge-tree không có conflict với main 24cadb0 hoặc giữa hai nhánh. Danh sách/API tìm PR theo nhánh trả rỗng, nhưng tạo PR từ prj/p4-bd2-1 bị từ chối vì PR đã tồn tại. Git remote refs xác nhận 90bed95 là refs/pull/746/head và 026f62d là refs/pull/752/head. Đọc trực tiếp REST và GraphQL hai PR bằng chủ repo đều không được: HTTP 404 hoặc Could not resolve to a PullRequest. Không tạo được PR mới, không merge được PR cũ.
+
+### Phản biện
+
+Việc PR có ref nhưng không thể đọc phù hợp với báo cáo tài khoản flagged, chưa chứng minh nguyên nhân hay quyết định nội bộ GitHub. Không suy push thất bại từ việc PR biến mất. Cả hai head hiện chỉ có Vercel/Vercel Preview Comments success, chưa thấy CI check hoặc contract-check trên đúng head; không gọi đây là full CI pass. Main yêu cầu check và một approval độc lập, không bypass hoặc tắt bảo vệ. Không đổi tác giả, không viết lại lịch sử, không tạo nhánh để né hạn chế hiển thị.
+
+### Quyết định của nhóm
+
+Liêm đã cho phép kiểm tra và merge hai phần của Châu. Chưa có merge thành công vì GitHub không cho đọc hai PR. Hướng xử lý tài khoản: Châu dùng chính tài khoản gửi GitHub Appeal and Reinstatement, kèm tên tài khoản, repo, hai PR và commit; không gửi khóa hoặc mật khẩu. Không tự gửi đơn thay Châu. Việc merge code không duyệt apply/seed/migration hoặc publish RuleSet lên Supabase.
+
+### Người kiểm tra
+
+AI đối chiếu remote refs, commit, merge-tree, PR API và các trạng thái check; thử merge thông thường cả #746 và #752 đều không resolve được. Chưa có người review/approve mới, chưa chạy lại full backend hoặc SQL thực trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- PR #746: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/746 ; head 90bed95e184d7876b9ccdcb3314a0715f1fe9601.
+- PR #752: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/752 ; head 026f62dd336012ac6e79c4baff55714984f6d6ab.
+- Official appeal: https://docs.github.com/en/site-policy/acceptable-use-policies/github-appeal-and-reinstatement ; form https://support.github.com/contact/reinstatement.
+- Chỉ nối mục log 007, giữ nguyên mục 001–006 và mọi byte lịch sử. Không sửa mã nguồn Châu, không merge, không push và không ghi database.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-008
+
+* Thời gian ghi: 2026-12-05T23:23:04.080+07:00
+* Thời gian thực hiện: Lượt review commit 225e441 theo cập nhật Châu do Liêm chuyển.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-006; LIEM-20261204-P4QA-U61-007; PRJ-P4-BD2-1; PR nhóm #746
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js/Vitest và tài liệu PostgreSQL 16 chính thức.
+
+### Mục đích
+
+Review phạm vi khóa bảng, Admin guard, test rollback/concurrency và điều kiện xét duyệt apply lên Supabase chung.
+
+### Prompt
+
+Tóm lược: Liêm chuyển báo cáo Châu đã pin actor, mock 25/25 và PostgreSQL local 6/6 qua Docker 16.16; chuyển ReadCommitted kết hợp advisory/table lock, đề nghị review và quyền apply. Link được chuyển là PR #748 và commit 225e441a5bda34bb34e90bd47b77bc25ab402a20.
+
+### Kết quả đề xuất
+
+Đọc commit mới và toàn bộ core/wrapper/test PostgreSQL. Guard pin cfda7380-b266-4122-8550-ed5d1b24acae trước DB và trong core; vẫn đọc lại role/isActive dưới User FOR UPDATE. Transaction ReadCommitted, advisory 704002 rồi LOCK TABLE RuleSet, Product, Sku IN SHARE ROW EXCLUSIVE MODE trước guard dữ liệu. Đọc lại dữ liệu sau lấy khóa khắc phục rủi ro snapshot đã nêu. Chạy lại chính xác core/rules/mock spec trong bản sao tạm không có DATABASE_URL/DIRECT_URL: 25/25 PASS. Không sửa code Châu.
+
+### Phản biện
+
+Khóa áp dụng toàn bộ ba bảng, chặn INSERT/UPDATE/DELETE trên cả SKU ngoài preview; có thể khiến checkout, giữ/trả tồn và quản trị catalog/RuleSet phải chờ. SELECT thường vẫn được phép; chỉ phù hợp script cập nhật một lần trong khoảng phối hợp tạm dừng ghi, không mang vào request thông thường. Prisma maxWait là chờ lấy transaction, không phải PostgreSQL lock_timeout; timeout transaction hiện 30 giây. Chưa phát hiện vấn đề mới buộc sửa code qua review này. Khi snapshot khác preview hoặc timeout/deadlock phải dừng, không nới guard hoặc thử ghi mù. Chưa có file evidence JSON/test log thực trong tin nhắn, Downloads hoặc đường dẫn Desktop dự kiến; 6/6 PG vẫn là Châu báo, chưa đối chiếu độc lập.
+
+### Quyết định của nhóm
+
+Phương án khóa được đánh giá phù hợp có điều kiện cho apply một lần có kiểm soát. Chưa có phê duyệt thực thi Supabase mới. Đề nghị gửi JSON/log PG01–PG06 đúng SHA cùng lệnh, môi trường/schema, thời gian; sau đối chiếu Liêm chốt khoảng tạm dừng ghi và quyền chạy. Phạm vi vẫn ba SKU đổi useType, hai Product thêm DATE, v1 21 rule và log đúng actor, giữ nguyên giá/stock/reserved/đóng gói. Không chạy full seed/migration từ review này.
+
+### Người kiểm tra
+
+AI chạy 25 mock đạt và review source. Châu cung cấp báo cáo Docker PostgreSQL 16.16/6 ca đạt; chưa nhận artifact để kiểm thực tế. Liêm chưa xác nhận quyền apply mới trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Git remote head prj/p4-bd2-1 và refs/pull/746/head cùng 225e441a5bda34bb34e90bd47b77bc25ab402a20. PR #748 thực tế là engine Hoàn fc0a0b1, không chứa commit này; cần sửa link bàn giao.
+- PG harness có inject lỗi sau 3 SKU, 2 Product và RuleSet/log; đọc kết nối mới đối chiếu; hai test cạnh tranh quan sát pg_blocking_pids, writer commit rồi apply bị từ chối; positive kiểm exact scope. Đây là review nội dung test, không chứng minh chúng đã chạy trên máy AI.
+- Check-runs của commit mới chỉ thấy Vercel Preview Comments success, chưa thấy CI check trên đúng head.
+- Output mock: C:/Users/MYPC/AppData/Local/Temp/dayora-p4-225e441-review-adr1oz/mock-test-output.txt. Không kết nối Supabase, không chạy PG harness hoặc wrapper --apply.
+- Tài liệu đối chiếu: https://www.postgresql.org/docs/16/explicit-locking.html và https://www.postgresql.org/docs/16/transaction-iso.html.
+- Chỉ nối mục log 008, giữ mọi byte cũ. Chưa commit/push log hoặc sửa nhánh Châu.
+
+
+---
+
+## P4 / LIEM-20261204-P4QA-U61-009
+
+* Thời gian ghi: 2026-12-05T23:25:27.036+07:00
+* Thời gian thực hiện: Lượt đối chiếu evidence JSON và log PostgreSQL do Liêm đính kèm.
+* Mã phiên nhật ký: LIEM-20261204-P4QA-U61
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261204-P4QA-U61-008; commit 225e441a5bda34bb34e90bd47b77bc25ab402a20; PRJ-P4-BD2-1
+
+### Công cụ
+
+Codex và Node.js assert/crypto đọc hai file evidence được cung cấp; không kết nối database.
+
+### Mục đích
+
+Đối chiếu bằng chứng PG01–PG06 với preview đã duyệt và test harness đã review, xác định đủ cơ sở đề xuất quyền apply có giới hạn hay chưa.
+
+### Prompt
+
+Liêm đính kèm dayora-p4-postgres-evidence.json và dayora-p4-postgres-test.log để tiếp tục review đang chờ file bằng chứng.
+
+### Kết quả đề xuất
+
+Đã chạy 20 kiểm tra tự động về cấu trúc sáu ca duy nhất, môi trường, hash preview, snapshot, actual writes trong transaction, kết quả rollback/concurrency/positive và sự khớp log. Tất cả đạt. PG01–PG03 có snapshot sau kết nối mới bằng trước; ghi bên trong đúng giai đoạn rồi rollback. PG04 và PG05 có waitingPid/blockingPid khác nhau cùng blockers, apply từ chối và snapshot sau đúng dữ liệu writer, không có thay đổi apply. PG06 đổi đúng useType ba SKU, scenarios hai Product, tạo v1 PUBLISHED 21 rule và một PUBLISH log cùng actor cfda7380-b266-4122-8550-ed5d1b24acae; mọi trường khác trong snapshot giữ nguyên.
+
+### Phản biện
+
+Đây là kiểm tra artifact Châu cung cấp, không phải AI chạy lại PostgreSQL/Docker. Metadata ghi PostgreSQL 16.16, ReadCommitted, local isolated, không Supabase và không full seed; hash preview khớp bản đã review. JSON/log không nhúng SHA commit hoặc lệnh chạy; liên hệ với 225e441 dựa trên bàn giao Châu do Liêm cung cấp và cấu trúc harness, không phải chứng thực độc lập binary được chạy. Cần giữ file gốc và ghi kèm SHA trong bàn giao. Chưa có kết quả Supabase hoặc nghiệm thu ba API sau publish.
+
+### Quyết định của nhóm
+
+Đề xuất Liêm duyệt Châu apply một lần đúng commit/phạm vi đã review, vào khoảng nhóm thống nhất tạm dừng checkout và các thao tác ghi SKU/Product/RuleSet. Đây là đề xuất phê duyệt để Liêm gửi, không tự nhận đã được phép hoặc đã thực thi. Không đổi giá, stock, reserved, đóng gói; không full seed/migration. Khi guard dữ liệu thay đổi, đã có v1/PUBLISHED, timeout/deadlock thì dừng báo lại, không nới guard. Sau commit transaction cần snapshot hậu kiểm, log và smoke test ba API để Thành/Ngọc tích hợp.
+
+### Người kiểm tra
+
+AI kiểm 20 điều kiện trên artifact, đều đạt; Châu là người báo và cung cấp lần chạy PG local. Liêm chốt quyền thực thi qua phản hồi gửi Châu. Chưa chạy Supabase trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Evidence: 117863 byte, SHA-256 2b984ecfe81fd181dbfbf801774e5ec110a75c22e4c4c0f7ee42e39a02f406de.
+- Test log: 640 byte, SHA-256 e2f1899298fd0835aebeb2a2f0abc4edd6fb660fe702787d568867ad72697f2c.
+- Preview SHA-256 a2bddf31ab907e6eace8a2fbd950735d01bbb8f48eabfb858d81f898dd45e16c khớp metadata evidence.
+- Evidence completedAt 2026-12-05T15:48:24.342Z, tương ứng 05/12/2026 22:48:24 UTC+07. Sáu ca và tổng kết PASS khớp test log.
+- Không chỉnh hai file đầu vào, không đọc env/khóa, không chạy apply hoặc kết nối Supabase. Chỉ nối log 009, giữ nguyên nội dung cũ; chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-001
+
+* Thời gian ghi: 2026-12-06T14:37:14.635+07:00
+* Thời gian thực hiện: Lượt đối chiếu ảnh kho Backend và tài liệu bàn giao ngày 06/12/2026.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: SETUP-ACCOUNTS-PM; PRJ-P3-DO-SEPAY; docs/RUNBOOK.md
+
+### Công cụ
+
+Codex đọc ảnh người dùng gửi, Git/rg đối chiếu tài liệu và tài liệu chia sẻ kho Proton chính thức. Chỉ kiểm kê trình duyệt bằng công cụ UI, không mở hoặc tự động thao tác kho mật khẩu.
+
+### Mục đích
+
+Phân biệt kho DAYORA - Backend với DAYORA - Kho chung; xác định phần chưa có bằng chứng về mục khóa webhook SePay và quyền Kiệt.
+
+### Prompt
+
+Tóm lược: Liêm chuyển báo cáo thành viên chỉ thấy Gemini trong kho Backend, Kiệt cần khóa webhook SePay Test mode; gửi ảnh giao diện để kiểm tra nơi lưu và quyền truy cập.
+
+### Kết quả đề xuất
+
+Ảnh thể hiện kho DAYORA - Backend có một mục Gemini, không có mục SePay trong kho đang chọn. RUNBOOK bản cục bộ ghi kho chung dành Kiệt/Ngọc, Backend là bản chia sẻ riêng Gemini cho Hoàn; thông tin quyền là lịch sử, không phải kiểm tra quyền hiện tại. RUNBOOK còn ghi SePay chưa khai webhook theo cập nhật 01/12, không có bằng chứng mới cho mục có tên Webhook key. Đề nghị Liêm tự mở All items ở tài khoản chủ kho, tìm SePay và kiểm tên kho, rồi Manage access của đúng kho để đối chiếu tài khoản Kiệt và trạng thái đã tham gia. Nếu không tìm thấy mục, cần kiểm tra Test mode trực tiếp trước kết luận phải tạo khóa.
+
+### Phản biện
+
+Không suy không có khóa trên toàn tài khoản từ ảnh chỉ một kho; không suy Kiệt mất quyền từ ảnh chưa xác định danh tính đăng nhập. Công cụ điều khiển Windows có giới hạn không tự động thao tác website quản lý mật khẩu nên dừng kiểm kê, hướng dẫn Liêm làm phần kho. Ảnh có giá trị Gemini hiển thị, không sao chép hoặc ghi giá trị vào log/repo; thông báo tránh chuyển tiếp và cần thay khóa đã lộ, không tự thu hồi khóa gây gián đoạn.
+
+### Quyết định của nhóm
+
+Chưa thay quyền, chưa gửi lời mời, chưa tạo/đổi khóa hoặc cập nhật cấu hình SePay. Chưa xác nhận webhook Test mode hoặc quyền Kiệt hiện hành. Chỉ hướng dẫn kiểm tra tên mục/tên kho/trạng thái thành viên, không yêu cầu gửi bí mật hoặc ảnh có khóa.
+
+### Người kiểm tra
+
+AI đối chiếu ảnh và RUNBOOK/log lịch sử. Liêm cần xác minh trực tiếp kho; Kiệt kiểm cấu hình Test mode. Không có quan sát live bên trong Proton Pass trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- RUNBOOK mục tài khoản và SePay Test mode, dòng 118–124 và phần chuẩn bị 29/11 ghi nhận kế hoạch kho và trạng thái lịch sử.
+- Log lịch sử ghi bản sao Gemini trong Backend một mục; không thấy ghi nhận mục DAYORA – SePay Test mode – Webhook key trong tìm kiếm đích danh.
+- https://proton.me/support/pass-browser-share hướng dẫn Manage access và trạng thái chấp nhận lời mời; không dùng hướng dẫn làm bằng chứng đã cấp quyền.
+- Chỉ nối log cá nhân, giữ nguyên toàn bộ byte cũ. Không sửa RUNBOOK vì chưa có sự kiện mới xác minh; chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-002
+
+* Thời gian ghi: 2026-12-06T15:04:16.187+07:00
+* Thời gian thực hiện: Lượt tiếp nhận URL API QA và hướng dẫn cấu hình webhook Test mode.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-001; PRJ-P3-DO-SEPAY; SETUP-ACCOUNTS-PM
+
+### Công cụ
+
+Codex, ảnh giao diện người dùng cung cấp và tài liệu SePay chính thức; không thao tác kho mật khẩu.
+
+### Mục đích
+
+Hướng dẫn Liêm tạo webhook trong Test mode với URL QA Kiệt vừa bàn giao, phân biệt khai webhook, bàn giao khóa và kiểm thử kết nối.
+
+### Prompt
+
+Liêm chuyển phản hồi Kiệt: backend QA Live SHA 0c6eb5b, dùng Supabase DAYORA-QA riêng; URL https://dayora-api-qa.onrender.com/api/payments/sepay/webhook. Kiệt yêu cầu chọn API Key và bàn giao qua Proton Pass, rồi Kiệt cấu hình API QA và phối hợp Hoàn/Ngọc Gửi thử, báo mã HTTP thực tế.
+
+### Kết quả đề xuất
+
+Ảnh trước đó đã xác nhận Test mode, Webhooks 0 và biểu mẫu bước Cơ bản có tên, gửi URL, loại giao dịch và JSON. Hướng dẫn dùng tên DAYORA - QA - SePay Test, URL QA đã cung cấp, Tiền vào, JSON; tiếp tục chọn tài khoản giả lập đúng của nhóm và phương thức API Key. Bí mật chỉ lưu trong kho có quyền Kiệt đã được kiểm tra, không gửi vào chat/repo.
+
+### Phản biện
+
+Thông tin Live/SHA/DB QA do Kiệt báo qua Liêm, AI chưa kiểm deployment hoặc database. Không coi có URL là webhook đã tạo hoặc xử lý đạt; chưa có khóa đã lưu, quyền kho hiện tại hoặc kết quả Gửi thử. Tài liệu SePay xác nhận API Key sử dụng Authorization: Apikey; phản hồi hợp lệ cần đối chiếu HTTP và body theo tài liệu, không coi health là bằng chứng webhook. Không chạy POST hoặc mô phỏng giao dịch trong lượt hướng dẫn.
+
+### Quyết định của nhóm
+
+URL QA đã được Kiệt xác nhận qua Liêm để dùng trong Test mode. Việc tạo webhook/khóa do Liêm thực hiện trực tiếp; Kiệt cấu hình đúng khóa trên API QA rồi phối hợp kiểm thử. Chưa ghi nhận cấu hình đã lưu hoặc nghiệm thu thanh toán. Không tạo webhook Live hoặc dùng tài khoản ngân hàng thật.
+
+### Người kiểm tra
+
+AI đối chiếu các trường nhìn thấy và tài liệu chính thức. Kiệt cung cấp URL/mốc deploy; Liêm chưa phản hồi đã hoàn tất cấu hình mới. Hoàn/Ngọc chưa có kết quả thử mới trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- https://docs.sepay.vn/tich-hop-webhooks.html: URL nhận, ngân hàng, phương thức API Key, JSON và Gửi thử đã đối chiếu.
+- URL QA bàn giao: https://dayora-api-qa.onrender.com/api/payments/sepay/webhook ; SHA rút gọn 0c6eb5b theo báo cáo Kiệt, không tự mở rộng SHA.
+- Không nhập, tạo, sao chép hoặc lưu giá trị khóa bằng công cụ. Chỉ nối log 002 và giữ nội dung cũ nguyên byte, chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-003
+
+* Thời gian ghi: 2026-12-06T15:07:40.129+07:00
+* Thời gian thực hiện: Lượt hướng dẫn bộ lọc tài khoản webhook Test mode qua ảnh Liêm cung cấp.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-002; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh và tài liệu SePay chính thức, không thao tác trực tiếp tài khoản.
+
+### Mục đích
+
+Xác định lý do tài khoản giả lập bị khóa lựa chọn khi tạo webhook và hướng kiểm tra VA trước lưu cấu hình.
+
+### Prompt
+
+Liêm gửi ảnh bước Tài khoản: đã chọn Tùy chọn, bật Dùng để xác thực thanh toán; tài khoản Vietcombank giả lập bị mờ, tooltip yêu cầu tạo VA vì ngân hàng chỉ hỗ trợ VA; cột Đã chọn bằng 0.
+
+### Kết quả đề xuất
+
+Ảnh xác nhận tài khoản đang bị đánh dấu chỉ hỗ trợ VA nhưng chưa có VA nên chưa chọn được. Tài liệu Test mode giải thích tài khoản kết nối API ở ngân hàng chỉ nhận qua VA sẽ khóa ô tài khoản chính. Đề nghị mở chi tiết tài khoản ngân hàng trong Test mode để kiểm tab VA và lựa chọn thực tế; chưa yêu cầu tạo VA hoặc đổi ngân hàng khi chưa xem cấu hình.
+
+### Phản biện
+
+Không suy cần liên kết ngân hàng thật hoặc đã cấu hình backend sai. Tài liệu VA Test mode hiện không liệt kê Vietcombank trong bảng hỗ trợ nên chưa khẳng định tài khoản này tạo được VA từ UI; cần xem chi tiết, rồi phối hợp Kiệt nếu phải đổi tài khoản giả lập/đồng bộ backend. Hướng dẫn bật mục xác thực thanh toán đã đối chiếu đúng tài liệu Test mode, không chỉ ví dụ HostBill: bật mục này hiện hai bộ lọc mã. Bộ lọc chỉ gửi khi có mã đang tắt trong ảnh; chưa chọn tiền tố hoặc sửa mã đơn.
+
+### Quyết định của nhóm
+
+Chưa lưu webhook, chưa tạo khóa hoặc tài khoản/VA mới, không đổi ngân hàng hoặc biến môi trường API QA. Bước tiếp theo chỉ xem cấu hình tài khoản giả lập. Quyền điều khiển kho mật khẩu vẫn do Liêm thao tác trực tiếp.
+
+### Người kiểm tra
+
+AI đối chiếu thông báo UI và tài liệu chính thức; chưa quan sát tab VA, chưa xác nhận Kiệt đã cấu hình tài khoản nhận hoặc kết quả Gửi thử.
+
+### Kiểm tra và minh chứng
+
+- https://developer.sepay.vn/vi/tien-ich-khac/test-mode/tao-webhook: bước 2 nêu tài khoản chính/VA và hai bộ lọc mã.
+- https://developer.sepay.vn/vi/tien-ich-khac/test-mode/tao-va: phạm vi VA và ngân hàng hỗ trợ; không lấy ví dụ CLI làm bằng chứng đã tạo VA.
+- Chỉ nối log 003, giữ byte cũ; không gửi HTTP POST, tạo giao dịch hoặc thao tác kho/SePay; chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-004
+
+* Thời gian ghi: 2026-12-06T15:10:45.996+07:00
+* Thời gian thực hiện: Lượt Liêm tự tạo VA SePay Test mode và gửi ảnh xác nhận.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-003; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh do Liêm gửi; không điều khiển trang SePay hoặc kho mật khẩu.
+
+### Mục đích
+
+Xác nhận VA thử nghiệm đã có để tiếp tục cấu hình webhook QA đúng phạm vi tài khoản.
+
+### Prompt
+
+Liêm gửi ảnh biểu mẫu Thêm VA có terminal tự tạo, tên terminal và nhãn; tiếp theo gửi ảnh có toast tạo tài khoản ảo thành công cùng một dòng VA mang nhãn DAYORA - QA - SePay Test, trạng thái Hoạt động.
+
+### Kết quả đề xuất
+
+Đã hướng dẫn Liêm nhập terminal DAYORA QA và nhãn DAYORA - QA - SePay Test. Ảnh mới xác nhận tạo thành công VA dưới tài khoản Vietcombank giả lập của DAYORA, Test mode đang bật. Đề nghị quay lại Tích hợp Webhook và chọn chính VA này trong mục tài khoản, dùng URL API QA Kiệt bàn giao, API Key theo backend đã chốt.
+
+### Phản biện
+
+Bộ đếm VA trên ảnh còn 0 trong khi dòng VA mới và toast thành công đã xuất hiện; không dùng bộ đếm chưa cập nhật làm lý do tạo thêm hoặc xóa VA. Tạo VA không chứng minh webhook đã tạo, có khóa hoặc API QA đã nhận thông báo. Chưa có kết quả Gửi thử. Backend/QR cần Kiệt và Hoàn đối chiếu tài khoản gốc cùng VA/subAccount của luồng thử; không tự đổi biến môi trường từ số VA.
+
+### Quyết định của nhóm
+
+Chỉ ghi nhận thao tác Liêm đã thực hiện trong Test mode, không có ngân hàng thật hoặc giao dịch thật. Tiếp tục webhook cho VA có nhãn đã tạo; giữ nguyên tài khoản gốc, không mở rộng lựa chọn sang toàn bộ tài khoản. Khóa chỉ bàn giao qua Proton Pass, chưa ghi nhận tạo hoặc chia sẻ trong lượt này.
+
+### Người kiểm tra
+
+AI đối chiếu ảnh toast và trạng thái VA; Liêm thực hiện trên UI. Kiệt/Hoàn/Ngọc chưa có kết quả thử nhận webhook mới được gửi trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Ảnh sau tạo hiển thị Test mode, nhãn DAYORA - QA - SePay Test và Hoạt động.
+- Chưa lưu webhook, chưa chạy POST, chưa truy cập/ghi Supabase hoặc cấu hình API QA bằng công cụ.
+- Chỉ nối log 004, giữ byte cũ, không ghi bí mật; chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-005
+
+* Thời gian ghi: 2026-12-06T15:14:35.310+07:00
+* Thời gian thực hiện: Lượt hướng dẫn trường API Key của webhook QA.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-004; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh và tài liệu SePay/Proton chính thức; không điều khiển kho mật khẩu, không tạo hoặc nhận giá trị bí mật.
+
+### Mục đích
+
+Giải thích API Key webhook là khóa dùng chung với backend QA, hướng dẫn Liêm tự tạo ngẫu nhiên và lưu đúng nơi Kiệt có quyền trước bàn giao.
+
+### Prompt
+
+Liêm đã chọn API Key và gửi ảnh trường API Key rỗng, hỏi cần nhập gì.
+
+### Kết quả đề xuất
+
+Hướng dẫn dùng bộ tạo mật khẩu Proton để tạo chuỗi ngẫu nhiên 32 ký tự cho webhook, lưu mục DAYORA – SePay Test mode – Webhook key trong kho chung đã dành Kiệt, đặt giá trị ở trường password được che. Nhập cùng giá trị vào trường API Key SePay; trường này chỉ nhận chuỗi khóa, không nhập cả header Authorization/Apikey. Kiệt cấu hình cùng giá trị trên API QA qua kho có quyền đã xác minh, sau đó mới phối hợp Gửi thử.
+
+### Phản biện
+
+32 ký tự là đề xuất độ dài cho khóa mới, không tự nhận là yêu cầu SePay. Không dùng lại khóa Gemini/OAuth, không tạo chuỗi bí mật bằng nội dung chat hoặc yêu cầu gửi ảnh khóa. Chưa xác nhận Liêm đã tạo/lưu/chia sẻ khóa hoặc webhook; quyền Kiệt hiện tại vẫn cần kiểm tra trong Manage access của đúng kho. Không tự cấp quyền hoặc đổi thông tin xác thực qua công cụ.
+
+### Quyết định của nhóm
+
+Tiếp tục phương thức API Key đã chốt với Kiệt, đúng endpoint API QA và Test mode. Khóa do Liêm tự thao tác lưu và nhập, không đặt trong repo/comment. Chưa ghi nhận API QA đã cấu hình hoặc kết quả thử.
+
+### Người kiểm tra
+
+AI đối chiếu hình trường rỗng và tài liệu; Liêm chưa xác nhận đã tạo khóa hoặc hoàn tất biểu mẫu.
+
+### Kiểm tra và minh chứng
+
+- https://developer.sepay.vn/vi/tien-ich-khac/test-mode/tao-webhook: API Key và header Authorization: Apikey.
+- https://proton.me/support/pass-browser-extension và https://proton.me/pass/password-generator: bộ tạo khóa/mật khẩu và tùy chỉnh ngẫu nhiên.
+- Chỉ nối log 005, giữ byte cũ; không đọc/ghi khóa, chạy POST hoặc thay đổi chia sẻ, chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-006
+
+* Thời gian ghi: 2026-12-06T15:21:10.080+07:00
+* Thời gian thực hiện: Lượt Liêm gửi ảnh webhook Test mode sau tạo.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-005; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh Liêm cung cấp; không thao tác SePay hoặc kho mật khẩu.
+
+### Mục đích
+
+Ghi nhận webhook QA đã được tạo và chuẩn bị bàn giao Kiệt nhận khóa/cấu hình backend, không đánh đồng tạo webhook với nghiệm thu thanh toán.
+
+### Prompt
+
+Liêm phản hồi đã làm và gửi ảnh danh sách webhook SePay Test mode có DAYORA - QA - SePay Test.
+
+### Kết quả đề xuất
+
+Ảnh hiển thị Tất cả 1, Kích hoạt 1; dòng webhook tên DAYORA - QA - SePay Test có đèn xanh, host dayora-api-qa.onrender.com, API Key, Vietcombank tài khoản giả lập đuôi 0001, Có tiền vào và Xác thực thanh toán. Trạng thái Chưa gửi. Hướng dẫn bàn giao tên mục/kho Proton và URL đầy đủ đã thống nhất cho Kiệt, Kiệt xác nhận mở được khóa rồi cấu hình API QA trước phối hợp Hoàn/Ngọc Gửi thử.
+
+### Phản biện
+
+Danh sách chỉ hiện hostname, không xác minh lại đường dẫn đầy đủ hoặc giá trị key đã lưu; không đọc khóa từ ảnh hoặc công cụ. Phản hồi ngắn và ảnh webhook không phải quan sát độc lập Save của Proton hoặc quyền Kiệt. Nhắc Kiệt kiểm cùng khóa, tài khoản gốc và VA đã tạo, đồng bộ QR/payload thử; không tự thay accountNumber thành số VA. Chưa có HTTP/body/transaction log hoặc kết quả cập nhật đơn.
+
+### Quyết định của nhóm
+
+Webhook Test mode đã được Liêm tạo theo ảnh; chưa có thao tác thử hoặc nghiệm thu mới. Kiệt nhận khóa qua kho chung đã chốt và tự kiểm quyền xem, cấu hình API QA rồi phối hợp Hoàn/Ngọc kiểm thử. Không gửi giá trị khóa qua chat/issue/repo, không tự gửi tin nhắn hoặc chạy POST bằng công cụ.
+
+### Người kiểm tra
+
+AI đối chiếu ảnh danh sách. Liêm thực hiện tạo webhook; Kiệt chưa xác nhận nhận mục SePay hoặc cấu hình API QA trong lượt này. Hoàn/Ngọc chưa báo kết quả thử mới.
+
+### Kiểm tra và minh chứng
+
+- Ảnh danh sách xác nhận một webhook API Key kích hoạt, trạng thái Chưa gửi, Test mode bật.
+- URL bàn giao đã chốt trước đó: https://dayora-api-qa.onrender.com/api/payments/sepay/webhook.
+- Mục kho dự kiến: DAYORA – SePay Test mode – Webhook key trong DAYORA - Kho chung; không tự xác nhận quyền hiện tại hoặc lưu giá trị bí mật.
+- Chỉ nối log 006, giữ nguyên byte cũ; chưa commit/push, không gọi webhook hoặc cấu hình Render/Supabase.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-007
+
+* Thời gian ghi: 2026-12-06T20:01:20.052+07:00
+* Thời gian thực hiện: Lượt kiểm tra timeout Gửi thử webhook QA theo ảnh Liêm gửi.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-006; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh, Node.js fetch chỉ GET health và tài liệu Render chính thức. Không gửi POST webhook, không đọc hoặc thay khóa.
+
+### Mục đích
+
+Phân biệt hết thời gian chờ với sai khóa, kiểm tra API QA có phản hồi và hướng dẫn lần thử tiếp theo có bằng chứng.
+
+### Prompt
+
+Liêm gửi ảnh SePay báo Gửi thử thất bại: HTTP 0, Operation timed out after 15002 milliseconds with 0 bytes received.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy phía gửi hết khoảng 15 giây mà không nhận byte phản hồi; HTTP 0 không phải HTTP status thực do API trả về. GET https://dayora-api-qa.onrender.com/api/health lần đầu HTTP 200 sau 13466 ms tại 2026-12-06T13:00:17.380Z; body status ok, service dayora-api. Lần hai HTTP 200 sau 282 ms tại 2026-12-06T13:00:40.439Z, cùng body. Đề nghị Liêm Gửi thử lại một lần trong lúc API đang phản hồi, giữ nguyên khóa, lấy HTTP/body/thời gian để Kiệt đối chiếu Render logs.
+
+### Phản biện
+
+Hai GET health chưa xác minh webhook, DB, tiền hoặc cập nhật trạng thái đơn. Tài liệu Render Free nêu spin down sau 15 phút không traffic và spin up có thể khoảng một phút; kết quả chậm rồi nhanh phù hợp giả thuyết khởi động lại nhưng chưa có log dashboard để kết luận nguyên nhân. Không suy khóa sai từ HTTP 0. Một lần timeout cũng có thể đã đi vào xử lý phía server; không tạo/sửa đơn hoặc khóa để thử mù, chỉ kiểm thử Test mode đã được nhóm yêu cầu và cần log phía Kiệt.
+
+### Quyết định của nhóm
+
+Chưa có kết quả Gửi thử thành công. Không đổi key, auth hoặc URL; hướng dẫn Liêm thử lại một lần sau health đã phản hồi. Nếu vẫn timeout, Kiệt/Hoàn cần kiểm log request, DB/transaction và lỗi theo thời gian, không xem health 200 là nghiệm thu thanh toán.
+
+### Người kiểm tra
+
+AI đo hai GET health và đối chiếu ảnh/tài liệu. Liêm thực hiện Gửi thử; Kiệt chưa cung cấp log của lần timeout trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Ảnh: HTTP 0, timeout 15002 ms, 0 bytes received; không chứa API key.
+- Health lần đầu 13.466 giây, lần hai 0.282 giây, đều HTTP 200; kiểm tra độc lập chỉ là endpoint health.
+- https://render.com/docs/free mục Spinning down on idle.
+- Chỉ nối log 007 và giữ nội dung cũ nguyên byte, git diff --check kiểm sau nối; chưa commit/push hoặc thao tác SePay/Proton/Render UI.
+
+
+---
+
+## P3 / LIEM-20261206-ACCOUNTS-M4R-008
+
+* Thời gian ghi: 2026-12-06T20:02:34.878+07:00
+* Thời gian thực hiện: Lượt Liêm gửi ảnh kết quả Gửi thử lại webhook QA.
+* Mã phiên nhật ký: LIEM-20261206-ACCOUNTS-M4R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-007; PRJ-P3-DO-SEPAY
+
+### Công cụ
+
+Codex đọc ảnh Liêm cung cấp; không gửi request hoặc thao tác hệ thống ngoài trong lượt này.
+
+### Mục đích
+
+Ghi nhận kết quả Gửi thử sau timeout và hướng dẫn bàn giao evidence cho Kiệt/Hoàn/Ngọc.
+
+### Prompt
+
+Liêm gửi ảnh toast màu xanh sau lần thử lại: Gửi thử thành công! HTTP 200 (429ms).
+
+### Kết quả đề xuất
+
+Ảnh xác nhận SePay báo lần Gửi thử thành công, HTTP 200 và thời gian 429 ms. Đề nghị lấy chi tiết lần gửi trong Lịch sử gửi, bổ sung response body và thời gian để Kiệt đối chiếu log Render. Chuẩn bị nội dung bàn giao kết quả này và nhờ Kiệt phối hợp Hoàn/Ngọc chạy giao dịch mô phỏng trên đơn QA theo kế hoạch.
+
+### Phản biện
+
+Ảnh không chứa response body, payload, mã đơn hoặc thời điểm gửi chính xác; không tự điền success true hoặc trạng thái PAID/CONFIRMED. Không kết luận đã đủ các ca sai key, sai tiền, chống trùng hoặc toàn bộ thanh toán. Lần thử lại thành công phù hợp API đã phản hồi nhanh hơn sau health, nhưng chưa chứng minh cold start là nguyên nhân duy nhất của timeout trước. Không suy quyền Proton hoặc biến môi trường cụ thể từ HTTP 200.
+
+### Quyết định của nhóm
+
+Ghi nhận Gửi thử HTTP 200 thành công theo UI SePay. Phần tiếp theo là đối chiếu response/log và mô phỏng giao dịch với đơn QA do Kiệt, Hoàn, Ngọc phối hợp; chưa tự đóng task hoặc ghi nghiệm thu end-to-end. Không cần thay key/URL vì kết quả thử lại đã có phản hồi thành công.
+
+### Người kiểm tra
+
+AI đối chiếu ảnh toast; Liêm thao tác Gửi thử. Kiệt chưa gửi log backend của lần này, Hoàn/Ngọc chưa có kết quả giao dịch mô phỏng mới trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Ảnh mới: Gửi thử thành công, HTTP 200, 429 ms.
+- Liên hệ lịch sử mục 007: lần trước HTTP 0/timeout 15002 ms; hai GET health trước đó đã được kiểm riêng, không gộp thành test thanh toán.
+- Chưa nhận response body hoặc mã giao dịch/đơn; không gọi API QA, đọc khóa hoặc ghi database bằng công cụ.
+- Chỉ nối log 008, giữ nguyên mọi byte cũ; git diff --check kiểm sau nối, chưa commit/push.
+
+
+---
+
+## Ban giao / LIEM-20261206-HANDOFF-R7K-001
+
+* Thời gian ghi: 2026-12-06T20:18:04.128+07:00
+* Thời gian thực hiện: Lượt chuẩn bị gói bàn giao DAYORA giữa hai tài khoản chat.
+* Mã phiên nhật ký: LIEM-20261206-HANDOFF-R7K
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261206-ACCOUNTS-M4R-008; PRJ-P3-PM-1; PRJ-P4-BD2-1
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js và tài liệu OpenAI chính thức. Chỉ tạo bản sao bàn giao trên Desktop, không đăng nhập hoặc thay tài khoản.
+
+### Mục đích
+
+Giữ ngữ cảnh công việc, trạng thái Git, thay đổi chưa commit và bằng chứng cần dùng khi Liêm mở chat ở tài khoản khác.
+
+### Prompt
+
+Tóm lược: Liêm muốn chuyển toàn bộ ngữ cảnh, nội dung và thư mục làm việc sang tài khoản chat mới vì gói hiện tại sắp hết.
+
+### Kết quả đề xuất
+
+Đã kiểm hai repo cục bộ, fetch refs nhưng không pull hoặc merge, đối chiếu PR hiện hành, soạn hướng dẫn/prompt và ngữ cảnh P1–P4 cùng handoff SePay QA. Đang tạo gói ngữ cảnh nhỏ, backup log/patch chưa commit, evidence gốc và snapshot tệp tracked của repo đang làm; kết quả kiểm ZIP và manifest sẽ nằm trong CHECKS.json của gói bàn giao. Gói là tổng hợp ngữ cảnh công việc, không phải xuất nguyên văn toàn bộ chat.
+
+### Phản biện
+
+Tài khoản chat không tự chuyển history/memory/subscription/connectors; cần dùng export chính thức nếu muốn bản gốc hội thoại. Giữ nguyên folder trên máy và quyền GitHub riêng; không đóng gói auth.json/cookie/mật khẩu, .env thật, .git hoặc node_modules. Không viết lại Git history hoặc đổi nhánh đang có log chưa commit. Repo gốc dayora-ptud vẫn có thay đổi riêng phải giữ. Không sao chép ảnh chứa khóa; Gemini từng hiển thị trong ảnh, chưa có xác nhận thay khóa.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu chuẩn bị tiếp tục công việc ở tài khoản mới. Không tự chuyển subscription, upload gói sang tài khoản khác, cấp quyền mới hoặc chạy apply database. Chỉ sao lưu và hướng dẫn mở lại công việc; không commit/push trong lượt này.
+
+### Người kiểm tra
+
+AI kiểm trạng thái repo và các mẫu khóa rõ ràng trong tệp văn bản tracked: không phát hiện mẫu chỉ dấu đã rà. Đây không phải bảo đảm mọi dữ liệu nhị phân không có thông tin riêng. Liêm tự chọn tài khoản đích, mở folder và upload gói cần thiết.
+
+### Kiểm tra và minh chứng
+
+- Folder đầu ra: C:/Users/MYPC/Desktop/DAYORA-BAN-GIAO-2026-12-06.
+- Working head 2fb66917263ae71fe2ddcf7d68fb0b32e12d4f1c, nhánh prj/p3-pm-1; trước lượt bàn giao chỉ docs/ai-logs/liem.md có thay đổi.
+- origin/main tại lần fetch: 50a5c58688c7616ed5f26e34fb3e1122c2e14220; BD2-1 225e441, BD2-2 d3f62d0. Hai commit 225e441 và engine fc0a0b1 chưa là ancestor của main tại mốc này.
+- PR 744/745 đang mở Draft; PR 746/752 vẫn HTTP 404; PR 750, 754, 755–759 đã merge theo API. Không merge thêm.
+- https://help.openai.com/en/articles/9106926-transfer-exported-conversations-between-chatgpt-accounts và https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data dùng để đối chiếu cách export/upload làm tham chiếu.
+- Chỉ nối mục log này và giữ byte cũ; archive sẽ được kiểm hash/entry theo manifest trước bàn giao. Không ghi database, không đổi khóa, chưa commit/push.
+
+
+---
+
+## P3 / LIEM-20261207-P3TEST-C8N-001
+
+* Thời gian ghi: 2026-12-07T02:08:44.078+07:00
+* Thời gian thực hiện: Lượt đối chiếu tiêu chí cập nhật bước PRJ-P3-PM-1.3 ngày 07/12/2026.
+* Mã phiên nhật ký: LIEM-20261207-P3TEST-C8N
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P3-PM-1.3; LIEM-20261206-ACCOUNTS-M4R-008; PR nhóm 744
+
+### Công cụ
+
+Codex đọc tài liệu task người dùng đính kèm, Git/GitHub CLI đối chiếu remote và báo cáo; không chạy test/payment trong lượt kiểm trạng thái.
+
+### Mục đích
+
+Xác định bước ghi kết quả kiểm thử đã đủ điều kiện đóng chưa, phân biệt yêu cầu test suite với ảnh Gửi thử SePay.
+
+### Prompt
+
+Liêm gửi tiêu chí task cập nhật 04/12/2026 và hỏi PRJ-P3-PM-1.3 hiện có thể Done hay chưa.
+
+### Kết quả đề xuất
+
+Task yêu cầu chạy npm test -w api -- sepay payments, ghi tên ca đúng output Vitest, input/expected/actual/file test và bằng chứng suite pass gồm thành công, sai khóa, sai tiền, webhook lặp cùng các nhóm đã liệt kê. Sau fetch, origin/prj/p3-pm-1 vẫn head 2fb66917263ae71fe2ddcf7d68fb0b32e12d4f1c; báo cáo trên remote vẫn baseline VNPay 13/13 và các ca SePay Chưa chạy, kết luận chưa đạt. PR744 vẫn Open Draft. Main mới 00865f64ab9e9bd55c78f8d055e550ec978c55c6 đã có bảy file payments*.spec/sepay*.spec gồm webhook/http/QR/unmatched; đủ để bắt đầu chạy/đối chiếu kết quả đúng phiên bản thay vì chờ chưa có code.
+
+### Phản biện
+
+Ảnh Gửi thử HTTP200/429ms là bằng chứng kết nối webhook, không thay cho bốn nhóm kết quả test suite. Tiêu chí Xong khi trong task mới không yêu cầu toàn bộ giao dịch Render QA end-to-end mới được đóng; không tự thêm phụ thuộc phải chờ cả phase hoặc QA E2E. Có file test không chứng minh đã pass hoặc báo cáo đã đủ. Lượt này chưa chạy suite, chưa tạo tên ca hoặc kết quả mới. Thao tác đọc Git ban đầu bị giới hạn môi trường trả not work tree, đã đối chiếu lại thành công bằng quyền đọc repo phù hợp; không coi đó là repo hỏng.
+
+### Quyết định của nhóm
+
+Chưa đủ đóng PRJ-P3-PM-1.3 ở bản đã push hiện tại. Việc cần làm: chạy suite SePay trên SHA nguồn rõ ràng trong môi trường an toàn, lấy output thật/tên ca, cập nhật báo cáo với mức mock/HTTP/DB/Test mode, commit và push đúng phạm vi. Không đòi chờ E2E để hoàn tất phần test report tối thiểu, nhưng ghi các giới hạn còn chờ trung thực. Không tự đóng issue hoặc cập nhật báo cáo thành Pass trong lượt này.
+
+### Người kiểm tra
+
+AI đối chiếu task đính kèm và remote report/test paths; Liêm cung cấp yêu cầu. Chưa có output suite mới từ Hoàn/Ngọc hoặc lần chạy AI trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- origin/main 00865f64ab9e9bd55c78f8d055e550ec978c55c6; PM remote 2fb66917263ae71fe2ddcf7d68fb0b32e12d4f1c.
+- Main có payments-contract.spec.ts, payments.spec.ts, sepay-qr-http.spec.ts, sepay-qr.spec.ts, sepay-unmatched.spec.ts, sepay-webhook-http.spec.ts, sepay-webhook.spec.ts.
+- Working branch vẫn prj/p3-pm-1, chỉ log Liêm dirty; chỉ fetch refs, không pull/merge/checkout hoặc chạy DB.
+- Chỉ nối log này, giữ byte cũ, chưa commit/push. Bộ bàn giao ngày 06/12 là snapshot lịch sử, không tự ghi đè hoặc tuyên bố đã chứa mục ngày 07/12.
