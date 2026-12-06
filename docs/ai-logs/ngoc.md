@@ -1528,3 +1528,48 @@ Ngọc chỉnh tài liệu, gửi lại bản đã chỉnh và kiểm tra diff t
 - `git diff --check HEAD` đã chạy và không báo lỗi khoảng trắng.
 - Tại lần kiểm tra trước khi bổ sung nhật ký, `git diff --stat HEAD` ghi nhận chỉ `docs/testing/TEST-CASES.md` thay đổi.
 - Chưa chạy kiểm thử chức năng Kit Builder. Cột Actual và Ngày vẫn để trống, trạng thái các ca là **Chưa chạy**.
+
+---
+
+## P5 / ngoc-20261206-4e8b-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-06 đến 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261206-4e8b`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.1` — #294](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/294)
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại ca kiểm thử phân quyền.
+
+### Mục đích
+
+Hoàn thiện năm ca phân quyền trong `docs/testing/TEST-CASES.md` theo AC07, NFR04 và cách trình bày của các phase trước.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.1` và nhờ ChatGPT đối chiếu phạm vi, cách đặt mã và Expected của từng ca. Sau khi lưu bảng ca, Ngọc gửi ảnh diff để rà lại trước khi commit.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất bảng Markdown gồm năm ca về quyền xem đơn, hủy đơn, cập nhật giỏ, truy cập API quản trị và truy cập API khi chưa đăng nhập. Với ca giỏ hàng, ChatGPT góp ý đưa quy tắc xác định danh tính từ phiên đăng nhập lên ghi chú chung để Expected tập trung vào kết quả quan sát được khi chạy ca.
+
+### Phản biện
+
+Ngọc đối chiếu với bảng tổng hợp cũ và hỏi vì sao một số mã có hậu tố `b` hoặc `c`. Bản đã lưu giữ mã `SEC-01b` theo hướng dẫn và dùng `SEC-01c`, `SEC-02b` cho hai ca chưa có mã riêng. Expected của ca giỏ hàng được chỉnh để ghi rõ API trả HTTP `400 Bad Request` và nội dung, số lượng của cả hai giỏ giữ nguyên.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.1`. Bảng Phase 5 bổ sung năm ca phân quyền theo phạm vi của sub-issue.
+
+### Người kiểm tra
+
+Ngọc đối chiếu cách đặt mã với bảng cũ và gửi ảnh diff của bản đã lưu. ChatGPT rà lại phạm vi, mã ca và Expected trong ảnh, xác nhận bảng có đủ năm ca. Cột Actual và Ngày để trống, trạng thái từng ca là **Chưa chạy**.
+
+### Kiểm tra và minh chứng
+
+- Ảnh diff nhật ký được chụp lúc `2026-12-07T00:26:34+07:00`.
+- `git diff --check HEAD` không báo lỗi khoảng trắng cho `docs/testing/TEST-CASES.md` và `docs/ai-logs/ngoc.md` trước khi tạo commit cục bộ.
+- Chưa chạy kiểm thử chức năng.
