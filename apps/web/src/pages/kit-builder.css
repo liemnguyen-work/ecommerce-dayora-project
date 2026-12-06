@@ -16,3 +16,10 @@
 .kit-line-option { display: block; width: 100%; margin-top: 8px; border-radius: 12px; text-align: left; }
 .kit-line-choice:focus-visible, .kit-line-remove:focus-visible, .kit-line-option:focus-visible, .kit-demo-quantity button:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
 .kit-result-image[hidden] { display: none; }
+
+/* Làm rõ nhóm số lượng khi điều khiển bên trong nhận focus bàn phím. */
+.kit-counter:focus-within,
+.kit-demo-quantity:focus-within {
+  outline: 3px solid #a93a30;
+  outline-offset: 3px;
+}

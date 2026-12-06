@@ -6148,3 +6148,38 @@ Codex chạy lint, build và đối chiếu số tỉnh. Chờ Thành test.
 
 ### Kiểm tra và minh chứng
 34 tỉnh có dữ liệu, tổng 3321 đơn vị; lint và build pass, build cảnh báo bundle. Chưa test tạo đơn trên trình duyệt.
+
+---
+
+## P5 / thanh-20261206-accessibility-09
+
+* Thời gian ghi: 2026-12-06T20:33:19+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.4.
+
+### Công cụ
+Codex, ripgrep, ESLint và Vite.
+
+### Mục đích
+Kiểm tra focus và bố cục trang khách.
+
+### Prompt
+Thành cung cấp issue bước 1.4 để thực hiện và test.
+
+### Kết quả đề xuất
+Bổ sung viền focus quanh nhóm số lượng Kit khi điều khiển bên trong nhận focus.
+
+### Phản biện
+Nhóm có overflow hidden nên viền của nút bên trong có thể bị cắt. Cần kiểm tra trực quan và tương phản ở các trạng thái.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra code và chạy lint, build. Chờ Thành test bàn phím và chụp ảnh.
+
+### Kiểm tra và minh chứng
+Không tìm thấy khai báo outline none hoặc 0 trong mã nguồn web. Lint và build pass; build cảnh báo bundle.
