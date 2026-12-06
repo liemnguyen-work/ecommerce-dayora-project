@@ -6043,3 +6043,108 @@ Codex chạy lint và build. Chờ Thành kiểm tra trên trình duyệt.
 
 ### Kiểm tra và minh chứng
 Lint, build web pass; build cảnh báo bundle. Chưa kiểm tra thực tế khi API từ chối số lượng.
+
+---
+
+## P5 / thanh-20261206-accessibility-06
+
+* Thời gian ghi: 2026-12-06T20:18:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P5-FD1-1.3.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Rà thông báo lỗi và trạng thái theo yêu cầu accessibility.
+
+### Prompt
+Thành cung cấp issue bước 1.3 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+Kiểm tra liên kết aria-describedby, aria-invalid, role alert và status trong checkout, giỏ hàng và trang sản phẩm; thay thông báo lỗi thao tác sản phẩm thành alert.
+
+### Phản biện
+Cần có tỉnh và kết quả preview trước khi nút đặt hàng được bật để thử lỗi điện thoại.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex đọc code, chạy lint và build; chờ Thành kiểm tra thông báo trên giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass; build cảnh báo bundle. Chưa xác minh bằng trình đọc màn hình.
+
+---
+
+## P5 / thanh-20261206-accessibility-07
+
+* Thời gian ghi: 2026-12-06T20:23:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P5-FD1-1.3.
+
+### Công cụ
+Codex, ESLint, Vite và tài liệu danh mục hành chính của Chính phủ.
+
+### Mục đích
+Giữ các trường nhập thẳng hàng khi hiện lỗi và thêm danh sách chọn tỉnh thành.
+
+### Prompt
+Thành gửi ảnh lỗi điện thoại làm lệch ô bên cạnh và đề nghị chọn tỉnh thành từ danh sách.
+
+### Kết quả đề xuất
+Căn đầu các trường trong grid, đổi ô tỉnh thành sang select có nhãn và 34 lựa chọn theo đơn vị cấp tỉnh hiện hành.
+
+### Phản biện
+Địa chỉ quận huyện vẫn là ô nhập; cần Thành kiểm tra luồng preview và giá giao.
+
+### Quyết định của nhóm
+Thành yêu cầu thêm danh sách chọn tỉnh thành.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành test trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo bundle. Chưa kiểm tra đủ 34 lựa chọn trên giao diện.
+
+---
+
+## P5 / thanh-20261206-accessibility-08
+
+* Thời gian ghi: 2026-12-06T20:27:39+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.3, thanh-20261206-accessibility-07.
+
+### Công cụ
+Codex, GitHub, ESLint và Vite.
+
+### Mục đích
+Cho khách chọn xã phường theo tỉnh thành hiện hành và sửa lệch ô khi hiện lỗi.
+
+### Prompt
+Thành chọn dùng danh sách hành chính hiện hành sau khi báo ô nhập lệch.
+
+### Kết quả đề xuất
+Căn đầu khung nhãn; dùng danh sách xã phường đặc khu theo tỉnh, xóa lựa chọn cũ khi đổi tỉnh. Dữ liệu lưu cục bộ, ghi nguồn và giấy phép trong tệp.
+
+### Phản biện
+Tên trường API hiện vẫn là district để tương thích; cần kiểm tra toàn bộ luồng địa chỉ sau thay đổi. Dữ liệu có thời điểm cập nhật, cần bảo trì.
+
+### Quyết định của nhóm
+Thành chọn tỉnh thành và xã phường theo địa giới hiện hành.
+
+### Người kiểm tra
+Codex chạy lint, build và đối chiếu số tỉnh. Chờ Thành test.
+
+### Kiểm tra và minh chứng
+34 tỉnh có dữ liệu, tổng 3321 đơn vị; lint và build pass, build cảnh báo bundle. Chưa test tạo đơn trên trình duyệt.

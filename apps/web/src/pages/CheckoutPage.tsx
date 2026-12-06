@@ -5,6 +5,44 @@ import { expectedOf, getCart, previewOrder, savedVoucher, saveVoucher, type Cart
 import { formatPrice } from '../lib/catalog';
 import { API_BASE } from '../lib/api';
 import '../catalog.css';
+import vietnamWards from '../data/vietnam-wards.json';
+
+const provinces = [
+  "An Giang",
+  "Bắc Ninh",
+  "Cà Mau",
+  "Cao Bằng",
+  "Cần Thơ",
+  "Đà Nẵng",
+  "Đắk Lắk",
+  "Điện Biên",
+  "Đồng Nai",
+  "Đồng Tháp",
+  "Gia Lai",
+  "Hà Nội",
+  "Hà Tĩnh",
+  "Hải Phòng",
+  "Hồ Chí Minh",
+  "Huế",
+  "Hưng Yên",
+  "Khánh Hòa",
+  "Lai Châu",
+  "Lâm Đồng",
+  "Lạng Sơn",
+  "Lào Cai",
+  "Nghệ An",
+  "Ninh Bình",
+  "Phú Thọ",
+  "Quảng Ngãi",
+  "Quảng Ninh",
+  "Quảng Trị",
+  "Sơn La",
+  "Tây Ninh",
+  "Thái Nguyên",
+  "Thanh Hóa",
+  "Tuyên Quang",
+  "Vĩnh Long"
+];
 
 type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province', string>>;
 type ErrorBody = { code?: string; message?: string | string[]; preview?: Preview };
@@ -229,12 +267,12 @@ function CheckoutForm({ user }: { user: User }) {
             </label>
             <label className="checkout-field" htmlFor="checkout-province">
               <span>Tỉnh / Thành phố *</span>
-              <input id="checkout-province" name="province" required {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setReady(false); }} placeholder="Ví dụ: Hồ Chí Minh" />
+              <select id="checkout-province" name="province" required {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setDistrict(''); setReady(false); }}><option value="">Chọn tỉnh / thành phố</option>{provinces.map((item) => <option key={item} value={item}>{item}</option>)}</select>
               {errors.province && <small id="checkout-province-error" role="alert">{errors.province}</small>}
             </label>
             <label className="checkout-field" htmlFor="checkout-district">
-              <span>Quận / Huyện</span>
-              <input id="checkout-district" name="district" autoComplete="address-level2" value={district} onChange={(event) => { setDistrict(event.target.value); setReady(false); }} placeholder="Ví dụ: Quận 1" />
+              <span>Xã / Phường / Đặc khu</span>
+              <select id="checkout-district" name="district" autoComplete="address-level2" value={district} disabled={!province} onChange={(event) => { setDistrict(event.target.value); setReady(false); }}><option value="">{province ? "Chọn xã / phường / đặc khu" : "Chọn tỉnh / thành phố trước"}</option>{(vietnamWards.wards[province as keyof typeof vietnamWards.wards] ?? []).map((ward) => <option key={ward} value={ward}>{ward}</option>)}</select>
             </label>
           </div>
 
@@ -260,7 +298,7 @@ function CheckoutForm({ user }: { user: User }) {
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
             {!loadingCart && !cart?.items.length && <p>Giỏ hàng chưa có sản phẩm.</p>}
-            {cart?.items.length && !province.trim() ? <p>Nhập tỉnh/thành để server tính phí giao.</p> : null}
+            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để server tính phí giao.</p> : null}
             {previewing && <p className="checkout-previewing" role="status">Đang cập nhật chi phí…</p>}
             {preview && province.trim() && (
               <div className="checkout-price-breakdown">

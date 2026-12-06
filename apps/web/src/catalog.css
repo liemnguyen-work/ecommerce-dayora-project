@@ -794,6 +794,7 @@
 
 .checkout-field {
   display: grid;
+  align-self: start;
   gap: 8px;
   font-weight: 700;
 }
@@ -802,7 +803,8 @@
   grid-column: 1 / -1;
 }
 
-.checkout-field input {
+.checkout-field input,
+.checkout-field select {
   width: 100%;
   min-height: 48px;
   box-sizing: border-box;
@@ -815,13 +817,15 @@
   font-weight: 500;
 }
 
-.checkout-field input:focus {
+.checkout-field input:focus,
+.checkout-field select:focus {
   border-color: #234c35;
   outline: 3px solid #2f6948;
   outline-offset: 2px;
 }
 
-.checkout-field input[aria-invalid='true'] {
+.checkout-field input[aria-invalid='true'],
+.checkout-field select[aria-invalid='true'] {
   border-color: var(--color-berry);
 }
 
