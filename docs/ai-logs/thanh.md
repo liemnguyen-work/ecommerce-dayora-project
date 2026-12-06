@@ -2627,7 +2627,7 @@ npm run lint -w web, npm run build -w web và git diff --check thành công; ch�
 * Mã phiên nhật ký: thanh-20261118-cart
 * Người prompt: Thành
 * Loại mục: Hoạt động
-* Liên quan: PRJ-P2-FD1-1.1 #468 (theo issue nguồn NguyenTienMinh2510/dayora); nhánh `prj/p2-fd1-1` trong repo Liêm.
+* Liên quan: PRJ-P2-FD1-1.1; nhánh `prj/p2-fd1-1` trong repo Liêm.
 
 ### Công cụ
 
@@ -2709,7 +2709,7 @@ Codex chạy lệnh và quan sát output Vitest; chờ Thành/reviewer đối ch
 * Mã phiên nhật ký: thanh-20261118-cart
 * Người prompt: Thành
 * Loại mục: Hoạt động
-* Liên quan: THANH-20261118-PRJ-P2-FD1-1-1-002; PRJ-P2-FD1-1.2 #470 (theo issue nguồn NguyenTienMinh2510/dayora).
+* Liên quan: THANH-20261118-PRJ-P2-FD1-1-1-002; PRJ-P2-FD1-1.2.
 
 ### Công cụ
 
@@ -4597,7 +4597,7 @@ Codex; Gmail connector; GitHub notification email.
 
 ### Mục đích
 
-Đọc feedback mới nhất của Tiến Minh và xác định thứ tự công việc tiếp theo sau PRJ-P3-FD1-1.3.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 
 ### Prompt
 
@@ -4613,7 +4613,7 @@ Issue #600 có hạn 24/11/2026 và là lỗi QA từ TC-P2-07 nên được ưu
 
 ### Quyết định của nhóm
 
-Email của Tiến Minh giao #600 cho Thành và yêu cầu sửa trên nhánh riêng, reviewer Đạt. Chưa có quyết định bắt đầu code #600 trong lượt này.
+Chưa có quyết định bắt đầu code #600 trong lượt này.
 
 ### Người kiểm tra
 
@@ -5162,7 +5162,7 @@ Bốn ảnh Thành cung cấp thể hiện điểm trung bình, danh sách revie
 * Mã phiên nhật ký: thanh-20261122-p3-605
 * Người prompt: Thành
 * Loại mục: Hoạt động
-* Liên quan: Issue #605; PRJ-P3-FD1-1; phản hồi của Nguyễn Tiến Minh và Châu do Thành cung cấp.
+* Liên quan: Issue #605; PRJ-P3-FD1-1; phản hồi của Châu do Thành cung cấp.
 
 ### Công cụ
 
