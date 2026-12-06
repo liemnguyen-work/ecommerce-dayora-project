@@ -1060,7 +1060,7 @@ Chưa có kết quả review P3 của Châu trong phiên này.
 * Mã phiên nhật ký: KIET-20261201-C7D2
 * Người prompt: Mã Tuấn Kiệt
 * Loại mục: Hoạt động
-* Liên quan: [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611), [#609](https://github.com/NguyenTienMinh2510/dayora/issues/609)
+* Liên quan: PRJ-P3-DO-SEPAY, PRJ-P3-BD1-SEPAY
 
 ### Công cụ
 
@@ -1127,7 +1127,7 @@ npm.cmd run prisma:generate -w api &&
 npm.cmd test -w api -- sepay --maxWorkers=1 &&
 git diff --cached --check &&
 git commit -m "docs(deploy): document SePay test environment" \
-  -m "Task: PRJ-P3-DO-SEPAY (NguyenTienMinh2510/dayora#611)" &&
+  -m "Task: PRJ-P3-DO-SEPAY" &&
 git push -u origin prj/p3-do-sepay &&
 git log -1 --oneline
 
