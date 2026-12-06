@@ -6879,3 +6879,447 @@ Webhook hợp lệ, gửi lặp/đồng thời, sai khóa, sai tiền, không c�
 ### Kiểm tra và minh chứng
 
 Ở commit cdca296, test API mặc định lần đầu 155/157 do hai ca timeout; chạy riêng 7/7 và chạy lại mặc định 157/157. Contract-check phạm vi thanh toán 0 lỗi, 0 ghi chú. PR #747 đã ghi kết quả local; cần cập nhật và review các thay đổi sau commit mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-01
+
+* Thời gian ghi: 2026-12-02T21:08:07+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1
+
+### Công cụ
+
+Codex, Git và Vitest.
+
+### Mục đích
+
+Chuẩn bị test trước cho Kit Engine theo các tiêu chí R01–R05.
+
+### Prompt
+
+Hoàn cung cấp bước viết test và nội dung các bước chức năng tiếp theo.
+
+### Kết quả đề xuất
+
+Tạo nhánh P4 từ main và đề xuất 10 ca về khấu trừ, đóng gói, tồn, giá dòng, ngân sách và điều chỉnh.
+
+### Phản biện
+
+Chưa có engine nên cả 10 ca dừng tại import và chưa chạy assertion. Cách gọi buildKitSnapshot và cấu trúc dữ liệu test là giả định cần kiểm tra; hướng dẫn phase nhắc hơn 33 ca, bộ hiện tại chưa bao phủ số đó và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Chưa có quyết định duyệt bộ test hoặc xác nhận giao diện hàm; chờ Hoàn và QA xem lại.
+
+### Người kiểm tra
+
+Codex chạy test cục bộ; chờ Hoàn và QA.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 10/10 ca FAIL do chưa có kit-engine.ts. Chưa viết code chức năng.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-02
+
+* Thời gian ghi: 2026-12-02T21:15:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-02
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1, hoan-20261202-kit-test-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tài liệu yêu cầu của nhóm.
+
+### Mục đích
+
+Mở rộng test trước cho các quy tắc và ranh giới của Kit Engine.
+
+### Prompt
+
+Hoàn đồng ý rà soát hợp đồng dự kiến và bổ sung test trước khi viết chức năng.
+
+### Kết quả đề xuất
+
+Bổ sung các ca tham số cho khấu trừ, đóng gói, tồn, ngân sách và từ chối điều chỉnh; thêm ca giá sale, hàng ngừng bán và tổng tiền. Có 38 ca Vitest nhận diện.
+
+### Phản biện
+
+Giao diện buildKitSnapshot(input, rules, skus) và một số tên trường vẫn là đề xuất, không phải hợp đồng đã xác nhận. Phí giao tạm 30000 theo hướng dẫn bước ngân sách; cần đối chiếu trước khi áp dụng thực tế. Chưa có engine nên assertion chưa được thực thi, chưa chứng minh cả 38 ca hợp lệ và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Hoàn đồng ý chuẩn bị và xem lại bộ test; chưa có xác nhận của QA về hợp đồng hoặc test.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và QA xem bộ test.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 FAIL vì chưa có kit-engine.ts. npx eslint src/kit/kit-engine.spec.ts: pass. Chưa viết chức năng và chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-deduction-01
+
+* Thời gian ghi: 2026-12-02T21:20:38+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-deduction
+* Mã mục: hoan-20261202-kit-deduction-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.2, hoan-20261202-kit-test-02
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Khấu trừ đồ cá nhân đúng công dụng và không cho số lượng còn thiếu âm.
+
+### Prompt
+
+Hoàn gửi nội dung bước 1.2 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Thêm hàm thuần tính required, owned, toBuy theo useType và tình huống, kèm reason. Chưa chọn SKU, chưa tính quy cách hoặc đồ dùng chung.
+
+### Phản biện
+
+Hợp đồng hàm vẫn theo đề xuất của bộ test. Quantity tạm là 0 vì chưa chọn SKU, không thể dùng kết quả làm đề xuất mua hàng hoàn chỉnh; các bước sau cần bổ sung. Test đầu vào và tính tiền chưa hoàn thành.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer xem lại.
+
+### Kiểm tra và minh chứng
+
+Hai ca khấu trừ chính: 2/2 pass; lint file engine pass. Toàn bộ kit-engine: 6 pass, 32 fail vì chức năng còn đang triển khai; chưa sửa test đã commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-packaging-01
+
+* Thời gian ghi: 2026-12-02T21:24:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-packaging
+* Mã mục: hoan-20261202-kit-packaging-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.3, hoan-20261202-kit-deduction-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính số gói sau khấu trừ và khấu trừ sức chứa đồ dùng chung.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước làm tròn đóng gói và kiểm tra sức chứa dùng chung.
+
+### Kết quả đề xuất
+
+Tính số gói bằng phép chia làm tròn lên theo quy cách hoặc sức chứa; tính thành tiền với giá sale nếu có. Đồ dùng chung đã có được quy đổi theo sức chứa.
+
+### Phản biện
+
+Việc chọn SKU hiện mới lấy SKU hoạt động đầu tiên có đúng công dụng và sức chứa hợp lệ, chưa xét tồn khả dụng hoặc tổng tiền nhỏ nhất. Chưa thể dùng engine như tính năng hoàn chỉnh; các quy tắc đó thuộc bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+Hai ca đóng gói và khấu trừ sức chứa: 2/2 pass; lint file engine pass. Cả bộ kit-engine: 22 pass, 16 fail; các ca còn đỏ cần các bước chức năng tiếp theo. Chưa sửa test nghiệm thu.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-stock-01
+
+* Thời gian ghi: 2026-12-02T21:27:59+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-stock
+* Mã mục: hoan-20261202-kit-stock-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.4, hoan-20261202-kit-packaging-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tsx.
+
+### Mục đích
+
+Chọn SKU đủ tồn khả dụng và so sánh theo tổng tiền dòng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước chọn SKU khác khi tồn bị giữ.
+
+### Kết quả đề xuất
+
+Tính tồn bằng stock trừ reserved và số lượng đã dùng trong kit, lọc SKU phù hợp, ưu tiên tổng tiền dòng, số gói rồi mã SKU. Báo thiếu nếu món thiết yếu không có SKU đủ hàng.
+
+### Phản biện
+
+Engine dùng snapshot đầu vào và không giữ hàng thật; việc tranh tồn khi đặt đơn cần xử lý tại checkout. Ngân sách và thay món thuộc các bước sau, chưa hoàn thiện.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+8 ca chọn SKU/tồn pass; kiểm tra độc lập dùng tồn giữa các dòng và phân định khi bằng giá pass; lint engine pass. Bộ kit-engine 27 pass, 11 fail. Script kiểm tra độc lập chỉ ở máy local, chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-budget-01
+
+* Thời gian ghi: 2026-12-02T21:30:33+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-budget
+* Mã mục: hoan-20261202-kit-budget-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.5, hoan-20261202-kit-stock-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính tổng tạm tính và kiểm tra vượt ngân sách.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước ngân sách bằng tổng không vượt.
+
+### Kết quả đề xuất
+
+Tính subtotal, cộng phí giao 30000 tạm tính, tính overBy không âm và overBudget khi overBy lớn hơn 0. Giữ các món thiết yếu khi vượt ngân sách; đánh dấu phí là tạm tính.
+
+### Phản biện
+
+Phí giao 30000 theo hướng dẫn bước này chỉ là ước tính, cần tính lại theo địa chỉ và quy tắc giao hàng thực tế ở checkout. Chức năng điều chỉnh món còn ở bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+7 ca ngân sách và tổng tiền pass, lint file engine pass. Bộ kit-engine có 34 pass và 4 fail về điều chỉnh món. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-adjust-01
+
+* Thời gian ghi: 2026-12-02T21:34:32+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-adjust
+* Mã mục: hoan-20261202-kit-adjust-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.6, hoan-20261202-kit-budget-01
+
+### Công cụ
+
+Codex, Vitest, ESLint, TypeScript và Vite.
+
+### Mục đích
+
+Kiểm tra thay SKU, số lượng, sức chứa và tồn khả dụng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước từ chối thay thiếu sức chứa.
+
+### Kết quả đề xuất
+
+Thêm KitAdjustmentError, xử lý input.lines; từ chối SKU sai công dụng, không hoạt động, thiếu sức chứa, số lượng không hợp lệ hoặc vượt tồn. Khi bỏ món thiết yếu, trả kit chưa đầy đủ.
+
+### Phản biện
+
+Bộ test đã có vẫn không bao quát mọi đầu vào; kiểm tra bổ sung hợp lệ và bỏ món bằng script local chưa commit. DTO giới hạn số người và tích hợp API chưa được bước này thực hiện. Phí giao 30000 vẫn là tạm tính. Chưa đối chiếu code mẫu và chưa có review/QA.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 pass. Script local xác nhận chọn đủ sức chứa, bỏ món thiết yếu, rule lạ và số lượng không nguyên. npm run lint pass; npm run build thành công nhưng Vite cảnh báo chunk lớn hơn 500 kB. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-dto-01
+
+* Thời gian ghi: 2026-12-02T21:37:01+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-dto
+* Mã mục: hoan-20261202-kit-dto-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1, hoan-20261202-kit-adjust-01
+
+### Công cụ
+
+Codex, class-validator, Vitest, ESLint và Nest build.
+
+### Mục đích
+
+Chuẩn bị DTO kiểm tra dữ liệu Kit Builder và xác định phạm vi tích hợp API.
+
+### Prompt
+
+Hoàn hỏi có thể làm luôn kiểm tra DTO và tích hợp API không.
+
+### Kết quả đề xuất
+
+Thêm BuildKitDto, AdjustKitDto và kiểm thử riêng cho số người 1–8, tình huống, ngân sách và dữ liệu lồng nhau. Roadmap phân công Kit service và API /kits cho PRJ-P4-BD2-1 của Châu.
+
+### Phản biện
+
+DTO mới được kiểm tra trực tiếp bằng class-validator, chưa được nối vào controller và chưa kiểm thử HTTP; hình dạng adjust còn cần đối chiếu khi tích hợp với Châu. Không coi DTO có sẵn là API hoạt động.
+
+### Quyết định của nhóm
+
+Chưa có review QA hoặc xác nhận hợp đồng tích hợp của Châu.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-dto kit-engine: 47/47 pass; lint các file kit và build API pass. Chưa commit hoặc push thay đổi mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-knowledge-01
+
+* Thời gian ghi: 2026-12-02T21:38:36+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-knowledge
+* Mã mục: hoan-20261202-kit-knowledge-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.7, hoan-20261202-kit-dto-01
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị tự đánh giá kiến thức Kit Engine theo yêu cầu task.
+
+### Prompt
+
+Hoàn cung cấp nội dung bước tự kiểm tra và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Tạo khung câu hỏi trong file tự kiểm tra để Hoàn tự trả lời.
+
+### Phản biện
+
+Đây là bước tự đánh giá; câu trả lời và dấu hoàn thành phải do Hoàn cung cấp. Không viết hộ và không coi bước này đã đạt khi chưa trả lời.
+
+### Quyết định của nhóm
+
+Chưa có câu trả lời hoặc xác nhận hoàn thành của Hoàn.
+
+### Người kiểm tra
+
+Chờ Hoàn tự trả lời; sau đó Codex có thể nhận xét và hỏi thêm.
+
+### Kiểm tra và minh chứng
+
+Khung câu hỏi được tạo; chưa commit, push hoặc đóng issue.
+
+---
+
+## Phase 4 / hoan-20261204-kit-interface-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, tích hợp KitService
+
+### Mục đích và quyết định
+
+Châu đề nghị giữ buildKitSnapshot, chia sẻ bộ lọc SKU và hỗ trợ change trong request điều chỉnh. Codex đề xuất export eligible theo công dụng, trạng thái, sức chứa và tồn khả dụng; engine vẫn kiểm tra thêm số lượng cần mua. DTO nhận change và engine áp dụng thay đổi vào dòng tương ứng.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 50/50 pass. Test dùng dữ liệu giả lập. Mapping RuleSet, dữ liệu SKU và Product.scenarios chờ nhóm thống nhất.
+
+---
+
+## Phase 4 / hoan-20261205-kit-scenario-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, phối hợp KitService
+
+### Quyết định và thực hiện
+
+Theo quyết định Liêm, SKU đề xuất và thay thế phải thuộc scenario của sản phẩm. Codex bổ sung scenarios vào KitSku, áp dụng cùng eligible cho build và adjust; thêm kiểm thử sai scenario, khăn vải không thay giấy và làm tròn gói sau khấu trừ. Fixture test nghiệm thu được thêm scenarios để phù hợp interface; các assertion giữ nguyên. Mapping và dữ liệu thực tế do nhóm tiếp tục thống nhất.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 52/52 pass bằng dữ liệu giả lập.
