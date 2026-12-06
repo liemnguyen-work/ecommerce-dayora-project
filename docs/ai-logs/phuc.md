@@ -1642,3 +1642,278 @@ Codex đã chạy các kiểm tra tự động và truy vấn chỉ đọc đư�
 - Tài khoản: tám test backend liên quan danh sách đơn/đánh giá pass; bảy test me pass; ba ca refreshUser pass (cập nhật tên, đăng xuất, đổi tài khoản). Không tự gửi đánh giá hoặc đổi mật khẩu thật trong lần kiểm tra tự động.
 - Migration 20261122063116_prj_p3_bd2_605_order_audit_contract đã deploy theo yêu cầu rõ ràng của Phúc, xác minh finished=true, rolled_back=false, schema mới có address/color/field/fromValue/toValue; Prisma Client đã generate. Không chạy seed.
 - Các commit trên là minh chứng đã tồn tại; không xác nhận PR đã merge hoặc issue đã đóng. Hai bước kiểm tra kiến thức và minh chứng ảnh vẫn cần đối chiếu riêng trước khi tuyên bố hoàn thành toàn task.
+
+
+---
+
+# AI Usage Log --- PRJ-P4-FD2-1
+
+## Admin Quy tắc Kit
+
+**Người thực hiện:** FD2 --- Phúc\
+**Công cụ sử dụng:** Codex\
+**Nhánh làm việc:** `prj/p4-fd2-1`\
+**Người review:** FD1 --- Thành\
+**Issue cha:** Closed\
+**Trạng thái tổng thể:** Hoàn thành; PR đã merge, lint/build chạy thành
+công và đã preview.\
+**Thời gian thực hiện ghi nhận:** 06/12/2026, 01:00 (GMT+7)
+
+------------------------------------------------------------------------
+
+## PRJ-P4-FD2-1.1 --- Hiển thị phiên bản quy tắc
+
+**Thời gian thực hiện:** 06/12/2026, 01:00 (GMT+7)\
+**Mã log:** `P4-FD2-1-LOG-01`\
+**Người thực hiện:** FD2 --- Phúc\
+**Công cụ:** Codex\
+**Loại công việc:** Phát triển giao diện quản trị\
+**Liên quan:** Hiển thị danh sách và trạng thái các phiên bản quy tắc
+Kit.
+
+### Mục đích
+
+Xây dựng phần giao diện giúp quản trị viên xem các phiên bản quy tắc
+Kit, nhận biết trạng thái của từng phiên bản và phân biệt bản nháp với
+bản đã phát hành hoặc lưu trữ.
+
+### Prompt
+
+> Kiểm tra cấu trúc trang quản trị hiện tại và triển khai phần hiển thị
+> danh sách phiên bản quy tắc Kit. Giao diện cần thể hiện rõ các trạng
+> thái DRAFT, PUBLISHED và ARCHIVED; trình bày thông tin dễ theo dõi và
+> nhất quán với thiết kế Admin hiện có. Tách phần giao diện thành
+> component/file riêng nếu phù hợp với cấu trúc dự án. Không tự thay đổi
+> API hoặc nghiệp vụ ngoài phạm vi task.
+
+### Kết quả đề xuất
+
+-   Xây dựng khu vực hiển thị các phiên bản quy tắc.
+-   Thể hiện trạng thái DRAFT, PUBLISHED và ARCHIVED rõ ràng.
+-   Bố trí thông tin theo cấu trúc nhất quán với trang quản trị.
+-   Giữ phần hiển thị có thể mở rộng cho các thao tác tạo, chỉnh sửa và
+    phát hành ở những bước tiếp theo.
+
+### Phản biện
+
+-   Không nên chỉ dựa vào màu sắc để phân biệt trạng thái; cần có nhãn
+    trạng thái bằng chữ.
+-   Không được nhầm lẫn bản nháp với phiên bản đang được áp dụng.
+-   Cần kiểm tra trạng thái hiển thị sau khi dữ liệu được cập nhật.
+
+### Quyết định của nhóm
+
+Triển khai phần danh sách phiên bản theo cấu trúc trang quản trị hiện
+tại, bảo đảm phân biệt được ba trạng thái của RuleSet.
+
+### Người kiểm tra
+
+FD1 --- Thành (review theo quy trình của nhóm).
+
+### Kiểm tra và minh chứng
+
+Phần hiển thị phiên bản quy tắc được đưa vào bản triển khai cuối. Công
+việc thuộc PR đã merge; lint/build chạy thành công và giao diện đã được
+preview.
+
+------------------------------------------------------------------------
+
+## PRJ-P4-FD2-1.2 --- Tạo và chỉnh sửa bản nháp
+
+**Thời gian thực hiện:** 06/12/2026, 01:00 (GMT+7)\
+**Mã log:** `P4-FD2-1-LOG-02`\
+**Người thực hiện:** FD2 --- Phúc\
+**Công cụ:** Codex\
+**Loại công việc:** Phát triển biểu mẫu và xử lý trạng thái\
+**Liên quan:** Tạo mới và cập nhật bản nháp RuleSet.
+
+### Mục đích
+
+Cho phép quản trị viên tạo bản nháp quy tắc Kit và chỉnh sửa các trường
+cấu hình trước khi phát hành.
+
+### Prompt
+
+> Triển khai chức năng tạo và chỉnh sửa bản nháp RuleSet theo API và
+> kiểu dữ liệu sẵn có trong dự án. Khi cập nhật state, xử lý đúng cấu
+> trúc mảng `rules` lồng nhau, tránh làm mất các rule khác. Bổ sung
+> trường `perPerson` theo yêu cầu. Chỉ cho phép chỉnh sửa bản nháp;
+> không cho sửa trực tiếp phiên bản PUBLISHED. Hiển thị lỗi validation
+> từ API, đặc biệt lỗi 422 có đường dẫn dạng `rules[i].field`, tại
+> trường tương ứng trong biểu mẫu.
+
+### Kết quả đề xuất
+
+-   Hỗ trợ tạo bản nháp mới.
+-   Hỗ trợ chỉnh sửa các trường của bản nháp.
+-   Cập nhật đúng phần tử trong mảng `rules` lồng nhau mà không ghi đè
+    các rule không liên quan.
+-   Bổ sung và lưu giá trị `perPerson`.
+-   Hiển thị lỗi validation gắn với trường tương ứng để người dùng biết
+    nội dung cần điều chỉnh.
+
+### Phản biện
+
+-   Khi cập nhật một rule, cần giữ nguyên dữ liệu của các rule còn lại.
+-   Không nên cho phép chỉnh sửa trực tiếp phiên bản đã PUBLISHED vì có
+    thể ảnh hưởng đến tính nhất quán của quy tắc đang áp dụng.
+-   Lỗi trả về từ máy chủ cần được diễn giải tại đúng trường, không chỉ
+    hiển thị một thông báo chung.
+
+### Quyết định của nhóm
+
+Sử dụng cơ chế cập nhật state có kiểm soát đối với mảng `rules`; bản
+nháp là đối tượng được phép chỉnh sửa. Các lỗi validation được thể hiện
+trong biểu mẫu để hỗ trợ người quản trị sửa dữ liệu.
+
+### Người kiểm tra
+
+FD1 --- Thành (review theo quy trình của nhóm).
+
+### Kiểm tra và minh chứng
+
+Chức năng tạo và chỉnh sửa bản nháp thuộc PR đã merge. Lint/build chạy
+thành công và giao diện đã được preview.
+
+------------------------------------------------------------------------
+
+## PRJ-P4-FD2-1.3 --- Phát hành bản nháp
+
+**Thời gian thực hiện:** 06/12/2026, 01:00 (GMT+7)\
+**Mã log:** `P4-FD2-1-LOG-03`\
+**Người thực hiện:** FD2 --- Phúc\
+**Công cụ:** Codex\
+**Loại công việc:** Tích hợp thao tác phát hành\
+**Liên quan:** Chuyển bản nháp RuleSet sang trạng thái phát hành.
+
+### Mục đích
+
+Hoàn thiện thao tác phát hành bản nháp sau khi nội dung quy tắc đã được
+kiểm tra, đồng thời bảo đảm trạng thái phiên bản được thể hiện chính xác
+trên giao diện.
+
+### Prompt
+
+> Triển khai thao tác phát hành RuleSet theo endpoint và luồng xử lý
+> hiện có. Chỉ hiển thị hoặc cho phép thao tác phát hành đối với bản
+> nháp phù hợp. Sau khi API trả về thành công, cập nhật lại dữ liệu và
+> trạng thái trên giao diện để phản ánh phiên bản đã PUBLISHED. Xử lý
+> trường hợp API trả lỗi validation 422, bao gồm lỗi có path
+> `rules[i].field`, và hiển thị thông tin lỗi rõ ràng. Không tự giả định
+> phát hành thành công khi API chưa xác nhận.
+
+### Kết quả đề xuất
+
+-   Bổ sung thao tác phát hành cho bản nháp.
+-   Gửi yêu cầu phát hành theo luồng API của dự án.
+-   Cập nhật dữ liệu sau khi máy chủ xác nhận thao tác thành công.
+-   Thể hiện trạng thái PUBLISHED sau khi phát hành.
+-   Thông báo lỗi validation để người quản trị có thể quay lại chỉnh sửa
+    bản nháp.
+
+### Phản biện
+
+-   Không được đổi trạng thái trên giao diện trước khi nhận được phản
+    hồi thành công từ API.
+-   Cần phân biệt lỗi validation với lỗi hệ thống thông thường.
+-   Phiên bản đã PUBLISHED không nên tiếp tục được chỉnh sửa trực tiếp;
+    thay đổi tiếp theo cần thực hiện trên bản nháp mới theo nghiệp vụ.
+
+### Quyết định của nhóm
+
+Hoàn thiện luồng phát hành dựa trên phản hồi API, đồng bộ trạng thái sau
+khi thao tác thành công và giữ cơ chế hiển thị lỗi khi dữ liệu chưa đáp
+ứng điều kiện phát hành.
+
+### Người kiểm tra
+
+FD1 --- Thành (review theo quy trình của nhóm).
+
+### Kiểm tra và minh chứng
+
+Luồng phát hành nằm trong PR đã merge. Lint/build chạy thành công và
+giao diện đã được preview.
+
+------------------------------------------------------------------------
+
+## PRJ-P4-FD2-1.4 --- Kiểm tra kiến thức và hoàn thiện
+
+**Thời gian thực hiện:** 06/12/2026, 01:00 (GMT+7)\
+**Mã log:** `P4-FD2-1-LOG-04`\
+**Người thực hiện:** FD2 --- Phúc\
+**Công cụ:** Codex\
+**Loại công việc:** Kiểm tra nghiệp vụ và hoàn thiện giao diện\
+**Liên quan:** Kiểm tra luồng RuleSet từ xem phiên bản đến tạo, sửa và
+phát hành.
+
+### Mục đích
+
+Rà soát các kiến thức và quy tắc nghiệp vụ quan trọng của chức năng
+Admin Quy tắc Kit, bảo đảm giao diện hỗ trợ đúng vòng đời của RuleSet.
+
+### Prompt
+
+> Rà soát lại chức năng Admin Quy tắc Kit theo các yêu cầu của task.
+> Kiểm tra các trạng thái DRAFT, PUBLISHED, ARCHIVED; luồng tạo bản
+> nháp, cập nhật `perPerson`, lưu thay đổi và phát hành. Kiểm tra cách
+> cập nhật mảng `rules` lồng nhau và cách hiển thị lỗi 422 có path
+> `rules[i].field`. Giải thích vì sao không chỉnh sửa trực tiếp bản
+> PUBLISHED. Kiểm tra cấu trúc component/page và tách file nếu cần để mã
+> nguồn dễ bảo trì. Sau khi hoàn thiện, chạy lint và build, sau đó
+> preview giao diện.
+
+### Kết quả đề xuất
+
+-   Rà soát vòng đời trạng thái của RuleSet.
+-   Kiểm tra nguyên tắc chỉ chỉnh sửa bản nháp, không chỉnh sửa trực
+    tiếp bản đã phát hành.
+-   Kiểm tra cách cập nhật mảng `rules` lồng nhau.
+-   Kiểm tra việc lưu trường `perPerson`.
+-   Rà soát cách hiển thị lỗi validation 422 theo từng trường.
+-   Hoàn thiện cấu trúc component/page để dễ bảo trì.
+
+### Phản biện
+
+-   Cần bảo đảm trạng thái hiển thị phản ánh đúng dữ liệu trả về từ API.
+-   Không được bỏ qua lỗi validation hoặc chỉ hiển thị lỗi chung khiến
+    người dùng khó xác định trường sai.
+-   Việc tách component cần giúp mã nguồn rõ ràng hơn, không tạo thêm
+    cấu trúc phức tạp không cần thiết.
+
+### Quyết định của nhóm
+
+Hoàn thiện chức năng theo yêu cầu task, chạy kiểm tra mã nguồn và
+preview giao diện trước khi kết thúc công việc.
+
+### Người kiểm tra
+
+FD1 --- Thành (review theo quy trình của nhóm).
+
+### Kiểm tra và minh chứng
+
+-   PR đã được merge.
+-   `lint` chạy thành công.
+-   `build` chạy thành công.
+-   Giao diện đã được preview.
+-   Issue cha đã đóng.
+
+------------------------------------------------------------------------
+
+## Tổng kết PRJ-P4-FD2-1
+
+  Hạng mục                           Kết quả
+  ---------------------------------- --------------
+  Hiển thị phiên bản quy tắc         Hoàn thành
+  Tạo và chỉnh sửa bản nháp          Hoàn thành
+  Phát hành bản nháp                 Hoàn thành
+  Kiểm tra kiến thức và hoàn thiện   Hoàn thành
+  Lint                               Thành công
+  Build                              Thành công
+  Preview giao diện                  Đã thực hiện
+  Pull Request                       Đã merge
+  Issue cha                          Closed
+
+**Kết luận:** Công việc Admin Quy tắc Kit đã hoàn tất theo phạm vi task.
+Các chức năng hiển thị phiên bản, tạo/chỉnh sửa bản nháp và phát hành
+được triển khai; lint và build chạy thành công, giao diện đã được
+preview và PR đã merge.
