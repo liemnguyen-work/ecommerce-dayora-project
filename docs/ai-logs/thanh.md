@@ -5704,3 +5704,254 @@ Codex kiểm tra lint và build. Chờ Thành thử luồng trên trình duyệt
 
 ### Kiểm tra và minh chứng
 Lint và build web pass, Vite cảnh báo kích thước bundle. Chưa kiểm thử luồng đăng nhập và thêm giỏ thực tế.
+
+## P4 / thanh-20261128-kitpreview-01
+
+* Thời gian ghi: 2026-11-28T21:11:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kitpreview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1 #363
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị khối xem trước thông tin chuyến đi trên trang chủ.
+
+### Prompt
+
+Tóm lược: Thành gửi issue #363, yêu cầu làm trong folder mới và kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Codex tạo KitPreview với ba tình huống và bảng thông tin, kết nối vào trang chủ và thêm CSS responsive. Chưa có danh sách sản phẩm hay tổng từ Kit Engine.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu thử trước, chưa commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Chưa kiểm tra thủ công; đang cài thư viện trong folder mới. API Kit và dữ liệu chụp thực tế từ engine chưa được xác minh.
+
+---
+
+## P4 / thanh-20261206-preview-01
+
+* Thời gian ghi: 2026-12-06T00:17:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1, thanh-20261128-kitpreview-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Cập nhật nhánh và chuẩn bị kiểm tra dữ liệu mẫu trên trang chủ.
+
+### Prompt
+Thành yêu cầu cập nhật main mới nhất rồi cùng làm subtask đầu tiên.
+
+### Kết quả đề xuất
+Fast-forward đến 0c6eb5b, giữ code xem trước và nối lại mục nhật ký. Bật web cổng 5176.
+
+### Phản biện
+Bản nháp có hiệu ứng và lối vào của các bước tiếp theo, cần tách khi commit từng subtask.
+
+### Quyết định của nhóm
+Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+Codex chạy migration, lint, build. Chờ Thành kiểm tra ba câu mẫu trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Migration báo database đồng bộ, lint và build web pass, build cảnh báo kích thước bundle.
+
+---
+
+## P4 / thanh-20261206-preview-02
+
+* Thời gian ghi: 2026-12-06T00:28:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.2.
+
+### Công cụ
+Codex, API Kit cục bộ, ESLint và Vite.
+
+### Mục đích
+Chuẩn bị danh sách và tổng mẫu từ Kit Engine.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.2 để làm tiếp theo quy trình test trước commit.
+
+### Kết quả đề xuất
+Chụp kết quả ba chuyến từ API Kit RuleSet v1, hiển thị tuần tự các món, lý do và tổng đã gồm phí giao ước tính.
+
+### Phản biện
+Giá và tồn có thể thay đổi, ảnh chụp chỉ phản ánh thời điểm lấy dữ liệu. Mẫu biển có hai công dụng chưa tìm được SKU phù hợp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex gọi API và chạy lint, build. Chờ Thành kiểm tra hiệu ứng và chuyển câu mẫu.
+
+### Kiểm tra và minh chứng
+API trả dữ liệu cho ba chuyến; lint và build web pass sau sửa lỗi TypeScript, build cảnh báo bundle.
+
+---
+
+## P4 / thanh-20261206-preview-03
+
+* Thời gian ghi: 2026-12-06T00:31:19+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.2, thanh-20261206-preview-02.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Sửa số thứ tự và cải thiện khả năng đọc danh sách mẫu.
+
+### Prompt
+Thành báo thiếu số và yêu cầu làm nổi bật nội dung, kiểm tra tính đúng đắn.
+
+### Kết quả đề xuất
+Hiện số theo từng dòng, chuyển tên công dụng sang tiếng Việt, đổi màu thẻ và làm nổi bật tổng. Giữ nội dung số lượng và tổng từ ảnh chụp API.
+
+### Phản biện
+Ảnh cho thấy số từ món thứ tư bị thiếu. Hai dòng chưa có SKU trong mẫu biển được đánh dấu riêng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra mã, lint và build. Chờ Thành kiểm tra lại giao diện.
+
+### Kiểm tra và minh chứng
+Lint, build web pass; build có cảnh báo bundle. Chưa chụp ảnh 1366 và 390 px.
+
+---
+
+## P4 / thanh-20261206-preview-04
+
+* Thời gian ghi: 2026-12-06T00:36:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-2.3.
+
+### Công cụ
+Codex, Git và ESLint.
+
+### Mục đích
+Kiểm tra liên kết từ chuyến đi mẫu sang Kit Builder.
+
+### Prompt
+Thành cung cấp issue bước 2.3 để tiếp tục.
+
+### Kết quả đề xuất
+Đối chiếu liên kết scenario, people, budget với form Kit Builder. Đồ mang sẵn chưa được truyền, có nhắc chọn lại trên giao diện.
+
+### Phản biện
+Cần test điều hướng và giá trị hiển thị thực tế trên trình duyệt.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex đọc code và chạy lint. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint web pass. Chưa xác minh thao tác bấm từng câu mẫu.
+
+---
+
+## P4 / thanh-20261206-preview-05
+
+* Thời gian ghi: 2026-12-06T00:40:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.3, thanh-20261206-preview-04.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ thông tin thảm đã có khi chuyển từ chuyến mẫu sang Kit Builder.
+
+### Prompt
+Thành báo câu đi biển không tự chọn thảm mang sẵn.
+
+### Kết quả đề xuất
+Truyền sức chứa thảm qua URL, chọn sẵn thảm trong form, thêm ô nhập sức chứa và gửi thông tin cho API.
+
+### Phản biện
+Form trước đó chưa có sức chứa nên không thể gửi chính xác số chỗ thảm đáp ứng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint, build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo bundle. Web thử ở cổng 5177 trỏ tới API Kit cổng 3001.
+
+---
+
+## P4 / thanh-20261206-preview-06
+
+* Thời gian ghi: 2026-12-06T00:44:02+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Hoàn thiện bố cục và giảm chuyển động của khối xem trước.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.4 để kiểm tra 1366 px, 390 px và giảm chuyển động.
+
+### Kết quả đề xuất
+Bổ sung kiểu focus cho liên kết, điều chỉnh khoảng cách màn hình nhỏ và ngừng hiệu ứng hover khi giảm chuyển động.
+
+### Phản biện
+Chưa kiểm tra trực quan ở hai kích thước và chế độ giảm chuyển động.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass; build cảnh báo bundle. Chưa có ảnh minh chứng.
