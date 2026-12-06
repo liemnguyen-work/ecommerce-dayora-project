@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- issue yêu cầu export bảng nhãn trạng thái từ OrderPage */
 import { useCallback, useEffect, useState } from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatPrice } from '../lib/catalog';
@@ -69,7 +69,22 @@ function getResponseStatus(error: unknown) {
   return typeof body.statusCode === 'number' ? body.statusCode : undefined;
 }
 
+type PaymentQr = {
+  qrUrl: string;
+  bank: string;
+  accountNumber: string;
+  accountName: string;
+  amount: number;
+  content: string;
+  expiresAt: string;
+};
+
 function OrderDetails({ id }: { id: string }) {
+  const navigate = useNavigate();
+  const [qr, setQr] = useState<PaymentQr | null>(null);
+  const [remaining, setRemaining] = useState(0);
+  const [copyMessage, setCopyMessage] = useState('');
+  const [pollError, setPollError] = useState(false);
   const [searchParams] = useSearchParams();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
@@ -107,13 +122,16 @@ function OrderDetails({ id }: { id: string }) {
     setBusy(true);
     setError('');
     try {
-      const { paymentUrl } = await api<{ paymentUrl: string }>(`/payments/vnpay/${encodeURIComponent(id)}`, {
-        method: 'POST',
-      });
-      if (!paymentUrl) throw new Error('Chưa nhận được đường dẫn thanh toán VNPay.');
-      window.location.assign(paymentUrl);
+      const next = await api<PaymentQr>(`/payments/sepay/${encodeURIComponent(id)}`, { method: 'POST' });
+      const expires = Date.parse(next.expiresAt);
+      if (!Number.isFinite(expires)) throw new Error('Mã QR không có thời hạn hợp lệ.');
+      setRemaining(Math.max(0, Math.ceil((expires - Date.now()) / 1000)));
+      setCopyMessage('');
+      setPollError(false);
+      setQr(next);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : 'Chưa tạo được thanh toán.');
+    } finally {
       setBusy(false);
     }
   }
@@ -124,6 +142,7 @@ function OrderDetails({ id }: { id: string }) {
     try {
       await api(`/orders/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
       setCancelDialogOpen(false);
+      setQr(null);
       await load();
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : 'Chưa hủy được đơn.');
@@ -154,6 +173,55 @@ function OrderDetails({ id }: { id: string }) {
       });
     return () => { active = false; };
   }, [id]);
+
+  const waiting = order?.paymentStatus === 'UNPAID' && order.status === 'PENDING_PAYMENT';
+  useEffect(() => {
+    if (!qr || !waiting) return;
+    const expires = Date.parse(qr.expiresAt);
+    const controller = new AbortController();
+    let timer: number | undefined;
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (!seconds) {
+        window.clearInterval(countdown);
+        window.clearTimeout(timer);
+      }
+    };
+    const countdown = window.setInterval(tick, 1000);
+    async function poll() {
+      if (Date.now() >= expires || controller.signal.aborted) return;
+      try {
+        const next = await api<Order>(`/orders/${encodeURIComponent(id)}`, { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        setPollError(false);
+        setOrder(next);
+        if (next.paymentStatus === 'PAID') {
+          navigate(`/thanh-toan/ket-qua?orderId=${encodeURIComponent(id)}`, { replace: true });
+          return;
+        }
+        if (next.paymentStatus !== 'UNPAID' || next.status !== 'PENDING_PAYMENT') return;
+      } catch {
+        if (!controller.signal.aborted) setPollError(true);
+      }
+      if (!controller.signal.aborted && Date.now() < expires) timer = window.setTimeout(poll, 3000);
+    }
+    timer = window.setTimeout(poll, 3000);
+    return () => {
+      controller.abort();
+      window.clearInterval(countdown);
+      window.clearTimeout(timer);
+    };
+  }, [qr, waiting, id, navigate]);
+
+  async function copyContent(content: string) {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopyMessage('Đã sao chép nội dung chuyển khoản.');
+    } catch {
+      setCopyMessage('Chưa thể sao chép. Bạn có thể chọn và chép nội dung bên trên.');
+    }
+  }
 
   if (loading) return <main className="order-page"><p className="order-state" role="status">Đang tải thông tin đơn hàng…</p></main>;
 
@@ -201,12 +269,39 @@ function OrderDetails({ id }: { id: string }) {
             <span>Thanh toán trong thời gian giữ hàng hoặc hủy để trả sản phẩm về kho.</span>
           </div>
           <div className="order-action-buttons">
-            <button className="catalog-button order-pay-button" type="button" disabled={busy} onClick={() => void pay()}>
-              {busy ? 'Đang xử lý…' : 'Thanh toán qua VNPay'}
+            <button className="catalog-button order-pay-button" type="button" disabled={busy || (!!qr && remaining === 0)} onClick={() => void pay()}>
+              {busy ? 'Đang xử lý…' : qr ? 'Tải lại mã QR' : 'Thanh toán bằng chuyển khoản QR'}
             </button>
             <button className="catalog-button order-cancel-button" type="button" disabled={busy} onClick={() => setCancelDialogOpen(true)}>
               Hủy đơn
             </button>
+          </div>
+        </section>
+      )}
+
+      {(order.paymentStatus === 'EXPIRED' || (qr && waiting && remaining === 0)) && <p className="order-action-error" role="status">Đơn đã hết hạn.</p>}
+      {qr && waiting && remaining > 0 && (
+        <section className="order-card sepay-qr" aria-labelledby="sepay-title">
+          <div className="sepay-qr-code">
+            <img src={qr.qrUrl} alt="Mã QR chuyển khoản cho đơn hàng" width="240" height="240" referrerPolicy="no-referrer" />
+            <p className="sepay-qr-timer">Thời gian còn lại <strong>{Math.floor(remaining / 60)}:{String(remaining % 60).padStart(2, '0')}</strong></p>
+          </div>
+          <div className="sepay-qr-details">
+            <p className="order-eyebrow">SEPAY · CHUYỂN KHOẢN QR</p>
+            <h2 id="sepay-title">Quét mã để thanh toán</h2>
+            <p>Chuyển đúng số tiền và nội dung để DAYORA xác nhận đơn.</p>
+            <dl>
+              <dt>Ngân hàng</dt><dd>{qr.bank}</dd>
+              <dt>Số tài khoản</dt><dd>{qr.accountNumber}</dd>
+              <dt>Chủ tài khoản</dt><dd>{qr.accountName}</dd>
+            </dl>
+            <dl className="sepay-transfer">
+              <div><dt>Số tiền</dt><dd className="sepay-amount">{formatPrice(qr.amount)}</dd></div>
+              <div><dt>Nội dung chuyển khoản</dt><dd><strong>{qr.content}</strong></dd></div>
+            </dl>
+            <button className="sepay-copy" type="button" onClick={() => void copyContent(qr.content)}>Sao chép nội dung</button>
+            <p role="status">{copyMessage}</p>
+            {pollError && <p role="status">Kết nối gián đoạn. Đang thử kiểm tra lại.</p>}
           </div>
         </section>
       )}
@@ -282,5 +377,5 @@ export default function OrderPage() {
   const { user, loading } = useAuth();
   if (loading) return <main className="order-page"><p className="order-state" role="status">Đang kiểm tra đăng nhập…</p></main>;
   if (!user) return <Navigate to={`/dang-nhap?next=${encodeURIComponent(`/don-hang/${id}`)}`} replace />;
-  return <OrderDetails id={id} />;
+  return <OrderDetails key={id} id={id} />;
 }

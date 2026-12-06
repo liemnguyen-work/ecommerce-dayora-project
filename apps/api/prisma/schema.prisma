@@ -280,6 +280,18 @@ model OrderStatusLog {
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
 
+model PaymentWebhookEvent {
+  id           String   @id @default(uuid())
+  provider     String
+  txnNo        String
+  amount       Int
+  receivedCode String?
+  result       String
+  receivedAt   DateTime @default(now())
+
+  @@unique([provider, txnNo])
+}
+
 model Payment {
   id      String @id @default(uuid())
   orderId String
@@ -291,6 +303,8 @@ model Payment {
 
   // Mã giao dịch do nhà cung cấp trả về, ban đầu có thể chưa có.
   txnNo String?
+  responseCode String?
+  rawPayload Json @default("{}")
 
   amount    Int
   status    PaymentStatus @default(UNPAID)

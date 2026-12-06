@@ -1,3 +1,4 @@
+import { AdminRuleSetsModule } from './admin-rulesets/admin-rulesets.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { CartModule } from './cart/cart.module.js';
@@ -30,6 +31,7 @@ import { AdminOrdersModule } from './admin-orders/admin-orders.module.js';
     AdminVouchersModule,
     AdminPromotionsModule,
     AdminOrdersModule,
+    AdminRuleSetsModule,
     PaymentsModule,
     ReviewsModule,
   ],

@@ -1646,3 +1646,46 @@ Kiểm tra giao diện chi tiết đơn hàng trên desktop và mobile, đồng 
 ### AI hỗ trợ
 
 ChatGPT hỗ trợ sắp xếp kết quả khảo sát, đề xuất cách diễn đạt báo cáo, bảng ưu tiên, bản nháp câu trả lời kiểm tra kiến thức và các bước kiểm tra Git. Đạt cung cấp kết quả quan sát, thực hiện thao tác, lưu file, commit và push trên nhánh của mình. Phần kiến thức cần được Đạt đọc lại và luyện giải thích trước khi xác nhận hoàn thành checklist ở issue cha.
+
+---
+
+## P5 / DAT-20261206-7C41D9B3-001
+
+* Thời gian ghi: 2026-12-06T18:12:21+07:00
+* Thời gian thực hiện: 06/12/2026, trong phiên làm việc này
+* Mã phiên nhật ký: DAT-20261206-7C41D9B3
+* Người prompt: Đạt
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PD-1.3
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Cập nhật bảng nguồn P5 và xử lý dấu sao trên ảnh hero ở lớp giao diện.
+
+### Prompt
+
+Tóm lược: Đạt cung cấp thông tin bàn giao về nguồn ảnh, chuỗi khung WebP, poster và video. Đạt yêu cầu cập nhật bảng nguồn và thực hiện thay đổi giao diện.
+
+### Kết quả đề xuất
+
+Cập nhật bảng nguồn và dùng lớp phủ lấy nền cỏ lân cận để che dấu sao khi hiển thị ảnh hero hoặc poster intro. Tệp ảnh gốc được giữ nguyên.
+
+### Phản biện
+
+Tên dịch vụ AI tạo ảnh home và bộ story chưa có bằng chứng cụ thể. FFmpeg được ghi riêng là công cụ xử lý tệp.
+
+### Quyết định của nhóm
+
+Theo thông tin bàn giao Đạt cung cấp, dấu sao được xử lý ở giao diện và file gốc được giữ nguyên. Đạt xác nhận quyền dùng trong DAYORA và 30 ảnh SKU đều được tạo bằng ChatGPT.
+
+### Người kiểm tra
+
+Codex kiểm tra cấu trúc bảng, đường dẫn và bản vá. Chờ Đạt kiểm tra giao diện trên bản chạy của nhóm.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu 61 dòng với danh sách tệp Git, kiểm tra manifest và cách dùng ảnh trong hai trạng thái của trang chủ. Chưa kiểm tra trên bản chạy của dự án. Tệp bàn giao gồm `docs/SOURCE-INVENTORY.md`, `docs/ai-logs/dat.md`, `apps/web/src/pages/HomePage.tsx` và `apps/web/src/pages/home-hero.css`.

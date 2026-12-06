@@ -1,100 +1,37 @@
-## Cấu hình cổng thanh toán VNPay Sandbox
+## Cấu hình thanh toán SePay Test mode
 
-| Nội dung | Return URL | IPN URL |
-| --- | --- | --- |
-| Ai gọi | Trình duyệt của khách | Máy chủ VNPay |
-| Local | `http://localhost:5173/thanh-toan/ket-qua` | Cần địa chỉ public để VNPay gọi được |
-| Deploy | `https://<mien-vercel>/thanh-toan/ket-qua` | `https://<mien-render>/api/payments/vnpay/ipn` |
-| Mục đích | Hiển thị kết quả thanh toán cho khách | Xác minh kết quả và cập nhật thanh toán trong DB |
-| Cấu hình ở đâu | Biến `VNP_RETURN_URL` của API | Cấu hình IPN trên cổng VNPay Sandbox |
+Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611).
 
-Các miền trong dấu `<...>` là giá trị mẫu, cần thay bằng địa chỉ triển khai của nhóm trước khi cấu hình Sandbox.
+### Chuẩn bị API trên Render
 
-### Return URL
+1. Xác nhận commit backend được review và đúng database đích của nhóm. Nếu có migration mới, áp dụng bằng `npm exec -w api -- prisma migrate deploy` trước khi khởi động bản mới. Trên Windows PowerShell có thể dùng `npm.cmd`.
+2. Trong Render → Environment, thêm `SEPAY_ACCOUNT_NUMBER`, `SEPAY_ACCOUNT_NAME`, `SEPAY_BANK` theo tài khoản giả lập và `SEPAY_WEBHOOK_KEY` lấy từ kho được cấp quyền. Dùng cùng khóa cho Render và SePay, rồi deploy commit đã kiểm tra.
+3. Ghi SHA đang Live và kiểm tra [API health](https://ecommerce-dayora-project.onrender.com/api/health). HTTP 200 ở endpoint này xác nhận dịch vụ chạy.
 
-Sau khi thanh toán, trình duyệt chuyển khách về trang `/thanh-toan/ket-qua`. Trang web hiển thị kết quả dựa trên thông tin đã được API kiểm tra.
+### Khai webhook trong SePay
 
-API có route `GET /api/payments/vnpay/return` để kiểm tra và trả kết quả. Route này chỉ đọc dữ liệu. Trạng thái thanh toán được cập nhật qua IPN vì khách có thể đóng tab trước khi quay về web và tham số trên URL có thể bị sửa.
+1. Mở **Test mode → Tích hợp Webhook → Thêm webhook**. Chọn tài khoản giả lập **DAYORA TEST**, loại giao dịch **Tất cả**, định dạng **JSON** và xác thực **API Key**.
+2. Đặt URL nhận POST là `https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook`. Nhập cùng khóa đã cấu hình trên Render.
+3. Bật **Tự động gửi lại khi server trả lỗi**, lưu và mở lại để xác nhận công tắc. Theo dõi mã HTTP và số lần gửi trong nhật ký Test mode.
 
-### IPN URL
+### Chạy thử cùng QA
 
-VNPay gọi `GET /api/payments/vnpay/ipn` qua địa chỉ public của API. API kiểm tra chữ ký HMAC-SHA512, đơn hàng và số tiền trước khi cập nhật kết quả thanh toán.
+Phối hợp với Ngọc theo [#613](https://github.com/NguyenTienMinh2510/dayora/issues/613). Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
 
-IPN hợp lệ được xử lý thành công trả mã `00`. Giao dịch đã xử lý nhận lại IPN trả mã `02`, đồng thời bảo đảm trừ tồn một lần.
-
-VNPay cần truy cập được IPN từ Internet. Khi thử trên máy cá nhân, nhóm cần tunnel public hoặc API đã deploy để nhận callback.
-
-## Kiểm tra thanh toán VNPay Sandbox
-
-### Chuẩn bị
-
-- API đã có cấu hình Sandbox trong `.env` cục bộ hoặc biến môi trường trên server.
-- IPN URL public đã được cấu hình trên cổng VNPay Sandbox.
-- Xác nhận đúng DB thử nghiệm. Đối chiếu migration trước khi demo và báo Liêm nếu có migration chưa áp.
-- Chuẩn bị tài khoản khách và đơn còn hạn thanh toán, tổng tiền từ 5.000 VNĐ theo hướng dẫn bài tập.
-
-### Thử giao dịch thành công
-
-Thông tin thẻ thử nghiệm theo hướng dẫn task:
-
-| Thông tin | Giá trị |
+| Ca | Kết quả mong đợi |
 | --- | --- |
-| Ngân hàng | NCB |
-| Số thẻ | 9704198526191432198 |
-| Chủ thẻ | NGUYEN VAN A |
-| Ngày phát hành | 07/15 |
-| OTP | 123456 |
+| Giao dịch hợp lệ | Webhook được ghi nhận, đơn `CONFIRMED`, thanh toán `PAID`, tồn và số lượng giữ giảm đúng số lượng mua |
+| Thiếu hoặc sai API Key | API trả 401, dữ liệu nghiệp vụ giữ nguyên |
+| Số tiền lệch | Đơn giữ trạng thái chưa xác nhận, giao dịch được ghi nhận để đối soát |
+| Gửi lại cùng mã giao dịch | API ghi nhận đã xử lý, tồn chỉ giảm ở lần đầu |
 
-1. Đăng nhập DAYORA, chọn sản phẩm còn hàng và thêm vào giỏ.
-2. Tạo đơn, chọn VNPay và mở trang thanh toán Sandbox.
-3. Chọn ngân hàng NCB, nhập thông tin thẻ thử nghiệm và OTP.
-4. Sau thanh toán, kiểm tra trình duyệt trở về `/thanh-toan/ket-qua`.
-5. Kiểm tra API đã nhận IPN hợp lệ, phản hồi `RspCode` là `00`.
-6. Với đơn thông thường còn hạn, đối chiếu DB có trạng thái đơn `CONFIRMED`, thanh toán `PAID` và tồn kho được cập nhật đúng số lượng mua.
-7. Lưu kết quả thực tế. Nếu thiếu cấu hình hoặc callback chưa tới, ghi rõ bước đang vướng.
-
-### Thử IPN có chữ ký sai
-
-Khi API local đang chạy, thực hiện:
-
-```bash
-curl -i -G "http://localhost:3000/api/payments/vnpay/ipn" \
-  --data-urlencode "vnp_TxnRef=TEST" \
-  --data-urlencode "vnp_SecureHash=sai"
-```
-
-Kết quả mong đợi trong JSON:
-
-```json
-{"RspCode":"97","Message":"Invalid signature"}
-```
-
-Theo phần xử lý hiện tại, thiếu `VNP_HASH_SECRET` cũng trả mã `97`. Cần kiểm tra cấu hình để xác định đúng điều kiện thử.
-
-### Thử gửi lại IPN hợp lệ
-
-1. Lấy URL IPN đầy đủ từ lần Sandbox thanh toán thành công đã được API xử lý.
-2. Ghi lại trạng thái đơn, trạng thái thanh toán, tồn kho và tồn đang giữ của các SKU liên quan.
-3. Dùng Postman gửi GET tới đúng URL đó, giữ nguyên toàn bộ query string và chữ ký.
-4. Kiểm tra phản hồi:
-
-```json
-{"RspCode":"02","Message":"Order already confirmed"}
-```
-
-5. Đối chiếu DB sau lần gửi lại. Tồn kho và tồn đang giữ giữ nguyên so với trước lần gửi lại, đồng thời không có thêm cập nhật thanh toán hoặc nhật ký trạng thái do IPN lặp.
-
-URL IPN dùng để gửi lại phải được lưu cục bộ phục vụ kiểm tra. Tài liệu chỉ ghi quy trình và kết quả đã che thông tin giao dịch. Khóa thật được lưu trong cấu hình bí mật.
-
-### Ghi kết quả thực hiện
-
-Sau khi chạy, ghi ngày kiểm tra, môi trường, commit, mã đơn thử, phản hồi thực tế và kết quả đối chiếu DB. Các bước chưa thực hiện để trạng thái “Chưa kiểm tra”.
+Ghi giờ chạy, môi trường, SHA, mã đơn, mã giao dịch thử, mã HTTP và dữ liệu trước–sau. Che khóa và header xác thực trong minh chứng. Lưu kết quả test mock riêng với kết quả SePay Test mode.
 
 ## Tài khoản ngoài — theo dõi PM
 
 Task: `SETUP-ACCOUNTS-PM`. Liêm xác nhận ngày 29/11/2026: Liêm (PM) đứng tên chính, Kiệt và Ngọc cùng quản lý. Email đứng tên đã được Liêm xác nhận: liemnguyen.workspace@gmail.com; tài khoản GitHub: liemnguyen-work. Quyền thực tế trên từng dịch vụ và tình trạng tạo các tài khoản vẫn cần xác minh. Chỉ ghi tên dịch vụ, người phụ trách và mô tả nơi lưu chung; không ghi khóa, mật khẩu, mã khôi phục hoặc liên kết chứa thông tin bí mật.
 
-SePay Test mode thay việc đăng ký VNPay Sandbox theo quyết định nhóm ngày 26/11/2026. Hướng dẫn thanh toán ở phần trước của RUNBOOK thuộc phần DO cần cập nhật; không dùng phần cũ làm hướng dẫn SePay.
+SePay Test mode là môi trường thanh toán thử nghiệm theo quyết định K12 ngày 26/11/2026. Xem quy trình cấu hình và kiểm thử ở đầu RUNBOOK.
 
 ### URL đã đối chiếu để QA nghiệm thu — 01/12/2026
 

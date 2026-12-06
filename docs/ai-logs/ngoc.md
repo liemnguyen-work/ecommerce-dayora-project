@@ -1393,3 +1393,273 @@ Ngọc kiểm tra diff và phạm vi file đã stage trên máy. ChatGPT đối 
 - Cả 12 ca để trống Actual và Ngày, trạng thái `Chưa chạy`.
 - Phản hồi API, tác vụ hết hạn 15 phút, dữ liệu trạng thái trong CSDL và `OrderStatusLog` sẽ được kiểm chứng ở bước chạy ca.
 - Minh chứng [commit `d8bb3e9` trên nhánh `prj/p3-qa-1`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/d8bb3e9).
+
+---
+
+## P4 / ngoc-20261204-30e9-01
+
+* Thời gian ghi: 2026-12-04T16:02:13+07:00
+* Thời gian thực hiện: 2026-12-04
+* Mã phiên nhật ký: `ngoc-20261204-30e9`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.1` — #305](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/305)
+
+### Công cụ
+
+ChatGPT để góp ý nội dung và rà bản đã chỉnh. VS Code và Git để sửa tài liệu, kiểm tra diff, commit và push.
+
+### Mục đích
+
+Hoàn thiện ma trận phân loại đầu vào cho Kit Builder theo AC02 và R01–R05 trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Ngọc nhờ ChatGPT xem phần ma trận đang soạn, góp ý cách chia nhóm dữ liệu và đối chiếu với yêu cầu của task. Ngọc cung cấp ảnh giao diện DAYORA và phản hồi của Liêm về ngân sách và dữ liệu QA. Sau khi chỉnh, Ngọc gửi lại diff để ChatGPT rà phần thay đổi trước khi commit.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý chia ma trận theo bốn trục gồm tình huống, số người, ngân sách và đồ đã có. Ngọc dùng gợi ý bổ sung giá trị biên cho số người, so ngân sách ở ba mức dưới, bằng và trên tổng dự kiến, đồng thời tách trường hợp đồ đã có đủ sức chứa với trường hợp mới đáp ứng một phần nhu cầu.
+
+### Phản biện
+
+Ngọc đối chiếu ảnh giao diện và chỉnh ba tình huống thành Picnic, Hẹn hò và Đi biển. Sau khi Liêm xác nhận FR06 yêu cầu ngân sách dương, Ngọc giữ 200.000đ làm mốc thử và bổ sung ví dụ ngân sách hợp lệ dưới mốc này. Ngọc để phần SKU, số lượng và số tiền cụ thể chờ RuleSet và snapshot SKU cùng mốc được xác nhận.
+
+### Quyết định của nhóm
+
+Theo xác nhận của Liêm, tổng dự kiến được tính bằng tiền hàng trừ khoản giảm hợp lệ cộng phí giao. Khi chưa có địa chỉ, tổng được ghi là tạm tính. Chỉ tính khoản giảm khi ca kiểm thử có khai báo. Tồn khả dụng được tính bằng `stock − reserved`.
+
+Sau khi rà lại diff với ChatGPT, Ngọc chốt phần ma trận đầu vào cho bước `PRJ-P4-QA-1.1`. Kiểm thử chức năng Kit Builder chưa chạy.
+
+### Người kiểm tra
+
+Ngọc chỉnh tài liệu và kiểm tra diff trên máy. ChatGPT rà lại diff Ngọc gửi và xác nhận phần thay đổi chỉ bổ sung mục P4. Liêm xác nhận cách hiểu yêu cầu về ngân sách và dữ liệu QA.
+
+### Kiểm tra và minh chứng
+
+- `git diff --check` và `git diff --cached --check` không báo lỗi khoảng trắng.
+- Diff staged chỉ có `docs/testing/TEST-CASES.md`, thêm 15 dòng.
+- Đã push commit [`daddbb6`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/daddbb6) lên nhánh `prj/p4-qa-1`.
+
+---
+
+## P4 / ngoc-20261205-967c-01
+
+* Thời gian ghi: 2026-12-05T01:16:02+07:00
+* Thời gian thực hiện: 2026-12-05
+* Mã phiên nhật ký: `ngoc-20261205-967c`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.2` — #307](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/307), mục `ngoc-20261204-30e9-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại nội dung ca kiểm thử.
+
+### Mục đích
+
+Hoàn thiện bảng ca kiểm thử theo quy tắc R01–R07 của Kit Builder trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.2` và nhờ ChatGPT rà phần ca kiểm thử đã viết. Ngọc yêu cầu đối chiếu phạm vi và Expected của từng ca, đồng thời giữ cách trình bày đã dùng ở P2 và P3.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý tách tiền điều kiện, bước thao tác và dữ liệu đầu vào thành các cột riêng, đồng thời đặt phần tính tay trong Expected. ChatGPT đưa bản Markdown đề xuất để Ngọc đối chiếu khi chỉnh bảng.
+
+### Phản biện
+
+Ngọc sửa lại theo góp ý và yêu cầu rà lần nữa xem các ca có đúng phạm vi và kỳ vọng hay không. Lượt rà sau tập trung vào hai ca checkout. Với ca đổi giá, khách phải xác nhận lại tổng mới trước khi tạo đơn. Với ca hai khách cùng đặt SKU cuối, chỉ một đơn được giữ hàng. Ngọc giữ R06 và R07 trong phạm vi các luồng liên quan đến bộ Kit Builder.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm về RuleSet và SKU dùng để chạy 17 ca. Theo xác nhận trước của Liêm, 200.000 đ là mốc thử và phí giao khi chưa có địa chỉ là tạm tính.
+
+### Người kiểm tra
+
+Ngọc cung cấp yêu cầu, chỉnh bảng ca và nhờ ChatGPT rà lại. ChatGPT đối chiếu bản nội dung sau khi chỉnh với yêu cầu của bước `.2` và kiểm tra phần tính tay trong Expected. Bản rà đạt phạm vi soạn ca R01–R07.
+
+### Kiểm tra và minh chứng
+
+- Bảng có 17 ca. Các ca có đầu vào, thao tác và Expected để đối chiếu khi chạy.
+- Actual và Ngày để trống. Trạng thái của các ca là **Chưa chạy**.
+- Kết quả trên là rà nội dung tài liệu. Tại thời điểm ghi, commit bước `.2` chưa được xác nhận. Theo dõi thay đổi trên [PR Draft #751](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/751).
+
+## P4 / ngoc-20261205-6b2f-01
+
+* Thời gian ghi: [thời điểm ghi thực tế]
+* Thời gian thực hiện: 2026-12-05
+* Mã phiên nhật ký: `ngoc-20261205-6b2f`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P4-QA-1.3` — #308](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/308), mục `ngoc-20261205-967c-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại ca kiểm thử Kit Builder.
+
+### Mục đích
+
+Hoàn thiện bảng 24 ca AC02 trong `docs/testing/TEST-CASES.md`. Bổ sung ca kiểm tra giá trị biên và dữ liệu không hợp lệ, đồng thời rà lại cách đặt mã và kết quả kỳ vọng.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước 1.3 và gửi phần bảng đang làm để ChatGPT rà. Ngọc yêu cầu kiểm tra phạm vi, cách đặt tên, dữ liệu đầu vào và Expected của từng ca, theo cách trình bày đã dùng ở các phase trước.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất Markdown cho 10 ca `KB-15` đến `KB-24`, góp ý đưa ba ca R06–R07 vào bảng riêng và bổ sung SKU, số lượng, tổng tạm tính còn thiếu ở một số ca đã viết từ bước 1.2. Ngọc áp dụng phần phù hợp vào file trên VS Code rồi gửi bản đã sửa để rà lại.
+
+### Phản biện
+
+Ngọc yêu cầu làm rõ ca nào được thêm ở bước 1.3 và vì sao góp ý mới ảnh hưởng đến các ca đã commit ở bước 1.2. Sau khi đối chiếu lại, Ngọc giữ ngân sách hiện tại và giữ hai lượt của `KB-02` vì chúng kiểm tra định mức theo số người. Phần chỉnh ở các ca cũ tập trung vào việc ghi rõ Expected để có thể đối chiếu khi chạy.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước 1.3. Bảng AC02 gồm 14 ca đã soạn ở bước 1.2 và 10 ca bổ sung ở bước 1.3. Ba ca R06–R07 được giữ ở bảng riêng.
+
+### Người kiểm tra
+
+Ngọc chỉnh tài liệu, gửi lại bản đã chỉnh và kiểm tra diff trên máy. ChatGPT rà mã ca, phạm vi và các phép tính trong nội dung Ngọc gửi, sau đó chỉ ra những dòng cần bổ sung.
+
+### Kiểm tra và minh chứng
+
+- `git diff --check HEAD` đã chạy và không báo lỗi khoảng trắng.
+- Tại lần kiểm tra trước khi bổ sung nhật ký, `git diff --stat HEAD` ghi nhận chỉ `docs/testing/TEST-CASES.md` thay đổi.
+- Chưa chạy kiểm thử chức năng Kit Builder. Cột Actual và Ngày vẫn để trống, trạng thái các ca là **Chưa chạy**.
+
+---
+
+## P5 / ngoc-20261206-4e8b-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-06 đến 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261206-4e8b`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.1` — #294](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/294)
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại ca kiểm thử phân quyền.
+
+### Mục đích
+
+Hoàn thiện năm ca phân quyền trong `docs/testing/TEST-CASES.md` theo AC07, NFR04 và cách trình bày của các phase trước.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.1` và nhờ ChatGPT đối chiếu phạm vi, cách đặt mã và Expected của từng ca. Sau khi lưu bảng ca, Ngọc gửi ảnh diff để rà lại trước khi commit.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất bảng Markdown gồm năm ca về quyền xem đơn, hủy đơn, cập nhật giỏ, truy cập API quản trị và truy cập API khi chưa đăng nhập. Với ca giỏ hàng, ChatGPT góp ý đưa quy tắc xác định danh tính từ phiên đăng nhập lên ghi chú chung để Expected tập trung vào kết quả quan sát được khi chạy ca.
+
+### Phản biện
+
+Ngọc đối chiếu với bảng tổng hợp cũ và hỏi vì sao một số mã có hậu tố `b` hoặc `c`. Bản đã lưu giữ mã `SEC-01b` theo hướng dẫn và dùng `SEC-01c`, `SEC-02b` cho hai ca chưa có mã riêng. Expected của ca giỏ hàng được chỉnh để ghi rõ API trả HTTP `400 Bad Request` và nội dung, số lượng của cả hai giỏ giữ nguyên.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.1`. Bảng Phase 5 bổ sung năm ca phân quyền theo phạm vi của sub-issue.
+
+### Người kiểm tra
+
+Ngọc đối chiếu cách đặt mã với bảng cũ và gửi ảnh diff của bản đã lưu. ChatGPT rà lại phạm vi, mã ca và Expected trong ảnh, xác nhận bảng có đủ năm ca. Cột Actual và Ngày để trống, trạng thái từng ca là **Chưa chạy**.
+
+### Kiểm tra và minh chứng
+
+- Ảnh diff nhật ký được chụp lúc `2026-12-07T00:26:34+07:00`.
+- `git diff --check HEAD` không báo lỗi khoảng trắng cho `docs/testing/TEST-CASES.md` và `docs/ai-logs/ngoc.md` trước khi tạo commit cục bộ.
+- Chưa chạy kiểm thử chức năng.
+
+---
+
+## P5 / ngoc-20261207-b27e-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-b27e`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.2` — #295](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/295), mục `ngoc-20261206-4e8b-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại bảng ca kiểm thử an toàn hệ thống.
+
+### Mục đích
+
+Hoàn thiện năm ca an toàn hệ thống trong `docs/testing/TEST-CASES.md`, theo cách trình bày của bảng phân quyền ở bước `.1`.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu soạn năm ca an toàn hệ thống. Sau khi xem bản đề xuất, Ngọc yêu cầu đối chiếu từng ca với hướng dẫn của bước `.2`, phạm vi công việc và cách trình bày đã dùng từ đầu.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất bảng Markdown gồm năm ca về giới hạn đăng nhập sai, cookie phiên, CORS, header bảo mật và quét bí mật. Các mã `SEC-08` đến `SEC-12` được dùng để nối tiếp dãy mã trong bảng tổng hợp.
+
+### Phản biện
+
+Qua lượt đối chiếu, `SEC-08` được bổ sung tên API và tách kịch bản kiểm tra ngưỡng đăng nhập sai khỏi kịch bản đặt lại bộ đếm sau khi đăng nhập thành công. `SEC-10` được bổ sung cách dùng DevTools để đối chiếu header và xác nhận khả năng đọc phản hồi của từng origin. Các ca header bảo mật và quét bí mật giữ Expected theo yêu cầu của task.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.2`. Bản chốt gồm năm ca an toàn hệ thống đặt sau bảng phân quyền của Phase 5.
+
+### Người kiểm tra
+
+Ngọc đọc bản đề xuất và yêu cầu rà lại phạm vi. ChatGPT đối chiếu năm ca với hướng dẫn của bước `.2`, làm rõ `SEC-08` và `SEC-10` rồi gửi bản Markdown cuối.
+
+### Kiểm tra và minh chứng
+
+- Ảnh Terminal xác nhận nhánh `prj/p5-qa-1` đã cập nhật từ `main` tới commit `c488250`.
+- Cả năm ca có Expected. Cột Actual và Ngày để trống, trạng thái là **Chưa chạy**.
+- Chưa chạy kiểm thử chức năng và chưa xác nhận commit của bước `.2`.
+
+---
+
+## P5 / ngoc-20261207-d3c8-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-d3c8`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.3` — #296](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/296), mục `ngoc-20261207-b27e-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại nội dung Chương 4.
+
+### Mục đích
+
+Hoàn thiện Chương 4 trong `docs/report/CH4-kiem-thu.md`, gồm phạm vi, kế hoạch kiểm thử, ma trận truy vết, minh chứng đã có và danh sách ca chờ chạy.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.3` và nhờ ChatGPT đối chiếu nội dung Chương 4 với tài liệu kiểm thử hiện có. Ngọc yêu cầu rà lại phạm vi công việc và làm rõ phần nào có thể chốt trước khi chạy test P5.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý tổ chức nội dung từ mục 4.1 đến 4.7 và liên kết từng yêu cầu với ca kiểm thử hoặc file test đã xác nhận. ChatGPT đưa bản Markdown đề xuất, trong đó kết quả P1–P2 được ghi theo đúng lượt chạy và nguồn minh chứng.
+
+### Phản biện
+
+Ngọc hỏi có cần chạy test P5 trước khi chốt Chương 4 không. Sau khi đối chiếu yêu cầu của hai bước, bản chốt giữ 10 ca P5 ở trạng thái **Chưa chạy** và dành phần kết quả thực thi, độ bao phủ và retest cho bước `.4`. Ma trận ghi rõ FR17 còn chờ xác nhận file test và FR18 phụ thuộc phạm vi triển khai.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.3`. Bản Chương 4 gồm kế hoạch kiểm thử, ma trận truy vết và các kết quả lịch sử đã có minh chứng.
+
+### Người kiểm tra
+
+Ngọc xem bản đề xuất, hỏi lại về thứ tự soạn báo cáo và chạy test, rồi yêu cầu rà phạm vi lần cuối. ChatGPT đối chiếu các mục của chương, mã yêu cầu, nguồn minh chứng và trạng thái ca với đầu ra của bước `.3`. Bản rà đạt phạm vi soạn Chương 4.
+
+### Kiểm tra và minh chứng
+
+- Bản Markdown có đủ mục 4.1–4.7, 18 yêu cầu chức năng và 5 yêu cầu phi chức năng.
+- Đã đối chiếu kết quả lịch sử P1–P2 với tài liệu kiểm thử. Danh sách 10 ca P5 giữ trạng thái **Chưa chạy**.
+- Kết quả trên là rà nội dung tài liệu. Chưa chạy kiểm thử P5 và chưa xác nhận commit của bước `.3`.

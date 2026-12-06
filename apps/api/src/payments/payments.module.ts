@@ -1,12 +1,14 @@
+import { SepayWebhookController } from './sepay-webhook.controller.js';
+import { SepayWebhookService } from './sepay-webhook.service.js';
+import { SepayQrController } from './sepay-qr.controller.js';
+import { SepayQrService } from './sepay-qr.service.js';
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
-import { PaymentsController } from './payments.controller.js';
-import { PaymentsService } from './payments.service.js';
 
 @Module({
   imports: [AuthModule, PrismaModule],
-  controllers: [PaymentsController],
-  providers: [PaymentsService],
+  controllers: [SepayWebhookController, SepayQrController],
+  providers: [SepayQrService, SepayWebhookService],
 })
 export class PaymentsModule {}

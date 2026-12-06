@@ -241,6 +241,7 @@
 |---|---|---|
 | `id` | `String` | không |
 | `orderId` | `String` | không |
+| `referenceCode` | `String` | không |
 | `order` | `Order` (quan hệ) | không |
 | `provider` | `String` | không |
 | `amount` | `Int` | không |
@@ -248,6 +249,7 @@
 | `responseCode` | `String` | có |
 | `status` | `PaymentStatus` | không |
 | `rawPayload` | `Json` | không |
+| `paidAt` | `DateTime` | có |
 | `createdAt` | `DateTime` | không |
 
 ### Review
@@ -315,8 +317,6 @@
 - `GET /me/viewed`
 - `GET /orders`
 - `GET /orders/:id`
-- `GET /payments/vnpay/ipn`
-- `GET /payments/vnpay/return`
 - `GET /products`
 - `GET /products/:slug`
 - `GET /products/:slug/reviews`
@@ -357,19 +357,20 @@
 - `POST /orders`
 - `POST /orders/:id/cancel`
 - `POST /orders/preview`
-- `POST /payments/vnpay/:orderId`
+- `POST /payments/sepay/:orderId`
+- `POST /payments/sepay/webhook`
 - `POST /reviews`
 
-## Thay đổi đã chốt, chưa có trong code: cổng thanh toán SePay
+## Cổng thanh toán SePay
 
-Từ 26/11/2026 nhóm dùng SePay thay VNPay (DECISIONS K12). Bảng route ở trên và khối dữ liệu bên dưới vẫn là của VNPay cho đến khi PR của BD1 (PRJ-P3-BD1-SEPAY) merge; PR đó phải sinh lại hợp đồng bằng công cụ, không sửa tay. Route đích:
+Từ 26/11/2026 nhóm dùng SePay theo DECISIONS K12. Các route thanh toán của nhánh này:
 
 | Route | Xác thực | Vào | Ra |
 |---|---|---|---|
 | `POST /payments/sepay/:orderId` | JWT, đúng chủ đơn | không có body | `{ qrUrl, accountNumber, accountName, bank, amount, content, expiresAt }`; 404 sai chủ đơn, 409 đơn không còn thanh toán được |
 | `POST /payments/sepay/webhook` | header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>` | JSON SePay: `id`, `gateway`, `transactionDate`, `accountNumber`, `subAccount`, `code`, `content`, `transferType`, `transferAmount`, `accumulated`, `referenceCode` | 200 `{ "success": true }` khi đã nhận (kể cả trùng hoặc lệch tiền, để SePay không gửi lại); 401 sai khóa |
 
-Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payments/vnpay/ipn`. Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id` có sẵn. Bảng `Payment` giữ nguyên: `provider = 'SEPAY'`, `txnNo` = `id` của SePay.
+Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id`. `Payment.provider = 'SEPAY'`, `txnNo` là `id` giao dịch SePay. Giao dịch chưa tìm thấy đơn được lưu trong `PaymentWebhookEvent` theo quyết định D12; lỗi lưu trả 5xx để có thể gửi lại.
 
 ### Bổ sung đối soát được PM chốt ngày 01/12/2026 — D12
 
@@ -1420,6 +1421,18 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "referenceCode": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "paidAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": true,
+    "relation": false
    }
   },
   "Review": {
@@ -1577,6 +1590,50 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    }
+  },
+  "PaymentWebhookEvent": {
+   "id": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "provider": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "txnNo": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "amount": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedCode": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "result": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
+   }
   }
  },
  "routes": [
@@ -1603,8 +1660,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
   "GET /me/viewed",
   "GET /orders",
   "GET /orders/:id",
-  "GET /payments/vnpay/ipn",
-  "GET /payments/vnpay/return",
   "GET /products",
   "GET /products/:slug",
   "GET /products/:slug/reviews",
@@ -1645,7 +1700,8 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
   "POST /orders",
   "POST /orders/:id/cancel",
   "POST /orders/preview",
-  "POST /payments/vnpay/:orderId",
+  "POST /payments/sepay/:orderId",
+  "POST /payments/sepay/webhook",
   "POST /reviews"
  ]
 }
