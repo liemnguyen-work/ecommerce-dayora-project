@@ -7823,3 +7823,52 @@ AI đối chiếu task đính kèm và remote report/test paths; Liêm cung cấ
 - Main có payments-contract.spec.ts, payments.spec.ts, sepay-qr-http.spec.ts, sepay-qr.spec.ts, sepay-unmatched.spec.ts, sepay-webhook-http.spec.ts, sepay-webhook.spec.ts.
 - Working branch vẫn prj/p3-pm-1, chỉ log Liêm dirty; chỉ fetch refs, không pull/merge/checkout hoặc chạy DB.
 - Chỉ nối log này, giữ byte cũ, chưa commit/push. Bộ bàn giao ngày 06/12 là snapshot lịch sử, không tự ghi đè hoặc tuyên bố đã chứa mục ngày 07/12.
+
+
+---
+
+## P3 / LIEM-20261207-P3TEST-C8N-002
+
+* Thời gian ghi: 2026-12-07T02:27:16.233+07:00
+* Thời gian thực hiện: Lượt chạy suite và hoàn thiện báo cáo PRJ-P3-PM-1.3 ngày 07/12/2026.
+* Mã phiên nhật ký: LIEM-20261207-P3TEST-C8N
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: LIEM-20261207-P3TEST-C8N-001; PRJ-P3-PM-1.3; PR nhóm 744; task nhóm 324
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js/npm/Vitest, Prisma generate và System.Drawing để hiển thị lại output thành hình có nhãn nguồn. Không điều khiển kho mật khẩu hoặc dùng dữ liệu bí mật.
+
+### Mục đích
+
+Chạy kiểm thử SePay đúng phiên bản, lập bảng kết quả thực tế và bằng chứng để hoàn thiện bước báo cáo, chỉ sử dụng định danh và repo thuộc phạm vi nhóm.
+
+### Prompt
+
+Tóm lược: Liêm giao thực hiện để đóng bước .3, yêu cầu nội dung mới và AI log không có tên hoặc tham chiếu repo ngoài phạm vi nhóm. Không đưa nguyên văn các định danh bị loại vào mục log.
+
+### Kết quả đề xuất
+
+Tạo worktree tạm cố định SHA 00865f64ab9e9bd55c78f8d055e550ec978c55c6, dùng dependency cùng lockfile đã cài, sinh Prisma Client 6.19.3 mà không kết nối DB. Lần đầu 20 test chạy đạt nhưng 3 suite không nạp được vì chưa liên kết dependency nested của API; sau liên kết namespace dependency và dotenv-expand đã chạy lại không đổi code/test: 7 file, 25/25 test đạt, exit 0. Node v26.13.1, npm11.20.0, Vitest4.1.12; thực thi 07/12 02:15:12–02:15:19 UTC+07. npm run lint và npm run build đều exit 0. Soạn lại báo cáo với mục 3 chứa đúng25 tên ca, input/expected/actual/file test, TXT/JSON và metadata. Đính kèm ảnh output được dựng lại từ log thật, ghi rõ không phải ảnh chụp cửa sổ Terminal.
+
+### Phản biện
+
+Prisma service và HTTP Nest/Supertest dùng mock/provider override, không chứng minh unique/rollback/concurrency PostgreSQL hoặc đơn QA đã PAID. Log database unavailable là lỗi cố ý trong ca HTTP trả500. Ca duplicate giả lập P2002 và sự kiện cũ, không phải hai giao dịch thật. Build có cảnh báo chunk web lớn, Node local khác Node24.16.0 pipeline; không coi local pass là CI đã pass. Ảnh SePay200/429ms là bằng chứng kết nối riêng, chưa có response body/timestamp giao dịch để xác nhận E2E. Một từ ngữ tiếng Việt thông thường trong tài liệu học được bộ rà đánh dấu trùng hình thức tên riêng; đã phân loại đúng và không sửa phần không liên quan.
+
+### Quyết định của nhóm
+
+Liêm đã cho phép hoàn thiện bước .3 và thực hiện quy trình đưa báo cáo lên nhánh để đóng task khi đạt tiêu chí. Ghi đủ suite hiện hành, giữ các giới hạn DB/Test mode, không tự xác nhận reviewer đã duyệt hoặc toàn P3 hoàn tất. Không chạy seed/migration/apply hoặc POST webhook. Việc commit/push/đóng issue được xác nhận riêng bằng kết quả GitHub sau khi kiểm cuối; không ghi trước như đã xảy ra.
+
+### Người kiểm tra
+
+AI đọc tất cả7 file test và service, chạy suite/lint/build, đối chiếu25 tên ca từ JSON và output; Liêm giao việc. Ngọc là reviewer dự kiến, chưa có nhận xét duyệt mới trong lượt này.
+
+### Kiểm tra và minh chứng
+
+- Code/test tham chiếu 00865f64ab9e9bd55c78f8d055e550ec978c55c6; lệnh npm test -w api -- sepay payments với verbose/json và maxWorkers1. Kết quả25/25,7/7file, exit0; TXT/JSON gốc trong docs/report/evidence/PRJ-P3-PM-1.3/.
+- Chạy git diff --exit-code theo7spec và toàn apps/api/apps/web/package files so với mốc nguồn: exit0. Nhánh PM đã đồng bộ cùng main để reviewer chạy lại được; không sửa source/test.
+- Log cũ được lưu riêng commit cd0b522, main đồng bộ tại c415dbc; không conflict và giữ nội dung log cũ sau chuẩn hóa xuống dòng. Commit6772938 chỉ làm sạch4 dòng tham chiếu trong RUNBOOK/log vận hành, không đổi kết quả công việc của thành viên.
+- Đã kiểm5 nhóm điều kiện,52linklocal, hash của mọi file evidence,25tên test giữ nguyên; đối chiếu hình hiển thị output và không phát hiện cắt chữ trong bản PNG.
+- Bộ rà nội dung trên các file văn bản tracked và bằng chứng không còn định danh ngoài phạm vi đã loại, không phát hiện mẫu khóa rõ ràng; không gọi đây là chứng nhận bảo mật tuyệt đối cho dữ liệu nhị phân.
+- Chỉ nối mục này vào log Liêm, giữ nguyên byte cũ. Báo cáo/bằng chứng/log đang chuẩn bị commit đúng bước; chưa ghi trạng thái closure hoặc CI mới trước khi có kết quả.

@@ -3,25 +3,30 @@ tags: [report, phase/P3, payment]
 ---
 # Chương 3 — Thanh toán SePay và vòng đời đơn hàng
 
-Task: PRJ-P3-PM-1 · Người phụ trách: PM Liêm · Reviewer: QA Ngọc.
+Task: PRJ-P3-PM-1 · Bước báo cáo: PRJ-P3-PM-1.3 · Người thực hiện: PM Liêm · Reviewer dự kiến: QA Ngọc (chưa ghi nhận duyệt lượt này).
 
 ## 1. Phạm vi và mốc đối chiếu
 
-Báo cáo mô tả luồng SePay đã được nhóm chọn ở [DECISIONS K12](../DECISIONS.md) ngày 26/11/2026 và [ARCHITECTURE mục 4.4](../ARCHITECTURE.md). VNPay được nhắc để giải thích lịch sử đổi cổng vì nhóm không tự đăng ký được Sandbox.
+SePay là cổng thử nghiệm nhóm đã chọn theo [DECISIONS K12](../DECISIONS.md), [ARCHITECTURE mục 4.4](../ARCHITECTURE.md) và [API-CONTRACT](../API-CONTRACT.md). Báo cáo này cập nhật kết quả test suite SePay ngày **07/12/2026**, thay baseline cũ; không dùng kết quả của cổng cũ để nghiệm thu SePay.
 
-Đối chiếu repo nhóm ngày 01/12/2026 tại commit `9a0c51ca3648110a4d348311d153c2069a44976a`. Đây là **thiết kế tích hợp SePay**, chưa phải xác nhận SePay đã chạy trên main hoặc trên môi trường công khai. Code thanh toán tại mốc này vẫn dùng VNPay; không lấy kết quả VNPay làm bằng chứng SePay đạt.
+- Mốc code/test cố định: [00865f64ab9e9bd55c78f8d055e550ec978c55c6](https://github.com/liemnguyen-work/ecommerce-dayora-project/tree/00865f64ab9e9bd55c78f8d055e550ec978c55c6).
+- Bản chạy riêng được checkout từ SHA trên. Nhánh báo cáo đã đồng bộ mốc này; code ứng dụng và bảy file test được đối chiếu không có diff trước khi lập báo cáo.
+- Kết quả: **7/7 file, 25/25 test đạt, 0 test thất bại, exit code 0**.
+- Phạm vi: test service bằng Prisma mock, test HTTP bằng ứng dụng Nest/Supertest cục bộ. Không kết nối Supabase, không chạy seed/migration hoặc giao dịch tiền thật.
+- Bằng chứng độc lập bổ sung: ảnh SePay Test mode báo Gửi thử HTTP 200/429 ms do Liêm cung cấp. Ảnh này không thay kết quả suite và chưa chứng minh đơn QA đã chuyển PAID.
 
-| Thành phần | Hiện trạng tại mốc đối chiếu | Nguồn |
-|---|---|---|
-| API thanh toán | Controller còn ở `payments/vnpay`; chưa có controller SePay | [payments.controller.ts](../../apps/api/src/payments/payments.controller.ts), [payments.service.ts](../../apps/api/src/payments/payments.service.ts) |
-| Web checkout và kết quả | Checkout tạo đơn rồi sang trang đơn; trang kết quả vẫn gọi return của VNPay | [CheckoutPage.tsx](../../apps/web/src/pages/CheckoutPage.tsx), [PaymentResultPage.tsx](../../apps/web/src/pages/PaymentResultPage.tsx) |
-| Tạo đơn, giữ tồn và hết hạn | Có code tạo đơn, giữ tồn trong transaction, hủy và giải phóng tồn | [checkout.service.ts](../../apps/api/src/orders/checkout.service.ts) |
-| Trạng thái và giao dịch | Schema có ba trục trạng thái và unique theo provider/txnNo; chưa chứng minh webhook SePay sử dụng chúng | [schema.prisma](../../apps/api/prisma/schema.prisma) |
-| Tài liệu QA P3 | Các ca thanh toán hiện còn viết theo VNPay, trạng thái Chưa chạy | [TEST-CASES.md](../testing/TEST-CASES.md) |
+| Thành phần | Mã nguồn dùng để đối chiếu |
+|---|---|
+| Tạo QR, kiểm chủ đơn và hạn giữ hàng | [sepay-qr.controller.ts](../../apps/api/src/payments/sepay-qr.controller.ts), [sepay-qr.service.ts](../../apps/api/src/payments/sepay-qr.service.ts) |
+| Xác thực và xử lý webhook | [sepay-webhook.controller.ts](../../apps/api/src/payments/sepay-webhook.controller.ts), [sepay-webhook.service.ts](../../apps/api/src/payments/sepay-webhook.service.ts) |
+| Sự kiện chưa khớp đơn | [sepay-unmatched.service.ts](../../apps/api/src/payments/sepay-unmatched.service.ts), [schema.prisma](../../apps/api/prisma/schema.prisma) |
+| Hợp đồng HTTP và route | [payments-contract.spec.ts](../../apps/api/src/payments/payments-contract.spec.ts), [payments.spec.ts](../../apps/api/src/payments/payments.spec.ts) |
+| Web checkout, QR và kết quả | [CheckoutPage.tsx](../../apps/web/src/pages/CheckoutPage.tsx), [PaymentResultPage.tsx](../../apps/web/src/pages/PaymentResultPage.tsx) |
 
-## 2. Luồng thanh toán theo thiết kế SePay
 
-Các đường dẫn API dưới đây có tiền tố triển khai `/api`, theo [main.ts](../../apps/api/src/main.ts). Route SePay là route trong thiết kế, chưa có ở code tại mốc đối chiếu.
+## 2. Luồng thanh toán và vòng đời đơn
+
+Các route dưới đây có tiền tố /api. Mã QR/webhook đã có ở mốc nguồn ghi trong mục 1; sơ đồ diễn giải trách nhiệm giữa trình duyệt và backend, không tự chứng nhận giao dịch ngoài hệ thống đã đạt.
 
 1. Khách đăng nhập, kiểm tra giỏ, địa chỉ và voucher. API tính lại tổng tiền; khi khách chốt, tạo đơn `PENDING_PAYMENT / UNPAID / NOT_SHIPPED`, giữ số lượng hàng trong transaction và đặt hạn `reserveExpiresAt` sau 15 phút.
 2. Web yêu cầu `POST /api/payments/sepay/:orderId`. API phải kiểm tra người sở hữu đơn, trạng thái chưa trả tiền và thời hạn; lấy số tiền từ `order.total`, không nhận tổng tiền do trình duyệt tự quyết định.
@@ -31,7 +36,7 @@ Các đường dẫn API dưới đây có tiền tố triển khai `/api`, theo
 6. Trong lúc chờ, web định kỳ hỏi `GET /api/orders/:id` bằng phiên đăng nhập của chủ đơn. Khi đọc được trạng thái từ API, web hiển thị kết quả tại `/thanh-toan/ket-qua`. Trình duyệt không được gửi yêu cầu tự đánh dấu `PAID`.
 7. Không có tiền vào thì không có webhook thành công. Khi quá hạn, tiến trình hết hạn hủy đơn chưa trả tiền và giải phóng giữ tồn; không tự diễn giải việc khách đóng trang là một giao dịch thất bại do SePay gửi về.
 
-### Sơ đồ tương tác của luồng còn hạn
+### 2.1. Sơ đồ tương tác của luồng còn hạn
 
 ```mermaid
 sequenceDiagram
@@ -72,7 +77,7 @@ Sơ đồ rút gọn bỏ qua ngân hàng trung gian. Nhánh sai tiền, webhook
 
 Thấy QR, quét QR hoặc mở được trang kết quả đều chưa chứng minh đã thanh toán. Cũng không được coi `PAID` là đã giao hàng.
 
-## 3. Ba trục trạng thái và tình huống đến muộn
+### 2.2. Ba trục trạng thái và tình huống đến muộn
 
 Theo [DECISIONS D06–D08](../DECISIONS.md), thiết kế giữ riêng `status`, `paymentStatus` và `shippingStatus`. Các dòng D06–D08 trong tài liệu hiện còn nhãn đề xuất; báo cáo không tự đổi chúng thành quyết định mới đã được duyệt.
 
@@ -110,134 +115,171 @@ stateDiagram-v2
 
 Nguồn code để reviewer đối chiếu riêng phần hiện có: [checkout.service.ts](../../apps/api/src/orders/checkout.service.ts) xử lý hết hạn; [admin-orders.service.ts](../../apps/api/src/admin-orders/admin-orders.service.ts) kiểm tra chuyển trạng thái và ghi log. Chưa chạy hai giao dịch PostgreSQL đồng thời để chứng minh nhánh SePay đến muộn hoặc tranh chấp tồn.
 
-## 4. Xác thực và chống xử lý lặp
 
-Phần này giải thích yêu cầu của [ARCHITECTURE 4.4](../ARCHITECTURE.md), không xác nhận backend SePay đã thực hiện các bước dưới đây. Code tại mốc đối chiếu vẫn xác thực IPN VNPay; không đổi tên IPN thành webhook rồi coi như đã chuyển cổng.
+## 3. Biên bản kết quả kiểm thử tự động — PRJ-P3-PM-1.3
 
-### 4.1. Xác thực nguồn gửi
+### 3.1. Môi trường, cách chạy và dữ liệu gốc
 
-Webhook dự kiến nhận header `Authorization: Apikey <khóa>` và đối chiếu với `SEPAY_WEBHOOK_KEY` chỉ lưu tại API. Không ghi giá trị khóa vào báo cáo, Git, web, ảnh hoặc log.
-
-API phải từ chối header thiếu, sai kiểu xác thực hoặc sai khóa bằng HTTP 401, không cập nhật dữ liệu. Việc biết URL webhook không chứng minh người gửi là SePay. Theo thiết kế nhóm, khóa được so bằng `timingSafeEqual`: chuyển thành hai vùng byte có cùng độ dài trước khi gọi; độ dài khác thì từ chối an toàn, tránh lỗi do hàm yêu cầu hai đầu vào cùng kích thước. Đây là kiểm tra bí mật dùng chung, **không phải chữ ký HMAC của payload**. Cần HTTPS khi triển khai để bảo vệ header và nội dung trên đường truyền.
-
-### 4.2. Kiểm tra nghiệp vụ sau khi xác thực
-
-| Kiểm tra | Ý nghĩa và kết quả yêu cầu |
+| Thuộc tính | Giá trị đã kiểm tra |
 |---|---|
-| `transferType` | Chỉ ghi nhận giao dịch tiền vào có giá trị `in`; không lấy tiền ra làm thanh toán |
-| Số tài khoản | Khớp `SEPAY_ACCOUNT_NUMBER` đã cấu hình; khóa đúng không thay thế kiểm tra người nhận |
-| Mã đơn | Đọc theo quy tắc nhóm từ `content` hoặc `code`, tra đúng đơn trong DB; không tự tạo đơn từ webhook lạ |
-| Số tiền | Khớp `order.total` do server tính; ví dụ tổng 500.000 đồng thì đối chiếu 500.000, không tái dùng phép nhân 100 của VNPay |
-| Trạng thái và giữ tồn | Phân biệt đơn còn hạn, đã trả tiền, đã hủy hoặc hết hạn; tiền đến muộn đi theo D07, không xác nhận tất cả đơn bằng một nhánh |
-| Mã giao dịch `id` | Có mã hợp lệ để lưu vào `Payment.txnNo` và phát hiện giao dịch đã xử lý |
+| SHA code/test | 00865f64ab9e9bd55c78f8d055e550ec978c55c6 |
+| Môi trường | Windows; Node.js v26.13.1; npm 11.20.0; Vitest 4.1.12; Prisma Client 6.19.3 |
+| Thời gian thực hiện | 07/12/2026, 02:15:12–02:15:19, UTC+07; timestamp UTC gốc trong test-run.json |
+| Lệnh cơ sở theo task | npm test -w api -- sepay payments |
+| Cờ thu bằng chứng thêm | --reporter=verbose --reporter=json --outputFile=vitest-results.json --maxWorkers=1 |
+| Chuẩn bị | Sinh Prisma Client từ schema cùng SHA; dùng dependency đã cài, lockfile không đổi; liên kết đủ dependency ở root và workspace API |
+| Dữ liệu và kết nối | Fixture trong test, Prisma mock; HTTP Nest/Supertest cục bộ; không sao chép .env hoặc khóa thật, không kết nối DB dùng chung |
+| Kết quả | 7 file đạt; 25 test đạt; 0 thất bại; process exit 0; Vitest báo Duration 6.63s |
+| Kiểm tra thêm | npm run lint: exit 0; npm run build: exit 0. Build có cảnh báo chunk web lớn hơn 500 kB; không tự nâng dependency hoặc sửa cấu hình để bỏ cảnh báo |
 
-Sai số tiền, kể cả thừa: theo kiến trúc hiện hành, không tự chuyển đơn sang PAID; ghi Payment và OrderStatusLog phục vụ đối soát, trả HTTP 200 sau khi ghi nhận xử lý thành công để tránh gửi lại vô hạn. HTTP 200 chỉ là đã tiếp nhận/xử lý thông báo, **không đồng nghĩa đơn đã thanh toán thành công**. Backend/QA còn cần xác nhận cấu trúc lưu và kết quả cụ thể cho từng ca không hợp lệ khác; báo cáo không tự đặt thêm mã lỗi.
+Lệnh tái hiện tại cùng mốc code (chạy từ root repo sau khi đã cài dependency và sinh Prisma Client):
 
-### 4.3. Transaction và chống webhook lặp
+    npm run prisma:generate -w api
+    npm test -w api -- sepay payments --reporter=verbose --reporter=json --outputFile=vitest-results.json --maxWorkers=1
 
-SePay có thể gửi lại thông báo khi chưa nhận phản hồi thành công. Mất mạng còn có thể xảy ra sau khi API đã commit nhưng trước khi SePay nhận được HTTP 200. Vì vậy, xử lý cùng một giao dịch nhiều lần phải có tác động nghiệp vụ như xử lý một lần.
+Lệnh đối chiếu tính toàn vẹn, chạy trên nhánh báo cáo:
 
-1. Dùng mã giao dịch SePay `id` làm `txnNo` cùng provider SePay. [Schema hiện có](../../apps/api/prisma/schema.prisma) đặt `@@unique([provider, txnNo])`; không chỉ chống lặp theo mã đơn vì một đơn có thể nhận nhiều giao dịch khác nhau cần đối soát.
-2. Trong transaction, khóa dòng đơn bằng `SELECT ... FOR UPDATE`, đọc lại trạng thái và xác định giao dịch đã xử lý hay chưa. Chỉ một lần được ghi nhận thanh toán, thay đổi trạng thái, trừ tồn và ghi log thành công.
-3. Nếu cùng mã giao dịch đã được xử lý hợp lệ, trả HTTP 200 mà không trừ stock/reserved hoặc ghi nhận tiền lần hai. Việc kiểm tra rồi ghi ở hai thao tác rời nhau chưa đủ chống hai webhook đồng thời; unique và transaction phải cùng bảo vệ.
-4. Nếu có tranh chấp unique hoặc lỗi DB, phải rollback và xử lý dựa trên trạng thái đã lưu. Không nuốt mọi lỗi rồi trả thành công; cần test chứng minh không mất giao dịch và không phát sinh tác động một phần.
+    git diff --exit-code 00865f64ab9e9bd55c78f8d055e550ec978c55c6 -- apps/api/src/payments/payments-contract.spec.ts apps/api/src/payments/payments.spec.ts apps/api/src/payments/sepay-qr-http.spec.ts apps/api/src/payments/sepay-qr.spec.ts apps/api/src/payments/sepay-unmatched.spec.ts apps/api/src/payments/sepay-webhook-http.spec.ts apps/api/src/payments/sepay-webhook.spec.ts
 
-Đơn còn giữ hàng: giảm `stock` và `reserved` một lần. Theo yêu cầu backend PRJ-P3-BD1-SEPAY được đối chiếu ngày 01/12/2026, chỉ đơn hết hạn có `paymentStatus = EXPIRED` mới được xét xác nhận lại khi tiền đến muộn: kiểm tồn khả dụng và xử lý lại VoucherUsage theo phương án ghi rõ trong PR; đủ điều kiện thì xác nhận, nếu không thì ghi nhận đã nhận tiền và cần đối soát/hoàn thủ công. Đơn khách đã hủy tay (`CANCELLED / UNPAID`) không được tự sống lại: giữ CANCELLED, ghi PAID và log cần hoàn tiền thủ công khi nhận giao dịch hợp lệ. Không tự tuyên bố đã hoàn tiền hoặc đã có API hoàn tiền.
+Kết quả đã quan sát: **exit 0, không có diff**. Đây là mốc code dùng cho lần chạy báo cáo; không tự gọi là đã có phê duyệt nghiệm thu mới của QA.
 
-### 4.4. Giới hạn kiểm chứng
+Bằng chứng đính kèm:
 
-Khóa Apikey đúng chỉ xác thực nguồn gửi theo cơ chế nhóm chọn; vẫn phải kiểm tra tài khoản, đơn, tiền và trùng giao dịch. Unique trong schema không chứng minh toàn bộ giải thuật SePay đã chạy. Cần ca kiểm thử sai khóa, sai tiền, webhook lặp và hai yêu cầu đồng thời trên PostgreSQL để kiểm chứng triển khai; test mock không chứng minh khóa dòng hoặc rollback thật.
+- [Output verbose của lần đạt](evidence/PRJ-P3-PM-1.3/vitest-output.txt) — giữ đúng tên test/kết quả; bỏ mã màu ANSI, chuẩn hóa LF và khoảng trắng cuối dòng để đọc thuận tiện.
+- [JSON gốc do Vitest xuất](evidence/PRJ-P3-PM-1.3/vitest-results.json).
+- [Metadata và 25 ca đã đối chiếu](evidence/PRJ-P3-PM-1.3/test-run.json).
+- [Output sinh Prisma Client](evidence/PRJ-P3-PM-1.3/prisma-generate.txt), [lint](evidence/PRJ-P3-PM-1.3/lint-output.txt), [build](evidence/PRJ-P3-PM-1.3/build-output.txt).
+- [Lần đầu lỗi chuẩn bị môi trường](evidence/PRJ-P3-PM-1.3/setup-attempt-1.txt): 20 test đã chạy đạt nhưng 3 suite không nạp do thiếu liên kết dependency workspace. Sau bổ sung liên kết đã chạy lại toàn bộ, không sửa source/test để đổi kết quả.
+- [Manifest SHA-256](evidence/PRJ-P3-PM-1.3/manifest.json) cho các file bằng chứng.
 
-## 5. Kết quả kiểm tra và việc còn chờ
+![Bản hiển thị trích output Vitest từ lần chạy thật](evidence/PRJ-P3-PM-1.3/vitest-output-rendered.png)
 
-### 5.1. Kiểm tra thực sự đã chạy ngày 01/12/2026
+Hình trên được dựng lại từ stdout của lần chạy thật để dễ đọc; không phải ảnh chụp cửa sổ Terminal. TXT/JSON là dữ liệu gốc để reviewer đối chiếu.
 
-Mã nguồn và test dùng mốc `9a0c51ca3648110a4d348311d153c2069a44976a`; nhánh báo cáo chỉ thay đổi tài liệu và nhật ký Liêm. Lệnh chạy từ gốc repo nhóm.
+Lỗi Nest “database unavailable” ở cuối log là nhánh lỗi **được chủ động giả lập** trong ca HTTP kiểm trả 500; ca này đạt vì quan sát đúng 500, không phải lỗi kết nối Supabase thật. Số 25 là số ca Vitest; một số ca có nhiều assertion/request, không tách chúng thành các test mới.
 
-| Kiểm tra | Kết quả quan sát | Giới hạn |
+### 3.2. Đối chiếu bốn tiêu chí tối thiểu
+
+| Tiêu chí | Tên ca đúng output | Kết quả |
 |---|---|---|
-| `npm test -w api -- payments sepay` — lần đầu | Thoát 1: thiếu `src/generated/prisma/client.js`; 8 ca lỗi và một suite không nạp được | Lỗi chuẩn bị môi trường, chưa đánh giá được nghiệp vụ |
-| `npm run build` | Thoát 0; prebuild sinh Prisma Client, sau đó API và web build thành công | Có cảnh báo chunk web lớn hơn 500 kB; không chạy migration hoặc ghi database |
-| `npm test -w api -- payments sepay` — chạy lại sau build | Thoát 0: **3 file, 13/13 ca đạt** | Cả ba file ở module VNPay; không có test SePay |
-| `npm run lint` | Thoát 0 cho API và web | Kiểm tra tĩnh, không chứng minh thanh toán chạy thực tế |
-| Phân tích hai sơ đồ bằng Mermaid trong môi trường DOM tạm | Sequence và stateDiagram đều parse thành công | Kiểm cú pháp, chưa xác nhận hình hiển thị trên mọi trình đọc Markdown |
+| Thanh toán thành công | tiền vào hợp lệ xác nhận và trừ tồn | Pass; kiểm lời gọi CONFIRMED/PAID, stock/reserved decrement và log trên mock |
+| Sai khóa webhook | từ chối sai hoặc thiếu khóa trước khi ghi; sai hoặc thiếu khóa trả 401 trước khi ghi | Pass ở service và HTTP; không gọi transaction |
+| Sai số tiền | sai tiền ghi đối soát, không xác nhận | Pass; không gọi cập nhật đơn/tồn, có lời gọi ghi đối soát |
+| Webhook gọi lặp | webhook lặp không trừ tồn lần hai | Pass; mô phỏng unique P2002 và tìm thấy sự kiện cũ, không gọi cập nhật tồn/payment |
 
-Ba file thực sự được Vitest chạy là [payments.spec.ts](../../apps/api/src/payments/payments.spec.ts) (8 ca), [payments-contract.spec.ts](../../apps/api/src/payments/payments-contract.spec.ts) (2 ca) và [vnpay.spec.ts](../../apps/api/src/payments/vnpay.spec.ts) (3 ca). Lệnh có từ `sepay` nhưng vẫn chọn các file nằm trong thư mục `payments`; **13 ca đạt không phải kết quả kiểm thử SePay**.
+Các bảng dưới giữ nguyên tên ca từ JSON/verbose output; cột đầu vào và mong đợi được đối chiếu trực tiếp assertion của đúng file nguồn.
 
-| Minh chứng hiện có của VNPay | Kết quả chạy lại | Điều không được suy ra |
+
+### 3.3. payments-contract.spec.ts — 1/1 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| returns the agreed QR fields for the authenticated owner | Người dùng user-1 đã xác thực; QR service trả fixture; POST /api/payments/sepay/order-1. | HTTP 201; body đúng qrUrl/accountNumber/accountName/bank/amount/content/expiresAt; gọi QR service với user-1 và order-1. | Pass (21.7 ms) | [payments-contract.spec.ts](../../apps/api/src/payments/payments-contract.spec.ts) |
+
+### 3.4. payments.spec.ts — 2/2 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| requires a signed-in user to create a QR | POST tạo QR không có phiên đăng nhập. | HTTP 401; không gọi Prisma transaction. | Pass (19.9 ms) | [payments.spec.ts](../../apps/api/src/payments/payments.spec.ts) |
+| routes webhook before the order-id route and checks its API key | POST /api/payments/sepay/webhook không có khóa xác thực. | Đi vào route webhook, trả HTTP 401; không gọi Prisma transaction. | Pass (15.5 ms) | [payments.spec.ts](../../apps/api/src/payments/payments.spec.ts) |
+
+### 3.5. sepay-qr-http.spec.ts — 2/2 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| yêu cầu đăng nhập, đúng chủ đơn, tái sử dụng payment và từ chối đơn không hợp lệ | Lần lượt không đăng nhập, người khác, chủ đơn, gọi lại; sau đó đơn CANCELLED, PAID hoặc hết hạn; tổng tiền 120.000. | HTTP 401/404/201 tương ứng; QR đúng acc/bank/amount/des, expiry đúng đơn; chỉ tạo payment một lần; trạng thái không hợp lệ trả 409. | Pass (41.6 ms) | [sepay-qr-http.spec.ts](../../apps/api/src/payments/sepay-qr-http.spec.ts) |
+| thiếu cấu hình trả 503 | Chủ đơn đã đăng nhập nhưng cấu hình số tài khoản rỗng. | HTTP 503. | Pass (2.5 ms) | [sepay-qr-http.spec.ts](../../apps/api/src/payments/sepay-qr-http.spec.ts) |
+
+### 3.6. sepay-qr.spec.ts — 1/1 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| tạo QR cho chủ đơn, tái sử dụng payment, chặn người khác và đơn hết hạn | Chủ đơn o1, tổng 120.000, còn hạn; tạo QR hai lần; sau đó đổi người yêu cầu hoặc cho đơn hết hạn. | Đúng trường QR và query acc/bank/amount/des; một lần tạo payment; người khác nhận lỗi 404, hết hạn nhận lỗi 409. | Pass (5 ms) | [sepay-qr.spec.ts](../../apps/api/src/payments/sepay-qr.spec.ts) |
+
+### 3.7. sepay-unmatched.spec.ts — 3/3 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| lưu sự kiện trước khi xác nhận | Ghi giao dịch giả lập txnNo 42, amount 125.000, receivedCode DH123. | Gọi tạo PaymentWebhookEvent với provider SEPAY, result UNMATCHED; trả success true sau lời gọi lưu thành công. | Pass (2.4 ms) | [sepay-unmatched.spec.ts](../../apps/api/src/payments/sepay-unmatched.spec.ts) |
+| chấp nhận gửi lại sau khi xác nhận sự kiện đã tồn tại | Mock thao tác create báo P2002 và findUnique tìm thấy sự kiện cùng provider/txnNo. | Đọc lại đúng khóa unique và trả success true. | Pass (1.1 ms) | [sepay-unmatched.spec.ts](../../apps/api/src/payments/sepay-unmatched.spec.ts) |
+| không báo thành công khi lưu lỗi hoặc không tìm thấy sự kiện trùng | Mock lỗi database; trường hợp khác create báo P2002 nhưng findUnique trả null. | Ném lại lỗi tương ứng; không báo success true. | Pass (1 ms) | [sepay-unmatched.spec.ts](../../apps/api/src/payments/sepay-unmatched.spec.ts) |
+
+### 3.8. sepay-webhook-http.spec.ts — 2/2 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| sai hoặc thiếu khóa trả 401 trước khi ghi | Gửi payload tiền vào nhưng thiếu hoặc sai khóa ở header. | Cả hai request trả HTTP 401; không gọi transaction. | Pass (35.3 ms) | [sepay-webhook-http.spec.ts](../../apps/api/src/payments/sepay-webhook-http.spec.ts) |
+| không có đơn trả 200 sau lưu; DB lỗi trả 500 | Khóa thử đúng, tiền vào đúng tài khoản; không có đơn; lần tiếp theo mock lưu sự kiện bị lỗi. | Lần lưu được trả HTTP 200 và body success true, có UNMATCHED/txnNo 123; lỗi lưu trả HTTP 500. | Pass (9.4 ms) | [sepay-webhook-http.spec.ts](../../apps/api/src/payments/sepay-webhook-http.spec.ts) |
+
+### 3.9. sepay-webhook.spec.ts — 14/14 đạt
+
+| Tên ca test (đúng output Vitest) | Đầu vào giả lập | Kết quả mong đợi | Kết quả thực tế | File test |
+|---|---|---|---|---|
+| từ chối sai hoặc thiếu khóa trước khi ghi | Payload mặc định: tiền vào 100.000, txn id 123; header thiếu hoặc khóa thử sai. | Lỗi status 401 ở service; không gọi transaction. | Pass (3.7 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| tiền vào hợp lệ xác nhận và trừ tồn | Khóa thử đúng; tài khoản/mã đơn khớp; đơn còn hạn, total 100.000, SKU s1 có quantity 2. | success true; yêu cầu giảm stock/reserved 2, cập nhật CONFIRMED/PAID, payment txnNo 123/status PAID và gọi ghi log. | Pass (2.7 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| sai tiền ghi đối soát, không xác nhận | Cùng fixture hợp lệ nhưng transferAmount bằng 1 thay vì total 100.000. | success true; không gọi cập nhật đơn hoặc tồn; gọi tạo payment và log đối soát. | Pass (2.2 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| không tìm thấy đơn ghi UNMATCHED; lỗi lưu không báo thành công | Mock tra đơn trả rỗng; lần khác mock tạo sự kiện ném lỗi. | Ghi UNMATCHED/txnNo 123 rồi success true khi lưu được; lỗi lưu được ném lại. | Pass (0.7 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| webhook lặp không trừ tồn lần hai | Mock tạo sự kiện báo unique P2002; tìm lại thấy sự kiện đã có. | success true; không gọi giảm tồn hoặc cập nhật payment. Đây là kịch bản unique giả lập, không phải hai giao dịch DB thật. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| bỏ qua tiền ra và sai tài khoản | Lần lượt transferType out hoặc accountNumber không khớp; khóa thử đúng. | success true; không gọi transaction. | Pass (0.4 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| đơn hủy tay giữ CANCELLED và ghi nhận PAID | Đơn CANCELLED/UNPAID nhận tiền hợp lệ. | Không gọi cập nhật tồn; cập nhật đơn vẫn CANCELLED và paymentStatus PAID. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| đơn EXPIRED còn hàng và voucher còn lượt được xác nhận | Đơn CANCELLED/EXPIRED có voucher SALE; usageLimit 10, perUserLimit 1, lượt đã dùng mock bằng 0; còn tồn. | Tạo lại voucherUsage cho đúng voucher/user/order; cập nhật CONFIRMED/PAID. | Pass (0.9 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| đơn EXPIRED hết lượt voucher giữ hủy và cần hoàn tiền | Đơn CANCELLED/EXPIRED có voucher SALE nhưng usageLimit 0. | Không tạo voucherUsage hoặc gọi cập nhật tồn; giữ CANCELLED và ghi nhận PAID. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| thiếu mã đơn lưu UNMATCHED | Payload có code/content đều rỗng. | Không gọi tra mã đơn; lưu UNMATCHED với receivedCode null. | Pass (0.5 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| nhận mã UUID bị loại dấu gạch trong nội dung | Không có code; content chứa UUID 32 ký tự không có dấu gạch. | Truy vấn mã đơn có dạng UUID được khôi phục dấu gạch đúng vị trí. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| đơn EXPIRED hết hàng giữ hủy và ghi nhận PAID | Đơn CANCELLED/EXPIRED cần 2 sản phẩm; mock stock 2, reserved 1 nên còn khả dụng 1. | Không gọi cập nhật tồn; giữ CANCELLED/PAID; ghi log có nội dung hoàn tiền thủ công. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| webhook đến sau hạn trước job hết hạn trả giữ tồn rồi xử lý thanh toán muộn | Đơn còn PENDING_PAYMENT/UNPAID nhưng reserveExpiresAt đã qua 1 giây. | Lần đầu giải phóng reserved 2, xóa voucherUsage cũ, đánh dấu payment EXPIRED và đơn CANCELLED/EXPIRED; sau đó xét lại và cuối cùng CONFIRMED/PAID. | Pass (0.6 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+| không trả thành công nếu không thể giải phóng tồn quá hạn | Đơn quá hạn, mock cập nhật giải phóng tồn trả count 0. | Ném lỗi; không gọi cập nhật đơn hoặc payment tiếp theo. | Pass (0.8 ms) | [sepay-webhook.spec.ts](../../apps/api/src/payments/sepay-webhook.spec.ts) |
+
+### 3.10. Giới hạn và bằng chứng Test mode bổ sung
+
+- Test service dùng mock để quan sát lời gọi và dữ liệu truyền vào Prisma; không chứng minh câu SQL, unique constraint, rollback hoặc hai transaction PostgreSQL thực chạy đồng thời.
+- Các ca HTTP kiểm route, guard, mã HTTP và body trong ứng dụng Nest cục bộ với provider được mock/override. Ca hợp đồng QR còn mock QR service; không coi đó là kiểm toàn bộ thuật toán tạo QR.
+- Ca webhook lặp giả lập lỗi unique P2002 và sự kiện đã tồn tại; không phải replay hai request qua database thật. Ca hết hạn/voucher cũng dùng dữ liệu mock.
+- Lần chạy dùng Node v26.13.1, trong khi pipeline hiện khai Node 24.16.0. Không tự coi lần chạy local là CI đã đạt; CI và reviewer được đối chiếu riêng.
+- [Ảnh do Liêm cung cấp](evidence/PRJ-P3-PM-1.3/sepay-testmode-http200.png) ghi SePay Gửi thử HTTP 200/429 ms trên API QA. Lần trước timeout 15 giây; health QA sau đó có HTTP 200. Chưa có response body/lịch sử gửi chi tiết hoặc mã đơn/giao dịch QA trong bộ bằng chứng hiện tại.
+- Theo bàn giao Kiệt, API QA dùng SHA rút gọn 0c6eb5b và DB DAYORA-QA riêng. Đây là môi trường khác mốc suite nêu trên; không gộp hai SHA thành một lần nghiệm thu.
+- Giao dịch mô phỏng trên đơn QA, đối chiếu Payment/OrderStatusLog/tồn kho và các ca đồng thời DB thật vẫn cần Kiệt, Hoàn, Ngọc phối hợp. Giữ trạng thái chưa xác minh cho các phần đó.
+
+## 4. Xác thực, đối soát và chống xử lý lặp theo code đang kiểm thử
+
+### 4.1. API Key và kiểm tra nghiệp vụ
+
+Backend đọc SEPAY_WEBHOOK_KEY và so header Authorization với giá trị “Apikey ” cộng khóa bằng timingSafeEqual sau khi kiểm độ dài; thiếu/sai khóa ném UnauthorizedException trước transaction. Báo cáo không lưu khóa thật.
+
+Sau xác thực, code bỏ qua tiền ra và tài khoản không khớp; kiểm id giao dịch và transferAmount nguyên dương, an toàn trước khi xử lý. Tiền hợp lệ phải khớp tổng tiền do server tính từ đơn. Không dùng số tiền do browser tự quyết định.
+
+QR chỉ được tạo cho người sở hữu đơn PENDING_PAYMENT/UNPAID còn reserveExpiresAt hợp lệ; thiếu cấu hình trả 503, không đúng chủ trả 404, trạng thái/hạn không hợp lệ trả 409. QR service lấy amount/content/expiry từ đơn và tái dùng payment chưa trả nếu đã có.
+
+### 4.2. Sự kiện giao dịch, transaction và đối soát
+
+Trong transaction, service tạo PaymentWebhookEvent theo provider/txnNo trước khi đối chiếu mã đơn. Không khớp duy nhất một đơn thì giữ UNMATCHED. Khi xác định được đơn, code khóa dòng Order rồi đọc lại trạng thái.
+
+- Tiền đúng, đơn còn giữ hàng: cập nhật payment, đơn CONFIRMED/PAID, giảm stock và reserved, ghi trạng thái/sự kiện.
+- Sai tiền hoặc có giao dịch bổ sung cho đơn đã PAID: ghi payment/log đối soát, sự kiện RECONCILE; không tự trừ tồn hoặc xác nhận thêm.
+- Khi create sự kiện gặp P2002, chỉ trả success true nếu tìm lại được sự kiện cùng provider/txnNo; lỗi lưu khác hoặc không tìm thấy sự kiện cũ được ném lại.
+- Payment và OrderStatusLog giữ quan hệ tới Order; trường hợp không có đơn dùng PaymentWebhookEvent riêng theo D12, không tạo đơn giả hoặc gắn giao dịch vào đơn khác.
+
+Đây là mô tả source và kết quả assertion mock/HTTP đã chạy. Không dùng sự hiện diện của transaction/FOR UPDATE trong source làm bằng chứng DB thật đã xử lý đúng.
+
+### 4.3. Thanh toán đến muộn theo D07
+
+Đơn quá hạn nhưng job chưa chạy được đưa qua bước hết hạn/giải phóng giữ hàng trong cùng luồng xử lý. Nếu không giải phóng được thì ném lỗi, không báo thành công. Đơn EXPIRED được kiểm lại tồn khả dụng và lượt voucher; còn điều kiện thì xác nhận, không còn điều kiện thì giữ CANCELLED/PAID và ghi cần hoàn tiền thủ công. Đơn khách hủy tay không tự sống lại.
+
+Các nhánh này có ca mock tương ứng trong mục 3.9; chưa chứng minh đã có hoàn tiền tự động, transaction PostgreSQL đồng thời hoặc quy trình vận hành ngoài hệ thống.
+
+## 5. Kết luận bước .3 và công việc tiếp theo
+
+Báo cáo đã dẫn đủ bốn nhóm yêu cầu của PRJ-P3-PM-1.3 từ **test suite SePay**, cùng QR/HTTP/unmatched/các nhánh đến muộn: **25/25 ca đạt ở SHA 00865f64ab9e9bd55c78f8d055e550ec978c55c6**. Bảng có tên ca đúng output, đầu vào, mong đợi, thực tế và link file test; kèm TXT/JSON, mốc chạy và dữ liệu để kiểm lại.
+
+Đủ cơ sở nộp bằng chứng cho bước ghi kết quả test suite sau khi commit/push. Việc review PR, CI trên head mới và nghiệm thu toàn luồng QA được ghi riêng, không tự đánh dấu đã đạt. Không cần gọi ảnh Gửi thử là giao dịch thanh toán hoàn chỉnh để đáp ứng bước này.
+
+| Công việc còn chờ ngoài kết quả suite này | Người phối hợp | Bằng chứng cần nhận |
 |---|---|---|
-| Thành công xác nhận đơn và giảm tồn, IPN lặp không trừ lần hai | Ca tương ứng trong payments.spec.ts đạt | Webhook SePay cũng xử lý đúng |
-| Sai chữ ký, không truy cập DB | Ca tương ứng trong payments.spec.ts đạt | Xác thực Apikey của SePay đã được kiểm thử |
-| Sai tiền, không cập nhật đơn | Ca tương ứng trong payments.spec.ts đạt | SePay đã ghi đối soát và trả HTTP 200 theo thiết kế mới |
-| Return không ghi nhận thanh toán; route tạo thanh toán có guard | Ca service/HTTP tương ứng đạt | Web đã có QR/polling hoặc người dùng đã thanh toán thật |
+| Response body/lịch sử gửi và log webhook QA | Kiệt, Liêm | Thời gian, mã HTTP, body đã che bí mật và log Render tương ứng |
+| Giao dịch mô phỏng gắn đơn QA | Hoàn, Kiệt, Ngọc | SHA deploy, mã đơn/giao dịch thử, trạng thái và tồn trước/sau |
+| Đồng thời/rollback PostgreSQL của thanh toán | Hoàn, Châu, Ngọc | Lệnh, môi trường cô lập, snapshot và tác động transaction thật |
+| Review báo cáo và CI PR | Ngọc, Liêm | Nhận xét reviewer độc lập và check đúng head |
 
-Test service dùng Prisma mock và fixture trong bộ nhớ; test HTTP dùng ứng dụng Nest thử cùng Prisma mock. Không có kết nối PostgreSQL thật trong các ca này, không có giao dịch Test mode SePay gọi về API công khai. Các ca này không chứng minh khóa dòng, unique hoặc rollback của DB khi chạy đồng thời.
+Bước PRJ-P3-PM-1.4 kiểm tra kiến thức không bắt buộc theo cập nhật task đã được Liêm cung cấp. Không tự viết câu trả lời cá nhân hoặc ghi reviewer đã hỏi/đã đạt.
 
-### 5.2. Ca SePay cần có bằng chứng trước khi chốt bước 3
-
-Bảng sau là **kế hoạch đối chiếu theo yêu cầu**, không phải kết quả đã chạy hoặc mã ca QA đã duyệt.
-
-| Tình huống | Kết quả cần kiểm chứng theo thiết kế | Kết quả SePay hiện tại |
-|---|---|---|
-| Đúng khóa, tiền vào đúng tài khoản/mã đơn/số tiền, còn giữ hàng | PAID/CONFIRMED, stock và reserved giảm một lần, có log, HTTP 200 | Chưa chạy; chưa có route/test SePay ở mốc nguồn |
-| Sai khóa Apikey | HTTP 401; không cập nhật đơn, tiền hoặc tồn | Chưa chạy |
-| Sai số tiền dù khóa đúng | Không tự xác nhận PAID; ghi đối soát Payment/OrderStatusLog, HTTP 200 sau xử lý | Chưa chạy |
-| Cùng id giao dịch gửi lại | HTTP 200; không ghi tiền, trừ tồn hoặc ghi log thành công lần hai | Chưa chạy |
-| Tiền ra, sai tài khoản hoặc không tìm thấy mã đơn | Không ghi nhận thanh toán nhầm; backend/QA thống nhất phản hồi cho từng trường hợp | Chưa chạy |
-| Tiền đến sau hết hạn | Còn tồn: xác nhận an toàn; hết tồn: CANCELLED/PAID, cần hoàn thủ công | Chưa chạy |
-| Hai webhook đồng thời trên PostgreSQL | Unique/khóa dòng/transaction ngăn xử lý trùng hoặc cập nhật một phần | Chưa chạy trên DB thật |
-
-Khi có backend và QA, bổ sung tên ca, commit code/test, lệnh chạy, thời gian, kết quả trước/sau và mức kiểm thử (mock, DB hay toàn luồng). Không đưa khóa, chuỗi kết nối hoặc dữ liệu cá nhân thật vào minh chứng.
-
-### 5.3. Việc còn chờ và trạng thái bàn giao
-
-| Phần việc | Phụ trách | Cần bổ sung |
-|---|---|---|
-| Backend SePay | Hoàn, PRJ-P3-BD1-SEPAY | Merge/deploy route QR/webhook, xác thực và lưu giao dịch, test SePay |
-| Giao diện SePay | Thành, PRJ-P3-FD1-SEPAY | QR, hỏi trạng thái đơn và trang kết quả dựa trên dữ liệu API |
-| Môi trường Test mode và webhook công khai | Kiệt, PRJ-P3-DO-SEPAY | Cấu hình nhận thông báo, chạy và lưu minh chứng giao dịch thử; API health 200 riêng lẻ chưa chứng minh thanh toán |
-| Ca kiểm thử SePay | Ngọc, PRJ-P3-QA-SEPAY | Thay ca VNPay cũ bằng ca SePay và xác nhận kết quả thực chạy |
-| Báo cáo bước 3 | Liêm, PRJ-P3-PM-1.3 | Nhận/đối chiếu minh chứng trên, thay trạng thái Chưa chạy bằng kết quả có căn cứ |
-
-Lần đối chiếu cập nhật ngày 01/12/2026: main repo nhóm là 9a0c51c; PR mở gồm 744 (báo cáo PM) và 745 (ca kiểm thử QA), chưa thấy PR backend SePay mở. Đây là ảnh chụp trạng thái lúc kiểm tra, không phải xác nhận các thành viên chưa làm trên máy riêng. Thông tin Render/Test mode do Kiệt cung cấp được ghi riêng ở mục 5.5.
-
-**Kết luận phạm vi PM:** Bước 1 đã có mô tả luồng, sơ đồ và nguồn; bước 2 đã có giải thích xác thực/chống trùng, chờ reviewer đối chiếu. Bước 3 mới ghi nhận hiện trạng và kiểm tra VNPay, **chưa đạt tiêu chí dẫn chứng thành công/sai Apikey/sai tiền của SePay**. Chưa đóng task cha hoặc tuyên bố toàn P3 hoàn tất.
-
-Bước PRJ-P3-PM-1.4 kiểm tra kiến thức là không bắt buộc theo cập nhật ngày 26/11/2026 được Liêm cung cấp và đã đối chiếu lại. Không tạo câu trả lời cá nhân hoặc tự ghi reviewer đã hỏi/đã đạt. Liêm có thể tự ôn riêng trước buổi bảo vệ.
-
-
-### 5.4. Giao dịch chưa tìm thấy đơn — phương án PM chốt ngày 01/12/2026
-
-Ngày 01/12/2026, Liêm chuyển câu hỏi của Hoàn: yêu cầu lưu Payment và OrderStatusLog cho giao dịch không tìm thấy đơn mâu thuẫn với yêu cầu giữ nguyên schema. Kiểm tra schema hiện có cho thấy cả hai model đều có orderId bắt buộc và quan hệ tới Order; không có bảng webhook/audit độc lập để lưu trường hợp này. Ngọc phản hồi giữ SePay ở trạng thái Chưa chạy, chờ link PR/nhánh và SHA backend để kiểm trên đúng phiên bản.
-
-**PM Liêm đã chốt phương án bảng riêng ngày 01/12/2026**, xem [DECISIONS D12](../DECISIONS.md): thêm PaymentWebhookEvent để lưu bền vững thông báo đã xác thực nhưng chưa đối chiếu được đơn; giữ nguyên ràng buộc bắt buộc của Payment và OrderStatusLog. Đây là thay đổi bổ sung schema, không còn là yêu cầu giữ nguyên toàn bộ schema; Hoàn triển khai, Châu review model/migration/hợp đồng trước merge. Không tạo đơn giả, không gắn giao dịch vào đơn khác và không tự đổi orderId của hai bảng hiện có thành nullable. Chưa xác nhận schema/code đã triển khai.
-
-| Nội dung | Quy tắc theo phương án PM chốt |
-|---|---|
-| Dữ liệu tối thiểu | provider, txnNo từ id SePay, số tiền, mã đơn nhận được, thời điểm nhận, kết quả UNMATCHED và lý do. Nếu có orderId thì cho phép rỗng ở bảng sự kiện mới; không lưu khóa Authorization |
-| Chống trùng | Unique theo provider/txnNo; gửi lại cùng giao dịch đã lưu không tạo bản ghi hoặc tác động nghiệp vụ lần hai |
-| Chưa tìm thấy đơn | Sau khi xác thực khóa, loại giao dịch, tài khoản và dữ liệu bắt buộc: lưu sự kiện UNMATCHED; không tạo Payment/OrderStatusLog, không đổi đơn hoặc tồn |
-| Phản hồi webhook | Chỉ trả HTTP 200 success true sau khi lưu thành công; lỗi lưu/DB trả lỗi máy chủ để bên gửi có thể thử lại; không trả thành công khi mất thông tin đối soát |
-| Sai khóa | Giữ HTTP 401, không ghi dữ liệu nghiệp vụ |
-| Có đơn nhưng lệch tiền | Tiếp tục quy tắc đối soát Payment/OrderStatusLog của thiết kế hiện hành, không tự đánh dấu PAID |
-| Đối soát về sau | Giữ bản ghi chưa khớp để xử lý có kiểm soát; không tự gắn đơn hoặc tự chạy lại thanh toán khi mã đơn xuất hiện về sau. Giao diện đối soát và thao tác hoàn tiền chưa thuộc đề xuất triển khai này |
-
-Phần việc tiếp theo: Hoàn/Châu thống nhất model, migration và cách sinh lại hợp đồng; Hoàn bổ sung test không có đơn, gửi lặp và lưu DB lỗi bên cạnh ba ca nghiệm thu PM tối thiểu. Ngọc chạy đúng SHA backend và ghi rõ mock/DB/Test mode. Liêm cập nhật báo cáo từ kết quả đã xác minh. Đã cập nhật D12, kiến trúc và phần bổ sung viết tay của API-CONTRACT; chưa đổi schema, migration hoặc backend, chưa có kết quả kiểm thử SePay.
-
-Kiệt cần kiểm tra/bật gửi lại khi API trả status ngoài 2xx: SePay không tự retry mọi trường hợp 5xx nếu tùy chọn chưa bật. HTTP 200 có success true dùng sau khi đã lưu/xử lý; chi tiết theo [tài liệu webhook SePay](https://docs.sepay.vn/tich-hop-webhooks.html). Cấu hình này mới được nêu để phối hợp, chưa xác nhận đã bật trên tài khoản nhóm.
-
-
-### 5.5. Cập nhật môi trường do Kiệt cung cấp — 01/12/2026
-
-Nguồn là phản hồi Kiệt do Liêm chuyển; chưa phải kết quả AI kiểm tra dashboard hoặc nghiệm thu giao dịch. Chi tiết bàn giao ở [RUNBOOK](../RUNBOOK.md).
-
-| Hạng mục | Kết quả đã báo | Giới hạn |
-|---|---|---|
-| Backend | SePay chưa trên main/chưa deploy | Chưa có bằng chứng route SePay chạy công khai |
-| Render | Live tại commit 60b7066; health 200 ngày 01/12 | Không chứng minh thanh toán hoặc webhook hoạt động |
-| Webhook | Dự kiến POST https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook | Chưa khai trong Test mode; chưa xác nhận endpoint nhận được thông báo |
-| Cấu hình API | Bốn biến SEPAY_* chưa có trên service theo Kiệt | Chưa xác nhận khóa/tài khoản nhận tiền đã cấu hình; không ghi giá trị bí mật |
-| Giao dịch Test mode | Chưa có kết quả thử | Giữ Chưa chạy |
-| Test mock SePay | Hoàn/Ngọc có thể chạy trên nhánh backend khi code/test sẵn sàng | Cần PR/nhánh và SHA backend; không ghi đạt khi chưa có output, không thay bằng 13 ca VNPay cũ |
-
-Việc tiếp theo: Hoàn/Châu hoàn thiện backend và migration theo D12; Ngọc kiểm đúng SHA và báo mức kiểm thử; Kiệt chuẩn bị cấu hình, deploy sau merge rồi phối hợp khai webhook/chạy Test mode. Bước .3 chỉ cập nhật khi có bằng chứng tương ứng; các kết quả mock, DB và toàn luồng được tách rõ, không tự đánh dấu môi trường công khai đã đạt.
+Nhật ký lượt thực hiện: [LIEM-20261207-P3TEST-C8N-002](../ai-logs/liem.md#p3--liem-20261207-p3test-c8n-002).
