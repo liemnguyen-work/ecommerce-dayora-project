@@ -212,29 +212,29 @@ function CheckoutForm({ user }: { user: User }) {
           </div>
 
           <div className="checkout-fields">
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-name">
               <span>Họ và tên *</span>
-              <input {...inputProps('name')} autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setReady(false); }} />
-              {errors.name && <small id="checkout-name-error">{errors.name}</small>}
+              <input id="checkout-name" name="name" required {...inputProps('name')} autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setReady(false); }} />
+              {errors.name && <small id="checkout-name-error" role="alert">{errors.name}</small>}
             </label>
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-phone">
               <span>Số điện thoại *</span>
-              <input {...inputProps('phone')} autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setReady(false); }} placeholder="0901234567" />
-              {errors.phone && <small id="checkout-phone-error">{errors.phone}</small>}
+              <input id="checkout-phone" name="phone" type="tel" required {...inputProps('phone')} autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setReady(false); }} placeholder="0901234567" />
+              {errors.phone && <small id="checkout-phone-error" role="alert">{errors.phone}</small>}
             </label>
-            <label className="checkout-field checkout-field-wide">
+            <label className="checkout-field checkout-field-wide" htmlFor="checkout-address">
               <span>Địa chỉ *</span>
-              <input {...inputProps('address')} autoComplete="street-address" value={address} onChange={(event) => { setAddress(event.target.value); setReady(false); }} placeholder="Số nhà, tên đường, phường/xã" />
-              {errors.address && <small id="checkout-address-error">{errors.address}</small>}
+              <input id="checkout-address" name="address" required {...inputProps('address')} autoComplete="street-address" value={address} onChange={(event) => { setAddress(event.target.value); setReady(false); }} placeholder="Số nhà, tên đường, phường/xã" />
+              {errors.address && <small id="checkout-address-error" role="alert">{errors.address}</small>}
             </label>
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-province">
               <span>Tỉnh / Thành phố *</span>
-              <input {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setReady(false); }} placeholder="Ví dụ: Hồ Chí Minh" />
-              {errors.province && <small id="checkout-province-error">{errors.province}</small>}
+              <input id="checkout-province" name="province" required {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setReady(false); }} placeholder="Ví dụ: Hồ Chí Minh" />
+              {errors.province && <small id="checkout-province-error" role="alert">{errors.province}</small>}
             </label>
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-district">
               <span>Quận / Huyện</span>
-              <input autoComplete="address-level2" value={district} onChange={(event) => { setDistrict(event.target.value); setReady(false); }} placeholder="Ví dụ: Quận 1" />
+              <input id="checkout-district" name="district" autoComplete="address-level2" value={district} onChange={(event) => { setDistrict(event.target.value); setReady(false); }} placeholder="Ví dụ: Quận 1" />
             </label>
           </div>
 

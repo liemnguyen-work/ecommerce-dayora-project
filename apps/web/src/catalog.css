@@ -816,8 +816,9 @@
 }
 
 .checkout-field input:focus {
-  border-color: var(--color-leaf);
-  outline: 3px solid rgba(157, 208, 125, 0.24);
+  border-color: #234c35;
+  outline: 3px solid #2f6948;
+  outline-offset: 2px;
 }
 
 .checkout-field input[aria-invalid='true'] {
