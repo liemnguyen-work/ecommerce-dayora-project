@@ -6436,3 +6436,46 @@ Codex kiểm tra code và chạy lint, build. Chờ Thành test bàn phím và c
 
 ### Kiểm tra và minh chứng
 Không tìm thấy khai báo outline none hoặc 0 trong mã nguồn web. Lint và build pass; build cảnh báo bundle.
+
+---
+
+## P5 / thanh-20261206-accessibility-knowledge-01
+
+* Thời gian ghi: 2026-12-06T20:50:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility-knowledge
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi nhận phần tự kiểm tra kiến thức accessibility.
+
+### Prompt
+
+Tóm lược: Thành trả lời bốn câu, yêu cầu để trống câu khó khăn thực tế và commit.
+
+### Kết quả đề xuất
+
+Ghi nguyên câu trả lời của Thành vào tài liệu kiểm tra, để câu cuối chưa trả lời.
+
+### Phản biện
+
+Codex góp ý về giới hạn kiểm tra tự động và nội dung cần xác minh ở câu khó khăn thực tế.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu commit phần đã trả lời.
+
+### Người kiểm tra
+
+Thành cung cấp câu trả lời; Codex nhận xét nội dung. Chưa có xác nhận của reviewer.
+
+### Kiểm tra và minh chứng
+
+Câu khó khăn thực tế chưa trả lời; chưa hoàn tất phần luyện thêm và đánh giá của reviewer.
