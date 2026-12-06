@@ -6008,3 +6008,38 @@ Thành chạy Lighthouse và kiểm tra viền ô nhập; Codex kiểm tra diff.
 
 ### Kiểm tra và minh chứng
 Ảnh Lighthouse trang sản phẩm và thanh toán cho thấy 100 điểm sau thay đổi; điểm trước sửa trang sản phẩm là 98, điểm trước sửa trang thanh toán chưa xác minh.
+
+---
+
+## P5 / thanh-20261206-accessibility-05
+
+* Thời gian ghi: 2026-12-06T20:11:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.2.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Cho phép nhập số lượng trực tiếp trong giỏ và thao tác bằng bàn phím.
+
+### Prompt
+Thành cho biết giỏ hàng chỉ có nút tăng giảm, không nhập được số lượng.
+
+### Kết quả đề xuất
+Thêm ô nhập có nhãn, Enter để cập nhật, Escape để khôi phục, kiểm tra khoảng 1–99 và gửi API cập nhật giỏ.
+
+### Phản biện
+Thao tác giảm từ 1 vẫn dùng hộp xác nhận hiện có.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint, build web pass; build cảnh báo bundle. Chưa kiểm tra thực tế khi API từ chối số lượng.

@@ -284,8 +284,7 @@ function CheckoutForm({ user }: { user: User }) {
         </aside>
       </div>
       {confirm && (
-        <div className="confirm-backdrop" role="presentation">
-          <section className="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+          <dialog className="confirm-dialog" aria-labelledby="confirm-title" ref={(element) => { if (element && !element.open) element.showModal(); }} onCancel={(event) => { event.preventDefault(); if (!sending) setConfirm(null); }}>
             <p className="confirm-eyebrow">ĐƠN HÀNG VỪA THAY ĐỔI</p>
             <h2 id="confirm-title">Xác nhận tổng tiền mới</h2>
             <p>Giá hoặc phí của đơn đã thay đổi. Vui lòng đối chiếu trước khi tiếp tục đặt hàng.</p>
@@ -299,13 +298,12 @@ function CheckoutForm({ user }: { user: User }) {
               <p className="confirm-warning">Voucher không còn áp dụng: {confirm.after.voucher.reason ?? 'Điều kiện voucher đã thay đổi.'}</p>
             )}
             <div className="confirm-actions">
-              <button className="cart-button" type="button" disabled={sending} onClick={() => setConfirm(null)}>Hủy đơn</button>
+              <button className="cart-button" type="button" autoFocus disabled={sending} onClick={() => setConfirm(null)}>Hủy đơn</button>
               <button className="cart-button cart-button-primary" type="button" disabled={sending} onClick={() => void acceptChanges()}>
                 {sending ? 'Đang xử lý…' : 'Đồng ý thay đổi & Đặt hàng'}
               </button>
             </div>
-          </section>
-        </div>
+          </dialog>
       )}
     </main>
   );
