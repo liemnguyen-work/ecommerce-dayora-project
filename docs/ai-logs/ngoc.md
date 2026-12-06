@@ -1618,3 +1618,48 @@ Ngọc đọc bản đề xuất và yêu cầu rà lại phạm vi. ChatGPT đ�
 - Ảnh Terminal xác nhận nhánh `prj/p5-qa-1` đã cập nhật từ `main` tới commit `c488250`.
 - Cả năm ca có Expected. Cột Actual và Ngày để trống, trạng thái là **Chưa chạy**.
 - Chưa chạy kiểm thử chức năng và chưa xác nhận commit của bước `.2`.
+
+---
+
+## P5 / ngoc-20261207-d3c8-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-d3c8`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.3` — #296](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/296), mục `ngoc-20261207-b27e-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại nội dung Chương 4.
+
+### Mục đích
+
+Hoàn thiện Chương 4 trong `docs/report/CH4-kiem-thu.md`, gồm phạm vi, kế hoạch kiểm thử, ma trận truy vết, minh chứng đã có và danh sách ca chờ chạy.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu bước `.3` và nhờ ChatGPT đối chiếu nội dung Chương 4 với tài liệu kiểm thử hiện có. Ngọc yêu cầu rà lại phạm vi công việc và làm rõ phần nào có thể chốt trước khi chạy test P5.
+
+### Kết quả đề xuất
+
+ChatGPT góp ý tổ chức nội dung từ mục 4.1 đến 4.7 và liên kết từng yêu cầu với ca kiểm thử hoặc file test đã xác nhận. ChatGPT đưa bản Markdown đề xuất, trong đó kết quả P1–P2 được ghi theo đúng lượt chạy và nguồn minh chứng.
+
+### Phản biện
+
+Ngọc hỏi có cần chạy test P5 trước khi chốt Chương 4 không. Sau khi đối chiếu yêu cầu của hai bước, bản chốt giữ 10 ca P5 ở trạng thái **Chưa chạy** và dành phần kết quả thực thi, độ bao phủ và retest cho bước `.4`. Ma trận ghi rõ FR17 còn chờ xác nhận file test và FR18 phụ thuộc phạm vi triển khai.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.3`. Bản Chương 4 gồm kế hoạch kiểm thử, ma trận truy vết và các kết quả lịch sử đã có minh chứng.
+
+### Người kiểm tra
+
+Ngọc xem bản đề xuất, hỏi lại về thứ tự soạn báo cáo và chạy test, rồi yêu cầu rà phạm vi lần cuối. ChatGPT đối chiếu các mục của chương, mã yêu cầu, nguồn minh chứng và trạng thái ca với đầu ra của bước `.3`. Bản rà đạt phạm vi soạn Chương 4.
+
+### Kiểm tra và minh chứng
+
+- Bản Markdown có đủ mục 4.1–4.7, 18 yêu cầu chức năng và 5 yêu cầu phi chức năng.
+- Đã đối chiếu kết quả lịch sử P1–P2 với tài liệu kiểm thử. Danh sách 10 ca P5 giữ trạng thái **Chưa chạy**.
+- Kết quả trên là rà nội dung tài liệu. Chưa chạy kiểm thử P5 và chưa xác nhận commit của bước `.3`.
