@@ -794,6 +794,7 @@
 
 .checkout-field {
   display: grid;
+  align-self: start;
   gap: 8px;
   font-weight: 700;
 }
@@ -802,7 +803,8 @@
   grid-column: 1 / -1;
 }
 
-.checkout-field input {
+.checkout-field input,
+.checkout-field select {
   width: 100%;
   min-height: 48px;
   box-sizing: border-box;
@@ -815,12 +817,15 @@
   font-weight: 500;
 }
 
-.checkout-field input:focus {
-  border-color: var(--color-leaf);
-  outline: 3px solid rgba(157, 208, 125, 0.24);
+.checkout-field input:focus,
+.checkout-field select:focus {
+  border-color: #234c35;
+  outline: 3px solid #2f6948;
+  outline-offset: 2px;
 }
 
-.checkout-field input[aria-invalid='true'] {
+.checkout-field input[aria-invalid='true'],
+.checkout-field select[aria-invalid='true'] {
   border-color: var(--color-berry);
 }
 
@@ -1066,6 +1071,17 @@
   border-radius: 26px;
   background: #fff;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.25);
+}
+
+dialog.confirm-dialog {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow-y: auto;
+}
+
+dialog.confirm-dialog::backdrop {
+  background: rgb(18 35 26 / 65%);
 }
 
 .confirm-eyebrow {
@@ -2088,4 +2104,27 @@
 }
 @media (max-width: 380px) {
   .sepay-qr-details .sepay-transfer { grid-template-columns: minmax(0, 1fr); }
+}
+
+.product-qty .cart-quantity-input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  appearance: textfield;
+}
+.product-qty .cart-quantity-input::-webkit-inner-spin-button,
+.product-qty .cart-quantity-input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.product-qty .cart-quantity-input:focus-visible {
+  outline: 2px solid #2f6948;
+  outline-offset: -3px;
 }

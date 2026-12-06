@@ -5955,3 +5955,527 @@ Codex chạy lint và build. Chờ Thành kiểm tra giao diện.
 
 ### Kiểm tra và minh chứng
 Lint và build web pass; build cảnh báo bundle. Chưa có ảnh minh chứng.
+
+---
+
+## P5 / thanh-20261128-labels-01
+
+* Thời gian ghi: 2026-11-28T21:30:45+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-labels
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.1 #327
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Rà nhãn các trường danh mục và thanh toán, hỗ trợ truy cập.
+
+### Prompt
+
+Tóm lược: Thành cung cấp issue #327, yêu cầu làm trước và kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Codex rà mã nhãn tại hai trang và nhãn nút ký hiệu; bổ sung id, htmlFor và thông tin bắt buộc cho form người nhận trong CheckoutPage.tsx.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Rà mã nguồn; chưa chạy Lighthouse hoặc kiểm tra màn hình bằng trình đọc. Các thay đổi Phase 4 chưa có trong nhánh này.
+
+## P5 / thanh-20261128-keyboard-01
+
+* Thời gian ghi: 2026-11-28T21:37:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-keyboard
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.2 #331
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Rà thao tác bàn phím và hộp thoại trang khách.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu làm trước bước #331, kiểm tra thủ công sau và chưa commit.
+
+### Kết quả đề xuất
+
+Rà giỏ hàng, menu và hộp đối chiếu; chuyển hộp đối chiếu 409 sang dialog chuẩn, hỗ trợ Escape và focus ban đầu. Chưa rà Kit Builder vì chưa có trong nhánh.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành muốn làm trước và kiểm tra sau.
+
+### Người kiểm tra
+
+Codex chạy lint và build; Thành chưa kiểm tra bàn phím thực tế.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo gói JavaScript lớn. Chưa kiểm tra focus trap, Escape và thao tác giỏ trên trình duyệt.
+
+## P5 / thanh-20261128-status-01
+
+* Thời gian ghi: 2026-11-28T21:40:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-status
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.3 #336
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Rà nhãn thông báo lỗi và trạng thái cho trang khách.
+
+### Prompt
+
+Tóm lược: Thành gửi issue #336, muốn làm code trước và kiểm tra thủ công sau.
+
+### Kết quả đề xuất
+
+Codex thêm role alert vào thông báo lỗi theo trường thanh toán và phân biệt thông báo lỗi với thành công khi thêm giỏ; kiểm tra mã trạng thái tải và hết hàng.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành muốn test sau, chưa commit.
+
+### Người kiểm tra
+
+Codex chạy lint/build; Thành chưa kiểm tra thủ công.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build có cảnh báo gói lớn. Chưa test Narrator, lỗi nhập thực tế hoặc trạng thái khi API chạy.
+
+## P5 / thanh-20261128-focus-01
+
+* Thời gian ghi: 2026-11-28T21:41:55+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-focus
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.4 #339
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Rà chỉ thị focus trên các trang khách hiện có.
+
+### Prompt
+
+Tóm lược: Thành gửi issue #339 và muốn chuẩn bị code trước, test thủ công sau.
+
+### Kết quả đề xuất
+
+Codex rà CSS focus, thêm quy tắc focus-visible nền tảng tại index.css, giữ các kiểu focus riêng có sẵn.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành muốn kiểm tra sau và chưa commit.
+
+### Người kiểm tra
+
+Codex chạy lint/build; Thành chưa kiểm tra thủ công.
+
+### Kiểm tra và minh chứng
+
+Lint/build web pass, build cảnh báo gói lớn. Chưa đo tương phản, test focus 1366/390 hoặc rà trang tạo bộ chưa tích hợp.
+
+---
+
+## P5 / thanh-20261206-accessibility-01
+
+* Thời gian ghi: 2026-12-06T19:27:45+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.1.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Cập nhật main, giữ bản nháp accessibility và chuẩn bị kiểm tra nhãn trường nhập.
+
+### Prompt
+Thành yêu cầu cập nhật main an toàn rồi làm và test bước 1.1.
+
+### Kết quả đề xuất
+Fast-forward đến dc515e7, khôi phục thay đổi nháp và giữ bốn mục nhật ký. Kiểm tra nhãn form danh mục và checkout. Bật web cổng 5178 và API cổng 3002.
+
+### Phản biện
+Bản nháp bao gồm sửa đổi của các bước accessibility khác, cần tách trước khi commit từng bước.
+
+### Quyết định của nhóm
+Thành yêu cầu test trước khi commit.
+
+### Người kiểm tra
+Codex kiểm tra mã, migration, lint và build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Migration báo database đồng bộ; lint và build web pass; build cảnh báo bundle. Chưa có điểm Lighthouse trước và sau.
+
+---
+
+## P5 / thanh-20261206-accessibility-02
+
+* Thời gian ghi: 2026-12-06T19:34:53+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P5-FD1-1.1.
+
+### Công cụ
+Codex, PowerShell và ESLint.
+
+### Mục đích
+Làm rõ viền ô nhập đang được chọn trên trang thanh toán.
+
+### Prompt
+Thành gửi ảnh và góp ý viền khi nhấp vào trường nhập còn mờ.
+
+### Kết quả đề xuất
+Đổi viền và outline focus sang màu xanh đậm, thêm khoảng cách outline.
+
+### Phản biện
+Ảnh cho thấy viền xanh nhạt khó phân biệt trên nền sáng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint. Chờ Thành xem và thử lại.
+
+### Kiểm tra và minh chứng
+Lint web pass; chưa kiểm tra trực quan sau sửa.
+
+---
+
+## P5 / thanh-20261206-accessibility-03
+
+* Thời gian ghi: 2026-12-06T19:54:07+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P5-FD1-1.1.
+
+### Công cụ
+Codex, Chrome Lighthouse do Thành sử dụng và ESLint.
+
+### Mục đích
+Rà kết quả Lighthouse trang danh mục và sửa thứ tự tiêu đề.
+
+### Prompt
+Thành gửi ảnh Lighthouse báo 98 điểm và lỗi thứ tự heading.
+
+### Kết quả đề xuất
+Bổ sung heading cấp 2 ẩn trực quan cho danh sách sản phẩm trước các tiêu đề cấp 3.
+
+### Phản biện
+Lighthouse báo heading chưa theo thứ tự. Cần chạy lại trên trình duyệt để xác nhận.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Thành chạy Lighthouse và gửi ảnh; Codex đọc code, chỉnh và chạy lint.
+
+### Kiểm tra và minh chứng
+Ảnh cho thấy 98 điểm trên trang danh mục; lint pass sau sửa. Chưa chạy Lighthouse lại và chưa đo trang thanh toán.
+
+---
+
+## P5 / thanh-20261206-accessibility-04
+
+* Thời gian ghi: 2026-12-06T19:59:51+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P5-FD1-1.1, thanh-20261206-accessibility-03.
+
+### Công cụ
+Chrome Lighthouse do Thành sử dụng và Codex.
+
+### Mục đích
+Ghi nhận kiểm tra accessibility trước commit bước 1.1.
+
+### Prompt
+Thành xác nhận cả hai trang đạt 100 điểm và yêu cầu commit.
+
+### Kết quả đề xuất
+Commit nhãn trường, tiêu đề danh sách và viền focus được Thành kiểm tra.
+
+### Phản biện
+Lighthouse chỉ kiểm tra tự động một phần; kiểm tra bàn phím tiếp tục ở bước sau.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Thành chạy Lighthouse và kiểm tra viền ô nhập; Codex kiểm tra diff.
+
+### Kiểm tra và minh chứng
+Ảnh Lighthouse trang sản phẩm và thanh toán cho thấy 100 điểm sau thay đổi; điểm trước sửa trang sản phẩm là 98, điểm trước sửa trang thanh toán chưa xác minh.
+
+---
+
+## P5 / thanh-20261206-accessibility-05
+
+* Thời gian ghi: 2026-12-06T20:11:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.2.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Cho phép nhập số lượng trực tiếp trong giỏ và thao tác bằng bàn phím.
+
+### Prompt
+Thành cho biết giỏ hàng chỉ có nút tăng giảm, không nhập được số lượng.
+
+### Kết quả đề xuất
+Thêm ô nhập có nhãn, Enter để cập nhật, Escape để khôi phục, kiểm tra khoảng 1–99 và gửi API cập nhật giỏ.
+
+### Phản biện
+Thao tác giảm từ 1 vẫn dùng hộp xác nhận hiện có.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint, build web pass; build cảnh báo bundle. Chưa kiểm tra thực tế khi API từ chối số lượng.
+
+---
+
+## P5 / thanh-20261206-accessibility-06
+
+* Thời gian ghi: 2026-12-06T20:18:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P5-FD1-1.3.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Rà thông báo lỗi và trạng thái theo yêu cầu accessibility.
+
+### Prompt
+Thành cung cấp issue bước 1.3 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+Kiểm tra liên kết aria-describedby, aria-invalid, role alert và status trong checkout, giỏ hàng và trang sản phẩm; thay thông báo lỗi thao tác sản phẩm thành alert.
+
+### Phản biện
+Cần có tỉnh và kết quả preview trước khi nút đặt hàng được bật để thử lỗi điện thoại.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex đọc code, chạy lint và build; chờ Thành kiểm tra thông báo trên giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass; build cảnh báo bundle. Chưa xác minh bằng trình đọc màn hình.
+
+---
+
+## P5 / thanh-20261206-accessibility-07
+
+* Thời gian ghi: 2026-12-06T20:23:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P5-FD1-1.3.
+
+### Công cụ
+Codex, ESLint, Vite và tài liệu danh mục hành chính của Chính phủ.
+
+### Mục đích
+Giữ các trường nhập thẳng hàng khi hiện lỗi và thêm danh sách chọn tỉnh thành.
+
+### Prompt
+Thành gửi ảnh lỗi điện thoại làm lệch ô bên cạnh và đề nghị chọn tỉnh thành từ danh sách.
+
+### Kết quả đề xuất
+Căn đầu các trường trong grid, đổi ô tỉnh thành sang select có nhãn và 34 lựa chọn theo đơn vị cấp tỉnh hiện hành.
+
+### Phản biện
+Địa chỉ quận huyện vẫn là ô nhập; cần Thành kiểm tra luồng preview và giá giao.
+
+### Quyết định của nhóm
+Thành yêu cầu thêm danh sách chọn tỉnh thành.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành test trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo bundle. Chưa kiểm tra đủ 34 lựa chọn trên giao diện.
+
+---
+
+## P5 / thanh-20261206-accessibility-08
+
+* Thời gian ghi: 2026-12-06T20:27:39+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.3, thanh-20261206-accessibility-07.
+
+### Công cụ
+Codex, GitHub, ESLint và Vite.
+
+### Mục đích
+Cho khách chọn xã phường theo tỉnh thành hiện hành và sửa lệch ô khi hiện lỗi.
+
+### Prompt
+Thành chọn dùng danh sách hành chính hiện hành sau khi báo ô nhập lệch.
+
+### Kết quả đề xuất
+Căn đầu khung nhãn; dùng danh sách xã phường đặc khu theo tỉnh, xóa lựa chọn cũ khi đổi tỉnh. Dữ liệu lưu cục bộ, ghi nguồn và giấy phép trong tệp.
+
+### Phản biện
+Tên trường API hiện vẫn là district để tương thích; cần kiểm tra toàn bộ luồng địa chỉ sau thay đổi. Dữ liệu có thời điểm cập nhật, cần bảo trì.
+
+### Quyết định của nhóm
+Thành chọn tỉnh thành và xã phường theo địa giới hiện hành.
+
+### Người kiểm tra
+Codex chạy lint, build và đối chiếu số tỉnh. Chờ Thành test.
+
+### Kiểm tra và minh chứng
+34 tỉnh có dữ liệu, tổng 3321 đơn vị; lint và build pass, build cảnh báo bundle. Chưa test tạo đơn trên trình duyệt.
+
+---
+
+## P5 / thanh-20261206-accessibility-09
+
+* Thời gian ghi: 2026-12-06T20:33:19+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.4.
+
+### Công cụ
+Codex, ripgrep, ESLint và Vite.
+
+### Mục đích
+Kiểm tra focus và bố cục trang khách.
+
+### Prompt
+Thành cung cấp issue bước 1.4 để thực hiện và test.
+
+### Kết quả đề xuất
+Bổ sung viền focus quanh nhóm số lượng Kit khi điều khiển bên trong nhận focus.
+
+### Phản biện
+Nhóm có overflow hidden nên viền của nút bên trong có thể bị cắt. Cần kiểm tra trực quan và tương phản ở các trạng thái.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra code và chạy lint, build. Chờ Thành test bàn phím và chụp ảnh.
+
+### Kiểm tra và minh chứng
+Không tìm thấy khai báo outline none hoặc 0 trong mã nguồn web. Lint và build pass; build cảnh báo bundle.
+
+---
+
+## P5 / thanh-20261206-accessibility-knowledge-01
+
+* Thời gian ghi: 2026-12-06T20:50:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-accessibility-knowledge
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-FD1-1.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi nhận phần tự kiểm tra kiến thức accessibility.
+
+### Prompt
+
+Tóm lược: Thành trả lời bốn câu, yêu cầu để trống câu khó khăn thực tế và commit.
+
+### Kết quả đề xuất
+
+Ghi nguyên câu trả lời của Thành vào tài liệu kiểm tra, để câu cuối chưa trả lời.
+
+### Phản biện
+
+Codex góp ý về giới hạn kiểm tra tự động và nội dung cần xác minh ở câu khó khăn thực tế.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu commit phần đã trả lời.
+
+### Người kiểm tra
+
+Thành cung cấp câu trả lời; Codex nhận xét nội dung. Chưa có xác nhận của reviewer.
+
+### Kiểm tra và minh chứng
+
+Câu khó khăn thực tế chưa trả lời; chưa hoàn tất phần luyện thêm và đánh giá của reviewer.
