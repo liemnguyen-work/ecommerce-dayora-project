@@ -1573,3 +1573,48 @@ Ngọc đối chiếu cách đặt mã với bảng cũ và gửi ảnh diff c�
 - Ảnh diff nhật ký được chụp lúc `2026-12-07T00:26:34+07:00`.
 - `git diff --check HEAD` không báo lỗi khoảng trắng cho `docs/testing/TEST-CASES.md` và `docs/ai-logs/ngoc.md` trước khi tạo commit cục bộ.
 - Chưa chạy kiểm thử chức năng.
+
+---
+
+## P5 / ngoc-20261207-b27e-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-b27e`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P5-QA-1.2` — #295](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/295), mục `ngoc-20261206-4e8b-01`
+
+### Công cụ
+
+ChatGPT để góp ý và rà lại bảng ca kiểm thử an toàn hệ thống.
+
+### Mục đích
+
+Hoàn thiện năm ca an toàn hệ thống trong `docs/testing/TEST-CASES.md`, theo cách trình bày của bảng phân quyền ở bước `.1`.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Ngọc đưa yêu cầu soạn năm ca an toàn hệ thống. Sau khi xem bản đề xuất, Ngọc yêu cầu đối chiếu từng ca với hướng dẫn của bước `.2`, phạm vi công việc và cách trình bày đã dùng từ đầu.
+
+### Kết quả đề xuất
+
+ChatGPT đề xuất bảng Markdown gồm năm ca về giới hạn đăng nhập sai, cookie phiên, CORS, header bảo mật và quét bí mật. Các mã `SEC-08` đến `SEC-12` được dùng để nối tiếp dãy mã trong bảng tổng hợp.
+
+### Phản biện
+
+Qua lượt đối chiếu, `SEC-08` được bổ sung tên API và tách kịch bản kiểm tra ngưỡng đăng nhập sai khỏi kịch bản đặt lại bộ đếm sau khi đăng nhập thành công. `SEC-10` được bổ sung cách dùng DevTools để đối chiếu header và xác nhận khả năng đọc phản hồi của từng origin. Các ca header bảo mật và quét bí mật giữ Expected theo yêu cầu của task.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước `.2`. Bản chốt gồm năm ca an toàn hệ thống đặt sau bảng phân quyền của Phase 5.
+
+### Người kiểm tra
+
+Ngọc đọc bản đề xuất và yêu cầu rà lại phạm vi. ChatGPT đối chiếu năm ca với hướng dẫn của bước `.2`, làm rõ `SEC-08` và `SEC-10` rồi gửi bản Markdown cuối.
+
+### Kiểm tra và minh chứng
+
+- Ảnh Terminal xác nhận nhánh `prj/p5-qa-1` đã cập nhật từ `main` tới commit `c488250`.
+- Cả năm ca có Expected. Cột Actual và Ngày để trống, trạng thái là **Chưa chạy**.
+- Chưa chạy kiểm thử chức năng và chưa xác nhận commit của bước `.2`.
