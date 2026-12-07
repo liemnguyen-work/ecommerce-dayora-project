@@ -6777,3 +6777,56 @@ AI đọc nguồn, chạy test và kiểm tra ngoại tuyến. Liêm cần đọ
 - Đối chiếu đủ21 ô định mức/essential trong bảng với rules được thực thi; kiểm JSON, link nội bộ và git diff --check trước commit. Nội dung mới không có định danh đã loại trừ; mục3 giữ nguyên.
 - Chỉ sửa báo cáo, thêm JSON bằng chứng và nối log này; tiền tố log giữ nguyên byte. Không chạy lại lint/build vì không đổi code; kết quả lint/build của bước1 không được nhận là lần chạy mới.
 - Mục này ghi trước commit/push; dự kiến commit riêng Task: PRJ-P4-PM-1.2, giữ PR767 ở Draft và bước2 đang chờ đối chiếu, chưa đóng issue.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-002
+
+* Thời gian ghi: 2026-12-07T21:51:55.835+07:00
+* Thời gian thực hiện: Lượt review bản sửa R05 Hoàn bàn giao và đối chiếu tích hợp với KitService.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-PM-1.2; LIEM-20261207-P4RULES-L6P-001; PR nhóm767; engine53c6228; KitService225e441
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js, TypeScript, Vitest, Nest Testing, ESLint và build API.
+
+### Mục đích
+
+Kiểm chứng bản sửa chặn đổi SKU tăng tiền vượt ngân sách, sau đó kiểm tra hợp đồng điều chỉnh giữa giao diện, KitService và engine trước khi chốt báo cáo .2.
+
+### Prompt
+
+Tóm lược phản hồi Hoàn do Liêm chuyển: đã push53c6228 lên prj/p4-bd1-1, chặn đổi SKU tăng tiền vượt trần; bằng ngân sách hợp lệ, bộ ban đầu vượt trần được giữ và cảnh báo. Hoàn báo57/57 test cùng lint/build API Pass và nhờ Liêm/Ngọc đối chiếu tích hợp KitService.
+
+### Kết quả đề xuất
+
+Fetch xác nhận engine53c622838711cc927e51dc3ffa7b903af514cf18, KitService/controller nhánh Châu225e441a5bda34bb34e90bd47b77bc25ab402a20, main68f52367ad0a55e9cd2fe090696fff7b5a25f597. Tạo thư mục tạm dayora-r05-53c6228-FT4zEp từ code225e441, ghép riêng engine/test ngân sách53c6228; dùng dependency có sẵn, generate Prisma client tại chỗ, không sao chép .env hoặc kết nối DB. Đây là bản ghép kiểm tra, không phải SHA đã merge/deploy.
+
+Tái lập57/57 test Hoàn.35/35 test KitService/HTTP có sẵn cũng Pass. Tạo7 ca HTTP review dùng controller/KitService thật, Prisma mock;5Pass,2Fail. API lint/build exit0. Lưu payload/response và harness vào docs/report/evidence/PRJ-P4-PM-1.2/, cập nhật mục2.10 cùng mô tả hiện hành của báo cáo; giữ kết quả trước bản sửa như bằng chứng lịch sử, không ghi đè rules-review.json.
+
+### Phản biện
+
+Nhánh change đã chặn đúng: tăng tiền vượt ngân sách trả422 có ruleId; bằng trần trả201; bộ ban đầu vượt trần vẫn giữ thiết yếu. Tuy vậy guard chỉ chạy khi có input.change, trong khi frontend adjustLine gửi lines không có change. Ca quantity1→2 với SKU10.000đ, giao30.000đ, budget40.000đ vẫn được201/total50.000đ/overBy10.000đ; theo yêu cầu R05 điều chỉnh tăng tiền vượt trần, ca này chưa đạt.
+
+Điểm thứ hai: chooseSku trên frontend main bỏ dòng sắp đổi khỏi lines. Trong trạng thái giả lập total60.000đ/budget35.000đ, đổi sang50.000đ được201 khi kèm dòng cũ; bỏ dòng cũ thì422 vì beforeChange được dựng về bộ rẻ40.000đ. Đây là khác biệt hợp đồng truyền trạng thái, không được khẳng định server đã biết bộ cũ nếu payload không chứa nó. Trạng thái trước được tạo qua build có lines; chưa chạy hành trình trình duyệt thực tế. Hoàn/Châu cần phối hợp frontend thống nhất cách so tổng trước/sau và tính lại lượng theo sức chứa, không chỉ thêm một điều kiện bỏ qua kiểm tra.
+
+### Quyết định của nhóm
+
+Liêm chuyển bản sửa để tiếp tục kiểm tra trong công việc .2. Chỉ ghi kết quả và xuất bản tài liệu review trên nhánh báo cáo; không sửa engine, KitService, frontend hoặc dữ liệu chung. Chưa có quyết định thay yêu cầu R05, nghiệm thu Ngọc hoặc đóng phụ thuộc. Bước .2 tiếp tục chưa đủ điều kiện đóng.
+
+### Người kiểm tra
+
+AI trực tiếp chạy57 ca cùng35 ca hiện có,7 ca review và kiểm tra payload frontend tại main68f5236. Hoàn là người cung cấp bản sửa và báo kết quả ban đầu; Ngọc chưa xác nhận nghiệm thu lượt này.
+
+### Kiểm tra và minh chứng
+
+- npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change:57/57Pass,0Fail,exit0.
+- npm test -w api -- kit.service kit-http r05-review-http:42ca,40Pass/2Fail,exit1; gồm35ca hiện có Pass và7ca mới có5Pass/2Fail.
+- Chạy lại riêng7ca review với phần ghi response:5Pass/2Fail,exit1,8response HTTP được lưu. Hai lần cùng tái hiện lỗi; không coi lệnh bọc Node exit0 là test Pass.
+- npm run lint -w api và npm run build -w api trên bản ghép:exit0. Không chạy test PostgreSQL hoặc Supabase.
+- Bằng chứng mới r05-53c6228-review.json, R05-REVIEW.md và r05-http-review.spec.ts; bản harness kèm chỉ đổi nơi ghi artifact sang đường dẫn tương đối/env, logic kiểm tra giữ nguyên. File dưới docs không tự được suite src của API thu thập.
+- Tiền tố AI log giữ nguyên byte khi nối mục này, bằng chứng lượt trước giữ nguyên; rà định danh/JSON/link và git diff --check trước commit. Chỉ thay tài liệu/evidence, chuẩn bị commit hỗ trợ riêng sau commit .2 đã xuất bản.

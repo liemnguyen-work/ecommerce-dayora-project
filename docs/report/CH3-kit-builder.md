@@ -113,7 +113,7 @@ Mục này phục vụ **PRJ-P4-PM-1.2**, đối chiếu ba nguồn trong repo n
 
 Đường dẫn design/catalog/KIT-RULES-PROPOSAL.md được nêu trong bài không tồn tại ở lần kiểm tra. [Bảng đề xuất hiện có](../catalog/KIT-RULES-PROPOSAL.md) còn là khung trống, nên không dùng để tự điền định mức. Bảng ở mục2.8 được chép từ dữ liệu21 quy tắc trong code Châu, chưa phải xác nhận RuleSet đã publish trên Supabase.
 
-Hai task theo dõi phụ thuộc [KitService.build/options #460](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/460) và [biên ngân sách #510](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/510) đang OPEN. Trạng thái theo dõi này chưa thay cho xác nhận nghiệm thu của người phụ trách. Vì còn phụ thuộc và chênh lệch R05 nêu ở mục2.6, bản mô tả được đưa ra để review, **chưa kết luận bước .2 đủ điều kiện đóng**.
+Hai task theo dõi phụ thuộc [KitService.build/options #460](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/460) và [biên ngân sách #510](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/510) đang OPEN. Trạng thái theo dõi này chưa thay cho xác nhận nghiệm thu của người phụ trách. Vì còn phụ thuộc và các điểm tích hợp chưa đạt nêu ở mục2.10, bản mô tả được đưa ra để review, **chưa kết luận bước .2 đủ điều kiện đóng**.
 
 ### 2.2. Bảng tóm tắt năm quy tắc
 
@@ -125,7 +125,7 @@ Các ví dụ dưới đây dùng số liệu giả lập để giải thích c�
 | R02 | Khấu trừ vật dụng đã có | Cùng useType; remaining = Math.max(0, required − ownedContribution); mua Math.ceil(remaining / đơn vị đáp ứng). | 5 người, có1 thảm2 chỗ: thiếu3 chỗ; thảm mới4 chỗ → mua1. |
 | R03 | Thiết yếu/tùy chọn và đủ tồn khả dụng | SKU/Product ACTIVE, đúng công dụng và tình huống, sức chứa/quy cách hợp lệ; stock − reserved − lượng đã phân bổ >= lượng cần mua. Thiếu ESSENTIAL → complete=false kèm cảnh báo. | Cần2 thảm; stock3, reserved2 chỉ còn1 → không đủ; stock3, reserved1 còn2 → đủ. |
 | R04 | Ngân sách và chi phí tạm tính | subtotal = tổng tiền các dòng; total = subtotal + 30.000; overBy = max(0,total−budget); overBudget = total > budget. Không có budget thì không đánh dấu vượt. | Tiền hàng70.000 + giao tạm30.000 = 100.000; budget100.000 → không vượt; budget90.000 → vượt10.000. |
-| R05 | Đổi món, tính lại và phiên bản | Đổi SKU phải đúng công dụng/tình huống, đủ sức chứa và tồn; tính lại lượng/tiền. KitService gắn ruleSetVersion. Yêu cầu chặn đổi tăng tiền khi vượt trần còn thiếu trong engine hiện tại. | Bộ40.000, budget40.000; đổi thành50.000: code trả overBudget=true, overBy10.000, chưa từ chối như yêu cầu bài. |
+| R05 | Đổi món, tính lại và phiên bản | Đổi SKU phải đúng công dụng/tình huống, đủ sức chứa và tồn; tính lại lượng/tiền. KitService gắn ruleSetVersion. Bản sửa53c6228 đã chặn change tăng tiền vượt trần; đường chỉnh quantity qua lines và payload thiếu dòng cũ còn chờ đối chiếu ở mục2.10. | Bộ40.000, budget40.000: change tăng lên50.000 được bản53c6228 từ chối; chỉnh quantity qua lines lên50.000 vẫn được nhận trong ca đối chiếu. |
 
 ### 2.3. R01 và R02 — nhu cầu, khấu trừ và làm tròn
 
@@ -172,20 +172,20 @@ Engine tính lineTotal = quantity × (salePrice nếu có, nếu không là pric
 
 Nếu vượt, engine giữ các nhu cầu và trả khoản chênh để khách điều chỉnh; không tự nâng ngân sách hoặc xóa món thiết yếu để làm số tiền trông phù hợp. Nếu khách chủ động bỏ món thiết yếu thì phải mất nhãn bộ đầy đủ, không được vừa thiếu đồ vừa gọi là đủ.
 
-### 2.6. R05 — thay món, số lượng và khoảng thiếu so với bài
+### 2.6. R05 — thay món, số lượng và đối chiếu ban đầu
 
 Khi đổi SKU, engine kiểm tra ruleId hợp lệ, công dụng, scenario, trạng thái kinh doanh, sức chứa và tồn. Trường change chọn SKU mới cho đúng quy tắc. Khi không gửi quantity điều chỉnh, engine tính lại bằng Math.ceil(remaining / sức chứa hoặc unitQty của SKU mới); nếu gửi quantity thì dùng số được yêu cầu và kiểm tra số nguyên an toàn, không âm, đủ nhu cầu, không vượt tồn. Sai điều kiện ném KitAdjustmentError; KitService đổi lỗi này thành HTTP422 có ruleId. Các thay đổi hợp lệ được tính lại tổng tiền và cảnh báo ngân sách.
 
 Ví dụ còn thiếu5 chỗ: thảm4 chỗ cần2 chiếc, thảm6 chỗ cần1 chiếc nếu không ép số lượng cũ. Nếu khách gửi rõ một chiếc thảm4 chỗ thì chỉ đáp ứng4/5 chỗ và phải bị từ chối. Code giao diện chỉ gán kết quả mới sau khi API trả thành công; khi yêu cầu báo lỗi thì không thay kết quả đang giữ bằng kết quả lỗi.
 
-**Chênh lệch đã kiểm chứng:** bài yêu cầu chặn thay đổi tăng tổng tiền khi bộ sau điều chỉnh vượt ngân sách. Engine được đối chiếu chưa có nhánh từ chối theo điều kiện này; nó chỉ tính overBudget/overBy. Kiểm tra ngoại tuyến bằng một dòng seating giả lập:
+**Chênh lệch tại engine fc0a0b1, trước bản sửa53c6228:** bài yêu cầu chặn thay đổi tăng tổng tiền khi bộ sau điều chỉnh vượt ngân sách. Engine được đối chiếu chưa có nhánh từ chối theo điều kiện này; nó chỉ tính overBudget/overBy. Kiểm tra ngoại tuyến bằng một dòng seating giả lập:
 
 | Tình huống | Theo yêu cầu bài | Kết quả thực tế của engine |
 |---|---|---|
 | 2 người, budget40.000, SKU rẻ10.000 + giao30.000 | Đúng trần, không vượt. | total40.000, overBudget=false, overBy0. |
 | Đổi sang SKU20.000, sức chứa/tồn vẫn hợp lệ | Cần từ chối đổi làm tăng tổng lên50.000 khi budget40.000 và giữ kết quả trước. | Không ném lỗi; trả total50.000, overBudget=true, overBy10.000. |
 
-Đây là kết quả tái hiện một khoảng thiếu nghiệp vụ, không phải ca được nghiệm thu Pass cho chức năng chặn ngân sách. Cần Hoàn/QA đối chiếu và xử lý theo phạm vi đã thống nhất, rồi cập nhật bằng chứng đúng SHA. Bước báo cáo không tự sửa engine hoặc coi43 test hiện có là đã chứng minh điều kiện còn thiếu này.
+Đây là kết quả tái hiện một khoảng thiếu nghiệp vụ, không phải ca được nghiệm thu Pass cho chức năng chặn ngân sách. Lượt đầu cần Hoàn/QA xử lý và không coi43 test hiện có là đã chứng minh điều kiện này. Hoàn đã bàn giao bản sửa53c6228 sau đó; kết quả kiểm tra mới ở mục2.10 thay cho kết luận về bản engine cũ, vẫn giữ ví dụ cũ để phân biệt hai nguồn.
 
 ### 2.7. Phiên bản quy tắc và D09
 
@@ -215,7 +215,28 @@ Ngày07/12/2026 chạy các test hiện có trên checkout cô lập cùng blob 
 
 Kiểm tra bổ sung thực thi engine và dữ liệu quy tắc độc lập, không import seed.ts: validate21 quy tắc, mỗi tình huống7 quy tắc; ví dụ thảm5 người cho kết quả2 chiếc nếu chưa có,1 chiếc khi đã có2 chỗ; ngân sách bằng40.000 không vượt; ca đổi40.000→50.000 tái hiện khoảng thiếu R05. Xem [kết quả đối chiếu bước .2](evidence/PRJ-P4-PM-1.2/rules-review.json).
 
-Còn chờ: người phụ trách xác nhận trạng thái nghiệm thu hai task phụ thuộc; Hoàn/QA giải quyết hoặc chốt lại điều kiện chặn đổi món tăng tiền theo R05; sau đó Liêm/Ngọc đối chiếu lại báo cáo đúng commit. Chưa chạy API KitService, seed, migration, publish RuleSet hoặc truy cập database chung trong lượt này.
+Lượt kiểm tra ban đầu chưa chạy API KitService hoặc database. Bản cập nhật ở mục2.10 đã chạy controller/KitService với Prisma mock, vẫn chưa có nghiệm thu dữ liệu thật, seed, migration, publish RuleSet hoặc Supabase.
+
+### 2.10. Cập nhật review bản sửa R05 — engine53c6228 và KitService225e441
+
+Hoàn bàn giao [commit53c6228](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/53c622838711cc927e51dc3ffa7b903af514cf18) trên prj/p4-bd1-1. Lượt kiểm tra này ghép **engine53c6228 + controller/KitService225e441** trong thư mục tạm, không merge các nhánh vào báo cáo và không truy cập Supabase. Đây là bản ghép để đối chiếu tích hợp, chưa phải SHA đã merge/deploy. Payload giao diện được đọc từ main68f5236.
+
+Bản sửa tính beforeChange bằng cách chạy lại engine khi bỏ trường change. Nếu có change và budget, tổng mới vừa lớn hơn budget vừa lớn hơn beforeChange.total thì ném KitAdjustmentError. Service bắt đúng lỗi và trả HTTP422 có ruleId. Ngân sách bằng tổng, bộ tạo ban đầu vượt trần, đổi không có ngân sách và đổi giảm tổng khi truyền đủ dòng cũ đều được kiểm tra.
+
+| Nhóm kiểm tra | Kết quả quan sát | Phạm vi |
+|---|---|---|
+| Bốn file test Hoàn bàn giao: kit-engine, kit-dto, kit-integration, kit-budget-change | 57/57 Pass,0Fail | Tái lập đúng lệnh Hoàn gửi. |
+| Test KitService và HTTP hiện có của Châu | 35/35 Pass,0Fail | Service/controller thật, Prisma mock. |
+| Bảy ca HTTP bổ sung để đối chiếu R05 | 5Pass,2Fail | Gồm ca chặn change trả422, bằng trần trả201 và hai điểm còn thiếu dưới đây. |
+| Lint/build API trên bản ghép | Cả hai exit0 | Không thay cho kiểm tra DB, bản deploy hoặc review QA. |
+
+**Điểm1 — điều chỉnh quantity qua lines:** giao diện adjustLine gửi lines, không gửi change. Với4 người, SKUcheap10.000đ/chiếc, phí30.000đ, budget40.000đ, nâng quantity từ1 lên2 tạo total50.000đ. POST /api/kits/adjust hiện trả201, overBudget=true, overBy10.000; theo yêu cầu chặn điều chỉnh làm tăng tiền vượt trần, ca này cần bị từ chối. Guard mới chỉ chạy khi có input.change nên chưa bao phủ đường này.
+
+**Điểm2 — thiếu dòng mục tiêu trước khi đổi:** giao diện chooseSku bỏ dòng sắp đổi khỏi lines rồi gửi change. Trong dữ liệu giả lập, bộ trước có SKUdear30.000đ + giao30.000đ =60.000đ, budget35.000đ; đổi sang SKUmid20.000đ sẽ giảm còn50.000đ. Gửi kèm dòng dear cũ thì được201; bỏ dòng cũ theo hình dạng payload giao diện thì bị422. Engine dựng lại bộ mặc định rẻ40.000đ làm beforeChange, vì payload không còn trạng thái dòng mục tiêu để so với tổng cũ60.000đ. Cần thống nhất cách truyền/đọc trạng thái trước thay đổi giữa frontend, KitService và engine; không chỉ giả định beforeChange luôn là bộ khách đang giữ. Trạng thái trước trong ca này được tạo qua build có lines; chưa chạy trình duyệt hoặc khẳng định hành trình UI thực đã tạo trạng thái đó.
+
+Chi tiết payload/response, nguồn và tên ca: [JSON review53c6228](evidence/PRJ-P4-PM-1.2/r05-53c6228-review.json). [Hướng dẫn tái hiện](evidence/PRJ-P4-PM-1.2/R05-REVIEW.md) và [harness HTTP](evidence/PRJ-P4-PM-1.2/r05-http-review.spec.ts) được lưu cùng bằng chứng. Bộ test bổ sung còn2Fail, không được trình bày thành toàn bộ tích hợp đã Pass.
+
+Kết luận hiện tại: bản sửa đã xử lý được nhánh change tăng tiền vượt trần và Service trả lỗi đúng. **Chưa đủ để đóng bước .2**: cần Hoàn/Châu phối hợp frontend xử lý hai dạng payload trên, Ngọc đối chiếu đúng bản tích hợp và xác nhận các phụ thuộc. Chưa thay đổi code nghiệp vụ, cấu hình hoặc dữ liệu chung trong lượt báo cáo này.
 
 ## 3. Kịch bản thực nghiệm và kiểm chứng số liệu
 
