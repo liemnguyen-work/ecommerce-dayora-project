@@ -1,5 +1,4 @@
-import type { INestApplication } from '@nestjs/common';
-
+import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import {
   json,
   urlencoded,
@@ -7,21 +6,26 @@ import {
   type Response,
   type NextFunction,
 } from 'express';
-
+import { SafeExceptionFilter } from './safe-exception.filter.js';
 export function configureSecurity(
   app: INestApplication,
   production: boolean,
   webOrigin: string,
 ): void {
   app.getHttpAdapter().getInstance().disable('x-powered-by');
-
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+  app.useGlobalFilters(new SafeExceptionFilter());
   app.use((_req: Request, res: Response, next: NextFunction) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
-
-    // TODO: X-Frame-Options: DENY
-    // TODO: Referrer-Policy: strict-origin-when-cross-origin
-    // TODO: Cross-Origin-Resource-Policy: same-site
-
+res.setHeader('X-Frame-Options', 'DENY');
+res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+res.setHeader('Cross-Origin-Resource-Policy', 'same-site');
     if (production) {
       res.setHeader(
         'Strict-Transport-Security',
