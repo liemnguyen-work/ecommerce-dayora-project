@@ -1,6 +1,6 @@
 # Chương 3 · Kit Builder
 
-Phạm vi bước này: **PRJ-P4-PM-1.1 — Mô tả đầu vào tạo bộ**. Đối chiếu mã nguồn trên main tại commit [00865f6](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/00865f64ab9e9bd55c78f8d055e550ec978c55c6). Nội dung mô tả hợp đồng đầu vào và hành vi engine hiện có; chưa phải kết quả nghiệm thu API hoặc dữ liệu Supabase.
+Phạm vi đã soạn: **PRJ-P4-PM-1.1 — Mô tả đầu vào tạo bộ** và **PRJ-P4-PM-1.2 — Giải thích quy tắc (chờ đối chiếu phụ thuộc và R05)**. Mục 1 đối chiếu mã nguồn trên main tại commit [00865f6](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/00865f64ab9e9bd55c78f8d055e550ec978c55c6). Nội dung mô tả hợp đồng đầu vào và hành vi engine hiện có; chưa phải kết quả nghiệm thu API hoặc dữ liệu Supabase.
 
 ## 1. Mô hình đầu vào (Input Model)
 
@@ -101,9 +101,121 @@ Ngày 07/12/2026, chạy trên checkout cô lập cùng mã nguồn API/web tạ
 
 Kết quả trên xác nhận phạm vi kiểm tra đã nêu, không chứng minh các API build/adjust/options đã tích hợp hoặc RuleSet đã được publish.
 
-## 2. Quy tắc nghiệp vụ R01–R05
+## 2. Hệ thống quy tắc nghiệp vụ Kit Engine (Business Rules R01–R05)
 
-Phần giải thích chi tiết được thực hiện ở bước PRJ-P4-PM-1.2; chưa triển khai trong bước .1. Nguồn yêu cầu hiện có thêm R06–R07; bước sau cần phân biệt phạm vi bài với phần mở rộng của tài liệu yêu cầu.
+### 2.1. Nguồn đối chiếu và trạng thái phụ thuộc
+
+Mục này phục vụ **PRJ-P4-PM-1.2**, đối chiếu ba nguồn trong repo nhóm:
+
+- [Yêu cầu R01–R07](../../REQUIREMENTS.md#4b-quy-tắc-nghiệp-vụ-kit-builder) và [DECISIONS — D09](../DECISIONS.md): mô tả nghiệp vụ; D09 trong bảng quyết định hiện vẫn ghi trạng thái đề xuất.
+- [Engine tại fc0a0b1](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/fc0a0b1c30487ee19a44019d45c63e06ff40bd4d/apps/api/src/kit/kit-engine.ts): code của Hoàn, PR nhóm748 đã merge. Blob engine này trùng code ở main68f5236 và nhánh PM khi kiểm tra.
+- [KitService tại225e441](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/225e441a5bda34bb34e90bd47b77bc25ab402a20/apps/api/src/kit/kit.service.ts) cùng [kit-rules-v1.ts](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/225e441a5bda34bb34e90bd47b77bc25ab402a20/apps/api/prisma/kit-rules-v1.ts): nguồn code/định mức trên nhánh Châu, đã fetch để đọc; chưa merge nhánh backend này vào nhánh báo cáo.
+
+Đường dẫn design/catalog/KIT-RULES-PROPOSAL.md được nêu trong bài không tồn tại ở lần kiểm tra. [Bảng đề xuất hiện có](../catalog/KIT-RULES-PROPOSAL.md) còn là khung trống, nên không dùng để tự điền định mức. Bảng ở mục2.8 được chép từ dữ liệu21 quy tắc trong code Châu, chưa phải xác nhận RuleSet đã publish trên Supabase.
+
+Hai task theo dõi phụ thuộc [KitService.build/options #460](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/460) và [biên ngân sách #510](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/510) đang OPEN. Trạng thái theo dõi này chưa thay cho xác nhận nghiệm thu của người phụ trách. Vì còn phụ thuộc và chênh lệch R05 nêu ở mục2.6, bản mô tả được đưa ra để review, **chưa kết luận bước .2 đủ điều kiện đóng**.
+
+### 2.2. Bảng tóm tắt năm quy tắc
+
+Các ví dụ dưới đây dùng số liệu giả lập để giải thích công thức; không phải giá/tồn kho hay đơn hàng thật.
+
+| Mã | Tên quy tắc | Công thức hoặc điều kiện | Ví dụ số |
+|---|---|---|---|
+| R01 | Định lượng theo người và sức chứa | required = people × perPerson; số đơn vị bán = Math.ceil(required / đơn vị đáp ứng của SKU), trước khấu trừ. | 5 người, thảm4 chỗ, perPerson1: Math.ceil(5/4) = 2 thảm. |
+| R02 | Khấu trừ vật dụng đã có | Cùng useType; remaining = Math.max(0, required − ownedContribution); mua Math.ceil(remaining / đơn vị đáp ứng). | 5 người, có1 thảm2 chỗ: thiếu3 chỗ; thảm mới4 chỗ → mua1. |
+| R03 | Thiết yếu/tùy chọn và đủ tồn khả dụng | SKU/Product ACTIVE, đúng công dụng và tình huống, sức chứa/quy cách hợp lệ; stock − reserved − lượng đã phân bổ >= lượng cần mua. Thiếu ESSENTIAL → complete=false kèm cảnh báo. | Cần2 thảm; stock3, reserved2 chỉ còn1 → không đủ; stock3, reserved1 còn2 → đủ. |
+| R04 | Ngân sách và chi phí tạm tính | subtotal = tổng tiền các dòng; total = subtotal + 30.000; overBy = max(0,total−budget); overBudget = total > budget. Không có budget thì không đánh dấu vượt. | Tiền hàng70.000 + giao tạm30.000 = 100.000; budget100.000 → không vượt; budget90.000 → vượt10.000. |
+| R05 | Đổi món, tính lại và phiên bản | Đổi SKU phải đúng công dụng/tình huống, đủ sức chứa và tồn; tính lại lượng/tiền. KitService gắn ruleSetVersion. Yêu cầu chặn đổi tăng tiền khi vượt trần còn thiếu trong engine hiện tại. | Bộ40.000, budget40.000; đổi thành50.000: code trả overBudget=true, overBy10.000, chưa từ chối như yêu cầu bài. |
+
+### 2.3. R01 và R02 — nhu cầu, khấu trừ và làm tròn
+
+Ký hiệu P là số người, d là định mức cho một người, q là số đơn vị đóng gói trong một SKU cá nhân, C là sức chứa của một SKU dùng chung. Chỉ dùng q/C đã được lưu hợp lệ; không suy sức chứa từ kích thước sản phẩm.
+
+**Đồ cá nhân hoặc tiêu hao:**
+
+- required = P × d.
+- ownedContribution = tổng quantity của các vật dụng có cùng useType.
+- remaining = Math.max(0, required − ownedContribution).
+- purchaseQuantity = Math.ceil(remaining / unitQty của SKU).
+
+Ví dụ4 người cần5 tờ giấy/người: required20 tờ. Có sẵn7 tờ thì thiếu13 tờ; SKU100 tờ/gói → Math.ceil(13/100) = 1 gói. Quantity mua là số gói; quantity đã có ở đầu vào phải theo đơn vị công dụng tương ứng, không tự hiểu7 là7 gói. Phải trừ đồ đã có trước rồi mới làm tròn quy cách.
+
+**Đồ dùng chung:**
+
+- required = P × d, tính bằng số người cần đáp ứng; định mức seating v1 có d=1 nên required=P.
+- ownedContribution = tổng(quantity × capacityPeople) của đồ cùng useType.
+- remaining = Math.max(0, required − ownedContribution).
+- purchaseQuantity = Math.ceil(remaining / capacityPeople của SKU mới).
+
+Ví dụ5 người, chưa mang thảm: SKU4 chỗ cần2 chiếc. Nếu tự mang1 thảm2 chỗ, còn thiếu3 chỗ → mua1 thảm4 chỗ. Không lấy2 thảm dự kiến rồi trừ1 thảm đã có khi sức chứa khác nhau. Mang dư không làm lượng cần mua âm; khi remaining=0, engine không chọn SKU mới cho nhu cầu đó.
+
+Vật dụng đã có được khấu trừ theo công dụng, không cần là sản phẩm bán tại cửa hàng. Theo engine hiện tại, quantity bị thiếu được tính0 và sức chứa bị thiếu của đồ chung cũng đóng góp0; báo cáo không tự giả định một món thiếu dữ liệu đủ sức chứa.
+
+### 2.4. R03 — phân loại, điều kiện chọn và cách so giá
+
+KitService đọc SKU có trạng thái ACTIVE thuộc Product ACTIVE, rồi đưa Product.scenarios vào dữ liệu engine. Engine lọc thêm đúng useType, scenario, đơn vị đáp ứng dương và tồn khả dụng. Điều kiện stock > reserved mới chỉ cho biết còn hàng; ứng viên thực sự được chọn phải đủ toàn bộ purchaseQuantity, có trừ lượng đã phân bổ trong lần tính hiện tại.
+
+Code chuẩn hóa RuleSet từ essential=true/false sang kind=ESSENTIAL/OPTIONAL. Nếu một nhu cầu thiết yếu còn thiếu mà không chọn được SKU, engine thêm cảnh báo và đặt complete=false. Nếu nhu cầu đã được đồ tự mang đáp ứng đầy đủ thì không cần mua để được tính là đầy đủ. Việc bỏ một dòng thiết yếu khi còn nhu cầu cũng làm bộ không đầy đủ; thiếu món tùy chọn không tự tạo cảnh báo thiếu thiết yếu.
+
+Complete thể hiện đủ các hạng mục thiết yếu, không đồng nghĩa không vượt ngân sách. Bộ có thể complete=true và overBudget=true cùng lúc. Engine hiện xét ứng viên cho cả dòng tùy chọn khi còn nhu cầu; OPTIONAL không tự có nghĩa là mặc định bị loại khỏi mọi bộ.
+
+Trong mỗi hạng mục, engine so **tổng tiền của lượng cần mua**, dùng salePrice nếu có, nếu không dùng price. Bằng tổng tiền thì ưu tiên ít đơn vị bán hơn, sau đó theo code SKU. Ví dụ cần3 món: mua3 món lẻ giá5.000/món hết15.000; một gói6 món giá24.000 dù rẻ hơn theo đơn vị nhỏ vẫn tốn24.000 → chọn15.000. Đây là lựa chọn theo từng hạng mục, không phải lời hứa tối ưu toàn cục mọi tổ hợp hoặc phí giao.
+
+### 2.5. R04 — ngân sách bằng tổng, vượt tổng và phí giao
+
+Engine tính lineTotal = quantity × (salePrice nếu có, nếu không là price), rồi cộng thành subtotal. Phí giao ở engine đang cố định30.000đ và shippingFeeEstimated=true; chưa áp voucher riêng vào phép tính Kit. Công thức nghiệp vụ đầy đủ trong yêu cầu có khoản giảm hợp lệ và phí giao theo địa chỉ; số tiền checkout phải được kiểm lại, không coi30.000đ là phí thật cho mọi đơn.
+
+- total = subtotal + shippingFee tạm tính.
+- Có budget: overBy = Math.max(0,total−budget), overBudget = overBy > 0.
+- total = budget là đúng trần, không phải vượt; total nhỏ hơn budget cũng không vượt.
+- Không gửi budget: overBy0, overBudget=false; budget0 vẫn là một trần bằng0.
+
+Nếu vượt, engine giữ các nhu cầu và trả khoản chênh để khách điều chỉnh; không tự nâng ngân sách hoặc xóa món thiết yếu để làm số tiền trông phù hợp. Nếu khách chủ động bỏ món thiết yếu thì phải mất nhãn bộ đầy đủ, không được vừa thiếu đồ vừa gọi là đủ.
+
+### 2.6. R05 — thay món, số lượng và khoảng thiếu so với bài
+
+Khi đổi SKU, engine kiểm tra ruleId hợp lệ, công dụng, scenario, trạng thái kinh doanh, sức chứa và tồn. Trường change chọn SKU mới cho đúng quy tắc. Khi không gửi quantity điều chỉnh, engine tính lại bằng Math.ceil(remaining / sức chứa hoặc unitQty của SKU mới); nếu gửi quantity thì dùng số được yêu cầu và kiểm tra số nguyên an toàn, không âm, đủ nhu cầu, không vượt tồn. Sai điều kiện ném KitAdjustmentError; KitService đổi lỗi này thành HTTP422 có ruleId. Các thay đổi hợp lệ được tính lại tổng tiền và cảnh báo ngân sách.
+
+Ví dụ còn thiếu5 chỗ: thảm4 chỗ cần2 chiếc, thảm6 chỗ cần1 chiếc nếu không ép số lượng cũ. Nếu khách gửi rõ một chiếc thảm4 chỗ thì chỉ đáp ứng4/5 chỗ và phải bị từ chối. Code giao diện chỉ gán kết quả mới sau khi API trả thành công; khi yêu cầu báo lỗi thì không thay kết quả đang giữ bằng kết quả lỗi.
+
+**Chênh lệch đã kiểm chứng:** bài yêu cầu chặn thay đổi tăng tổng tiền khi bộ sau điều chỉnh vượt ngân sách. Engine được đối chiếu chưa có nhánh từ chối theo điều kiện này; nó chỉ tính overBudget/overBy. Kiểm tra ngoại tuyến bằng một dòng seating giả lập:
+
+| Tình huống | Theo yêu cầu bài | Kết quả thực tế của engine |
+|---|---|---|
+| 2 người, budget40.000, SKU rẻ10.000 + giao30.000 | Đúng trần, không vượt. | total40.000, overBudget=false, overBy0. |
+| Đổi sang SKU20.000, sức chứa/tồn vẫn hợp lệ | Cần từ chối đổi làm tăng tổng lên50.000 khi budget40.000 và giữ kết quả trước. | Không ném lỗi; trả total50.000, overBudget=true, overBy10.000. |
+
+Đây là kết quả tái hiện một khoảng thiếu nghiệp vụ, không phải ca được nghiệm thu Pass cho chức năng chặn ngân sách. Cần Hoàn/QA đối chiếu và xử lý theo phạm vi đã thống nhất, rồi cập nhật bằng chứng đúng SHA. Bước báo cáo không tự sửa engine hoặc coi43 test hiện có là đã chứng minh điều kiện còn thiếu này.
+
+### 2.7. Phiên bản quy tắc và D09
+
+Engine là hàm tính trên rules/SKU được truyền vào, không tự truy vấn hoặc tự gắn ruleSetVersion. KitService trong nhánh Châu chọn RuleSet có status=PUBLISHED, version lớn nhất; dữ liệu không có hoặc sai cấu trúc bị trả503. Service chuẩn hóa id thành scenario:useType, mode DB shared/per_person thành shared/personal cho engine và essential thành kind, sau đó thêm ruleSetVersion cùng essential vào kết quả.
+
+Theo hướng D09, bộ cần giữ phiên bản đã dùng để giải thích kết quả; khi quy tắc đổi, checkout phải đối chiếu và yêu cầu khách xác nhận lại thay vì âm thầm dùng bộ cũ. Đây là yêu cầu phiên bản, được REQUIREMENTS tách thành R06; bài bước2 gộp phần này vào R05 nên báo cáo diễn giải cả hai, không đánh lại mã yêu cầu. Mục này chưa chứng minh đầy đủ snapshot đơn hàng hoặc cơ chế xác nhận phiên bản ở checkout đã được nghiệm thu.
+
+### 2.8. Danh mục định mức RuleSet v1 từ code nhánh Châu
+
+Nguồn: kit-rules-v1.ts ở SHA225e441 được dẫn ở mục2.1;7 công dụng ×3 tình huống =21 quy tắc. Ký hiệu **E** = thiết yếu, **T** = tùy chọn. Định mức theo đơn vị công dụng, trước khi đổi sang quy cách bán của SKU.
+
+| Hạng mục / useType | Mode lưu DB → engine | Đơn vị định mức | PICNIC | DATE | BEACH |
+|---|---|---|---|---|---|
+| Chỗ ngồi / seating | shared → shared | chỗ/người | 1 · E | 1 · E | 1 · E |
+| Bình cá nhân / drink_personal | per_person → personal | bình/người | 1 · E | 1 · E | 1 · E |
+| Hộp thực phẩm / food_container | per_person → personal | hộp/người | 1 · E | 1 · T | 1 · T |
+| Dụng cụ ăn / utensils | per_person → personal | bộ/người | 1 · T | 1 · T | 1 · T |
+| Ly/cốc / drink_cup | per_person → personal | ly/người | 1 · T | 1 · T | 1 · T |
+| Khăn giấy / tissue | per_person → personal | tờ/người | 5 · E | 5 · E | 10 · E |
+| Túi rác / trash_bag | per_person → personal | túi rời/người | 1 · E | 1 · E | 1 · E |
+
+Ví dụ thảm4 chỗ tương ứng capacityPeople4 của SKU, không phải perPerson4 trong quy tắc. Giấy/túi bán theo gói hoặc cuộn cần dùng unitQty để làm tròn; không thay định mức tờ/túi bằng số gói. Bảng này mô tả dữ liệu code đã validate ngoại tuyến, chưa khẳng định dữ liệu Supabase hiện tại trùng bảng hoặc RuleSet v1 đã PUBLISHED.
+
+### 2.9. Kiểm tra và điều kiện còn chờ
+
+Ngày07/12/2026 chạy các test hiện có trên checkout cô lập cùng blob engine đã đối chiếu: npm test -w api -- src/kit/kit-engine.spec.ts src/kit/kit-integration.spec.ts → **2 file,43/43 ca Pass,0Fail**. Có các ca bằng tổng/thiếu1đ/dư1đ, giữ món thiết yếu khi vượt ngân sách, khấu trừ, đóng gói và điều kiện đổi món. Không suy kết quả này thành test HTTP/DB thật hoặc chứng minh chặn đổi tăng tiền khi vượt trần.
+
+Kiểm tra bổ sung thực thi engine và dữ liệu quy tắc độc lập, không import seed.ts: validate21 quy tắc, mỗi tình huống7 quy tắc; ví dụ thảm5 người cho kết quả2 chiếc nếu chưa có,1 chiếc khi đã có2 chỗ; ngân sách bằng40.000 không vượt; ca đổi40.000→50.000 tái hiện khoảng thiếu R05. Xem [kết quả đối chiếu bước .2](evidence/PRJ-P4-PM-1.2/rules-review.json).
+
+Còn chờ: người phụ trách xác nhận trạng thái nghiệm thu hai task phụ thuộc; Hoàn/QA giải quyết hoặc chốt lại điều kiện chặn đổi món tăng tiền theo R05; sau đó Liêm/Ngọc đối chiếu lại báo cáo đúng commit. Chưa chạy API KitService, seed, migration, publish RuleSet hoặc truy cập database chung trong lượt này.
 
 ## 3. Kịch bản thực nghiệm và kiểm chứng số liệu
 

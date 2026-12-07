@@ -6727,3 +6727,53 @@ AI đối chiếu DTO, engine, giao diện, main.ts, AppModule và REQUIREMENTS;
 - Kiểm hai JSON parse được, chín link nội bộ tồn tại, nội dung mới không có định danh đã loại trừ; git diff --check trước commit. API/web không khác sourceSHA đã kiểm.
 - Phần log hiện có được giữ nguyên byte khi nối mục này, sau các chỉnh sửa làm sạch đã được cho phép. Không kiểm tra toàn bộ lịch sử Git hoặc khẳng định mọi tham chiếu cũ trên tất cả nhánh đã biến mất.
 - Mục này ghi trước commit/push bước1; SHA xuất bản và URL PR chỉ được xác nhận khi thao tác thực chạy thành công. Không đóng issue ngoài repo nhóm.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-001
+
+* Thời gian ghi: 2026-12-07T20:48:01.553+07:00
+* Thời gian thực hiện: Lượt đối chiếu và soạn bước PRJ-P4-PM-1.2.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-PM-1.2; LIEM-20261207-P4INPUT-Q8D-001; PR nhóm767; task nhóm311,460,510
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI, TypeScript và Vitest.
+
+### Mục đích
+
+Viết phần giải thích R01–R05, bảng định mức v1 và đối chiếu công thức với code đã push; ghi đúng phần triển khai còn thiếu trước khi nghiệm thu.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu làm bước2P4 từ tài liệu được gửi, gồm quy tắc định lượng, khấu trừ đồ có sẵn, thiết yếu/tùy chọn và tồn, ngân sách, thay món và D09. Tiếp tục yêu cầu mỗi bước một commit và không đưa định danh ngoài phạm vi nhóm vào tài liệu/log.
+
+### Kết quả đề xuất
+
+Fetch main68f52367ad0a55e9cd2fe090696fff7b5a25f597, nhánh Hoàn fc0a0b1c30487ee19a44019d45c63e06ff40bd4d và Châu225e441a5bda34bb34e90bd47b77bc25ab402a20 để đọc code. Engine cùng blob e9e89db4bbdb6bcbcac00c1dedc9845d1459799a ở ba nguồn và bản PM; PR748 đã MERGED. Task theo dõi nhóm460/510 còn OPEN; KitService có trong nhánh Châu, chưa nối trên main. Không merge backend hoặc sửa code trong lượt báo cáo.
+
+Bổ sung mục2 chương Kit Builder với bảng năm quy tắc, công thức làm tròn sau khấu trừ, điều kiện đủ toàn bộ tồn, so tổng tiền dòng thay đơn giá, ngân sách bằng tổng không vượt, cách đổi món và ánh xạ mode/essential/ruleSetVersion. Bảng đề xuất docs/catalog còn trống và đường dẫn design/catalog không tồn tại; lấy định mức từ apps/api/prisma/kit-rules-v1.ts của Châu, validate21 quy tắc,7 mỗi tình huống; khăn giấy PICNIC/DATE5,BEACH10 tờ/người. Giữ mục3 chưa thực hiện. Thêm evidence/PRJ-P4-PM-1.2/rules-review.json với kết quả test và kiểm tra bổ sung.
+
+### Phản biện
+
+Phát hiện yêu cầu chặn đổi món làm tăng tổng tiền khi vượt ngân sách chưa có trong engine đã đọc. Tái hiện ngoại tuyến: budget40.000, đơn vị rẻ10.000 + giao30.000 cho total40.000; đổi sang20.000 cho total50.000, engine không ném lỗi mà trả overBudget=true/overBy10.000. Vì vậy43 test hiện có Pass không chứng minh điều kiện chặn R05 đã đạt; evidence ghi MISMATCH_WITH_TASK_REQUIREMENT. Tài liệu phân biệt mục tiêu nghiệp vụ với hành vi thật, chưa kết luận bước2 đủ điều kiện đóng. Không tự sửa engine, đổi quy tắc hoặc ghi là QA đã duyệt.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu soạn bước2. Chỉ xuất bản bản mô tả và bằng chứng để review trên nhánh P4; chưa có quyết định bỏ/chỉnh điều kiện R05 hoặc xác nhận nghiệm thu hai phụ thuộc. Chờ Hoàn/QA đối chiếu khoảng thiếu và Châu xác nhận KitService. Không đóng issue hay đánh dấu bước2 hoàn tất trong PR.
+
+### Người kiểm tra
+
+AI đọc nguồn, chạy test và kiểm tra ngoại tuyến. Liêm cần đọc lại báo cáo; Ngọc chưa review bước2 trong thông tin hiện có. Không thay xác nhận của Hoàn/Châu/QA bằng trạng thái test mock hoặc lời AI.
+
+### Kiểm tra và minh chứng
+
+- npm test -w api -- src/kit/kit-engine.spec.ts src/kit/kit-integration.spec.ts:2files,43/43Pass,0Fail,exit0 trong checkout cô lập dùng cùng blob engine. Kết quả Temp/dayora-p4-rules-tests-20261207.json. Không phải kiểm thử HTTP/DB thật.
+- Thực thi riêng engine và file rules thuần bằng TypeScript để kiểm tra ví dụ; không import seed.ts hoặc đọc .env. Validate21 rules;5 người/thảm4 chỗ ra2, có sẵn2 chỗ ra1; bằng trần40.000 không vượt; đổi lên50.000 tái hiện khoảng thiếu. Kết quả Temp/dayora-p4-rules-probes-20261207.json và evidence trong repo.
+- Đối chiếu đủ21 ô định mức/essential trong bảng với rules được thực thi; kiểm JSON, link nội bộ và git diff --check trước commit. Nội dung mới không có định danh đã loại trừ; mục3 giữ nguyên.
+- Chỉ sửa báo cáo, thêm JSON bằng chứng và nối log này; tiền tố log giữ nguyên byte. Không chạy lại lint/build vì không đổi code; kết quả lint/build của bước1 không được nhận là lần chạy mới.
+- Mục này ghi trước commit/push; dự kiến commit riêng Task: PRJ-P4-PM-1.2, giữ PR767 ở Draft và bước2 đang chờ đối chiếu, chưa đóng issue.
