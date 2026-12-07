@@ -1663,3 +1663,49 @@ Ngọc xem bản đề xuất, hỏi lại về thứ tự soạn báo cáo và 
 - Bản Markdown có đủ mục 4.1–4.7, 18 yêu cầu chức năng và 5 yêu cầu phi chức năng.
 - Đã đối chiếu kết quả lịch sử P1–P2 với tài liệu kiểm thử. Danh sách 10 ca P5 giữ trạng thái **Chưa chạy**.
 - Kết quả trên là rà nội dung tài liệu. Chưa chạy kiểm thử P5 và chưa xác nhận commit của bước `.3`.
+
+---
+
+## P6 / ngoc-20261207-f47c-01
+
+* Thời gian ghi: 2026-12-07T21:40:16+07:00
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-f47c`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P6-QA-1.2` — #282](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/282), mục `ngoc-20261207-8c4f-01`
+
+### Công cụ
+
+ChatGPT để đối chiếu yêu cầu, rà soát ca kiểm thử, góp ý chỉnh sửa và hướng dẫn thao tác Git.
+
+### Mục đích
+
+Hoàn thiện bốn ca kiểm thử AI hợp lệ trong `docs/testing/TEST-CASES.md` và chuẩn bị PR riêng cho bước P6 1.2.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc: Ngọc tiếp tục viết ca P6 trong lúc chờ chạy P3, chủ động soạn bản nháp bốn ca kiểm thử và gửi ChatGPT rà soát phạm vi, nội dung và kết quả mong đợi. Đồng thời, Ngọc yêu cầu hướng dẫn tạo PR riêng cho bước 1.2 vì PR 1.1 đang chờ CI xanh.
+
+### Kết quả đề xuất
+
+ChatGPT rà soát AI-01 đến AI-04 do Ngọc soạn, gồm trích xuất nhu cầu, quy đổi ngân sách, nhận diện đồ đã có và lọc công dụng ngoài RuleSet. ChatGPT đề xuất chuẩn hóa Expected, đối chiếu tên test theo mốc `6f45d0c` và làm rõ các lượt cần thử tay.
+
+### Phản biện
+
+Ngọc hỏi lại lý do tách nhánh và yêu cầu kiểm tra phạm vi. Sau khi xem xét góp ý, Ngọc tự chỉnh sửa bản nháp, sử dụng trường `owned` và bổ sung Expected của AI-04 gồm `scenario: "PICNIC"`, `people: 4` và `budget: 800000`. Ngọc gửi lại bản đã chỉnh sửa để ChatGPT rà soát. Sau khi nhận được đánh giá phù hợp với yêu cầu, Ngọc chốt và lưu bản cuối cùng.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung mới cho bước 1.2. Mốc test `6f45d0c` của bước 1.1 được dùng để tham chiếu theo xác nhận của Liêm do Ngọc cung cấp.
+
+### Người kiểm tra
+
+Ngọc trực tiếp soạn, chỉnh sửa và chốt nội dung. ChatGPT hỗ trợ rà soát phạm vi, bốn mã ca và tên test tham chiếu. Việc rà diff và review PR sẽ thực hiện sau.
+
+### Kiểm tra và minh chứng
+
+- Terminal xác nhận nhánh `prj/p6-qa-1.2` bắt đầu tại `68f5236`.
+- Bản cuối cùng có đủ AI-01 đến AI-04. Actual và Ngày để trống, trạng thái `Chưa chạy`.
+- Ngọc xác nhận đã lưu bản cuối cùng sau khi chỉnh sửa và rà soát.
+- Chưa chạy kiểm thử chức năng vì bước 1.2 chỉ soạn ca.
