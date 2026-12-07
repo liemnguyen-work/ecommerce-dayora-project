@@ -7919,3 +7919,189 @@ AI xác minh push/remote, check đúng head và trạng thái task nhóm. Liêm 
 - CI: actions/runs/47691721654; contract: actions/runs/47691721655 trong repo nhóm, đều success.
 - Task nhóm: https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/324#issuecomment-7463512092 ; đã closed/completed.
 - Mục002 đã nằm trong commit báo cáo; mục003 nối sau chỉ ghi kết quả xuất bản, cần commit log hỗ trợ riêng. Prefix log giữ nguyên byte; không chạy DB, sửa test/code hoặc đổi khóa.
+
+
+---
+
+## P3 / LIEM-20261207-P3LEARN-H2V-001
+
+* Thời gian ghi: 2026-12-07T02:38:57.133+07:00
+* Thời gian thực hiện: Lượt chuẩn bị khung tự đánh giá PRJ-P3-PM-1.4.
+* Mã phiên nhật ký: LIEM-20261207-P3LEARN-H2V
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-PM-1.4; LIEM-20261207-P3TEST-C8N-003; PR nhóm744
+
+### Công cụ
+
+Codex, Node.js và Git đọc trạng thái/file cục bộ. Không đọc hoặc thay khóa, không thao tác ngoài repo nhóm.
+
+### Mục đích
+
+Chuẩn bị file câu hỏi để Liêm tự trả lời đúng quy tắc kiểm tra kiến thức, sau đó có thể phản biện và luyện hỏi đáp.
+
+### Prompt
+
+Liêm chuyển yêu cầu bước4 kiểm tra kiến thức và yêu cầu bắt đầu task tiếp theo. Hướng dẫn yêu cầu tự viết1–3dòng mỗi câu, không nhìn code hoặc nhờ AI viết hộ; sau tự trả lời mới luyện với AI và reviewer.
+
+### Kết quả đề xuất
+
+Kiểm tra nhánh prj/p3-pm-1 tại fd4cdb5a5ed129dead60c65abd59cb53b4709624 sạch, file kiến thức chưa có. Tạo docs/learning/PM-Liem/kiem-tra/PRJ-P3-PM-1.md với bốn câu hỏi, bốn ô chưa tích và bốn chỗ Trả lời để trống. Câu xác thực dùng thuật ngữ webhook SePay theo cổng hiện hành. Không tự viết câu trả lời hoặc đánh dấu đã hiểu.
+
+### Phản biện
+
+File trống không đủ điều kiện đóng task. Kiểm tra bằng AI sau câu trả lời không thay cho reviewer/trưởng nhóm hỏi hai câu trên PR. Việc bước kiểm tra từng được nêu không bắt buộc trong cập nhật trước không được dùng để tự đánh dấu đạt; lượt này Liêm chủ động chọn thực hiện. Không đưa định danh hoặc liên kết ngoài phạm vi nhóm từ nội dung được dán vào file mới hay log.
+
+### Quyết định của nhóm
+
+Thực hiện khung tự trả lời theo task Liêm vừa giao. Chờ Liêm tự điền; sau đó mới phản biện, kiểm tra nội dung và commit/push khi câu trả lời đã hoàn chỉnh. Chưa đóng issue, chưa tích checklist kiến thức hoặc đổi trạng thái review.
+
+### Người kiểm tra
+
+AI kiểm file mới có đủ bốn câu hỏi và không có đáp án/checkbox được tích; Liêm là người cần tự trả lời. Chưa có phản hồi reviewer.
+
+### Kiểm tra và minh chứng
+
+- File mới đúng đường dẫn, 4checkbox trống và4nhãn Trả lời; không sửa code/test hoặc báo cáo bước3.
+- Khung và mục log mới đã rà định danh ngoài phạm vi; không chạy test vì chỉ thêm khung Markdown có thể kiểm trực tiếp.
+- Chỉ nối mục này vào log Liêm, giữ nguyên byte cũ. Chưa stage, commit, push hoặc đóng task .4.
+
+
+---
+
+## P3 / LIEM-20261207-P3LEARN-H2V-002
+
+* Thời gian ghi: 2026-12-07T19:53:39.153+07:00
+* Thời gian thực hiện: Lượt lưu và phản biện bốn câu trả lời do Liêm cung cấp trong chat.
+* Mã phiên nhật ký: LIEM-20261207-P3LEARN-H2V
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P3-PM-1.4; LIEM-20261207-P3LEARN-H2V-001
+
+### Công cụ
+
+Codex, Node.js và Git cục bộ.
+
+### Mục đích
+
+Lưu câu trả lời của Liêm vào file tự đánh giá, phản biện độ chính xác và luyện thêm hai câu trước khi chốt bước4.
+
+### Prompt
+
+Tóm lược: Liêm gửi bốn câu trả lời về luồng SePay, xác thực và chống xử lý lặp, báo cáo kiểm thử và điều từng hiểu sai; sau đó yêu cầu tiếp tục hỗ trợ.
+
+### Kết quả đề xuất
+
+Điền nguyên văn bốn câu trả lời Liêm gửi vào docs/learning/PM-Liem/kiem-tra/PRJ-P3-PM-1.md. Giữ các ô tự đánh dấu hiện có; không viết hộ phần sửa. Nhận xét: câu1 đúng, câu2 thiếu phân biệt việc bỏ tài liệu phân tích với bỏ cơ chế chạy, câu3 đúng, câu4 đúng về khả năng gửi lại nhưng cần xác nhận phạm vi đóng góp khi nói bổ sung trường hợp kiểm thử. Công việc bước3 đã xác minh là chạy bộ test hiện có và đưa kết quả vào báo cáo; chưa có căn cứ từ lượt này để xác nhận Liêm đã thêm test backend.
+
+### Phản biện
+
+Đề nghị Liêm tự làm rõ câu2 và câu4. Hai câu luyện: (1) Nếu API đã commit thanh toán nhưng SePay bị timeout rồi gửi lại cùng id, hệ thống cần xử lý thế nào để không trừ tồn hai lần? (2) Vì sao25/25 test đạt và Gửi thử HTTP200 vẫn chưa chứng minh đơn QA đã chuyển PAID? Chưa đưa đáp án trước khi Liêm trả lời.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tiếp tục lưu và phản biện phần tự trả lời. Chưa có quyết định chung hoặc phê duyệt của reviewer; chưa kết luận bước4 hoàn thành, chưa commit/push hoặc đóng issue.
+
+### Người kiểm tra
+
+AI kiểm tra việc lưu đúng nội dung Liêm cung cấp và phạm vi thay đổi. Chờ Liêm tự chỉnh phần cần làm rõ và trả lời hai câu; chưa có kiểm tra hai câu của reviewer/trưởng nhóm trên PR.
+
+### Kiểm tra và minh chứng
+
+- Kiểm bốn câu trả lời được chép nguyên văn, đủ bốn nhãn Trả lời và giữ nguyên các checkbox.
+- Kiểm phần log cũ giữ nguyên byte, chỉ nối mục002; rà nội dung mới theo giới hạn định danh của Liêm và chạy git diff --check.
+- Không sửa code/test, chạy lại test thanh toán, tác động database hoặc đọc khóa. Chưa stage/commit/push.
+
+
+---
+
+## P3 / LIEM-20261207-P3LEARN-H2V-003
+
+* Thời gian ghi: 2026-12-07T19:58:35.790+07:00
+* Thời gian thực hiện: Lượt Liêm tự sửa câu2, câu4 và trả lời hai câu luyện bổ sung.
+* Mã phiên nhật ký: LIEM-20261207-P3LEARN-H2V
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P3-PM-1.4; LIEM-20261207-P3LEARN-H2V-002
+
+### Công cụ
+
+Codex, Node.js và Git cục bộ; đọc báo cáo thanh toán và Prisma schema hiện có.
+
+### Mục đích
+
+Cập nhật phần tự sửa của Liêm và đánh giá hai câu luyện về webhook lặp, transaction và giới hạn bằng chứng kiểm thử.
+
+### Prompt
+
+Tóm lược: Liêm gửi câu2 đã phân biệt tài liệu với cơ chế chạy, câu4 xác nhận bổ sung tình huống vào báo cáo; trả lời chống xử lý trùng bằng ID, UNIQUE và transaction, đồng thời giải thích HTTP200/test Pass không thay bằng chứng trạng thái nghiệp vụ thực tế.
+
+### Kết quả đề xuất
+
+Lưu nguyên văn câu2, câu4 và hai câu trả lời bổ sung vào file kiểm tra kiến thức. Giữ nguyên câu1, câu3. Đánh dấu bốn ô là đã trả lời, không coi là reviewer duyệt. Thêm phần nhận xét AI được tách riêng khỏi lời Liêm: bốn câu chính đúng trọng tâm; hai câu luyện đúng nguyên tắc và cần gọi chính xác khóa cặp provider/txnNo, trường paymentStatus khác với status.
+
+### Phản biện
+
+Schema có @@unique([provider, txnNo]); báo cáo nêu chỉ chấp nhận webhook lặp sau khi xác nhận sự kiện cũ đã tồn tại. Không dùng cách đọc trước ID như bảo đảm độc lập chống race; cần ràng buộc database và transaction. PAID là paymentStatus; ca thành công còn giữ hàng có status CONFIRMED, còn đơn hủy có thể CANCELLED/PAID.25/25 test dùng mock và ảnh Gửi thử200 không đủ xác nhận giao dịch thật đã cập nhật đơn QA. Không chỉnh hộ lời tự trả lời để che khác biệt thuật ngữ.
+
+### Quyết định của nhóm
+
+Liêm cung cấp phần tự sửa và trả lời luyện tập. Chưa có xác nhận reviewer hoặc quyết định chung mới; chưa kết luận task hoàn thành hoặc đóng issue.
+
+### Người kiểm tra
+
+AI đối chiếu báo cáo và schema cục bộ, đánh giá nội dung đúng trọng tâm với lưu ý thuật ngữ. Liêm là tác giả câu trả lời; reviewer/trưởng nhóm chưa hỏi hai câu trên PR trong thông tin hiện có.
+
+### Kiểm tra và minh chứng
+
+- Kiểm bốn câu chính có nội dung, bốn ô đã trả lời, hai câu luyện và nhận xét AI được ghi tách biệt.
+- Log cũ giữ nguyên byte; chỉ nối mục003. Nội dung mới được rà theo giới hạn định danh và git diff --check.
+- Không sửa code/test/báo cáo bước3, không chạy lại test hoặc truy cập DB, không đọc khóa. Chưa stage/commit/push.
+
+
+---
+
+## P3 / LIEM-20261207-P3LEARN-H2V-004
+
+* Thời gian ghi: 2026-12-07T20:01:40.665+07:00
+* Thời gian thực hiện: Lượt kiểm tra hai liên kết timeline PR và chuẩn bị commit/push bài tự đánh giá.
+* Mã phiên nhật ký: LIEM-20261207-P3LEARN-H2V
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P3-PM-1.4; LIEM-20261207-P3LEARN-H2V-003; PR nhóm744
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI.
+
+### Mục đích
+
+Kiểm tra các liên kết được khoanh trong ảnh PR và xuất bản bài tự đánh giá đã được Liêm cung cấp.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu commit và push khi hoàn tất, đồng thời lo các liên kết trên timeline PR dẫn ra ngoài phạm vi repo nhóm. Tiếp tục giữ giới hạn định danh trong nội dung bài và AI log.
+
+### Kết quả đề xuất
+
+Đọc timeline PR744 bằng GitHub API: hai cross-reference là PR745 và issue324, đều thuộc liemnguyen-work/ecommerce-dayora-project. PR745 đang mở; issue324 đã đóng. Tiêu đề/mô tả của PR744, PR745 và issue324 không phát hiện định danh đã loại trừ theo kiểm tra hiện tại. Hai mục timeline tự sinh do tham chiếu tới PR744, không phải liên kết sang repo khác. Bài tự đánh giá có bốn câu chính đã trả lời, hai câu luyện và nhận xét AI tách riêng; chuẩn bị commit đúng file bài và AI log, giữ PR ở Draft.
+
+### Phản biện
+
+Kết quả kiểm tra chỉ áp dụng hai liên kết được khoanh và nội dung hiện tại vừa đọc; không khẳng định mọi commit cũ, comment hoặc repo khác đã được xóa lịch sử. Không cần xóa hai tham chiếu nội bộ này. Việc AI phản biện không thay reviewer/trưởng nhóm hỏi hai câu trên PR.
+
+### Quyết định của nhóm
+
+Liêm đã cho phép commit/push phần hoàn tất trong lượt này. Chỉ xuất bản bài và log hỗ trợ; không merge PR, không đổi Draft hoặc đóng task kiến thức khi chưa có phản hồi reviewer.
+
+### Người kiểm tra
+
+AI kiểm nguồn liên kết GitHub, bốn câu trả lời, các mục luyện, giới hạn định danh và trạng thái Git. Liêm là tác giả phần tự trả lời; chưa có xác nhận reviewer.
+
+### Kiểm tra và minh chứng
+
+- PR: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/744 .
+- Hai tham chiếu: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/745 và https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/324 .
+- Git fetch xác nhận nhánh local và origin/prj/p3-pm-1 cùng fd4cdb5a5ed129dead60c65abd59cb53b4709624 trước commit mới.
+- Kiểm git diff --check và giới hạn định danh trên phần thêm mới trước commit; không chạy lại test vì chỉ đổi Markdown. Log cũ giữ nguyên byte.
+- Mục này được ghi trước lệnh commit/push; kết quả xuất bản và SHA chỉ xác nhận sau khi lệnh thực chạy thành công.
