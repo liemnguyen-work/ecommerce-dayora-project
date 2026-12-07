@@ -1709,3 +1709,48 @@ Ngọc trực tiếp soạn, chỉnh sửa và chốt nội dung. ChatGPT hỗ t
 - Bản cuối cùng có đủ AI-01 đến AI-04. Actual và Ngày để trống, trạng thái `Chưa chạy`.
 - Ngọc xác nhận đã lưu bản cuối cùng sau khi chỉnh sửa và rà soát.
 - Chưa chạy kiểm thử chức năng vì bước 1.2 chỉ soạn ca.
+
+---
+
+## P6 / ngoc-20261207-a35d-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-a35d`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P6-QA-1.3` — #283](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/283), mục `ngoc-20261207-f47c-01`
+
+### Công cụ
+
+ChatGPT để đối chiếu yêu cầu, rà soát ca kiểm thử, góp ý chỉnh sửa và hướng dẫn thao tác Git.
+
+### Mục đích
+
+Hoàn thiện sáu ca AI lỗi `AI-05` đến `AI-10` trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Ngọc yêu cầu tiếp tục bước 1.3 theo phạm vi của task. Ngọc chủ động soạn bản nháp sáu ca kiểm thử và gửi ChatGPT rà soát nội dung, kết quả mong đợi và test tham chiếu. Đồng thời, Ngọc yêu cầu hướng dẫn tạo nhánh riêng cho bước 1.3.
+
+### Kết quả đề xuất
+
+ChatGPT rà soát sáu ca do Ngọc soạn, gồm JSON hỏng, thiếu khóa Gemini, timeout, giới hạn lượt gọi theo IP, độ dài đầu vào và chỉ dẫn ngoài phạm vi trong mô tả AI. ChatGPT góp ý hoàn thiện tiền điều kiện, thao tác, dữ liệu, Expected và test tham chiếu của từng ca.
+
+### Phản biện
+
+Ngọc xem xét các góp ý và tự chỉnh sửa bản nháp. Với `AI-07`, Ngọc làm rõ phản hồi `503` khi có lỗi timeout và yêu cầu kiểm tra API có chủ động hủy yêu cầu sau 10 giây. Với `AI-10`, Ngọc bổ sung nội dung kiểm tra việc làm sạch và cắt `note`, đồng thời xác định giá và tồn kho cần đối chiếu với dữ liệu SKU khi chạy ca. Ngọc gửi lại bản đã chỉnh sửa để ChatGPT rà soát và quyết định chốt nội dung sau khi được đánh giá phù hợp với yêu cầu.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước 1.3. Bảng sử dụng `kit-ai.spec.ts` tại mốc `6f45d0c` để tham chiếu các ca tự động.
+
+### Người kiểm tra
+
+Ngọc trực tiếp soạn, chỉnh sửa và chốt nội dung. ChatGPT hỗ trợ rà soát sáu ca, phạm vi của bước 1.3 và tên test tham chiếu tại mốc đã ghi.
+
+### Kiểm tra và minh chứng
+
+- Ảnh Terminal xác nhận nhánh `prj/p6-qa-1.3` được tạo từ commit `6a7f097` của bước 1.2.
+- Bản cuối cùng có đủ `AI-05` đến `AI-10`. Actual và Ngày để trống, trạng thái từng ca là **Chưa chạy**.
+- Chưa chạy kiểm thử chức năng và chưa kiểm tra diff của bản lưu trên máy.
