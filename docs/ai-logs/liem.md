@@ -6676,3 +6676,54 @@ Liêm duyệt phạm vi; AI kiểm tra từng dòng trước và sau khi ghi. Ch
 ### Kiểm tra và minh chứng
 
 Đã kiểm đủ 29 dòng khớp bản duyệt, lưu số lượng thay đổi và mã băm kiểm tra ngoài repo. Mục 004 giữ nguyên, mục 005 được nối thêm sau khi áp dụng. Tiếp tục rà nội dung/tên/link, định dạng, phạm vi diff và mô tả PR trước commit/push; chưa tuyên bố đã hoàn thành kiểm thử SePay.
+
+
+---
+
+## P4 / LIEM-20261207-P4INPUT-Q8D-001
+
+* Thời gian ghi: 2026-12-07T20:39:06.224+07:00
+* Thời gian thực hiện: Lượt bắt đầu báo cáo Kit Builder bước1, đối chiếu code và kiểm tra cục bộ ngày07/12/2026.
+* Mã phiên nhật ký: LIEM-20261207-P4INPUT-Q8D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-PM-1.1; task nhóm93 và310; PR nhóm744
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI, Vitest, ESLint và bộ build API/web hiện có.
+
+### Mục đích
+
+Mô tả bốn nhóm đầu vào Kit Builder đúng DTO và code hiện tại, kèm JSON mẫu, không ghi vượt bằng chứng tích hợp.
+
+### Prompt
+
+Tóm lược: Liêm chuyển sang Phase4 và gửi yêu cầu bước1 mô tả đầu vào tạo bộ; yêu cầu giữ nội dung tài liệu, task và AI log trong phạm vi nhóm tiếp tục áp dụng. Các bước là commit riêng để Liêm có link nộp.
+
+### Kết quả đề xuất
+
+Đọc task cha nhóm93, lộ trình LP-PM-Liem-P4 và hướng dẫn phase; fetch main00865f64ab9e9bd55c78f8d055e550ec978c55c6 rồi tạo nhánh prj/p4-pm-1. Nhánh P4 chưa tồn tại trên remote ở lần kiểm tra. Tạo docs/report/CH3-kit-builder.md, viết mục1 về scenario, people, budget và owned cùng hai JSON mẫu; mục2/mục3 ghi rõ dành cho bước sau, chưa có kết quả. Nội dung do AI hỗ trợ soạn theo code, chưa được coi là Liêm tự đánh giá kiến thức hoặc QA nghiệm thu.
+
+Main chưa chứa phần làm sạch đã được Liêm cho phép trước đây. Áp lại đúng thay đổi của30e93a7 và6772938 thành a4a740e562b7dc75eaf0a31095064dd6c8756b43 và6b507279a57057ad46393d1dfbe87b801a04211d. Có xung đột log Liêm: giữ lịch sử main, thay đúng19 đoạn cũ theo patch làm sạch và nối lại mục lịch sử tương ứng; không lấy toàn bộ log nhánh P3 để ghi đè main. Các thay đổi là tài liệu/nhật ký, không sửa code/test hoặc chức năng. Những commit làm sạch được tách khỏi commit chức năng bước1.
+
+### Phản biện
+
+DTO cho phép budget0 và bỏ trường ngân sách; FR06 hiện ghi ngân sách dương. Báo cáo chỉ nêu chênh lệch để đối chiếu, không tự đổi chính sách hoặc validation. Owned.quantity và capacityPeople tùy chọn theo DTO nhưng engine coi giá trị thiếu là0; đồ chung cần gửi sức chứa để được khấu trừ đúng. Giao diện hiện gửi quantity1 cho món chọn, không đồng nghĩa có UI chỉnh mọi trường. API main chưa nối controller/service/module Kit Builder; không tuyên bố route hoặc dữ liệu Supabase đã nghiệm thu. Phí30.000đ trong engine là tạm tính, không phải phí giao cuối cùng.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu triển khai bước1P4; tiếp tục quy trình mỗi bước một commit và xuất bản nhánh để có link kiểm tra. Phần làm sạch chỉ áp lại phạm vi đã được cho phép trước. Chưa có quyết định mới về budget0, phê duyệt QA, seed/publish RuleSet, merge hoặc đóng issue.
+
+### Người kiểm tra
+
+AI đối chiếu DTO, engine, giao diện, main.ts, AppModule và REQUIREMENTS; kiểm JSON, link và phạm vi diff. Ngọc là reviewer theo task cha, chưa review hoặc nghiệm thu bước1 trong lượt này. Liêm cần đọc lại và giải thích mô hình đầu vào.
+
+### Kiểm tra và minh chứng
+
+- Checkout kiểm tra cô lập C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig ở cùng SHA00865f6; không sao chép .env hoặc kết nối DB.
+- npm test -w api -- src/kit/kit-dto.spec.ts:9/9 Pass,0Fail,exit0; JSON kết quả ở C:/Users/MYPC/AppData/Local/Temp/dayora-p4-input-dto-20261207.json. Đây là test DTO hiện có, không phải test HTTP/E2E.
+- npm run lint và npm run build đều exit0; log ở Temp/dayora-p4-input-lint-20261207.txt và Temp/dayora-p4-input-build-20261207.txt. Build có cảnh báo frontendchunk>500kB, chưa xử lý ngoài phạm vi.
+- Kiểm hai JSON parse được, chín link nội bộ tồn tại, nội dung mới không có định danh đã loại trừ; git diff --check trước commit. API/web không khác sourceSHA đã kiểm.
+- Phần log hiện có được giữ nguyên byte khi nối mục này, sau các chỉnh sửa làm sạch đã được cho phép. Không kiểm tra toàn bộ lịch sử Git hoặc khẳng định mọi tham chiếu cũ trên tất cả nhánh đã biến mất.
+- Mục này ghi trước commit/push bước1; SHA xuất bản và URL PR chỉ được xác nhận khi thao tác thực chạy thành công. Không đóng issue ngoài repo nhóm.
