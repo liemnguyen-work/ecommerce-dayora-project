@@ -7323,3 +7323,18 @@ Theo quyết định Liêm, SKU đề xuất và thay thế phải thuộc scena
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration`: 52/52 pass bằng dữ liệu giả lập.
+
+---
+
+## Phase 4 / hoan-20261207-kit-r05-budget-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, R05
+
+### Mục đích và quyết định
+
+Liêm phản ánh việc đổi SKU làm tăng tổng vượt ngân sách vẫn được chấp nhận. Codex bổ sung so sánh tổng trước và sau `change`; nếu tổng mới tăng và vượt ngân sách thì trả KitAdjustmentError. Giữ cảnh báo cho bộ ban đầu vượt ngân sách và chấp nhận tổng bằng ngân sách hoặc thay đổi làm giảm tổng.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change`: 57/57 pass. `npm run lint -w api` và `npm run build -w api` pass. Kiểm thử engine dùng dữ liệu giả lập; chưa kiểm thử route KitService của Châu.
