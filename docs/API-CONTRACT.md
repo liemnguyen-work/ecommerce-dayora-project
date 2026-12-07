@@ -372,6 +372,17 @@ Từ 26/11/2026 nhóm dùng SePay theo DECISIONS K12. Các route thanh toán c�
 
 Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id`. `Payment.provider = 'SEPAY'`, `txnNo` là `id` giao dịch SePay. Giao dịch chưa tìm thấy đơn được lưu trong `PaymentWebhookEvent` theo quyết định D12; lỗi lưu trả 5xx để có thể gửi lại.
 
+### Bổ sung đối soát được PM chốt ngày 01/12/2026 — D12
+
+Bổ sung `PaymentWebhookEvent` cho thông báo đã xác thực nhưng chưa tìm thấy đơn, unique theo `(provider, txnNo)` và lưu kết quả `UNMATCHED`; dữ liệu tối thiểu gồm số tiền, mã đơn nhận được và thời điểm nhận, không chứa khóa. Giữ nguyên hai bảng gắn đơn `Payment` và `OrderStatusLog`; không tạo đơn giả, không làm `orderId` của hai bảng này thành nullable. Chỉ bảng sự kiện mới có thể chưa gắn đơn. Đây là ngoại lệ bổ sung bảng mới so với yêu cầu giữ nguyên toàn bộ schema trước đó.
+
+- Chưa tìm thấy đơn: lưu sự kiện thành công rồi trả 200 `{ "success": true }`; không tạo Payment/OrderStatusLog hoặc thay tồn/trạng thái đơn.
+- Lặp giao dịch đã lưu: trả 200 mà không thêm tác động nghiệp vụ. Không coi mọi lỗi unique khác là đã xử lý thành công.
+- Lỗi lưu/DB: trả lỗi 5xx, không trả thành công khi chưa có bản ghi đối soát. DO cần bật retry cho HTTP ngoài 2xx theo tài liệu SePay.
+- Có đơn nhưng lệch tiền: tiếp tục ghi đối soát theo thiết kế Payment/OrderStatusLog; không tự xác nhận PAID.
+
+Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi triển khai. Phần dữ liệu sinh tự động dưới đây vẫn phản ánh code/schema hiện có, chưa có model mới; không sửa tay để giả là đã triển khai.
+
 ## Dữ liệu cho công cụ kiểm tra (không sửa tay)
 
 ```json contract-data
