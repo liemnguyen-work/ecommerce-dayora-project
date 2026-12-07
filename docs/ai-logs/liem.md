@@ -6830,3 +6830,51 @@ AI trực tiếp chạy57 ca cùng35 ca hiện có,7 ca review và kiểm tra pa
 - npm run lint -w api và npm run build -w api trên bản ghép:exit0. Không chạy test PostgreSQL hoặc Supabase.
 - Bằng chứng mới r05-53c6228-review.json, R05-REVIEW.md và r05-http-review.spec.ts; bản harness kèm chỉ đổi nơi ghi artifact sang đường dẫn tương đối/env, logic kiểm tra giữ nguyên. File dưới docs không tự được suite src của API thu thập.
 - Tiền tố AI log giữ nguyên byte khi nối mục này, bằng chứng lượt trước giữ nguyên; rà định danh/JSON/link và git diff --check trước commit. Chỉ thay tài liệu/evidence, chuẩn bị commit hỗ trợ riêng sau commit .2 đã xuất bản.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-003
+
+* Thời gian ghi: 2026-12-07T22:05:22.992+07:00
+* Thời gian thực hiện: Lượt đối chiếu bảng tiến độ do Liêm cung cấp sau phản hồi các task P4 đã xong.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Đính chính
+* Liên quan: LIEM-20261207-P4RULES-L6P-001 và002; PRJ-P4-PM-1.2; PR nhóm767
+
+### Công cụ
+
+Codex, GitHub CLI/GraphQL chỉ đọc, Node.js và Git.
+
+### Mục đích
+
+Phân biệt trạng thái task P4 đã hoàn thành, hai lỗi tích hợp mới phát hiện và công việc P5; sửa suy luận chặn bước báo cáo chưa đủ căn cứ.
+
+### Prompt
+
+Tóm lược: Liêm báo mọi người đã xong P4, gửi bảng tiến độ và hỏi có phải đang kẹt ở P5 hay không.
+
+### Kết quả đề xuất
+
+Đọc trực tiếp bảng tiến độ được cung cấp, chỉ giữ các trạng thái liên quan: Kit API của Châu, engine của Hoàn, Kit Builder frontend của Thành đã CLOSED/Done; hai bước phụ thuộc PRJ-P4-BD2-1.2 vàPRJ-P4-BD1-1.5 cũng CLOSED/Done. Không cập nhật bảng hoặc issue. Đính chính mô tả hiện hành trong báo cáo, bổ sung progress-reconciliation-20261207.json không chứa địa chỉ hoặc định danh ngoài phạm vi nhóm. Giữ nguyên log và bằng chứng test cũ.
+
+### Phản biện
+
+Mục001/002 dùng trạng thái OPEN của mirror nhóm460/510 và suy ra chưa thể hoàn thành bước .2; suy luận đó chưa chính xác vì bản theo dõi nhóm chưa đồng bộ với trạng thái task thực tế. Task P4 đã Done không tự chứng minh hai ca mới đạt; hai kết quả Fail ở lượt review vẫn là bằng chứng chưa xử lý, không xóa hoặc đổi thành Pass. Chúng thuộc chức năng Kit Builder P4, không tự thành công việc P5.
+
+Đồng thời tách tiêu chí hoàn thành tài liệu .2 (giải thích đủ năm quy tắc, khớp code và nêu giới hạn) khỏi nghiệm thu toàn bộ tích hợp runtime. Không tự thêm yêu cầu Liêm phải chờ mọi task P5 hoặc mọi lỗi mới được sửa xong mới được nộp review tài liệu. Điều này sửa kết luận chặn quá rộng ở các mục trước, không giả lập phê duyệt QA hoặc kết quả chạy mới.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chuyển hai lỗi sang P5 hoặc chấp nhận bỏ qua chúng. Liêm yêu cầu làm rõ tiến độ; AI cập nhật thông tin đúng theo nguồn đã đọc. Tài liệu sẵn sàng review theo phạm vi .2; chưa đổi checklist nghiệm thu, đóng issue hoặc tự nhận Ngọc đã duyệt.
+
+### Người kiểm tra
+
+AI trực tiếp đọc trạng thái bảng; Liêm cung cấp nguồn và phản biện suy luận trước. Chưa có phản hồi review mới của Ngọc, không chạy thêm test trong lượt đính chính tiến độ.
+
+### Kiểm tra và minh chứng
+
+- Ghi các mã task P4 và trạng thái đã đọc vào artifact tiến độ; không lưu liên kết/định danh ngoài phạm vi hoặc toàn bộ dữ liệu bảng không liên quan.
+- Chỉ sửa tài liệu và nối log; tiền tố log giữ nguyên byte, JSON review và hai ca Fail trước đây không thay đổi.
+- Kiểm JSON/link và git diff --check; không sửa code, truy cập DB hoặc thay trạng thái GitHub Issues/Project.

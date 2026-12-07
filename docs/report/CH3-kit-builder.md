@@ -1,6 +1,6 @@
 # Chương 3 · Kit Builder
 
-Phạm vi đã soạn: **PRJ-P4-PM-1.1 — Mô tả đầu vào tạo bộ** và **PRJ-P4-PM-1.2 — Giải thích quy tắc (chờ đối chiếu phụ thuộc và R05)**. Mục 1 đối chiếu mã nguồn trên main tại commit [00865f6](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/00865f64ab9e9bd55c78f8d055e550ec978c55c6). Nội dung mô tả hợp đồng đầu vào và hành vi engine hiện có; chưa phải kết quả nghiệm thu API hoặc dữ liệu Supabase.
+Phạm vi đã soạn: **PRJ-P4-PM-1.1 — Mô tả đầu vào tạo bộ** và **PRJ-P4-PM-1.2 — Giải thích quy tắc (đã soạn, chờ review tài liệu)**. Mục 1 đối chiếu mã nguồn trên main tại commit [00865f6](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/00865f64ab9e9bd55c78f8d055e550ec978c55c6). Nội dung mô tả hợp đồng đầu vào và hành vi engine hiện có; chưa phải kết quả nghiệm thu API hoặc dữ liệu Supabase.
 
 ## 1. Mô hình đầu vào (Input Model)
 
@@ -113,7 +113,9 @@ Mục này phục vụ **PRJ-P4-PM-1.2**, đối chiếu ba nguồn trong repo n
 
 Đường dẫn design/catalog/KIT-RULES-PROPOSAL.md được nêu trong bài không tồn tại ở lần kiểm tra. [Bảng đề xuất hiện có](../catalog/KIT-RULES-PROPOSAL.md) còn là khung trống, nên không dùng để tự điền định mức. Bảng ở mục2.8 được chép từ dữ liệu21 quy tắc trong code Châu, chưa phải xác nhận RuleSet đã publish trên Supabase.
 
-Hai task theo dõi phụ thuộc [KitService.build/options #460](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/460) và [biên ngân sách #510](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/510) đang OPEN. Trạng thái theo dõi này chưa thay cho xác nhận nghiệm thu của người phụ trách. Vì còn phụ thuộc và các điểm tích hợp chưa đạt nêu ở mục2.10, bản mô tả được đưa ra để review, **chưa kết luận bước .2 đủ điều kiện đóng**.
+**Đính chính trạng thái phụ thuộc ngày07/12/2026:** các bản theo dõi nhóm [#460](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/460) và [#510](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/510) ghi OPEN ở lần kiểm tra trước chưa đủ căn cứ kết luận task thực tế chưa hoàn thành. Đọc trực tiếp bảng tiến độ Liêm cung cấp xác nhận PRJ-P4-BD2-1.2 (KitService.build/options) và PRJ-P4-BD1-1.5 (biên ngân sách) đều CLOSED/Done; task Kit API của Châu, engine của Hoàn và Kit Builder frontend của Thành cũng Done. Không tiếp tục coi hai phụ thuộc ban đầu là đang chặn bước .2.
+
+Hai điểm phát hiện ở mục2.10 là **lỗi tích hợp bổ sung của Kit Builder P4**, không tự chuyển thành phạm vi P5 chỉ vì nhóm đang làm các task P5. Tài liệu bước .2 đã có đủ lời giải thích/công thức cho năm quy tắc, bảng định mức và giới hạn code để nộp review; tiêu chí chốt tài liệu là tính đúng và đầy đủ của phần mô tả, không phải chờ cả nhóm hoàn thành P5 hoặc mặc định phải sửa mọi lỗi tích hợp mới. Việc nghiệm thu chức năng chạy và xử lý hai lỗi được theo dõi riêng. Xem [kết quả đối chiếu tiến độ](evidence/PRJ-P4-PM-1.2/progress-reconciliation-20261207.json).
 
 ### 2.2. Bảng tóm tắt năm quy tắc
 
@@ -236,7 +238,7 @@ Bản sửa tính beforeChange bằng cách chạy lại engine khi bỏ trườ
 
 Chi tiết payload/response, nguồn và tên ca: [JSON review53c6228](evidence/PRJ-P4-PM-1.2/r05-53c6228-review.json). [Hướng dẫn tái hiện](evidence/PRJ-P4-PM-1.2/R05-REVIEW.md) và [harness HTTP](evidence/PRJ-P4-PM-1.2/r05-http-review.spec.ts) được lưu cùng bằng chứng. Bộ test bổ sung còn2Fail, không được trình bày thành toàn bộ tích hợp đã Pass.
 
-Kết luận hiện tại: bản sửa đã xử lý được nhánh change tăng tiền vượt trần và Service trả lỗi đúng. **Chưa đủ để đóng bước .2**: cần Hoàn/Châu phối hợp frontend xử lý hai dạng payload trên, Ngọc đối chiếu đúng bản tích hợp và xác nhận các phụ thuộc. Chưa thay đổi code nghiệp vụ, cấu hình hoặc dữ liệu chung trong lượt báo cáo này.
+Kết luận về code: bản sửa đã xử lý được nhánh change tăng tiền vượt trần và Service trả lỗi đúng; hai điểm tích hợp bổ sung cần Hoàn/Châu phối hợp frontend, rồi Ngọc đối chiếu đúng bản. **Kết luận về bước .2:** phần tài liệu đã soạn đủ để review theo tiêu chí mô tả năm quy tắc; không yêu cầu chờ task P5 hoặc các phụ thuộc P4 đã Done. Chưa có phản hồi review tài liệu mới và chưa kết luận toàn bộ runtime đã nghiệm thu. Không thay đổi trạng thái issue, code nghiệp vụ, cấu hình hoặc dữ liệu chung trong lượt đối chiếu này.
 
 ## 3. Kịch bản thực nghiệm và kiểm chứng số liệu
 
