@@ -1754,3 +1754,49 @@ Ngọc trực tiếp soạn, chỉnh sửa và chốt nội dung. ChatGPT hỗ t
 - Ảnh Terminal xác nhận nhánh `prj/p6-qa-1.3` được tạo từ commit `6a7f097` của bước 1.2.
 - Bản cuối cùng có đủ `AI-05` đến `AI-10`. Actual và Ngày để trống, trạng thái từng ca là **Chưa chạy**.
 - Chưa chạy kiểm thử chức năng và chưa kiểm tra diff của bản lưu trên máy.
+
+---
+
+## P6 / ngoc-20261207-c2e9-01
+
+* Thời gian ghi: 2026-12-07, giờ Việt Nam
+* Thời gian thực hiện: 2026-12-07
+* Mã phiên nhật ký: `ngoc-20261207-c2e9`
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: [`PRJ-P6-QA-1.4` — #284](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/284), mục `ngoc-20261207-a35d-01`
+
+### Công cụ
+
+ChatGPT để đối chiếu yêu cầu, rà soát ca thử tay, góp ý chỉnh sửa và hướng dẫn kiểm tra diff.
+
+### Mục đích
+
+Hoàn thiện các ca thử tay trên `/tao-bo` trong `docs/testing/TEST-CASES.md`.
+
+### Prompt
+
+Ngọc yêu cầu tiếp tục bước 1.4 theo phạm vi của task. Ngọc chủ động soạn bản nháp các ca thử tay và gửi ChatGPT rà soát nội dung, dữ liệu và kết quả mong đợi. Đồng thời, Ngọc yêu cầu hướng dẫn tạo nhánh riêng và kiểm tra diff.
+
+### Kết quả đề xuất
+
+ChatGPT rà soát 10 ca thử tay `AI-11` đến `AI-20` và ba ca `AI-21` đến `AI-23` về thiếu khóa, lỗi dịch vụ và timeout do Ngọc soạn. ChatGPT đề xuất làm rõ tiền điều kiện, dữ liệu đối chiếu và Expected của các ca.
+
+### Phản biện
+
+Ngọc xem xét góp ý và tự chỉnh sửa bản nháp, sử dụng dữ liệu RuleSet và SKU làm tiền điều kiện đối chiếu số lượng và giá. Ca `AI-20` được làm rõ nội dung kiểm tra danh sách cần mua trước và sau khi chọn mua lại ly. Ba ca lỗi bổ sung yêu cầu kiểm tra khả năng tạo bộ bằng form thủ công. Ngọc gửi lại bản đã chỉnh sửa để ChatGPT rà soát và quyết định chốt nội dung sau khi được đánh giá phù hợp với yêu cầu.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận mới của nhóm cho bước 1.4. Kết quả thực tế được ghi ở bước chạy ca.
+
+### Người kiểm tra
+
+Ngọc trực tiếp soạn, chỉnh sửa, chốt nội dung và chạy lệnh kiểm tra. ChatGPT hỗ trợ rà soát mã ca, trạng thái và phạm vi file thay đổi dựa trên ảnh Terminal do Ngọc cung cấp.
+
+### Kiểm tra và minh chứng
+
+- Nhánh `prj/p6-qa-1.4` được tạo từ commit `ce18818` của bước 1.3.
+- `git diff --check HEAD` không báo lỗi khoảng trắng. Lúc rà bảng, chỉ `docs/testing/TEST-CASES.md` thay đổi, thêm 23 dòng.
+- Bản cuối cùng có đủ 13 mã `AI-11` đến `AI-23`. Actual và Ngày để trống, trạng thái **Chưa chạy**.
+- Chưa thực thi các ca kiểm thử.
