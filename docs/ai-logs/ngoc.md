@@ -1849,3 +1849,91 @@ Ngọc trực tiếp soạn, chỉnh sửa, chốt nội dung và chạy lệnh 
 - `git diff --check HEAD` không báo lỗi khoảng trắng. Lúc rà bảng, chỉ `docs/testing/TEST-CASES.md` thay đổi, thêm 23 dòng.
 - Bản cuối cùng có đủ 13 mã `AI-11` đến `AI-23`. Actual và Ngày để trống, trạng thái **Chưa chạy**.
 - Chưa thực thi các ca kiểm thử.
+
+
+---
+
+## P2 / ngoc-20261208-fa55-01
+
+* Thời gian ghi: 2026-12-08T23:40:26+07:00
+* Thời gian thực hiện: Chấm và đối chiếu tài liệu trong cuộc trao đổi hiện tại; không xác minh mốc bắt đầu.
+* Mã phiên nhật ký: `ngoc-20261208-fa55`
+* Người prompt: Ngọc (đã xác nhận trong cuộc trao đổi)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P2-QA-1, bài kiểm tra kiến thức PRJ-P2-QA-1.5; chưa đối chiếu Issue trực tuyến.
+
+### Công cụ
+
+Codex, công cụ đọc tệp và tìm kiếm cục bộ trong repository.
+
+### Mục đích
+
+Chấm năm câu trả lời của Ngọc về ca giỏ hàng, voucher, phí giao, tranh tồn và ghi kết quả kiểm thử P2; hỏi thêm hai câu vặn, không cung cấp code mẫu.
+
+### Prompt
+
+Tóm lược: Ngọc cung cấp năm câu trả lời, yêu cầu chấm từng câu đúng/thiếu/sai và giải thích, sau đó hỏi hai câu vặn đúng phần này; không đưa code mẫu trước khi Ngọc trả lời.
+
+### Kết quả đề xuất
+
+Đánh giá cả năm câu đúng về ý chính; lưu ý cùng SKU/biến thể, trạng thái đề xuất của D02, bằng chứng đồng thời và giới hạn xác minh lịch sử reviewer sửa FR. Hỏi hai câu về biên 499.999/500.000 đồng và bằng chứng cần kiểm ngoài HTTP 201/409. Không sửa bài trả lời, không chạy kiểm thử chức năng.
+
+### Phản biện
+
+Chưa có phản hồi của Ngọc về phần chấm và chưa nhận câu trả lời cho hai câu vặn. Codex tự đối chiếu bổ sung: nhận xét trước đó về thiếu `docs/TEST-CASES.md` chỉ áp dụng đường dẫn cũ; bảng thực tế tồn tại ở `docs/testing/TEST-CASES.md`. Không dùng việc thiếu đường dẫn cũ để kết luận task chưa được chạy.
+
+### Quyết định của nhóm
+
+Chưa có quyết định hoặc xác nhận duyệt mới của nhóm. Ngọc chỉ xác nhận danh tính để ghi log.
+
+### Người kiểm tra
+
+Codex đối chiếu tài liệu cục bộ; chờ Ngọc kiểm tra nội dung nhận xét và mục log. Chưa có xác nhận duyệt của PM/reviewer trong cuộc trao đổi này.
+
+### Kiểm tra và minh chứng
+
+Đã đọc quy tắc log, mẫu log, REQUIREMENTS.md (FR09/FR10/FR13), PROJECT_PLAN.md, docs/DECISIONS.md, docs/learning/PITFALLS.md và hướng dẫn P2 của QA Ngọc. Sau phần chấm đã tìm thấy bảng `docs/testing/TEST-CASES.md`, gồm Actual, ngày và trạng thái Pass do tài liệu ghi nhận; TC-P2-32 ghi 201/409 và stock=1, reserved=1. Đây là nội dung đã ghi trong tài liệu, không phải kết quả Codex vừa thực thi hoặc xác minh độc lập. Chưa kiểm tra ảnh, lịch sử diff sửa FR hay xác nhận nghiệm thu task. Tệp thay đổi bởi Codex: chỉ nối thêm mục này vào docs/ai-logs/ngoc.md. Không commit/push.
+
+
+---
+
+## P2 / ngoc-20261208-fa55-02
+
+* Thời gian ghi: 2026-12-08T23:45:02+07:00
+* Thời gian thực hiện: Phản hồi hai câu vặn trong cuộc trao đổi hiện tại; không xác minh mốc bắt đầu.
+* Mã phiên nhật ký: `ngoc-20261208-fa55`
+* Người prompt: Ngọc
+* Loại mục: Kiểm tra
+* Liên quan: `ngoc-20261208-fa55-01`, PRJ-P2-QA-1 / PRJ-P2-QA-1.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chấm hai câu trả lời bổ sung về biên miễn phí giao và bằng chứng kiểm thử tranh tồn.
+
+### Prompt
+
+Tóm lược: Ngọc trả lời phí giao và tổng thực trả tại 499.999/500.000 đồng; giải thích lỗi dùng > thay cho >=; nêu cần đối chiếu Network, nguyên nhân 409, số đơn và stock/reserved khi thử hai khách cùng đặt SKU cuối.
+
+### Kết quả đề xuất
+
+Cả hai câu đúng, đủ ý theo tình huống đã hỏi. Câu 1 tính đúng tổng 519.999 và 500.000 đồng theo phương án D02. Câu 2 phân biệt kết quả API với dữ liệu đơn và tồn, nêu đúng stock=1, reserved=1 trước thanh toán. Lưu ý các yêu cầu gửi gần nhau chưa tự chứng minh thực sự xử lý chồng lấn; dữ liệu tồn cần chụp trước thanh toán/hủy/hết hạn để đối chiếu đúng thời điểm. Đánh giá hiểu biết, không xác nhận nghiệm thu task.
+
+### Phản biện
+
+Ngọc đã cung cấp lời giải cho hai câu vặn của mục trước. Chưa có phản hồi của Ngọc về lần chấm bổ sung này.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận duyệt mới của nhóm hoặc PM.
+
+### Người kiểm tra
+
+Codex chấm nội dung câu trả lời theo tài liệu đã đối chiếu ở mục trước; chờ Ngọc kiểm tra nhận xét và log.
+
+### Kiểm tra và minh chứng
+
+Nguồn: hai câu trả lời do Ngọc gửi trong chat và các tài liệu đã đọc ở mục ngoc-20261208-fa55-01. Không chạy lại ca chức năng, không xác minh ảnh hay CSDL trực tiếp. Chỉ nối thêm mục log này; không sửa bài kiểm tra, không commit/push. Kiểm tra sau ghi bảo đảm toàn bộ nội dung log cũ giữ nguyên.
