@@ -4,7 +4,7 @@ export interface KitInput {
   budget?: number;
   owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
   lines?: Array<{ ruleId: string; skuId?: string | null; quantity?: number; selected: boolean }>;
-  change?: { ruleId: string; skuId: string };
+  change?: { ruleId: string; skuId?: string; quantity?: number };
 }
 
 export interface KitRule {
@@ -45,7 +45,7 @@ export class KitAdjustmentError extends Error {
 /** Compute the kit from the provided rules and stock snapshot. */
 export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
   // Compare an explicit replacement with the kit supplied before the change.
-  const beforeChange: { total: number } | undefined = input.change && input.budget !== undefined
+  const beforeChange: { total: number; lines: Array<{ ruleId: string; sku: KitSku | null; quantity: number }> } | undefined = input.change
     ? buildKitSnapshot({ ...input, change: undefined }, rules, skus)
     : undefined;
   const used = new Map<string, number>();
@@ -59,11 +59,17 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
     adjustments.set(adjustment.ruleId, adjustment);
   }
   if (input.change) {
-    const { ruleId, skuId } = input.change;
+    const { ruleId, skuId, quantity } = input.change;
     if (!scenarioRules.some((rule) => rule.id === ruleId)) {
       throw new KitAdjustmentError(ruleId, 'H?ng m?c ?i?u ch?nh kh?ng h?p l?.');
     }
-    adjustments.set(ruleId, { ...adjustments.get(ruleId), ruleId, skuId, selected: true });
+    const previous = beforeChange?.lines.find((line) => line.ruleId === ruleId);
+    if ((skuId === undefined && quantity === undefined) || (skuId !== undefined && (typeof skuId !== 'string' || !skuId.trim()))) {
+      throw new KitAdjustmentError(ruleId, 'Invalid kit change');
+    }
+    const targetSkuId = skuId ?? previous?.sku?.id;
+    if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'No item selected for quantity change');
+    adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (previous?.sku ? previous.quantity : undefined), selected: true });
   }
   const lines = scenarioRules
     .map((rule) => {
@@ -85,7 +91,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       let selected = toBuy > 0 ? candidates[0] ?? null : null;
       let quantity = selected ? needed(selected) : 0;
       if (adjustment?.selected) {
-        const requested = skus.find((sku) => sku.id === adjustment.skuId);
+        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : selected;
         if (!requested || !eligible(rule, [requested]).length) {
           throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
         }
