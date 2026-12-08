@@ -1,5 +1,5 @@
 import { HttpException, Injectable, UnauthorizedException } from '@nestjs/common';
-
+import type { Request, Response } from 'express';
 const WINDOW_MS = 15 * 60 * 1000;
 const BLOCK_MS = 15 * 60 * 1000;
 const MAX_FAILURES = 5;
@@ -17,7 +17,35 @@ export class LoginRateLimitException extends HttpException {
 export class AuthRateLimit {
   private readonly attempts = new Map<string, AttemptState>();
   private readonly queues = new Map<string, Promise<void>>();
+async run<T>(
+  req: Request,
+  res: Response,
+  email: string,
+  action: () => Promise<T>,
+): Promise<T> {
+  if (
+    process.env.DISABLE_RATE_LIMIT === '1' &&
+    process.env.NODE_ENV !== 'production'
+  ) {
+    return action();
+  }
 
+  const ip = req.ip ?? req.socket?.remoteAddress ?? 'unknown';
+  const identity = `${ip}|${email.trim().toLowerCase()}`;
+
+  try {
+    return await this.attempt(identity, action);
+  } catch (error: unknown) {
+    if (error instanceof LoginRateLimitException) {
+      res.setHeader(
+        'Retry-After',
+        String(error.retryAfterSeconds),
+      );
+    }
+
+    throw error;
+  }
+}
   // Xử lý tuần tự theo khóa IP và email để các yêu cầu đồng thời không vượt bộ đếm.
   async attempt<T>(identity: string, operation: () => Promise<T>): Promise<T> {
     const key = identity.trim().toLowerCase();
