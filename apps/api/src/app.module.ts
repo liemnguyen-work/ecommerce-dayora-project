@@ -4,6 +4,7 @@ import { PaymentsModule } from './payments/payments.module.js';
 import { CartModule } from './cart/cart.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { AdminDashboardModule } from './admin-dashboard/admin-dashboard.module.js';
 import { KitModule } from './kit/kit.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
@@ -34,6 +35,7 @@ import { AdminOrdersModule } from './admin-orders/admin-orders.module.js';
     AdminRuleSetsModule,
     PaymentsModule,
     ReviewsModule,
+    AdminDashboardModule,
     KitModule,
   ],
   controllers: [AppController],
