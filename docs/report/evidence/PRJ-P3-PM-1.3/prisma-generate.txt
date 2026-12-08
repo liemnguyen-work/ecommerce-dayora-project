@@ -1,0 +1,18 @@
+
+> api@0.0.0 prisma:generate
+> prisma generate --schema prisma/schema.prisma --allow-no-models
+
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (6.19.3) to .\src\generated\prisma in 90ms
+
+(node:22176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Loaded Prisma config from prisma.config.ts.
+
+Prisma config detected, skipping environment variable loading.
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
