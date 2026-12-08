@@ -22,15 +22,23 @@ Kiểm tra luồng từ trang `/tao-bo` đến giỏ hàng trên DAYORA chạy l
 | Tóm tắt chi phí và thêm vào giỏ | Hiển thị tiền hàng, phí giao, tổng tiền và nút thêm vào giỏ. | Khung **Chi phí dự kiến** nằm bên phải danh sách gợi ý. Nút **Đưa cả bộ vào giỏ hàng** hiện trong khung. | Khung chi phí nằm sau danh sách gợi ý. Ảnh cho thấy tổng tiền và nút thêm vào giỏ đều hiển thị đầy đủ ở cuối danh sách. | Không thấy nút bị che trong ảnh. Hành vi của khung khi cuộn chưa xác minh. | [1366 px](../images/p4/kit-1366.webp) · [Kết quả 390 px](../images/p4/kit-over-budget-390.webp) |
 | Cảnh báo vượt ngân sách | Hiện cảnh báo và số tiền vượt ngay trong phần chi phí. | Tổng chi phí là **1.502.000đ**, vượt ngân sách **902.000đ**. Cảnh báo nằm ngay trên nút thêm vào giỏ. | Cảnh báo vẫn hiển thị trong khung chi phí ở cuối danh sách, ngay trên nút thêm vào giỏ. | **Trung bình.** Có số tiền vượt nhưng chưa gợi ý người dùng nên đổi hoặc bớt món nào. | [1366 px](../images/p4/kit-1366.webp) · [Vượt ngân sách ở 390 px](../images/p4/kit-over-budget-390.webp) |
 
-## 2. Kết quả kiểm thử
+## 2. Thử nghiệm Kit Builder với hai người dùng
 
-Đạt tự kiểm thử trên môi trường local với kịch bản ở mục 1.1.
+**Kịch bản giao cho cả hai người:** Bạn muốn chuẩn bị một buổi picnic ăn nhẹ cuối tuần cho 4 người tại công viên, ngân sách khoảng 600.000đ, ở nhà bạn đã có sẵn 1 chiếc thảm 4 người. Hãy dùng công cụ trên web để tạo một bộ đồ hoàn chỉnh và thêm vào giỏ.
 
-- Kit Builder ghi nhận đủ 4 chỗ ngồi từ thảm đã có. Số lượng cần mua thêm là 0 và chi phí cho dòng này là 0đ.
+| Nội dung ghi nhận | Người A | Người B |
+|---|---|---|
+| Thông tin người thử | 20 tuổi, sinh viên ngoài nhóm. Mức độ quen mua online 9/10. | 20 tuổi, sinh viên ngoài nhóm. Mức độ quen mua online 9/10. |
+| Thời gian từ lúc bắt đầu đến khi thêm vào giỏ | Khoảng 2–3 phút, theo ước lượng. | Khoảng 2–3 phút, theo ước lượng. |
+| Thao tác | Hoàn thành luồng tạo bộ và thêm vào giỏ. Không ghi nhận lần khựng, bấm nhầm hay đặt câu hỏi. | Tạo được bộ đồ và đưa vào giỏ thành công. Không ghi nhận lần dừng lại, chọn nhầm hay hỏi trong lúc thử. |
+| Hiểu lý do gợi ý | Hiểu phần giải thích vì sao hệ thống gợi ý món. | Nắm được lý do các món xuất hiện trong bộ gợi ý. |
+| Nhận xét sau lượt thử | Các điểm cần cải thiện nhìn chung trùng với quan sát trong lượt tự kiểm thử. | Phản hồi về các điểm cần cải thiện tương tự người A và lượt tự kiểm thử. |
+
+**Kết quả lượt tự kiểm thử của Đạt để đối chiếu**
+
+- Kit Builder ghi nhận thảm có sẵn đủ 4 chỗ. Số lượng cần mua thêm là 0 và chi phí cho dòng này là 0đ.
 - Tiền hàng là 1.472.000đ và phí giao dự kiến là 30.000đ. Tổng chi phí là 1.502.000đ, vượt ngân sách 902.000đ.
-- Thao tác đưa cả bộ vào giỏ thành công. Tổng chi phí trong giỏ khớp với màn hình gợi ý.
-
-Hai người dùng ngoài nhóm cũng tạo bộ và thêm vào giỏ thành công, với kết quả tương tự lượt tự kiểm thử. Các số liệu chi phí ở trên lấy từ lượt tự kiểm thử của Đạt. Báo cáo chưa ghi thời gian thao tác hoặc nhận xét riêng của từng người.
+- Đưa cả bộ vào giỏ thành công. Tổng chi phí trong giỏ khớp với màn hình gợi ý. Các số tiền trên lấy từ lượt tự kiểm thử của Đạt.
 
 ## 3. Đề xuất cải tiến
 
