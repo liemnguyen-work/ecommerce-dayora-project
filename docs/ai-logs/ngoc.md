@@ -1396,6 +1396,55 @@ Ngọc kiểm tra diff và phạm vi file đã stage trên máy. ChatGPT đối 
 
 ---
 
+## P3 / ngoc-20261201-8d4a-01
+
+* Thời gian ghi: 2026-12-01T08:30:27+07:00
+* Thời gian thực hiện: 01/12/2026 (ghi hồi cứu trong ngày)
+* Mã phiên nhật ký: ngoc-20261201-8d4a
+* Người prompt: Ngọc
+* Loại mục: Hoạt động
+* Liên quan: `PRJ-P3-QA-SEPAY`, PR #745, các issue #318, #319 và #320
+
+### Công cụ
+
+ChatGPT - Codex.
+
+### Mục đích
+
+Ngọc đã viết các ca kiểm thử P3 và muốn rà lại bản đã soạn để cập nhật theo luồng SePay Test mode. Phần rà soát bao gồm bảng ca thanh toán, ma trận chuyển trạng thái đơn hàng và các ca đánh giá sản phẩm sau mua.
+
+### Prompt
+
+Tóm lược yêu cầu của Ngọc. Đọc bản ca kiểm thử P3 Ngọc đã viết, chỉ rõ từng dòng cần chỉnh theo thứ tự trong file và gợi ý câu thay thế để Ngọc xem rồi tự cập nhật. Giữ cấu trúc các bảng như các ca trước và đối chiếu với yêu cầu của task.
+
+### Kết quả đề xuất
+
+ChatGPT - Codex góp ý chỉnh các dòng còn dùng thuật ngữ VNPay/IPN, làm rõ điều kiện và kết quả mong đợi của các ca SePay, đồng thời rà cách trình bày của ma trận trạng thái đơn và bảng ca đánh giá. Ngọc xem từng góp ý, chọn nội dung phù hợp và cập nhật `docs/testing/TEST-CASES.md`. Ngọc kiểm tra diff, commit và push bản sửa lên nhánh `prj/p3-qa-sepay`, rồi mở PR nháp #745.
+
+### Phản biện
+
+- Ngọc yêu cầu giữ cấu trúc bảng như các ca trước để dễ rà và điền kết quả. Ngọc giữ các cột Expected, Actual, Ngày và Trạng thái trong các bảng chi tiết.
+- Ngọc dùng góp ý làm rõ ca sai số tiền. Expected ghi rõ webhook có thể được tiếp nhận, đơn vẫn chưa thanh toán và giao dịch được ghi nhận để đối soát.
+- Ngọc bỏ phần ghi chú riêng được gợi ý cho các ca đánh giá. Nội dung cần thiết được ghi trong điều kiện, bước thực hiện hoặc Expected của từng ca.
+- Ngọc để trống Actual và Ngày, giữ trạng thái `Chưa chạy` cho đến khi có kết quả thực tế.
+
+### Quyết định của nhóm
+
+Nhóm chốt chuyển sang SePay Test mode theo mục K12 trong `docs/DECISIONS.md` ngày 26/11/2026. Bản cập nhật ca kiểm thử đang ở PR nháp #745 và chờ review.
+
+### Người kiểm tra
+
+Ngọc rà nội dung sau khi sửa và kiểm tra file đã stage. ChatGPT hỗ trợ đối chiếu phạm vi commit và trạng thái PR trên GitHub.
+
+### Kiểm tra và minh chứng
+
+- `git diff --cached --check` thoát mã `0` và không báo lỗi khoảng trắng trước khi commit.
+- Commit `d6fc6a9` chỉ thay đổi `docs/testing/TEST-CASES.md`.
+- Chưa chạy kiểm thử chức năng P3. Phần SePay đang chờ bản code và test để đối chiếu trên đúng commit.
+- Minh chứng [commit `d6fc6a9`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/d6fc6a9) và [PR nháp #745](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/745).
+
+---
+
 ## P4 / ngoc-20261204-30e9-01
 
 * Thời gian ghi: 2026-12-04T16:02:13+07:00
