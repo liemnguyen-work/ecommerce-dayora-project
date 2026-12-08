@@ -1,0 +1,11 @@
+
+> lint
+> npm run lint --workspaces
+
+
+> api@0.0.0 lint
+> eslint "src/**/*.ts"
+
+
+> web@0.0.0 lint
+> eslint .

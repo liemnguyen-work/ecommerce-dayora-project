@@ -241,6 +241,7 @@
 |---|---|---|
 | `id` | `String` | không |
 | `orderId` | `String` | không |
+| `referenceCode` | `String` | không |
 | `order` | `Order` (quan hệ) | không |
 | `provider` | `String` | không |
 | `amount` | `Int` | không |
@@ -248,6 +249,7 @@
 | `responseCode` | `String` | có |
 | `status` | `PaymentStatus` | không |
 | `rawPayload` | `Json` | không |
+| `paidAt` | `DateTime` | có |
 | `createdAt` | `DateTime` | không |
 
 ### Review
@@ -315,8 +317,6 @@
 - `GET /me/viewed`
 - `GET /orders`
 - `GET /orders/:id`
-- `GET /payments/vnpay/ipn`
-- `GET /payments/vnpay/return`
 - `GET /products`
 - `GET /products/:slug`
 - `GET /products/:slug/reviews`
@@ -357,19 +357,31 @@
 - `POST /orders`
 - `POST /orders/:id/cancel`
 - `POST /orders/preview`
-- `POST /payments/vnpay/:orderId`
+- `POST /payments/sepay/:orderId`
+- `POST /payments/sepay/webhook`
 - `POST /reviews`
 
-## Thay đổi đã chốt, chưa có trong code: cổng thanh toán SePay
+## Cổng thanh toán SePay
 
-Từ 26/11/2026 nhóm dùng SePay thay VNPay (DECISIONS K12). Bảng route ở trên và khối dữ liệu bên dưới vẫn là của VNPay cho đến khi PR của BD1 (PRJ-P3-BD1-SEPAY) merge; PR đó phải sinh lại hợp đồng bằng công cụ, không sửa tay. Route đích:
+Từ 26/11/2026 nhóm dùng SePay theo DECISIONS K12. Các route thanh toán của nhánh này:
 
 | Route | Xác thực | Vào | Ra |
 |---|---|---|---|
 | `POST /payments/sepay/:orderId` | JWT, đúng chủ đơn | không có body | `{ qrUrl, accountNumber, accountName, bank, amount, content, expiresAt }`; 404 sai chủ đơn, 409 đơn không còn thanh toán được |
 | `POST /payments/sepay/webhook` | header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>` | JSON SePay: `id`, `gateway`, `transactionDate`, `accountNumber`, `subAccount`, `code`, `content`, `transferType`, `transferAmount`, `accumulated`, `referenceCode` | 200 `{ "success": true }` khi đã nhận (kể cả trùng hoặc lệch tiền, để SePay không gửi lại); 401 sai khóa |
 
-Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payments/vnpay/ipn`. Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id` có sẵn. Bảng `Payment` giữ nguyên: `provider = 'SEPAY'`, `txnNo` = `id` của SePay.
+Trạng thái đơn sau thanh toán lấy từ `GET /orders/:id`. `Payment.provider = 'SEPAY'`, `txnNo` là `id` giao dịch SePay. Giao dịch chưa tìm thấy đơn được lưu trong `PaymentWebhookEvent` theo quyết định D12; lỗi lưu trả 5xx để có thể gửi lại.
+
+### Bổ sung đối soát được PM chốt ngày 01/12/2026 — D12
+
+Bổ sung `PaymentWebhookEvent` cho thông báo đã xác thực nhưng chưa tìm thấy đơn, unique theo `(provider, txnNo)` và lưu kết quả `UNMATCHED`; dữ liệu tối thiểu gồm số tiền, mã đơn nhận được và thời điểm nhận, không chứa khóa. Giữ nguyên hai bảng gắn đơn `Payment` và `OrderStatusLog`; không tạo đơn giả, không làm `orderId` của hai bảng này thành nullable. Chỉ bảng sự kiện mới có thể chưa gắn đơn. Đây là ngoại lệ bổ sung bảng mới so với yêu cầu giữ nguyên toàn bộ schema trước đó.
+
+- Chưa tìm thấy đơn: lưu sự kiện thành công rồi trả 200 `{ "success": true }`; không tạo Payment/OrderStatusLog hoặc thay tồn/trạng thái đơn.
+- Lặp giao dịch đã lưu: trả 200 mà không thêm tác động nghiệp vụ. Không coi mọi lỗi unique khác là đã xử lý thành công.
+- Lỗi lưu/DB: trả lỗi 5xx, không trả thành công khi chưa có bản ghi đối soát. DO cần bật retry cho HTTP ngoài 2xx theo tài liệu SePay.
+- Có đơn nhưng lệch tiền: tiếp tục ghi đối soát theo thiết kế Payment/OrderStatusLog; không tự xác nhận PAID.
+
+Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi triển khai. Phần dữ liệu sinh tự động dưới đây vẫn phản ánh code/schema hiện có, chưa có model mới; không sửa tay để giả là đã triển khai.
 
 ## Dữ liệu cho công cụ kiểm tra (không sửa tay)
 
@@ -1409,6 +1421,18 @@ Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payme
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "referenceCode": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "paidAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": true,
+    "relation": false
    }
   },
   "Review": {
@@ -1566,6 +1590,50 @@ Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payme
     "optional": false,
     "relation": false
    }
+  },
+  "PaymentWebhookEvent": {
+   "id": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "provider": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "txnNo": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "amount": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedCode": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "result": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
+   }
   }
  },
  "routes": [
@@ -1592,8 +1660,6 @@ Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payme
   "GET /me/viewed",
   "GET /orders",
   "GET /orders/:id",
-  "GET /payments/vnpay/ipn",
-  "GET /payments/vnpay/return",
   "GET /products",
   "GET /products/:slug",
   "GET /products/:slug/reviews",
@@ -1634,7 +1700,8 @@ Bỏ: `POST /payments/vnpay/:orderId`, `GET /payments/vnpay/return`, `GET /payme
   "POST /orders",
   "POST /orders/:id/cancel",
   "POST /orders/preview",
-  "POST /payments/vnpay/:orderId",
+  "POST /payments/sepay/:orderId",
+  "POST /payments/sepay/webhook",
   "POST /reviews"
  ]
 }

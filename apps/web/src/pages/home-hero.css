@@ -2,6 +2,33 @@ html { scrollbar-gutter: stable; }
 .home-opening { position: relative; min-height: 100svh; overflow: hidden; background: #23412e; color: #fffdf7; display: flex; align-items: center; }
 .home-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .home-opening::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(18 38 25 / 76%), rgb(18 38 25 / 15%)); }
+/* Align the overlay with the centered 16:9 poster, including on cropped screens. */
+.home-hero-poster-overlay {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.home-hero-poster-overlay-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse 6% 9% at 90.7% 83.3%, #000 55%, transparent);
+}
+
+.home-hero-poster-overlay-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/hero-last-frame.webp') center / 100% 100% no-repeat;
+  /* Sample the grass immediately to the left of the mark. */
+  transform: translateX(8%);
+}
+
 .home-hero-copy { position: relative; z-index: 1; width: min(100% - 48px, 1200px); margin: 0 auto; padding: 5rem 0; }
 .home-hero-eyebrow { color: #f2c14e; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.13em; }
 .home-hero-copy h1 { max-width: 780px; margin: 1rem 0; color: #fffdf7; font-size: clamp(2.5rem, 5.8vw, 5rem); line-height: 1.15; font-weight: 800; }

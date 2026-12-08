@@ -283,7 +283,7 @@ hai thư mục giống nhau chưa tự chứng minh ảnh hiển thị đúng.
 
 ### Quyết định của nhóm
 
-Kiệt yêu cầu tạm dừng đồ án ở bước 1.7 để chờ Minh gửi public,
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 chuyển sang bài tập Buổi 3.
 
 Theo thứ tự Kiệt cung cấp: làm bước 1 và 2 trước,
@@ -603,7 +603,7 @@ ChatGPT hướng dẫn:
 ### Kết quả đề xuất
 Tạo apps/api/.env.example với DATABASE_URL, WEB_ORIGIN, PORT;
 apps/web/.env.example với VITE_API_URL, các giá trị đều để trống.
-Chép nguyên tài sản public từ repo Minh.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 Chuyển icons.svg thừa sang thư mục dự phòng ngoài repo.
 
 ### Phản biện
@@ -627,7 +627,7 @@ ChatGPT đối chiếu đầu ra.
 - git status không liệt kê hai .env thật.
 - Hai .env.example chỉ có tên biến, không có giá trị thật.
 - npm run build -w web: thành công.
-- Không chỉnh sửa repo Minh; chưa xác nhận commit/push bước 1.7.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 ## P0 — CI / KIET-20261108-CI7F2A-001
 
 - Thời gian ghi: 2026-11-08T14:00:06+07:00
@@ -1050,3 +1050,165 @@ Chưa có kết quả review P3 của Châu trong phiên này.
 - Chạy toàn bộ với `npm run test -w api -- --maxWorkers=1` lúc 01:07:33: 114/114 pass trên 20 file, tổng thời gian 77,31 giây.
 - Kết quả gợi ý tải khi chạy song song có thể ảnh hưởng thời gian test. Nguyên nhân timeout cần BD tiếp tục điều tra.
 - Giao dịch VNPay Sandbox và IPN public vẫn chờ kiểm tra thực tế.
+
+---
+
+## P3 — Cấu hình SePay Test mode / KIET-20261201-C7D2-001
+
+* Thời gian ghi: 2026-12-01T23:20:34+07:00
+* Thời gian thực hiện: Phiên rà GitHub và chuẩn bị bản nháp cấu hình.
+* Mã phiên nhật ký: KIET-20261201-C7D2
+* Người prompt: Mã Tuấn Kiệt
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-DO-SEPAY, PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Git và GitHub.
+
+### Mục đích
+
+Tiếp tục phần cấu hình môi trường thanh toán thử P3 của Kiệt trong repo nhóm.
+
+### Prompt
+
+Tóm lược: Kiệt đã tạo khóa Test mode, muốn tiếp tục công việc và hỏi cách quay về task Sandbox P3 trên Git.
+
+### Kết quả đề xuất
+
+Tạo nhánh cục bộ prj/p3-do-sepay từ main. Chuẩn bị bản nháp bốn biến mẫu trong apps/api/.env.example và cập nhật quy trình cấu hình, triển khai và kiểm thử trong docs/SETUP.md và docs/RUNBOOK.md.
+
+### Phản biện
+
+Bản main được kiểm tra vẫn dùng controller VNPay. Cần đối chiếu cấu hình mẫu với PR #609 trước khi đưa bản nháp vào main. Chưa có review của Châu.
+
+### Quyết định của nhóm
+
+K12 chuyển thanh toán thử sang SePay Test mode. Issue #611 giao Kiệt phần môi trường và quy định làm ở nhánh prj/p3-do-sepay.
+
+### Người kiểm tra
+
+Codex đối chiếu tên biến và kiểm tra diff cục bộ. Chờ Kiệt và Châu kiểm tra bản nháp.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra git diff --check. Đối chiếu bốn biến mẫu với #611 và kiểm tra không còn tiền tố cấu hình VNPay trong ba tệp được cập nhật. Chưa kiểm thử webhook hoặc giao dịch Test mode. Chưa xác minh Hoàn và Ngọc đã đọc được khóa.
+
+---
+
+## P3 — Kiểm tra bản nháp SePay trên main / KIET-20261204-9AF2-001
+
+* Thời gian ghi: 2026-12-04T06:58:43+07:00
+* Thời gian thực hiện: Phiên đối chiếu mã nguồn khi Kiệt chuyển thiết bị.
+* Mã phiên nhật ký: KIET-20261204-9AF2
+* Người prompt: Mã Tuấn Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: KIET-20261201-C7D2-001, issue #611 và PR #747.
+
+### Công cụ
+
+Codex, Git, GitHub, npm, Prisma và Vitest.
+
+### Mục đích
+
+Đưa bản nháp cấu hình môi trường SePay sang máy mới và bắt đầu từ main của repo nhóm.
+
+### Prompt
+
+( cd /c/Dayora_projectCK/DAYORA-Phase3 || cd "$HOME/Desktop/Dayora_projectCK/DAYORA-Phase3" ) && pwd
+cd /c/Dayora_projectCK/DAYORA-Phase3 || cd "$HOME/Desktop/Dayora_projectCK/DAYORA-Phase3"
+git status --short --branch
+git diff --cached --name-only
+test "$(git branch --show-current)" = "prj/p3-do-sepay" &&
+node --version &&
+npm.cmd --version &&
+npm.cmd ci &&
+npm.cmd run prisma:generate -w api &&
+npm.cmd test -w api -- sepay --maxWorkers=1 &&
+git diff --cached --check &&
+git commit -m "docs(deploy): document SePay test environment" \
+  -m "Task: PRJ-P3-DO-SEPAY" &&
+git push -u origin prj/p3-do-sepay &&
+git log -1 --oneline
+
+### Kết quả đề xuất
+
+Áp thử bản nháp cấu hình SePay lên main tại b731e61 và chuẩn bị bản vá để Kiệt chuyển sang máy mới. Cập nhật RUNBOOK theo trạng thái PR #747 đã merge.
+
+### Phản biện
+
+Code trên main đã có webhook SePay, nhưng chưa xác minh bản đó đang Live trên Render. Kết quả kiểm thử cục bộ không thay thế giao dịch SePay Test mode.
+
+### Quyết định của nhóm
+
+PR #747 đã merge backend SePay. Phần cấu hình môi trường, bàn giao khóa và kiểm thử Test mode thuộc issue #611 của Kiệt.
+
+### Người kiểm tra
+
+Codex chạy lệnh kiểm tra trên bản làm việc riêng. Chờ Kiệt rà diff và Châu review.
+
+### Kiểm tra và minh chứng
+
+- Cài thư viện và sinh Prisma Client thành công.
+- Lệnh npm test -w api -- sepay --maxWorkers=1 đạt 22/22 trên 5 tệp. Ca mô phỏng lỗi DB in log mong đợi và vẫn trong kết quả pass.
+- Kiểm tra git diff --check và áp dụng bản vá trên b731e61. Chưa chạy migration, deploy hoặc giao dịch Test mode.
+## P4 — Cấu hình deploy DAYORA / PRJ-P4-DO-1
+
+### Công cụ
+
+Git Bash, VS Code, GitHub và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cấu hình build web trên Vercel, chỉnh rewrite, tạo Blueprint cho API trên Render và hoàn thành bài tự đánh giá kiến thức. Codex hỗ trợ đối chiếu yêu cầu với repo, đọc log khi gặp lỗi và gợi ý cách kiểm tra.
+
+### Prompt
+
+#### Bước 1.1 — Cấu hình build web
+
+- Kiểm tra `vercel.json` trên nhánh `prj/p4-do-1` và chỉ ra những dòng cần sửa để Vercel cài dependencies và build đúng workspace `web`.
+- Hướng dẫn chạy build trong Git Bash với `VITE_API_URL=/api` và kiểm tra `apps/web/dist` có `index.html` cùng thư mục `assets`.
+- Đọc kết quả build và phân biệt cảnh báo với lỗi làm build thất bại.
+
+#### Bước 1.2 — Cấu hình rewrite
+
+- Kiểm tra các rewrite hiện có và chỉ ra cách chỉnh quy tắc cuối để `/api/` không bị chuyển về `index.html`.
+- Giữ đường dẫn API Render của nhóm và các rewrite cho `/privacy-policy` và `/data-deletion`.
+- Hướng dẫn kiểm tra cú pháp JSON, xem diff trước khi commit và kiểm tra `/api/health` cùng một route web sau khi deploy.
+
+#### Bước 1.3 — Cấu hình API
+
+- Đối chiếu yêu cầu trong issue với `apps/api/package.json` để chọn lệnh khởi động phù hợp cho `render.yaml`.
+- Đọc log NestJS và Prisma khi API local chưa mở được `/api/health`. Xác định nguyên nhân thiếu `JWT_SECRET` và `DATABASE_URL`, rồi đề xuất cách chạy lại.
+- Hướng dẫn lấy cấu hình `.env` thử nghiệm từ máy cũ sang máy mới qua kênh riêng và kiểm tra lại `/api/health` bằng `curl`.
+
+#### Bước 1.4 — Kiểm tra kiến thức
+
+- Đọc yêu cầu bước tự đánh giá và hướng dẫn tạo file `PRJ-P4-DO-1.md` đúng thư mục.
+- Gợi ý các ý cần ôn cho bốn câu hỏi về build web, rewrite, cấu hình API và lỗi gặp khi khởi động local.
+- Tổng hợp quá trình thực hiện, phần hỗ trợ xử lý lỗi và kết quả kiểm tra của cả bốn bước vào nhật ký.
+
+### Kết quả đề xuất
+
+- **Bước 1.1.** Cài dependencies cho workspace `web` và workspace gốc, đặt `VITE_API_URL=/api` khi build và dùng `apps/web/dist` làm thư mục đầu ra.
+- **Bước 1.2.** Đặt quy tắc chuyển `/api/:path*` tới Render trước các quy tắc dành cho web. Loại `/api/` khỏi SPA fallback ở cuối danh sách.
+- **Bước 1.3.** Khai báo lệnh build, lệnh khởi động, đường dẫn `/api/health` và các biến môi trường trong `render.yaml`. Log local lần lượt chỉ ra thiếu `JWT_SECRET` và `DATABASE_URL`.
+- **Bước 1.4.** Gợi ý liên hệ từng phần cấu hình với chức năng tương ứng và dùng lỗi khởi động đã gặp làm ví dụ để giải thích.
+
+### Phản biện và quyết định thực hiện
+
+- **Bước 1.1.** Kiệt đối chiếu file hiện có và thấy `outputDirectory` đã đúng. Kiệt chỉ sửa `installCommand` và `buildCommand`, sau đó tự chạy build và kiểm tra thư mục đầu ra.
+- **Bước 1.2.** Cấu hình của nhóm đã có URL Render cùng các rewrite riêng cho `/privacy-policy` và `/data-deletion`. Kiệt giữ các mục đó và chỉ sửa quy tắc SPA fallback cuối cùng.
+- **Bước 1.3.** Issue minh họa `start:prod`, còn `apps/api/package.json` trên nhánh P4 khai báo `start` để chạy `node dist/main.js`. Kiệt dùng `npm run start -w api` trong Blueprint. Sau khi xem log, Kiệt tạo khóa JWT tạm, điền chuỗi kết nối database thử nghiệm vào `apps/api/.env` và khởi động lại. Kết quả HTTP 200 được ghi nhận cho lần chạy local.
+- **Bước 1.4.** Kiệt hoàn thành file tự đánh giá và đưa lên nhánh P4. Các ý gợi ý được dùng để ôn lại mục đích của từng cấu hình và cách giải thích lỗi đã gặp.
+
+### Người kiểm tra
+
+Kiệt trực tiếp sửa file, chạy kiểm tra local và đẩy commit lên nhánh `prj/p4-do-1`. Codex hỗ trợ đối chiếu yêu cầu, đề xuất chỉnh sửa và phân tích log lỗi.
+
+### Kiểm tra và minh chứng
+
+- **1.1.** Build web thành công trong 2,68 giây, tạo `apps/web/dist/index.html` và `apps/web/dist/assets/`. `git diff --check` không báo lỗi.
+- **1.2.** Quy tắc SPA fallback đã cập nhật trên nhánh `prj/p4-do-1`. Nhật ký này chưa ghi nhận kết quả kiểm tra rewrite trên bản deploy Vercel.
+- **1.3.** API local khởi động thành công. `/api/health` trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Commit Blueprint: `66df9fe`. Chưa xác minh bản deploy bằng Blueprint trên Render trong phiên này.
+- **1.4.** File `docs/learning/DO-Kiet/kiem-tra/PRJ-P4-DO-1.md` đã lên nhánh P4 tại commit `dd5ce84`. Phần hỏi đáp với reviewer được ghi nhận trong PR khi thực hiện.

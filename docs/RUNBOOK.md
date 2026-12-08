@@ -1,100 +1,37 @@
-## Cấu hình cổng thanh toán VNPay Sandbox
+## Cấu hình thanh toán SePay Test mode
 
-| Nội dung | Return URL | IPN URL |
-| --- | --- | --- |
-| Ai gọi | Trình duyệt của khách | Máy chủ VNPay |
-| Local | `http://localhost:5173/thanh-toan/ket-qua` | Cần địa chỉ public để VNPay gọi được |
-| Deploy | `https://<mien-vercel>/thanh-toan/ket-qua` | `https://<mien-render>/api/payments/vnpay/ipn` |
-| Mục đích | Hiển thị kết quả thanh toán cho khách | Xác minh kết quả và cập nhật thanh toán trong DB |
-| Cấu hình ở đâu | Biến `VNP_RETURN_URL` của API | Cấu hình IPN trên cổng VNPay Sandbox |
+Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo PRJ-P3-DO-SEPAY.
 
-Các miền trong dấu `<...>` là giá trị mẫu, cần thay bằng địa chỉ triển khai của nhóm trước khi cấu hình Sandbox.
+### Chuẩn bị API trên Render
 
-### Return URL
+1. Xác nhận commit backend được review và đúng database đích của nhóm. Nếu có migration mới, áp dụng bằng `npm exec -w api -- prisma migrate deploy` trước khi khởi động bản mới. Trên Windows PowerShell có thể dùng `npm.cmd`.
+2. Trong Render → Environment, thêm `SEPAY_ACCOUNT_NUMBER`, `SEPAY_ACCOUNT_NAME`, `SEPAY_BANK` theo tài khoản giả lập và `SEPAY_WEBHOOK_KEY` lấy từ kho được cấp quyền. Dùng cùng khóa cho Render và SePay, rồi deploy commit đã kiểm tra.
+3. Ghi SHA đang Live và kiểm tra [API health](https://ecommerce-dayora-project.onrender.com/api/health). HTTP 200 ở endpoint này xác nhận dịch vụ chạy.
 
-Sau khi thanh toán, trình duyệt chuyển khách về trang `/thanh-toan/ket-qua`. Trang web hiển thị kết quả dựa trên thông tin đã được API kiểm tra.
+### Khai webhook trong SePay
 
-API có route `GET /api/payments/vnpay/return` để kiểm tra và trả kết quả. Route này chỉ đọc dữ liệu. Trạng thái thanh toán được cập nhật qua IPN vì khách có thể đóng tab trước khi quay về web và tham số trên URL có thể bị sửa.
+1. Mở **Test mode → Tích hợp Webhook → Thêm webhook**. Chọn tài khoản giả lập **DAYORA TEST**, loại giao dịch **Tất cả**, định dạng **JSON** và xác thực **API Key**.
+2. Đặt URL nhận POST là `https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook`. Nhập cùng khóa đã cấu hình trên Render.
+3. Bật **Tự động gửi lại khi server trả lỗi**, lưu và mở lại để xác nhận công tắc. Theo dõi mã HTTP và số lần gửi trong nhật ký Test mode.
 
-### IPN URL
+### Chạy thử cùng QA
 
-VNPay gọi `GET /api/payments/vnpay/ipn` qua địa chỉ public của API. API kiểm tra chữ ký HMAC-SHA512, đơn hàng và số tiền trước khi cập nhật kết quả thanh toán.
+Phối hợp với Ngọc theo PRJ-P3-QA-SEPAY. Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
 
-IPN hợp lệ được xử lý thành công trả mã `00`. Giao dịch đã xử lý nhận lại IPN trả mã `02`, đồng thời bảo đảm trừ tồn một lần.
-
-VNPay cần truy cập được IPN từ Internet. Khi thử trên máy cá nhân, nhóm cần tunnel public hoặc API đã deploy để nhận callback.
-
-## Kiểm tra thanh toán VNPay Sandbox
-
-### Chuẩn bị
-
-- API đã có cấu hình Sandbox trong `.env` cục bộ hoặc biến môi trường trên server.
-- IPN URL public đã được cấu hình trên cổng VNPay Sandbox.
-- Xác nhận đúng DB thử nghiệm. Đối chiếu migration trước khi demo và báo Liêm nếu có migration chưa áp.
-- Chuẩn bị tài khoản khách và đơn còn hạn thanh toán, tổng tiền từ 5.000 VNĐ theo hướng dẫn bài tập.
-
-### Thử giao dịch thành công
-
-Thông tin thẻ thử nghiệm theo hướng dẫn task:
-
-| Thông tin | Giá trị |
+| Ca | Kết quả mong đợi |
 | --- | --- |
-| Ngân hàng | NCB |
-| Số thẻ | 9704198526191432198 |
-| Chủ thẻ | NGUYEN VAN A |
-| Ngày phát hành | 07/15 |
-| OTP | 123456 |
+| Giao dịch hợp lệ | Webhook được ghi nhận, đơn `CONFIRMED`, thanh toán `PAID`, tồn và số lượng giữ giảm đúng số lượng mua |
+| Thiếu hoặc sai API Key | API trả 401, dữ liệu nghiệp vụ giữ nguyên |
+| Số tiền lệch | Đơn giữ trạng thái chưa xác nhận, giao dịch được ghi nhận để đối soát |
+| Gửi lại cùng mã giao dịch | API ghi nhận đã xử lý, tồn chỉ giảm ở lần đầu |
 
-1. Đăng nhập DAYORA, chọn sản phẩm còn hàng và thêm vào giỏ.
-2. Tạo đơn, chọn VNPay và mở trang thanh toán Sandbox.
-3. Chọn ngân hàng NCB, nhập thông tin thẻ thử nghiệm và OTP.
-4. Sau thanh toán, kiểm tra trình duyệt trở về `/thanh-toan/ket-qua`.
-5. Kiểm tra API đã nhận IPN hợp lệ, phản hồi `RspCode` là `00`.
-6. Với đơn thông thường còn hạn, đối chiếu DB có trạng thái đơn `CONFIRMED`, thanh toán `PAID` và tồn kho được cập nhật đúng số lượng mua.
-7. Lưu kết quả thực tế. Nếu thiếu cấu hình hoặc callback chưa tới, ghi rõ bước đang vướng.
-
-### Thử IPN có chữ ký sai
-
-Khi API local đang chạy, thực hiện:
-
-```bash
-curl -i -G "http://localhost:3000/api/payments/vnpay/ipn" \
-  --data-urlencode "vnp_TxnRef=TEST" \
-  --data-urlencode "vnp_SecureHash=sai"
-```
-
-Kết quả mong đợi trong JSON:
-
-```json
-{"RspCode":"97","Message":"Invalid signature"}
-```
-
-Theo phần xử lý hiện tại, thiếu `VNP_HASH_SECRET` cũng trả mã `97`. Cần kiểm tra cấu hình để xác định đúng điều kiện thử.
-
-### Thử gửi lại IPN hợp lệ
-
-1. Lấy URL IPN đầy đủ từ lần Sandbox thanh toán thành công đã được API xử lý.
-2. Ghi lại trạng thái đơn, trạng thái thanh toán, tồn kho và tồn đang giữ của các SKU liên quan.
-3. Dùng Postman gửi GET tới đúng URL đó, giữ nguyên toàn bộ query string và chữ ký.
-4. Kiểm tra phản hồi:
-
-```json
-{"RspCode":"02","Message":"Order already confirmed"}
-```
-
-5. Đối chiếu DB sau lần gửi lại. Tồn kho và tồn đang giữ giữ nguyên so với trước lần gửi lại, đồng thời không có thêm cập nhật thanh toán hoặc nhật ký trạng thái do IPN lặp.
-
-URL IPN dùng để gửi lại phải được lưu cục bộ phục vụ kiểm tra. Tài liệu chỉ ghi quy trình và kết quả đã che thông tin giao dịch. Khóa thật được lưu trong cấu hình bí mật.
-
-### Ghi kết quả thực hiện
-
-Sau khi chạy, ghi ngày kiểm tra, môi trường, commit, mã đơn thử, phản hồi thực tế và kết quả đối chiếu DB. Các bước chưa thực hiện để trạng thái “Chưa kiểm tra”.
+Ghi giờ chạy, môi trường, SHA, mã đơn, mã giao dịch thử, mã HTTP và dữ liệu trước–sau. Che khóa và header xác thực trong minh chứng. Lưu kết quả test mock riêng với kết quả SePay Test mode.
 
 ## Tài khoản ngoài — theo dõi PM
 
 Task: `SETUP-ACCOUNTS-PM`. Liêm xác nhận ngày 29/11/2026: Liêm (PM) đứng tên chính, Kiệt và Ngọc cùng quản lý. Email đứng tên đã được Liêm xác nhận: liemnguyen.workspace@gmail.com; tài khoản GitHub: liemnguyen-work. Quyền thực tế trên từng dịch vụ và tình trạng tạo các tài khoản vẫn cần xác minh. Chỉ ghi tên dịch vụ, người phụ trách và mô tả nơi lưu chung; không ghi khóa, mật khẩu, mã khôi phục hoặc liên kết chứa thông tin bí mật.
 
-SePay Test mode thay việc đăng ký VNPay Sandbox theo quyết định nhóm ngày 26/11/2026. Hướng dẫn thanh toán ở phần trước của RUNBOOK thuộc phần DO cần cập nhật; không dùng phần cũ làm hướng dẫn SePay.
+SePay Test mode là môi trường thanh toán thử nghiệm theo quyết định K12 ngày 26/11/2026. Xem quy trình cấu hình và kiểm thử ở đầu RUNBOOK.
 
 ### URL đã đối chiếu để QA nghiệm thu — 01/12/2026
 
@@ -109,19 +46,19 @@ SePay Test mode thay việc đăng ký VNPay Sandbox theo quyết định nhóm 
 
 OAuth từ DAYORA chưa kiểm thử ở thời điểm đối chiếu này. Allowlist hiện chỉ có URL gốc nêu trên; chưa thêm /login/callback hoặc wildcard. Khi tích hợp P6, Hoàn/Phúc phải chốt route callback frontend thật rồi phối hợp bổ sung và kiểm thử redirect trước khi nghiệm thu OAuth; không coi hai URL gốc là bằng chứng mọi route đăng nhập đã đủ.
 
-Facebook app DAYORA đã có logo/URL/hạng mục và kết nối hồ sơ Dayora, nhưng vẫn Chưa đăng, hồ sơ Chưa xác minh. Liêm xác nhận chỉ là đồ án sinh viên, chưa có doanh nghiệp/hộ kinh doanh đăng ký thật; chưa gửi hồ sơ xác minh. Ngày 01/12/2026, Liêm báo Minh đã đồng ý phạm vi demo nội bộ bằng tài khoản có vai trò Tester ở P6 theo đề xuất Ngọc. Xác nhận này được ghi theo phản hồi Liêm, chưa đối chiếu comment trực tiếp của Minh. Chưa cấp vai trò Tester mới hoặc chạy OAuth; không bảo đảm người ngoài nhóm tự đăng nhập được.
+Facebook app DAYORA đã có logo/URL/hạng mục và kết nối hồ sơ Dayora, nhưng vẫn Chưa đăng, hồ sơ Chưa xác minh. Liêm xác nhận chỉ là đồ án sinh viên, chưa có doanh nghiệp/hộ kinh doanh đăng ký thật; chưa gửi hồ sơ xác minh. Theo cập nhật Liêm ngày 01/12/2026, phạm vi demo nội bộ dùng tài khoản có vai trò Tester ở P6 theo đề xuất Ngọc. Chưa cấp vai trò Tester mới hoặc chạy OAuth; không bảo đảm người ngoài nhóm tự đăng nhập được.
 
-Ngọc đã đồng ý phần thiết lập theo xác nhận Liêm; URL đã đối chiếu và tài liệu đã lên main qua PR 742. Liêm báo Minh đã xác nhận chấp nhận phạm vi demo nội bộ nêu trên. Đã có căn cứ để Ngọc chốt nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM theo phạm vi này; trạng thái issue vẫn OPEN tại lần kiểm tra, AI chưa đóng thay. OAuth triển khai/kiểm thử ở P6, Facebook Live và đăng nhập người ngoài không được ghi là đã đạt. Nếu tiêu chí chấm yêu cầu người ngoài tự đăng nhập, nhóm hỏi thầy trước khi nghiệm thu theo phạm vi mở rộng.
+Ngọc đã đồng ý phần thiết lập theo xác nhận Liêm; URL đã đối chiếu và tài liệu đã lên main qua PR 742. Đã có căn cứ để Ngọc chốt nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM theo phạm vi này; trạng thái issue vẫn OPEN tại lần kiểm tra, AI chưa đóng thay. OAuth triển khai/kiểm thử ở P6, Facebook Live và đăng nhập người ngoài không được ghi là đã đạt. Nếu tiêu chí chấm yêu cầu người ngoài tự đăng nhập, nhóm hỏi thầy trước khi nghiệm thu theo phạm vi mở rộng.
 
 | Dịch vụ / tài khoản | Người đứng tên | Người phối hợp | Nơi lưu thông tin truy cập / khóa chung | Tình trạng xác nhận |
 |---|---|---|---|---|
 | Google Cloud — OAuth client | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 29/11/2026: đã tạo dự án DAYORA (dayora-516215) trong tài khoản đứng tên. Đã lưu cấu hình Google Auth sau khi Liêm xác nhận; web client DAYORA Web - Supabase đã được Liêm tạo; Google hiển thị OAuth client created và client Enabled. Liêm xác nhận đã nhập thông tin và lưu Google provider; AI kiểm tra Google ENABLED, hai tùy chọn bảo mật tắt. Chưa thử đăng nhập thực tế |
-| Facebook Developers — ứng dụng đăng nhập | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: DAYORA đã tạo, logo nền trong suốt 1024x1024, hạng mục Mua sắm; hai URL chính sách đúng bảng trên đã lưu. Callback Supabase, email/public_profile và Facebook provider đã cấu hình. App kết nối hồ sơ Dayora, vẫn Chưa đăng/Chưa xác minh; OAuth DAYORA chưa kiểm thử. Kiệt/Ngọc xác nhận vào kho chung; Hoàn/Phúc xác nhận nhận thông tin theo ghi chú bàn giao. Minh đã đồng ý phạm vi demo Tester nội bộ ở P6 theo xác nhận Liêm ngày 01/12/2026; chưa có kết quả OAuth hoặc Facebook Live. |
+| Facebook Developers — ứng dụng đăng nhập | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: DAYORA đã tạo, logo nền trong suốt 1024x1024, hạng mục Mua sắm; hai URL chính sách đúng bảng trên đã lưu. Callback Supabase, email/public_profile và Facebook provider đã cấu hình. App kết nối hồ sơ Dayora, vẫn Chưa đăng/Chưa xác minh; OAuth DAYORA chưa kiểm thử. Kiệt/Ngọc xác nhận vào kho chung; Hoàn/Phúc xác nhận nhận thông tin theo ghi chú bàn giao. Phạm vi demo Tester nội bộ ở P6 theo cập nhật Liêm ngày 01/12/2026; chưa có kết quả OAuth hoặc Facebook Live. |
 | Supabase — dự án và provider Google/Facebook | Liêm và Kiệt (Owner, theo xác nhận Kiệt) | Kiệt, Ngọc quản lý cùng; Hoàn phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: dự án DAYORA, Google/Facebook đã bật theo các lần xác minh trước. Tải lại URL Configuration: Site URL là https://ecommerce-dayora-project.vercel.app; allowlist có đúng URL gốc này và http://localhost:5173. Chưa có /login/callback, chưa kiểm thử OAuth. Quyền Owner Liêm/Kiệt theo phản hồi Kiệt; phiên kiểm tra URL hiện TuanKiet-coder1. |
 | Google AI Studio — Gemini | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Đã tạo khóa DAYORA Gemini API, lưu trong kho chung. Kiệt/Ngọc xác nhận truy cập; Hoàn đã tham gia kho DAYORA - Backend và nhận khóa theo xác nhận Liêm. Model chưa chốt; cấu hình Render/gọi Gemini chờ task P6, không coi bàn giao khóa là đã tích hợp. |
-| Render — API | Kiệt (DO), tài khoản riêng theo phương án Hobby/Free | Liêm (PM) theo dõi bàn giao | Biến môi trường trên Render do Kiệt quản lý; bí mật bàn giao qua kênh riêng/kho đã chốt, không ghi trong repo | 30/11/2026: Kiệt xác nhận quản lý Render; API https://ecommerce-dayora-project.onrender.com đã Live. AI kiểm tra lại GET /api/health nhận HTTP 200, status ok, service dayora-api. Webhook SePay chờ backend merge/deploy; không coi health là nghiệm thu thanh toán |
+| Render — API | Kiệt (DO), tài khoản riêng theo phương án Hobby/Free | Liêm (PM) theo dõi bàn giao | Biến môi trường trên Render do Kiệt quản lý; bí mật bàn giao qua kênh riêng/kho đã chốt, không ghi trong repo | 01/12/2026, theo Kiệt qua Liêm: Render Live ở commit 60b7066; GET /api/health trả 200. Backend SePay chưa deploy, bốn biến SEPAY_* chưa có trong service. AI chưa đối chiếu trực tiếp dashboard Render trong lượt này; health không chứng minh thanh toán. Chờ backend/migration được review, cấu hình và deploy để kiểm thử |
 | Vercel — web | Liêm (PM) | Kiệt, Ngọc phối hợp; chưa cấp quyền Vercel | Tài khoản riêng Liêm kết nối GitHub repo nhóm; không chia sẻ mật khẩu tài khoản cá nhân | 01/12/2026: Liêm quản lý workspace DAYORA (dayora4), Hobby, project ecommerce-dayora-project. Production https://ecommerce-dayora-project.vercel.app từ main sau PR 740; tự triển khai khi push main. Hai URL chính sách đã kiểm tra công khai; chưa cấp quyền quản lý Vercel cho Kiệt/Ngọc. |
-| SePay — Test mode | Liêm (PM) | Kiệt triển khai, Ngọc quản lý cùng và thử; Hoàn phối hợp tích hợp | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Tài khoản Liêm, Free/Test mode và ngân hàng giả lập DAYORA TEST đã tạo. API Render công khai đã có; chưa xác minh endpoint/khóa/webhook SePay. Phần này theo task DO/backend/QA riêng; không dùng trạng thái cũ chưa có API làm tình trạng hiện hành. |
+| SePay — Test mode | Liêm (PM) | Kiệt triển khai, Ngọc quản lý cùng và thử; Hoàn phối hợp tích hợp | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Tài khoản Liêm, Free/Test mode và ngân hàng giả lập DAYORA TEST đã tạo. Theo Kiệt ngày 01/12/2026 qua Liêm: chưa khai webhook Test mode, service Render chưa có bốn biến SEPAY_*, chưa có giao dịch thử. URL POST dự kiến /api/payments/sepay/webhook chưa được xác nhận hoạt động; bí mật bàn giao riêng, không ghi giá trị trong repo. |
 
 Ưu tiên mời từng thành viên bằng tài khoản riêng và cấp quyền theo nhiệm vụ khi dịch vụ hỗ trợ. Chưa xác nhận đã cấp quyền thực tế; không công khai thông tin truy cập trong repo.
 
@@ -307,8 +244,21 @@ Theo xác nhận Liêm, Hoàn đã join kho DAYORA - Backend thành công và nh
 - Kết quả web/API/URL chính sách đã kiểm tra ở các mục trước vẫn giữ. Chưa có kết quả chạy OAuth DAYORA, không gộp việc lập trình P6 vào tiêu chí tạo tài khoản.
 
 
-## Minh xác nhận phạm vi demo nội bộ — 01/12/2026
+## Phạm vi demo nội bộ — 01/12/2026
 
-Nguồn: Liêm báo Minh đã đồng ý với đề nghị nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM trong phạm vi demo Facebook Login bằng tài khoản có vai trò Tester khi làm P6; chấp nhận giới hạn Facebook chưa Live và OAuth hiện chưa kiểm thử. Liêm trước đó cũng báo Ngọc đã đồng ý phần thiết lập/URL sau khi PR 741 và 742 merge. Đây là xác nhận do Liêm chuyển, không ghi như một bình luận GitHub hoặc phê duyệt trực tiếp mà AI đã đọc.
+Theo cập nhật Liêm, phạm vi thiết lập SETUP-ACCOUNTS-PM phục vụ demo Facebook Login bằng tài khoản có vai trò Tester khi làm P6; Facebook chưa Live và OAuth hiện chưa kiểm thử. Liêm trước đó cũng báo Ngọc đã đồng ý phần thiết lập/URL sau khi PR 741 và 742 merge. Đây là xác nhận do Liêm chuyển, không ghi như một bình luận GitHub hoặc phê duyệt trực tiếp mà AI đã đọc.
 
-Phần thiếu xác nhận Minh ở các ghi chú cũ đã được thay thế bởi cập nhật này. Không tự chuyển trạng thái Meta, cấp vai trò Tester, thêm callback frontend, chạy OAuth hoặc đánh dấu các việc đó hoàn thành. Chỉ đề nghị chốt nghiệm thu phần tạo/cấu hình/bàn giao tài khoản; việc đóng issue được thực hiện khi người phụ trách ghi minh chứng và chốt nghiệm thu theo quy trình. Tại thời điểm cập nhật, issue vẫn OPEN.
+Cập nhật này ghi nhận phạm vi demo và các giới hạn hiện có. Không tự chuyển trạng thái Meta, cấp vai trò Tester, thêm callback frontend, chạy OAuth hoặc đánh dấu các việc đó hoàn thành. Chỉ đề nghị chốt nghiệm thu phần tạo/cấu hình/bàn giao tài khoản; việc đóng issue được thực hiện khi người phụ trách ghi minh chứng và chốt nghiệm thu theo quy trình. Tại thời điểm cập nhật, issue vẫn OPEN.
+
+
+## SePay — cập nhật môi trường ngày 01/12/2026
+
+Nguồn: Kiệt kiểm tra GitHub/Render và gửi cập nhật, Liêm chuyển lại trong hội thoại. Đây là thông tin được bàn giao; AI chưa đăng nhập Render hoặc xem giá trị biến môi trường trong lượt này.
+
+- Theo Kiệt, API Render đang Live tại commit `60b7066`; `GET /api/health` trả HTTP 200 ngày 01/12. Kết quả chỉ xác nhận API hoạt động.
+- Backend SePay chưa có trên main/chưa deploy theo Kiệt. Đối chiếu GitHub trong lượt này: main `9a0c51ca3648110a4d348311d153c2069a44976a`, PR mở gồm 744 (PM) và 745 (QA), chưa thấy PR backend SePay mở. Không suy ra Hoàn chưa làm cục bộ.
+- URL webhook **dự kiến**, chưa khai trong SePay Test mode và chưa xác nhận hoạt động: `POST https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook`. Không dùng URL này làm bằng chứng nhận webhook thành công.
+- Kiệt báo cả bốn biến `SEPAY_*` chưa có trong cấu hình service. Hoàn/Kiệt thống nhất tên biến theo code và tệp mẫu khi bàn giao; không suy tên hoặc giá trị từ thông tin hiện tại. Khóa chuyển qua kho/kênh riêng đã cấp quyền.
+- Chưa có giao dịch SePay Test mode hoặc kết quả xử lý để nghiệm thu. Chưa xác nhận tùy chọn retry HTTP ngoài 2xx đã bật.
+
+Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review model/migration/hợp đồng; Ngọc có thể kiểm thử mock trên đúng SHA nhánh backend. Kiệt chuẩn bị cấu hình, áp dụng migration đã review và deploy bản backend sau merge; khai webhook Test mode và kiểm retry; phối hợp Ngọc thử giao dịch. Kiệt gửi lại SHA deploy, thời gian, mã đơn/mã giao dịch thử và kết quả đã che bí mật. Kết quả mock, DB và Test mode phải ghi riêng; chưa có bằng chứng thì giữ Chưa chạy.

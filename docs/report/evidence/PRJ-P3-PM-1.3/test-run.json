@@ -1,0 +1,311 @@
+{
+  "task": "PRJ-P3-PM-1.3",
+  "sourceCommit": "00865f64ab9e9bd55c78f8d055e550ec978c55c6",
+  "codeReference": "https://github.com/liemnguyen-work/ecommerce-dayora-project/tree/00865f64ab9e9bd55c78f8d055e550ec978c55c6",
+  "command": "npm test -w api -- sepay payments --reporter=verbose --reporter=json --outputFile=C:\\Users\\MYPC\\AppData\\Local\\Temp\\dayora-p3-tests-dVqHig\\vitest-results.json --maxWorkers=1",
+  "reproductionCommand": "npm test -w api -- sepay payments --reporter=verbose --reporter=json --outputFile=vitest-results.json --maxWorkers=1",
+  "startedAt": "2026-12-06T19:15:12.354Z",
+  "completedAt": "2026-12-06T19:15:19.603Z",
+  "timezone": "Asia/Bangkok",
+  "environment": {
+    "os": "Windows",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "vitest": "4.1.12",
+    "prisma": "6.19.3",
+    "dependencyLockfileUnchanged": true,
+    "apiWorkspaceDependenciesLinked": true,
+    "credentialsCopied": false,
+    "databaseConnection": false,
+    "httpTests": "Nest test application with Supertest and Prisma mock"
+  },
+  "exitCode": 0,
+  "testFiles": 7,
+  "tests": 25,
+  "passed": 25,
+  "failed": 0,
+  "acceptanceSpecDiffExitCode": 0,
+  "implementationDiffExitCode": 0,
+  "additionalChecks": [
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "startedAt": "2026-12-06T19:20:14.480Z",
+      "completedAt": "2026-12-06T19:20:25.998Z"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "startedAt": "2026-12-06T19:20:25.999Z",
+      "completedAt": "2026-12-06T19:20:39.278Z"
+    }
+  ],
+  "cases": [
+    {
+      "file": "apps/api/src/payments/payments-contract.spec.ts",
+      "suite": "SePay payment HTTP contract",
+      "title": "returns the agreed QR fields for the authenticated owner",
+      "fullName": "SePay payment HTTP contract returns the agreed QR fields for the authenticated owner",
+      "status": "passed",
+      "durationMs": 21.702299999999923,
+      "input": "Người dùng user-1 đã xác thực; QR service trả fixture; POST /api/payments/sepay/order-1.",
+      "expected": "HTTP 201; body đúng qrUrl/accountNumber/accountName/bank/amount/content/expiresAt; gọi QR service với user-1 và order-1."
+    },
+    {
+      "file": "apps/api/src/payments/payments.spec.ts",
+      "suite": "Payments module routes",
+      "title": "requires a signed-in user to create a QR",
+      "fullName": "Payments module routes requires a signed-in user to create a QR",
+      "status": "passed",
+      "durationMs": 19.920200000000023,
+      "input": "POST tạo QR không có phiên đăng nhập.",
+      "expected": "HTTP 401; không gọi Prisma transaction."
+    },
+    {
+      "file": "apps/api/src/payments/payments.spec.ts",
+      "suite": "Payments module routes",
+      "title": "routes webhook before the order-id route and checks its API key",
+      "fullName": "Payments module routes routes webhook before the order-id route and checks its API key",
+      "status": "passed",
+      "durationMs": 15.462299999999914,
+      "input": "POST /api/payments/sepay/webhook không có khóa xác thực.",
+      "expected": "Đi vào route webhook, trả HTTP 401; không gọi Prisma transaction."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-qr-http.spec.ts",
+      "suite": "POST /api/payments/sepay/:orderId",
+      "title": "yêu cầu đăng nhập, đúng chủ đơn, tái sử dụng payment và từ chối đơn không hợp lệ",
+      "fullName": "POST /api/payments/sepay/:orderId yêu cầu đăng nhập, đúng chủ đơn, tái sử dụng payment và từ chối đơn không hợp lệ",
+      "status": "passed",
+      "durationMs": 41.638900000000035,
+      "input": "Lần lượt không đăng nhập, người khác, chủ đơn, gọi lại; sau đó đơn CANCELLED, PAID hoặc hết hạn; tổng tiền 120.000.",
+      "expected": "HTTP 401/404/201 tương ứng; QR đúng acc/bank/amount/des, expiry đúng đơn; chỉ tạo payment một lần; trạng thái không hợp lệ trả 409."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-qr-http.spec.ts",
+      "suite": "POST /api/payments/sepay/:orderId",
+      "title": "thiếu cấu hình trả 503",
+      "fullName": "POST /api/payments/sepay/:orderId thiếu cấu hình trả 503",
+      "status": "passed",
+      "durationMs": 2.5088000000000648,
+      "input": "Chủ đơn đã đăng nhập nhưng cấu hình số tài khoản rỗng.",
+      "expected": "HTTP 503."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-qr.spec.ts",
+      "suite": "SePay QR",
+      "title": "tạo QR cho chủ đơn, tái sử dụng payment, chặn người khác và đơn hết hạn",
+      "fullName": "SePay QR tạo QR cho chủ đơn, tái sử dụng payment, chặn người khác và đơn hết hạn",
+      "status": "passed",
+      "durationMs": 5.0382999999999925,
+      "input": "Chủ đơn o1, tổng 120.000, còn hạn; tạo QR hai lần; sau đó đổi người yêu cầu hoặc cho đơn hết hạn.",
+      "expected": "Đúng trường QR và query acc/bank/amount/des; một lần tạo payment; người khác nhận lỗi 404, hết hạn nhận lỗi 409."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-unmatched.spec.ts",
+      "suite": "SePay: lưu giao dịch chưa khớp đơn",
+      "title": "lưu sự kiện trước khi xác nhận",
+      "fullName": "SePay: lưu giao dịch chưa khớp đơn lưu sự kiện trước khi xác nhận",
+      "status": "passed",
+      "durationMs": 2.3623999999999796,
+      "input": "Ghi giao dịch giả lập txnNo 42, amount 125.000, receivedCode DH123.",
+      "expected": "Gọi tạo PaymentWebhookEvent với provider SEPAY, result UNMATCHED; trả success true sau lời gọi lưu thành công."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-unmatched.spec.ts",
+      "suite": "SePay: lưu giao dịch chưa khớp đơn",
+      "title": "chấp nhận gửi lại sau khi xác nhận sự kiện đã tồn tại",
+      "fullName": "SePay: lưu giao dịch chưa khớp đơn chấp nhận gửi lại sau khi xác nhận sự kiện đã tồn tại",
+      "status": "passed",
+      "durationMs": 1.1123999999999796,
+      "input": "Mock thao tác create báo P2002 và findUnique tìm thấy sự kiện cùng provider/txnNo.",
+      "expected": "Đọc lại đúng khóa unique và trả success true."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-unmatched.spec.ts",
+      "suite": "SePay: lưu giao dịch chưa khớp đơn",
+      "title": "không báo thành công khi lưu lỗi hoặc không tìm thấy sự kiện trùng",
+      "fullName": "SePay: lưu giao dịch chưa khớp đơn không báo thành công khi lưu lỗi hoặc không tìm thấy sự kiện trùng",
+      "status": "passed",
+      "durationMs": 0.9994000000000369,
+      "input": "Mock lỗi database; trường hợp khác create báo P2002 nhưng findUnique trả null.",
+      "expected": "Ném lại lỗi tương ứng; không báo success true."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook-http.spec.ts",
+      "suite": "SePay webhook HTTP",
+      "title": "sai hoặc thiếu khóa trả 401 trước khi ghi",
+      "fullName": "SePay webhook HTTP sai hoặc thiếu khóa trả 401 trước khi ghi",
+      "status": "passed",
+      "durationMs": 35.283000000000015,
+      "input": "Gửi payload tiền vào nhưng thiếu hoặc sai khóa ở header.",
+      "expected": "Cả hai request trả HTTP 401; không gọi transaction."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook-http.spec.ts",
+      "suite": "SePay webhook HTTP",
+      "title": "không có đơn trả 200 sau lưu; DB lỗi trả 500",
+      "fullName": "SePay webhook HTTP không có đơn trả 200 sau lưu; DB lỗi trả 500",
+      "status": "passed",
+      "durationMs": 9.353200000000015,
+      "input": "Khóa thử đúng, tiền vào đúng tài khoản; không có đơn; lần tiếp theo mock lưu sự kiện bị lỗi.",
+      "expected": "Lần lưu được trả HTTP 200 và body success true, có UNMATCHED/txnNo 123; lỗi lưu trả HTTP 500."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "từ chối sai hoặc thiếu khóa trước khi ghi",
+      "fullName": "SePay webhook từ chối sai hoặc thiếu khóa trước khi ghi",
+      "status": "passed",
+      "durationMs": 3.70150000000001,
+      "input": "Payload mặc định: tiền vào 100.000, txn id 123; header thiếu hoặc khóa thử sai.",
+      "expected": "Lỗi status 401 ở service; không gọi transaction."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "tiền vào hợp lệ xác nhận và trừ tồn",
+      "fullName": "SePay webhook tiền vào hợp lệ xác nhận và trừ tồn",
+      "status": "passed",
+      "durationMs": 2.653700000000015,
+      "input": "Khóa thử đúng; tài khoản/mã đơn khớp; đơn còn hạn, total 100.000, SKU s1 có quantity 2.",
+      "expected": "success true; yêu cầu giảm stock/reserved 2, cập nhật CONFIRMED/PAID, payment txnNo 123/status PAID và gọi ghi log."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "sai tiền ghi đối soát, không xác nhận",
+      "fullName": "SePay webhook sai tiền ghi đối soát, không xác nhận",
+      "status": "passed",
+      "durationMs": 2.211400000000026,
+      "input": "Cùng fixture hợp lệ nhưng transferAmount bằng 1 thay vì total 100.000.",
+      "expected": "success true; không gọi cập nhật đơn hoặc tồn; gọi tạo payment và log đối soát."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "không tìm thấy đơn ghi UNMATCHED; lỗi lưu không báo thành công",
+      "fullName": "SePay webhook không tìm thấy đơn ghi UNMATCHED; lỗi lưu không báo thành công",
+      "status": "passed",
+      "durationMs": 0.7179000000000428,
+      "input": "Mock tra đơn trả rỗng; lần khác mock tạo sự kiện ném lỗi.",
+      "expected": "Ghi UNMATCHED/txnNo 123 rồi success true khi lưu được; lỗi lưu được ném lại."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "webhook lặp không trừ tồn lần hai",
+      "fullName": "SePay webhook webhook lặp không trừ tồn lần hai",
+      "status": "passed",
+      "durationMs": 0.5749999999999886,
+      "input": "Mock tạo sự kiện báo unique P2002; tìm lại thấy sự kiện đã có.",
+      "expected": "success true; không gọi giảm tồn hoặc cập nhật payment. Đây là kịch bản unique giả lập, không phải hai giao dịch DB thật."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "bỏ qua tiền ra và sai tài khoản",
+      "fullName": "SePay webhook bỏ qua tiền ra và sai tài khoản",
+      "status": "passed",
+      "durationMs": 0.433400000000006,
+      "input": "Lần lượt transferType out hoặc accountNumber không khớp; khóa thử đúng.",
+      "expected": "success true; không gọi transaction."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "đơn hủy tay giữ CANCELLED và ghi nhận PAID",
+      "fullName": "SePay webhook đơn hủy tay giữ CANCELLED và ghi nhận PAID",
+      "status": "passed",
+      "durationMs": 0.5555999999999699,
+      "input": "Đơn CANCELLED/UNPAID nhận tiền hợp lệ.",
+      "expected": "Không gọi cập nhật tồn; cập nhật đơn vẫn CANCELLED và paymentStatus PAID."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "đơn EXPIRED còn hàng và voucher còn lượt được xác nhận",
+      "fullName": "SePay webhook đơn EXPIRED còn hàng và voucher còn lượt được xác nhận",
+      "status": "passed",
+      "durationMs": 0.8627999999999929,
+      "input": "Đơn CANCELLED/EXPIRED có voucher SALE; usageLimit 10, perUserLimit 1, lượt đã dùng mock bằng 0; còn tồn.",
+      "expected": "Tạo lại voucherUsage cho đúng voucher/user/order; cập nhật CONFIRMED/PAID."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "đơn EXPIRED hết lượt voucher giữ hủy và cần hoàn tiền",
+      "fullName": "SePay webhook đơn EXPIRED hết lượt voucher giữ hủy và cần hoàn tiền",
+      "status": "passed",
+      "durationMs": 0.5998000000000161,
+      "input": "Đơn CANCELLED/EXPIRED có voucher SALE nhưng usageLimit 0.",
+      "expected": "Không tạo voucherUsage hoặc gọi cập nhật tồn; giữ CANCELLED và ghi nhận PAID."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "thiếu mã đơn lưu UNMATCHED",
+      "fullName": "SePay webhook thiếu mã đơn lưu UNMATCHED",
+      "status": "passed",
+      "durationMs": 0.5167000000000144,
+      "input": "Payload có code/content đều rỗng.",
+      "expected": "Không gọi tra mã đơn; lưu UNMATCHED với receivedCode null."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "nhận mã UUID bị loại dấu gạch trong nội dung",
+      "fullName": "SePay webhook nhận mã UUID bị loại dấu gạch trong nội dung",
+      "status": "passed",
+      "durationMs": 0.6030999999999835,
+      "input": "Không có code; content chứa UUID 32 ký tự không có dấu gạch.",
+      "expected": "Truy vấn mã đơn có dạng UUID được khôi phục dấu gạch đúng vị trí."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "đơn EXPIRED hết hàng giữ hủy và ghi nhận PAID",
+      "fullName": "SePay webhook đơn EXPIRED hết hàng giữ hủy và ghi nhận PAID",
+      "status": "passed",
+      "durationMs": 0.6091000000000122,
+      "input": "Đơn CANCELLED/EXPIRED cần 2 sản phẩm; mock stock 2, reserved 1 nên còn khả dụng 1.",
+      "expected": "Không gọi cập nhật tồn; giữ CANCELLED/PAID; ghi log có nội dung hoàn tiền thủ công."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "webhook đến sau hạn trước job hết hạn trả giữ tồn rồi xử lý thanh toán muộn",
+      "fullName": "SePay webhook webhook đến sau hạn trước job hết hạn trả giữ tồn rồi xử lý thanh toán muộn",
+      "status": "passed",
+      "durationMs": 0.6231000000000222,
+      "input": "Đơn còn PENDING_PAYMENT/UNPAID nhưng reserveExpiresAt đã qua 1 giây.",
+      "expected": "Lần đầu giải phóng reserved 2, xóa voucherUsage cũ, đánh dấu payment EXPIRED và đơn CANCELLED/EXPIRED; sau đó xét lại và cuối cùng CONFIRMED/PAID."
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.spec.ts",
+      "suite": "SePay webhook",
+      "title": "không trả thành công nếu không thể giải phóng tồn quá hạn",
+      "fullName": "SePay webhook không trả thành công nếu không thể giải phóng tồn quá hạn",
+      "status": "passed",
+      "durationMs": 0.8260999999999967,
+      "input": "Đơn quá hạn, mock cập nhật giải phóng tồn trả count 0.",
+      "expected": "Ném lỗi; không gọi cập nhật đơn hoặc payment tiếp theo."
+    }
+  ],
+  "setupAttempt": {
+    "exitCode": 1,
+    "executedTestsPassed": 20,
+    "suitesNotLoaded": 3,
+    "reason": "API workspace nested dependencies were not linked initially",
+    "sourceChanged": false
+  },
+  "renderQa": {
+    "evidence": "sepay-testmode-http200.png",
+    "source": "Screenshot supplied by Liêm",
+    "reportedDeploymentSha": "0c6eb5b",
+    "sendTestHttp": 200,
+    "sendTestDurationMs": 429,
+    "responseBodyCaptured": false,
+    "paidOrderVerified": false
+  }
+}
