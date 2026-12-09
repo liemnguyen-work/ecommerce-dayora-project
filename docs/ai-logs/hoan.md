@@ -7589,3 +7589,147 @@ Hoàn tự điền sau khi hoàn thành bài tự kiểm tra.
 ### Bổ sung sau tự đánh giá
 
 Hoàn cung cấp câu trả lời cho bốn mục và hai câu luyện thêm. Codex nhận xét nội dung phù hợp; kết quả IDOR chỉ phản ánh các route và môi trường QA đã kiểm tra. Đã ghi câu trả lời của Hoàn và đánh dấu checklist trong file tự kiểm tra; chưa xác nhận reviewer đã hỏi hoặc PR đã merge.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp các bước OAuth và yêu cầu làm test trước. Codex tạo tám ca HTTP cho xác thực đầu vào, xác minh token, tạo hoặc dùng lại tài khoản, tạo đồng thời, email chưa xác minh, lỗi Supabase, tài khoản khóa, cấu hình và cookie; Supabase và database đều giả lập.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 21 pass, 8 ca OAuth fail do route chưa tồn tại trả 404; các assertion sau bước kiểm tra HTTP chưa được thực thi. `npm run lint -w api`: pass. Chưa kiểm thử đăng nhập Google/Facebook thật; QA cần review bộ test.
+
+### Phản biện và quyết định
+
+Giả định POST OAuth thành công trả 201 theo mặc định NestJS; cần đối chiếu và xác nhận khi review hợp đồng. Hoàn xem lại kết quả trước khi commit.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-dto-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục xác thực token OAuth. Codex thêm DTO cắt khoảng trắng, yêu cầu chuỗi không rỗng tối đa 4096 ký tự và route tạm trả 503 khi dữ liệu hợp lệ, chờ bước xác minh Supabase.
+
+### Kiểm tra
+
+Ca nghiệm thu DTO: pass; bộ auth có 22 pass và 7 fail thuộc các bước OAuth chưa triển khai. Lint API pass; build API pass trước thay đổi nhỏ sửa lint. Chưa gọi Supabase thật; test dùng mock.
+
+### Phản biện và quyết định
+
+Không cấp cookie hay xác thực khi chức năng chưa hoàn thiện. QA cần duyệt test.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-verify-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.3
+
+### Mục đích và kết quả
+
+Codex triển khai gọi Supabase xác minh token, chuẩn hóa email, tạo tài khoản với mật khẩu ngẫu nhiên đã băm và cấp cookie DAYORA. Đồng thời kiểm tra email đã xác minh và trạng thái tài khoản để tránh cấp phiên không an toàn.
+
+### Kiểm tra
+
+Ca nghiệm thu tạo tài khoản pass; test auth 28 pass, một ca tạo đồng thời P2002 fail thuộc bước tiếp theo. Lint và build API pass. Supabase và database được giả lập; chưa kiểm thử provider thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-existing-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.4
+
+### Mục đích và kết quả
+
+Codex bổ sung đọc lại tài khoản theo email khi tạo đồng thời gặp P2002; lỗi khác được chuyển tiếp và tài khoản đọc lại vẫn được kiểm tra trạng thái hoạt động.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 29/29 pass; lint và build API pass. Supabase và database được giả lập, chưa kiểm tra tình huống giao dịch đồng thời với database thật.
+
+### Kiểm tra bổ sung trên database QA
+
+Theo yêu cầu của Hoàn, chạy hai lời gọi OAuth đồng thời với Supabase giả lập và PostgreSQL DAYORA-QA thật qua TLS. Hai lời gọi trả cùng id, database có đúng một tài khoản thử; test pass và đã xóa tài khoản thử. Không xác nhận lần chạy này có thực sự kích hoạt P2002; nhánh P2002 vẫn được kiểm tra bằng mock.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-email-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra bước từ chối email chưa xác minh. Phần kiểm tra đã được thêm trong bước 2.3 để tránh tạo hoặc liên kết tài khoản không an toàn; code từ chối trước khi truy vấn user nếu email thiếu, rỗng hoặc chưa được xác minh.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing or unverified email"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-errors-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Supabase và mạng. Codex đối chiếu xử lý đã có, chỉnh điều kiện chỉ chấp nhận HTTP 200 theo yêu cầu; lỗi mạng, timeout, phản hồi khác 200 hoặc JSON hỏng trả 401.
+
+### Kiểm tra
+
+Ca nghiệm thu lỗi Supabase pass; test auth 29/29 pass và lint API pass. Supabase được giả lập; timeout được mô phỏng, chưa đo thời gian chờ thật.
+
+### Kiểm tra bổ sung timeout
+
+Đã cho fetch giả lập treo và chờ tín hiệu hủy thực: OAuth trả 401 sau 10.004 ms, ca test pass. File kiểm thử tạm đã xóa. Đây chưa phải kết nối Supabase thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-config-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.7
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra tài khoản bị khóa và thiếu cấu hình. Phần bảo vệ đã được thêm sớm ở bước 2.3; Codex bổ sung tên biến mẫu không chứa khóa vào .env.example.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing configuration and locked users"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-2.8
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời về các test và sáu bước OAuth. Codex đối chiếu, ghi nhận câu trả lời, làm rõ giới hạn test passwordHash và ca database QA thật với Supabase giả lập.
+
+### Phản biện và quyết định
+
+Hoàn giải thích tài khoản bị khóa không được cấp cookie và cách xử lý P2002. Ca P2002 với tài khoản đọc lại bị khóa chưa có test riêng; OAuth với provider thật chưa kiểm thử.

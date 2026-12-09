@@ -1,7 +1,7 @@
-import { Body, Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, Res, UseGuards, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
-import { LoginDto, RegisterDto } from './auth.dto.js';
+import { LoginDto, OAuthDto, RegisterDto } from './auth.dto.js';
 import { JwtAuthGuard } from './auth.guard.js';
 import type { AuthRequest } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
@@ -41,6 +41,13 @@ export class AuthController {
       ...this.cookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+    return user;
+  }
+
+  @Post('oauth')
+  async oauth(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) dto: OAuthDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    const user = await this.rateLimit.run(request, response, 'oauth', () => this.auth.oauthLogin(dto.accessToken));
+    response.cookie('access_token', this.auth.signToken(user.id), { ...this.cookieOptions(), maxAge: 7 * 24 * 60 * 60 * 1000 });
     return user;
   }
 
