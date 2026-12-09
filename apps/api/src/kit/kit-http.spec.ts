@@ -457,7 +457,7 @@ describe('Kit HTTP routes', () => {
     });
   });
 
-  it('R05 keeps previous quantity when replacing SKU', async () => {
+  it('R05 recalculates quantity when replacing SKU without quantity', async () => {
     const response = await post('adjust', {
       ...previousKit,
       budget: 2000000,
@@ -478,7 +478,7 @@ describe('Kit HTTP routes', () => {
       lines: expect.arrayContaining([
         expect.objectContaining({
           ruleId: 'PICNIC:seating',
-          quantity: 2,
+          quantity: 1,
           sku: expect.objectContaining({
             id: 'mat-2',
           }),
@@ -534,5 +534,14 @@ describe('Kit HTTP routes', () => {
     });
 
     expect(response.status).toBe(400);
+  });
+  it('R05 returns overBy alongside ruleId over HTTP', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 1200000,
+      change: { ruleId: 'PICNIC:seating', quantity: 2 },
+    });
+    expect(response.status).toBe(422);
+    expect(await response.json()).toMatchObject({ ruleId: 'PICNIC:seating', overBy: 160000 });
   });
 });

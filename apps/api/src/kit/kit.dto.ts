@@ -114,3 +114,34 @@ export class KitAiDto {
   @Matches(/\S/)
   text!: string;
 }
+
+export class KitAiChatOwnedDto extends OwnedKitItemDto {
+  @IsOptional()
+  @IsBoolean()
+  selfProvided?: boolean;
+}
+
+export class KitAiChatNeedsDto {
+  @IsIn(['PICNIC', 'DATE', 'BEACH'])
+  scenario!: string;
+  @IsInt() @Min(1) @Max(8)
+  people!: number;
+  @IsOptional() @IsInt() @Min(0)
+  budget?: number;
+  @IsArray() @ValidateNested({ each: true }) @Type(() => KitAiChatOwnedDto)
+  owned!: KitAiChatOwnedDto[];
+  @IsOptional() @IsString() @MaxLength(200)
+  note?: string;
+}
+
+export class KitAiChatLineDto extends KitLineAdjustmentDto {
+  @IsString() @IsNotEmpty() @MaxLength(100)
+  useType!: string;
+}
+
+export class KitAiChatDto extends KitAiDto {
+  @ValidateNested() @Type(() => KitAiChatNeedsDto) @IsNotEmpty()
+  needs!: KitAiChatNeedsDto;
+  @IsArray() @ValidateNested({ each: true }) @Type(() => KitAiChatLineDto)
+  lines!: KitAiChatLineDto[];
+}

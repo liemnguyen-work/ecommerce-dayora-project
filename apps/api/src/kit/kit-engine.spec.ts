@@ -166,3 +166,130 @@ describe('Kit engine R01–R05 — PRJ-P4-BD1-1', () => {
     expect(line(result, 'drink')).toMatchObject({ sku: { id: 'backup' } });
   });
 });
+describe('PRJ-P6-BD1-3 — báo số vượt ngân sách', () => {
+  it('KB-26 thay món làm tăng tổng vượt ngân sách bị từ chối đúng ruleId', async () => {
+    const { buildKitSnapshot, KitAdjustmentError } = await loadEngine();
+
+    const seatingRule = rules.find((rule) => rule.id === 'PICNIC:seating')!;
+    const seatingSkus = [
+      sku('seat-cheap', 'seating', 10000, { capacityPeople: 4 }),
+      sku('seat-expensive', 'seating', 20000, { capacityPeople: 4 }),
+    ];
+
+    const request = input(4, {
+      budget: 40000,
+      lines: [
+        {
+          ruleId: 'PICNIC:seating',
+          skuId: 'seat-cheap',
+          quantity: 1,
+          selected: true,
+        },
+      ],
+      change: {
+        ruleId: 'PICNIC:seating',
+        skuId: 'seat-expensive',
+      },
+    });
+
+    expect.assertions(2);
+
+    try {
+      buildKitSnapshot(request, [seatingRule], seatingSkus);
+    } catch (error) {
+      expect(error).toBeInstanceOf(KitAdjustmentError);
+      expect(error).toMatchObject({
+        ruleId: 'PICNIC:seating',
+        overBy: 10000,
+      });
+    }
+  });
+});
+describe('PRJ-P6-BD1-3 — tự tính số lượng', () => {
+  it('đổi thảm và bật tùy chọn với SKU tự tính số lượng', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+
+    const seatingRule = rules.find((rule) => rule.id === 'PICNIC:seating')!;
+    const seatingSkus = [
+      sku('seat-4', 'seating', 10000, { capacityPeople: 4 }),
+      sku('seat-2', 'seating', 6000, { capacityPeople: 2 }),
+    ];
+
+    const result = buildKitSnapshot(
+      input(4, {
+        lines: [
+          {
+            ruleId: 'PICNIC:seating',
+            skuId: 'seat-4',
+            quantity: 1,
+            selected: true,
+          },
+        ],
+        change: {
+          ruleId: 'PICNIC:seating',
+          skuId: 'seat-2',
+        },
+      }),
+      [seatingRule],
+      seatingSkus,
+    );
+
+    expect(line(result, 'seating')).toMatchObject({
+      sku: { id: 'seat-2' },
+      quantity: 2,
+      lineTotal: 12000,
+    });
+  });
+
+  it('bật món tùy chọn và tự tính số lượng theo quy cách', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+
+    const cupRule = {
+      id: 'PICNIC:cup',
+      scenario: 'PICNIC',
+      useType: 'cup',
+      mode: 'personal',
+      kind: 'OPTIONAL',
+      perPerson: 1,
+    };
+    const cupSkus = [sku('cup-pack', 'cup', 5000, { unitQty: 2 })];
+
+    const result = buildKitSnapshot(
+      input(4, {
+        lines: [{ ruleId: 'PICNIC:cup', selected: false }],
+        change: { ruleId: 'PICNIC:cup', skuId: 'cup-pack' },
+      }),
+      [cupRule],
+      cupSkus,
+    );
+
+    expect(line(result, 'cup')).toMatchObject({
+      sku: { id: 'cup-pack' },
+      quantity: 2,
+      lineTotal: 10000,
+    });
+  });
+});
+describe('PRJ-P6-BD1-3 — số lượng đổi SKU theo P6', () => {
+  it('tự tính theo nhu cầu còn thiếu sau khi trừ đồ tự lo', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const rule = rules.find((item) => item.id === 'PICNIC:seating')!;
+    const options = [sku('large', 'seating', 10000, { capacityPeople: 4 }), sku('small', 'seating', 6000, { capacityPeople: 2 })];
+    const output = buildKitSnapshot(input(4, {
+      owned: [{ useType: 'seating', quantity: 1, capacityPeople: 2 }],
+      lines: [{ ruleId: rule.id, skuId: 'large', quantity: 1, selected: true }],
+      change: { ruleId: rule.id, skuId: 'small' },
+    }), [rule], options);
+    expect(line(output, 'seating')).toMatchObject({ owned: 2, toBuy: 2, quantity: 1, sku: { id: 'small' } });
+  });
+
+  it('tôn trọng số lượng khách chọn và từ chối khi không đủ sức chứa', async () => {
+    const { buildKitSnapshot, KitAdjustmentError } = await loadEngine();
+    const rule = rules.find((item) => item.id === 'PICNIC:seating')!;
+    const options = [sku('large', 'seating', 10000, { capacityPeople: 4 }), sku('small', 'seating', 6000, { capacityPeople: 2 })];
+    const previous = input(4, { lines: [{ ruleId: rule.id, skuId: 'large', quantity: 1, selected: true }] });
+    const output = buildKitSnapshot({ ...previous, change: { ruleId: rule.id, skuId: 'small', quantity: 3 } }, [rule], options);
+    expect(line(output, 'seating')).toMatchObject({ quantity: 3, sku: { id: 'small' } });
+    expect(() => buildKitSnapshot({ ...previous, change: { ruleId: rule.id, skuId: 'small', quantity: 1 } }, [rule], options)).toThrow(KitAdjustmentError);
+  });
+});

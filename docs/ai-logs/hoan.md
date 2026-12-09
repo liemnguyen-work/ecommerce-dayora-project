@@ -7733,3 +7733,135 @@ Hoàn tự trả lời về các test và sáu bước OAuth. Codex đối chi�
 ### Phản biện và quyết định
 
 Hoàn giải thích tài khoản bị khóa không được cấp cookie và cách xử lý P2002. Ca P2002 với tài khoản đọc lại bị khóa chưa có test riêng; OAuth với provider thật chưa kiểm thử.
+
+---
+
+## Phase 6 / hoan-20261209-kit-adjust-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn tự tạo nhánh và thêm test engine; Codex hỗ trợ sửa vị trí test AI và bổ sung ca tự lo đồ dùng chung. Các ca kiểm tra overBy, tự tính số lượng khi đổi hoặc bật món, và chuẩn hóa owned khi parse.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-ai`: 59 pass, 4 fail tại overBy, đổi thảm, chuẩn hóa đồ cá nhân và đồ dùng chung. Test bật tùy chọn đã pass. Chat chưa có triển khai hoặc hợp đồng request/response đủ chi tiết trong repo; chưa viết test chat và mua lại. QA cần duyệt test trước.
+
+### Phản biện
+
+Test P4 cũ kỳ vọng giữ số lượng khi đổi SKU; task P6 yêu cầu tự tính khi không truyền quantity. Cần nhóm thống nhất cách xử lý thay đổi yêu cầu và test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-contract-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn chuyển xác nhận của Liêm: đổi SKU không gửi quantity thì tính lại theo nhu cầu còn thiếu; quantity gửi rõ được kiểm tra sức chứa và tồn, tiếp tục áp dụng ngân sách. Codex bổ sung test liên quan, test HTTP overBy và hai test chat theo hợp đồng tạm do Hoàn chọn: request text, needs, lines; response needs, changes, note. Chưa thay đổi code chức năng hoặc test P4 cũ.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-engine kit-ai kit-http`: 77 pass, 7 fail. Hai ca chat dừng ở HTTP 404 nên assertion phía sau chưa chạy; các ca còn lại đỏ do thiếu overBy hoặc chưa tự tính/chuẩn hóa. `npm run lint -w api`: pass. Hợp đồng chat cần Châu, Thành và QA đối chiếu; Ngọc cập nhật expected test P4 theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-overby-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.2
+
+### Mục đích và kết quả
+
+Codex thêm overBy vào KitAdjustmentError khi điều chỉnh làm tăng tổng vượt ngân sách, đồng thời đưa số tiền vượt vào phản hồi 422 của service; các loại lỗi khác không thêm trường này.
+
+### Kiểm tra
+
+Ca KB-26 pass; kit-http 17/17 pass; các test ngân sách và số lượng hiện tại 11/11 pass. Lint và build API pass. Chưa triển khai bước tự tính lại số lượng theo quyết định P6; test P4 cũ cần Ngọc phối hợp cập nhật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-auto-quantity-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.3
+
+### Mục đích và kết quả
+
+Theo xác nhận của Liêm, khi đổi SKU không gửi quantity engine tự tính theo nhu cầu còn thiếu và quy cách SKU mới; số lượng gửi rõ vẫn được kiểm tra. Thay đổi chỉ liên quan engine; Châu và Thành rà tích hợp, Ngọc cập nhật expected P4.
+
+### Kiểm tra
+
+Hai ca tự tính số lượng pass; hai ca nhu cầu sau khấu trừ và số lượng gửi rõ pass. Bộ kit-quantity-change, kit-http, kit-budget-change: 26 pass, 2 fail do test P4 cũ vẫn yêu cầu giữ số lượng. Lint và build API pass; test cũ chưa sửa.
+
+---
+
+## Phase 6 / hoan-20261210-kit-chat-repurchase-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.4
+
+### Mục đích và kết quả
+
+Codex thêm route chat theo hợp đồng tạm text, needs, lines; dùng giới hạn IP, xác thực đầu vào và kiểm tra thay đổi từ AI theo RuleSet và dòng hiện tại. Khi chọn mua lại món đã tự lo, loại đúng useType khỏi owned và ghi chú; giữ các món còn lại.
+
+### Kiểm tra và phản biện
+
+Ca mua lại pass; ca không mua giữ owned và ca rule lạ bị từ chối pass. `kit-ai.spec.ts`: 10 pass, 3 fail tại chuẩn hóa owned thuộc bước sau. Lint và build API pass; Gemini giả lập. Hợp đồng chat tạm cần Châu, Thành và Ngọc rà; chưa thử Gemini thật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-owned-normalize-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.5
+
+### Mục đích và kết quả
+
+Codex chuẩn hóa selfProvided theo RuleSet và số người cho parse và chat: đồ dùng chung một món đủ sức chứa, đồ cá nhân theo định mức; đồ đã có không đánh dấu tự lo giữ số lượng. Không có quy tắc phù hợp hoặc định mức sai thì từ chối.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-ai`: 28/28 pass, gồm đồ cá nhân, đồ dùng chung và sai kịch bản; lint API pass, build API pass trước khi thêm test. Gemini và RuleSet giả lập; chat dùng trạng thái needs đầu vào, hợp đồng tạm cần nhóm đối chiếu. Hai test P4 cũ về giữ quantity vẫn chờ cập nhật theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-3.6
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích test engine, test AI, bốn bước và khó khăn. Codex đối chiếu, ghi lại câu trả lời và làm rõ chat không tự chạy lại Kit Engine; hợp đồng chat còn cần nhóm xác nhận.
+
+### Phản biện và kiểm tra
+
+Hoàn giải thích đúng cách tính thảm sau khi trừ đồ tự lo và lý do giữ owned khi không mua lại. Hai test P4 cũ còn cần cập nhật theo quyết định P6; test AI dùng Gemini giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-kit-p4-expected-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3, PR #790
+
+### Mục đích và kết quả
+
+Theo quyết định P6 của Liêm và yêu cầu của Hoàn, Codex cập nhật hai test P4: đổi SKU không gửi quantity tự tính lại, đồng thời giữ kiểm tra quantity được gửi rõ. Các ca sức chứa, tồn kho và ngân sách không bị bỏ. Ngọc cần đối chiếu thay đổi expected khi review.
+
+### Kiểm tra
+
+`npm test`: 367/367 pass; `npm run lint`: pass. Cần push thay đổi rồi kiểm tra lại CI trên GitHub; chưa xác nhận CI hoặc reviewer đã duyệt.
