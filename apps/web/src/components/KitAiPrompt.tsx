@@ -1,4 +1,4 @@
-﻿import { useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import './kit-ai-prompt.css';
 
@@ -12,6 +12,13 @@ export default function KitAiPrompt({ initialText = '', onParsed }: Props) {
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const pending = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const startedFromUrl = useRef(false);
+  useEffect(() => {
+    if (startedFromUrl.current || initialText.trim().length < 3) return;
+    startedFromUrl.current = true;
+    formRef.current?.requestSubmit();
+  }, [initialText]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -29,7 +36,7 @@ export default function KitAiPrompt({ initialText = '', onParsed }: Props) {
     } finally { pending.current = false; setBusy(false); }
   }
 
-  return <form className="kit-ai-bar" onSubmit={submit}>
+  return <form ref={formRef} className="kit-ai-bar" onSubmit={submit}>
     <div className="kit-ai-heading"><span aria-hidden="true">✦</span><div><div className="kit-ai-eyebrow">TRỢ LÝ CHUYẾN ĐI <span>✦</span> DAYORA AI</div><label htmlFor="kit-ai-input">Kể mình nghe kế hoạch của bạn</label><p>Một câu chuyện nhỏ, một chuyến đi thật vừa vặn. DAYORA sẽ giúp bạn điền thông tin để bắt đầu.</p></div></div>
     <div className="kit-ai-fields"><input id="kit-ai-input" value={text} onChange={(event) => setText(event.target.value)} maxLength={300} placeholder="Ví dụ: 4 người đi biển Chủ nhật, tầm 800k, đã có thảm" aria-invalid={!!error} aria-describedby={error ? 'kit-ai-error' : undefined} /><button type="submit" disabled={busy || !text.trim()}>{busy ? 'AI đang đọc…' : 'Điền giúp tôi ✦'}</button></div>
     {error && <p id="kit-ai-error" className="kit-ai-error" role="alert">{error}</p>}{note && <p className="kit-ai-note" role="status">{note}</p>}

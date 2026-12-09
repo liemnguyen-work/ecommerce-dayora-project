@@ -6782,3 +6782,89 @@ Codex chạy lint và build; Thành đã kiểm tra các câu mẫu trước khi
 ### Kiểm tra và minh chứng
 
 Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm tra lại giao diện cảnh báo trên trình duyệt.
+
+---
+
+## P6 / thanh-20261209-catalog-ai-01
+
+* Thời gian ghi: 2026-12-09T23:14:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-catalog-ai
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-1.3.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Thêm lối vào Kit Builder từ trang danh mục.
+
+### Prompt
+
+Thành gửi yêu cầu bước 3 và tiếp tục theo quy trình kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Thêm dải nhập mô tả, chuyển nội dung qua URL và khởi chạy phân tích tại trang tạo bộ.
+
+### Phản biện
+
+Trang danh mục không gọi API AI; cần kiểm tra chuyển trang, nội dung tiếng Việt và kết quả trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu bước 3.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm thử luồng chuyển trang trên trình duyệt.
+
+---
+
+## P6 / thanh-20261209-catalog-ai-02
+
+* Thời gian ghi: 2026-12-09T23:16:18+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-catalog-ai
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261209-catalog-ai-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Kiểm tra chuyển mô tả từ danh mục sang Kit Builder.
+
+### Prompt
+
+Thành báo kết quả và gửi ảnh sau khi kiểm tra.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy mô tả tiếng Việt xuất hiện tại Kit Builder, form chọn picnic và bốn người.
+
+### Phản biện
+
+Ảnh không thể hiện trạng thái mạng hoặc toàn bộ danh sách món.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả kiểm tra.
+
+### Người kiểm tra
+
+Thành kiểm tra trên trình duyệt; Codex đối chiếu ảnh.
+
+### Kiểm tra và minh chứng
+
+Ảnh cho thấy URL chứa mô tả và form bốn người; lint và build trước đó pass.

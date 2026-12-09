@@ -1,11 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/catalog/ProductCard';
 import { api } from '../lib/api';
 import { catalogQuery, type CatalogResult, type Category } from '../lib/catalog';
 import '../catalog.css';
 
 export default function CatalogPage() {
+  const navigate = useNavigate();
+  const [aiError, setAiError] = useState('');
   const [params, setParams] = useSearchParams();
   const query = catalogQuery(params).toString();
   const [result, setResult] = useState<CatalogResult | null>(null);
@@ -71,6 +73,11 @@ export default function CatalogPage() {
   return (
     <main className="catalog-page">
       <header className="catalog-heading"><p className="catalog-eyebrow">DAYORA · CHUYẾN ĐI TRONG NGÀY</p><h1>Sản phẩm</h1><p>Chọn những món đồ phù hợp cho cuộc vui của bạn.</p></header>
+      <form className="catalog-ai" onSubmit={(event) => { event.preventDefault(); const text = String(new FormData(event.currentTarget).get('mo-ta') ?? '').trim(); if (text.length < 3) { setAiError('Vui lòng nhập ít nhất 3 ký tự.'); return; } setAiError(''); navigate(`/tao-bo?${new URLSearchParams({ 'mo-ta': text }).toString()}`); }}>
+        <div className="catalog-ai-copy"><span aria-hidden="true">✦</span><div><span className="catalog-ai-kicker">TRỢ LÝ CHUYẾN ĐI · DAYORA AI</span><label htmlFor="catalog-ai-text">Chưa biết chọn gì?</label><p>Kể DAYORA nghe kế hoạch của bạn, mình cùng chuẩn bị một bộ đồ thật vừa vặn.</p></div></div>
+        <div className="catalog-ai-fields"><input id="catalog-ai-text" name="mo-ta" minLength={3} maxLength={300} required placeholder="Kể chuyến đi, ví dụ: 5 người đi biển, tầm 900k" aria-describedby={aiError ? 'catalog-ai-error' : undefined} aria-invalid={!!aiError} /><button type="submit">AI lên bộ <span aria-hidden="true">→</span></button></div>
+        {aiError && <p id="catalog-ai-error" className="catalog-ai-error" role="alert">{aiError}</p>}
+      </form>
       <div className="catalog-layout">
         <aside aria-label="Tìm kiếm và bộ lọc">
           <details className="catalog-filters" open={filtersOpen} onToggle={(event) => setFiltersOpen(event.currentTarget.open)}>
