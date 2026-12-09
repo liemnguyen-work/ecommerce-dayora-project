@@ -7525,3 +7525,19 @@ Codex bổ sung đọc lại tài khoản theo email khi tạo đồng thời g�
 ### Kiểm tra bổ sung trên database QA
 
 Theo yêu cầu của Hoàn, chạy hai lời gọi OAuth đồng thời với Supabase giả lập và PostgreSQL DAYORA-QA thật qua TLS. Hai lời gọi trả cùng id, database có đúng một tài khoản thử; test pass và đã xóa tài khoản thử. Không xác nhận lần chạy này có thực sự kích hoạt P2002; nhánh P2002 vẫn được kiểm tra bằng mock.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-email-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra bước từ chối email chưa xác minh. Phần kiểm tra đã được thêm trong bước 2.3 để tránh tạo hoặc liên kết tài khoản không an toàn; code từ chối trước khi truy vấn user nếu email thiếu, rỗng hoặc chưa được xác minh.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing or unverified email"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
