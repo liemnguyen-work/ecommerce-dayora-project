@@ -7457,3 +7457,23 @@ Ca nghiệm thu 503: 1 pass, 6 skipped. `kit-ai-unavailable.spec.ts`: 6/6 pass; 
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-rate-limit-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu giới hạn lượt gọi AI. Codex thêm guard trước xử lý đầu vào: tối đa 10 yêu cầu mỗi IP trong 10 phút, yêu cầu tiếp theo trả 429 và Retry-After; dọn trạng thái hết hạn và giới hạn số IP lưu trong bộ nhớ.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 20/20 pass, gồm ca nghiệm thu và kiểm tra IP độc lập, hết hạn. `npm test -w api -- kit-http.spec.ts`: 16/16 pass; lint và build API pass. Gemini được giả lập. Bộ đếm nằm trong bộ nhớ từng tiến trình, cần kiểm tra cấu hình proxy khi triển khai.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn xem lại kết quả; QA cần review bộ test.

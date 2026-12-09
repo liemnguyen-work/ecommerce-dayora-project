@@ -7,10 +7,12 @@ import {
   Post,
   Query,
   ValidationPipe,
+  UseGuards,
 } from '@nestjs/common';
 import { IsIn, IsNotEmpty, IsString } from 'class-validator';
 import { KitService } from './kit.service';
 import { KitAiService } from './kit-ai.service';
+import { KitAiRateLimitGuard } from './kit-ai-rate-limit.guard';
 import { AdjustKitDto, BuildKitDto, KitAiDto } from './kit.dto';
 
 export class KitOptionsDto {
@@ -31,6 +33,7 @@ export class KitController {
   ) {}
 
   @Post('ai-parse')
+  @UseGuards(KitAiRateLimitGuard)
   parse(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiDto) {
     return this.ai.parse(input.text);
   }
