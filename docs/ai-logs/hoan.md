@@ -7469,3 +7469,23 @@ Hoàn cung cấp các bước OAuth và yêu cầu làm test trước. Codex t�
 ### Phản biện và quyết định
 
 Giả định POST OAuth thành công trả 201 theo mặc định NestJS; cần đối chiếu và xác nhận khi review hợp đồng. Hoàn xem lại kết quả trước khi commit.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-dto-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục xác thực token OAuth. Codex thêm DTO cắt khoảng trắng, yêu cầu chuỗi không rỗng tối đa 4096 ký tự và route tạm trả 503 khi dữ liệu hợp lệ, chờ bước xác minh Supabase.
+
+### Kiểm tra
+
+Ca nghiệm thu DTO: pass; bộ auth có 22 pass và 7 fail thuộc các bước OAuth chưa triển khai. Lint API pass; build API pass trước thay đổi nhỏ sửa lint. Chưa gọi Supabase thật; test dùng mock.
+
+### Phản biện và quyết định
+
+Không cấp cookie hay xác thực khi chức năng chưa hoàn thiện. QA cần duyệt test.
