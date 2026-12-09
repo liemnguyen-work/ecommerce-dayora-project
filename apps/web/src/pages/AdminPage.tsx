@@ -296,6 +296,32 @@ type VoucherItem = {
 
 const formatPrice = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
 
+type DashboardData = {
+  revenue: number;
+  orders: { total: number; byStatus: Record<string, number> };
+  pendingShipping: number;
+  users: { total: number; new: number };
+  topProducts: { productId: string; name: string; quantity: number }[];
+  revenueByDay: { date: string; revenue: number; orders: number }[];
+};
+
+function Dashboard() {
+  const { data, error, loading, reload } = useLoad<DashboardData>('/admin/dashboard');
+
+  if (loading) return <p className="mt-4" role="status">Đang tải số liệu tổng quan…</p>;
+  if (error) return <div className="mt-4 space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div>;
+  if (!data) return <p className="mt-4">Không có số liệu tổng quan.</p>;
+
+  return (
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Chỉ số tổng quan">
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu 30 ngày</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng 30 ngày</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Chờ giao</span><strong className="mt-2 block text-xl">{data.pendingShipping}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong 30 ngày</small></div>
+    </div>
+  );
+}
+
 function Vouchers() {
   const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>('/admin/vouchers');
   const [kind, setKind] = useState('percent');
@@ -1060,7 +1086,7 @@ export default function AdminPage() {
                   ? <Promotions />
                   : section === 'quy-tac'
                     ? <RuleSets />
-                    : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
+                    : <Dashboard />}
         </section>
       </div>
     </main>
