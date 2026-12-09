@@ -7733,3 +7733,39 @@ Hoàn tự trả lời về các test và sáu bước OAuth. Codex đối chi�
 ### Phản biện và quyết định
 
 Hoàn giải thích tài khoản bị khóa không được cấp cookie và cách xử lý P2002. Ca P2002 với tài khoản đọc lại bị khóa chưa có test riêng; OAuth với provider thật chưa kiểm thử.
+
+---
+
+## Phase 6 / hoan-20261209-kit-adjust-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn tự tạo nhánh và thêm test engine; Codex hỗ trợ sửa vị trí test AI và bổ sung ca tự lo đồ dùng chung. Các ca kiểm tra overBy, tự tính số lượng khi đổi hoặc bật món, và chuẩn hóa owned khi parse.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-ai`: 59 pass, 4 fail tại overBy, đổi thảm, chuẩn hóa đồ cá nhân và đồ dùng chung. Test bật tùy chọn đã pass. Chat chưa có triển khai hoặc hợp đồng request/response đủ chi tiết trong repo; chưa viết test chat và mua lại. QA cần duyệt test trước.
+
+### Phản biện
+
+Test P4 cũ kỳ vọng giữ số lượng khi đổi SKU; task P6 yêu cầu tự tính khi không truyền quantity. Cần nhóm thống nhất cách xử lý thay đổi yêu cầu và test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-contract-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn chuyển xác nhận của Liêm: đổi SKU không gửi quantity thì tính lại theo nhu cầu còn thiếu; quantity gửi rõ được kiểm tra sức chứa và tồn, tiếp tục áp dụng ngân sách. Codex bổ sung test liên quan, test HTTP overBy và hai test chat theo hợp đồng tạm do Hoàn chọn: request text, needs, lines; response needs, changes, note. Chưa thay đổi code chức năng hoặc test P4 cũ.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-engine kit-ai kit-http`: 77 pass, 7 fail. Hai ca chat dừng ở HTTP 404 nên assertion phía sau chưa chạy; các ca còn lại đỏ do thiếu overBy hoặc chưa tự tính/chuẩn hóa. `npm run lint -w api`: pass. Hợp đồng chat cần Châu, Thành và QA đối chiếu; Ngọc cập nhật expected test P4 theo quyết định của Liêm.

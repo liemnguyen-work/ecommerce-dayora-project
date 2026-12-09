@@ -535,4 +535,13 @@ describe('Kit HTTP routes', () => {
 
     expect(response.status).toBe(400);
   });
+  it('R05 returns overBy alongside ruleId over HTTP', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 1200000,
+      change: { ruleId: 'PICNIC:seating', quantity: 2 },
+    });
+    expect(response.status).toBe(422);
+    expect(await response.json()).toMatchObject({ ruleId: 'PICNIC:seating', overBy: 160000 });
+  });
 });
