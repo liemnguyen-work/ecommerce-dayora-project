@@ -7381,3 +7381,27 @@ Test auth-active-cookie.http.spec.ts: 1/1 pass; ca auth.spec.ts tên yêu cầu:
 ### Kiểm tra bổ sung trên API QA
 
 Sau lần đăng nhập hết thời gian chờ, thử lại với tài khoản khách thử: POST /api/auth/login trả HTTP 201; dùng cookie nhận được gọi GET /api/auth/me trả HTTP 200, có id, role CUSTOMER, isActive true, không trả passwordHash. Kiểm tra qua API QA dùng database QA; chưa xác minh SHA đang triển khai tại thời điểm thử có trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-locked-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.2
+
+### Công cụ và mục đích
+
+Codex, Vitest, Supertest và API QA; kiểm tra cookie cũ sau khi tài khoản bị khóa.
+
+### Prompt và kết quả đề xuất
+
+Hoàn yêu cầu tiếp tục bước 2. Code getUser trên main đã từ chối tài khoản bị khóa; bổ sung test HTTP đăng nhập, giữ cookie, chuyển isActive thành false trong Prisma mock, xác nhận 401 và kiểm tra trường hợp user không tồn tại.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+`npm test -w api -- auth-locked-cookie.http.spec.ts auth-active-cookie.http.spec.ts`: 2/2 pass; lint API pass. Trên DAYORA-QA dùng tài khoản thử riêng: đăng ký 201, đăng nhập 201, cookie gọi auth/me nhận 200; sau khi khóa user, cùng cookie nhận 401 với thông báo yêu cầu. Đã mở lại tài khoản thử. SHA hiện chạy trên API QA chưa được xác minh trùng nhánh P5.
