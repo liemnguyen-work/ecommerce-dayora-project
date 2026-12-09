@@ -7801,3 +7801,19 @@ Theo xác nhận của Liêm, khi đổi SKU không gửi quantity engine tự t
 ### Kiểm tra
 
 Hai ca tự tính số lượng pass; hai ca nhu cầu sau khấu trừ và số lượng gửi rõ pass. Bộ kit-quantity-change, kit-http, kit-budget-change: 26 pass, 2 fail do test P4 cũ vẫn yêu cầu giữ số lượng. Lint và build API pass; test cũ chưa sửa.
+
+---
+
+## Phase 6 / hoan-20261210-kit-chat-repurchase-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.4
+
+### Mục đích và kết quả
+
+Codex thêm route chat theo hợp đồng tạm text, needs, lines; dùng giới hạn IP, xác thực đầu vào và kiểm tra thay đổi từ AI theo RuleSet và dòng hiện tại. Khi chọn mua lại món đã tự lo, loại đúng useType khỏi owned và ghi chú; giữ các món còn lại.
+
+### Kiểm tra và phản biện
+
+Ca mua lại pass; ca không mua giữ owned và ca rule lạ bị từ chối pass. `kit-ai.spec.ts`: 10 pass, 3 fail tại chuẩn hóa owned thuộc bước sau. Lint và build API pass; Gemini giả lập. Hợp đồng chat tạm cần Châu, Thành và Ngọc rà; chưa thử Gemini thật.

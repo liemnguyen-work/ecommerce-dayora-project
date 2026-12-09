@@ -13,7 +13,7 @@ import { IsIn, IsNotEmpty, IsString } from 'class-validator';
 import { KitService } from './kit.service';
 import { KitAiService } from './kit-ai.service';
 import { KitAiRateLimitGuard } from './kit-ai-rate-limit.guard';
-import { AdjustKitDto, BuildKitDto, KitAiDto } from './kit.dto';
+import { AdjustKitDto, BuildKitDto, KitAiChatDto, KitAiDto } from './kit.dto';
 
 export class KitOptionsDto {
   @IsIn(['PICNIC', 'DATE', 'BEACH'])
@@ -38,6 +38,11 @@ export class KitController {
     return this.ai.parse(input.text);
   }
 
+  @Post('ai-chat')
+  @UseGuards(KitAiRateLimitGuard)
+  chat(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiChatDto) {
+    return this.ai.chat(input);
+  }
   @Post('build')
   build(@Body() input: BuildKitDto) {
     return this.kit.build(input);

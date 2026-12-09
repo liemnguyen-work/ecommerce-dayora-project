@@ -139,4 +139,22 @@ describe('POST /api/kits/ai-parse acceptance', () => {
     expect(parsed.body.owned).toEqual(expected);
     expect(chat.body.needs.owned).toEqual(expected);
   });
+  it('chat giữ đồ tự lo khi không chọn mua lại', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:drink', selected: false }], note: '' }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Không mua thêm bình nước',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 4, selfProvided: true }] },
+      lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
+    }).expect(201);
+    expect(response.body.needs.owned).toEqual([expect.objectContaining({ useType: 'drink', quantity: 4 })]);
+  });
+
+  it('chat từ chối thay đổi rule không có trong bộ', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:unknown', selected: true }], note: '' }));
+    await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Thêm món này vào bộ',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [] },
+      lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
+    }).expect(422);
+  });
 });
