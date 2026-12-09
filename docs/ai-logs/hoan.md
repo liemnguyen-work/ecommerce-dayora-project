@@ -7356,6 +7356,146 @@ Châu thống nhất lines là bộ trước chỉnh, change chứa thay đổi.
 
 ---
 
+## Phase 6 / hoan-20261209-kit-ai-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp task AI đọc mô tả chuyến đi và tài liệu P6. Kiểm tra dependency Kit Engine đã nằm trong main; tạo nhánh prj/p6-bd1-1 và test HTTP với Gemini fetch và RuleSet mock. Dùng giới hạn text 3–300 theo sub-issue; tài liệu phase ghi 1–500 nên cần reviewer đối chiếu. Test giả định HTTP 201 cho POST thành công.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 6/6 ca fail vì route chưa tồn tại, trả 404. Chưa xác nhận các assertion nằm sau lần kiểm tra HTTP đầu tiên. Chưa dùng Gemini key hoặc gọi dịch vụ Gemini thật. Test chờ QA review trước khi chốt.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA kiểm tra bộ test.
+
+### Bổ sung kiểm thử sau đối chiếu tài liệu QA
+
+QA AI-05 yêu cầu Gemini trả JSON hỏng thì API trả 502. Hoàn đồng ý bổ sung ca này. Chạy lại `npm test -w api -- kit-ai`: 7/7 ca fail vì route chưa tồn tại và trả 404; chưa kiểm chứng xử lý JSON hỏng sau khi route được triển khai. QA cũng ghi HTTP 201 khi thành công và giới hạn text 3–300 ký tự.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-text-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục kiểm tra text. Codex thêm KitAiDto kiểm tra chuỗi 3–300 ký tự và có ký tự không phải khoảng trắng; route kiểm tra DTO và tạm trả 503 cho yêu cầu hợp lệ cho đến khi dịch vụ Gemini được thực hiện ở bước sau. Test nghiệm thu trước chưa có xác nhận QA duyệt.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai.spec.ts -t "kiểm tra text"`: 1 pass, 6 skipped. `npm test -w api -- kit-ai-dto.spec.ts`: 2/2 pass với dữ liệu giả lập. `npm run build -w api`: pass; Prisma thông báo có phiên bản mới. Chưa gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test trước.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-gemini-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.3
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện gửi mô tả chuyến đi tới Gemini. Codex thêm service lấy useType từ RuleSet phát hành, gửi schema JSON, header key giả trong test và văn bản; trả kết quả giả lập 800000. Bổ sung provider giả trong fixture kit-http để controller mới khởi tạo; không đổi assertion của test cũ.
+
+### Kiểm tra
+
+Ca `gửi schema, key và văn bản, trả kết quả 800k`: 1 pass, 6 skipped; `kit-http.spec.ts`: 16/16 pass; lint và build API pass. `npm test -w api -- kit`: 147 pass, 2 fail ở lọc useType/note và giới hạn IP thuộc bước sau. Không gọi Gemini thật; bước lọc output và rate limit chưa hoàn thành.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-cleanup-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện bước lọc output AI. Codex lọc owned theo useType trong RuleSet đang phát hành, kiểm tra các trường số, bỏ trường dư, xóa thẻ HTML và ký tự điều khiển rồi cắt note 200 ký tự.
+
+### Kiểm tra
+
+Ca nghiệm thu lọc useType và cắt note: 1 pass. Chạy kit-ai-cleanup.spec.ts và kit-ai.spec.ts: 9 pass, 1 fail ở giới hạn IP thuộc bước sau. Lint và build API pass. Gemini và RuleSet được giả lập; chưa thử Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-unavailable-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Gemini. Code đã có nhánh 503; Codex bổ sung thông báo tiếng Việt và xử lý hủy/timeout khi đọc body. Thêm test thiếu key, lỗi mạng, 429, 500 và tín hiệu timeout.
+
+### Kiểm tra
+
+Ca nghiệm thu 503: 1 pass, 6 skipped. `kit-ai-unavailable.spec.ts`: 6/6 pass; lint API pass. Test xác nhận timeout được cấu hình 10.000 ms và mô phỏng tín hiệu hủy, chưa đo chờ 10 giây thực hoặc gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-rate-limit-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu giới hạn lượt gọi AI. Codex thêm guard trước xử lý đầu vào: tối đa 10 yêu cầu mỗi IP trong 10 phút, yêu cầu tiếp theo trả 429 và Retry-After; dọn trạng thái hết hạn và giới hạn số IP lưu trong bộ nhớ.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 20/20 pass, gồm ca nghiệm thu và kiểm tra IP độc lập, hết hạn. `npm test -w api -- kit-http.spec.ts`: 16/16 pass; lint và build API pass. Gemini được giả lập. Bộ đếm nằm trong bộ nhớ từng tiến trình, cần kiểm tra cấu hình proxy khi triển khai.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn xem lại kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-1.7
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời các ca test và giải thích năm bước; Codex đối chiếu và ghi nhận câu trả lời, điều chỉnh diễn đạt về proxy chưa được xác nhận theo trao đổi.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn phân biệt Gemini trả 429 với giới hạn IP của DAYORA, và giải thích vì sao phản hồi giả lập chưa chứng minh Gemini thật hiểu 800k. Chưa kiểm thử Gemini thật hoặc xác nhận IP qua proxy triển khai.
+
+---
+
 ## Phase 5 / hoan-20261209-active-cookie-01
 
 * Người prompt: Hoàn

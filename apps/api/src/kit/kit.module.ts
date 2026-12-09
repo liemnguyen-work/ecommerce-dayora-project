@@ -3,11 +3,13 @@ import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma/prisma.module';
 import { KitController } from './kit.controller';
 import { KitService } from './kit.service';
+import { KitAiService } from './kit-ai.service';
+import { KitAiRateLimitGuard } from './kit-ai-rate-limit.guard';
 
 @Module({
   imports: [PrismaModule],
   controllers: [KitController],
-  providers: [KitService],
+  providers: [KitService, KitAiService, KitAiRateLimitGuard],
   exports: [KitService],
 })
 export class KitModule {}
