@@ -3,7 +3,7 @@ tags: [team, roadmap]
 ---
 # ROADMAP — Lộ trình xây dựng DAYORA từ đầu đến cuối
 
-Nhóm tự xây DAYORA trong repo này theo 8 phase ([PHASES](../phases/PHASES.md)): P0 nền móng → P1 catalog, tài khoản → P2 giỏ, checkout → P3 VNPay, đơn hàng → P4 Kit Builder → P5 quản trị, bảo mật → P6 kiểm thử tổng, Innovation → P7 đóng gói, bảo vệ.
+Nhóm tự xây DAYORA trong repo này theo 8 phase ([PHASES](../phases/PHASES.md)): P0 nền móng → P1 catalog, tài khoản → P2 giỏ, checkout → P3 SePay, đơn hàng → P4 Kit Builder → P5 quản trị, bảo mật → P6 kiểm thử tổng, Innovation → P7 đóng gói, bảo vệ.
 
 Đọc kèm:
 - [ASSIGNMENTS](ASSIGNMENTS.md): bài tập trên lớp theo buổi. **Bài tập trong phase làm trước, task đồ án làm sau.**
@@ -171,17 +171,17 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 | PRJ-P2-QA-1 | QA Ngọc | Ca kiểm thử P2 (gồm tranh tồn) | — | — |
 | PRJ-P2-PM-1 | PM Liêm | Chương checkout/voucher | — | — |
 
-### P3 Thanh toán VNPay, đơn hàng, đánh giá (18/11–24/11)
+### P3 Thanh toán SePay, đơn hàng, đánh giá (18/11–24/11)
 
 Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
 |---|---|---|---|---|
-| PRJ-P3-DO-1 | DO Kiệt | Cấu hình VNPay Sandbox (env, IPN URL) | — | PRJ-P3-BD1-2 |
+| PRJ-P3-DO-1 | DO Kiệt | Cấu hình SePay Test mode (biến môi trường, URL webhook công khai) | — | PRJ-P3-BD1-2 |
 | PRJ-P3-BD2-1 | BD2 Châu | Admin đơn hàng theo sơ đồ D08 | `admin-orders.service.spec.ts` | PRJ-P2-BD1-2 |
-| PRJ-P3-BD1-1 | BD1 Hoàn | Ký và kiểm chữ ký VNPay | `vnpay.spec.ts` | — |
-| PRJ-P3-BD1-2 | BD1 Hoàn | Thanh toán: tạo URL, Return, IPN | `payments.spec.ts` | PRJ-P3-BD1-1, PRJ-P2-BD1-2 |
+| PRJ-P3-BD1-1 | BD1 Hoàn | Xác thực khóa webhook SePay | `sepay.spec.ts` (đích theo task BD1) | — |
+| PRJ-P3-BD1-2 | BD1 Hoàn | Thanh toán: tạo QR, nhận webhook, đọc trạng thái đơn | `payments.spec.ts` | PRJ-P3-BD1-1, PRJ-P2-BD1-2 |
 | PRJ-P3-BD1-3 | BD1 Hoàn | Đánh giá sau mua | `reviews.service.spec.ts`, `reviews.http.spec.ts` | PRJ-P3-BD2-1 |
 | PRJ-P3-FD1-1 | FD1 Thành | Chi tiết đơn + kết quả thanh toán | — | PRJ-P3-BD1-2 |
 | PRJ-P3-FD1-2 | FD1 Thành | Đánh giá trên trang sản phẩm | — | PRJ-P3-BD1-3 |

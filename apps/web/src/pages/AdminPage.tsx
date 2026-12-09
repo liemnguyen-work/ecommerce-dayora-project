@@ -561,6 +561,448 @@ function Promotions() {
   );
 }
 
+type AdminOrder = {
+  id: string;
+  code: string;
+  createdAt: string;
+  recipientName: string;
+  recipientPhone: string;
+  address: string;
+  user: { email: string };
+  total: number;
+  status: string;
+  paymentStatus: string;
+  shippingStatus: string;
+};
+
+const orderFilters: [string, string][] = [
+  ['', 'Tất cả'],
+  ['status=PENDING_PAYMENT', 'Chờ thanh toán'],
+  ['status=CONFIRMED', 'Đã xác nhận'],
+  ['shippingStatus=PREPARING', 'Đang chuẩn bị'],
+  ['shippingStatus=SHIPPING', 'Đang giao'],
+  ['status=COMPLETED', 'Hoàn tất'],
+  ['status=CANCELLED', 'Đã hủy'],
+];
+
+const orderStatusLabel: Record<string, string> = {
+  PENDING_PAYMENT: 'Chờ thanh toán', CONFIRMED: 'Đã xác nhận',
+  COMPLETED: 'Hoàn tất', CANCELLED: 'Đã hủy',
+};
+const paymentLabel: Record<string, string> = {
+  UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán',
+  FAILED: 'Thanh toán thất bại', EXPIRED: 'Hết hạn thanh toán',
+};
+const shippingLabel: Record<string, string> = {
+  NOT_SHIPPED: 'Chưa giao', PREPARING: 'Đang chuẩn bị', SHIPPING: 'Đang giao',
+  DELIVERED: 'Đã giao', RETURNED: 'Đã hoàn hàng',
+};
+
+type OrderDetail = Omit<AdminOrder, 'user'> & {
+  user?: { email: string; fullName?: string };
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  voucherCode: string | null;
+  items: {
+    id: string; productName: string; skuCode: string; color: string;
+    quantity: number; unitPrice: number; lineTotal: number;
+  }[];
+  statusLogs: {
+    id: string; field: string; fromValue: string; toValue: string;
+    note: string | null; createdAt: string;
+  }[];
+};
+
+const historyFields: Record<string, { label: string; values: Record<string, string> }> = {
+  status: { label: 'Đơn hàng', values: orderStatusLabel },
+  paymentStatus: { label: 'Thanh toán', values: paymentLabel },
+  shippingStatus: { label: 'Giao hàng', values: shippingLabel },
+};
+
+type OrderAction = ['status' | 'shippingStatus', string, string];
+
+function nextSteps(order: Pick<AdminOrder, 'status' | 'paymentStatus' | 'shippingStatus'>): OrderAction[] {
+  const steps: OrderAction[] = [];
+  if (order.status === 'PENDING_PAYMENT' && order.paymentStatus === 'PAID') {
+    steps.push(['status', 'CONFIRMED', 'Xác nhận đơn']);
+  }
+  if (order.status === 'CONFIRMED') {
+    if (order.shippingStatus === 'NOT_SHIPPED') steps.push(['shippingStatus', 'PREPARING', 'Bắt đầu chuẩn bị']);
+    if (order.shippingStatus === 'PREPARING') steps.push(['shippingStatus', 'SHIPPING', 'Giao cho vận chuyển']);
+    if (order.shippingStatus === 'SHIPPING') {
+      steps.push(['shippingStatus', 'DELIVERED', 'Đã giao'], ['shippingStatus', 'RETURNED', 'Hoàn hàng']);
+    }
+  }
+  const canCancel = (order.status === 'PENDING_PAYMENT' && ['UNPAID', 'PAID'].includes(order.paymentStatus))
+    || (order.status === 'CONFIRMED' && order.paymentStatus === 'PAID'
+      && ['NOT_SHIPPED', 'PREPARING'].includes(order.shippingStatus));
+  if (canCancel) steps.push(['status', 'CANCELLED', 'Hủy đơn']);
+  return steps;
+}
+
+function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Promise<void> }) {
+  // Mount riêng theo ID: phản hồi của đơn đã đóng không thể ghi đè đơn mới.
+  const { data: detail, error, loading, reload } = useLoad<OrderDetail>(`/admin/orders/${encodeURIComponent(id)}`);
+  const [sending, setSending] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const locked = useRef(false);
+
+  async function move(field: OrderAction[0], to: string) {
+    if (locked.current || !detail) return;
+    if (to === 'CANCELLED' && !window.confirm(detail.paymentStatus === 'PAID'
+      ? 'Hủy đơn này? Đơn đã thanh toán, cần xử lý hoàn tiền thủ công.' : 'Hủy đơn này?')) return;
+    locked.current = true;
+    setSending(true);
+    setActionError('');
+    try {
+      await api(`/admin/orders/${encodeURIComponent(id)}/status`, {
+        method: 'PATCH', body: JSON.stringify({ field, to }),
+      });
+    } catch (error: unknown) {
+      setActionError(errText(error));
+      // Lấy trạng thái mới nếu đơn đã bị người khác cập nhật (409/422).
+      await reload();
+      locked.current = false;
+      setSending(false);
+      return;
+    }
+    await reload();
+    await onChanged();
+    locked.current = false;
+    setSending(false);
+  }
+
+  if (loading) return <p role="status">Đang tải chi tiết…</p>;
+  if (error) return <div><p role="alert" className="mb-3 text-red-700">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại chi tiết</button></div>;
+  if (!detail) return null;
+
+  return (
+    <div className="admin-detail grid w-[min(100%,calc(100vw-5rem))] gap-6 break-words lg:w-full lg:grid-cols-3" aria-label={`Chi tiết đơn ${detail.code}`}>
+      <section className="min-w-0 space-y-2">
+        <h2 className="text-lg font-bold">Giao đến</h2>
+        <p className="font-semibold">{detail.recipientName}</p>
+        <a className="inline-flex min-h-11 items-center underline" href={`tel:${detail.recipientPhone}`}>{detail.recipientPhone}</a>
+        <p className="whitespace-pre-wrap">{detail.address}</p>
+        <h3 className="pt-3 font-bold">Thao tác</h3>
+        {actionError && <p role="alert" className="text-red-700">{actionError}</p>}
+        <div className="admin-actions flex flex-wrap gap-2" aria-busy={sending}>
+          {nextSteps(detail).map(([field, to, label]) => (
+            <button key={`${field}-${to}`} type="button" className="admin-button" disabled={sending}
+              onClick={() => { void move(field, to); }}>{label}</button>
+          ))}
+        </div>
+        {sending && <p role="status">Đang cập nhật…</p>}
+        {nextSteps(detail).length === 0 && <p>Không có thao tác chuyển trạng thái phù hợp.</p>}
+      </section>
+      <section className="min-w-0 space-y-3">
+        <h2 className="text-lg font-bold">Món hàng</h2>
+        {detail.items.length === 0 ? <p>Không có món hàng.</p> : (
+          <ul className="space-y-3">{detail.items.map(item => (
+            <li key={item.id} className="border-b border-leaf pb-3">
+              <p className="font-semibold">{item.productName}</p>
+              <p>Mã SKU: {item.skuCode}</p>
+              <p>Màu: {item.color || 'Không có thông tin màu'}</p>
+              <p>{item.quantity} × {formatPrice(item.unitPrice)}</p>
+              <p>Thành tiền: {formatPrice(item.lineTotal)}</p>
+            </li>
+          ))}</ul>
+        )}
+        <dl className="space-y-2">
+          <div className="flex flex-wrap justify-between gap-2"><dt>Tạm tính</dt><dd>{formatPrice(detail.subtotal)}</dd></div>
+          {detail.discount > 0 && <div className="flex flex-wrap justify-between gap-2"><dt>Giảm giá{detail.voucherCode ? ` (${detail.voucherCode})` : ''}</dt><dd>−{formatPrice(detail.discount)}</dd></div>}
+          <div className="flex flex-wrap justify-between gap-2"><dt>Phí giao hàng</dt><dd>{formatPrice(detail.shippingFee)}</dd></div>
+          <div className="flex flex-wrap justify-between gap-2 font-bold"><dt>Tổng thanh toán</dt><dd>{formatPrice(detail.total)}</dd></div>
+        </dl>
+      </section>
+      <section className="min-w-0 space-y-3">
+        <h2 className="text-lg font-bold">Lịch sử trạng thái</h2>
+        {detail.statusLogs.length === 0 ? <p>Chưa có lịch sử thay đổi trạng thái.</p> : (
+          <ol className="space-y-4">{detail.statusLogs.map(log => {
+            const field = historyFields[log.field];
+            return (
+              <li key={log.id} className="border-b border-leaf pb-3">
+                <p className="font-semibold">{field?.label ?? 'Trạng thái'}: {field?.values[log.fromValue] ?? 'Chưa xác định'} → {field?.values[log.toValue] ?? 'Chưa xác định'}</p>
+                <time className="block text-sm" dateTime={log.createdAt}>{new Date(log.createdAt).toLocaleString('vi-VN')}</time>
+                {log.note && <p className="mt-1 whitespace-pre-wrap">{log.note === 'migrated:legacy' ? 'Lịch sử được chuyển đổi từ dữ liệu cũ.' : log.note}</p>}
+              </li>
+            );
+          })}</ol>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Orders() {
+  const [filter, setFilter] = useState('');
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const [openedId, setOpenedId] = useState<string | null>(null);
+  const [message, setMessage] = useState('');
+  const query = new URLSearchParams(filter);
+  if (q.trim()) query.set('q', q.trim());
+  if (page > 1) query.set('page', String(page));
+  const { data, loading, error, reload } = useLoad<{
+    items: AdminOrder[]; total: number; page: number; pageSize: number; totalPages: number;
+  }>(`/admin/orders?${query}`);
+
+  return (
+    <div className="mt-6 space-y-4" aria-busy={loading}>
+      <div className="chips admin-chips flex flex-wrap gap-2" aria-label="Lọc đơn hàng">
+        {orderFilters.map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={filter === value}
+            className="admin-button"
+            style={filter === value ? { background: 'var(--color-ink)', color: 'var(--color-paper)' } : undefined}
+            onClick={() => { setFilter(value); setPage(1); setOpenedId(null); }}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <label className="block">
+        <span className="mb-2 block font-semibold">Tìm theo mã đơn, tên người nhận hoặc email</span>
+        <input type="search" value={q} className="admin-input" style={{ width: '100%' }} maxLength={200}
+          onChange={event => { setQ(event.target.value); setPage(1); setOpenedId(null); }} />
+      </label>
+      {loading && <p role="status">Đang tải đơn hàng…</p>}
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {message && <p role="status">{message}</p>}
+      {!loading && !error && data && (
+        <>
+          <p role="status">Tổng số: {data.total} đơn hàng. Trang {data.page}{data.totalPages > 0 ? ` / ${data.totalPages}` : ''}.</p>
+          {data.items.length === 0 ? <p>Không có đơn hàng phù hợp.</p> : (
+            <div className="admin-table-wrap">
+              <table className="admin-table admin-cards min-w-[900px]">
+                <caption className="sr-only">Danh sách đơn hàng</caption>
+                <thead><tr>{['Mã đơn', 'Khách hàng', 'Tổng tiền', 'Trạng thái đơn', 'Thanh toán', 'Giao hàng', 'Thao tác'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+                <tbody>{data.items.map(order => (
+                  <Fragment key={order.id}>
+                    <tr>
+                      <th scope="row" data-label="Mã đơn"><span className="block" title={order.code}>#{order.code.slice(0, 8)}</span><time className="block text-sm font-normal" dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString('vi-VN')}</time></th>
+                      <td data-label="Khách hàng"><span className="block">{order.recipientName}</span><span className="block break-all">{order.user.email}</span></td>
+                      <td data-label="Tổng tiền">{formatPrice(order.total)}</td>
+                      <td data-label="Trạng thái đơn">{orderStatusLabel[order.status] ?? 'Chưa xác định'}</td>
+                      <td data-label="Thanh toán">{paymentLabel[order.paymentStatus] ?? 'Chưa xác định'}</td>
+                      <td data-label="Giao hàng">{shippingLabel[order.shippingStatus] ?? 'Chưa xác định'}</td>
+                      <td data-label="Thao tác"><button type="button" className="admin-button" aria-expanded={openedId === order.id} aria-controls={`order-${order.id}`} aria-label={`${openedId === order.id ? 'Đóng' : 'Xử lý'} đơn ${order.code}`} onClick={() => setOpenedId(openedId === order.id ? null : order.id)}>{openedId === order.id ? 'Đóng' : 'Xử lý'}</button></td>
+                    </tr>
+                    {openedId === order.id && <tr id={`order-${order.id}`} className="admin-detail-row"><td colSpan={7}><OrderDetailPanel key={order.id} id={order.id} onChanged={async () => { setMessage('Đã cập nhật trạng thái đơn hàng.'); await reload(); }} /></td></tr>}
+                  </Fragment>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          <nav className="flex flex-wrap items-center gap-3" aria-label="Phân trang đơn hàng">
+            <button type="button" className="admin-button" disabled={data.page <= 1} onClick={() => { setPage(data.page - 1); setOpenedId(null); }}>Trang trước</button>
+            <button type="button" className="admin-button" disabled={data.page >= data.totalPages} onClick={() => { setPage(data.page + 1); setOpenedId(null); }}>Trang sau</button>
+          </nav>
+        </>
+      )}
+      <button type="button" className="admin-button" disabled={loading} onClick={() => { void reload(); }}>{loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}</button>
+    </div>
+  );
+}
+
+type Rule = {
+  scenario: string;
+  useType: string;
+  essential: boolean;
+  mode: 'shared' | 'per_person';
+  perPerson: number;
+  unit: string;
+};
+
+type RuleSetHeader = {
+  id: string;
+  version: number;
+  status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  note: string | null;
+  ruleCount: number;
+  publishedAt: string | null;
+};
+
+const ruleSetStatus = { DRAFT: 'Nháp', PUBLISHED: 'Đang dùng', ARCHIVED: 'Lưu trữ' };
+const ruleScenarios: Record<string, string> = { PICNIC: 'Dã ngoại', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
+
+function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Promise<void> }) {
+  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[] }>(
+    `/admin/rulesets/${encodeURIComponent(id)}`,
+  );
+  const [editedRules, setEditedRules] = useState<Rule[] | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [message, setMessage] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const saveLock = useRef(false);
+  const rules = editedRules ?? current?.rules ?? [];
+
+  function edit(index: number, patch: Partial<Rule>) {
+    if (current?.status !== 'DRAFT' || saveLock.current) return;
+    setEditedRules(previous => (previous ?? current.rules).map((rule, i) => i === index ? { ...rule, ...patch } : rule));
+    setDirty(true);
+    setMessage('');
+    setSaveError('');
+  }
+
+  async function save() {
+    if (current?.status !== 'DRAFT' || saveLock.current) return;
+    saveLock.current = true;
+    setSaving(true);
+    setMessage('');
+    setSaveError('');
+    try {
+      await api(`/admin/rulesets/${encodeURIComponent(id)}`, {
+        method: 'PATCH', body: JSON.stringify({ rules }),
+      });
+      setMessage('Đã lưu bản nháp.');
+      setDirty(false);
+    } catch (error: unknown) {
+      const body = (error as { body?: { errors?: { path: string; message: string }[] } } | null)?.body;
+      setSaveError([errText(error), ...(Array.isArray(body?.errors) ? body.errors.map(item => `${item.path}: ${item.message}`) : [])].join('\n'));
+    } finally {
+      saveLock.current = false;
+      setSaving(false);
+    }
+  }
+
+  async function publish() {
+    if (current?.status !== 'DRAFT' || saveLock.current || dirty) return;
+    if (!window.confirm(`Phát hành phiên bản ${current.version}? Lượt tạo bộ tiếp theo sẽ dùng bản này.`)) return;
+    saveLock.current = true;
+    setPublishing(true);
+    setMessage('');
+    setSaveError('');
+    try {
+      await api(`/admin/rulesets/${encodeURIComponent(id)}/publish`, { method: 'POST' });
+    } catch (error: unknown) {
+      const body = (error as { body?: { errors?: { path: string; message: string }[] } } | null)?.body;
+      setSaveError([errText(error), ...(Array.isArray(body?.errors) ? body.errors.map(item => `${item.path}: ${item.message}`) : [])].join('\n'));
+      saveLock.current = false;
+      setPublishing(false);
+      return;
+    }
+    // Tải lại cả chi tiết và chip để nhận trạng thái do backend quyết định.
+    await reload();
+    await onPublished();
+    saveLock.current = false;
+    setPublishing(false);
+  }
+
+  if (loading) return <p role="status">Đang tải chi tiết phiên bản…</p>;
+  if (error) return <div><p role="alert" className="text-red-700">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại chi tiết</button></div>;
+  if (!current) return null;
+
+  return (
+    <section className="space-y-3" aria-label={`Chi tiết quy tắc phiên bản ${current.version}`}>
+      <h2 className="text-lg font-bold">Phiên bản v{current.version} · {ruleSetStatus[current.status]}{current.status !== 'DRAFT' && ' (chỉ xem)'}</h2>
+      {current.note && <p className="whitespace-pre-wrap">{current.note}</p>}
+      <p>{current.ruleCount} quy tắc{current.publishedAt && ` · Phát hành: ${new Date(current.publishedAt).toLocaleString('vi-VN')}`}</p>
+      {message && <p role="status">{message}</p>}
+      {saveError && <p role="alert" className="whitespace-pre-wrap text-red-700">{saveError}</p>}
+      {rules.length === 0 ? <p>Phiên bản này chưa có quy tắc.</p> : (
+        <div className="admin-table-wrap">
+          <table className="admin-table admin-cards">
+            <caption className="sr-only">Định mức của phiên bản v{current.version}</caption>
+            <thead><tr>{['Chuyến đi', 'Hạng mục', 'Cách tính', 'Định mức / người', 'Thiết yếu'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+            <tbody>{rules.map((rule, index) => (
+              <tr key={`${rule.scenario}-${rule.useType}-${index}`}>
+                <td data-label="Chuyến đi">{ruleScenarios[rule.scenario] ?? rule.scenario}</td>
+                <th scope="row" data-label="Hạng mục">{rule.useType}{rule.unit && ` (${rule.unit})`}</th>
+                <td data-label="Cách tính">{rule.mode === 'shared' ? 'Dùng chung' : 'Cá nhân'}</td>
+                <td data-label="Định mức / người"><input type="number" className="admin-input" min={0} step={1}
+                  aria-label={`Định mức dòng ${index + 1}: ${rule.useType}`}
+                  value={rule.perPerson} disabled={current.status !== 'DRAFT' || saving || publishing}
+                  onChange={event => edit(index, { perPerson: Number(event.target.value) })} /></td>
+                <td data-label="Thiết yếu"><label className="inline-flex min-h-11 items-center gap-2">
+                  <input type="checkbox" checked={rule.essential} disabled={current.status !== 'DRAFT' || saving || publishing}
+                    aria-label={`Thiết yếu dòng ${index + 1}: ${rule.useType}`}
+                    onChange={event => edit(index, { essential: event.target.checked })} />
+                  {rule.essential ? 'Thiết yếu' : 'Tùy chọn'}
+                </label></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+      {current.status === 'DRAFT' && <>
+        {dirty && <p id={`save-before-publish-${id}`}>Bạn có thay đổi chưa lưu. Hãy lưu nháp trước khi phát hành.</p>}
+        <div className="admin-actions flex flex-wrap gap-3">
+          <button type="button" className="admin-button" disabled={saving || publishing}
+            onClick={() => { void save(); }}>{saving ? 'Đang lưu…' : 'Lưu nháp'}</button>
+          <button type="button" className="catalog-button cta-glow" disabled={saving || publishing || dirty}
+            aria-describedby={dirty ? `save-before-publish-${id}` : undefined}
+            onClick={() => { void publish(); }}>{publishing ? 'Đang phát hành…' : 'Phát hành'}</button>
+        </div>
+      </>}
+    </section>
+  );
+}
+
+function RuleSets() {
+  const { data, error, loading, reload } = useLoad<RuleSetHeader[]>('/admin/rulesets');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState('');
+  const [publishMessage, setPublishMessage] = useState('');
+  const createLock = useRef(false);
+
+  async function newDraft() {
+    if (createLock.current) return;
+    createLock.current = true;
+    setCreating(true);
+    setCreateError('');
+    try {
+      const draft = await api<{ id: string }>('/admin/rulesets', {
+        method: 'POST', body: JSON.stringify({ note: 'Bản nháp mới' }),
+      });
+      setSelectedId(draft.id);
+      await reload();
+    } catch (error: unknown) {
+      setCreateError(errText(error));
+    } finally {
+      createLock.current = false;
+      setCreating(false);
+    }
+  }
+
+  return (
+    <div className="mt-6 space-y-4" aria-busy={loading}>
+      <div className="admin-actions">
+        <button type="button" className="admin-button" disabled={creating || loading || !data?.some(ruleSet => ruleSet.status === 'PUBLISHED')}
+          onClick={() => { void newDraft(); }}>{creating ? 'Đang tạo bản nháp…' : 'Tạo bản nháp từ bản đang dùng'}</button>
+      </div>
+      {createError && <p role="alert" className="text-red-700">{createError}</p>}
+      {publishMessage && <p role="status">{publishMessage}</p>}
+      {loading && <p role="status">Đang tải phiên bản quy tắc…</p>}
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {!loading && !error && data && (data.length === 0 ? <p>Chưa có phiên bản quy tắc.</p> : (
+        <>
+          <div className="chips admin-chips flex flex-wrap gap-2" aria-label="Chọn phiên bản quy tắc">
+            {data.map(ruleSet => (
+              <button key={ruleSet.id} type="button" className="admin-button"
+                aria-pressed={selectedId === ruleSet.id}
+                style={selectedId === ruleSet.id ? { background: 'var(--color-ink)', color: 'var(--color-paper)' } : undefined}
+                onClick={() => { setSelectedId(ruleSet.id); setPublishMessage(''); }}>
+                v{ruleSet.version} · {ruleSetStatus[ruleSet.status]}
+              </button>
+            ))}
+          </div>
+          {selectedId && data.some(ruleSet => ruleSet.id === selectedId)
+            ? <RuleSetDetail key={selectedId} id={selectedId} onPublished={async () => {
+              setPublishMessage('Đã phát hành.');
+              await reload();
+            }} />
+            : <p>Chọn một phiên bản để xem chi tiết quy tắc.</p>}
+        </>
+      ))}
+      <button type="button" className="admin-button" disabled={loading} onClick={() => { void reload(); }}>
+        {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại danh sách'}
+      </button>
+    </div>
+  );
+}
+
 export default function AdminPage() {
   const { user, loading } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -606,7 +1048,9 @@ export default function AdminPage() {
         </nav>
         <section className="admin-main" aria-labelledby="admin-section-title">
           <h1 id="admin-section-title" className="text-3xl font-extrabold">{title}</h1>
-          {section === 'san-pham'
+          {section === 'don-hang'
+            ? <Orders />
+            : section === 'san-pham'
             ? <Products />
             : section === 'tai-khoan'
               ? <Users />
@@ -614,7 +1058,9 @@ export default function AdminPage() {
                 ? <Vouchers />
                 : section === 'khuyen-mai'
                   ? <Promotions />
-                  : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
+                  : section === 'quy-tac'
+                    ? <RuleSets />
+                    : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
         </section>
       </div>
     </main>

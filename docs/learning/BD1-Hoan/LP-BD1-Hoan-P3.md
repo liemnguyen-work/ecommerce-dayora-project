@@ -1,6 +1,22 @@
+# Lộ trình thanh toán hiện hành: SePay
+
+Theo K12 và D12, luồng thanh toán hiện hành: chủ đơn yêu cầu QR SePay; khách chuyển khoản; webhook được xác thực; backend đối chiếu và cập nhật đơn trong transaction.
+- Chủ đơn gọi POST /payments/sepay/:orderId khi đơn còn hạn giữ hàng và chưa thanh toán. API trả thông tin QR, số tiền và nội dung chuyển khoản.
+- SePay gửi POST /payments/sepay/webhook. API xác thực Apikey, kiểm tra tài khoản nhận, chiều tiền, mã đơn và số tiền; không ghi khóa vào log.
+- Khóa đơn và SKU, xử lý idempotent để giao dịch gửi lặp không trừ tồn hai lần. Giao dịch không tìm thấy đơn được lưu trong PaymentWebhookEvent; sai số tiền cần đối soát.
+- Đơn hủy tay không tự xác nhận lại; đơn hết hạn chỉ được xác nhận lại khi còn hàng và lượt voucher, nếu không ghi nhận tiền và log hoàn tiền thủ công.
+- Kiểm thử webhook mô phỏng với PostgreSQL QA; kiểm tra SePay Test mode riêng khi có cấu hình và webhook URL phù hợp.
+
+**Lịch sử:** Lộ trình VNPay, IPN, Return và HMAC bên dưới là bài học cũ; các route và hàm đó không còn là giao diện thanh toán hiện tại.
+
+---
+
 ---
 tags: [learning, member/BD1, phase/P3]
 ---
+
+> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+
 # P3 · BD1 Hoàn
 
 > P3 Thanh toán VNPay, đơn hàng, đánh giá (18/11–24/11) · Tổng quan của bạn: [LP-BD1-Hoan](LP-BD1-Hoan.md) · Hướng dẫn phase: [P3-BD1-Hoan](../../../phases/P3-payment-orders/BD1-Hoan/P3-BD1-Hoan.md) · Log của bạn: `docs/ai-logs/hoan.md`

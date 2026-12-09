@@ -5884,3 +5884,1442 @@ Codex đối chiếu câu trả lời với các ca test; chờ reviewer đánh 
 ### Kiểm tra và minh chứng
 
 Hai câu trả lời bổ sung nêu Return không tự cập nhật PAID và tồn khả dụng bằng stock trừ reserved. Không chạy lại test vì thay đổi là tài liệu.
+---
+
+## Phase 3 / hoan-20261121-reviews-test-a61-01
+
+* Thời gian ghi: 2026-11-21T09:15:05+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.1
+
+### Công cụ
+
+Codex, Git, Vitest và Supertest.
+
+### Mục đích
+
+Chuẩn bị test nghiệm thu trước cho chức năng đánh giá sau mua.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp các bước và yêu cầu kiểm tra task phụ thuộc đã merge.
+
+### Kết quả đề xuất
+
+Xác nhận PR #707 đã merge vào main; tạo nhánh prj/p3-bd1-3 và hai file test service, HTTP trước khi viết chức năng.
+
+### Phản biện
+
+Test HTTP tạm dùng GET /api/admin/reviews vì tài liệu chưa xác định đường dẫn admin cụ thể; cần QA xác nhận. Test dùng dữ liệu mock và lỗi hiện tại là thiếu module, chưa thực thi assertion.
+
+### Quyết định của nhóm
+
+Hoàn cung cấp yêu cầu; chưa có xác nhận QA cho bộ test hoặc hợp đồng route.
+
+### Người kiểm tra
+
+Codex chạy test; chờ Hoàn và QA xem xét.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- reviews.service reviews.http`: 6 ca FAIL do service, DTO và controller chưa tồn tại. Chưa viết chức năng.
+---
+
+## Phase 3 / hoan-20261121-reviews-test-a61-02
+
+* Thời gian ghi: 2026-11-21T09:30:58+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Quyết định
+* Liên quan: PRJ-P3-BD1-3.1, hoan-20261121-reviews-test-a61-01
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi nhận lựa chọn đường dẫn admin cho bộ test đánh giá.
+
+### Prompt
+
+Tóm lược: Hoàn đồng ý dùng GET /api/admin/reviews và yêu cầu commit, push bộ test cùng AI log.
+
+### Kết quả đề xuất
+
+Giữ route trong test HTTP theo lựa chọn của Hoàn; tiếp tục bảo vệ route bằng quyền ADMIN ở bước chức năng.
+
+### Phản biện
+
+Đây là lựa chọn của Hoàn; chưa có xác nhận của QA hoặc frontend về hợp đồng API. Bộ test hiện đỏ do thiếu module, chưa thực thi assertion.
+
+### Quyết định của nhóm
+
+Hoàn đồng ý chọn GET /api/admin/reviews; chưa xác nhận quyết định của các thành viên khác.
+
+### Người kiểm tra
+
+Codex ghi nhận lựa chọn và kết quả test trước đó; chờ QA duyệt test.
+
+### Kiểm tra và minh chứng
+
+Kết quả đã chạy: 6 ca FAIL do thiếu các file chức năng, theo mục a61-01. Không sửa test sau khi Hoàn chọn route.
+---
+
+## Phase 3 / hoan-20261121-reviews-eligibility-a61-03
+
+* Thời gian ghi: 2026-11-21T09:34:37+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.2, hoan-20261121-reviews-test-a61-02
+
+### Công cụ
+
+Codex, Prisma, Vitest và ESLint.
+
+### Mục đích
+
+Kiểm tra điều kiện đơn hàng trước khi lưu đánh giá.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp bước từ chối đơn không đủ điều kiện đánh giá.
+
+### Kết quả đề xuất
+
+Thêm service tìm đơn đúng chủ, đã thanh toán, đã giao và chứa sản phẩm; không tìm thấy trả 403, đủ điều kiện thì tạo đánh giá.
+
+### Phản biện
+
+Test dùng Prisma mock, kiểm tra điều kiện truy vấn và trường hợp không tìm thấy; chưa xác minh từng tình huống với database thật. Chưa xử lý lỗi đánh giá trùng ở bước này.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện bước 3.2; chưa ghi nhận QA duyệt bộ test này.
+
+### Người kiểm tra
+
+Codex chạy test và lint API; chờ Hoàn, QA và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Ca nghiệm thu được lọc: 1 pass, 4 bỏ qua; lint API pass. Chưa chạy toàn bộ test vì chức năng các bước sau chưa có.
+---
+
+## Phase 3 / hoan-20261121-reviews-duplicate-a61-04
+
+* Thời gian ghi: 2026-11-21T09:38:24+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.3, hoan-20261121-reviews-eligibility-a61-03
+
+### Công cụ
+
+Codex, Prisma, Vitest và ESLint.
+
+### Mục đích
+
+Báo đánh giá trùng và liệt kê sản phẩm chưa đánh giá trong đơn đủ điều kiện.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp yêu cầu bước 3.3, gồm lỗi trùng và danh sách reviewable.
+
+### Kết quả đề xuất
+
+Bắt lỗi P2002 trả 409; truy vấn đơn đã thanh toán, đã giao và loại cặp đơn–sản phẩm đã đánh giá hoặc lặp SKU. Giữ schema hiện tại.
+
+### Phản biện
+
+Ràng buộc schema gồm userId, productId và orderId; test dùng mock, chưa xác minh dữ liệu thật hoặc xử lý đồng thời. Hình dạng phản hồi reviewable cần frontend và reviewer xem xét.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện bước 3.3; chưa ghi nhận QA hoặc reviewer duyệt test.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Ba ca liên quan pass, hai ca bỏ qua theo bộ lọc; lint và build API pass. Chưa chạy toàn bộ test vì các bước sau chưa hoàn thành.
+---
+
+## Phase 3 / hoan-20261121-reviews-schema-a61-05
+
+* Thời gian ghi: 2026-11-21T09:40:53+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Phản biện
+* Liên quan: PRJ-P3-BD1-3.3, hoan-20261121-reviews-duplicate-a61-04
+
+### Công cụ
+
+Codex, Git và Prisma.
+
+### Mục đích
+
+Làm rõ ràng buộc đánh giá trùng trong schema hiện tại.
+
+### Prompt
+
+Tóm lược: Hoàn hỏi vì sao giữ schema, sau đó yêu cầu commit và push.
+
+### Kết quả đề xuất
+
+Giữ ràng buộc hiện có gồm userId, productId và orderId; service kiểm tra quyền sở hữu đơn trước khi tạo đánh giá. Không tạo migration cho bước này.
+
+### Phản biện
+
+Task mô tả ràng buộc theo cặp orderId–productId; schema dùng ba trường. Test mock chưa xác minh ràng buộc trên database thật.
+
+### Quyết định của nhóm
+
+Hoàn đồng ý tiếp tục theo schema hiện tại; chưa có xác nhận QA hoặc reviewer.
+
+### Người kiểm tra
+
+Codex đối chiếu schema và service; chờ reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Kết quả test, lint và build đã ghi tại mục a61-04; không chạy lại cho phần giải thích này.
+---
+
+## Phase 3 / hoan-20261121-reviews-list-a61-06
+
+* Thời gian ghi: 2026-11-21T09:46:15+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.4, hoan-20261121-reviews-duplicate-a61-04
+
+### Công cụ
+
+Codex, Prisma, Vitest và ESLint.
+
+### Mục đích
+
+Trả danh sách đánh giá với thống kê và tên được rút gọn.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp yêu cầu bước trả trung bình, số lượng và tên rút gọn.
+
+### Kết quả đề xuất
+
+Thêm service list kiểm tra trang và sản phẩm, phân trang 10 dòng, thống kê trung bình và số lượng; chỉ chọn trường cần thiết và rút gọn tên khách.
+
+### Phản biện
+
+Test hiện dùng Prisma mock; chưa kiểm tra với database thật. Ca nghiệm thu chưa bao phủ riêng mọi trường hợp trang không hợp lệ và sản phẩm không tồn tại.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện bước 3.4; chưa ghi nhận QA hoặc reviewer duyệt test.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Bốn ca service liên quan pass, một ca bỏ qua theo bộ lọc; lint và build API pass.
+---
+
+## Phase 3 / hoan-20261121-reviews-routes-a61-07
+
+* Thời gian ghi: 2026-11-21T09:50:39+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.5, hoan-20261121-reviews-list-a61-06
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest, Supertest và ESLint.
+
+### Mục đích
+
+Kiểm tra dữ liệu đánh giá, bảo vệ route quản trị và đăng ký module.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp bước rating ngoài khoảng trả 400 và khách gọi admin trả 403.
+
+### Kết quả đề xuất
+
+Thêm DTO, controller và module; đăng ký route công khai, tạo đánh giá, danh sách reviewable và GET admin/reviews theo lựa chọn Hoàn. Không thay test nghiệm thu.
+
+### Phản biện
+
+HTTP test giả lập guard đăng nhập và service; chưa kiểm tra luồng đăng nhập thật hoặc database thật. Tài liệu chưa quy định hợp đồng duyệt/xóa nên chưa triển khai các thao tác này; reviewer cần xác nhận phạm vi.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện bước 3.5 và trước đó chọn GET /api/admin/reviews; chưa ghi nhận QA hoặc reviewer duyệt test.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- reviews.service reviews.http`: 6/6 pass; lint và build API pass.
+---
+
+## Phase 3 / hoan-20261121-reviews-delete-a61-08
+
+* Thời gian ghi: 2026-11-21T10:01:11+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Quyết định
+* Liên quan: PRJ-P3-BD1-3.5, hoan-20261121-reviews-routes-a61-07
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Làm rõ hiển thị và xóa đánh giá theo lựa chọn của Hoàn.
+
+### Prompt
+
+Tóm lược: Hoàn chọn đánh giá hiển thị ngay, admin xóa hẳn thay vì ẩn.
+
+### Kết quả đề xuất
+
+Giữ hiển thị ngay; bổ sung DELETE /api/admin/reviews/:id có guard ADMIN, xóa bản ghi và trả 404 nếu không có. Bổ sung test riêng; không sửa test nghiệm thu.
+
+### Phản biện
+
+Xóa hẳn làm mất bản ghi và có thể cho phép khách đánh giá lại; test giả lập đăng nhập và Prisma, chưa kiểm tra database thật. Cần reviewer và frontend xác nhận hợp đồng.
+
+### Quyết định của nhóm
+
+Hoàn chọn hiển thị ngay và xóa hẳn; chưa có xác nhận reviewer hoặc QA.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- reviews`: 7/7 pass; lint và build API pass. Không thay schema.
+---
+
+## Phase 3 / hoan-20261121-reviews-check-a61-09
+
+* Thời gian ghi: 2026-11-21T10:05:56+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.6, hoan-20261121-reviews-delete-a61-08
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị bài tự kiểm tra kiến thức đánh giá sau mua.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp yêu cầu tự đánh giá và yêu cầu ghi tóm tắt phiên vào AI log.
+
+### Kết quả đề xuất
+
+Tạo khung câu hỏi chưa trả lời để Hoàn tự viết theo quy tắc của task.
+
+### Phản biện
+
+Chưa có câu trả lời để đánh giá; không coi bước tự đánh giá đã hoàn thành.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu chuẩn bị bài; chưa có xác nhận reviewer.
+
+### Người kiểm tra
+
+Codex kiểm tra trạng thái file; Hoàn sẽ tự trả lời.
+
+### Kiểm tra và minh chứng
+
+Tạo file `docs/learning/BD1-Hoan/kiem-tra/PRJ-P3-BD1-3.md`; chưa trả lời, commit hoặc push.
+---
+
+## Phase 3 / hoan-20261121-reviews-check-a61-10
+
+* Thời gian ghi: 2026-11-21T10:12:59+07:00
+* Thời gian thực hiện: 21/11/2026.
+* Mã phiên nhật ký: hoan-20261121-reviews-test-a61
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-3.6, hoan-20261121-reviews-check-a61-09
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi câu trả lời tự đánh giá về đánh giá sau mua.
+
+### Prompt
+
+Tóm lược: Hoàn tự trả lời các câu hỏi và hai câu bổ sung, yêu cầu ghi file, cập nhật log, commit và push.
+
+### Kết quả đề xuất
+
+Ghi câu trả lời của Hoàn vào file; bổ sung mô tả ca HTTP, làm rõ test dùng mock và chỉnh cách ghi lựa chọn duyệt, xóa cho đúng phạm vi xác nhận.
+
+### Phản biện
+
+Codex đánh giá câu trả lời đúng về ý chính; test điều kiện truy vấn dùng mock, chưa kiểm tra từng tình huống với database thật.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu ghi câu trả lời; chưa có xác nhận reviewer về bài tự đánh giá.
+
+### Người kiểm tra
+
+Codex đối chiếu câu trả lời với test và nhận xét hai câu bổ sung; chờ reviewer đánh giá.
+
+### Kiểm tra và minh chứng
+
+Không chạy lại test vì thay đổi chỉ gồm tài liệu và AI log.
+---
+
+## Phase 1 / hoan-20261122-me-timeout-b75-01
+
+* Thời gian ghi: 2026-11-22T13:16:59+07:00
+* Thời gian thực hiện: 22/11/2026.
+* Mã phiên nhật ký: hoan-20261122-me-timeout-b75
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: issue #716
+
+### Công cụ
+
+Codex, Git, NestJS, Vitest và ESLint.
+
+### Mục đích
+
+Điều tra timeout không ổn định trong test quyền của me.spec.ts.
+
+### Prompt
+
+Tóm lược: Hoàn yêu cầu điều tra issue timeout, giữ kiểm tra quyền và so sánh test riêng với toàn bộ.
+
+### Kết quả đề xuất
+
+Trên main 7912ae848b38ba1db0d17f289fb80a8a62fc345c, ca test riêng pass 2332 ms; test toàn bộ 142/142 pass với cấu hình worker mặc định. Tách import, biên dịch và khởi tạo Nest vào beforeAll có timeout riêng 20 giây; đóng app sau test và khi init lỗi, giữ nguyên assertion 401/403.
+
+### Phản biện
+
+Chưa tái hiện được timeout nên chưa kết luận nguyên nhân. Test sau thay đổi pass không chứng minh lỗi không thể lặp; promotions không thay đổi và QA cần xem lại phần tách setup.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu xử lý issue; chưa có xác nhận QA hoặc reviewer.
+
+### Người kiểm tra
+
+Codex chạy test và lint; chờ Hoàn, QA và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Node v26.13.1, npm 11.20.0, Vitest 4.1.12; vitest.config.mts không quy định worker. Sau sửa: ca riêng pass (47 ms phần test, tổng bao gồm setup 2,38 giây); npm test 142/142 với worker mặc định; npm test -w api -- --maxWorkers=1 142/142; lint API pass.
+
+---
+
+## Phase 3 / hoan-20261122-order-list-b76-01
+
+* Thời gian ghi: 2026-11-22T17:17:05+07:00
+* Thời gian thực hiện: 22/11/2026.
+* Mã phiên nhật ký: hoan-20261122-order-list-b76
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: Yêu cầu frontend về GET /orders
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest, Supertest và ESLint.
+
+### Mục đích
+
+Cung cấp danh sách đơn của người đang đăng nhập cho frontend.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp yêu cầu của Phúc về GET /orders với sáu trường đơn hàng và đề nghị thực hiện.
+
+### Kết quả đề xuất
+
+Thêm GET /api/orders có guard hiện hữu, lọc theo ID phiên, chọn sáu trường yêu cầu và sắp xếp mới trước; thêm test HTTP riêng cho xác thực, cách ly dữ liệu và danh sách rỗng.
+
+### Phản biện
+
+Trả mảng chưa phân trang theo yêu cầu hiện có; cần xác nhận hợp đồng với frontend. Test dùng xác thực và Prisma giả lập, chưa kiểm tra database thật.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện; chưa ghi nhận xác nhận reviewer hoặc QA.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn, Phúc và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+Test orders-list và orders-validation: 7/7 pass; lint và build API pass. Không thay schema hoặc dữ liệu.
+---
+
+## Phase 3 / hoan-20261201-sepay-qr-c21-01
+
+* Thời gian ghi: 2026-12-01T10:17:59+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Git, Prisma, Vitest và ESLint.
+
+### Mục đích
+
+> Chuẩn bị tạo QR SePay cho đơn đủ điều kiện.
+
+### Prompt
+
+Tóm lược: Hoàn cung cấp task SePay và chọn chờ Liêm quyết định cách lưu đối soát khi không tìm thấy đơn.
+
+### Kết quả đề xuất
+
+Tạo service QR và test mock độc lập: kiểm tra chủ đơn, trạng thái và hạn; khóa đơn, dùng lại payment chưa thanh toán và tạo URL QR theo yêu cầu. Chưa đăng ký route vào ứng dụng.
+
+### Phản biện
+
+Chưa kiểm tra với SePay hoặc PostgreSQL thật; chưa có cấu hình tài khoản và webhook. Schema yêu cầu orderId cho Payment và OrderStatusLog nên chưa thể lưu giao dịch không có đơn theo mô tả mà vẫn giữ schema.
+
+### Quyết định của nhóm
+
+Hoàn chọn chờ Liêm thống nhất cách xử lý giao dịch không tìm thấy đơn; chưa có quyết định của Liêm về nội dung này.
+
+### Người kiểm tra
+
+Codex chạy test QR và lint API; chờ Hoàn, QA và reviewer xem xét.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-qr.spec.ts`: 1/1 pass; lint API pass. Chưa kiểm tra webhook, contract hay luồng thanh toán thực tế.
+---
+
+## Phase 3 / hoan-20261201-sepay-unmatched-c21-02
+
+* Thời gian ghi: 2026-12-01T16:23:42+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-qr-c21-01
+
+### Công cụ
+
+Codex, Prisma và Vitest.
+
+### Mục đích
+
+> Chuẩn bị lưu giao dịch chưa khớp đơn theo quyết định D12.
+
+### Prompt
+
+Tóm lược: Hoàn chuyển quyết định D12 của Liêm về bảng PaymentWebhookEvent và test lưu, lặp, lỗi DB.
+
+### Kết quả đề xuất
+
+Kiểm tra schema và migration đã có trong nhánh; tạo Prisma Client cục bộ, thêm service lưu sự kiện UNMATCHED và test mock cho lưu thành công, trùng và lỗi.
+
+### Phản biện
+
+Service chưa nối vào webhook, chưa kiểm tra xác thực HTTP hoặc database thật; migration chưa áp dụng. Cần Châu review schema và migration.
+
+### Quyết định của nhóm
+
+Liêm chốt D12 tại commit b7878b8 theo nội dung Hoàn cung cấp; chưa có xác nhận review triển khai.
+
+### Người kiểm tra
+
+Codex chạy test mock; chờ Hoàn, Châu và QA kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-unmatched.spec.ts sepay-qr.spec.ts`: 4/4 pass. Không áp migration, không ghi dữ liệu Supabase.
+---
+
+## Phase 3 / hoan-20261201-sepay-qr-http-c21-03
+
+* Thời gian ghi: 2026-12-01T17:02:24+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-qr-c21-01
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Nối route tạo QR SePay và kiểm tra xác thực qua HTTP.
+
+### Prompt
+
+Tóm lược: Hoàn yêu cầu làm các phần có thể thực hiện của mục tạo QR, chờ Kiệt bàn giao Test mode.
+
+### Kết quả đề xuất
+
+Đăng ký controller/service QR, bảo vệ bằng JWT; thêm test HTTP cho 401, 404, 409, 503, phản hồi và tái sử dụng payment.
+
+### Phản biện
+
+Test giả lập Prisma và dịch vụ xác thực; chưa kiểm tra PostgreSQL đồng thời, SePay Test mode hay QR thực tế. Tài liệu SePay hiện minh họa URL vietqr.app; task yêu cầu qr.sepay.vn, cần xác nhận URL khi tích hợp. Tên biến cấu hình cần phối hợp Kiệt.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu triển khai phần có thể làm; chưa có xác nhận QA hoặc reviewer.
+
+### Người kiểm tra
+
+Codex chạy test, lint và build API; chờ Hoàn, QA và reviewer.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-qr`: 3/3 pass; lint và build API pass. Chưa tích hợp webhook và chưa áp migration.
+---
+
+## Phase 3 / hoan-20261201-sepay-webhook-c21-04
+
+* Thời gian ghi: 2026-12-01T17:28:47+07:00
+* Thời gian thực hiện: 01/12/2026.
+* Mã phiên nhật ký: hoan-20261201-sepay-c21
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hoan-20261201-sepay-unmatched-c21-02
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Chuẩn bị webhook SePay và các nhánh xử lý thanh toán, đối soát và voucher.
+
+### Prompt
+
+Tóm lược: Hoàn xác nhận Liêm đồng ý phương án voucher và yêu cầu thực hiện phần có thể trước khi có cấu hình từ Kiệt.
+
+### Kết quả đề xuất
+
+Thêm route và service webhook, xác thực khóa, lưu sự kiện idempotency, xử lý đơn, SKU, thanh toán muộn và voucher; bổ sung test mock và HTTP. Giữ nguyên thay đổi schema/migration đã có trong nhánh.
+
+### Phản biện
+
+Test mock không xác minh khóa dòng, rollback, transaction đồng thời hoặc tích hợp SePay. Kiểm tra contract hiện báo 34 lỗi và 22 ghi chú, gồm nhiều model/route ngoài SePay; cần đối chiếu và phối hợp nhóm. VNPay cũ và tài liệu chưa được gỡ/cập nhật. Chưa áp migration.
+
+### Quyết định của nhóm
+
+Hoàn cho biết Liêm duyệt phương án voucher; chưa có xác nhận QA hoặc reviewer về triển khai.
+
+### Người kiểm tra
+
+Codex chạy test mock, lint và build API; chờ Châu, Ngọc và Liêm đánh giá.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay`: 20/20 pass; lint API và build API pass trước khi bổ sung ba ca test biên. Contract check hiện 34 lỗi. Chưa test PostgreSQL thật hoặc SePay Test mode.
+---
+
+## Phase 3 / hoan-20261202-sepay-overdue-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-overdue-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma, Vitest và Supertest.
+
+### Mục đích
+
+Rà soát webhook và xử lý giao dịch tới khi đơn đã quá hạn nhưng job hết hạn chưa chạy.
+
+### Prompt
+
+Hoàn yêu cầu xử lý phần có thể làm, hướng dẫn những việc cần phối hợp.
+
+### Kết quả đề xuất
+
+Trong transaction khóa đơn, trả giữ tồn và đánh dấu hết hạn trước khi áp dụng quy tắc thanh toán muộn; thêm test hết hạn và lỗi trả tồn.
+
+### Phản biện
+
+Test dùng mock, chưa chứng minh rollback hoặc giao dịch đồng thời trên PostgreSQL; chưa thử SePay Test mode hay áp migration. Cần reviewer xem thứ tự khóa và quy tắc thanh toán muộn.
+
+### Quyết định của nhóm
+
+Áp dụng phương án xử lý voucher thanh toán muộn mà Hoàn cho biết Liêm đã duyệt; chờ reviewer kiểm tra code.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- sepay-webhook`: 16/16 pass bằng mock. Lint và build API pass trước chỉnh sửa cuối cùng về thời điểm kiểm tra; chưa kiểm tra database thật.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-remove-vnpay-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-remove-vnpay-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, NestJS, Vitest và Supertest.
+
+### Mục đích
+
+Thay module thanh toán backend bằng các route SePay và kiểm tra hợp đồng HTTP.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục gỡ phần thanh toán cũ.
+
+### Kết quả đề xuất
+
+Gỡ controller, service và test chữ ký cũ khỏi API; thay test thanh toán bằng kiểm tra route và phản hồi SePay.
+
+### Phản biện
+
+Frontend vẫn gọi route cũ, cần phối hợp Thành khi tích hợp. File mẫu môi trường do Kiệt phụ trách; hợp đồng API chưa được cập nhật. Test dùng mock; chưa chạy PostgreSQL hoặc SePay Test mode.
+
+### Quyết định của nhóm
+
+Task yêu cầu dùng SePay; giữ phần frontend và file cấu hình của người phụ trách khác.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- payments sepay --maxWorkers=1`: 25/25 pass. Lint và build API pass. Contract check còn 37 lỗi, gồm 3 route cũ và sai lệch tồn tại từ trước.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-contract-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-contract-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex và công cụ đối chiếu hợp đồng.
+
+### Mục đích
+
+Đồng bộ hợp đồng route thanh toán và model sự kiện SePay theo code.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước cập nhật hợp đồng API.
+
+### Kết quả đề xuất
+
+Sinh phần contract-data liên quan SePay từ parser hiện có, cập nhật danh sách route và mô tả D12; giữ nguyên các yêu cầu khác.
+
+### Phản biện
+
+Contract toàn dự án vẫn có 34 lỗi, gồm Payment.responseCode, Payment.rawPayload và các model, route ngoài phạm vi. Không tự xóa các yêu cầu này chỉ để công cụ xanh; cần nhóm đối chiếu. Chưa kiểm thử database thật hoặc SePay Test mode.
+
+### Quyết định của nhóm
+
+Theo K12 và D12; cần reviewer kiểm tra hợp đồng cập nhật.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer.
+
+### Kiểm tra và minh chứng
+
+`node tools/contract-check.mjs apps/api --models PaymentWebhookEvent --routes /payments`: 0 lỗi, 0 ghi chú. Kiểm tra toàn bộ: 34 lỗi, 19 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-migration-review-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-migration-review-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma và contract-check.
+
+### Mục đích
+
+Đối chiếu model và migration sự kiện webhook với quyết định D12.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục kiểm tra contract và migration.
+
+### Kết quả đề xuất
+
+Schema hợp lệ; migration tạo bảng độc lập và unique provider/txnNo. Thêm dòng CHANGELOG và giữ Payment.orderId bắt buộc.
+
+### Phản biện
+
+Chưa áp hoặc kiểm tra migration trên PostgreSQL; Châu cần review. Contract Payment còn thiếu responseCode và rawPayload, cần nhóm thống nhất vì task yêu cầu giữ schema Payment. Máy chưa có công cụ PostgreSQL hoặc Docker được tìm thấy trong PATH. D12 có tại commit b7878b8 nhưng chưa là tổ tiên HEAD đang làm.
+
+### Quyết định của nhóm
+
+Liêm chốt D12; chưa có xác nhận review model/migration.
+
+### Người kiểm tra
+
+Codex kiểm tra schema và SQL cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`npm run prisma:validate -w api` pass; kiểm tra contract Payment và PaymentWebhookEvent còn 2 lỗi và 2 ghi chú. Chưa chạy migration.
+
+- Kiểm tra bổ sung: `npm test -w api -- --maxWorkers=1` pass 157/157; các test thanh toán hiện dùng mock.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-migrations-applied-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-migrations-applied-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Prisma Migrate, Supabase và contract-check.
+
+### Mục đích
+
+Đồng bộ Payment theo contract và áp dụng hai migration SePay.
+
+### Prompt
+
+Hoàn yêu cầu thêm hai trường Payment, xác nhận Châu đã review model/migration sự kiện và cho phép áp dụng database.
+
+### Kết quả đề xuất
+
+Thêm responseCode tùy chọn và rawPayload JSON bắt buộc mặc định đối tượng rỗng; tạo migration riêng. Áp dụng migration bảng sự kiện và migration hai trường bằng migrate deploy lên project DAYORA.
+
+### Phản biện
+
+Mặc định rỗng giữ tương thích dữ liệu cũ; chưa có bằng chứng webhook lưu nội dung đầy đủ vào rawPayload. Châu mới được Hoàn xác nhận review migration sự kiện, không suy ra đã review migration Payment. Chưa kiểm thử giao dịch SePay thật.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thêm hai trường và áp dụng migration; báo Châu đã review model/migration sự kiện.
+
+### Người kiểm tra
+
+Codex kiểm tra schema và trạng thái migration; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+Prisma validate pass; migrate status xác nhận 2 migration chờ, diff trước chỉ gồm bảng và hai trường; migrate deploy thành công; status up to date và diff sau không còn khác biệt. Contract Payment và route thanh toán 0 lỗi, 2 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-contract-reviewable-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-contract-reviewable-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY, hợp đồng API
+
+### Công cụ
+
+Codex, NestJS, Vitest và contract-check.
+
+### Mục đích
+
+Rà soát các lỗi contract còn lại và xử lý route đã có nghiệp vụ tương đương.
+
+### Prompt
+
+Hoàn đề nghị sửa toàn bộ lỗi contract.
+
+### Kết quả đề xuất
+
+Thêm route đăng nhập GET /me/reviewable gọi cùng service với route hiện có; kiểm tra chỉ dùng danh tính người đăng nhập.
+
+### Phản biện
+
+Thay đổi thuộc chức năng đánh giá ngoài SePay, cần reviewer xem phạm vi. Các sai lệch còn lại gồm model và API khác, không nên sửa contract hoặc tạo API rỗng chỉ để công cụ xanh. Chưa triển khai phần còn lại.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu xử lý lỗi contract; cần Liêm xác nhận thiết kế những phần chưa khớp và các API chưa có.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ reviewer và QA.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- reviews-contract-alias`: 1/1 pass; contract-check còn 31 lỗi, 19 ghi chú.
+
+---
+
+## Phase 3 / hoan-20261202-sepay-draft-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-draft-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ
+
+Codex, Git, Vitest và contract-check.
+
+### Mục đích
+
+Chuẩn bị PR draft SePay sau khi migration đã áp dụng lên database nhóm.
+
+### Prompt
+
+Hoàn chuyển quyết định của Liêm: kiểm contract thanh toán riêng, loại route đánh giá trùng và đưa code/migration lên draft sớm.
+
+### Kết quả đề xuất
+
+Bổ sung referenceCode và paidAt vào contract Payment, loại route đánh giá đã thêm, giữ công việc contract ngoài thanh toán cho task riêng.
+
+### Phản biện
+
+Chưa kiểm thử SePay Test mode, webhook với PostgreSQL thử nghiệm hay review migration hai trường Payment. Nhánh main của repo nhóm tại thời điểm kiểm tra chưa có bản contract #618; cần phối hợp tích hợp khi bản đó được đưa vào repo.
+
+### Quyết định của nhóm
+
+Theo thông tin Hoàn cung cấp, Liêm đổi tiêu chí kiểm tra theo phạm vi thanh toán và yêu cầu mở draft PR; không đưa route đánh giá trùng vào PR.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Châu và QA.
+
+### Kiểm tra và minh chứng
+
+`node tools/contract-check.mjs apps/api --models Payment,PaymentWebhookEvent --routes /payments`: 0 lỗi, 0 ghi chú. Hai migration đã được áp dụng; Prisma status và diff xác nhận database khớp schema.
+
+
+---
+
+## Phase 3 / hoan-20261202-sepay-qa-01
+
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-sepay-qa-01
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-BD1-SEPAY
+
+### Công cụ và mục đích
+
+Codex, PostgreSQL QA cục bộ, API HTTP, Vitest và contract-check; kiểm tra webhook SePay và rà soát tiêu chí task.
+
+### Prompt và quyết định
+
+Hoàn yêu cầu dùng database thử nghiệm riêng và kiểm tra các phần có thể tự thực hiện. Dùng PostgreSQL cục bộ và dữ liệu giả; không sử dụng đơn thật hay khóa SePay thật.
+
+### Kết quả và phản biện
+
+Webhook hợp lệ, gửi lặp/đồng thời, sai khóa, sai tiền, không có đơn, tiền ra, sai tài khoản, rollback và thanh toán muộn đã được kiểm tra qua API local với PostgreSQL QA. Voucher hết hạn còn lượt và giới hạn bằng 0 được mô phỏng; không coi đây là kiểm thử SePay Test mode. Hướng dẫn SePay được bổ sung; giữ câu trả lời VNPay cũ như lịch sử. Frontend và cấu hình mẫu còn VNPay do phần tích hợp của thành viên khác phụ trách.
+
+### Kiểm tra và minh chứng
+
+Ở commit cdca296, test API mặc định lần đầu 155/157 do hai ca timeout; chạy riêng 7/7 và chạy lại mặc định 157/157. Contract-check phạm vi thanh toán 0 lỗi, 0 ghi chú. PR #747 đã ghi kết quả local; cần cập nhật và review các thay đổi sau commit mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-01
+
+* Thời gian ghi: 2026-12-02T21:08:07+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1
+
+### Công cụ
+
+Codex, Git và Vitest.
+
+### Mục đích
+
+Chuẩn bị test trước cho Kit Engine theo các tiêu chí R01–R05.
+
+### Prompt
+
+Hoàn cung cấp bước viết test và nội dung các bước chức năng tiếp theo.
+
+### Kết quả đề xuất
+
+Tạo nhánh P4 từ main và đề xuất 10 ca về khấu trừ, đóng gói, tồn, giá dòng, ngân sách và điều chỉnh.
+
+### Phản biện
+
+Chưa có engine nên cả 10 ca dừng tại import và chưa chạy assertion. Cách gọi buildKitSnapshot và cấu trúc dữ liệu test là giả định cần kiểm tra; hướng dẫn phase nhắc hơn 33 ca, bộ hiện tại chưa bao phủ số đó và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Chưa có quyết định duyệt bộ test hoặc xác nhận giao diện hàm; chờ Hoàn và QA xem lại.
+
+### Người kiểm tra
+
+Codex chạy test cục bộ; chờ Hoàn và QA.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 10/10 ca FAIL do chưa có kit-engine.ts. Chưa viết code chức năng.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-test-02
+
+* Thời gian ghi: 2026-12-02T21:15:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-test
+* Mã mục: hoan-20261202-kit-test-02
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.1, hoan-20261202-kit-test-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tài liệu yêu cầu của nhóm.
+
+### Mục đích
+
+Mở rộng test trước cho các quy tắc và ranh giới của Kit Engine.
+
+### Prompt
+
+Hoàn đồng ý rà soát hợp đồng dự kiến và bổ sung test trước khi viết chức năng.
+
+### Kết quả đề xuất
+
+Bổ sung các ca tham số cho khấu trừ, đóng gói, tồn, ngân sách và từ chối điều chỉnh; thêm ca giá sale, hàng ngừng bán và tổng tiền. Có 38 ca Vitest nhận diện.
+
+### Phản biện
+
+Giao diện buildKitSnapshot(input, rules, skus) và một số tên trường vẫn là đề xuất, không phải hợp đồng đã xác nhận. Phí giao tạm 30000 theo hướng dẫn bước ngân sách; cần đối chiếu trước khi áp dụng thực tế. Chưa có engine nên assertion chưa được thực thi, chưa chứng minh cả 38 ca hợp lệ và chưa được QA duyệt.
+
+### Quyết định của nhóm
+
+Hoàn đồng ý chuẩn bị và xem lại bộ test; chưa có xác nhận của QA về hợp đồng hoặc test.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và QA xem bộ test.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 FAIL vì chưa có kit-engine.ts. npx eslint src/kit/kit-engine.spec.ts: pass. Chưa viết chức năng và chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-deduction-01
+
+* Thời gian ghi: 2026-12-02T21:20:38+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-deduction
+* Mã mục: hoan-20261202-kit-deduction-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.2, hoan-20261202-kit-test-02
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Khấu trừ đồ cá nhân đúng công dụng và không cho số lượng còn thiếu âm.
+
+### Prompt
+
+Hoàn gửi nội dung bước 1.2 và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Thêm hàm thuần tính required, owned, toBuy theo useType và tình huống, kèm reason. Chưa chọn SKU, chưa tính quy cách hoặc đồ dùng chung.
+
+### Phản biện
+
+Hợp đồng hàm vẫn theo đề xuất của bộ test. Quantity tạm là 0 vì chưa chọn SKU, không thể dùng kết quả làm đề xuất mua hàng hoàn chỉnh; các bước sau cần bổ sung. Test đầu vào và tính tiền chưa hoàn thành.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer xem lại.
+
+### Kiểm tra và minh chứng
+
+Hai ca khấu trừ chính: 2/2 pass; lint file engine pass. Toàn bộ kit-engine: 6 pass, 32 fail vì chức năng còn đang triển khai; chưa sửa test đã commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-packaging-01
+
+* Thời gian ghi: 2026-12-02T21:24:39+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-packaging
+* Mã mục: hoan-20261202-kit-packaging-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.3, hoan-20261202-kit-deduction-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính số gói sau khấu trừ và khấu trừ sức chứa đồ dùng chung.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước làm tròn đóng gói và kiểm tra sức chứa dùng chung.
+
+### Kết quả đề xuất
+
+Tính số gói bằng phép chia làm tròn lên theo quy cách hoặc sức chứa; tính thành tiền với giá sale nếu có. Đồ dùng chung đã có được quy đổi theo sức chứa.
+
+### Phản biện
+
+Việc chọn SKU hiện mới lấy SKU hoạt động đầu tiên có đúng công dụng và sức chứa hợp lệ, chưa xét tồn khả dụng hoặc tổng tiền nhỏ nhất. Chưa thể dùng engine như tính năng hoàn chỉnh; các quy tắc đó thuộc bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+Hai ca đóng gói và khấu trừ sức chứa: 2/2 pass; lint file engine pass. Cả bộ kit-engine: 22 pass, 16 fail; các ca còn đỏ cần các bước chức năng tiếp theo. Chưa sửa test nghiệm thu.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-stock-01
+
+* Thời gian ghi: 2026-12-02T21:27:59+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-stock
+* Mã mục: hoan-20261202-kit-stock-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.4, hoan-20261202-kit-packaging-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và tsx.
+
+### Mục đích
+
+Chọn SKU đủ tồn khả dụng và so sánh theo tổng tiền dòng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước chọn SKU khác khi tồn bị giữ.
+
+### Kết quả đề xuất
+
+Tính tồn bằng stock trừ reserved và số lượng đã dùng trong kit, lọc SKU phù hợp, ưu tiên tổng tiền dòng, số gói rồi mã SKU. Báo thiếu nếu món thiết yếu không có SKU đủ hàng.
+
+### Phản biện
+
+Engine dùng snapshot đầu vào và không giữ hàng thật; việc tranh tồn khi đặt đơn cần xử lý tại checkout. Ngân sách và thay món thuộc các bước sau, chưa hoàn thiện.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+8 ca chọn SKU/tồn pass; kiểm tra độc lập dùng tồn giữa các dòng và phân định khi bằng giá pass; lint engine pass. Bộ kit-engine 27 pass, 11 fail. Script kiểm tra độc lập chỉ ở máy local, chưa commit.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-budget-01
+
+* Thời gian ghi: 2026-12-02T21:30:33+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-budget
+* Mã mục: hoan-20261202-kit-budget-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.5, hoan-20261202-kit-stock-01
+
+### Công cụ
+
+Codex, Vitest, ESLint.
+
+### Mục đích
+
+Tính tổng tạm tính và kiểm tra vượt ngân sách.
+
+### Prompt
+
+Hoàn yêu cầu tiếp tục bước ngân sách bằng tổng không vượt.
+
+### Kết quả đề xuất
+
+Tính subtotal, cộng phí giao 30000 tạm tính, tính overBy không âm và overBudget khi overBy lớn hơn 0. Giữ các món thiết yếu khi vượt ngân sách; đánh dấu phí là tạm tính.
+
+### Phản biện
+
+Phí giao 30000 theo hướng dẫn bước này chỉ là ước tính, cần tính lại theo địa chỉ và quy tắc giao hàng thực tế ở checkout. Chức năng điều chỉnh món còn ở bước sau.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+7 ca ngân sách và tổng tiền pass, lint file engine pass. Bộ kit-engine có 34 pass và 4 fail về điều chỉnh món. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-adjust-01
+
+* Thời gian ghi: 2026-12-02T21:34:32+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-adjust
+* Mã mục: hoan-20261202-kit-adjust-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.6, hoan-20261202-kit-budget-01
+
+### Công cụ
+
+Codex, Vitest, ESLint, TypeScript và Vite.
+
+### Mục đích
+
+Kiểm tra thay SKU, số lượng, sức chứa và tồn khả dụng.
+
+### Prompt
+
+Hoàn yêu cầu thực hiện bước từ chối thay thiếu sức chứa.
+
+### Kết quả đề xuất
+
+Thêm KitAdjustmentError, xử lý input.lines; từ chối SKU sai công dụng, không hoạt động, thiếu sức chứa, số lượng không hợp lệ hoặc vượt tồn. Khi bỏ món thiết yếu, trả kit chưa đầy đủ.
+
+### Phản biện
+
+Bộ test đã có vẫn không bao quát mọi đầu vào; kiểm tra bổ sung hợp lệ và bỏ món bằng script local chưa commit. DTO giới hạn số người và tích hợp API chưa được bước này thực hiện. Phí giao 30000 vẫn là tạm tính. Chưa đối chiếu code mẫu và chưa có review/QA.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận QA/reviewer về bộ test hoặc thiết kế.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-engine: 38/38 pass. Script local xác nhận chọn đủ sức chứa, bỏ món thiết yếu, rule lạ và số lượng không nguyên. npm run lint pass; npm run build thành công nhưng Vite cảnh báo chunk lớn hơn 500 kB. Test nghiệm thu không sửa.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-dto-01
+
+* Thời gian ghi: 2026-12-02T21:37:01+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-dto
+* Mã mục: hoan-20261202-kit-dto-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1, hoan-20261202-kit-adjust-01
+
+### Công cụ
+
+Codex, class-validator, Vitest, ESLint và Nest build.
+
+### Mục đích
+
+Chuẩn bị DTO kiểm tra dữ liệu Kit Builder và xác định phạm vi tích hợp API.
+
+### Prompt
+
+Hoàn hỏi có thể làm luôn kiểm tra DTO và tích hợp API không.
+
+### Kết quả đề xuất
+
+Thêm BuildKitDto, AdjustKitDto và kiểm thử riêng cho số người 1–8, tình huống, ngân sách và dữ liệu lồng nhau. Roadmap phân công Kit service và API /kits cho PRJ-P4-BD2-1 của Châu.
+
+### Phản biện
+
+DTO mới được kiểm tra trực tiếp bằng class-validator, chưa được nối vào controller và chưa kiểm thử HTTP; hình dạng adjust còn cần đối chiếu khi tích hợp với Châu. Không coi DTO có sẵn là API hoạt động.
+
+### Quyết định của nhóm
+
+Chưa có review QA hoặc xác nhận hợp đồng tích hợp của Châu.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ; chờ Hoàn và reviewer.
+
+### Kiểm tra và minh chứng
+
+npm test -w api -- kit-dto kit-engine: 47/47 pass; lint các file kit và build API pass. Chưa commit hoặc push thay đổi mới.
+
+
+---
+
+## Phase 4 / hoan-20261202-kit-knowledge-01
+
+* Thời gian ghi: 2026-12-02T21:38:36+07:00.
+* Thời gian thực hiện: 02/12/2026.
+* Mã phiên nhật ký: hoan-20261202-kit-knowledge
+* Mã mục: hoan-20261202-kit-knowledge-01
+* Phase: P4
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-BD1-1.7, hoan-20261202-kit-dto-01
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị tự đánh giá kiến thức Kit Engine theo yêu cầu task.
+
+### Prompt
+
+Hoàn cung cấp nội dung bước tự kiểm tra và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Tạo khung câu hỏi trong file tự kiểm tra để Hoàn tự trả lời.
+
+### Phản biện
+
+Đây là bước tự đánh giá; câu trả lời và dấu hoàn thành phải do Hoàn cung cấp. Không viết hộ và không coi bước này đã đạt khi chưa trả lời.
+
+### Quyết định của nhóm
+
+Chưa có câu trả lời hoặc xác nhận hoàn thành của Hoàn.
+
+### Người kiểm tra
+
+Chờ Hoàn tự trả lời; sau đó Codex có thể nhận xét và hỏi thêm.
+
+### Kiểm tra và minh chứng
+
+Khung câu hỏi được tạo; chưa commit, push hoặc đóng issue.
+
+---
+
+## Phase 4 / hoan-20261204-kit-interface-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, tích hợp KitService
+
+### Mục đích và quyết định
+
+Châu đề nghị giữ buildKitSnapshot, chia sẻ bộ lọc SKU và hỗ trợ change trong request điều chỉnh. Codex đề xuất export eligible theo công dụng, trạng thái, sức chứa và tồn khả dụng; engine vẫn kiểm tra thêm số lượng cần mua. DTO nhận change và engine áp dụng thay đổi vào dòng tương ứng.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 50/50 pass. Test dùng dữ liệu giả lập. Mapping RuleSet, dữ liệu SKU và Product.scenarios chờ nhóm thống nhất.
+
+---
+
+## Phase 4 / hoan-20261205-kit-scenario-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, phối hợp KitService
+
+### Quyết định và thực hiện
+
+Theo quyết định Liêm, SKU đề xuất và thay thế phải thuộc scenario của sản phẩm. Codex bổ sung scenarios vào KitSku, áp dụng cùng eligible cho build và adjust; thêm kiểm thử sai scenario, khăn vải không thay giấy và làm tròn gói sau khấu trừ. Fixture test nghiệm thu được thêm scenarios để phù hợp interface; các assertion giữ nguyên. Mapping và dữ liệu thực tế do nhóm tiếp tục thống nhất.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration`: 52/52 pass bằng dữ liệu giả lập.

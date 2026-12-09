@@ -2627,7 +2627,7 @@ npm run lint -w web, npm run build -w web và git diff --check thành công; ch�
 * Mã phiên nhật ký: thanh-20261118-cart
 * Người prompt: Thành
 * Loại mục: Hoạt động
-* Liên quan: PRJ-P2-FD1-1.1 #468 (theo issue nguồn NguyenTienMinh2510/dayora); nhánh `prj/p2-fd1-1` trong repo Liêm.
+* Liên quan: PRJ-P2-FD1-1.1; nhánh `prj/p2-fd1-1` trong repo Liêm.
 
 ### Công cụ
 
@@ -2709,7 +2709,7 @@ Codex chạy lệnh và quan sát output Vitest; chờ Thành/reviewer đối ch
 * Mã phiên nhật ký: thanh-20261118-cart
 * Người prompt: Thành
 * Loại mục: Hoạt động
-* Liên quan: THANH-20261118-PRJ-P2-FD1-1-1-002; PRJ-P2-FD1-1.2 #470 (theo issue nguồn NguyenTienMinh2510/dayora).
+* Liên quan: THANH-20261118-PRJ-P2-FD1-1-1-002; PRJ-P2-FD1-1.2.
 
 ### Công cụ
 
@@ -3521,3 +3521,2437 @@ Thành tự viết và sửa câu trả lời; Codex đối chiếu với code. 
 ### Kiểm tra và minh chứng
 
 File `docs/learning/FD1-Thanh/kiem-tra/PRJ-P2-FD1-3.md` có đủ bốn bước, trải nghiệm thực tế và hai câu hỏi vặn. Kiểm tra toàn repo được chạy trước commit; kết quả được báo theo output thực tế.
+
+## P3 / thanh-20261122-p3-reviews-01
+
+* Thời gian ghi: 2026-11-22T00:16:34+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-FD1-2 #55; PRJ-P3-BD1-3; PR #709.
+
+### Công cụ
+
+Codex; Git; GitHub connector; Git worktree.
+
+### Mục đích
+
+Chuẩn bị nhánh và thư mục độc lập cho task đánh giá sản phẩm từ `main` mới nhất, không trộn thay đổi của PRJ-P3-FD1-1 đang chờ review.
+
+### Prompt
+
+Thành yêu cầu kiểm tra có cần pull `main` hay đổi folder cho PRJ-P3-FD1-2, sau đó yêu cầu Codex tạo folder/nhánh mới để Thành tự chuyển sang làm tiếp.
+
+### Kết quả đề xuất
+
+Đã fetch remote, xác nhận backend PRJ-P3-BD1-3 đã được merge qua PR #709 và có module reviews trên `origin/main`. Đã tạo worktree `C:\Users\Admin\Desktop\Dayora_PTUD\dayora-prj-p3-fd1-2` với nhánh `prj/p3-fd1-2` theo dõi `origin/main`, tại commit `1049a24`.
+
+### Phản biện
+
+Không tạo nhánh mới từ `prj/p3-fd1-1` vì PR #710 chưa merge và task mới không phụ thuộc code frontend của task đó. Không tự sao chép `.env` để tránh thao tác với bí mật ngoài yêu cầu.
+
+### Quyết định của nhóm
+
+Thành chọn làm task trong folder mới từ `main` và sẽ tự chuyển VS Code sang folder này trước khi gửi sub-issue đầu tiên.
+
+### Người kiểm tra
+
+Codex kiểm tra branch, HEAD, remote tracking và danh sách worktree. Thành chưa bắt đầu kiểm tra chức năng của task mới.
+
+### Kiểm tra và minh chứng
+
+`git status -sb` tại worktree mới cho thấy `prj/p3-fd1-2...origin/main`; `git log -1` là `1049a24 Merge pull request #709 from liemnguyen-work/prj/p3-bd1-3`. Chưa cài dependency, chưa chạy migration và chưa commit mục log này.
+
+## P3 / thanh-20261122-p3-reviews-02
+
+* Thời gian ghi: 2026-11-22T00:23:27+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261122-p3-reviews-01; PRJ-P3-FD1-2.1 #396.
+
+### Công cụ
+
+Codex; React; TypeScript; Tailwind CSS; ESLint; Vite build.
+
+### Mục đích
+
+Nối danh sách đánh giá công khai vào cuối trang chi tiết sản phẩm, xử lý trạng thái tải, lỗi và chưa có đánh giá mà không làm trước phần hiển thị sao/nội dung của bước 2.2.
+
+### Prompt
+
+Thành cung cấp đầy đủ sub-issue #396 và yêu cầu tiếp tục bước đầu tiên của task đánh giá trên trang sản phẩm.
+
+### Kết quả đề xuất
+
+Đã bổ sung `Reviews`, hook tải API cục bộ và component `ProductReviews` trong `apps/web/src/pages/ProductPage.tsx`. Component gọi endpoint với slug đã mã hóa, hiểu đúng contract backend `user.fullName`, hiển thị trạng thái tải/lỗi/rỗng và danh sách cơ bản gồm tên rút gọn cùng ngày đánh giá. Chưa hiển thị số sao và bình luận để giữ đúng phạm vi bước 2.1.
+
+### Phản biện
+
+Issue gợi ý dùng `useCatalogApi` nhưng code hiện tại chưa có hook này; Codex tạo hook nhỏ ngay trong file thay vì mở rộng kiến trúc. Lần lint đầu phát hiện `setState` đồng bộ trong effect; dòng reset thừa được bỏ vì `ProductDetails` remount theo sản phẩm.
+
+### Quyết định của nhóm
+
+Phạm vi thực hiện theo sub-issue #396 do Thành cung cấp. Chưa commit hoặc push; chờ Thành kiểm tra giao diện với sản phẩm có và chưa có đánh giá.
+
+### Người kiểm tra
+
+Codex kiểm tra code và lệnh tự động. Thành chưa kiểm tra thủ công trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web`, `npm.cmd run build -w web` và `git diff --check` đều pass sau khi sửa lỗi hook. `npm.cmd install` đã cài dependency; npm báo 17 lỗ hổng phụ thuộc hiện có nhưng không tự chạy audit fix. Worktree chưa có `apps/api/.env`, nên chưa chạy migration hoặc kiểm tra API/database thật.
+
+## P3 / thanh-20261122-p3-reviews-03
+
+* Thời gian ghi: 2026-11-22T00:38:58+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-02; PRJ-P3-FD1-2.1 #396.
+
+### Công cụ
+
+Codex; trình duyệt do Thành sử dụng; Git.
+
+### Mục đích
+
+Ghi nhận kiểm tra thủ công trạng thái chưa có đánh giá và quyết định tạo commit bước 2.1.
+
+### Prompt
+
+Thành cung cấp ảnh cuối trang sản phẩm có mục `Đánh giá sản phẩm` và thông báo chưa có đánh giá, xác nhận đạt rồi yêu cầu commit và push để tự mở pull request.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy khu vực đánh giá hiển thị đúng, thông báo rỗng rõ ràng và bố cục không vỡ ở kích thước được cung cấp. Việc chưa có ô nhập là đúng vì bước 2.1 chỉ đọc danh sách; form tạo đánh giá thuộc bước sau.
+
+### Phản biện
+
+Seed hiện không tạo bản ghi Review nên chưa kiểm tra được nhánh danh sách có dữ liệu. Không dùng thao tác API thủ công phức tạp làm điều kiện chặn commit; giới hạn này cần tiếp tục kiểm tra khi có dữ liệu đánh giá thật.
+
+### Quyết định của nhóm
+
+Thành xác nhận trạng thái rỗng đạt và yêu cầu commit, push bước PRJ-P3-FD1-2.1. Chưa đóng sub-issue và chưa có reviewer duyệt.
+
+### Người kiểm tra
+
+Thành kiểm tra giao diện trạng thái rỗng trên trình duyệt; Codex kiểm tra lint, build và diff. Nhánh có dữ liệu đánh giá chưa được kiểm tra thủ công.
+
+### Kiểm tra và minh chứng
+
+Ảnh Thành cung cấp hiển thị câu `Chưa có đánh giá. Bạn có thể đánh giá sau khi nhận hàng.` ở cuối trang sản phẩm. Kiểm tra tự động đã pass theo mục `thanh-20261122-p3-reviews-02`; chuẩn bị commit nhưng chưa push tại thời điểm ghi mục này.
+## P3 / thanh-20261122-p3-reviews-04
+
+* Thời gian ghi: 2026-11-22T00:57:58+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261122-p3-reviews-03; PRJ-P3-FD1-2.2 #401.
+
+### Công cụ
+
+Codex; PowerShell; npm; ESLint; TypeScript; Vite.
+
+### Mục đích
+
+Bổ sung điểm trung bình, số sao, tên người đánh giá, ngày và nội dung nhận xét vào danh sách đánh giá công khai trên trang chi tiết sản phẩm.
+
+### Prompt
+
+Thành cung cấp sub-issue PRJ-P3-FD1-2.2 và yêu cầu tiếp tục thực hiện theo quy trình kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Codex cập nhật `apps/web/src/pages/ProductPage.tsx`: hiển thị điểm trung bình một chữ số thập phân, số lượt đánh giá, sao có nhãn trợ năng, tên người đánh giá in đậm, ngày theo `vi-VN` và chỉ render bình luận khi có nội dung. Không thêm form gửi đánh giá và không thay đổi API vì thuộc bước sau.
+
+### Phản biện
+
+Màu sao cần đủ tương phản trên nền trắng; điểm trung bình có thể là số thực nên chỉ làm tròn khi lặp ký tự sao, còn số điểm hiển thị giữ một chữ số thập phân. Cơ sở dữ liệu local hiện chưa có đánh giá công khai nên chưa thể quan sát trạng thái có dữ liệu trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung mới. Phạm vi giữ đúng sub-issue 2.2; Thành sẽ kiểm tra giao diện thủ công trước khi cho phép commit.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh và build; chờ Thành kiểm tra giao diện có dữ liệu đánh giá trên localhost.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` thành công. `npm.cmd run build -w web` thành công sau khi cho phép ghi cache TypeScript trong worktree. `git diff --check` không báo lỗi. API local trả danh mục sản phẩm nhưng chưa tìm thấy sản phẩm có `reviews.count > 0`; trạng thái danh sách có dữ liệu và responsive chưa được Thành xác nhận. Chưa commit hoặc push tại thời điểm ghi mục này.
+
+## P3 / thanh-20261122-p3-reviews-05
+
+* Thời gian ghi: 2026-11-22T01:06:01+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-04; PRJ-P3-FD1-2.2 #401.
+
+### Công cụ
+
+Codex; trình duyệt local do Thành kiểm tra; npm; Git.
+
+### Mục đích
+
+Xác minh trực quan trạng thái có dữ liệu của danh sách đánh giá ở kích thước mobile trước khi commit bước 2.2.
+
+### Prompt
+
+Thành cung cấp ảnh giao diện 390px, xác nhận nếu đạt thì xóa dữ liệu demo và commit.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy điểm trung bình, số lượt đánh giá, sao, tên, ngày và nội dung nhận xét hiển thị rõ; các thẻ xếp dọc và không tràn ngang. Đánh giá không có bình luận không tạo dòng nội dung trống. Codex đã xóa hoàn toàn nhánh dữ liệu demo khỏi mã nguồn trước khi chuẩn bị commit.
+
+### Phản biện
+
+Dữ liệu trong ảnh là fixture tạm dùng để kiểm tra giao diện, không phải review đã ghi vào Supabase. Vì vậy kết quả này xác minh phần render và responsive, không chứng minh luồng tạo review thật; luồng gửi đánh giá thuộc sub-issue sau.
+
+### Quyết định của nhóm
+
+Thành xác nhận giao diện đạt và yêu cầu xóa dữ liệu demo, commit rồi push bước PRJ-P3-FD1-2.2. Chưa có reviewer duyệt.
+
+### Người kiểm tra
+
+Thành kiểm tra giao diện mobile 390px qua ảnh đã cung cấp; Codex kiểm tra dữ liệu demo đã được loại bỏ và chạy kiểm tra tự động trước commit.
+
+### Kiểm tra và minh chứng
+
+Ảnh Thành cung cấp hiển thị hai thẻ đánh giá tại 390px, gồm trường hợp có và không có bình luận. Chuỗi `review-demo`, `demoData` và `displayData` không còn trong `ProductPage.tsx`. Commit và push chưa được tạo tại thời điểm ghi mục này.
+
+## P3 / thanh-20261122-p3-reviews-06
+
+* Thời gian ghi: 2026-11-22T01:10:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261122-p3-reviews-05; PRJ-P3-FD1-2.3 #405.
+
+### Công cụ
+
+Codex; Git; ripgrep; PowerShell.
+
+### Mục đích
+
+Đối chiếu điều kiện và phụ thuộc thực tế trước khi triển khai luồng tải đánh giá công khai từ trang tài khoản sang trang sản phẩm.
+
+### Prompt
+
+Thành cung cấp sub-issue PRJ-P3-FD1-2.3 và yêu cầu tiếp tục task.
+
+### Kết quả đề xuất
+
+Codex xác nhận `ProductReviews` đã gọi `GET /products/:slug/reviews` theo `slug` từ bước 2.1 và backend public đã có trên `main`. Tuy nhiên `AccountPage.tsx` hiện chỉ có tab hồ sơ và sản phẩm đã xem; chưa có tab “Chờ đánh giá”, chưa gọi `GET /reviews/reviewable` hay `POST /reviews`.
+
+### Phản biện
+
+Tiêu chí nghiệm thu yêu cầu gửi đánh giá tại `/tai-khoan`, nhưng danh sách file của issue chỉ nêu `ProductPage.tsx`. Tự thêm form vào `AccountPage.tsx` khi chưa xác nhận sẽ mở rộng phạm vi và có nguy cơ trùng công việc khác. Không nên tạo một commit rỗng hoặc ghi nhận luồng end-to-end đạt khi chưa thể thực hiện.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung về việc mở rộng phạm vi sang `AccountPage.tsx`. Chờ Thành xác nhận với người giao task/reviewer hoặc cung cấp issue phụ trách giao diện “Chờ đánh giá”.
+
+### Người kiểm tra
+
+Codex kiểm tra `origin/main` mới nhất và các remote branch đã fetch; chưa có thành viên/reviewer xác nhận hướng xử lý.
+
+### Kiểm tra và minh chứng
+
+`origin/main` tại `8f8549b`; tìm kiếm `reviews/reviewable` và “Chờ đánh giá” trong `AccountPage.tsx` của main và các remote branch không có kết quả. Nhánh hiện tại vẫn có endpoint public trong `ProductPage.tsx`. Chưa sửa code, chưa chạy nghiệm thu end-to-end và chưa commit bước 2.3.
+
+## P3 / thanh-20261122-p3-reviews-07
+
+* Thời gian ghi: 2026-11-22T01:18:54+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-06; PRJ-P3-FD1-2.5 #415.
+
+### Công cụ
+
+Codex; trao đổi kiểm tra kiến thức.
+
+### Mục đích
+
+Luyện giải thích các bước của task đánh giá sản phẩm và kiểm tra Thành có phân biệt được dữ liệu API, cách vẽ sao, tải lại theo sản phẩm và yêu cầu responsive hay không.
+
+### Prompt
+
+Thành tự trả lời năm câu kiểm tra kiến thức, sửa lại câu về tải đánh giá công khai và trả lời hai câu hỏi vặn về `String.repeat` với điểm lẻ và việc tải lại khi đổi sản phẩm.
+
+### Kết quả đề xuất
+
+Codex chấm các câu 1, 2 và 5 đúng; câu 3 được Thành sửa để nói rõ dữ liệu mới xuất hiện khi tải lại, mở lại hoặc đổi sản phẩm; câu 4 thể hiện đúng kiến thức nhưng chưa được triển khai. Thành giải thích đúng việc dùng `Math.round(data.average)` để vẽ sao và giữ giá trị gốc để hiển thị điểm.
+
+### Phản biện
+
+Trong code hiện tại, dependency trực tiếp của `useEffect` là `path`, không phải `slug`; `path` được tạo từ `slug`, nên đổi `slug` làm `path` đổi và request chạy lại. Không được đánh dấu hoàn thành hoặc commit kiểm tra kiến thức trước khi bước 2.3 và 2.4 thực sự đạt.
+
+### Quyết định của nhóm
+
+Thành chọn luyện kiến thức trước; chưa yêu cầu bỏ qua tiêu chí hoàn thành của các bước còn thiếu. File kiểm tra kiến thức chưa được tạo và sub-issue 2.5 chưa được commit.
+
+### Người kiểm tra
+
+Codex chấm nội dung trả lời; chưa có reviewer hoặc trưởng nhóm hỏi kiểm tra ngẫu nhiên.
+
+### Kiểm tra và minh chứng
+
+Trao đổi hiện tại chứa năm câu trả lời, câu 3 đã sửa và hai câu hỏi vặn đã được Thành trả lời. Không có thay đổi code ứng dụng trong lượt này; chỉ nối thêm log trung thực về hoạt động luyện tập.
+
+## P3 / thanh-20261122-p3-reviews-08
+
+* Thời gian ghi: 2026-11-22T01:20:59+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Quyết định
+* Liên quan: thanh-20261122-p3-reviews-07; PRJ-P3-FD1-2.5 #415.
+
+### Công cụ
+
+Codex; Markdown; Git.
+
+### Mục đích
+
+Ghi lại câu trả lời kiểm tra kiến thức do Thành tự viết và chuẩn bị commit tài liệu theo yêu cầu của Thành dù bước 2.3 và 2.4 chưa hoàn tất.
+
+### Prompt
+
+Sau khi được cảnh báo về thứ tự sub-issue, Thành vẫn yêu cầu commit phần kiểm tra kiến thức trước và làm các bước còn lại sau.
+
+### Kết quả đề xuất
+
+Codex tạo `docs/learning/FD1-Thanh/kiem-tra/PRJ-P3-FD1-2.md`, định dạng lại chính các câu trả lời của Thành, bổ sung hai câu hỏi vặn đã trả lời và ghi chú rõ đây là phần kiến thức được chuẩn bị trước khi hoàn tất triển khai 2.3/2.4.
+
+### Phản biện
+
+Commit trước thứ tự có thể bị reviewer yêu cầu sửa vì issue quy định bước 2.5 thực hiện sau bước 2.4. Việc có file kiểm tra kiến thức không chứng minh hai bước chức năng còn thiếu đã đạt nghiệm thu và không được dùng để đóng task cha.
+
+### Quyết định của nhóm
+
+Thành quyết định commit bước kiểm tra kiến thức trước. Chưa có quyết định chung hoặc xác nhận của reviewer cho việc thay đổi thứ tự; bước 2.3/2.4 vẫn phải tiếp tục sau.
+
+### Người kiểm tra
+
+Thành là người tự trả lời; Codex chỉ chấm, chỉ ra điểm cần sửa và định dạng Markdown. Chưa có reviewer/trưởng nhóm kiểm tra ngẫu nhiên.
+
+### Kiểm tra và minh chứng
+
+File có năm mục trả lời và hai câu hỏi bổ sung. Nội dung ghi rõ trạng thái chưa hoàn tất của bước 2.3 và 2.4; chưa có kiểm thử ứng dụng mới vì lượt này chỉ thay đổi tài liệu.
+
+## P3 / thanh-20261121-p3-orders-01
+
+* Thời gian ghi: 2026-11-21T12:37:31+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-FD1-1 #54.
+
+### Công cụ
+
+Codex; Git; PowerShell; tài liệu Markdown của DAYORA.
+
+### Mục đích
+
+Chuẩn bị môi trường riêng và xác minh điều kiện trước khi thực hiện task chi tiết đơn và kết quả thanh toán theo từng sub-issue.
+
+### Prompt
+
+Thành cung cấp issue cha PRJ-P3-FD1-1 và yêu cầu giữ quy trình: Codex làm code, Thành kiểm tra trên localhost, chỉ commit và push sau khi Thành xác nhận.
+
+### Kết quả đề xuất
+
+Codex fetch `origin`, xác nhận các commit backend VNPay thuộc PRJ-P3-BD1-2 đã có trên `main`, tạo worktree riêng `dayora-prj-p3-fd1-1` với nhánh `prj/p3-fd1-1`, rồi đọc AGENTS.md, quy tắc log, lộ trình cá nhân và hướng dẫn phase P3. Chưa sửa code chức năng vì Thành chưa cung cấp sub-issue đầu tiên.
+
+### Phản biện
+
+Repo làm việc cũ có thay đổi chưa commit ở Buổi 3 nên không được dùng để chuyển nhánh. Worktree riêng tránh ghi đè hoặc trộn các thay đổi đó.
+
+### Quyết định của nhóm
+
+Thành xác nhận quy trình kiểm thử trước commit/push. Chưa có quyết định triển khai chi tiết ngoài phạm vi issue cha.
+
+### Người kiểm tra
+
+Codex kiểm tra trạng thái Git và lịch sử `origin/main`; Thành chưa kiểm tra code vì chưa có thay đổi chức năng.
+
+### Kiểm tra và minh chứng
+
+`origin/main` ở commit `3b223b2`; lịch sử có chuỗi commit PRJ-P3-BD1-2 từ `ff5be01` đến `5b06031`. Nhánh mới sạch và đang theo dõi nền `origin/main`. Migration, lint, build và kiểm thử giao diện chưa chạy; sẽ thực hiện theo sub-issue và không tuyên bố đạt trước khi có kết quả.
+
+## P3 / thanh-20261121-p3-orders-02
+
+* Thời gian ghi: 2026-11-21T12:44:41+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-01; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; Git; npm; Prisma CLI; PowerShell.
+
+### Mục đích
+
+Đọc sub-issue bước 1, kiểm tra contract API chi tiết đơn và chạy migration bắt buộc trước khi sửa code.
+
+### Prompt
+
+Thành cung cấp PRJ-P3-FD1-1.1 và yêu cầu tiếp tục theo quy trình kiểm thử trước commit/push.
+
+### Kết quả đề xuất
+
+Dependencies được cài theo lockfile. Codex xác định `OrdersController` trên `main` chưa có `GET /orders/:id` dành cho khách và migration chưa thể chạy vì cấu hình cục bộ thiếu biến `DIRECT_URL`. Chưa sửa code chức năng.
+
+### Phản biện
+
+Không được tự dùng endpoint admin thay cho endpoint khách vì khác quyền truy cập và có thể phá cơ chế chống IDOR. Không được đoán hoặc dò giá trị kết nối database từ các file môi trường khác.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mở rộng phạm vi sang backend. Cần Thành bổ sung cấu hình `DIRECT_URL` cục bộ hoặc chỉ rõ file môi trường hợp lệ trước khi tiếp tục migration.
+
+### Người kiểm tra
+
+Codex kiểm tra source và output Prisma; Thành chưa kiểm tra giao diện vì chưa có thay đổi code.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd ci` thành công. `npm.cmd run db:migrate -w api` dừng với Prisma `P1012: Environment variable not found: DIRECT_URL`; không có drift/reset và chưa áp migration. `apps/api/src/orders/orders.controller.ts` hiện chỉ có `POST /orders` và `POST /orders/preview`.
+
+## P3 / thanh-20261121-p3-orders-03
+
+* Thời gian ghi: 2026-11-21T12:48:13+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-02; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; tài liệu cấu hình Prisma và `.env.example` của DAYORA.
+
+### Mục đích
+
+Giải thích sự khác nhau giữa kết nối Supabase khi chạy ứng dụng, kết nối trực tiếp khi migration và endpoint REST chi tiết đơn.
+
+### Prompt
+
+Thành hỏi liệu bước bổ sung `.env` có phải kết nối lại Supabase để lấy dữ liệu hay không và yêu cầu hướng dẫn chi tiết.
+
+### Kết quả đề xuất
+
+Codex giải thích `DATABASE_URL` dùng pooler cổng 6543 cho ứng dụng, `DIRECT_URL` dùng cổng 5432 cho Prisma migration; hướng dẫn lấy chuỗi kết nối đúng dự án, lưu trong `apps/api/.env`, không commit hoặc gửi secret qua chat. Đồng thời giải thích kết nối database không tự tạo route `GET /orders/:id` cho frontend.
+
+### Phản biện
+
+Không dùng Supabase anon key/service key thay cho mật khẩu kết nối PostgreSQL và không đoán `DIRECT_URL` từ URL cũ. Endpoint khách phải kiểm tra `userId` để chống IDOR, không dùng endpoint admin thay thế.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mở rộng backend. Thành sẽ bổ sung cấu hình cục bộ hoặc lấy file `.env` cập nhật từ Liêm trước khi Codex chạy lại migration.
+
+### Người kiểm tra
+
+Chờ Thành xác nhận file `.env` đã có đủ hai biến; chưa chạy lại migration.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu `apps/api/.env.example`, `apps/api/prisma.config.ts` và `apps/api/prisma/schema.prisma`; các file đều yêu cầu `DATABASE_URL` và `DIRECT_URL` với mục đích khác nhau.
+
+## P3 / thanh-20261121-p3-orders-04
+
+* Thời gian ghi: 2026-11-21T13:00:06+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-03; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; Prisma CLI; PowerShell `Resolve-DnsName` và `Test-NetConnection`.
+
+### Mục đích
+
+Kiểm tra lại cấu hình Supabase và xác định nguyên nhân migration vẫn không kết nối được sau khi có đủ biến môi trường.
+
+### Prompt
+
+Thành yêu cầu kiểm tra lại sau khi cập nhật file `.env`.
+
+### Kết quả đề xuất
+
+Hai biến `DATABASE_URL` và `DIRECT_URL` đều đã tồn tại. Prisma nhận host direct của Supabase nhưng máy chỉ phân giải được địa chỉ IPv6 và không mở được TCP 5432; cần dùng chuỗi Session pooler cổng 5432 thay cho Direct connection.
+
+### Phản biện
+
+Không chạy seed, không sửa schema và không bỏ qua migration. Lỗi này không phải drift/reset và chưa có migration nào được áp dụng.
+
+### Quyết định của nhóm
+
+Chờ Thành thay `DIRECT_URL` bằng Session pooler IPv4-compatible của đúng project Supabase, không gửi secret qua chat.
+
+### Người kiểm tra
+
+Codex kiểm tra output Prisma, DNS và TCP; Thành chưa xác nhận migration thành công.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run db:migrate -w api` nhận đủ biến nhưng dừng bằng `Schema engine error`. DNS của Direct connection chỉ trả bản ghi AAAA và `Test-NetConnection` tới cổng 5432 thất bại.
+
+## P3 / thanh-20261121-p3-orders-05
+
+* Thời gian ghi: 2026-11-21T13:12:14+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-04; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; React; TypeScript; CSS; Prisma CLI; ESLint; Vite; NestJS; Git.
+
+### Mục đích
+
+Xây dựng trang chi tiết đơn theo bước 1, có trạng thái tải/lỗi, nhãn tiếng Việt, sản phẩm, người nhận, chi phí và tiến trình giao hàng responsive.
+
+### Prompt
+
+Thành cập nhật cấu hình Supabase và yêu cầu tiếp tục PRJ-P3-FD1-1.1 theo quy trình kiểm thử trước commit/push.
+
+### Kết quả đề xuất
+
+Migration kết nối Session pooler thành công và database đã đồng bộ. Codex tạo `OrderPage.tsx`, nối route `/don-hang/:id` và bổ sung CSS desktop/mobile. Các thao tác thanh toán và hủy chưa được làm trước bước 1.2.
+
+### Phản biện
+
+Backend trên `main` chưa đăng ký `GET /api/orders/:id` cho khách; chỉ có endpoint admin. Không dùng endpoint admin thay thế vì sai quyền và không bảo vệ quyền sở hữu đơn. Do đó hiện chỉ kiểm tra đầy đủ build và trạng thái lỗi của frontend, chưa nghiệm thu được dữ liệu đơn thật.
+
+### Quyết định của nhóm
+
+Thành yêu cầu làm code rồi tự kiểm tra trên localhost trước khi cho phép commit/push. Chưa có xác nhận giao diện hoặc mở rộng phạm vi backend.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra tự động; chờ Thành kiểm tra localhost. Reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run db:migrate -w api` pass với “Already in sync”; `git diff --check`, `npm.cmd run lint -w web` và `npm.cmd run build -w web` pass. API health trả 200, web trả 200; `GET /api/orders/test-id` trả 404 vì route khách chưa tồn tại. Chưa commit và chưa push.
+
+## P3 / thanh-20261121-p3-orders-06
+
+* Thời gian ghi: 2026-11-21T13:24:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-05; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; NestJS; Prisma; Vitest; ESLint; PowerShell.
+
+### Mục đích
+
+Bổ sung phần nối backend còn thiếu để OrderPage có thể tải dữ liệu thật, đồng thời giữ kiểm tra quyền sở hữu đơn.
+
+### Prompt
+
+Sau khi được giải thích dependency thiếu, Thành đồng ý làm luôn endpoint backend để tiếp tục kiểm thử task.
+
+### Kết quả đề xuất
+
+Codex nối `GET /api/orders/:id` vào `CheckoutService.detail`, mở rộng kết quả với `address` và `voucherCode`, giữ truy vấn theo `id + userId`, và thêm test contract frontend. API watcher xác nhận route đã được đăng ký.
+
+### Phản biện
+
+Nghiệp vụ detail và kiểm tra IDOR đã tồn tại trong CheckoutService nên không viết lại service mới hoặc dùng endpoint admin. Route không đăng nhập trả 401; đơn không thuộc người dùng vẫn trả 404.
+
+### Quyết định của nhóm
+
+Thành đồng ý bổ sung endpoint backend cần thiết. Thành vẫn yêu cầu tự kiểm tra localhost trước khi cho phép commit/push.
+
+### Người kiểm tra
+
+Codex chạy test/lint và kiểm tra route; chờ Thành kiểm tra luồng tạo đơn và trang chi tiết trên localhost. Reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd test -w api -- checkout.service`: 1 file, 11 test pass. `npm.cmd run lint -w api`, `npm.cmd run lint -w web` và `git diff --check` pass. Nest đăng ký `GET /api/orders/:id`; request không cookie trả 401. Chưa commit và chưa push.
+
+## P3 / thanh-20261121-p3-orders-07
+
+* Thời gian ghi: 2026-11-21T13:27:45+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-06; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; Vite; NestJS CORS; PowerShell.
+
+### Mục đích
+
+Chẩn đoán lỗi đăng nhập `Failed to fetch` khi Thành kiểm tra localhost.
+
+### Prompt
+
+Thành báo nhập đúng thông tin đăng nhập nhưng giao diện luôn hiện `Failed to fetch`.
+
+### Kết quả đề xuất
+
+Codex xác định web được mở bằng origin `http://127.0.0.1:5173` trong khi API chỉ cho phép `http://localhost:5173`, sau đó khởi động lại Vite bằng đúng hostname `localhost`.
+
+### Phản biện
+
+Đây là lỗi CORS trước khi request đăng nhập được xử lý, không phải sai email hoặc mật khẩu; không thay đổi cơ chế xác thực để né lỗi.
+
+### Quyết định của nhóm
+
+Giữ cấu hình CORS hiện tại và dùng URL localhost thống nhất trong phiên kiểm thử.
+
+### Người kiểm tra
+
+Codex kiểm tra preflight và web; chờ Thành đăng nhập lại trên URL đúng.
+
+### Kiểm tra và minh chứng
+
+Preflight từ origin 127.0.0.1 nhận `Access-Control-Allow-Origin: http://localhost:5173`, xác nhận lệch origin. Sau khi khởi động lại Vite, `http://localhost:5173/` trả 200.
+
+## P3 / thanh-20261121-p3-orders-08
+
+* Thời gian ghi: 2026-11-21T13:32:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-07; PRJ-P3-FD1-1.1 #371.
+
+### Công cụ
+
+Codex; Git; Vitest; ESLint; TypeScript; NestJS; Vite; Prisma.
+
+### Mục đích
+
+Ghi nhận kiểm thử giao diện của Thành và kiểm tra toàn bộ thay đổi trước khi commit bước hiển thị chi tiết đơn.
+
+### Prompt
+
+Thành gửi ảnh trang chi tiết đơn có dữ liệu thật, xác nhận giao diện ổn và yêu cầu commit rồi gửi link.
+
+### Kết quả đề xuất
+
+Giữ nguyên giao diện đã được Thành duyệt; dừng server dev và chạy lại test endpoint, lint và build toàn repo trước commit.
+
+### Phản biện
+
+Endpoint backend được bổ sung vì dependency trên main thiếu route khách, nhưng tái sử dụng nghiệp vụ detail và kiểm tra quyền sở hữu đã có; không mở rộng sang thao tác thanh toán hoặc hủy của bước sau.
+
+### Quyết định của nhóm
+
+Thành xác nhận giao diện trang chi tiết đơn ổn và cho phép commit/push bước PRJ-P3-FD1-1.1.
+
+### Người kiểm tra
+
+Thành kiểm tra trực quan trang đơn có dữ liệu thật trên localhost. Codex chạy kiểm tra tự động; reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+Ảnh Thành cung cấp thể hiện mã đơn, nhãn trạng thái tiếng Việt, timeline, sản phẩm, người nhận và tổng tiền. `git diff --check`, 11 test CheckoutService, `npm.cmd run lint` và `npm.cmd run build` toàn repo đều pass.
+
+## P3 / thanh-20261121-p3-orders-09
+
+* Thời gian ghi: 2026-11-21T13:41:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-08; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; NestJS; React; TypeScript; Vitest; ESLint; Vite; PowerShell.
+
+### Mục đích
+
+Nối thao tác thanh toán VNPay và hủy đơn trên trang chi tiết, chỉ cho phép thao tác khi đơn còn chờ thanh toán và giữ phản hồi lỗi ngay trên giao diện.
+
+### Prompt
+
+Thành gửi sub-issue PRJ-P3-FD1-1.2 và yêu cầu tiếp tục theo quy trình: làm code, đưa localhost để Thành kiểm tra, chỉ commit/push sau khi Thành xác nhận.
+
+### Kết quả đề xuất
+
+Codex bổ sung route khách `POST /api/orders/:id/cancel` dùng nghiệp vụ hủy có kiểm tra quyền sở hữu sẵn có; thêm nút thanh toán VNPay, nút hủy có xác nhận, trạng thái bận, phản hồi lỗi và giao diện responsive trong `OrderPage.tsx`/`catalog.css`; thêm kiểm thử route hủy đã xác thực.
+
+### Phản biện
+
+Hai nút chỉ hiển thị khi cả trạng thái đơn là `PENDING_PAYMENT` và thanh toán là `UNPAID`, tránh hiện cho đơn đã trả tiền, đã hủy hoặc hoàn tất. URL thanh toán phải do backend trả về; frontend không tự tạo URL. Lỗi thao tác được giữ trong trang chi tiết thay vì làm mất toàn bộ dữ liệu đơn.
+
+### Quyết định của nhóm
+
+Phạm vi theo sub-issue #375 đã được Thành giao thực hiện. Chưa có xác nhận duyệt giao diện hay cho phép commit bước này.
+
+### Người kiểm tra
+
+Codex đã chạy kiểm tra tự động; chờ Thành kiểm tra thao tác thanh toán và hủy đơn trên localhost. Reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd test -w api -- orders-validation checkout.service payments`: 5 file, 29 test pass. `npm.cmd run lint -w api` và `npm.cmd run lint -w web` pass. `npm.cmd run build -w web` pass. Chưa commit và chưa push.
+
+## P3 / thanh-20261121-p3-orders-10
+
+* Thời gian ghi: 2026-11-21T13:49:59+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261121-p3-orders-09; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; React; CSS; TypeScript; ESLint; Vite.
+
+### Mục đích
+
+Sửa trải nghiệm xác nhận hủy đơn sau khi Thành kiểm tra giao diện và phản hồi hộp thoại hệ thống không phù hợp với website.
+
+### Prompt
+
+Thành báo hai nút chưa đạt yêu cầu kiểm tra, nút thanh toán báo thiếu cấu hình VNPay và nút hủy mở hộp thoại mặc định có tiêu đề `Code` khi đang dùng web.
+
+### Kết quả đề xuất
+
+Codex thay `window.confirm` bằng modal xác nhận theo giao diện DAYORA, có mô tả hậu quả, nút giữ lại đơn, nút xác nhận hủy, trạng thái đang xử lý và chỉ gọi API sau xác nhận. Lỗi VNPay được xác định do bốn biến cấu hình VNPay chưa có trong `.env`, không phải do nút frontend.
+
+### Phản biện
+
+Modal tùy biến vẫn giữ bước xác nhận bắt buộc trước thao tác hủy nhưng không còn giao diện hệ thống lệch thiết kế. Không tự tạo hoặc ghi khóa VNPay giả vì cần thông tin Sandbox hợp lệ của nhóm và không được đưa bí mật vào mã nguồn/log.
+
+### Quyết định của nhóm
+
+Thành yêu cầu làm hộp xác nhận phù hợp giao diện web. Chưa có cấu hình VNPay do nhóm cung cấp và chưa có xác nhận cho phép commit.
+
+### Người kiểm tra
+
+Codex kiểm tra lint/build và trạng thái hai server; chờ Thành tải lại trang, kiểm tra modal và xác nhận hủy. Reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+`git diff --check`, `npm.cmd run lint -w web` và `npm.cmd run build -w web` pass. Web localhost và API health đều trả HTTP 200. `.env` không có giá trị cho `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL`; chưa thể xác minh chuyển hướng VNPay Sandbox thật. Chưa commit và chưa push.
+
+## P3 / thanh-20261121-p3-orders-11
+
+* Thời gian ghi: 2026-11-21T13:53:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-10; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; tài liệu nội bộ DAYORA; tài liệu chính thức VNPay Sandbox.
+
+### Mục đích
+
+Xác định nguồn hướng dẫn và cách lấy bốn biến cấu hình VNPay để Thành có thể kiểm tra chuyển hướng Sandbox mà không làm lộ bí mật.
+
+### Prompt
+
+Thành hỏi dự án hoặc VNPay có trang hướng dẫn lấy `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL` và `VNP_RETURN_URL` hay không.
+
+### Kết quả đề xuất
+
+Codex xác nhận repo có `apps/api/.env.example` và `docs/RUNBOOK.md`; tài liệu VNPay chính thức hướng dẫn đăng ký tại cổng Sandbox, sau đó hệ thống gửi TmnCode và HashSecret qua email. Đề xuất ưu tiên hỏi người giữ cấu hình chung của nhóm trước khi đăng ký merchant mới.
+
+### Phản biện
+
+`VNP_URL` và `VNP_RETURN_URL` là URL cấu hình có thể điền theo mẫu repo; `VNP_TMN_CODE` và `VNP_HASH_SECRET` là thông tin do VNPay cấp, không tự đặt và không đưa vào chat, log hoặc commit.
+
+### Quyết định của nhóm
+
+Chưa có quyết định đăng ký merchant mới; chờ Thành kiểm tra cấu hình nhóm hoặc thực hiện đăng ký Sandbox.
+
+### Người kiểm tra
+
+Codex đối chiếu tài liệu repo và trang VNPay chính thức; Thành chưa xác nhận đã nhận cấu hình.
+
+### Kiểm tra và minh chứng
+
+Nguồn nội bộ: `apps/api/.env.example`, `docs/RUNBOOK.md`. Nguồn chính thức: trang đăng ký `https://sandbox.vnpayment.vn/devreg/` và tài liệu PAY `https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html`. Không đọc hoặc ghi giá trị bí mật.
+
+## P3 / thanh-20261121-p3-orders-12
+
+* Thời gian ghi: 2026-11-21T14:38:33+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-11; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; NestJS; PowerShell.
+
+### Mục đích
+
+Khởi động lại API và xác nhận ứng dụng đã nhận đủ tên biến cấu hình VNPay sau khi Thành cập nhật `.env`.
+
+### Prompt
+
+Thành cho biết đã cấu hình VNPay trong `.env`, gửi ảnh và yêu cầu thử lại.
+
+### Kết quả đề xuất
+
+Codex khởi động lại API, xác nhận NestJS biên dịch không lỗi, ứng dụng khởi động thành công và bốn biến VNPay đều có giá trị. Không đọc lại hoặc in giá trị bí mật.
+
+### Phản biện
+
+Ảnh Thành cung cấp chứa nhiều bí mật cấu hình. Codex cảnh báo không chia sẻ lại ảnh, không ghi các giá trị vào log và đề nghị phối hợp Liêm/Kiệt xoay vòng khóa đã lộ. Việc endpoint tạo URL thanh toán thành công còn cần Thành bấm bằng phiên đăng nhập và đơn còn hạn.
+
+### Quyết định của nhóm
+
+Thành đã tự thêm cấu hình local để kiểm tra. Chưa có xác nhận xoay vòng khóa và chưa cho phép commit bước này.
+
+### Người kiểm tra
+
+Codex xác nhận API hoạt động và tên biến cấu hình hiện diện; chờ Thành kiểm tra chuyển hướng VNPay trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+NestJS báo 0 lỗi và `Nest application successfully started`; `GET /api/health` trả HTTP 200. Bốn biến `VNP_TMN_CODE`, `VNP_HASH_SECRET`, `VNP_URL`, `VNP_RETURN_URL` đều được cấu hình. Không ghi giá trị bí mật. Trang kết quả `/thanh-toan/ket-qua` thuộc bước 1.3 nên hiện chưa được triển khai.
+
+## P3 / thanh-20261121-p3-orders-13
+
+* Thời gian ghi: 2026-11-21T14:41:15+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-12; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; VNPay Sandbox; Node.js; PowerShell.
+
+### Mục đích
+
+Đánh giá kết quả chuyển hướng Sandbox thực tế và phân biệt lỗi frontend với lỗi cấu hình hoặc chữ ký backend.
+
+### Prompt
+
+Thành gửi ảnh sau khi bấm thanh toán: trình duyệt đã sang miền VNPay Sandbox nhưng trang báo `Sai chữ ký`, đồng thời hỏi như vậy đã đạt yêu cầu kiểm tra chưa.
+
+### Kết quả đề xuất
+
+Codex kết luận frontend và endpoint tạo URL đã chạy, nhưng ca Sandbox chưa đạt vì VNPay từ chối chữ ký. Kiểm tra cấu hình tại máy cho thấy TmnCode dài 8 ký tự, HashSecret dài 32 ký tự, không có khoảng trắng thừa hoặc dấu nháy; không ghi giá trị thật.
+
+### Phản biện
+
+Chuyển tới trang lỗi của VNPay không tương đương mở được trang chọn phương thức thanh toán. Nguyên nhân ưu tiên cần kiểm tra là TmnCode và HashSecret có phải đúng một cặp do VNPay cấp hay không; nếu đúng thì BD1 Hoàn cần đối chiếu thuật toán ký với Sandbox. Không tự sửa backend ngoài phạm vi khi chưa xác định nguyên nhân.
+
+### Quyết định của nhóm
+
+Chưa xác nhận bước thanh toán đạt. Chờ Thành xác minh nguồn của cặp cấu hình với Kiệt/Liêm hoặc Hoàn.
+
+### Người kiểm tra
+
+Thành kiểm tra trên trình duyệt và cung cấp ảnh lỗi VNPay. Codex kiểm tra hình thức cấu hình local; reviewer/backend chưa đối chiếu độc lập.
+
+### Kiểm tra và minh chứng
+
+VNPay Sandbox trả trang lỗi mã 70 với thông báo `Sai chữ ký`. Các biến có định dạng cơ bản hợp lệ và API đã nạp cấu hình. Chưa xác minh cặp merchant/secret là thông tin do VNPay cấp; chưa commit và chưa push.
+
+## P3 / thanh-20261121-p3-orders-14
+
+* Thời gian ghi: 2026-11-21T15:20:42+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-13; PRJ-P3-FD1-1.2 #375.
+
+### Công cụ
+
+Codex; VNPay Sandbox; Vitest; ESLint; TypeScript; Vite; Git.
+
+### Mục đích
+
+Ghi nhận kết quả Sandbox sau khi Thành thay cấu hình và kiểm tra toàn bộ thay đổi trước khi commit bước thanh toán và hủy đơn.
+
+### Prompt
+
+Thành gửi ảnh VNPay Sandbox đã hiện trang `Chọn phương thức thanh toán (Test)`, hỏi kết quả đã chuẩn chưa và yêu cầu commit nếu đạt.
+
+### Kết quả đề xuất
+
+Codex xác nhận luồng thanh toán đã tạo chữ ký được VNPay chấp nhận và chuyển tới trang chọn phương thức thanh toán. Giữ modal hủy theo thiết kế DAYORA, route hủy có xác thực và điều kiện chỉ hiện thao tác cho đơn chờ thanh toán.
+
+### Phản biện
+
+Ảnh mới chứng minh ca chuyển hướng VNPay đạt, thay thế kết quả lỗi chữ ký ở mục `thanh-20261121-p3-orders-13`. Ca hủy được kiểm tra tự động ở service và HTTP controller; chưa có ảnh trạng thái `Đã hủy` sau thao tác trình duyệt.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả VNPay và yêu cầu commit bước PRJ-P3-FD1-1.2. Việc push chưa được yêu cầu trong lượt này.
+
+### Người kiểm tra
+
+Thành kiểm tra chuyển hướng VNPay Sandbox trên trình duyệt. Codex chạy kiểm tra tự động; reviewer chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+Ảnh Thành cung cấp hiển thị trang `Chọn phương thức thanh toán (Test)` trên miền VNPay Sandbox. `git diff --check` pass; `npm.cmd test -w api -- orders-validation checkout.service payments`: 5 file, 29 test pass; lint API/web và build web pass. `.env` không được Git theo dõi và không đưa vào commit.
+## P3 / thanh-20261121-p3-orders-15
+
+* Thời gian ghi: 2026-11-21T22:01:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-14; PRJ-P3-FD1-1.3 #381.
+
+### Công cụ
+
+Codex; React; React Router; TypeScript; ESLint; Vite.
+
+### Mục đích
+
+Triển khai trang hiển thị kết quả thanh toán VNPay, chuyển toàn bộ query Return về backend để xác thực chữ ký và trình bày các trạng thái kết quả rõ ràng, responsive.
+
+### Prompt
+
+Thành cung cấp nội dung sub-issue PRJ-P3-FD1-1.3 và yêu cầu viết code; sau khi xong cần hướng dẫn các thao tác thủ công để Thành kiểm tra trước khi cho phép commit.
+
+### Kết quả đề xuất
+
+Codex tạo `PaymentResultPage.tsx`, thêm route `/thanh-toan/ket-qua` trong `App.tsx` và bổ sung CSS responsive. Trang có trạng thái đang đối chiếu, thành công, chưa thành công, kết quả không hợp lệ và lỗi kết nối; chỉ hiển thị dữ liệu sau khi backend `/payments/vnpay/return` xác thực query.
+
+### Phản biện
+
+Không dùng trực tiếp các tham số query để kết luận thanh toán thành công. Nút thử lại thanh toán đưa khách về chi tiết đơn để tạo một URL thanh toán mới; trang Return chỉ hiển thị kết quả, không thay vai trò IPN trong cập nhật trạng thái chính thức.
+
+### Quyết định của nhóm
+
+Phạm vi bám theo sub-issue #381. Thành yêu cầu kiểm tra thủ công trước rồi mới quyết định commit và push; hiện chưa có cho phép commit.
+
+### Người kiểm tra
+
+Codex đã kiểm tra tĩnh và build; chờ Thành kiểm tra luồng VNPay Sandbox và giao diện desktop/mobile trên localhost.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` pass. `npm.cmd run build -w web` pass sau khi chạy ngoài sandbox để TypeScript được ghi cache vào `node_modules/.tmp`. Chưa có ảnh 1366px/390px và chưa xác minh giao dịch demo quay về trang kết quả. Chưa commit, chưa push.
+## P3 / thanh-20261121-p3-orders-16
+
+* Thời gian ghi: 2026-11-21T22:08:41+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261121-p3-orders-15; PRJ-P3-FD1-1.3 #381.
+
+### Công cụ
+
+Codex; tài liệu chính thức VNPay Sandbox.
+
+### Mục đích
+
+Phân tích lỗi tại màn hình ngân hàng Sandbox và xác định cách dùng dữ liệu thẻ thử phù hợp để kiểm tra trang kết quả thanh toán.
+
+### Prompt
+
+Thành cung cấp ảnh giao dịch Sandbox qua Sacombank báo lỗi xử lý và cho biết đang dùng mã cấu hình thử do quy trình đăng ký Sandbox gặp lỗi.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy VNPay đã nhận URL thanh toán và chữ ký, nhưng ngân hàng Sacombank không xử lý được ca thử. Tài liệu chính thức hướng dẫn dùng ngân hàng NCB và bộ thẻ test tương ứng; một số kết nối ngân hàng khác trên môi trường thử đã tạm đóng.
+
+### Phản biện
+
+Không kết luận lỗi ở frontend hoặc trang Return chỉ từ thông báo của Sacombank. Cấu hình test có thể dùng để kiểm tra local nhưng không được commit, deploy hoặc xem như cấu hình production; Return trên localhost có thể hoạt động qua chuyển hướng trình duyệt nhưng IPN cần API công khai.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung mới. Thành tiếp tục kiểm tra local bằng dữ liệu thử chính thức trước khi cho phép commit.
+
+### Người kiểm tra
+
+Codex đối chiếu tài liệu VNPay; chờ Thành thực hiện giao dịch NCB trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Nguồn đối chiếu: trang giới thiệu và trang demo Cổng thanh toán VNPay Sandbox, trong đó công bố thẻ NCB thành công và lưu ý chỉ dùng các thẻ trong danh sách test. Chưa có kết quả giao dịch NCB của DAYORA.
+## P3 / thanh-20261121-p3-orders-17
+
+* Thời gian ghi: 2026-11-21T22:23:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-16; PRJ-P3-FD1-1.3 #381.
+
+### Công cụ
+
+Codex; trình duyệt; VNPay Sandbox; NestJS API local.
+
+### Mục đích
+
+Xác minh giao dịch Sandbox và mô phỏng callback IPN có chữ ký trên môi trường local để kiểm tra backend cập nhật thanh toán.
+
+### Prompt
+
+Thành cung cấp ảnh endpoint IPN local trả `RspCode: 00` và `Message: Confirm Success` sau khi dán query giao dịch VNPay đã ký.
+
+### Kết quả đề xuất
+
+Callback IPN đã được backend xác thực và chấp nhận. Bước còn lại là tải lại trang chi tiết đơn để xác nhận giao diện đọc trạng thái `PAID` mới từ database và ẩn thao tác thanh toán lại.
+
+### Phản biện
+
+Thao tác dán query vào endpoint IPN chỉ mô phỏng việc VNPay gọi máy chủ vì `localhost` không thể nhận callback từ Internet; không dùng làm quy trình production.
+
+### Quyết định của nhóm
+
+Chưa có quyết định commit. Thành đang hoàn tất kiểm tra thủ công trước khi xác nhận.
+
+### Người kiểm tra
+
+Thành thực hiện giao dịch và cung cấp ảnh phản hồi IPN; Codex đối chiếu mã phản hồi. Chưa có ảnh trang chi tiết đơn sau khi tải lại.
+
+### Kiểm tra và minh chứng
+
+Endpoint `GET /api/payments/vnpay/ipn` trả JSON `{"RspCode":"00","Message":"Confirm Success"}`. Đây là bằng chứng backend đã nhận callback hợp lệ; trạng thái giao diện sau refresh còn chờ xác nhận.
+## P3 / thanh-20261121-p3-orders-18
+
+* Thời gian ghi: 2026-11-21T22:30:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-17; PRJ-P3-FD1-1.3 #381.
+
+### Công cụ
+
+Codex; Chrome DevTools responsive mode; Git.
+
+### Mục đích
+
+Ghi nhận kết quả kiểm tra giao diện cuối cùng của trang kết quả thanh toán trước khi tạo commit sub-issue.
+
+### Prompt
+
+Thành cung cấp ảnh trang thanh toán thành công ở kích thước responsive `390 × 844` sau khi đã xác nhận đơn chuyển sang đã thanh toán.
+
+### Kết quả đề xuất
+
+Trang kết quả hiển thị vừa màn hình mobile, mã đơn tự xuống dòng, nội dung dễ đọc và hai nút hành động xếp dọc đủ chiều rộng. Luồng Return, IPN mô phỏng local và điều hướng xem đơn đã được kiểm tra.
+
+### Phản biện
+
+IPN local là mô phỏng có chữ ký, không thay thế kiểm tra IPN qua URL API công khai khi triển khai. Ảnh desktop và mobile chỉ xác nhận các kích thước được cung cấp, không đại diện mọi thiết bị.
+
+### Quyết định của nhóm
+
+Thành đã thực hiện các bước kiểm tra thủ công được yêu cầu trước commit. Theo yêu cầu ban đầu, Codex tạo commit riêng cho PRJ-P3-FD1-1.3; chưa có yêu cầu push trong lượt này.
+
+### Người kiểm tra
+
+Thành kiểm tra luồng Sandbox, IPN local, trang chi tiết đơn và giao diện mobile; Codex kiểm tra lint, build và diff.
+
+### Kiểm tra và minh chứng
+
+Ảnh DevTools ở `390 × 844` cho thấy trang `Thanh toán thành công` không tràn ngang. Desktop đã được kiểm tra trước đó. Lint web, build web và `git diff --check` pass; chuẩn bị commit nhưng chưa push.
+## P3 / thanh-20261121-p3-orders-19
+
+* Thời gian ghi: 2026-11-21T22:34:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-18; PRJ-P3-FD1-1 #54; PRJ-P2-FD1-FIX #600.
+
+### Công cụ
+
+Codex; Gmail connector; GitHub notification email.
+
+### Mục đích
+
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
+
+### Prompt
+
+Thành hỏi sau task hiện tại nên làm task nào tiếp theo theo mức ưu tiên trong Gmail.
+
+### Kết quả đề xuất
+
+Ưu tiên được xác định: hoàn thiện minh chứng và mô tả PR #710 trước; tiếp theo xử lý issue #600 về hộp xác nhận khi giảm số lượng giỏ từ 1 xuống 0; sau đó quay lại PRJ-P3-FD1-1.4 và 1.5.
+
+### Phản biện
+
+Issue #600 có hạn 24/11/2026 và là lỗi QA từ TC-P2-07 nên được ưu tiên trước các bước P3 còn lại. Các issue #601, #602 và #603 thuộc backend/DevOps của thành viên khác, Thành không tự sửa.
+
+### Quyết định của nhóm
+
+Chưa có quyết định bắt đầu code #600 trong lượt này.
+
+### Người kiểm tra
+
+Codex đọc email review issue #54 và nội dung issue #600; Thành chưa xác nhận bắt đầu task tiếp theo.
+
+### Kiểm tra và minh chứng
+
+Feedback issue #54 yêu cầu trang kết quả, ảnh 1366/390 và điền mô tả PR. Issue #600 yêu cầu modal xác nhận xóa, hỗ trợ bàn phím, ảnh 1366/390, lint/build và ghi ca TC-P2-07 trong PR.
+
+## P3 / thanh-20261121-p3-orders-20
+
+* Thời gian ghi: 2026-11-21T23:23:33+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261121-p3-orders-19; PRJ-P3-FD1-1.4 #386.
+
+### Công cụ
+
+Codex; TypeScript; React; CSS; ESLint; Vite build.
+
+### Mục đích
+
+Bổ sung trạng thái lỗi rõ ràng và gia cố bố cục responsive cho trang chi tiết đơn hàng và trang kết quả thanh toán theo PRJ-P3-FD1-1.4.
+
+### Prompt
+
+Thành cung cấp nội dung sub-issue #386 và yêu cầu tiếp tục thực hiện bước 1.4; quy trình hiện tại yêu cầu viết mã, hướng dẫn Thành kiểm tra thủ công rồi mới commit và push.
+
+### Kết quả đề xuất
+
+Đã phân biệt phản hồi `403/404` của trang đơn hàng để hiện thông báo không tìm thấy hoặc không có quyền mà không tiết lộ dữ liệu đơn khác; lỗi gọi API Return hiện thông báo hướng người dùng sang Đơn hàng của tôi. CSS được bổ sung giới hạn chiều rộng, ngắt chuỗi dài và xếp từng dòng sản phẩm theo một cột ở màn hình nhỏ. Các tệp thay đổi: `apps/web/src/pages/OrderPage.tsx`, `apps/web/src/pages/PaymentResultPage.tsx`, `apps/web/src/catalog.css`.
+
+### Phản biện
+
+Không sửa helper API dùng chung vì phản hồi NestJS hiện đã chứa `body.statusCode`; thay đổi được giữ cục bộ trong trang đơn hàng để giảm phạm vi ảnh hưởng. Chưa có phản hồi kiểm tra giao diện thủ công từ Thành cho bước này.
+
+### Quyết định của nhóm
+
+Phạm vi thực hiện theo sub-issue #386 do Thành cung cấp. Chưa có quyết định commit hoặc push; chờ Thành kiểm tra các URL lỗi và bố cục 1366/390.
+
+### Người kiểm tra
+
+Codex đã chạy kiểm tra tự động. Thành là người dự kiến kiểm tra thủ công trên trình duyệt; hiện chưa xác nhận.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` pass. `npm.cmd run build -w web` pass sau khi cho phép TypeScript ghi cache build vào `node_modules/.tmp`; lần chạy trong sandbox trước đó bị `EPERM`, không phải lỗi mã nguồn. Chưa có ảnh 1366 px và 390 px; chưa tạo commit.
+
+## P3 / thanh-20261121-p3-orders-21
+
+* Thời gian ghi: 2026-11-21T23:30:49+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-20; PRJ-P3-FD1-1.4 #386.
+
+### Công cụ
+
+Codex; Chrome DevTools responsive mode do Thành sử dụng; ESLint; Vite build; Git.
+
+### Mục đích
+
+Ghi nhận kết quả kiểm tra thủ công trạng thái lỗi và responsive, đồng thời sửa độ tương phản của nút điều hướng trước khi commit bước 1.4.
+
+### Prompt
+
+Thành cung cấp ảnh trang kết quả thanh toán không hợp lệ ở desktop và 390 px, cùng ảnh trang không tìm thấy đơn hàng ở 390 px, rồi hỏi đã ổn để commit chưa.
+
+### Kết quả đề xuất
+
+Các trang lỗi hiển thị đúng nội dung, bố cục không tràn ngang ở ảnh được cung cấp. Codex phát hiện nút `Về tài khoản` quá nhạt nên bổ sung viền, chữ xanh đậm và nền hover/focus rõ hơn trong `apps/web/src/catalog.css`.
+
+### Phản biện
+
+Ảnh ban đầu xác nhận bố cục nhưng độ tương phản nút về tài khoản chưa đạt mức dễ đọc, vì vậy chưa commit ngay và sửa trước. Ảnh mới sau sửa màu chưa được Thành cung cấp, nhưng thay đổi CSS đã được kiểm tra tự động.
+
+### Quyết định của nhóm
+
+Thành xác nhận luồng và bố cục đã ổn để chuẩn bị commit; phạm vi vẫn giới hạn trong PRJ-P3-FD1-1.4.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công các trạng thái lỗi ở desktop và 390 px qua ảnh cung cấp. Codex rà giao diện, diff và chạy lại kiểm tra tự động.
+
+### Kiểm tra và minh chứng
+
+Ảnh của Thành cho thấy `/thanh-toan/ket-qua` không tham số hiển thị `Kết quả không hợp lệ`, và `/don-hang/id-tam-bay` hiển thị thông báo không tìm thấy/không có quyền ở 390 px. Sau sửa tương phản, `npm.cmd run lint -w web`, `npm.cmd run build -w web` và `git diff --check` đều pass. Chưa push tại thời điểm ghi mục này.
+
+## P3 / thanh-20261121-p3-orders-22
+
+* Thời gian ghi: 2026-11-21T23:48:37+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p3-orders
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p3-orders-21; PRJ-P3-FD1-1.5 #390.
+
+### Công cụ
+
+Codex; tài liệu Markdown; trao đổi kiểm tra kiến thức.
+
+### Mục đích
+
+Ghi nhận phần tự đánh giá của Thành cho task chi tiết đơn và kết quả thanh toán, chỉ ra điểm chưa khớp luồng hiện tại và lưu câu trả lời sau khi Thành tự sửa.
+
+### Prompt
+
+Thành tự trả lời năm câu của sub-issue #390, sau đó trả lời hai câu hỏi vặn về quan hệ giữa trạng thái đơn và thanh toán, cùng cơ chế xử lý IPN lặp.
+
+### Kết quả đề xuất
+
+Năm câu chính đạt yêu cầu. Câu vặn đầu ban đầu dùng ví dụ `CONFIRMED + UNPAID` và COD chưa khớp phạm vi/code hiện tại; Codex yêu cầu sửa lại. Thành xác nhận đúng rằng nút VNPay chỉ hiện với `PENDING_PAYMENT + UNPAID`, còn `CONFIRMED + PAID` là tiền đã xác nhận và đơn bắt đầu xử lý. Câu về IPN lặp nêu được kiểm tra `PAID`, transaction/khóa dòng và unique mã giao dịch. Nội dung được ghi vào `docs/learning/FD1-Thanh/kiem-tra/PRJ-P3-FD1-1.md`.
+
+### Phản biện
+
+Codex không viết đáp án cá nhân thay Thành; chỉ gợi ý ý chính, chấm phần Thành tự viết và yêu cầu sửa điểm chưa khớp. Nội dung file giữ nguyên ý trả lời của Thành, chỉ chuẩn hóa dấu câu và tên trạng thái.
+
+### Quyết định của nhóm
+
+Thành đồng ý sửa câu trả lời theo đúng luồng VNPay hiện tại. Chưa có xác nhận của reviewer về việc hỏi ngẫu nhiên hai câu và chưa có quyết định đóng sub-issue.
+
+### Người kiểm tra
+
+Thành tự trả lời và sửa câu chưa đúng. Codex đối chiếu với code và nội dung task; reviewer vẫn chưa kiểm tra trực tiếp.
+
+### Kiểm tra và minh chứng
+
+File kiểm tra có đủ năm mục chính được đánh dấu `[x]` và hai câu hỏi vặn. Đây là thay đổi tài liệu, không cần chạy migration. Chưa tạo commit tại thời điểm ghi mục này.
+## P2 / thanh-20261121-p2-cart-fix-01
+
+* Thời gian ghi: 2026-11-21T22:46:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p2-cart-fix
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P2-FD1-FIX #600; ca TC-P2-07.
+
+### Công cụ
+
+Codex; React; TypeScript; HTML dialog; ESLint; Vite; Git.
+
+### Mục đích
+
+Ngăn thao tác giảm số lượng từ 1 xuống 0 xoá sản phẩm ngay; yêu cầu khách xác nhận bằng hộp thoại dễ sử dụng trên desktop, mobile và bàn phím.
+
+### Prompt
+
+Thành cung cấp đầy đủ issue #600 và yêu cầu thực hiện task, với quy trình kiểm tra thủ công trước khi commit.
+
+### Kết quả đề xuất
+
+Codex tạo nhánh riêng `fix/prj-p2-fd1-cart-confirm` từ `origin/main`, tách thao tác cập nhật số lượng khỏi thao tác xoá, và thêm native dialog “Xoá sản phẩm khỏi giỏ?” với hai lựa chọn “Giữ lại” và “Xoá”. Nút Xoá riêng của dòng vẫn giữ hành vi cũ; API không thay đổi.
+
+### Phản biện
+
+Native dialog được chọn để trình duyệt quản lý focus, phím Esc và lớp nền modal. Nút “Giữ lại” nhận focus đầu tiên để giảm nguy cơ xoá nhầm. Chưa thêm test tự động vì issue cho phép ca kiểm bằng tay có ảnh; vẫn phải kiểm đủ ba nhánh thao tác trước commit.
+
+### Quyết định của nhóm
+
+Phạm vi bám đúng issue #600. Thành chưa xác nhận kết quả giao diện và chưa cho phép commit/push trong worktree mới.
+
+### Người kiểm tra
+
+Codex đã kiểm tra lint/build; chờ Thành kiểm tra TC-P2-07 ở 1366 px và 390 px.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` pass; `npm.cmd run build -w web` pass; `git diff --check` pass. `npm ci` báo 17 lỗ hổng dependency có sẵn (11 moderate, 6 high), không chạy `npm audit fix` vì ngoài phạm vi. Chưa có ảnh hoặc kết quả thao tác thủ công.
+
+## P2 / thanh-20261121-p2-cart-fix-02
+
+* Thời gian ghi: 2026-11-21T22:57:12+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p2-cart-fix
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p2-cart-fix-01; PRJ-P2-FD1-FIX #600.
+
+### Công cụ
+
+Codex; Prisma CLI; NestJS; PowerShell.
+
+### Mục đích
+
+Chẩn đoán lỗi API không khởi động trong worktree mới và chuẩn bị môi trường để Thành kiểm tra giao diện.
+
+### Prompt
+
+Thành báo API chạy lỗi sau khi nhận hướng dẫn kiểm tra localhost.
+
+### Kết quả đề xuất
+
+Codex xác định Prisma Client chưa được sinh sau `npm ci`, chạy `npm.cmd run prisma:generate -w api`, sau đó TypeScript biên dịch với 0 lỗi. API mới không chiếm được cổng vì đã có một tiến trình Node cũ lắng nghe cổng 3000.
+
+### Phản biện
+
+Không sửa source và không migrate database vì lỗi chỉ thuộc artifact sinh tự động. Không tự dừng tiến trình Node cũ vì có thể là API Thành đang sử dụng ở worktree trước; backend của #600 không thay đổi nên có thể dùng tiến trình đó để kiểm tra frontend mới.
+
+### Quyết định của nhóm
+
+Chưa có quyết định commit. Thành có thể giữ API cũ đang chạy và chỉ khởi động web trong worktree #600, hoặc tự dừng terminal API cũ trước khi chạy API mới.
+
+### Người kiểm tra
+
+Codex chạy Prisma generate và quan sát NestJS compile 0 lỗi; kiểm tra cổng 3000 đang do tiến trình Node PID 8328 giữ.
+
+### Kiểm tra và minh chứng
+
+Prisma Client 6.19.3 được sinh tại `apps/api/src/generated/prisma`; NestJS báo `Found 0 errors`. Lần listen thất bại với `EADDRINUSE :::3000`, `netstat` xác nhận PID 8328 đang LISTENING. Chưa kiểm tra giao diện.
+
+## P2 / thanh-20261121-p2-cart-fix-03
+
+* Thời gian ghi: 2026-11-21T23:03:58+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p2-cart-fix
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261121-p2-cart-fix-02; PRJ-P2-FD1-FIX #600; TC-P2-07.
+
+### Công cụ
+
+Codex; Chrome; ESLint; TypeScript; Vite; Git.
+
+### Mục đích
+
+Ghi nhận kiểm tra thủ công của Thành và chạy lại kiểm tra tự động trước khi commit bản sửa xác nhận xoá giỏ hàng.
+
+### Prompt
+
+Thành ban đầu báo thao tác Esc chưa đóng hộp, sau đó gửi lại rằng đã kiểm tra đủ và hỏi bước tiếp theo.
+
+### Kết quả đề xuất
+
+Codex giữ nguyên implementation native dialog vì không nhận thêm lỗi tái hiện sau xác nhận cuối của Thành, chạy lại lint/build và chuẩn bị commit riêng cho issue #600.
+
+### Phản biện
+
+Phản hồi ban đầu về Esc và xác nhận sau đó không kèm ảnh minh chứng trong lượt này; kết quả Esc được ghi theo xác nhận cuối của Thành, không coi là kiểm tra độc lập của Codex. Ảnh 1366 px và 390 px vẫn cần đính vào mô tả PR.
+
+### Quyết định của nhóm
+
+Thành xác nhận đã kiểm tra đủ, cho phép chuyển sang bước commit theo quy trình đã thống nhất. Chưa có yêu cầu đóng issue.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công trên trình duyệt; Codex chạy kiểm tra tự động. Reviewer Đạt chưa kiểm tra độc lập.
+
+### Kiểm tra và minh chứng
+
+`git diff --check`, `npm.cmd run lint -w web` và `npm.cmd run build -w web` đều pass. Vite build 485 modules thành công. Chưa push, chưa mở PR và chưa đính ảnh.
+
+## P2 / thanh-20261121-p2-cart-fix-04
+
+* Thời gian ghi: 2026-11-21T23:11:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261121-p2-cart-fix
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261121-p2-cart-fix-03; PRJ-P2-FD1-FIX #600.
+
+### Công cụ
+
+Codex; CSS; ESLint; TypeScript; Vite.
+
+### Mục đích
+
+Cải thiện độ tương phản của nút “Giữ lại” trong hộp xác nhận xoá sản phẩm sau phản hồi kiểm tra giao diện.
+
+### Prompt
+
+Thành phản hồi nút “Giữ lại” hiển thị quá nhạt và yêu cầu chỉnh lại.
+
+### Kết quả đề xuất
+
+Codex thêm class riêng `cart-button-keep`, dùng viền xanh đậm, nền xanh nhạt và chữ xanh đậm; bổ sung trạng thái hover/focus rõ hơn mà không ảnh hưởng các nút phụ khác.
+
+### Phản biện
+
+Không đổi hành vi dialog hoặc API. Thay đổi chỉ giới hạn ở nút “Giữ lại”; cần Thành quan sát lại trên giao diện thực trước khi tạo commit bổ sung.
+
+### Quyết định của nhóm
+
+Thành yêu cầu tăng tương phản. Chưa xác nhận giao diện mới và chưa cho phép push commit bổ sung.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra tự động; chờ Thành kiểm tra trực quan.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` và `npm.cmd run build -w web` pass; Vite build 485 modules. Thay đổi hiện chưa commit.
+
+## P3 / thanh-20261122-p3-reviews-09
+
+* Thời gian ghi: 2026-11-22T10:19:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261122-p3-reviews-08; PRJ-P3-FD1-2.3 #405.
+
+### Công cụ
+
+Codex; Git; npm; ESLint; TypeScript; Vite.
+
+### Mục đích
+
+Hoàn thiện luồng khách gửi đánh giá tại trang tài khoản và mở trang sản phẩm để xem đánh giá công khai.
+
+### Prompt
+
+Thành yêu cầu kiểm tra có cần cập nhật `main` không; nếu không cần thì triển khai bước 2.3.
+
+### Kết quả đề xuất
+
+Không merge `main` vì dependency review đã có và thay đổi mới không bổ sung giao diện cần thiết. Codex thêm tab “Chờ đánh giá” trong `AccountPage.tsx`, tải `/reviews/reviewable`, gửi `POST /reviews`, loại món đã đánh giá khỏi danh sách và cung cấp liên kết xem review công khai.
+
+### Phản biện
+
+Issue chỉ liệt kê `ProductPage.tsx`, nhưng tiêu chí nghiệm thu bắt buộc thao tác tại `/tai-khoan`; phần GET công khai trong `ProductPage.tsx` đã tồn tại từ bước trước. Thay đổi ở `AccountPage.tsx` được giới hạn đúng phần còn thiếu của luồng, chưa chỉnh bố cục nâng cao thuộc bước 2.4.
+
+### Quyết định của nhóm
+
+Thành yêu cầu triển khai nếu không cần pull. Chưa có reviewer duyệt; chờ Thành kiểm tra luồng thật trước commit.
+
+### Người kiểm tra
+
+Codex kiểm tra tự động; chờ Thành kiểm tra bằng tài khoản có đơn `PAID` và `DELIVERED`.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` đạt; `npm.cmd run build -w web` trả mã 0; `git diff --check` không báo lỗi. Chưa xác minh POST bằng dữ liệu thật và chưa commit/push.
+
+## P3 / thanh-20261122-p3-reviews-10
+
+* Thời gian ghi: 2026-11-22T10:37:44+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261122-p3-reviews-09; kiểm thử thanh toán local phục vụ PRJ-P3-FD1-2.3.
+
+### Công cụ
+
+Codex; TypeScript; React; npm.
+
+### Mục đích
+
+Loại bỏ việc phải gọi IPN thủ công cho mỗi giao dịch VNPay khi kiểm thử trên localhost.
+
+### Prompt
+
+Thành báo lỗi cũ lặp lại: VNPay Return báo thành công nhưng trang đơn vẫn hiện chưa thanh toán và yêu cầu sửa lại.
+
+### Kết quả đề xuất
+
+Codex cập nhật `PaymentResultPage.tsx`: sau khi backend xác thực Return thành công, chỉ trong chế độ Vite DEV, frontend gửi nguyên query đã ký tới endpoint IPN; chấp nhận mã `00` và trạng thái idempotent `02` trước khi hiện kết quả.
+
+### Phản biện
+
+Production vẫn phải dựa vào IPN do VNPay gọi trực tiếp; không được tin trạng thái tự đặt từ trình duyệt. Cơ chế local vẫn đi qua backend kiểm tra chữ ký, số tiền, đơn và trạng thái nên không tự sửa dữ liệu ở frontend.
+
+### Quyết định của nhóm
+
+Thành yêu cầu sửa lỗi lặp để tiếp tục kiểm thử. Chờ Thành xác nhận giao dịch mới cập nhật đơn thành `PAID` trước khi commit.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh; Thành chưa kiểm thử lại giao dịch mới trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web trả mã 0; `git diff --check` không báo lỗi. Chưa commit/push; chưa xác minh thực tế với VNPay Sandbox.
+
+## P3 / thanh-20261122-p3-reviews-11
+
+* Thời gian ghi: 2026-11-22T11:04:01+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-09; thanh-20261122-p3-reviews-10; PRJ-P3-FD1-2.3 #405.
+
+### Công cụ
+
+Codex; trình duyệt do Thành thao tác; REST API DAYORA; PowerShell.
+
+### Mục đích
+
+Xác minh toàn bộ luồng đánh giá thật: đơn đã thanh toán và giao thành công xuất hiện trong tab “Chờ đánh giá”, khách gửi đánh giá, sau đó đánh giá được tải công khai đúng trên trang sản phẩm.
+
+### Prompt
+
+Thành xác nhận biểu mẫu chờ đánh giá đã xuất hiện, thực hiện gửi đánh giá và cung cấp ảnh cho thấy đánh giá mới đã hiển thị công khai trên trang sản phẩm.
+
+### Kết quả đề xuất
+
+Giữ implementation tại `AccountPage.tsx`: tải danh sách có thể đánh giá, gửi `POST /reviews`, loại mục đã gửi khỏi danh sách và dẫn sang trang sản phẩm. Kết quả công khai hiển thị 5.0/5, một đánh giá, tên rút gọn, ngày và bình luận đúng dữ liệu vừa gửi.
+
+### Phản biện
+
+Ảnh trình duyệt xác nhận phần hiển thị; Codex kiểm tra thêm endpoint công khai để tránh chỉ kết luận từ giao diện. Bản sửa IPN local tại `PaymentResultPage.tsx` là thay đổi hỗ trợ kiểm thử riêng, không được trộn vào commit của sub-issue 2.3.
+
+### Quyết định của nhóm
+
+Thành xác nhận luồng đánh giá đã hoạt động. Chưa có reviewer duyệt độc lập và chưa có yêu cầu đóng issue.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công trên trình duyệt. Codex kiểm tra phản hồi API công khai.
+
+### Kiểm tra và minh chứng
+
+Ảnh Thành cung cấp cho thấy đánh giá “Sản phẩm thật là tuyệt vời” hiển thị với 5 sao, tổng hợp 5.0/5 và 1 đánh giá. `GET /api/products/binh-nuoc-ca-nhan-500-ml/reviews` trả `count: 1`, `average: 5`, đúng bình luận và tên rút gọn. Chờ chạy lại lint/build và tạo commit/push.
+
+## P3 / thanh-20261122-p3-reviews-12
+
+* Thời gian ghi: 2026-11-22T11:04:01+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-11; PRJ-P3-FD1-2.3 #405.
+
+### Công cụ
+
+Codex; ESLint; TypeScript; Vite; Git.
+
+### Mục đích
+
+Chạy kiểm tra cuối và chuẩn bị commit riêng cho luồng gửi, tải đánh giá công khai.
+
+### Prompt
+
+Thành xác nhận đánh giá đã xuất hiện đúng trên trang sản phẩm sau khi gửi từ trang tài khoản.
+
+### Kết quả đề xuất
+
+Giữ thay đổi của bước 2.3 tại `AccountPage.tsx` và nhật ký liên quan; không đưa thay đổi `PaymentResultPage.tsx` vào commit sub-issue này.
+
+### Phản biện
+
+Lần build đầu trong sandbox thất bại do TypeScript không được phép ghi `.tsbuildinfo`, không phải lỗi mã nguồn. Build được chạy lại ngoài sandbox với quyền ghi phù hợp và thành công.
+
+### Quyết định của nhóm
+
+Thành đã kiểm tra giao diện và xác nhận đạt; chuyển sang commit/push bước 2.3. Reviewer chưa duyệt độc lập.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công; Codex chạy kiểm tra tự động.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` trả mã 0; `npm.cmd run build -w web` thành công với 486 modules; `git diff --check` không báo lỗi. Vite còn cảnh báo chunk lớn hơn 500 kB, là cảnh báo hiện hữu và không làm build thất bại.
+
+## P3 / thanh-20261122-p3-reviews-13
+
+* Thời gian ghi: 2026-11-22T11:11:51+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261122-p3-reviews-12; PRJ-P3-FD1-2.4 #410.
+
+### Công cụ
+
+Codex; React; CSS; ESLint; TypeScript; Vite.
+
+### Mục đích
+
+Hoàn thiện bố cục phần đánh giá sản phẩm trên desktop và màn hình 390 px, giữ khả năng đọc và không tràn ngang.
+
+### Prompt
+
+Thành cung cấp sub-issue PRJ-P3-FD1-2.4 và yêu cầu tiếp tục thực hiện.
+
+### Kết quả đề xuất
+
+Codex gắn các class phạm vi `product-reviews`, `reviews-title`, `review-list`, `review-stars` và bổ sung CSS cho phần tổng hợp, thẻ đánh giá, ngày, bình luận, khoảng cách, màu sao và ngắt chữ dài. Media query dưới 480 px xếp tiêu đề và đầu thẻ theo một cột.
+
+### Phản biện
+
+Thay đổi chỉ nằm trong `ProductPage.tsx` và `catalog.css`; không sửa dữ liệu hoặc API. `PaymentResultPage.tsx` vẫn là thay đổi riêng chưa commit và không thuộc bước này. Giao diện thực tế ở 1366 px và 390 px còn chờ Thành quan sát trước khi commit.
+
+### Quyết định của nhóm
+
+Thành giao thực hiện đúng phạm vi sub-issue. Chưa có xác nhận giao diện cuối hoặc reviewer duyệt.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra tự động; chờ Thành kiểm tra trực quan trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd run lint -w web` đạt; `npm.cmd run build -w web` thành công với 486 modules; `git diff --check` không báo lỗi. Vite còn cảnh báo chunk lớn hơn 500 kB. Chưa commit/push và chưa có ảnh 1366 px, 390 px.
+
+## P3 / thanh-20261122-p3-reviews-14
+
+* Thời gian ghi: 2026-11-22T11:25:31+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-reviews
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-reviews-13; PRJ-P3-FD1-2.4 #410.
+
+### Công cụ
+
+Codex; ảnh chụp Chrome Responsive Mode do Thành cung cấp; ESLint; Git.
+
+### Mục đích
+
+Đối chiếu bố cục đánh giá ở 1366 px và 390 px, gồm trường hợp bình luận ngắn và bình luận dài, trước khi tạo commit.
+
+### Prompt
+
+Thành gửi bốn ảnh kiểm thử và yêu cầu nếu bố cục ổn thì commit bước 2.4.
+
+### Kết quả đề xuất
+
+Giữ bố cục hiện tại: tiêu đề và tổng điểm cân đối trên desktop, xếp dọc trên mobile; thẻ đánh giá có khoảng cách rõ, ngày và bình luận dài tự xuống dòng, sao đủ tương phản.
+
+### Phản biện
+
+Ảnh 1366 px có tỷ lệ thu nhỏ nên chữ nhìn nhỏ trong ảnh, nhưng không thể hiện chồng lấn hoặc tràn ngang. Ảnh 390 px cho thấy rõ bình luận dài xuống dòng trong khung. Ảnh cần được Thành đính kèm PR; Codex không tự tải ảnh kiểm thử vào repo.
+
+### Quyết định của nhóm
+
+Thành xác nhận giao diện ổn và cho phép commit bước 2.4. Reviewer chưa duyệt độc lập.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công ở 1366 × 768 và 390 × 844; Codex đối chiếu ảnh và chạy kiểm tra mã nguồn.
+
+### Kiểm tra và minh chứng
+
+Bốn ảnh Thành cung cấp thể hiện điểm trung bình, danh sách review và bình luận ngắn/dài ở hai kích thước; không thấy tràn ngang. `npm.cmd run lint -w web` đạt và `git diff --check` không báo lỗi; build gần nhất sau thay đổi thành công với 486 modules.
+
+## P3 / thanh-20261122-p3-605-01
+
+* Thời gian ghi: 2026-11-22T18:44:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-605
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: Issue #605; PRJ-P3-FD1-1; phản hồi của Châu do Thành cung cấp.
+
+### Công cụ
+
+Codex; Git; TypeScript; Prisma; Vitest; ESLint; NestJS; Vite.
+
+### Mục đích
+
+Đồng bộ phần chi tiết đơn của Thành với hợp đồng schema mới sau thay đổi nhật ký trạng thái đơn, đồng thời kiểm tra các lỗi build được báo ở Checkout và Payments.
+
+### Prompt
+
+Thành cung cấp phản hồi về conflict sau Issue #605 và yêu cầu lấy `main` mới, kiểm tra các task liên quan rồi xử lý phần bị ảnh hưởng.
+
+### Kết quả đề xuất
+
+Codex tạo clone và nhánh riêng `fix/prj-p3-bd2-status-log-thanh`, xác nhận `checkout.service.ts`, `payments.service.ts` cùng test đã dùng `field`, `fromValue`, `toValue`, `actorId`. Phần còn lệch hợp đồng thuộc Thành là `OrderPage.tsx` vẫn đọc `colorSnapshot`; Codex đổi interface và giao diện sang trường `color` do API/schema mới trả về.
+
+### Phản biện
+
+Không sửa lại backend vì bản `main` mới đã build và test đạt; sửa tiếp phần Châu/Hoàn có nguy cơ trùng hoặc ghi đè công việc. Migration chưa chạy vì clone mới chưa có `apps/api/.env`; không tự sao chép bí mật hoặc chạm database khi chưa xác nhận cấu hình.
+
+### Quyết định của nhóm
+
+Thành giao xử lý phần bị ảnh hưởng sau khi Châu merge. Chưa có xác nhận commit hoặc push; giữ thay đổi ở nhánh riêng để Thành kiểm tra trước.
+
+### Người kiểm tra
+
+Codex kiểm tra tự động; chờ Thành kiểm tra chi tiết đơn thực tế và xác nhận trước khi commit/push.
+
+### Kiểm tra và minh chứng
+
+`npm.cmd test -w api -- checkout.service payments`: 4 file test, 24 test đạt. `npm.cmd run lint -w web`, `npm.cmd run build -w api` và `npm.cmd run build -w web` đều thành công. Vite còn cảnh báo chunk lớn hơn 500 kB. Tệp thay đổi: `apps/web/src/pages/OrderPage.tsx`, `docs/ai-logs/thanh.md`.
+
+## P3 / thanh-20261122-p3-605-02
+
+* Thời gian ghi: 2026-11-22T18:50:00+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261122-p3-605
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261122-p3-605-01; Issue #605.
+
+### Công cụ
+
+Trình duyệt localhost và ảnh kiểm tra do Thành cung cấp; Codex.
+
+### Mục đích
+
+Xác minh thủ công hợp đồng trường `color` trên trang chi tiết đơn trước khi commit bản fix.
+
+### Prompt
+
+Thành gửi ảnh `/don-hang/:id`, hỏi kết quả hiển thị đã đúng chưa và sau đó cho phép tạo commit fix.
+
+### Kết quả đề xuất
+
+Ảnh thể hiện dòng biến thể `Đỏ đất · Bình · DAY-BL-003`; màu, đơn vị và mã SKU đều xuất hiện, không có `undefined` hoặc mất màu. Codex giữ nguyên bản sửa và chuẩn bị commit đúng hai tệp liên quan.
+
+### Phản biện
+
+Ảnh xác minh giao diện đơn cụ thể và không thay thế toàn bộ test hồi quy; kết quả tự động của mục trước vẫn được dùng làm bằng chứng bổ sung.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả hiển thị và yêu cầu commit dưới dạng bản fix. Chưa yêu cầu push.
+
+### Người kiểm tra
+
+Thành kiểm tra thủ công trên localhost; Codex đối chiếu ảnh và diff.
+
+### Kiểm tra và minh chứng
+
+Trang đơn hoàn tất, đã thanh toán hiển thị đúng `Đỏ đất · Bình · DAY-BL-003`. `git diff --check` không báo lỗi trước commit.
+
+## P3 / thanh-20261204-sepay-01
+
+* Thời gian ghi: 2026-12-04T00:03:47+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P3-FD1-SEPAY #610
+
+### Công cụ
+
+Codex, Git và npm.
+
+### Mục đích
+
+Chuyển giao diện thanh toán đơn sang SePay theo K12.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu triển khai rồi gửi cách kiểm tra.
+
+### Kết quả đề xuất
+
+Codex sửa hai trang thanh toán, CSS và bổ sung phần hướng dẫn SePay vào ba tài liệu P3 của Thành.
+
+### Phản biện
+
+Chưa nhận phản hồi giao diện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+K12 chọn SePay. Phiên này chưa có quyết định mới.
+
+### Người kiểm tra
+
+Codex kiểm mã nguồn. Thành chưa thử luồng QR.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra diff và tìm tham chiếu cổng cũ trong mã nguồn web. Chưa nghiệm thu trình duyệt, webhook Test mode hoặc ảnh 1366 px.
+
+---
+
+## P3 / thanh-20261204-sepay-02
+
+* Thời gian ghi: 2026-12-04T07:50:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: #610, thanh-20261204-sepay-01.
+
+### Công cụ
+Codex, PowerShell, Node.js và Vite.
+
+### Mục đích
+Bật web và API giả lập cục bộ để Thành kiểm tra giao diện thanh toán QR.
+
+### Prompt
+Tóm lược: Chạy API và web, gửi đường dẫn và từng bước kiểm tra.
+
+### Kết quả đề xuất
+Web chạy cổng 5175, mock chạy cổng 3005 từ tệp tạm. Có hai đơn thử cho kịch bản thanh toán và hết hạn.
+
+### Phản biện
+Chưa có cấu hình SePay Test mode của nhóm. Hình QR là ảnh minh họa dành cho kiểm giao diện.
+
+### Quyết định của nhóm
+Issue #610 cho phép dữ liệu giả. Thành chọn kiểm bằng dữ liệu giả trong lượt này.
+
+### Người kiểm tra
+Codex kiểm HTTP, Thành kiểm trình duyệt sau bàn giao.
+
+### Kiểm tra và minh chứng
+Vite trả HTTP 200. API mock trả 169.000 đồng và đổi UNPAID sang PAID khi bấm điều khiển tương ứng. Đã đặt lại dữ liệu thử. Chờ xác minh chuyển trang trên trình duyệt và ảnh 1366 px.
+
+---
+
+## P3 / thanh-20261204-sepay-03
+
+* Thời gian ghi: 2026-12-04T07:56:36+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: #610, thanh-20261204-sepay-02.
+
+### Công cụ
+Codex, PowerShell, ESLint và Vite.
+
+### Mục đích
+Chỉnh bố cục QR và tăng độ tương phản của nút sao chép.
+
+### Prompt
+Tóm lược: Thành gửi ảnh màn hình, góp ý bố cục và nút sao chép bị mờ, yêu cầu chỉnh để test lại.
+
+### Kết quả đề xuất
+Chỉnh OrderPage.tsx và catalog.css, nhóm QR với đồng hồ, làm nổi số tiền và nội dung, đổi nút thành nền xanh đậm chữ trắng.
+
+### Phản biện
+Ảnh Thành gửi cho thấy nút màu nhạt giống nút bị khóa.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build web. Chờ Thành kiểm tra lại giao diện và clipboard.
+
+### Kiểm tra và minh chứng
+Lint và build web thành công. Vite có cảnh báo kích thước bundle.
+
+---
+
+## P3 / thanh-20261204-sepay-04
+
+* Thời gian ghi: 2026-12-04T08:04:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261204-sepay
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: #610, thanh-20261204-sepay-03.
+
+### Công cụ
+Codex, Git, trình duyệt và API giả lập cục bộ.
+
+### Mục đích
+Ghi nhận kết quả kiểm tra giao diện SePay trước khi commit.
+
+### Prompt
+Tóm lược: Thành xác nhận nút sao chép và gửi ảnh QR, trang thành công, trạng thái hết hạn.
+
+### Kết quả đề xuất
+Dùng hai ảnh 1366 px làm minh chứng cho PR, ghi rõ dữ liệu giả lập.
+
+### Phản biện
+Ảnh hết hạn hiện cảnh báo và nút tải lại QR bị khóa, nhãn đơn vẫn hiển thị trạng thái backend được tải trước đó.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Thành xác nhận sao chép được SEPAY-DEMO và gửi ảnh kết quả. Codex đối chiếu ảnh và kiểm tra diff.
+
+### Kiểm tra và minh chứng
+Ảnh QR và kết quả ở 1366 px, ảnh cảnh báo hết hạn. Chưa kiểm thử webhook SePay Test mode.
+
+## P4 / thanh-20261128-kit-input-01
+
+* Thời gian ghi: 2026-11-28T20:38:18+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kit-input
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1 #338
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị giao diện nhập chuyến đi cho Kit Builder.
+
+### Prompt
+
+Tóm lược: Thành yêu cầu làm giao diện bước 1, cho kiểm tra trước và chưa commit.
+
+### Kết quả đề xuất
+
+Codex tạo trang nhập tình huống, số người, ngân sách và lựa chọn đồ có sẵn; nối route và CSS. Nút tạo bộ chỉ thông báo bước tiếp theo chưa kết nối.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lần đầu chạy lint và build chưa thành công vì folder chưa có thư viện; đang cài dependencies. API Kit và dữ liệu đồ có sẵn chưa kết nối.
+
+
+---
+
+## P4 / thanh-20261205-kit-01
+
+* Thời gian ghi: 2026-12-05T12:09:28+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.1, thanh-20261128-kit-input-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Đồng bộ main và commit riêng form nhập chuyến đi.
+
+### Prompt
+Tóm lược: Cập nhật main vào nhánh Kit Builder đã làm trước và commit theo sub-issue.
+
+### Kết quả đề xuất
+Fast-forward đến 24cadb0, tách route, form và CSS bước 1, giữ bản nháp các bước sau.
+
+### Phản biện
+API Kit chưa có trên main. Luồng tạo bộ và giỏ hàng cần kiểm tra tích hợp sau.
+
+### Quyết định của nhóm
+Mỗi bước một commit theo issue.
+
+### Người kiểm tra
+Thành đã xem bản form trước. Codex chạy kiểm tra sau cập nhật.
+
+### Kiểm tra và minh chứng
+Prisma xác nhận database đồng bộ. Lint và build web pass cho bản form.
+
+---
+
+## P4 / thanh-20261205-kit-02
+
+* Thời gian ghi: 2026-12-05T12:29:52+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.2.
+
+### Công cụ
+Codex, Git, ESLint, Vite và API cục bộ.
+
+### Mục đích
+Nối form tạo bộ với API Kit.
+
+### Prompt
+Thành xác nhận bước backend cần thiết đã hoàn thành và yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+Merge nhánh backend Kit và thêm lời gọi build, hiển thị số tiền cùng lý do từ API.
+
+### Phản biện
+API hiện trả 503 do thiếu RuleSet được phát hành. Response chưa chứa loại món và ảnh. Form chưa thu thập sức chứa thảm đã có.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy kiểm tra tự động. Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo kích thước bundle. API trả 503, chưa thử được kết quả tạo bộ với dữ liệu thật.
+
+---
+
+## P4 / thanh-20261205-kit-03
+
+* Thời gian ghi: 2026-12-05T12:34:15+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-1.2, thanh-20261205-kit-02.
+
+### Công cụ
+Codex, PowerShell, Prisma và API cục bộ.
+
+### Mục đích
+Xác định nguyên nhân API Kit trả lỗi.
+
+### Prompt
+Thành yêu cầu kiểm tra kết nối, lỗi API và thông tin cần trao đổi với Châu.
+
+### Kết quả đề xuất
+Đọc dữ liệu bằng Prisma, nhận thấy bảng RuleSet không có dòng nào và có 30 SKU đang hoạt động. API trả HTTP 503 do chưa có RuleSet được phát hành.
+
+### Phản biện
+Kết quả chỉ phản ánh database đang cấu hình trong môi trường hiện tại.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex thực hiện kiểm tra chỉ đọc. Chờ Châu xác minh và chuẩn bị dữ liệu.
+
+### Kiểm tra và minh chứng
+API chạy ở cổng 3000, truy vấn database thành công và trả kết quả trên.
+
+---
+
+## P4 / thanh-20261205-kit-04
+
+* Thời gian ghi: 2026-12-05T12:45:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex, PowerShell và ESLint.
+
+### Mục đích
+Làm cảnh báo khi bỏ món thiết yếu dễ thấy hơn.
+
+### Prompt
+Thành báo không thấy cảnh báo khi bỏ món thiết yếu trong bản mẫu.
+
+### Kết quả đề xuất
+Thêm cảnh báo ngay dưới ô chọn món thiết yếu bị bỏ, giữ cảnh báo tổng ở đầu bộ mẫu.
+
+### Phản biện
+Vị trí cảnh báo tổng ở đầu danh sách có thể nằm ngoài vùng đang nhìn khi thao tác.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra mã và lint. Chờ Thành kiểm tra lại trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint web pass. Chưa kiểm tra luồng với API Kit thật.
+
+---
+
+## P4 / thanh-20261205-kit-05
+
+* Thời gian ghi: 2026-12-05T23:44:10+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-1.2, thanh-20261205-kit-03.
+
+### Công cụ
+Codex, API cục bộ, ESLint và Vite.
+
+### Mục đích
+Kiểm tra API Kit sau khi nhóm bổ sung RuleSet.
+
+### Prompt
+Thành yêu cầu kiểm tra lại dữ liệu và chuẩn bị test bước 1.2.
+
+### Kết quả đề xuất
+API trả bộ picnic bốn người, ruleSetVersion 1. Hiển thị loại thiết yếu theo trường essential, xóa kết quả cũ khi thay đổi form.
+
+### Phản biện
+Response Kit hiện thiếu ảnh và lý do chứa mã công dụng. Thảm tự mang chưa có trường nhập sức chứa.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex gọi API và chạy lint, build. Chờ Thành thử giao diện.
+
+### Kiểm tra và minh chứng
+API trả tổng 1.731.000 đồng tại thời điểm kiểm tra. Lint và build web pass, build cảnh báo bundle lớn. Chưa test đầy đủ các lựa chọn đồ mang sẵn.
+
+---
+
+## P4 / thanh-20261205-kit-06
+
+* Thời gian ghi: 2026-12-05T23:52:42+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Nối thao tác chỉnh bộ và đưa bộ vào giỏ.
+
+### Prompt
+Thành cung cấp issue bước 1.3 và yêu cầu tiếp tục theo quy trình test trước commit.
+
+### Kết quả đề xuất
+Thêm nút thay đổi số lượng, bỏ món, chọn SKU và gửi bulk vào giỏ cho người đã đăng nhập.
+
+### Phản biện
+Chưa kiểm tra trọn luồng trên trình duyệt, luồng giữ bộ qua đăng nhập thuộc bước tiếp theo.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass. Build cảnh báo bundle lớn. Chưa xác minh API chỉnh bộ và thêm giỏ trong giao diện.
+
+---
+
+## P4 / thanh-20261205-kit-07
+
+* Thời gian ghi: 2026-12-05T23:54:24+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.3.
+
+### Công cụ
+Codex và ESLint.
+
+### Mục đích
+Cải thiện giao diện kết quả Kit theo bản demo.
+
+### Prompt
+Thành góp ý bố cục thật khác bản demo, nút dính nhau và đề nghị tận dụng lại giao diện.
+
+### Kết quả đề xuất
+Thêm ảnh theo mã SKU khi tài nguyên có sẵn và chỉnh nút, khoảng cách, danh sách lựa chọn.
+
+### Phản biện
+Ảnh Kit chưa được backend trả về; đường dẫn ảnh theo SKU có thể không tồn tại và được ẩn khi lỗi.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint. Chờ Thành xem giao diện.
+
+### Kiểm tra và minh chứng
+Lint web pass; chưa kiểm tra toàn bộ ảnh SKU.
+
+---
+
+## P4 / thanh-20261206-kit-01
+
+* Thời gian ghi: 2026-12-06T00:01:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261205-kit
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ bộ thật khi khách đăng nhập rồi tiếp tục đưa vào giỏ.
+
+### Prompt
+Thành cung cấp issue bước 1.4 và yêu cầu tiếp tục theo quy trình kiểm tra trước commit.
+
+### Kết quả đề xuất
+Lưu items và phiên bản RuleSet trong sessionStorage, chuyển đăng nhập và gọi bulk sau khi quay về, giữ dữ liệu khi báo lỗi.
+
+### Phản biện
+Nếu mạng ngắt sau khi server đã xử lý, kết quả có thể không rõ; API bulk chưa được xác minh có hỗ trợ chống gửi lặp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra lint và build. Chờ Thành thử luồng trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, Vite cảnh báo kích thước bundle. Chưa kiểm thử luồng đăng nhập và thêm giỏ thực tế.
+
+## P4 / thanh-20261128-kitpreview-01
+
+* Thời gian ghi: 2026-11-28T21:11:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại
+* Mã phiên nhật ký: thanh-20261128-kitpreview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1 #363
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Chuẩn bị khối xem trước thông tin chuyến đi trên trang chủ.
+
+### Prompt
+
+Tóm lược: Thành gửi issue #363, yêu cầu làm trong folder mới và kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Codex tạo KitPreview với ba tình huống và bảng thông tin, kết nối vào trang chủ và thêm CSS responsive. Chưa có danh sách sản phẩm hay tổng từ Kit Engine.
+
+### Phản biện
+
+Chưa có phản biện từ Thành hoặc reviewer.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung; Thành yêu cầu thử trước, chưa commit.
+
+### Người kiểm tra
+
+Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Chưa kiểm tra thủ công; đang cài thư viện trong folder mới. API Kit và dữ liệu chụp thực tế từ engine chưa được xác minh.
+
+---
+
+## P4 / thanh-20261206-preview-01
+
+* Thời gian ghi: 2026-12-06T00:17:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.1, thanh-20261128-kitpreview-01.
+
+### Công cụ
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+Cập nhật nhánh và chuẩn bị kiểm tra dữ liệu mẫu trên trang chủ.
+
+### Prompt
+Thành yêu cầu cập nhật main mới nhất rồi cùng làm subtask đầu tiên.
+
+### Kết quả đề xuất
+Fast-forward đến 0c6eb5b, giữ code xem trước và nối lại mục nhật ký. Bật web cổng 5176.
+
+### Phản biện
+Bản nháp có hiệu ứng và lối vào của các bước tiếp theo, cần tách khi commit từng subtask.
+
+### Quyết định của nhóm
+Thành yêu cầu kiểm tra trước khi commit.
+
+### Người kiểm tra
+Codex chạy migration, lint, build. Chờ Thành kiểm tra ba câu mẫu trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Migration báo database đồng bộ, lint và build web pass, build cảnh báo kích thước bundle.
+
+---
+
+## P4 / thanh-20261206-preview-02
+
+* Thời gian ghi: 2026-12-06T00:28:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.2.
+
+### Công cụ
+Codex, API Kit cục bộ, ESLint và Vite.
+
+### Mục đích
+Chuẩn bị danh sách và tổng mẫu từ Kit Engine.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.2 để làm tiếp theo quy trình test trước commit.
+
+### Kết quả đề xuất
+Chụp kết quả ba chuyến từ API Kit RuleSet v1, hiển thị tuần tự các món, lý do và tổng đã gồm phí giao ước tính.
+
+### Phản biện
+Giá và tồn có thể thay đổi, ảnh chụp chỉ phản ánh thời điểm lấy dữ liệu. Mẫu biển có hai công dụng chưa tìm được SKU phù hợp.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex gọi API và chạy lint, build. Chờ Thành kiểm tra hiệu ứng và chuyển câu mẫu.
+
+### Kiểm tra và minh chứng
+API trả dữ liệu cho ba chuyến; lint và build web pass sau sửa lỗi TypeScript, build cảnh báo bundle.
+
+---
+
+## P4 / thanh-20261206-preview-03
+
+* Thời gian ghi: 2026-12-06T00:31:19+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.2, thanh-20261206-preview-02.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Sửa số thứ tự và cải thiện khả năng đọc danh sách mẫu.
+
+### Prompt
+Thành báo thiếu số và yêu cầu làm nổi bật nội dung, kiểm tra tính đúng đắn.
+
+### Kết quả đề xuất
+Hiện số theo từng dòng, chuyển tên công dụng sang tiếng Việt, đổi màu thẻ và làm nổi bật tổng. Giữ nội dung số lượng và tổng từ ảnh chụp API.
+
+### Phản biện
+Ảnh cho thấy số từ món thứ tư bị thiếu. Hai dòng chưa có SKU trong mẫu biển được đánh dấu riêng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex kiểm tra mã, lint và build. Chờ Thành kiểm tra lại giao diện.
+
+### Kiểm tra và minh chứng
+Lint, build web pass; build có cảnh báo bundle. Chưa chụp ảnh 1366 và 390 px.
+
+---
+
+## P4 / thanh-20261206-preview-04
+
+* Thời gian ghi: 2026-12-06T00:36:35+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-FD1-2.3.
+
+### Công cụ
+Codex, Git và ESLint.
+
+### Mục đích
+Kiểm tra liên kết từ chuyến đi mẫu sang Kit Builder.
+
+### Prompt
+Thành cung cấp issue bước 2.3 để tiếp tục.
+
+### Kết quả đề xuất
+Đối chiếu liên kết scenario, people, budget với form Kit Builder. Đồ mang sẵn chưa được truyền, có nhắc chọn lại trên giao diện.
+
+### Phản biện
+Cần test điều hướng và giá trị hiển thị thực tế trên trình duyệt.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex đọc code và chạy lint. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint web pass. Chưa xác minh thao tác bấm từng câu mẫu.
+
+---
+
+## P4 / thanh-20261206-preview-05
+
+* Thời gian ghi: 2026-12-06T00:40:11+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-FD1-2.3, thanh-20261206-preview-04.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Giữ thông tin thảm đã có khi chuyển từ chuyến mẫu sang Kit Builder.
+
+### Prompt
+Thành báo câu đi biển không tự chọn thảm mang sẵn.
+
+### Kết quả đề xuất
+Truyền sức chứa thảm qua URL, chọn sẵn thảm trong form, thêm ô nhập sức chứa và gửi thông tin cho API.
+
+### Phản biện
+Form trước đó chưa có sức chứa nên không thể gửi chính xác số chỗ thảm đáp ứng.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint, build. Chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+Lint và build web pass, build cảnh báo bundle. Web thử ở cổng 5177 trỏ tới API Kit cổng 3001.
+
+---
+
+## P4 / thanh-20261206-preview-06
+
+* Thời gian ghi: 2026-12-06T00:44:02+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261206-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-2.4.
+
+### Công cụ
+Codex, ESLint và Vite.
+
+### Mục đích
+Hoàn thiện bố cục và giảm chuyển động của khối xem trước.
+
+### Prompt
+Thành cung cấp yêu cầu bước 2.4 để kiểm tra 1366 px, 390 px và giảm chuyển động.
+
+### Kết quả đề xuất
+Bổ sung kiểu focus cho liên kết, điều chỉnh khoảng cách màn hình nhỏ và ngừng hiệu ứng hover khi giảm chuyển động.
+
+### Phản biện
+Chưa kiểm tra trực quan ở hai kích thước và chế độ giảm chuyển động.
+
+### Quyết định của nhóm
+Chưa có quyết định mới.
+
+### Người kiểm tra
+Codex chạy lint và build. Chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+Lint và build web pass; build cảnh báo bundle. Chưa có ảnh minh chứng.

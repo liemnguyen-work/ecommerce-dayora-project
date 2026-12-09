@@ -5,7 +5,18 @@ role: FD1
 phase: P3
 dates: "18/11 – 24/11/2026"
 ---
+
+> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+
 # P3 · FD1 Thành — Frontend 1 — khách hàng
+
+## Luồng hiện hành theo K12 — SePay
+
+Tại trang chi tiết đơn, bấm **Thanh toán bằng chuyển khoản QR**. Web gọi `POST /payments/sepay/:orderId`, hiển thị mã QR và thời hạn. Khách chuyển đúng số tiền và nội dung. Sau khi webhook được backend xác minh, đơn mới được ghi nhận đã thanh toán.
+
+Trong khi chờ, web kiểm tra đơn mỗi 3 giây và dừng khi hết hạn hoặc rời trang. Khi backend xác nhận `PAID`, web mở `/thanh-toan/ket-qua?orderId=…`. Trang kết quả đọc `GET /orders/:id` để phân biệt đã thanh toán, hết hạn và chưa thanh toán. Khi thử, dùng môi trường SePay Test mode đã được nhóm cấu hình.
+
+Các ví dụ về VNPay, Return và IPN bên dưới thuộc luồng cũ. Kết quả kiểm tra trước đây được giữ làm minh chứng lịch sử.
 
 > [!NOTE] Phase: [P3-OVERVIEW](../P3-OVERVIEW.md) (18/11 – 24/11/2026) · Vai trò: [ROLES](../../../docs/ROLES.md) · **Log AI của bạn:** [log cá nhân](../../../docs/ai-logs/thanh.md) · Mẫu: [mẫu log](../../../docs/ai-logs/TEMPLATE.md)
 

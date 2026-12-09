@@ -61,7 +61,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 - [A8. Thu hẹp phạm vi có chủ đích](../PITFALLS.md#a8)
 - [C1. Hai người cùng mua món cuối cùng](../PITFALLS.md#c1)
 - [C2. Không tin giá trình duyệt gửi lên](../PITFALLS.md#c2)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [C3. Kit Builder chọn hàng "rẻ" mà tổng lại đắt](../PITFALLS.md#c3)
 - [E5. Một task, một người chịu trách nhiệm, một vòng sửa](../PITFALLS.md#e5)
 

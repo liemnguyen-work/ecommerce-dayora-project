@@ -326,7 +326,7 @@ Backend phải kiểm tra quyền cho từng thao tác cần bảo vệ.
 
 
 
-**Mô tả:** Tạo giao dịch VNPay Sandbox, tiếp nhận và xác thực kết quả.
+**Mô tả:** Tích hợp SePay (QR chuyển khoản, Test mode khi phát triển; theo DECISIONS K12 từ 26/11/2026), khởi tạo QR cho đơn của khách và xác thực webhook tại máy chủ.
 
 
 
@@ -338,7 +338,7 @@ Backend phải kiểm tra quyền cho từng thao tác cần bảo vệ.
 
 
 
-**Tiêu chí nghiệm thu:** Kiểm tra chữ ký, đơn, số tiền và trạng thái; xử lý thành công, thất bại, hủy; không ghi nhận tiền hoặc cập nhật tồn nhiều lần khi nhận thông báo lặp.
+**Tiêu chí nghiệm thu:** Xác thực khóa `Apikey`, giao dịch tiền vào, số tài khoản, mã đơn và số tiền từ SePay; xử lý thanh toán thành công, hết hạn khi khách không chuyển khoản, sai khóa, sai tiền và webhook lặp. Chống trùng theo `id` giao dịch, không ghi nhận tiền hoặc cập nhật tồn nhiều lần; trình duyệt chỉ đọc trạng thái đơn.
 
 
 
@@ -532,7 +532,7 @@ Dữ liệu do người dùng gửi lên phải được kiểm tra ở cả ph�
 
 ### NFR04. Phân quyền và bảo mật hệ thống
 
-Kiểm soát truy cập theo vai trò tại tầng Backend; khách hàng không thể xem hoặc can thiệp đơn hàng và hồ sơ của người dùng khác; người dùng thông thường không thể gọi các API quản trị. Không lưu mật khẩu dạng văn bản thuần; không đưa khóa bí mật (API key, chuỗi kết nối cơ sở dữ liệu, khóa bí mật VNPay, khóa đặc quyền Supabase) vào mã nguồn Frontend hoặc kho lưu trữ GitHub công khai (AC07).
+Kiểm soát truy cập theo vai trò tại tầng Backend; khách hàng không thể xem hoặc can thiệp đơn hàng và hồ sơ của người dùng khác; người dùng thông thường không thể gọi các API quản trị. Không lưu mật khẩu dạng văn bản thuần; không đưa khóa bí mật (API key, chuỗi kết nối cơ sở dữ liệu, khóa webhook SePay, khóa đặc quyền Supabase) vào mã nguồn Frontend hoặc kho lưu trữ GitHub công khai (AC07).
 
 Có biện pháp phù hợp với XSS, SQL injection, CSRF theo cơ chế xác thực được lựa chọn. Hình ảnh tải lên phải được kiểm tra quyền, loại và dung lượng theo giới hạn cấu hình.
 
@@ -570,7 +570,7 @@ Công nghệ sử dụng: Node.js, NestJS, Express, TypeScript, React, Tailwind 
 
 
 
-VNPay Sandbox phục vụ thử nghiệm. Phí giao tính bằng bảng quy tắc, chưa tích hợp API vận chuyển.
+SePay Test mode phục vụ thử nghiệm. Phí giao tính bằng bảng quy tắc, chưa tích hợp API vận chuyển.
 
 
 

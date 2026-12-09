@@ -94,7 +94,7 @@ Mục lục: [A. Sản phẩm và giao diện](#a-sản-phẩm-và-giao-diện) 
 
 <a id="b2"></a>
 ### B2. Code khi quy tắc nghiệp vụ chưa chốt
-- **Dấu hiệu:** Phí giao, voucher, giữ tồn, IPN trễ, trạng thái đơn, dashboard... chưa ai chốt mà đã code.
+- **Dấu hiệu:** Phí giao, voucher, giữ tồn, webhook trễ, trạng thái đơn, dashboard... chưa ai chốt mà đã code.
 - **Nguyên nhân:** Muốn làm nhanh, bỏ qua bước chốt.
 - **Cách tránh:** Chốt D01–D10 trong `docs/DECISIONS.md` trước khi code phần liên quan. Mỗi quy tắc một mã để code, test, báo cáo cùng trích.
 - **Cách kiểm:** Mỗi test nghiệp vụ ghi mã quyết định nó kiểm.
@@ -151,11 +151,11 @@ Mục lục: [A. Sản phẩm và giao diện](#a-sản-phẩm-và-giao-diện) 
 - **Vai:** BD1, BD2, QA, PM.
 
 <a id="c4"></a>
-### C4. VNPay gọi IPN hai lần, hoặc gọi trễ
-- **Dấu hiệu:** Đơn bị trừ tồn hai lần, hoặc IPN đến sau khi đơn đã hủy.
-- **Nguyên nhân:** Coi mỗi IPN là sự kiện mới; không khóa đơn.
-- **Cách tránh:** Kiểm chữ ký trước (sai → `97`); khóa đơn (`FOR UPDATE`); số tiền phải bằng `total × 100` (sai → `04`); đơn đã xử lý → `02`, không trừ tồn lần hai. Chỉ IPN được đánh dấu đã trả tiền; trang Return chỉ để hiển thị. Xử lý IPN trễ theo D07.
-- **Cách kiểm:** Gửi IPN giả lập lặp, sai chữ ký, sai tiền, đến trễ; ghi mã trả về từng ca.
+### C4. SePay gửi webhook hai lần, hoặc gửi trễ
+- **Dấu hiệu:** Đơn bị trừ tồn hai lần, hoặc webhook tới sau khi đơn đã hủy/hết hạn.
+- **Nguyên nhân:** Coi mỗi lần nhận là giao dịch mới, thiếu kiểm tra id giao dịch hoặc không bảo vệ cập nhật đồng thời.
+- **Cách tránh:** Kiểm khóa Apikey trước (sai trả 401), kiểm tiền vào và đúng số tài khoản, mã đơn, số tiền. Lưu id giao dịch vào txnNo, dùng ràng buộc duy nhất (provider, txnNo), khóa dòng đơn trong transaction. Giao dịch lặp đã xử lý trả HTTP 200, không trừ tồn lần hai. Sai tiền được ghi nhận để đối soát, không tự xác nhận đơn. Webhook trễ xử lý theo D07.
+- **Cách kiểm:** Gửi cùng id hai lần, sai Apikey, sai tiền và giao dịch đến trễ. Đối chiếu Payment, OrderStatusLog và tồn kho trước/sau. Phân biệt test giả lập với webhook đến từ Test mode thật.
 - **Vai:** BD1, QA, DO.
 
 <a id="c5"></a>

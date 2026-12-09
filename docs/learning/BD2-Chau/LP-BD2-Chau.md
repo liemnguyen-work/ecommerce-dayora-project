@@ -68,7 +68,7 @@ Bạn tự xây phần này trong repo nhóm. Quy trình: [ROADMAP](../../ROADMA
 - [B1. Dữ liệu nguồn mâu thuẫn](../PITFALLS.md#b1)
 - [C2. Không tin giá trình duyệt gửi lên](../PITFALLS.md#c2)
 - [D3. Gửi thừa trường bị 400](../PITFALLS.md#d3)
-- [C4. VNPay gọi IPN hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
+- [C4. SePay gọi webhook hai lần, hoặc gọi trễ](../PITFALLS.md#c4)
 - [B3. Schema thiếu trường, không sửa schema](../PITFALLS.md#b3)
 - [C3. Kit Builder chọn hàng "rẻ" mà tổng lại đắt](../PITFALLS.md#c3)
 - [C6. Rate limit sau proxy](../PITFALLS.md#c6)

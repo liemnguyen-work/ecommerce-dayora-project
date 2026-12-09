@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth, type User } from '../lib/auth';
 import { expectedOf, getCart, previewOrder, savedVoucher, saveVoucher, type Cart, type Preview } from '../lib/cart';
 import { formatPrice } from '../lib/catalog';
+import { API_BASE } from '../lib/api';
 import '../catalog.css';
 
 type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province', string>>;
@@ -19,7 +20,6 @@ class ConfirmError extends Error {
   }
 }
 
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3000/api';
 
 function CheckoutForm({ user }: { user: User }) {
   const navigate = useNavigate();

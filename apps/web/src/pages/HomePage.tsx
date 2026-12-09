@@ -4,10 +4,19 @@ import StaggeredText from '../components/home/StaggeredText';
 import HomeSections from '../components/home/HomeSections';
 import './home-hero.css';
 
+function HeroPosterOverlay() {
+  return (
+    <div className="home-hero-poster-overlay" aria-hidden="true">
+      <div className="home-hero-poster-overlay-frame" />
+    </div>
+  );
+}
+
 let introSeenThisLoad = false;
 
 export default function HomePage() {
   const [ready, setReady] = useState(() => introSeenThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [introPlaying, setIntroPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const finish = useCallback(() => {
@@ -40,8 +49,9 @@ export default function HomePage() {
         {ready ? (
           <img className="home-hero-media" src="/hero-last-frame.webp" alt="" />
         ) : (
-          <video ref={videoRef} className="home-hero-media" src="/dayora-picnic-intro-optimized.mp4" poster="/hero-last-frame.webp" muted playsInline preload="auto" onEnded={finish} onError={finish} aria-label="Video giới thiệu DAYORA" />
+          <video ref={videoRef} className="home-hero-media" src="/dayora-picnic-intro-optimized.mp4" poster="/hero-last-frame.webp" muted playsInline preload="auto" onPlaying={() => setIntroPlaying(true)} onEnded={finish} onError={finish} aria-label="Video giới thiệu DAYORA" />
         )}
+        {(ready || !introPlaying) && <HeroPosterOverlay />}
         {ready ? (
           <div className="home-hero-copy">
             <p className="home-hero-eyebrow">PICNIC · HẸN HÒ · ĐI BIỂN</p>

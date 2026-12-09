@@ -1,3 +1,4 @@
+import { rules, validateRules } from './kit-rules-v1.js';
 
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -333,7 +334,7 @@ const items: Item[] = [
     volumeMl: 20000,
     lengthCm: 45,
     widthCm: 50,
-    useType: 'waste_bag',
+    useType: 'trash_bag',
   },
   {
     code: 'VS-002',
@@ -345,7 +346,7 @@ const items: Item[] = [
     unitQty: 100,
     lengthCm: 18,
     widthCm: 20,
-    useType: 'cleaning',
+    useType: 'tissue',
   },
   {
     code: 'VS-003',
@@ -369,7 +370,7 @@ const items: Item[] = [
     volumeMl: 35000,
     lengthCm: 55,
     widthCm: 65,
-    useType: 'waste_bag',
+    useType: 'trash_bag',
   },
   {
     code: 'VS-005',
@@ -455,7 +456,7 @@ const scenariosByProductName: Record<string, SeedScenario[]> = {
   'Thảm picnic cá nhân': ['PICNIC', 'BEACH'],
 
   // BL - Binh va ly (4 Product)
-  'Bình nước cá nhân 750 ml': ['PICNIC', 'BEACH'],
+  'Bình nước cá nhân 750 ml': ['PICNIC', 'BEACH', 'DATE'],
   'Ly picnic có nắp 350 ml': ['PICNIC', 'DATE'],
   'Bình nước cá nhân 500 ml': ['BEACH'],
   'Bình nước quai xách 1.000 ml': ['PICNIC', 'BEACH'],
@@ -473,7 +474,7 @@ const scenariosByProductName: Record<string, SeedScenario[]> = {
   'Túi giữ nhiệt đeo vai 12 lít': ['PICNIC', 'BEACH'],
 
   // VS - Ve sinh (5 Product)
-  'Túi thu gom rác 20 lít cuộn 20 túi': ['PICNIC', 'BEACH'],
+  'Túi thu gom rác 20 lít cuộn 20 túi': ['PICNIC', 'BEACH', 'DATE'],
   'Khăn giấy khô gói 100 tờ': ['PICNIC', 'DATE', 'BEACH'],
   'Khăn lau vải dùng lại': ['PICNIC', 'DATE'],
   'Túi thu gom rác 35 lít cuộn 15 túi': ['PICNIC', 'BEACH'],
@@ -490,13 +491,6 @@ const scenariosByProductName: Record<string, SeedScenario[]> = {
 function validateScenarioAssignments(): void {
   const productNames = new Set(items.map(getProductName));
   const assignedNames = Object.keys(scenariosByProductName);
-
-  if (productNames.size !== 26 || assignedNames.length !== 26) {
-    throw new Error(
-      'Scenario mapping must contain exactly 26 products',
-    );
-  }
-
   for (const productName of productNames) {
     const scenarios = scenariosByProductName[productName];
 
@@ -769,150 +763,6 @@ async function verifyCatalogInDatabase(): Promise<void> {
 }
 
 
-type Scenario = 'PICNIC' | 'DATE' | 'BEACH';
-
-type KitRule = {
-  scenario: Scenario;
-  useType: string;
-  essential: boolean;
-  mode: 'shared' | 'per_person';
-  perPerson: number;
-  unit: string;
-};
-
-const scenarios: Scenario[] = ['PICNIC', 'DATE', 'BEACH'];
-
-// Task #153: RuleSet v1
-// Định mức demo theo tài liệu KIT-RULES-PROPOSAL.
-// TC mặc định không được tự thêm vào bộ kit.
-
-const ruleTemplates = [
-  {
-    useType: 'seating',
-    mode: 'shared',
-    perPerson: 1,
-    unit: 'người được đáp ứng',
-  },
-  {
-    useType: 'drink_personal',
-    mode: 'per_person',
-    perPerson: 1,
-    unit: 'bình',
-  },
-  {
-    useType: 'food_container',
-    mode: 'per_person',
-    perPerson: 1,
-    unit: 'hộp',
-  },
-  {
-    useType: 'utensils',
-    mode: 'per_person',
-    perPerson: 1,
-    unit: 'bộ',
-  },
-  {
-    useType: 'drink_cup',
-    mode: 'per_person',
-    perPerson: 1,
-    unit: 'ly',
-  },
-  {
-    useType: 'tissue',
-    mode: 'per_person',
-    perPerson: 5,
-    unit: 'tờ',
-  },
-  {
-    useType: 'trash_bag',
-    mode: 'per_person',
-    perPerson: 1,
-    unit: 'túi rời',
-  },
-] as const;
-
-// Phân loại thiết yếu theo tài liệu đã chọn
-const essentialByScenario: Record<Scenario, string[]> = {
-  PICNIC: [
-    'seating',
-    'drink_personal',
-    'food_container',
-    'tissue',
-    'trash_bag',
-  ],
-  DATE: [
-    'seating',
-    'drink_personal',
-    'tissue',
-    'trash_bag',
-  ],
-  BEACH: [
-    'seating',
-    'drink_personal',
-    'tissue',
-    'trash_bag',
-  ],
-};
-
-// Tạo 21 quy tắc: 3 tình huống x 7 công dụng
-const rules: KitRule[] = scenarios.flatMap((scenario) =>
-  ruleTemplates.map((template) => ({
-    ...template,
-    scenario,
-    essential: essentialByScenario[scenario].includes(
-      template.useType
-    ),
-
-    // BEACH cần 10 tờ khăn giấy/người
-    perPerson:
-      scenario === 'BEACH' && template.useType === 'tissue'
-        ? 10
-        : template.perPerson,
-  }))
-);
-
-function validateRules(rulesToValidate: KitRule[]): void {
-  if (rulesToValidate.length !== 21) {
-    throw new Error('RuleSet v1 must contain exactly 21 rules');
-  }
-
-  for (const scenario of scenarios) {
-    const scenarioRules = rulesToValidate.filter(
-      (rule) => rule.scenario === scenario
-    );
-
-    if (scenarioRules.length !== 7) {
-      throw new Error(
-        `${scenario} must contain exactly 7 rules`
-      );
-    }
-
-    const useTypes = scenarioRules.map(
-      (rule) => rule.useType
-    );
-
-    if (new Set(useTypes).size !== 7) {
-      throw new Error(
-        `Duplicate useType in scenario ${scenario}`
-      );
-    }
-
-    for (const rule of scenarioRules) {
-      if (
-        !Number.isFinite(rule.perPerson) ||
-        rule.perPerson <= 0 ||
-        !rule.unit.trim()
-      ) {
-        throw new Error(
-          `Invalid rule: ${scenario}/${rule.useType}`
-        );
-      }
-    }
-  }
-
-  console.log('RuleSet validated: 21 rules');
-}
-
 async function seedRuleSet(adminId: string): Promise<void> {
   validateRules(rules);
 
@@ -1008,34 +858,35 @@ async function main(): Promise<void> {
     const productName = getProductName(item);
     const slug = makeSlug(productName);
 
-    // Chỉ các trường cần đồng bộ khi chạy seed lại
-const productData = {
-  name: productName,
-  categoryId,
-  material: item.material,
-};
+    // Chỉ đồng bộ thông tin cơ bản khi chạy lại seed
+    const productData = {
+      name: productName,
+      categoryId,
+      material: item.material,
+    };
 
-const scenarios = scenariosByProductName[productName];
+    const scenarios = scenariosByProductName[productName];
 
-if (!scenarios || scenarios.length === 0) {
-  throw new Error(
-    `Missing scenarios for product: ${productName}`,
-  );
-}
-const product = await prisma.product.upsert({
-  where: { slug },
-  update: {
-    ...productData,
-    scenarios: {
-      set: scenarios,
-    },
-  },
-  create: {
-    slug,
-    ...productData,
-    scenarios,
-  },
-});
+    if (!scenarios || scenarios.length === 0) {
+      throw new Error(
+        `Missing scenarios for product: ${productName}`,
+      );
+    }
+
+    const product = await prisma.product.upsert({
+      where: { slug },
+      // Giữ nguyên scenarios do admin chỉnh sửa
+      update: {
+        ...productData,
+      },
+      // Chỉ gán scenarios khi tạo sản phẩm mới
+      create: {
+        slug,
+        ...productData,
+        scenarios,
+      },
+    });
+
     const code = `DAY-${item.code}`;
 
     // Không đưa stock và reserved vào skuData

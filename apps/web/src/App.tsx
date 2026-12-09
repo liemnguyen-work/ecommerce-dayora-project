@@ -13,7 +13,9 @@ import ProductPage from './pages/ProductPage';
 import AboutPage from './pages/AboutPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
-import OrderCreatedPage from './pages/OrderCreatedPage';
+import OrderPage from './pages/OrderPage';
+import PaymentResultPage from './pages/PaymentResultPage';
+import KitBuilderPage from './pages/KitBuilderPage';
 import './motion.css';
 
 function ScrollOnNavigation() {
@@ -49,15 +51,6 @@ function ScrollOnNavigation() {
   return null;
 }
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <main className="min-h-screen bg-paper p-8 text-ink">
-      <h1>{title}</h1>
-      <p>Trang đang xây dựng.</p>
-    </main>
-  );
-}
-
 export default function App() {
   return (
     <>
@@ -71,10 +64,11 @@ export default function App() {
         <Route path="/dang-ky" element={<RegisterPage />} />
         <Route path="/ve-chung-toi" element={<AboutPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/tao-bo" element={<Placeholder title="Tạo bộ" />} />
+        <Route path="/tao-bo" element={<KitBuilderPage />} />
         <Route path="/gio-hang" element={<CartPage />} />
         <Route path="/thanh-toan" element={<CheckoutPage />} />
-        <Route path="/don-hang/:id" element={<OrderCreatedPage />} />
+        <Route path="/thanh-toan/ket-qua" element={<PaymentResultPage />} />
+        <Route path="/don-hang/:id" element={<OrderPage />} />
         <Route path="/tai-khoan" element={<AccountPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1></main>} />

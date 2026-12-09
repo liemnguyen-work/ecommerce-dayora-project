@@ -1607,3 +1607,85 @@ Giữ câu trả lời ở mức ngắn, tập trung vào mục đích, rủi ro
 - Có đủ bốn nội dung kiểm tra.
 - Nội dung bám theo kết quả thực hiện PRJ-P2-PD-1.1 đến PRJ-P2-PD-1.3.
 - Nhật ký không ghi nhận reviewer đã nghiệm thu khi chưa có xác nhận.
+
+---
+
+## P3 — Rà soát giao diện chi tiết đơn hàng / DAT-20261122-P3-001
+
+* **Thời gian ghi:** 22/11/2026
+* **Người thực hiện:** Đạt (PD)
+* **Loại mục:** Hoạt động
+
+### Mục đích
+
+Kiểm tra giao diện chi tiết đơn hàng trên desktop và mobile, đồng thời ghi nhận các điểm cần cải thiện.
+
+### Quá trình thực hiện
+
+Đạt trực tiếp chạy dự án, tạo đơn thử nghiệm, kiểm tra giao diện, kiểm tra chuyển hướng thanh toán và chụp ảnh minh chứng. AI được sử dụng để hỗ trợ rà soát cách trình bày báo cáo.
+
+### Kết quả
+
+- Giao diện hiển thị được ở hai kích thước kiểm tra.
+- Chuyển hướng sang môi trường thanh toán thử nghiệm thành công.
+- Có đủ ảnh minh chứng desktop và mobile.
+- Các điểm cần cải thiện đã được ghi trong báo cáo.
+
+---
+
+## P3 — Đối chiếu giao diện đơn hàng và tài khoản
+
+- **Ngày ghi:** 30/11/2026
+- **Người thực hiện:** Đạt (PD)
+- **Phạm vi:** PRJ-P3-PD-1, nhánh `prj/p3-pd-1`
+
+### Công việc và kết quả
+
+Đạt khảo sát trang chi tiết đơn hàng và bốn tab tài khoản tại viewport 1366 px, 390 px; thao tác trên giao diện, chụp ảnh minh chứng và ghi nhận các trạng thái có dữ liệu, trạng thái rỗng. Báo cáo `docs/report/ux/P3-doi-chieu.md` tổng hợp các điểm cần cải thiện, mức ưu tiên và phương án xử lý. Ảnh VNPay được ghi rõ là minh chứng lịch sử trước quyết định chuyển sang SePay, không dùng để kết luận luồng QR đã hoạt động.
+
+### AI hỗ trợ
+
+ChatGPT hỗ trợ sắp xếp kết quả khảo sát, đề xuất cách diễn đạt báo cáo, bảng ưu tiên, bản nháp câu trả lời kiểm tra kiến thức và các bước kiểm tra Git. Đạt cung cấp kết quả quan sát, thực hiện thao tác, lưu file, commit và push trên nhánh của mình. Phần kiến thức cần được Đạt đọc lại và luyện giải thích trước khi xác nhận hoàn thành checklist ở issue cha.
+
+---
+
+## P5 / DAT-20261206-7C41D9B3-001
+
+* Thời gian ghi: 2026-12-06T18:12:21+07:00
+* Thời gian thực hiện: 06/12/2026, trong phiên làm việc này
+* Mã phiên nhật ký: DAT-20261206-7C41D9B3
+* Người prompt: Đạt
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PD-1.3
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Cập nhật bảng nguồn P5 và xử lý dấu sao trên ảnh hero ở lớp giao diện.
+
+### Prompt
+
+Tóm lược: Đạt cung cấp thông tin bàn giao về nguồn ảnh, chuỗi khung WebP, poster và video. Đạt yêu cầu cập nhật bảng nguồn và thực hiện thay đổi giao diện.
+
+### Kết quả đề xuất
+
+Cập nhật bảng nguồn và dùng lớp phủ lấy nền cỏ lân cận để che dấu sao khi hiển thị ảnh hero hoặc poster intro. Tệp ảnh gốc được giữ nguyên.
+
+### Phản biện
+
+Tên dịch vụ AI tạo ảnh home và bộ story chưa có bằng chứng cụ thể. FFmpeg được ghi riêng là công cụ xử lý tệp.
+
+### Quyết định của nhóm
+
+Theo thông tin bàn giao Đạt cung cấp, dấu sao được xử lý ở giao diện và file gốc được giữ nguyên. Đạt xác nhận quyền dùng trong DAYORA và 30 ảnh SKU đều được tạo bằng ChatGPT.
+
+### Người kiểm tra
+
+Codex kiểm tra cấu trúc bảng, đường dẫn và bản vá. Chờ Đạt kiểm tra giao diện trên bản chạy của nhóm.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu 61 dòng với danh sách tệp Git, kiểm tra manifest và cách dùng ảnh trong hai trạng thái của trang chủ. Chưa kiểm tra trên bản chạy của dự án. Tệp bàn giao gồm `docs/SOURCE-INVENTORY.md`, `docs/ai-logs/dat.md`, `apps/web/src/pages/HomePage.tsx` và `apps/web/src/pages/home-hero.css`.

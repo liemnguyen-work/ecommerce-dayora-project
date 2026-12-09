@@ -1,3 +1,5 @@
+> **Cập nhật SePay — K12/D12:** Câu trả lời bên dưới ghi lại bài tự đánh giá VNPay cũ. Hiện tại chủ đơn nhận QR, webhook SePay xác thực Apikey và xử lý giao dịch một lần trong transaction. Giao dịch không tìm thấy đơn được lưu trong PaymentWebhookEvent; đơn hủy tay không tự xác nhận lại, đơn hết hạn được xử lý theo tồn và lượt voucher.
+
 # Kiểm tra kiến thức PRJ-P3-BD1-2
 
 - [x] Mỗi `it(...)` trong `payments.spec.ts` kiểm tra điều gì? Viết một dòng cho mỗi ca.

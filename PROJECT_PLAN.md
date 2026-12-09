@@ -147,7 +147,7 @@ Lịch 8 phase, mỗi phase 1 tuần, chi tiết ở [PHASES](phases/PHASES.md).
 | P0 | Khởi động và nền móng | 28/10 – 03/11/2026 | Buổi 2, hạn 04/11 |
 | P1 | Catalog, tài khoản và giao diện nền | 04/11 – 10/11/2026 | chưa có |
 | P2 | Giỏ hàng, voucher, phí giao, checkout | 11/11 – 17/11/2026 | chưa có |
-| P3 | Thanh toán VNPay, đơn hàng, tồn kho, đánh giá | 18/11 – 24/11/2026 | chưa có |
+| P3 | Thanh toán SePay, đơn hàng, tồn kho, đánh giá | 18/11 – 24/11/2026 | chưa có |
 | P4 | Kit Builder | 25/11 – 01/12/2026 | chưa có |
 | P5 | Quản trị quy tắc, dashboard, bảo mật | 02/12 – 08/12/2026 | chưa có |
 | P6 | Kiểm thử tổng, usability, Innovation có điều kiện | 09/12 – 15/12/2026 | chưa có |
@@ -221,7 +221,7 @@ Không đưa khóa bí mật lên GitHub hoặc Frontend. Kiểm tra quyền t�
 
 
 
-Thử VNPay và môi trường triển khai sớm; kiểm tra kết nối, HTTPS và cấu hình. Theo dõi giới hạn dịch vụ, chuẩn bị dữ liệu sao lưu và hướng khôi phục.
+Thử SePay và môi trường triển khai sớm; kiểm tra kết nối, HTTPS và cấu hình. Theo dõi giới hạn dịch vụ, chuẩn bị dữ liệu sao lưu và hướng khôi phục.
 
 
 
