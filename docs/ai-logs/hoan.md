@@ -7353,3 +7353,27 @@ Châu thống nhất lines là bộ trước chỉnh, change chứa thay đổi.
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change kit-quantity-change`: 63/63 pass. `npm run lint -w api` và `npm run build -w api` pass; chưa kiểm thử HTTP với DTO của Châu. Engine nhận snapshot từ client và chưa xác minh snapshot là trạng thái thực trước chỉnh.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp task AI đọc mô tả chuyến đi và tài liệu P6. Kiểm tra dependency Kit Engine đã nằm trong main; tạo nhánh prj/p6-bd1-1 và test HTTP với Gemini fetch và RuleSet mock. Dùng giới hạn text 3–300 theo sub-issue; tài liệu phase ghi 1–500 nên cần reviewer đối chiếu. Test giả định HTTP 201 cho POST thành công.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 6/6 ca fail vì route chưa tồn tại, trả 404. Chưa xác nhận các assertion nằm sau lần kiểm tra HTTP đầu tiên. Chưa dùng Gemini key hoặc gọi dịch vụ Gemini thật. Test chờ QA review trước khi chốt.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA kiểm tra bộ test.
+
+### Bổ sung kiểm thử sau đối chiếu tài liệu QA
+
+QA AI-05 yêu cầu Gemini trả JSON hỏng thì API trả 502. Hoàn đồng ý bổ sung ca này. Chạy lại `npm test -w api -- kit-ai`: 7/7 ca fail vì route chưa tồn tại và trả 404; chưa kiểm chứng xử lý JSON hỏng sau khi route được triển khai. QA cũng ghi HTTP 201 khi thành công và giới hạn text 3–300 ký tự.

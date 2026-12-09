@@ -1,0 +1,74 @@
+﻿import 'reflect-metadata';
+import { ValidationPipe, type INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import request from 'supertest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { KitModule } from './kit.module.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+
+const validText = 'Nhom 4 nguoi di picnic ngan sach 800k';
+const rules = [{ scenario: 'PICNIC', useType: 'drink', essential: true, mode: 'per_person', perPerson: 1 }];
+const result = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 2 }], note: 'Picnic' };
+const gemini = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+
+describe('POST /api/kits/ai-parse acceptance', () => {
+  let app: INestApplication;
+  let fetchMock: ReturnType<typeof vi.fn>;
+  beforeEach(async () => {
+    vi.stubEnv('GEMINI_API_KEY', 'fake-key-for-tests');
+    vi.stubEnv('GEMINI_MODEL', 'test-model');
+    vi.stubEnv('DISABLE_RATE_LIMIT', '0');
+    fetchMock = vi.fn().mockImplementation(async () => gemini(result));
+    vi.stubGlobal('fetch', fetchMock);
+    const module = await Test.createTestingModule({ imports: [KitModule] })
+      .overrideProvider(PrismaService).useValue({ ruleSet: { findFirst: vi.fn().mockResolvedValue({ version: 1, rules }) } }).compile();
+    app = module.createNestApplication();
+    app.setGlobalPrefix('api');
+    app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
+    await app.init();
+  });
+  afterEach(async () => { await app.close(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+  it('kiểm tra text', async () => {
+    for (const text of ['', '  ', 'ab', 'x'.repeat(301)]) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text }).expect(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it('gửi schema, key và văn bản, trả kết quả 800k', async () => {
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    expect(response.body).toMatchObject({ scenario: 'PICNIC', people: 4, budget: 800000 });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const options = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(new Headers(options.headers).get('x-goog-api-key')).toBe('fake-key-for-tests');
+    const body = JSON.parse(String(options.body));
+    expect(body.generationConfig).toMatchObject({ responseMimeType: 'application/json', responseSchema: expect.any(Object) });
+    expect(JSON.stringify(body)).toContain(validText);
+  });
+  it('lọc useType lạ và cắt note', async () => {
+    fetchMock.mockImplementation(async () => gemini({ ...result, owned: [...result.owned, { useType: 'speaker', quantity: 1 }], note: '<script>alert(1)</script>' + 'x'.repeat(220) }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    expect(response.body.owned).toEqual([expect.objectContaining({ useType: 'drink', quantity: 2 })]);
+    expect(response.body.note).not.toContain('<');
+    expect(response.body.note.length).toBeLessThanOrEqual(200);
+  });
+  it('trả 503 khi thiếu key hoặc fetch lỗi, timeout, 429', async () => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(503);
+    vi.stubEnv('GEMINI_API_KEY', 'fake-key-for-tests');
+    fetchMock.mockRejectedValueOnce(new Error('network')).mockRejectedValueOnce(Object.assign(new Error('timeout'), { name: 'TimeoutError' })).mockResolvedValueOnce(new Response('', { status: 429 }));
+    for (let i = 0; i < 3; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(503);
+  });
+  it('giới hạn 10 lượt theo IP', async () => {
+    for (let i = 0; i < 10; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(429);
+    expect(Number(response.headers['retry-after'])).toBeGreaterThan(0);
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+  });
+  it('rejects AI output with people outside 1 to 8', async () => {
+    fetchMock.mockImplementation(async () => gemini({ ...result, people: 12 }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(422);
+  });
+  it('trả 502 khi Gemini trả JSON hỏng', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{' }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(502);
+  });
+});
