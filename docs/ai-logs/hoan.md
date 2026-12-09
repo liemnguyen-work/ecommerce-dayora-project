@@ -7405,3 +7405,23 @@ Hoàn tự điền sau khi xem kết quả.
 ### Kiểm tra
 
 `npm test -w api -- auth-locked-cookie.http.spec.ts auth-active-cookie.http.spec.ts`: 2/2 pass; lint API pass. Trên DAYORA-QA dùng tài khoản thử riêng: đăng ký 201, đăng nhập 201, cookie gọi auth/me nhận 200; sau khi khóa user, cùng cookie nhận 401 với thông báo yêu cầu. Đã mở lại tài khoản thử. SHA hiện chạy trên API QA chưa được xác minh trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-idor-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.3
+
+### Công cụ và mục đích
+
+Codex, API QA và PostgreSQL QA; kiểm tra truy cập chéo tài nguyên giữa hai tài khoản khách thử.
+
+### Kết quả và kiểm tra
+
+Tạo hai tài khoản thử, đơn và dòng giỏ của B; B xem đơn nhận 200. A thử xem đơn, hủy đơn, tạo thanh toán SePay và xóa dòng giỏ của B: bốn phản hồi 404. Database ghi nhận sau kiểm tra đơn vẫn chờ thanh toán và dòng giỏ còn tồn tại. Đã ghi môi trường và giới hạn vào docs/report/security/IDOR.md; chưa xác minh SHA API QA trùng nhánh P5.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; reviewer và QA cần kiểm tra độc lập.
