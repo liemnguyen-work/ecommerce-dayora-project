@@ -7353,3 +7353,99 @@ Châu thống nhất lines là bộ trước chỉnh, change chứa thay đổi.
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change kit-quantity-change`: 63/63 pass. `npm run lint -w api` và `npm run build -w api` pass; chưa kiểm thử HTTP với DTO của Châu. Engine nhận snapshot từ client và chưa xác minh snapshot là trạng thái thực trước chỉnh.
+
+---
+
+## Phase 5 / hoan-20261209-active-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.1
+
+### Công cụ và mục đích
+
+Codex, Git, Vitest và Supertest; kiểm tra xác thực cookie của tài khoản hoạt động.
+
+### Prompt và kết quả đề xuất
+
+Hoàn cung cấp nội dung task P5. Kiểm tra origin/main thấy JwtAuthGuard đã xác thực token và gọi AuthService.getUser; hàm getUser đã từ chối tài khoản không hoạt động. Thêm test HTTP dùng token ký thật, nhiều cookie và Prisma mock; không sửa logic guard đã có.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+Test auth-active-cookie.http.spec.ts: 1/1 pass; ca auth.spec.ts tên yêu cầu: 1 pass. Lệnh security.spec.ts -t guard bỏ qua cả 5 ca, không có ca được chạy. Lint API pass. Chưa kiểm tra database thật hoặc đăng nhập trên ứng dụng deploy.
+
+### Kiểm tra bổ sung trên API QA
+
+Sau lần đăng nhập hết thời gian chờ, thử lại với tài khoản khách thử: POST /api/auth/login trả HTTP 201; dùng cookie nhận được gọi GET /api/auth/me trả HTTP 200, có id, role CUSTOMER, isActive true, không trả passwordHash. Kiểm tra qua API QA dùng database QA; chưa xác minh SHA đang triển khai tại thời điểm thử có trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-locked-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.2
+
+### Công cụ và mục đích
+
+Codex, Vitest, Supertest và API QA; kiểm tra cookie cũ sau khi tài khoản bị khóa.
+
+### Prompt và kết quả đề xuất
+
+Hoàn yêu cầu tiếp tục bước 2. Code getUser trên main đã từ chối tài khoản bị khóa; bổ sung test HTTP đăng nhập, giữ cookie, chuyển isActive thành false trong Prisma mock, xác nhận 401 và kiểm tra trường hợp user không tồn tại.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+`npm test -w api -- auth-locked-cookie.http.spec.ts auth-active-cookie.http.spec.ts`: 2/2 pass; lint API pass. Trên DAYORA-QA dùng tài khoản thử riêng: đăng ký 201, đăng nhập 201, cookie gọi auth/me nhận 200; sau khi khóa user, cùng cookie nhận 401 với thông báo yêu cầu. Đã mở lại tài khoản thử. SHA hiện chạy trên API QA chưa được xác minh trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-idor-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.3
+
+### Công cụ và mục đích
+
+Codex, API QA và PostgreSQL QA; kiểm tra truy cập chéo tài nguyên giữa hai tài khoản khách thử.
+
+### Kết quả và kiểm tra
+
+Tạo hai tài khoản thử, đơn và dòng giỏ của B; B xem đơn nhận 200. A thử xem đơn, hủy đơn, tạo thanh toán SePay và xóa dòng giỏ của B: bốn phản hồi 404. Database ghi nhận sau kiểm tra đơn vẫn chờ thanh toán và dòng giỏ còn tồn tại. Đã ghi môi trường và giới hạn vào docs/report/security/IDOR.md; chưa xác minh SHA API QA trùng nhánh P5.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; reviewer và QA cần kiểm tra độc lập.
+
+---
+
+## Phase 5 / hoan-20261209-knowledge-check-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn cung cấp nội dung bước tự kiểm tra kiến thức. Codex tạo khung câu hỏi với checklist chưa đánh dấu để Hoàn tự trả lời theo yêu cầu của task.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi hoàn thành bài tự kiểm tra.
+
+### Kiểm tra
+
+Đã tạo khung; chưa nhận câu trả lời, chưa commit hoặc push bước này.
+
+### Bổ sung sau tự đánh giá
+
+Hoàn cung cấp câu trả lời cho bốn mục và hai câu luyện thêm. Codex nhận xét nội dung phù hợp; kết quả IDOR chỉ phản ánh các route và môi trường QA đã kiểm tra. Đã ghi câu trả lời của Hoàn và đánh dấu checklist trong file tự kiểm tra; chưa xác nhận reviewer đã hỏi hoặc PR đã merge.
