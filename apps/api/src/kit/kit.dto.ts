@@ -10,6 +10,8 @@ import {
   IsString,
   Matches,
   Max,
+  MaxLength,
+  MinLength,
   Min,
   ValidateIf,
   ValidateNested,
@@ -103,4 +105,12 @@ export class AdjustKitDto extends BuildKitDto {
   @ValidateNested()
   @Type(() => KitChangeDto)
   change?: KitChangeDto;
+}
+
+export class KitAiDto {
+  @IsString()
+  @MinLength(3)
+  @MaxLength(300)
+  @Matches(/\S/)
+  text!: string;
 }

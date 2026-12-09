@@ -6,10 +6,12 @@ import {
   Inject,
   Post,
   Query,
+  ServiceUnavailableException,
+  ValidationPipe,
 } from '@nestjs/common';
 import { IsIn, IsNotEmpty, IsString } from 'class-validator';
 import { KitService } from './kit.service';
-import { AdjustKitDto, BuildKitDto } from './kit.dto';
+import { AdjustKitDto, BuildKitDto, KitAiDto } from './kit.dto';
 
 export class KitOptionsDto {
   @IsIn(['PICNIC', 'DATE', 'BEACH'])
@@ -26,6 +28,12 @@ export class KitController {
     @Inject(KitService)
     private readonly kit: KitService,
   ) {}
+
+  @Post('ai-parse')
+  parse(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiDto) {
+    void input;
+    throw new ServiceUnavailableException('AI feature is not configured');
+  }
 
   @Post('build')
   build(@Body() input: BuildKitDto) {

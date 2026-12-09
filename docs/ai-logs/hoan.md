@@ -7377,3 +7377,23 @@ Hoàn tự điền sau khi xem kết quả; QA kiểm tra bộ test.
 ### Bổ sung kiểm thử sau đối chiếu tài liệu QA
 
 QA AI-05 yêu cầu Gemini trả JSON hỏng thì API trả 502. Hoàn đồng ý bổ sung ca này. Chạy lại `npm test -w api -- kit-ai`: 7/7 ca fail vì route chưa tồn tại và trả 404; chưa kiểm chứng xử lý JSON hỏng sau khi route được triển khai. QA cũng ghi HTTP 201 khi thành công và giới hạn text 3–300 ký tự.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-text-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục kiểm tra text. Codex thêm KitAiDto kiểm tra chuỗi 3–300 ký tự và có ký tự không phải khoảng trắng; route kiểm tra DTO và tạm trả 503 cho yêu cầu hợp lệ cho đến khi dịch vụ Gemini được thực hiện ở bước sau. Test nghiệm thu trước chưa có xác nhận QA duyệt.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai.spec.ts -t "kiểm tra text"`: 1 pass, 6 skipped. `npm test -w api -- kit-ai-dto.spec.ts`: 2/2 pass với dữ liệu giả lập. `npm run build -w api`: pass; Prisma thông báo có phiên bản mới. Chưa gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test trước.
