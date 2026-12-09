@@ -36,7 +36,7 @@ export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
 }
 
 export class KitAdjustmentError extends Error {
-  constructor(public readonly ruleId: string, message: string) {
+  constructor(public readonly ruleId: string, message: string, public readonly overBy?: number) {
     super(message);
     this.name = 'KitAdjustmentError';
   }
@@ -130,7 +130,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
   const shippingFee = 30000;
   const total = subtotal + shippingFee;
   if (input.change && input.budget !== undefined && beforeChange && total > input.budget && total > beforeChange.total) {
-    throw new KitAdjustmentError(input.change.ruleId, 'Thay \u0111\u1ed5i l\u00e0m t\u0103ng t\u1ed5ng ti\u1ec1n v\u01b0\u1ee3t ng\u00e2n s\u00e1ch.');
+    throw new KitAdjustmentError(input.change.ruleId, 'Thay \u0111\u1ed5i l\u00e0m t\u0103ng t\u1ed5ng ti\u1ec1n v\u01b0\u1ee3t ng\u00e2n s\u00e1ch.', total - input.budget);
   }
   const overBy = input.budget === undefined ? 0 : Math.max(0, total - input.budget);
 

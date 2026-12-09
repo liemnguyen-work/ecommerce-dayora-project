@@ -153,6 +153,7 @@ export class KitService {
         throw new UnprocessableEntityException({
           message: error.message,
           ruleId: error.ruleId,
+          ...(error.overBy !== undefined ? { overBy: error.overBy } : {}),
         });
       }
 

@@ -7769,3 +7769,19 @@ Hoàn chuyển xác nhận của Liêm: đổi SKU không gửi quantity thì t�
 ### Kiểm tra và phản biện
 
 `npm test -w api -- kit-engine kit-ai kit-http`: 77 pass, 7 fail. Hai ca chat dừng ở HTTP 404 nên assertion phía sau chưa chạy; các ca còn lại đỏ do thiếu overBy hoặc chưa tự tính/chuẩn hóa. `npm run lint -w api`: pass. Hợp đồng chat cần Châu, Thành và QA đối chiếu; Ngọc cập nhật expected test P4 theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-overby-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.2
+
+### Mục đích và kết quả
+
+Codex thêm overBy vào KitAdjustmentError khi điều chỉnh làm tăng tổng vượt ngân sách, đồng thời đưa số tiền vượt vào phản hồi 422 của service; các loại lỗi khác không thêm trường này.
+
+### Kiểm tra
+
+Ca KB-26 pass; kit-http 17/17 pass; các test ngân sách và số lượng hiện tại 11/11 pass. Lint và build API pass. Chưa triển khai bước tự tính lại số lượng theo quyết định P6; test P4 cũ cần Ngọc phối hợp cập nhật.
