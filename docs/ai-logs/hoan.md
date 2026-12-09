@@ -7849,3 +7849,19 @@ Hoàn tự giải thích test engine, test AI, bốn bước và khó khăn. Cod
 ### Phản biện và kiểm tra
 
 Hoàn giải thích đúng cách tính thảm sau khi trừ đồ tự lo và lý do giữ owned khi không mua lại. Hai test P4 cũ còn cần cập nhật theo quyết định P6; test AI dùng Gemini giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-kit-p4-expected-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3, PR #790
+
+### Mục đích và kết quả
+
+Theo quyết định P6 của Liêm và yêu cầu của Hoàn, Codex cập nhật hai test P4: đổi SKU không gửi quantity tự tính lại, đồng thời giữ kiểm tra quantity được gửi rõ. Các ca sức chứa, tồn kho và ngân sách không bị bỏ. Ngọc cần đối chiếu thay đổi expected khi review.
+
+### Kiểm tra
+
+`npm test`: 367/367 pass; `npm run lint`: pass. Cần push thay đổi rồi kiểm tra lại CI trên GitHub; chưa xác nhận CI hoặc reviewer đã duyệt.
