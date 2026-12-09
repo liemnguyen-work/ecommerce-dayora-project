@@ -208,3 +208,107 @@ describe('Auth', () => {
     expect(rolesGuard.canActivate(context)).toBe(false);
   });
 });
+
+// OAuth acceptance tests: Supabase and Prisma are mocked, no real credentials are used.
+import { Test } from '@nestjs/testing';
+import type { INestApplication } from '@nestjs/common';
+import request from 'supertest';
+import { afterEach, beforeEach } from 'vitest';
+import { AuthModule } from './auth.module.js';
+import { ConfigService as RuntimeConfigService } from '@nestjs/config';
+import { PrismaService as RuntimePrismaService } from '../prisma/prisma.service.js';
+
+const oauthUser = { id: 'oauth-user', email: 'user@example.test', fullName: 'Test User', phone: null, role: 'CUSTOMER', isActive: true, createdAt: new Date('2026-01-01T00:00:00Z') };
+const oauthIdentity = { email: ' User@Example.Test ', email_confirmed_at: '2026-01-01T00:00:00Z', user_metadata: { full_name: 'Test User' } };
+
+describe('OAuth acceptance', () => {
+  let app: INestApplication;
+  let findUnique: ReturnType<typeof vi.fn>;
+  let create: ReturnType<typeof vi.fn>;
+  let fetchMock: ReturnType<typeof vi.fn>;
+  let values: Record<string, string>;
+  beforeEach(async () => {
+    values = { JWT_SECRET: 'oauth-test-secret', SUPABASE_URL: 'https://supabase.example.test', SUPABASE_ANON_KEY: 'public-test-key', NODE_ENV: 'test' };
+    findUnique = vi.fn().mockResolvedValue(null);
+    create = vi.fn().mockResolvedValue(oauthUser);
+    fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(oauthIdentity), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const module = await Test.createTestingModule({ imports: [AuthModule] })
+      .overrideProvider(RuntimePrismaService).useValue({ user: { findUnique, create } })
+      .overrideProvider(RuntimeConfigService).useValue({ get: (key: string) => values[key] }).compile();
+    app = module.createNestApplication();
+    app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
+    await app.init();
+  });
+  afterEach(async () => { await app.close(); vi.unstubAllGlobals(); });
+  const endpoint = (app: INestApplication) => request(app.getHttpServer()).post('/auth/oauth');
+
+  it('validates the token DTO', async () => {
+    for (const body of [{}, { accessToken: '' }, { accessToken: '   ' }, { accessToken: 123 }, { accessToken: 'x'.repeat(4097) }]) {
+      await endpoint(app).send(body).expect(400);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+  it('verifies the token and creates a public user with a random password', async () => {
+    const response = await endpoint(app).send({ accessToken: 'valid-token' }).expect(201);
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://supabase.example.test/auth/v1/user');
+    expect(new Headers(options.headers).get('authorization')).toBe('Bearer valid-token');
+    expect(new Headers(options.headers).get('apikey')).toBe('public-test-key');
+    expect(options.signal).toBeInstanceOf(AbortSignal);
+    expect(findUnique).toHaveBeenCalledWith(expect.objectContaining({ where: { email: 'user@example.test' } }));
+    expect(create).toHaveBeenCalledOnce();
+    const input = create.mock.calls[0][0];
+    expect(input.data).toMatchObject({ email: 'user@example.test', fullName: 'Test User', passwordHash: expect.any(String) });
+    expect(input.data.passwordHash).not.toBe('valid-token');
+    expect(input.select).not.toHaveProperty('passwordHash');
+    expect(response.body).toMatchObject({ id: oauthUser.id, email: oauthUser.email, role: 'CUSTOMER' });
+    expect(response.body).not.toHaveProperty('passwordHash');
+  });
+  it('returns an existing user without creating one', async () => {
+    findUnique.mockResolvedValue(oauthUser);
+    const response = await endpoint(app).send({ accessToken: 'valid-token' }).expect(201);
+    expect(response.body).toMatchObject({ id: oauthUser.id, email: oauthUser.email });
+    expect(create).not.toHaveBeenCalled();
+  });
+  it('reads the user after a concurrent creation', async () => {
+    findUnique.mockResolvedValueOnce(null).mockResolvedValueOnce(oauthUser);
+    create.mockRejectedValueOnce({ code: 'P2002' });
+    const response = await endpoint(app).send({ accessToken: 'valid-token' }).expect(201);
+    expect(response.body.id).toBe(oauthUser.id);
+    expect(findUnique).toHaveBeenCalledTimes(2);
+  });
+  it('rejects missing or unverified email', async () => {
+    for (const identity of [{}, { email: '   ', email_confirmed_at: '2026-01-01' }, { email: 'user@example.test', email_confirmed_at: null }]) {
+      fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(identity), { status: 200 }));
+      await endpoint(app).send({ accessToken: 'valid-token' }).expect(401);
+    }
+    expect(findUnique).not.toHaveBeenCalled();
+    expect(create).not.toHaveBeenCalled();
+  });
+  it('rejects Supabase errors and network failures', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('', { status: 401 })).mockResolvedValueOnce(new Response('', { status: 500 })).mockRejectedValueOnce(new TypeError('network error')).mockRejectedValueOnce(Object.assign(new Error('timeout'), { name: 'TimeoutError' })).mockResolvedValueOnce(new Response('{', { status: 200 }));
+    for (let i = 0; i < 5; i++) await endpoint(app).send({ accessToken: 'invalid-token' }).expect(401);
+    expect(findUnique).not.toHaveBeenCalled();
+  });
+  it('rejects missing configuration and locked users', async () => {
+    values.SUPABASE_URL = '';
+    await endpoint(app).send({ accessToken: 'valid-token' }).expect(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+    values.SUPABASE_URL = 'https://supabase.example.test';
+    values.SUPABASE_ANON_KEY = '';
+    await endpoint(app).send({ accessToken: 'valid-token' }).expect(503);
+    values.SUPABASE_ANON_KEY = 'public-test-key';
+    findUnique.mockResolvedValue({ ...oauthUser, isActive: false });
+    await endpoint(app).send({ accessToken: 'valid-token' }).expect(401);
+    expect(create).not.toHaveBeenCalled();
+  });
+  it('sets the DAYORA session cookie after OAuth login', async () => {
+    findUnique.mockResolvedValue(oauthUser);
+    const response = await endpoint(app).send({ accessToken: 'valid-token' }).expect(201);
+    const cookies = response.headers['set-cookie'] as unknown as string[];
+    expect(cookies.some((cookie) => /^access_token=/.test(cookie) && /httponly/i.test(cookie))).toBe(true);
+    expect(response.body).not.toHaveProperty('passwordHash');
+  });
+});

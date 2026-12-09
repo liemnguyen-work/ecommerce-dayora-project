@@ -7449,3 +7449,23 @@ Hoàn tự điền sau khi hoàn thành bài tự kiểm tra.
 ### Bổ sung sau tự đánh giá
 
 Hoàn cung cấp câu trả lời cho bốn mục và hai câu luyện thêm. Codex nhận xét nội dung phù hợp; kết quả IDOR chỉ phản ánh các route và môi trường QA đã kiểm tra. Đã ghi câu trả lời của Hoàn và đánh dấu checklist trong file tự kiểm tra; chưa xác nhận reviewer đã hỏi hoặc PR đã merge.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp các bước OAuth và yêu cầu làm test trước. Codex tạo tám ca HTTP cho xác thực đầu vào, xác minh token, tạo hoặc dùng lại tài khoản, tạo đồng thời, email chưa xác minh, lỗi Supabase, tài khoản khóa, cấu hình và cookie; Supabase và database đều giả lập.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 21 pass, 8 ca OAuth fail do route chưa tồn tại trả 404; các assertion sau bước kiểm tra HTTP chưa được thực thi. `npm run lint -w api`: pass. Chưa kiểm thử đăng nhập Google/Facebook thật; QA cần review bộ test.
+
+### Phản biện và quyết định
+
+Giả định POST OAuth thành công trả 201 theo mặc định NestJS; cần đối chiếu và xác nhận khi review hợp đồng. Hoàn xem lại kết quả trước khi commit.
