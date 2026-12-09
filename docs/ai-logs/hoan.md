@@ -7437,3 +7437,23 @@ Ca nghiệm thu lọc useType và cắt note: 1 pass. Chạy kit-ai-cleanup.spec
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-unavailable-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Gemini. Code đã có nhánh 503; Codex bổ sung thông báo tiếng Việt và xử lý hủy/timeout khi đọc body. Thêm test thiếu key, lỗi mạng, 429, 500 và tín hiệu timeout.
+
+### Kiểm tra
+
+Ca nghiệm thu 503: 1 pass, 6 skipped. `kit-ai-unavailable.spec.ts`: 6/6 pass; lint API pass. Test xác nhận timeout được cấu hình 10.000 ms và mô phỏng tín hiệu hủy, chưa đo chờ 10 giây thực hoặc gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.
