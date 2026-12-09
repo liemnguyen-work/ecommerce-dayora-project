@@ -279,3 +279,10 @@ Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review mode
 3. Mở `https://ecommerce-dayora-project.vercel.app` và kiểm tra trang chủ. Dùng `curl -i https://ecommerce-dayora-project.vercel.app/api/health` để xác nhận API qua miền Vercel trả HTTP 200 và JSON.
 
 Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy giao dịch SePay mô phỏng trên QA.
+
+### Biên bản kiểm tra sau deploy
+
+| Thời điểm (GMT+7) | Môi trường | URL web | URL API | Kết quả `/api/health` | IP qua proxy | CORS | Người kiểm tra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 09/12/2026, 23:08–23:09 | Production | https://ecommerce-dayora-project.vercel.app | https://ecommerce-dayora-project.onrender.com | Gọi trực tiếp Render và qua Vercel đều trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. | Render đang Live ở SHA `60b7066`. Chờ triển khai bản có `trust proxy` và đo lại `req.ip` trên Production. | Rewrite qua Vercel trả JSON khi kiểm tra bằng `curl`. Khi gọi trực tiếp Render với origin Vercel, phản hồi khai báo `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra Network và Console trên trình duyệt. | Codex đo HTTP, Kiệt đối chiếu SHA trên Render. Chờ Châu xác nhận. |
+| 09/12/2026, 23:25:58–23:26:38 | QA | Chưa có URL web QA riêng | https://dayora-api-qa.onrender.com | HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Request ID: `56925784-5deb-41c5`. | Kiệt kiểm tra log ứng dụng và xác nhận `req.ip` ghi nhận IP công khai. Commit chọn để deploy: `437ecc7`. | Phản hồi có `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra trên trình duyệt. | Kiệt kiểm tra health và log ứng dụng. Chờ Châu xác nhận. |
