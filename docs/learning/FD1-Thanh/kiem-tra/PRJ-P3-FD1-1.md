@@ -1,5 +1,13 @@
 # Kiểm tra kiến thức — PRJ-P3-FD1-1
 
+## Luồng hiện hành theo K12 — SePay
+
+Tại trang chi tiết đơn, bấm **Thanh toán bằng chuyển khoản QR**. Web gọi `POST /payments/sepay/:orderId`, hiển thị mã QR và thời hạn. Khách chuyển đúng số tiền và nội dung. Sau khi webhook được backend xác minh, đơn mới được ghi nhận đã thanh toán.
+
+Trong khi chờ, web kiểm tra đơn mỗi 3 giây và dừng khi hết hạn hoặc rời trang. Khi backend xác nhận `PAID`, web mở `/thanh-toan/ket-qua?orderId=…`. Trang kết quả đọc `GET /orders/:id` để phân biệt đã thanh toán, hết hạn và chưa thanh toán. Khi thử, dùng môi trường SePay Test mode đã được nhóm cấu hình.
+
+Các ví dụ về VNPay, Return và IPN bên dưới thuộc luồng cũ. Kết quả kiểm tra trước đây được giữ làm minh chứng lịch sử.
+
 Người thực hiện: Thành
 
 ## 1. Hiển thị chi tiết trong `OrderPage.tsx`

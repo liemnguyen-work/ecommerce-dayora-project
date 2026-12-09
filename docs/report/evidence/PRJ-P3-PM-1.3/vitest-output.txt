@@ -1,0 +1,43 @@
+
+> api@0.0.0 test
+> vitest run sepay payments --reporter=verbose --reporter=json --outputFile=C:\Users\MYPC\AppData\Local\Temp\dayora-p3-tests-dVqHig\vitest-results.json --maxWorkers=1
+
+
+ RUN  v4.1.12 C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api
+
+ ✓ src/payments/payments-contract.spec.ts > SePay payment HTTP contract > returns the agreed QR fields for the authenticated owner 22ms
+ ✓ src/payments/payments.spec.ts > Payments module routes > requires a signed-in user to create a QR 20ms
+ ✓ src/payments/payments.spec.ts > Payments module routes > routes webhook before the order-id route and checks its API key 15ms
+ ✓ src/payments/sepay-qr-http.spec.ts > POST /api/payments/sepay/:orderId > yêu cầu đăng nhập, đúng chủ đơn, tái sử dụng payment và từ chối đơn không hợp lệ 42ms
+ ✓ src/payments/sepay-qr-http.spec.ts > POST /api/payments/sepay/:orderId > thiếu cấu hình trả 503 3ms
+ ✓ src/payments/sepay-webhook-http.spec.ts > SePay webhook HTTP > sai hoặc thiếu khóa trả 401 trước khi ghi 35ms
+ ✓ src/payments/sepay-webhook-http.spec.ts > SePay webhook HTTP > không có đơn trả 200 sau lưu; DB lỗi trả 500 9ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > từ chối sai hoặc thiếu khóa trước khi ghi 4ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > tiền vào hợp lệ xác nhận và trừ tồn 3ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > sai tiền ghi đối soát, không xác nhận 2ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > không tìm thấy đơn ghi UNMATCHED; lỗi lưu không báo thành công 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > webhook lặp không trừ tồn lần hai 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > bỏ qua tiền ra và sai tài khoản 0ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn hủy tay giữ CANCELLED và ghi nhận PAID 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED còn hàng và voucher còn lượt được xác nhận 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED hết lượt voucher giữ hủy và cần hoàn tiền 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > thiếu mã đơn lưu UNMATCHED 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > nhận mã UUID bị loại dấu gạch trong nội dung 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED hết hàng giữ hủy và ghi nhận PAID 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > webhook đến sau hạn trước job hết hạn trả giữ tồn rồi xử lý thanh toán muộn 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > không trả thành công nếu không thể giải phóng tồn quá hạn 1ms
+ ✓ src/payments/sepay-qr.spec.ts > SePay QR > tạo QR cho chủ đơn, tái sử dụng payment, chặn người khác và đơn hết hạn 5ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > lưu sự kiện trước khi xác nhận 2ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > chấp nhận gửi lại sau khi xác nhận sự kiện đã tồn tại 1ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > không báo thành công khi lưu lỗi hoặc không tìm thấy sự kiện trùng 1ms
+
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+   Start at  02:15:12
+   Duration  6.63s (transform 293ms, setup 0ms, import 4.95s, tests 625ms, environment 0ms)
+
+JSON report written to C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/vitest-results.json
+[Nest] 13480  - 12/07/2026, 2:15:18 AM   ERROR [ExceptionsHandler] Error: database unavailable
+    at C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api/src/payments/sepay-webhook-http.spec.ts:31:57
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MYPC/Desktop/dayora-vercel-deploy/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20

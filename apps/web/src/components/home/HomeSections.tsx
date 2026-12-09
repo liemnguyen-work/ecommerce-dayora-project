@@ -6,6 +6,7 @@ import type { Product } from '../../lib/catalog';
 import { selectFeaturedProducts } from './featured-products';
 import { FaqItem } from './FaqItem';
 import { faqs } from './faqs';
+import KitPreview from './KitPreview';
 import './home-sections.css';
 
 type Promotion = { id: string; title: string; subtitle?: string | null; imageUrl: string | null };
@@ -61,6 +62,7 @@ export default function HomeSections() {
         <p className="home-kicker">BA CHUYẾN ĐI</p><h2>Mỗi cuộc hẹn, một niềm vui.</h2>
         <div className="home-trip-grid" role="region" aria-label="Danh sách chuyến đi" tabIndex={0}>{trips.map((trip) => <article className="home-trip" key={trip.title}><img src={trip.image} alt="" loading="lazy" /><h3>{trip.title}</h3></article>)}</div>
       </section>
+      <KitPreview />
       <section className="home-section home-offers" id="promotions">
         <p className="home-kicker">ƯU ĐÃI</p><h2>Thêm niềm vui cho chuyến đi.</h2>
         {promotions.loading ? <p role="status">Đang tải ưu đãi...</p> : promotions.error ? <p role="alert">Chưa tải được ưu đãi. <button type="button" onClick={promotions.retry}>Thử lại</button></p> : !promotions.data?.length ? <p>Hiện chưa có ưu đãi đang áp dụng.</p> : <div className="home-offer-grid">{promotions.data.map((promotion) => <article key={promotion.id}>{promotion.imageUrl && <img src={promotion.imageUrl} alt="" loading="lazy" />}<h3>{promotion.title}</h3>{promotion.subtitle && <p>{promotion.subtitle}</p>}</article>)}</div>}
