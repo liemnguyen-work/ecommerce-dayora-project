@@ -7425,3 +7425,27 @@ Tạo hai tài khoản thử, đơn và dòng giỏ của B; B xem đơn nhận 
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn tự điền sau khi xem; reviewer và QA cần kiểm tra độc lập.
+
+---
+
+## Phase 5 / hoan-20261209-knowledge-check-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn cung cấp nội dung bước tự kiểm tra kiến thức. Codex tạo khung câu hỏi với checklist chưa đánh dấu để Hoàn tự trả lời theo yêu cầu của task.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi hoàn thành bài tự kiểm tra.
+
+### Kiểm tra
+
+Đã tạo khung; chưa nhận câu trả lời, chưa commit hoặc push bước này.
+
+### Bổ sung sau tự đánh giá
+
+Hoàn cung cấp câu trả lời cho bốn mục và hai câu luyện thêm. Codex nhận xét nội dung phù hợp; kết quả IDOR chỉ phản ánh các route và môi trường QA đã kiểm tra. Đã ghi câu trả lời của Hoàn và đánh dấu checklist trong file tự kiểm tra; chưa xác nhận reviewer đã hỏi hoặc PR đã merge.
