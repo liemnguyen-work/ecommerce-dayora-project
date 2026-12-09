@@ -352,6 +352,19 @@ function Dashboard() {
           <p className="mt-1 text-xs text-ink/70">Ngày theo định dạng tháng-ngày · Di chuột lên cột để xem chi tiết</p>
         </>}
       </section>
+      <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
+        <h2 className="mb-4 text-lg font-bold">Bán chạy</h2>
+        {data.topProducts.length === 0 ? <p>Chưa có sản phẩm bán chạy trong khoảng thời gian này.</p> : (
+          <ol className="space-y-3">
+            {data.topProducts.map((product, index) => (
+              <li key={product.productId} className="flex items-start gap-3 border-b border-ink/10 pb-3 last:border-0 last:pb-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/10 font-bold">{index + 1}</span>
+                <div className="min-w-0"><span className="block break-words font-semibold">{product.name}</span><small>{product.quantity} món đã bán</small></div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
     </div>
     </div>
   );
