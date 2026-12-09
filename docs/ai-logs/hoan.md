@@ -7489,3 +7489,19 @@ Ca nghiệm thu DTO: pass; bộ auth có 22 pass và 7 fail thuộc các bước
 ### Phản biện và quyết định
 
 Không cấp cookie hay xác thực khi chức năng chưa hoàn thiện. QA cần duyệt test.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-verify-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.3
+
+### Mục đích và kết quả
+
+Codex triển khai gọi Supabase xác minh token, chuẩn hóa email, tạo tài khoản với mật khẩu ngẫu nhiên đã băm và cấp cookie DAYORA. Đồng thời kiểm tra email đã xác minh và trạng thái tài khoản để tránh cấp phiên không an toàn.
+
+### Kiểm tra
+
+Ca nghiệm thu tạo tài khoản pass; test auth 28 pass, một ca tạo đồng thời P2002 fail thuộc bước tiếp theo. Lint và build API pass. Supabase và database được giả lập; chưa kiểm thử provider thật.

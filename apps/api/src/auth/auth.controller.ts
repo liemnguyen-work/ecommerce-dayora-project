@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, Res, ServiceUnavailableException, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req, Res, UseGuards, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 import { LoginDto, OAuthDto, RegisterDto } from './auth.dto.js';
@@ -45,9 +45,10 @@ export class AuthController {
   }
 
   @Post('oauth')
-  oauth(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) dto: OAuthDto) {
-    void dto;
-    throw new ServiceUnavailableException('OAuth is not available yet');
+  async oauth(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) dto: OAuthDto, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
+    const user = await this.rateLimit.run(request, response, 'oauth', () => this.auth.oauthLogin(dto.accessToken));
+    response.cookie('access_token', this.auth.signToken(user.id), { ...this.cookieOptions(), maxAge: 7 * 24 * 60 * 60 * 1000 });
+    return user;
   }
 
   @Post('logout')
