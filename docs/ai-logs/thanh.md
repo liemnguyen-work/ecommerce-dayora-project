@@ -6911,3 +6911,46 @@ Thành kiểm tra trên trình duyệt; Codex đối chiếu ảnh.
 ### Kiểm tra và minh chứng
 
 Sáu ảnh do Thành cung cấp trong hội thoại; lint và build web ở bước trước pass, build cảnh báo kích thước bundle. Ảnh chưa được đính kèm PR.
+
+---
+
+## P6 / thanh-20261209-ai-knowledge-01
+
+* Thời gian ghi: 2026-12-09T23:25:30+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-ai-knowledge
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-1.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi nhận phần trả lời kiểm tra kiến thức và luyện tập.
+
+### Prompt
+
+Thành cung cấp các ý trả lời và yêu cầu link commit.
+
+### Kết quả đề xuất
+
+Ghi lại nội dung Thành cung cấp vào tài liệu kiểm tra kiến thức.
+
+### Phản biện
+
+Codex giải thích Kit Engine xử lý ở backend; một số câu của Thành được diễn đạt dưới dạng gợi ý.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chưa có xác nhận của reviewer.
+
+### Người kiểm tra
+
+Thành cung cấp câu trả lời; Codex nhận xét.
+
+### Kiểm tra và minh chứng
+
+Đã ghi lại câu trả lời và phần luyện tập; chưa xác minh phần trả lời ngẫu nhiên với reviewer.
