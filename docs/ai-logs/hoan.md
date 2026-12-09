@@ -7477,3 +7477,19 @@ Hoàn yêu cầu giới hạn lượt gọi AI. Codex thêm guard trước xử 
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn xem lại kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-1.7
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời các ca test và giải thích năm bước; Codex đối chiếu và ghi nhận câu trả lời, điều chỉnh diễn đạt về proxy chưa được xác nhận theo trao đổi.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn phân biệt Gemini trả 429 với giới hạn IP của DAYORA, và giải thích vì sao phản hồi giả lập chưa chứng minh Gemini thật hiểu 800k. Chưa kiểm thử Gemini thật hoặc xác nhận IP qua proxy triển khai.
