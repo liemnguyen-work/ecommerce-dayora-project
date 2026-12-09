@@ -1,5 +1,19 @@
+
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, ValidateNested } from 'class-validator';
+import {
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  Min,
+  ValidateIf,
+  ValidateNested,
+} from 'class-validator';
 
 export class OwnedKitItemDto {
   @IsString()
@@ -68,9 +82,20 @@ export class KitChangeDto {
   @IsNotEmpty()
   ruleId!: string;
 
+  @ValidateIf((dto: KitChangeDto) =>
+    dto.skuId !== undefined || dto.quantity === undefined,
+  )
   @IsString()
   @IsNotEmpty()
-  skuId!: string;
+  @Matches(/\S/)
+  skuId?: string;
+
+  @ValidateIf((dto: KitChangeDto) =>
+    dto.quantity !== undefined,
+  )
+  @IsInt()
+  @Min(1)
+  quantity?: number;
 }
 
 export class AdjustKitDto extends BuildKitDto {
