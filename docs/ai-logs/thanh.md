@@ -5955,3 +5955,89 @@ Codex chạy lint và build. Chờ Thành kiểm tra giao diện.
 
 ### Kiểm tra và minh chứng
 Lint và build web pass; build cảnh báo bundle. Chưa có ảnh minh chứng.
+
+---
+
+## P4 / thanh-20261209-kit-adjust-01
+
+* Thời gian ghi: 2026-12-09T11:08:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-kit-adjust
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-FD1-1, điều chỉnh bộ.
+
+### Công cụ
+
+Codex, Git, ESLint và Vite.
+
+### Mục đích
+
+Cập nhật frontend theo hợp đồng điều chỉnh bộ do Châu cung cấp.
+
+### Prompt
+
+Tóm lược: Thành chuyển thông tin hợp đồng API, SHA backend và yêu cầu tiếp tục tích hợp.
+
+### Kết quả đề xuất
+
+Tạo nhánh riêng từ main; sửa payload dựa trên snapshot, hiển thị lỗi theo món và khôi phục ô số lượng khi bị từ chối. Giữ nguyên nhánh và bản nháp cũ.
+
+### Phản biện
+
+Backend tích hợp chưa ở main; snapshot chưa được xác thực phía server theo thông tin Châu cung cấp.
+
+### Quyết định của nhóm
+
+Châu cung cấp hợp đồng API; chưa có xác nhận nghiệm thu thay đổi frontend.
+
+### Người kiểm tra
+
+Codex chạy lint và build web; chờ Thành kiểm tra trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web thành công; build cảnh báo kích thước bundle. Chưa kiểm thử frontend với API mới hoặc xác minh kết quả bị từ chối trên trình duyệt.
+
+---
+
+## P4 / thanh-20261209-kit-adjust-02
+
+* Thời gian ghi: 2026-12-09T12:01:33+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-kit-adjust
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: thanh-20261209-kit-adjust-01.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Cho phép nhập số và làm rõ ô số lượng trong Kit Builder.
+
+### Prompt
+
+Tóm lược: Thành cho biết chỉ cộng trừ được và hỏi chỗ nộp.
+
+### Kết quả đề xuất
+
+Thêm ô nhập số người 1–8 và làm rõ ô nhập số lượng của món.
+
+### Phản biện
+
+Chưa rõ Thành đang nói đến số người hay số lượng món; đã hỗ trợ cả hai và chờ Thành kiểm tra.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web thành công; build cảnh báo kích thước bundle. Chưa xác nhận kiểm thử thao tác nhập trên trình duyệt.

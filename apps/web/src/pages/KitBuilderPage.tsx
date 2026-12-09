@@ -33,6 +33,7 @@ export default function KitBuilderPage() {
   const initialBudget = params.get('budget') ?? '';
   const [scenario, setScenario] = useState<Scenario>(scenarios.find(([id]) => id === params.get('scenario'))?.[0] ?? 'PICNIC');
   const [people, setPeople] = useState(Number.isInteger(initialPeople) && initialPeople >= 1 && initialPeople <= 8 ? initialPeople : 2);
+  const [peopleDraft, setPeopleDraft] = useState(String(Number.isInteger(initialPeople) && initialPeople >= 1 && initialPeople <= 8 ? initialPeople : 2));
   const [budget, setBudget] = useState(/^\d+$/.test(initialBudget) ? initialBudget : '');
   const initialSeatingCapacity = Number(params.get('ownedSeatingCapacity'));
   const [owned, setOwned] = useState<string[]>(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? ['Thảm picnic'] : []);
@@ -66,6 +67,16 @@ export default function KitBuilderPage() {
     });
   }, [loading, user, navigate, pendingRetry]);
   const [actionError, setActionError] = useState('');
+  const [lineError, setLineError] = useState<{ ruleId: string; message: string } | null>(null);
+  function showAdjustmentError(error: unknown, fallback: string) {
+    const message = error instanceof Error ? error.message : fallback;
+    const body = typeof error === 'object' && error !== null && 'body' in error ? error.body : null;
+    if (typeof body === 'object' && body !== null && 'ruleId' in body && typeof body.ruleId === 'string') setLineError({ ruleId: body.ruleId, message });
+    else setActionError(message);
+  }
+  function snapshotLines(lines: KitLine[]) {
+    return lines.map((item) => ({ ruleId: item.ruleId, selected: Boolean(item.sku), ...(item.sku ? { skuId: item.sku.id, quantity: item.quantity } : {}) }));
+  }
   const [options, setOptions] = useState<Record<string, { id: string; name: string; price: number }[]>>({});
   async function loadOptions(line: KitLine) {
     if (!kitInput) return;
@@ -80,11 +91,12 @@ export default function KitBuilderPage() {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
     setActionError('');
+    setLineError(null);
     try {
-      const lines = kit.lines.filter((item) => item.ruleId !== line.ruleId && item.sku).map((item) => ({ ruleId: item.ruleId, skuId: item.sku!.id, selected: true, quantity: item.quantity }));
+      const lines = snapshotLines(kit.lines);
       setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines, change: { ruleId: line.ruleId, skuId } }) }));
       setOptions((previous) => { const next = { ...previous }; delete next[line.ruleId]; return next; });
-    } catch (error) { setActionError(error instanceof Error ? error.message : 'Không thể đổi món.'); }
+    } catch (error) { showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 \u0111\u1ed5i m\u00f3n.'); }
     finally { setAdjusting(false); }
   }
   const [kitInput, setKitInput] = useState<{ scenario: Scenario; people: number; budget?: number; owned: { useType: string; quantity: number; capacityPeople?: number }[] } | null>(null);
@@ -92,16 +104,15 @@ export default function KitBuilderPage() {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
     setActionError('');
+    setLineError(null);
     try {
-      const lines = kit.lines.filter((line) => line.ruleId === target.ruleId || line.sku).map((line) => ({
-        ruleId: line.ruleId,
-        ...(line.sku ? { skuId: line.sku.id } : {}),
-        selected: line.ruleId === target.ruleId ? selected : Boolean(line.sku),
-        ...(line.sku ? { quantity: line.ruleId === target.ruleId ? quantity : line.quantity } : {}),
-      }));
-      setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines }) }));
+      const lines = snapshotLines(kit.lines);
+      const body = selected
+        ? { ...kitInput, lines, change: { ruleId: target.ruleId, quantity } }
+        : { ...kitInput, lines: lines.map((line) => line.ruleId === target.ruleId ? { ...line, selected: false } : line) };
+      setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify(body) }));
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Không thể cập nhật bộ.');
+      showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt b\u1ed9.');
     } finally {
       setAdjusting(false);
     }
@@ -160,7 +171,7 @@ export default function KitBuilderPage() {
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
     <form className="kit-form" onChange={() => { setKit(null); setBuildError(""); }} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { setScenario(value); }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
-      <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => setPeople(people - 1)}>−</button><output aria-live="polite">{people}</output><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => setPeople(people + 1)}>+</button></div></section>
+      <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn hoặc nhập từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => { setPeople(people - 1); setPeopleDraft(String(people - 1)); }}>−</button><input aria-label="Số người" type="number" min="1" max="8" step="1" inputMode="numeric" value={peopleDraft} onChange={(event) => { const value = event.target.value; setPeopleDraft(value); const number = Number(value); if (value && Number.isInteger(number) && number >= 1 && number <= 8) setPeople(number); }} onBlur={() => setPeopleDraft(String(people))} /><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => { setPeople(people + 1); setPeopleDraft(String(people + 1)); }}>+</button></div></section>
       <section><h2>3. Ngân sách dự kiến</h2><p>Để trống nếu bạn chưa giới hạn ngân sách.</p><label htmlFor="kit-budget">Ngân sách (đồng)</label><input id="kit-budget" type="number" min="0" step="1" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder="Ví dụ: 500000" /></section>
       <section><h2>4. Bạn đã có sẵn những gì?</h2><p>Chọn những món bạn dự định tự mang theo. Bạn có thể chọn nhiều món hoặc bỏ qua.</p><div className="kit-owned">{ownedOptions.map((item) => <label className="kit-owned-card" key={item.name}><input type="checkbox" checked={owned.includes(item.name)} onChange={(event) => setOwned(event.target.checked ? [...owned, item.name] : owned.filter((value) => value !== item.name))} /><span className="kit-owned-icon" aria-hidden="true">{item.icon}</span><span className="kit-owned-copy"><strong>{item.name}</strong><small>{item.detail}</small></span><span className="kit-owned-check" aria-hidden="true">✓</span></label>)}</div>{owned.includes("Thảm picnic") && <div className="kit-owned-capacity"><label htmlFor="kit-seating-capacity">Thảm đủ chỗ cho bao nhiêu người?</label><input id="kit-seating-capacity" type="number" min="1" max="99" step="1" required value={seatingCapacity} onChange={(event) => setSeatingCapacity(event.target.value)} /></div>}<p className="kit-owned-count" aria-live="polite">{owned.length ? `Đã chọn ${owned.length} món mang sẵn` : 'Chưa chọn món mang sẵn'}</p></section>
       <button className="kit-submit" type="submit" disabled={building}>{building ? "Đang tạo bộ…" : "Tạo bộ đồ dùng cho chuyến đi →"}</button>
@@ -174,11 +185,12 @@ export default function KitBuilderPage() {
           {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p>
             {line.sku && <div className="kit-demo-quantity">
               <button type="button" aria-label={"Giảm " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity <= 1} onClick={() => void adjustLine(line, true, line.quantity - 1)}>−</button>
-              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
+              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } event.currentTarget.value = String(line.quantity); if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
               <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
             </div>}
             <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting} onClick={() => void loadOptions(line)}>Chọn món</button>
             {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}>{option.name} · {money(option.price)}</button>)}
+            {lineError?.ruleId === line.ruleId && <p className="kit-item-warning" role="alert">{lineError.message}</p>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
           <strong>{money(line.lineTotal)}</strong>
