@@ -7785,3 +7785,19 @@ Codex thêm overBy vào KitAdjustmentError khi điều chỉnh làm tăng tổng
 ### Kiểm tra
 
 Ca KB-26 pass; kit-http 17/17 pass; các test ngân sách và số lượng hiện tại 11/11 pass. Lint và build API pass. Chưa triển khai bước tự tính lại số lượng theo quyết định P6; test P4 cũ cần Ngọc phối hợp cập nhật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-auto-quantity-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.3
+
+### Mục đích và kết quả
+
+Theo xác nhận của Liêm, khi đổi SKU không gửi quantity engine tự tính theo nhu cầu còn thiếu và quy cách SKU mới; số lượng gửi rõ vẫn được kiểm tra. Thay đổi chỉ liên quan engine; Châu và Thành rà tích hợp, Ngọc cập nhật expected P4.
+
+### Kiểm tra
+
+Hai ca tự tính số lượng pass; hai ca nhu cầu sau khấu trừ và số lượng gửi rõ pass. Bộ kit-quantity-change, kit-http, kit-budget-change: 26 pass, 2 fail do test P4 cũ vẫn yêu cầu giữ số lượng. Lint và build API pass; test cũ chưa sửa.

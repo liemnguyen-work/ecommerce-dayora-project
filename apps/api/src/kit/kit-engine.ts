@@ -69,7 +69,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
     }
     const targetSkuId = skuId ?? previous?.sku?.id;
     if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'No item selected for quantity change');
-    adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (previous?.sku ? previous.quantity : undefined), selected: true });
+    adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (skuId !== undefined ? undefined : previous?.quantity), selected: true });
   }
   const lines = scenarioRules
     .map((rule) => {
