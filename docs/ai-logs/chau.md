@@ -1690,3 +1690,33 @@ Châu xác nhận hoàn thành; Codex ghi nhận. Mục log bổ sung chờ Châ
 ### Kiểm tra và minh chứng
 
 Nguồn trạng thái push là tin nhắn trực tiếp của Châu. Đã đọc cuối log trước khi nối; không chạy lại test/build/seed, không truy cập database hoặc remote. Chỉ sửa docs/ai-logs/chau.md; không sửa mã nguồn, commit hoặc push.
+---
+
+## Phase 5 / chau-20261209-customer-only-01
+
+- Người prompt: Châu
+- Liên quan: PRJ-P5-BD2-1 và yêu cầu tích hợp của Phúc.
+
+### Mục đích và quyết định
+
+- Sử dụng đề xuất AI để lọc role CUSTOMER trong
+  API GET /admin/users và thống kê Dashboard.
+- Loại tài khoản ADMIN khỏi danh sách và số liệu khách hàng.
+- Giữ nguyên cấu trúc response, tìm kiếm và phân trang.
+- Không thay đổi chức năng PATCH khóa/mở khóa tài khoản.
+- Bổ sung 1 test Dashboard và 3 test AdminUsers.
+- Khắc phục thiếu Prisma Client bằng prisma generate.
+
+### Kiểm tra
+
+- Dashboard: PASS 3/3.
+- AdminUsers: PASS 3/3.
+- npm test -w api: PASS 295/295, 41/41 test files.
+- npm run lint: PASS.
+- npm run build: PASS.
+
+### Giới hạn
+
+- Test sử dụng Prisma mock.
+- Chưa kiểm tra tích hợp giao diện với Phúc.
+- Không thay đổi schema hoặc dữ liệu database.
