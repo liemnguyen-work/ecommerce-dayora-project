@@ -13,6 +13,7 @@ import {
 } from 'vitest';
 import { KitController } from './kit.controller';
 import { KitService } from './kit.service';
+import { KitAiService } from './kit-ai.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 const rules = [
@@ -137,6 +138,7 @@ describe('Kit HTTP routes', () => {
       controllers: [KitController],
       providers: [
         KitService,
+        { provide: KitAiService, useValue: { parse: vi.fn() } },
         {
           provide: PrismaService,
           useValue: prisma,

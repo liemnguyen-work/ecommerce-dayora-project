@@ -7397,3 +7397,23 @@ Hoàn yêu cầu tiếp tục kiểm tra text. Codex thêm KitAiDto kiểm tra c
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn tự điền sau khi xem; QA cần review bộ test trước.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-gemini-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.3
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện gửi mô tả chuyến đi tới Gemini. Codex thêm service lấy useType từ RuleSet phát hành, gửi schema JSON, header key giả trong test và văn bản; trả kết quả giả lập 800000. Bổ sung provider giả trong fixture kit-http để controller mới khởi tạo; không đổi assertion của test cũ.
+
+### Kiểm tra
+
+Ca `gửi schema, key và văn bản, trả kết quả 800k`: 1 pass, 6 skipped; `kit-http.spec.ts`: 16/16 pass; lint và build API pass. `npm test -w api -- kit`: 147 pass, 2 fail ở lọc useType/note và giới hạn IP thuộc bước sau. Không gọi Gemini thật; bước lọc output và rate limit chưa hoàn thành.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA cần review bộ test.
