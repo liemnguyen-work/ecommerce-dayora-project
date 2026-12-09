@@ -6868,3 +6868,46 @@ Thành kiểm tra trên trình duyệt; Codex đối chiếu ảnh.
 ### Kiểm tra và minh chứng
 
 Ảnh cho thấy URL chứa mô tả và form bốn người; lint và build trước đó pass.
+
+---
+
+## P6 / thanh-20261209-ai-layout-01
+
+* Thời gian ghi: 2026-12-09T23:20:42+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-ai-layout
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-FD1-1.4.
+
+### Công cụ
+
+Codex, trình duyệt, ESLint và Vite.
+
+### Mục đích
+
+Kiểm tra bố cục ba vị trí tại hai kích thước màn hình.
+
+### Prompt
+
+Thành gửi ảnh ba trang và xác nhận đã chọn kích thước 1366 px và 390 px.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy ba khối hiển thị ở cả hai bố cục; CSS đã được thực hiện trong các bước trước.
+
+### Phản biện
+
+Ảnh trang chủ được chụp khi danh sách đang xuất hiện; ảnh không hiển thị số đo DevTools, kích thước theo xác nhận của Thành.
+
+### Quyết định của nhóm
+
+Thành xác nhận kích thước đã kiểm tra; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành kiểm tra trên trình duyệt; Codex đối chiếu ảnh.
+
+### Kiểm tra và minh chứng
+
+Sáu ảnh do Thành cung cấp trong hội thoại; lint và build web ở bước trước pass, build cảnh báo kích thước bundle. Ảnh chưa được đính kèm PR.
