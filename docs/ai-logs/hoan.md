@@ -7833,3 +7833,19 @@ Codex chuẩn hóa selfProvided theo RuleSet và số người cho parse và cha
 ### Kiểm tra và phản biện
 
 `npm test -w api -- kit-ai`: 28/28 pass, gồm đồ cá nhân, đồ dùng chung và sai kịch bản; lint API pass, build API pass trước khi thêm test. Gemini và RuleSet giả lập; chat dùng trạng thái needs đầu vào, hợp đồng tạm cần nhóm đối chiếu. Hai test P4 cũ về giữ quantity vẫn chờ cập nhật theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-3.6
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích test engine, test AI, bốn bước và khó khăn. Codex đối chiếu, ghi lại câu trả lời và làm rõ chat không tự chạy lại Kit Engine; hợp đồng chat còn cần nhóm xác nhận.
+
+### Phản biện và kiểm tra
+
+Hoàn giải thích đúng cách tính thảm sau khi trừ đồ tự lo và lý do giữ owned khi không mua lại. Hai test P4 cũ còn cần cập nhật theo quyết định P6; test AI dùng Gemini giả lập.
