@@ -1,0 +1,138 @@
+export interface KitInput {
+  scenario: string;
+  people: number;
+  budget?: number;
+  owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
+  lines?: Array<{ ruleId: string; skuId?: string | null; quantity?: number; selected: boolean }>;
+  change?: { ruleId: string; skuId?: string; quantity?: number };
+}
+
+export interface KitRule {
+  id: string;
+  scenario: string;
+  useType: string;
+  mode: string;
+  kind: string;
+  perPerson: number;
+}
+
+export interface KitSku {
+  id: string;
+  code: string;
+  useType: string;
+  scenarios: string[];
+  price: number;
+  salePrice?: number | null;
+  unitQty: number;
+  capacityPeople?: number | null;
+  status: string;
+  stock: number;
+  reserved: number;
+}
+
+export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
+  return skus.filter((sku) => sku.useType === rule.useType && sku.scenarios.includes(rule.scenario) && sku.status === 'ACTIVE' &&
+    (rule.mode === 'shared' ? (sku.capacityPeople ?? 0) : sku.unitQty) > 0 && sku.stock - sku.reserved > 0);
+}
+
+export class KitAdjustmentError extends Error {
+  constructor(public readonly ruleId: string, message: string) {
+    super(message);
+    this.name = 'KitAdjustmentError';
+  }
+}
+
+/** Compute the kit from the provided rules and stock snapshot. */
+export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
+  // Compare an explicit replacement with the kit supplied before the change.
+  const beforeChange: { total: number; lines: Array<{ ruleId: string; sku: KitSku | null; quantity: number }> } | undefined = input.change
+    ? buildKitSnapshot({ ...input, change: undefined }, rules, skus)
+    : undefined;
+  const used = new Map<string, number>();
+  const warnings: string[] = [];
+  const scenarioRules = rules.filter((rule) => rule.scenario === input.scenario);
+  const adjustments = new Map<string, NonNullable<KitInput['lines']>[number]>();
+  for (const adjustment of input.lines ?? []) {
+    if (!scenarioRules.some((rule) => rule.id === adjustment.ruleId) || adjustments.has(adjustment.ruleId)) {
+      throw new KitAdjustmentError(adjustment.ruleId, 'Hạng mục điều chỉnh không hợp lệ hoặc bị trùng.');
+    }
+    adjustments.set(adjustment.ruleId, adjustment);
+  }
+  if (input.change) {
+    const { ruleId, skuId, quantity } = input.change;
+    if (!scenarioRules.some((rule) => rule.id === ruleId)) {
+      throw new KitAdjustmentError(ruleId, 'H?ng m?c ?i?u ch?nh kh?ng h?p l?.');
+    }
+    const previous = beforeChange?.lines.find((line) => line.ruleId === ruleId);
+    if ((skuId === undefined && quantity === undefined) || (skuId !== undefined && (typeof skuId !== 'string' || !skuId.trim()))) {
+      throw new KitAdjustmentError(ruleId, 'Invalid kit change');
+    }
+    const targetSkuId = skuId ?? previous?.sku?.id;
+    if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'No item selected for quantity change');
+    adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (previous?.sku ? previous.quantity : undefined), selected: true });
+  }
+  const lines = scenarioRules
+    .map((rule) => {
+      const required = rule.perPerson * input.people;
+      const owned = (input.owned ?? [])
+        .filter((item) => item.useType === rule.useType)
+        .reduce((total, item) => total + (item.quantity ?? 0) * (rule.mode === 'shared' ? (item.capacityPeople ?? 0) : 1), 0);
+      const toBuy = Math.max(0, required - owned);
+      const unitCapacity = (sku: KitSku) => rule.mode === 'shared' ? sku.capacityPeople ?? 0 : sku.unitQty;
+      const needed = (sku: KitSku) => Math.ceil(toBuy / unitCapacity(sku));
+      const candidates = eligible(rule, skus).filter((sku) =>
+        sku.stock - sku.reserved - (used.get(sku.id) ?? 0) >= needed(sku),
+      );
+      candidates.sort((a, b) => {
+        const totalDifference = needed(a) * (a.salePrice ?? a.price) - needed(b) * (b.salePrice ?? b.price);
+        return totalDifference || needed(a) - needed(b) || a.code.localeCompare(b.code);
+      });
+      const adjustment = adjustments.get(rule.id);
+      let selected = toBuy > 0 ? candidates[0] ?? null : null;
+      let quantity = selected ? needed(selected) : 0;
+      if (adjustment?.selected) {
+        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : selected;
+        if (!requested || !eligible(rule, [requested]).length) {
+          throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
+        }
+        const requestedQuantity = adjustment.quantity ?? needed(requested);
+        if (!Number.isSafeInteger(requestedQuantity) || requestedQuantity < 0 || requestedQuantity * unitCapacity(requested) < toBuy) {
+          throw new KitAdjustmentError(rule.id, 'Số lượng hoặc sức chứa không đủ đáp ứng nhu cầu.');
+        }
+        if (requestedQuantity > requested.stock - requested.reserved - (used.get(requested.id) ?? 0)) {
+          throw new KitAdjustmentError(rule.id, 'Số lượng vượt tồn khả dụng.');
+        }
+        selected = requested;
+        quantity = requestedQuantity;
+      } else if (adjustment && !adjustment.selected) {
+        selected = null;
+        quantity = 0;
+      }
+      const lineTotal = selected ? quantity * (selected.salePrice ?? selected.price) : 0;
+      if (selected) used.set(selected.id, (used.get(selected.id) ?? 0) + quantity);
+      if (toBuy > 0 && !selected && rule.kind === 'ESSENTIAL') warnings.push(`Thiếu hạng mục thiết yếu: ${rule.useType}`);
+
+      return {
+        ruleId: rule.id,
+        useType: rule.useType,
+        required,
+        owned,
+        toBuy,
+        reason: `Công dụng ${rule.useType}: cần ${required}, đã có ${owned}; còn thiếu ${toBuy}.`,
+        sku: selected,
+        quantity,
+        lineTotal,
+      };
+    });
+
+  const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
+  // The actual shipping charge depends on the delivery address at checkout.
+  const shippingFee = 30000;
+  const total = subtotal + shippingFee;
+  if (input.change && input.budget !== undefined && beforeChange && total > input.budget && total > beforeChange.total) {
+    throw new KitAdjustmentError(input.change.ruleId, 'Thay \u0111\u1ed5i l\u00e0m t\u0103ng t\u1ed5ng ti\u1ec1n v\u01b0\u1ee3t ng\u00e2n s\u00e1ch.');
+  }
+  const overBy = input.budget === undefined ? 0 : Math.max(0, total - input.budget);
+
+  return { lines, complete: warnings.length === 0, warnings, subtotal, shippingFee, shippingFeeEstimated: true, total, overBy, overBudget: overBy > 0 };
+}
