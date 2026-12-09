@@ -44,7 +44,7 @@ export class AuthService {
         headers: { Authorization: `Bearer ${accessToken}`, apikey: key },
         signal: AbortSignal.timeout(10000),
       });
-      if (!response.ok) throw new Error('Invalid identity');
+      if (response.status !== 200) throw new Error('Invalid identity');
       identity = await response.json();
     } catch {
       throw new UnauthorizedException('Invalid OAuth login');

@@ -7541,3 +7541,23 @@ Hoàn yêu cầu kiểm tra bước từ chối email chưa xác minh. Phần ki
 ### Kiểm tra
 
 `npm test -w api -- auth.spec.ts -t "rejects missing or unverified email"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-errors-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Supabase và mạng. Codex đối chiếu xử lý đã có, chỉnh điều kiện chỉ chấp nhận HTTP 200 theo yêu cầu; lỗi mạng, timeout, phản hồi khác 200 hoặc JSON hỏng trả 401.
+
+### Kiểm tra
+
+Ca nghiệm thu lỗi Supabase pass; test auth 29/29 pass và lint API pass. Supabase được giả lập; timeout được mô phỏng, chưa đo thời gian chờ thật.
+
+### Kiểm tra bổ sung timeout
+
+Đã cho fetch giả lập treo và chờ tín hiệu hủy thực: OAuth trả 401 sau 10.004 ms, ca test pass. File kiểm thử tạm đã xóa. Đây chưa phải kết nối Supabase thật.
