@@ -7561,3 +7561,19 @@ Ca nghiệm thu lỗi Supabase pass; test auth 29/29 pass và lint API pass. Sup
 ### Kiểm tra bổ sung timeout
 
 Đã cho fetch giả lập treo và chờ tín hiệu hủy thực: OAuth trả 401 sau 10.004 ms, ca test pass. File kiểm thử tạm đã xóa. Đây chưa phải kết nối Supabase thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-config-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.7
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra tài khoản bị khóa và thiếu cấu hình. Phần bảo vệ đã được thêm sớm ở bước 2.3; Codex bổ sung tên biến mẫu không chứa khóa vào .env.example.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing configuration and locked users"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
