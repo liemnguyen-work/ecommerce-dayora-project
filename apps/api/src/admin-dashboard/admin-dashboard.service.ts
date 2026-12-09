@@ -57,10 +57,17 @@ export class AdminDashboardService {
             },
           },
         }),
-        this.prisma.user.count(),
-        this.prisma.user.count({
-          where: { createdAt },
-        }),
+       this.prisma.user.count({
+  where: {
+    role: 'CUSTOMER',
+  },
+}),
+this.prisma.user.count({
+  where: {
+    role: 'CUSTOMER',
+    createdAt,
+  },
+}),
         this.prisma.order.count({
           where: {
             status: 'CONFIRMED',

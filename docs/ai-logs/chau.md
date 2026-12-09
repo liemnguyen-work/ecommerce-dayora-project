@@ -1690,3 +1690,239 @@ Châu xác nhận hoàn thành; Codex ghi nhận. Mục log bổ sung chờ Châ
 ### Kiểm tra và minh chứng
 
 Nguồn trạng thái push là tin nhắn trực tiếp của Châu. Đã đọc cuối log trước khi nối; không chạy lại test/build/seed, không truy cập database hoặc remote. Chỉ sửa docs/ai-logs/chau.md; không sửa mã nguồn, commit hoặc push.
+
+
+---
+
+## P4 — Review bước tải dữ liệu KitService / chau-20261201-r7m2-01
+
+* Thời gian ghi: 2026-12-01T16:10:35+07:00
+* Thời gian thực hiện: Review trong hội thoại hiện tại; chạy unit test lúc 16:09 ngày 01/12/2026 (UTC+07:00).
+* Mã phiên nhật ký: chau-20261201-r7m2
+* Người prompt: Châu (đã xác nhận trong hội thoại)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-BD2-1
+
+### Công cụ
+
+Codex; terminal; Vitest.
+
+### Mục đích
+
+Giải thích và review bước KitService tải RuleSet PUBLISHED mới nhất cùng SKU đang hoạt động; đối chiếu tiêu chí lỗi 503 và đúng version.
+
+### Prompt
+
+Tóm lược: Châu cung cấp kit.service.ts, kit.service.spec.ts và báo 5/5 unit test, 150/150 API test, lint/build PASS; Supabase chưa có RuleSet. Yêu cầu giải thích ngắn và kiểm tra bài làm đúng, hợp lý chưa; sau đó xác nhận tên Châu để ghi log.
+
+### Kết quả đề xuất
+
+Code phù hợp phạm vi tải dữ liệu: tìm PUBLISHED theo version giảm dần, ném ServiceUnavailableException khi không có RuleSet hoặc rules không phải mảng, tải SKU ACTIVE thuộc product ACTIVE và trả rules/skus/version. Chưa sửa mã nguồn hoặc dữ liệu. Đề xuất ghi hoàn thành code và unit test của bước này, chờ kiểm chứng database; chưa kết luận toàn bộ task /kits hoàn thành.
+
+### Phản biện
+
+Codex lưu ý Array.isArray chỉ kiểm tra cấu trúc ngoài, vẫn chấp nhận mảng rỗng hoặc phần tử sai; cần quy trình phát hành kiểm tra quy tắc. SKU ACTIVE chưa bảo đảm đủ tồn, bước chọn SKU phải xét stock - reserved. Test mock kiểm tra truy vấn nhưng chưa chứng minh chọn phiên bản trên database thực tế. Chưa có phản hồi duyệt bài review từ Châu.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chung hoặc phê duyệt mới. Châu chỉ xác nhận danh tính; chưa có thao tác bổ sung RuleSet được thực hiện trong phiên này.
+
+### Người kiểm tra
+
+Codex đọc code và chạy lại unit test: 5/5 PASS. Châu cung cấp báo cáo API test/lint/build và tình trạng Supabase; Codex chưa xác minh lại các phần đó. Log và kết luận review chờ Châu kiểm tra.
+
+### Kiểm tra và minh chứng
+
+Đã đọc PROJECT_PLAN.md, tài liệu PRJ-P4-BD2-1 trong docs/learning/BD2-Chau/LP-BD2-Chau-P4.md, model RuleSet trong apps/api/prisma/schema.prisma, apps/api/src/kit/kit.service.ts và kit.service.spec.ts. Lệnh npm run test --workspace=apps/api -- src/kit/kit.service.spec.ts: 1 test file, 5 tests passed, exit code 0. Không truy cập Supabase, không chạy seed/migration, không commit/push. Chỉ nối thêm docs/ai-logs/chau.md; chưa cập nhật GitHub Issue vì không có phiên Issue được truy cập.
+
+
+---
+
+## P4 — Xác nhận hoàn thành code và unit test bước tải dữ liệu / chau-20261201-r7m2-02
+
+* Thời gian ghi: 2026-12-01T18:35:58+07:00
+* Thời gian thực hiện: Châu xác nhận trong hội thoại hiện tại.
+* Mã phiên nhật ký: chau-20261201-r7m2
+* Người prompt: Châu
+* Loại mục: Quyết định
+* Liên quan: PRJ-P4-BD2-1; chau-20261201-r7m2-01
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi nhận trạng thái bước KitService tải dữ liệu sau review.
+
+### Prompt
+
+Châu: “hoàn thành phần code và unit test của bước tải dữ liệu và chờ kiểm chứng database thực tế”.
+
+### Kết quả đề xuất
+
+Ghi nhận Châu xác nhận hoàn thành phần code và unit test của bước tải dữ liệu; kiểm chứng database thực tế vẫn đang chờ. Không kết luận toàn bộ task Kit service + API /kits đã hoàn thành.
+
+### Phản biện
+
+Các giới hạn đã nêu tại chau-20261201-r7m2-01 vẫn còn; chưa có minh chứng database mới.
+
+### Quyết định của nhóm
+
+Châu xác nhận trạng thái công việc cá nhân như trên. Chưa có phê duyệt chung hoặc xác nhận nghiệm thu database từ nhóm.
+
+### Người kiểm tra
+
+Codex đã chạy 5/5 unit test PASS ở mục trước; Châu xác nhận hoàn thành code và unit test. Mục log bổ sung chờ Châu kiểm tra.
+
+### Kiểm tra và minh chứng
+
+Nguồn xác nhận là tin nhắn trực tiếp của Châu; kết quả unit test dẫn mục chau-20261201-r7m2-01. Không chạy lại test, không truy cập database, không sửa code, không commit/push. Chỉ nối thêm docs/ai-logs/chau.md và kiểm tra nội dung cũ được giữ nguyên.
+
+
+---
+
+## P4 — Review kết nối Kit HTTP / chau-20261205-h3p8-01
+
+* Thời gian ghi: 2026-12-05T00:52:02+07:00
+* Thời gian thực hiện: Review và chạy test trong hội thoại hiện tại.
+* Mã phiên nhật ký: chau-20261205-h3p8
+* Người prompt: Châu (đã xác nhận trong cuộc trao đổi)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P4-BD2-1; bước PRJ-P4-BD2-1.3; chau-20261201-r7m2-02
+
+### Công cụ
+
+Codex; terminal; Vitest.
+
+### Mục đích
+
+Review kết nối kit.controller.ts, kit.module.ts vào ứng dụng và đánh giá điều kiện hoàn thành ba route Kit.
+
+### Prompt
+
+Tóm lược: Châu yêu cầu giải thích ngắn bước kết nối, chỉ điểm chưa hợp lý, nếu hợp lý thì đóng task; cung cấp bản dán commit 70f53ad và chỉ tới kit-http.spec.ts.
+
+### Kết quả đề xuất
+
+Controller đăng ký đúng build/adjust/options; KitModule khai báo controller/service và import PrismaModule; AppModule import KitModule; main.ts dùng prefix api và ValidationPipe. Adjust gọi build phù hợp việc tính lại snapshot có change. Đối chiếu bản dán commit: phần nối route tương ứng. HTTP test hiện tại có 9 ca và PASS, nhưng tự khai báo controller/provider thay vì import KitModule/AppModule nên chưa xác minh wiring module thực tế. Đề xuất bổ sung kiểm chứng qua module hoặc chạy ứng dụng thật trước khi chốt bước kết nối. Chưa đóng task hoặc GitHub Issue; chưa xác nhận toàn bộ task đã nghiệm thu database nhóm.
+
+### Phản biện
+
+Test có thể vẫn pass nếu bỏ KitModule khỏi AppModule. Dữ liệu Prisma trong HTTP test là mock, không chứng minh Supabase thực tế. Bản dán commit có 8 ca; tệp hiện tại có thêm ca SKU ngoài scenario. Không sửa code thay Châu.
+
+### Quyết định của nhóm
+
+Châu cho phép đóng task nếu hợp lý; chưa có kết quả kiểm chứng wiring ứng dụng hoặc quyết định nghiệm thu mới của nhóm.
+
+### Người kiểm tra
+
+Codex đọc controller/module/AppModule/main/service/DTO/PrismaModule và chạy 9 HTTP tests PASS. Chờ Châu kiểm tra kết luận và log.
+
+### Kiểm tra và minh chứng
+
+Lệnh npm run test --workspace=apps/api -- src/kit/kit-http.spec.ts: lần đầu bị sandbox chặn listen localhost (EPERM), 9 skipped; chạy lại với quyền mở localhost được chấp thuận: 1 file/9 tests PASS, exit 0. Đọc docs/API-CONTRACT.md và bản dán commit người dùng cung cấp; không xác minh remote commit độc lập. Chỉ nối thêm docs/ai-logs/chau.md, kiểm tra giữ nguyên nội dung cũ. Không chạy seed, không sửa database/schema, không commit/push hoặc đóng Issue.
+
+
+---
+
+## P4 — Bổ sung kiểm chứng ứng dụng NestJS thực tế / chau-20261205-h3p8-02
+
+* Thời gian ghi: 2026-12-05T00:55:44+07:00
+* Thời gian thực hiện: Châu báo kết quả trong hội thoại hiện tại; mốc thực thi lệnh chưa xác minh.
+* Mã phiên nhật ký: chau-20261205-h3p8
+* Người prompt: Châu
+* Loại mục: Kiểm tra
+* Liên quan: chau-20261205-h3p8-01; PRJ-P4-BD2-1; #267
+
+### Công cụ
+
+Codex ghi nhận; Châu báo sử dụng ứng dụng NestJS thực tế, curl và bộ kiểm thử backend.
+
+### Mục đích
+
+Bổ sung minh chứng đăng ký module/route thực tế và phân biệt trạng thái kết nối với nghiệm thu dữ liệu Supabase.
+
+### Prompt
+
+Tóm lược: Châu đã kiểm chứng NestJS thật, log khởi động xác nhận KitModule và ba route được đăng ký; curl ba route đều trả 503 vì chưa có RuleSet PUBLISHED hợp lệ. Sau tích hợp engine mới của Hoàn, Châu báo HTTP 9/9, Kit Builder 82/82, Full Backend 239/239, lint/build PASS. Đã chuẩn bị preview dữ liệu, chờ Liêm duyệt cập nhật Supabase; yêu cầu chưa đóng #267.
+
+### Kết quả đề xuất
+
+Theo báo cáo của Châu, phần kết nối controller/module đã được kiểm chứng trên ứng dụng thực tế, giải quyết khoảng thiếu minh chứng nêu ở mục -01. Ba route đã phản hồi nhưng chưa nghiệm thu kết quả nghiệp vụ thành công với dữ liệu thực tế. Giữ #267 mở; chờ Liêm duyệt dữ liệu trước khi cập nhật Supabase và nghiệm thu lại ba API.
+
+### Phản biện
+
+HTTP 503 phù hợp tình trạng thiếu RuleSet hợp lệ và khác lỗi route 404. Codex chưa đọc trực tiếp log khởi động, output curl hoặc output bộ test mới; các kết quả mới và nguyên nhân 503 được ghi theo Châu cung cấp, không nhận là kiểm chứng độc lập. Không gán công việc engine của Hoàn thành đóng góp của Châu.
+
+### Quyết định của nhóm
+
+Châu yêu cầu chưa đóng #267. Chờ Liêm duyệt cập nhật Supabase; chưa có xác nhận Liêm duyệt hoặc nhóm nghiệm thu hoàn tất.
+
+### Người kiểm tra
+
+Châu báo đã kiểm chứng ứng dụng thật và kết quả test. Codex đối chiếu ý nghĩa kết quả; mục log bổ sung chờ Châu kiểm tra.
+
+### Kiểm tra và minh chứng
+
+Nguồn là tin nhắn trực tiếp của Châu. Không chạy lại test/curl, không cập nhật Supabase, không sửa code hoặc Issue, không commit/push. Chỉ nối thêm docs/ai-logs/chau.md; kiểm tra nội dung cũ được giữ nguyên.
+---
+
+## Phase 4 / chau-20261209-kit-r05-quantity-01
+
+- Người prompt: Châu
+- Liên quan: PRJ-P4-BD2-1, R05
+- Engine tích hợp: 91645a2
+
+### Mục đích và quyết định
+
+- Tích hợp Engine mới của Hoàn hỗ trợ change.quantity.
+- Sử dụng đề xuất của AI để cập nhật KitChangeDto,
+  cho phép skuId hoặc quantity hoặc cả hai.
+- Giữ nguyên KitService và KitController vì đã có
+  cơ chế trả HTTP 422 kèm message và ruleId.
+- Bổ sung 10 test DTO và 7 test HTTP, giữ nguyên test cũ.
+- Sửa lỗi phạm vi describe khiến test không truy cập
+  được hàm post().
+
+### Kiểm tra
+
+- npm test -w api -- kit-dto kit-http: PASS 35/35.
+- DTO: PASS 19/19.
+- HTTP: PASS 16/16.
+
+### Giới hạn
+
+- lines phải là trạng thái Kit trước chỉnh sửa.
+- Chưa có cơ chế xác thực snapshot phía server.
+- Cần phối hợp Thành kiểm thử frontend trên cùng SHA.
+---
+
+## Phase 5 / chau-20261209-customer-only-01
+
+- Người prompt: Châu
+- Liên quan: PRJ-P5-BD2-1 và yêu cầu tích hợp của Phúc.
+
+### Mục đích và quyết định
+
+- Sử dụng đề xuất AI để lọc role CUSTOMER trong
+  API GET /admin/users và thống kê Dashboard.
+- Loại tài khoản ADMIN khỏi danh sách và số liệu khách hàng.
+- Giữ nguyên cấu trúc response, tìm kiếm và phân trang.
+- Không thay đổi chức năng PATCH khóa/mở khóa tài khoản.
+- Bổ sung 1 test Dashboard và 3 test AdminUsers.
+- Khắc phục thiếu Prisma Client bằng prisma generate.
+
+### Kiểm tra
+
+- Dashboard: PASS 3/3.
+- AdminUsers: PASS 3/3.
+- npm test -w api: PASS 295/295, 41/41 test files.
+- npm run lint: PASS.
+- npm run build: PASS.
+
+### Giới hạn
+
+- Test sử dụng Prisma mock.
+- Chưa kiểm tra tích hợp giao diện với Phúc.
+- Không thay đổi schema hoặc dữ liệu database.

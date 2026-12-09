@@ -31,3 +31,37 @@ describe('DTO Kit Builder', () => {
     expect(await validate(plainToInstance(AdjustKitDto, body), { whitelist: true, forbidNonWhitelisted: true })).toHaveLength(0);
   });
 });
+
+describe('DTO Kit Builder - R05 quantity change', () => {
+  const checkChange = (change: object) =>
+    validate(
+      plainToInstance(AdjustKitDto, {
+        ...valid,
+        change,
+      }),
+      {
+        whitelist: true,
+        forbidNonWhitelisted: true,
+      },
+    );
+
+  it.each([
+    { ruleId: 'PICNIC:seating', quantity: 2 },
+    { ruleId: 'PICNIC:seating', skuId: 'mat-2' },
+    { ruleId: 'PICNIC:seating', skuId: 'mat-2', quantity: 2 },
+  ])('chấp nhận change hợp lệ %j', async (change) => {
+    expect(await checkChange(change)).toHaveLength(0);
+  });
+
+  it.each([
+    { ruleId: 'PICNIC:seating' },
+    { ruleId: 'PICNIC:seating', quantity: 0 },
+    { ruleId: 'PICNIC:seating', quantity: -1 },
+    { ruleId: 'PICNIC:seating', quantity: 1.5 },
+    { ruleId: 'PICNIC:seating', quantity: '2' },
+    { ruleId: 'PICNIC:seating', skuId: '' },
+    { ruleId: 'PICNIC:seating', skuId: ' ' },
+  ])('từ chối change không hợp lệ %j', async (change) => {
+    expect(await checkChange(change)).not.toHaveLength(0);
+  });
+});

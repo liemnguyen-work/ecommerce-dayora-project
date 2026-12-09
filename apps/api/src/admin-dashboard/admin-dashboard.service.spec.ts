@@ -143,4 +143,37 @@ describe('AdminDashboardService - PRJ-P5-BD2-1', () => {
       }),
     );
   });
+    it('chỉ đếm khách hàng CUSTOMER, không tính ADMIN', async () => {
+    prisma.user.count
+      .mockResolvedValueOnce(10)
+      .mockResolvedValueOnce(3);
+
+    const service = await getService();
+
+    const result = await service.dashboard({
+      from: '2026-12-01',
+      to: '2026-12-03',
+    });
+
+    expect(prisma.user.count).toHaveBeenNthCalledWith(1, {
+      where: {
+        role: 'CUSTOMER',
+      },
+    });
+
+    expect(prisma.user.count).toHaveBeenNthCalledWith(2, {
+      where: {
+        role: 'CUSTOMER',
+        createdAt: {
+          gte: new Date('2026-11-30T17:00:00Z'),
+          lt: new Date('2026-12-03T17:00:00Z'),
+        },
+      },
+    });
+
+    expect(result.users).toEqual({
+      total: 10,
+      new: 3,
+    });
+  });
 });
