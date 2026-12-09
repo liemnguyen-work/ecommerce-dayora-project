@@ -157,4 +157,30 @@ describe('POST /api/kits/ai-parse acceptance', () => {
       lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
     }).expect(422);
   });
+  it('chat chuẩn hóa sức chứa tự lo nhưng giữ lượng đồ đã có', async () => {
+    const prisma = app.get(PrismaService);
+    vi.mocked(prisma.ruleSet.findFirst).mockResolvedValueOnce({ version: 1, rules: [
+      { scenario: 'PICNIC', useType: 'seating', mode: 'shared', perPerson: 1 },
+      { scenario: 'PICNIC', useType: 'drink', mode: 'per_person', perPerson: 1 },
+    ] } as never);
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [], note: '' }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Tự mang thảm và đã có hai bình nước',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [
+        { useType: 'seating', quantity: 2, capacityPeople: 1, selfProvided: true },
+        { useType: 'drink', quantity: 2 },
+      ] },
+      lines: [],
+    }).expect(201);
+    expect(response.body.needs.owned).toEqual([
+      expect.objectContaining({ useType: 'seating', quantity: 1, capacityPeople: 4 }),
+      expect.objectContaining({ useType: 'drink', quantity: 2 }),
+    ]);
+  });
+
+  it('từ chối chuẩn hóa tự lo khi không có định mức trong kịch bản', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ ...result, scenario: 'BEACH', owned: [{ useType: 'drink', selfProvided: true }] }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse')
+      .send({ text: 'Đi biển bốn người tự mang nước' }).expect(422);
+  });
 });

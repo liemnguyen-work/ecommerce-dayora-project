@@ -6,6 +6,22 @@ import type { KitAiChatDto } from './kit.dto';
 export class KitAiService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  private normalizeOwned(
+    owned: Array<{ useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }>,
+    scenario: string,
+    people: number,
+    rules: unknown[],
+  ) {
+    return owned.map((item) => {
+      if (item.selfProvided !== true) return item;
+      const rule = rules.find((value) => typeof value === 'object' && value !== null && !Array.isArray(value) && 'scenario' in value && value.scenario === scenario && 'useType' in value && value.useType === item.useType) as { mode?: unknown; perPerson?: unknown } | undefined;
+      if (!rule || (rule.mode !== 'shared' && rule.mode !== 'personal' && rule.mode !== 'per_person') || typeof rule.perPerson !== 'number' || !Number.isSafeInteger(rule.perPerson) || rule.perPerson <= 0) throw new UnprocessableEntityException('Invalid AI data');
+      const amount = rule.perPerson * people;
+      if (!Number.isSafeInteger(amount)) throw new UnprocessableEntityException('Invalid AI data');
+      if (rule.mode === 'shared') return { useType: item.useType, quantity: 1, capacityPeople: amount, selfProvided: true };
+      return { useType: item.useType, quantity: amount, selfProvided: true };
+    });
+  }
   async parse(text: string) {
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) throw new ServiceUnavailableException('T\u00ednh n\u0103ng AI ch\u01b0a \u0111\u01b0\u1ee3c c\u1ea5u h\u00ecnh');
@@ -69,7 +85,7 @@ export class KitAiService {
       owned.push({ useType: row.useType, ...(row.quantity !== undefined ? { quantity: row.quantity as number } : {}), ...(row.capacityPeople !== undefined ? { capacityPeople: row.capacityPeople as number } : {}), ...(row.selfProvided !== undefined ? { selfProvided: row.selfProvided as boolean } : {}) });
     }
     const note = (value.note as string).replace(/<[^>]*>/g, '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 200);
-    return { scenario: value.scenario, people: value.people, budget: value.budget, owned, note };
+    return { scenario: value.scenario, people: value.people, budget: value.budget, owned: this.normalizeOwned(owned, value.scenario, value.people as number, ruleSet.rules), note };
   }
 
   async chat(input: KitAiChatDto) {
@@ -128,6 +144,6 @@ export class KitAiService {
     }
     const safeNote = (output.note as string).replace(/<[^>]*>/g, '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 200);
     const note = [safeNote, ...repurchased.map((type) => `Đã bỏ ${type} khỏi đồ tự lo, bộ sẽ mua món này.`)].filter(Boolean).join(' ');
-    return { needs: { ...input.needs, owned }, changes, note };
+    return { needs: { ...input.needs, owned: this.normalizeOwned(owned, input.needs.scenario, input.needs.people, ruleSet.rules) }, changes, note };
   }
 }

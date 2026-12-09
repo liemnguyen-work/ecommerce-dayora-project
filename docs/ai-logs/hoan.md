@@ -7817,3 +7817,19 @@ Codex thêm route chat theo hợp đồng tạm text, needs, lines; dùng giới
 ### Kiểm tra và phản biện
 
 Ca mua lại pass; ca không mua giữ owned và ca rule lạ bị từ chối pass. `kit-ai.spec.ts`: 10 pass, 3 fail tại chuẩn hóa owned thuộc bước sau. Lint và build API pass; Gemini giả lập. Hợp đồng chat tạm cần Châu, Thành và Ngọc rà; chưa thử Gemini thật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-owned-normalize-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.5
+
+### Mục đích và kết quả
+
+Codex chuẩn hóa selfProvided theo RuleSet và số người cho parse và chat: đồ dùng chung một món đủ sức chứa, đồ cá nhân theo định mức; đồ đã có không đánh dấu tự lo giữ số lượng. Không có quy tắc phù hợp hoặc định mức sai thì từ chối.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-ai`: 28/28 pass, gồm đồ cá nhân, đồ dùng chung và sai kịch bản; lint API pass, build API pass trước khi thêm test. Gemini và RuleSet giả lập; chat dùng trạng thái needs đầu vào, hợp đồng tạm cần nhóm đối chiếu. Hai test P4 cũ về giữ quantity vẫn chờ cập nhật theo quyết định của Liêm.
