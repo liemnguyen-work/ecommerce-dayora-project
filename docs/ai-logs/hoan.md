@@ -7353,3 +7353,31 @@ Châu thống nhất lines là bộ trước chỉnh, change chứa thay đổi.
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change kit-quantity-change`: 63/63 pass. `npm run lint -w api` và `npm run build -w api` pass; chưa kiểm thử HTTP với DTO của Châu. Engine nhận snapshot từ client và chưa xác minh snapshot là trạng thái thực trước chỉnh.
+
+---
+
+## Phase 5 / hoan-20261209-active-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.1
+
+### Công cụ và mục đích
+
+Codex, Git, Vitest và Supertest; kiểm tra xác thực cookie của tài khoản hoạt động.
+
+### Prompt và kết quả đề xuất
+
+Hoàn cung cấp nội dung task P5. Kiểm tra origin/main thấy JwtAuthGuard đã xác thực token và gọi AuthService.getUser; hàm getUser đã từ chối tài khoản không hoạt động. Thêm test HTTP dùng token ký thật, nhiều cookie và Prisma mock; không sửa logic guard đã có.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+Test auth-active-cookie.http.spec.ts: 1/1 pass; ca auth.spec.ts tên yêu cầu: 1 pass. Lệnh security.spec.ts -t guard bỏ qua cả 5 ca, không có ca được chạy. Lint API pass. Chưa kiểm tra database thật hoặc đăng nhập trên ứng dụng deploy.
+
+### Kiểm tra bổ sung trên API QA
+
+Sau lần đăng nhập hết thời gian chờ, thử lại với tài khoản khách thử: POST /api/auth/login trả HTTP 201; dùng cookie nhận được gọi GET /api/auth/me trả HTTP 200, có id, role CUSTOMER, isActive true, không trả passwordHash. Kiểm tra qua API QA dùng database QA; chưa xác minh SHA đang triển khai tại thời điểm thử có trùng nhánh P5.
