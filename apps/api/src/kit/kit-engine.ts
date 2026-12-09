@@ -4,7 +4,7 @@ export interface KitInput {
   budget?: number;
   owned?: Array<{ useType: string; quantity?: number; capacityPeople?: number }>;
   lines?: Array<{ ruleId: string; skuId?: string | null; quantity?: number; selected: boolean }>;
-  change?: { ruleId: string; skuId: string };
+  change?: { ruleId: string; skuId?: string; quantity?: number };
 }
 
 export interface KitRule {
@@ -44,6 +44,10 @@ export class KitAdjustmentError extends Error {
 
 /** Compute the kit from the provided rules and stock snapshot. */
 export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
+  // Compare an explicit replacement with the kit supplied before the change.
+  const beforeChange: { total: number; lines: Array<{ ruleId: string; sku: KitSku | null; quantity: number }> } | undefined = input.change
+    ? buildKitSnapshot({ ...input, change: undefined }, rules, skus)
+    : undefined;
   const used = new Map<string, number>();
   const warnings: string[] = [];
   const scenarioRules = rules.filter((rule) => rule.scenario === input.scenario);
@@ -55,11 +59,17 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
     adjustments.set(adjustment.ruleId, adjustment);
   }
   if (input.change) {
-    const { ruleId, skuId } = input.change;
+    const { ruleId, skuId, quantity } = input.change;
     if (!scenarioRules.some((rule) => rule.id === ruleId)) {
       throw new KitAdjustmentError(ruleId, 'H?ng m?c ?i?u ch?nh kh?ng h?p l?.');
     }
-    adjustments.set(ruleId, { ...adjustments.get(ruleId), ruleId, skuId, selected: true });
+    const previous = beforeChange?.lines.find((line) => line.ruleId === ruleId);
+    if ((skuId === undefined && quantity === undefined) || (skuId !== undefined && (typeof skuId !== 'string' || !skuId.trim()))) {
+      throw new KitAdjustmentError(ruleId, 'Invalid kit change');
+    }
+    const targetSkuId = skuId ?? previous?.sku?.id;
+    if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'No item selected for quantity change');
+    adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (previous?.sku ? previous.quantity : undefined), selected: true });
   }
   const lines = scenarioRules
     .map((rule) => {
@@ -81,7 +91,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       let selected = toBuy > 0 ? candidates[0] ?? null : null;
       let quantity = selected ? needed(selected) : 0;
       if (adjustment?.selected) {
-        const requested = skus.find((sku) => sku.id === adjustment.skuId);
+        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : selected;
         if (!requested || !eligible(rule, [requested]).length) {
           throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
         }
@@ -119,6 +129,9 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
   // The actual shipping charge depends on the delivery address at checkout.
   const shippingFee = 30000;
   const total = subtotal + shippingFee;
+  if (input.change && input.budget !== undefined && beforeChange && total > input.budget && total > beforeChange.total) {
+    throw new KitAdjustmentError(input.change.ruleId, 'Thay \u0111\u1ed5i l\u00e0m t\u0103ng t\u1ed5ng ti\u1ec1n v\u01b0\u1ee3t ng\u00e2n s\u00e1ch.');
+  }
   const overBy = input.budget === undefined ? 0 : Math.max(0, total - input.budget);
 
   return { lines, complete: warnings.length === 0, warnings, subtotal, shippingFee, shippingFeeEstimated: true, total, overBy, overBudget: overBy > 0 };

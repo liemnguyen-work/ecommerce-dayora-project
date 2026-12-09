@@ -1,4 +1,3 @@
-
 import {
   INestApplication,
   ValidationPipe,
@@ -357,5 +356,181 @@ describe('Kit HTTP routes', () => {
       message: expect.any(String),
     });
   });
+  const previousKit = {
+    scenario: 'PICNIC',
+    people: 4,
+    lines: [
+      {
+        ruleId: 'PICNIC:seating',
+        skuId: 'mat-1',
+        quantity: 1,
+        selected: true,
+      },
+      {
+        ruleId: 'PICNIC:drink_personal',
+        skuId: 'bottle-1',
+        quantity: 4,
+        selected: true,
+      },
+      {
+        ruleId: 'PICNIC:food_container',
+        skuId: 'food-1',
+        quantity: 4,
+        selected: true,
+      },
+    ],
+  };
 
+  it('R05 accepts increasing quantity within budget', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 1500000,
+      change: {
+        ruleId: 'PICNIC:seating',
+        quantity: 2,
+      },
+    });
+
+    expect(response.status).toBe(201);
+
+    expect(await response.json()).toMatchObject({
+      total: 1360000,
+      overBudget: false,
+      lines: expect.arrayContaining([
+        expect.objectContaining({
+          ruleId: 'PICNIC:seating',
+          quantity: 2,
+          sku: expect.objectContaining({
+            id: 'mat-1',
+          }),
+        }),
+      ]),
+    });
+  });
+
+  it('R05 rejects increasing quantity above budget with ruleId', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 1200000,
+      change: {
+        ruleId: 'PICNIC:seating',
+        quantity: 2,
+      },
+    });
+
+    expect(response.status).toBe(422);
+
+    expect(await response.json()).toMatchObject({
+      message: expect.any(String),
+      ruleId: 'PICNIC:seating',
+    });
+  });
+
+  it('R05 allows reducing quantity while still over budget', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 1200000,
+      lines: previousKit.lines.map((line) =>
+        line.ruleId === 'PICNIC:seating'
+          ? { ...line, quantity: 3 }
+          : line,
+      ),
+      change: {
+        ruleId: 'PICNIC:seating',
+        quantity: 2,
+      },
+    });
+
+    expect(response.status).toBe(201);
+
+    expect(await response.json()).toMatchObject({
+      total: 1360000,
+      overBudget: true,
+      lines: expect.arrayContaining([
+        expect.objectContaining({
+          ruleId: 'PICNIC:seating',
+          quantity: 2,
+        }),
+      ]),
+    });
+  });
+
+  it('R05 keeps previous quantity when replacing SKU', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 2000000,
+      lines: previousKit.lines.map((line) =>
+        line.ruleId === 'PICNIC:seating'
+          ? { ...line, quantity: 2 }
+          : line,
+      ),
+      change: {
+        ruleId: 'PICNIC:seating',
+        skuId: 'mat-2',
+      },
+    });
+
+    expect(response.status).toBe(201);
+
+    expect(await response.json()).toMatchObject({
+      lines: expect.arrayContaining([
+        expect.objectContaining({
+          ruleId: 'PICNIC:seating',
+          quantity: 2,
+          sku: expect.objectContaining({
+            id: 'mat-2',
+          }),
+        }),
+      ]),
+    });
+  });
+
+  it('R05 accepts changing SKU and quantity together', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      budget: 2000000,
+      change: {
+        ruleId: 'PICNIC:seating',
+        skuId: 'mat-2',
+        quantity: 2,
+      },
+    });
+
+    expect(response.status).toBe(201);
+
+    expect(await response.json()).toMatchObject({
+      lines: expect.arrayContaining([
+        expect.objectContaining({
+          ruleId: 'PICNIC:seating',
+          quantity: 2,
+          sku: expect.objectContaining({
+            id: 'mat-2',
+          }),
+        }),
+      ]),
+    });
+  });
+
+  it('R05 rejects change without SKU and quantity', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      change: {
+        ruleId: 'PICNIC:seating',
+      },
+    });
+
+    expect(response.status).toBe(400);
+  });
+
+  it('R05 rejects invalid quantity', async () => {
+    const response = await post('adjust', {
+      ...previousKit,
+      change: {
+        ruleId: 'PICNIC:seating',
+        quantity: 0,
+      },
+    });
+
+    expect(response.status).toBe(400);
+  });
 });
