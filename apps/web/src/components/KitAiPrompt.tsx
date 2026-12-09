@@ -1,0 +1,38 @@
+﻿import { useRef, useState, type FormEvent } from 'react';
+import { api } from '../lib/api';
+import './kit-ai-prompt.css';
+
+export type AiParse = { scenario: 'PICNIC' | 'DATE' | 'BEACH'; people: number; budget: number | null; owned: { useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }[]; note: string };
+
+type Props = { initialText?: string; onParsed: (result: AiParse) => Promise<void> };
+
+export default function KitAiPrompt({ initialText = '', onParsed }: Props) {
+  const [text, setText] = useState(initialText.slice(0, 300));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+  const pending = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const normalized = text.trim();
+    if (normalized.length < 3) { setError('Mô tả ít nhất 3 ký tự.'); return; }
+    if (pending.current) return;
+    pending.current = true; setBusy(true); setError(''); setNote('');
+    try {
+      const result = await api<AiParse>('/kits/ai-parse', { method: 'POST', body: JSON.stringify({ text: normalized }) });
+      if (!['PICNIC', 'DATE', 'BEACH'].includes(result.scenario) || !Number.isInteger(result.people) || result.people < 1 || result.people > 8 || (result.budget !== null && (!Number.isFinite(result.budget) || result.budget < 0)) || !Array.isArray(result.owned)) throw new Error('Invalid response');
+      await onParsed(result);
+      setNote(result.note || 'Đã điền thông tin gợi ý. Hãy kiểm tra và điều chỉnh trước khi tạo bộ.');
+    } catch {
+      setError('Chưa hiểu rõ mô tả. Bạn có thể tự chọn thông tin ở các ô bên dưới.');
+    } finally { pending.current = false; setBusy(false); }
+  }
+
+  return <form className="kit-ai-bar" onSubmit={submit}>
+    <div className="kit-ai-heading"><span aria-hidden="true">✦</span><div><div className="kit-ai-eyebrow">TRỢ LÝ CHUYẾN ĐI <span>✦</span> DAYORA AI</div><label htmlFor="kit-ai-input">Kể mình nghe kế hoạch của bạn</label><p>Một câu chuyện nhỏ, một chuyến đi thật vừa vặn. DAYORA sẽ giúp bạn điền thông tin để bắt đầu.</p></div></div>
+    <div className="kit-ai-fields"><input id="kit-ai-input" value={text} onChange={(event) => setText(event.target.value)} maxLength={300} placeholder="Ví dụ: 4 người đi biển Chủ nhật, tầm 800k, đã có thảm" aria-invalid={!!error} aria-describedby={error ? 'kit-ai-error' : undefined} /><button type="submit" disabled={busy || !text.trim()}>{busy ? 'AI đang đọc…' : 'Điền giúp tôi ✦'}</button></div>
+    {error && <p id="kit-ai-error" className="kit-ai-error" role="alert">{error}</p>}{note && <p className="kit-ai-note" role="status">{note}</p>}
+    <p className="kit-ai-hint">✧ Bạn luôn có thể kiểm tra và chỉnh lại thông tin bên dưới.</p>
+  </form>;
+}

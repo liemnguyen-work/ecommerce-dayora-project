@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
+import KitAiPrompt, { type AiParse } from '../components/KitAiPrompt';
 
 interface KitLine { essential: boolean; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
 interface Kit { complete: boolean; ruleSetVersion: number; lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
@@ -139,6 +140,37 @@ export default function KitBuilderPage() {
       setAdjusting(false);
     }
   }
+  async function handleAiParsed(data: AiParse) {
+    const names: Record<string, string> = { seating: 'Thảm picnic', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly hoặc cốc', utensils: 'Dụng cụ ăn uống' };
+    setScenario(data.scenario);
+    setPeople(data.people);
+    setPeopleDraft(String(data.people));
+    setBudget(data.budget === null ? '' : String(data.budget));
+    setKit(null);
+    setBuildError('');
+    const supported = data.owned.every((item) => item && typeof item.useType === 'string' && names[item.useType] && (item.quantity === undefined || item.quantity === 1));
+    if (!supported || new Set(data.owned.map((item) => item.useType)).size !== data.owned.length) {
+      setOwned([]);
+      setBuildError('Một số đồ có sẵn chưa thể điền tự động. Hãy kiểm tra và chọn lại trong form.');
+      return;
+    }
+    const seating = data.owned.find((item) => item.useType === 'seating');
+    setOwned(data.owned.map((item) => names[item.useType]));
+    setSeatingCapacity(seating?.capacityPeople ? String(seating.capacityPeople) : '');
+    if (seating && (!Number.isInteger(seating.capacityPeople) || seating.capacityPeople! < 1 || seating.capacityPeople! > 99)) {
+      setBuildError('Hãy nhập sức chứa thảm trước khi tạo bộ.');
+      return;
+    }
+    const input = { scenario: data.scenario, people: data.people, ...(data.budget !== null ? { budget: data.budget } : {}), owned: data.owned.map((item) => ({ useType: item.useType, quantity: 1, ...(item.useType === 'seating' ? { capacityPeople: item.capacityPeople } : {}) })) };
+    setBuilding(true);
+    try {
+      const result = await api<Kit>('/kits/build', { method: 'POST', body: JSON.stringify(input) });
+      setKitInput(input);
+      setKit(result);
+    } catch (error) {
+      setBuildError(error instanceof Error ? error.message : 'Không thể tạo bộ. Vui lòng thử lại.');
+    } finally { setBuilding(false); }
+  }
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBuilding(true);
@@ -168,6 +200,7 @@ export default function KitBuilderPage() {
   }
   return <main className="kit-page">
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
+    <KitAiPrompt initialText={params.get('mo-ta') ?? ''} onParsed={handleAiParsed} />
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
     <form className="kit-form" onChange={() => { setKit(null); setBuildError(""); }} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { setScenario(value); }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
