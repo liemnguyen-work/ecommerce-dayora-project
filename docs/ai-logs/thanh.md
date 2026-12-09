@@ -6739,3 +6739,46 @@ Thành kiểm tra trên trình duyệt; Codex đối chiếu ảnh.
 ### Kiểm tra và minh chứng
 
 Ảnh của Thành cho thấy thông tin chuyến đi và bộ gợi ý; trước đó đã thấy thông báo lỗi và form thủ công. Lint web pass, build trước lần chỉnh giao diện pass.
+
+---
+
+## P6 / thanh-20261209-kit-preview-01
+
+* Thời gian ghi: 2026-12-09T23:12:26+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261209-kit-preview
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-1.2.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Làm rõ tổng bộ mẫu khi vượt ngân sách hoặc thiếu sản phẩm.
+
+### Prompt
+
+Thành hỏi vì sao tổng tiền khác ngân sách trong câu mẫu và đồng ý bổ sung cảnh báo.
+
+### Kết quả đề xuất
+
+Hiện mức vượt ngân sách và số mục chưa có sản phẩm phù hợp bên dưới tổng mẫu.
+
+### Phản biện
+
+Giá là dữ liệu minh họa; tổng mẫu chưa tính các mục không có sản phẩm.
+
+### Quyết định của nhóm
+
+Thành đồng ý thay đổi và yêu cầu commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; Thành đã kiểm tra các câu mẫu trước khi thêm cảnh báo.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm tra lại giao diện cảnh báo trên trình duyệt.
