@@ -262,3 +262,27 @@ Nguồn: Kiệt kiểm tra GitHub/Render và gửi cập nhật, Liêm chuyển 
 - Chưa có giao dịch SePay Test mode hoặc kết quả xử lý để nghiệm thu. Chưa xác nhận tùy chọn retry HTTP ngoài 2xx đã bật.
 
 Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review model/migration/hợp đồng; Ngọc có thể kiểm thử mock trên đúng SHA nhánh backend. Kiệt chuẩn bị cấu hình, áp dụng migration đã review và deploy bản backend sau merge; khai webhook Test mode và kiểm retry; phối hợp Ngọc thử giao dịch. Kiệt gửi lại SHA deploy, thời gian, mã đơn/mã giao dịch thử và kết quả đã che bí mật. Kết quả mock, DB và Test mode phải ghi riêng; chưa có bằng chứng thì giữ Chưa chạy.
+
+## Quy trình triển khai Production
+
+### API trên Render
+
+1. Mở dịch vụ `ecommerce-dayora-project` và chọn commit đã được duyệt trên `main`. Nếu thiết lập lần đầu, tạo Web Service từ repo nhóm, chọn Node và vùng Singapore. Lấy lệnh build, lệnh start và health check `/api/health` từ `render.yaml`.
+2. Trong Environment, kiểm tra `NODE_ENV=production`, `DATABASE_URL` và `DIRECT_URL` đều trỏ tới DB Production, `WEB_ORIGIN` là `https://ecommerce-dayora-project.vercel.app`, và `JWT_SECRET` đã được cấu hình. Nếu bản phát hành dùng Supabase hoặc SePay, kiểm tra các biến tương ứng theo `render.yaml` và mục SePay bên dưới. Lưu giá trị bí mật trong dashboard.
+3. Trước khi khởi động bản mới, đối chiếu `apps/api/prisma/migrations` với bảng `_prisma_migrations` trên đúng DB đích và chạy `npm exec -w api -- prisma migrate deploy` trong môi trường deploy. Tiếp tục khởi động khi migration thành công. Nếu migration lỗi hoặc báo drift, ghi lại lỗi và báo Liêm.
+4. Khi Render báo Live, ghi SHA đang chạy. Dùng `curl -i https://ecommerce-dayora-project.onrender.com/api/health` để xác nhận HTTP 200 và JSON `{"status":"ok","service":"dayora-api"}`.
+
+### Web trên Vercel
+
+1. Mở project hiện tại của nhóm. Nếu thiết lập lần đầu, import repo, chọn framework Vite và để Root Directory ở gốc repo. `vercel.json` khai báo lệnh cài đặt, lệnh build với `VITE_API_URL=/api` và thư mục đầu ra `apps/web/dist`.
+2. Trước khi deploy, kiểm tra rewrite `/api/:path*` trong `vercel.json` trỏ đúng tên miền API Production trên Render. Đợi bản deploy của `main` báo Ready.
+3. Mở `https://ecommerce-dayora-project.vercel.app` và kiểm tra trang chủ. Dùng `curl -i https://ecommerce-dayora-project.vercel.app/api/health` để xác nhận API qua miền Vercel trả HTTP 200 và JSON.
+
+Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy giao dịch SePay mô phỏng trên QA.
+
+### Biên bản kiểm tra sau deploy
+
+| Thời điểm (GMT+7) | Môi trường | URL web | URL API | Kết quả `/api/health` | IP qua proxy | CORS | Người kiểm tra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 09/12/2026, 23:08–23:09 | Production | https://ecommerce-dayora-project.vercel.app | https://ecommerce-dayora-project.onrender.com | Gọi trực tiếp Render và qua Vercel đều trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. | Render đang Live ở SHA `60b7066`. Chờ triển khai bản có `trust proxy` và đo lại `req.ip` trên Production. | Rewrite qua Vercel trả JSON khi kiểm tra bằng `curl`. Khi gọi trực tiếp Render với origin Vercel, phản hồi khai báo `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra Network và Console trên trình duyệt. | Codex đo HTTP, Kiệt đối chiếu SHA trên Render. Chờ Châu xác nhận. |
+| 09/12/2026, 23:25:58–23:26:38 | QA | Chưa có URL web QA riêng | https://dayora-api-qa.onrender.com | HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Request ID: `56925784-5deb-41c5`. | Kiệt kiểm tra log ứng dụng và xác nhận `req.ip` ghi nhận IP công khai. Commit chọn để deploy: `437ecc7`. | Phản hồi có `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra trên trình duyệt. | Kiệt kiểm tra health và log ứng dụng. Chờ Châu xác nhận. |
