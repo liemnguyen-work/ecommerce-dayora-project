@@ -203,7 +203,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
           <button type="button" disabled={!available || adding} onClick={() => void handleAddToCart()} className="catalog-button cta-glow product-add">{adding ? 'Đang thêm…' : available ? 'Thêm vào giỏ hàng' : 'Tạm hết hàng'}</button>
           <Link className="rounded-full px-3 py-2 font-semibold text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry" to="/san-pham">← Về danh mục</Link>
         </div>
-        {notice && <p role="status" className={`product-notice ${notice.ok ? 'is-ok' : 'is-error'}`}>{notice.text} {notice.ok && <Link to="/gio-hang">Xem giỏ hàng →</Link>}</p>}
+        {notice && <p role={notice.ok ? 'status' : 'alert'} className={`product-notice ${notice.ok ? 'is-ok' : 'is-error'}`}>{notice.text} {notice.ok && <Link to="/gio-hang">Xem giỏ hàng →</Link>}</p>}
       </div>
     </article>
     <section aria-labelledby="product-specs" className="mt-16">

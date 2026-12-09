@@ -239,7 +239,37 @@ export default function CartPage() {
                         : void change(item.id, item.quantity - 1)}
                       aria-label={`Giảm số lượng ${productName}`}
                     >−</button>
-                    <span aria-live="polite">{item.quantity}</span>
+                    <input
+                      key={item.quantity}
+                      className="cart-quantity-input"
+                      type="number"
+                      inputMode="numeric"
+                      min="1"
+                      max="99"
+                      step="1"
+                      defaultValue={item.quantity}
+                      disabled={busy}
+                      aria-label={`Số lượng ${productName}`}
+                      onBlur={(event) => {
+                        const value = event.currentTarget.valueAsNumber;
+                        event.currentTarget.value = String(item.quantity);
+                        if (!Number.isInteger(value) || value < 1 || value > 99) {
+                          setError('Vui lòng nhập số lượng từ 1 đến 99.');
+                          return;
+                        }
+                        if (value !== item.quantity) void change(item.id, value);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault();
+                          event.currentTarget.blur();
+                        }
+                        if (event.key === 'Escape') {
+                          event.currentTarget.value = String(item.quantity);
+                          event.currentTarget.blur();
+                        }
+                      }}
+                    />
                     <button type="button" disabled={busy || !item.sku.inStock} onClick={() => void change(item.id, item.quantity + 1)} aria-label={`Tăng số lượng ${productName}`}>+</button>
                   </div>
                   <button className="cart-remove" type="button" disabled={busy} onClick={() => void remove(item.id)}>Xóa</button>

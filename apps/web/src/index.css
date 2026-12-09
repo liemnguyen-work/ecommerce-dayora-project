@@ -26,6 +26,11 @@
 }
 /* DAYORA — Base Styles */
 @layer base {
+  :focus-visible {
+    outline: 3px solid var(--berry-deep, #a93a30);
+    outline-offset: 3px;
+  }
+
   body {
     margin: 0;
     @apply bg-paper font-sans text-ink antialiased;
