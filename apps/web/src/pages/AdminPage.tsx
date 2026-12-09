@@ -296,6 +296,80 @@ type VoucherItem = {
 
 const formatPrice = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
 
+type DashboardData = {
+  revenue: number;
+  orders: { total: number; byStatus: Record<string, number> };
+  pendingShipping: number;
+  users: { total: number; new: number };
+  topProducts: { productId: string; name: string; quantity: number }[];
+  revenueByDay: { date: string; revenue: number; orders: number }[];
+};
+
+function Dashboard() {
+  const { data, error, loading, reload } = useLoad<DashboardData>('/admin/dashboard');
+
+  if (loading) return <p className="mt-4" role="status">Đang tải số liệu tổng quan…</p>;
+  if (error) return <div className="mt-4 space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div>;
+  if (!data) return <p className="mt-4">Không có số liệu tổng quan.</p>;
+
+  const maxRevenue = Math.max(1, ...data.revenueByDay.map(day => day.revenue));
+
+  return (
+    <div className="space-y-6">
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Chỉ số tổng quan">
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu 30 ngày</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng 30 ngày</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Chờ giao</span><strong className="mt-2 block text-xl">{data.pendingShipping}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong 30 ngày</small></div>
+    </div>
+    <section aria-label="Đơn hàng theo trạng thái">
+      <h2 className="mb-3 text-lg font-bold">Đơn hàng theo trạng thái</h2>
+      {Object.keys(data.orders.byStatus).length === 0 ? <p>Chưa có đơn hàng trong khoảng thời gian này.</p> : (
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(data.orders.byStatus).map(([status, count]) => (
+            <span key={status} className="rounded-full border border-ink/20 px-4 py-2">{orderStatusLabel[status] ?? status}: <strong>{count}</strong></span>
+          ))}
+        </div>
+      )}
+    </section>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
+        <h2 className="mb-4 text-lg font-bold">Doanh thu theo ngày</h2>
+        {data.revenueByDay.length === 0 ? <p>Chưa có dữ liệu doanh thu.</p> : <>
+          <p className="mb-3 text-sm text-ink/70">Cao nhất: {formatPrice(Math.max(...data.revenueByDay.map(day => day.revenue)))}</p>
+          <div className="flex h-48 items-end gap-0.5 border-b border-ink/30 sm:gap-1" role="img" aria-label="Biểu đồ doanh thu 30 ngày">
+            {data.revenueByDay.map(day => (
+              <div key={day.date} className="flex h-full min-w-0 flex-1 items-end justify-center" title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
+                <span className="w-full max-w-5 rounded-t-sm bg-berry/85" style={{ height: `${(day.revenue / maxRevenue) * 100}%`, minHeight: day.revenue === 0 ? '2px' : undefined, opacity: day.revenue === 0 ? 0.2 : 1 }} />
+              </div>
+            ))}
+          </div>
+          <div className="relative mt-2 h-6 text-xs text-ink/70 sm:text-sm" aria-label="Mốc thời gian">
+            <span className="absolute left-0">{data.revenueByDay[0]?.date.slice(5)}</span>
+            <span className="absolute left-1/2 -translate-x-1/2">{data.revenueByDay[Math.floor((data.revenueByDay.length - 1) / 2)]?.date.slice(5)}</span>
+            <span className="absolute right-0">{data.revenueByDay.at(-1)?.date.slice(5)}</span>
+          </div>
+          <p className="mt-1 text-xs text-ink/70">Ngày theo định dạng tháng-ngày · Di chuột lên cột để xem chi tiết</p>
+        </>}
+      </section>
+      <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
+        <h2 className="mb-4 text-lg font-bold">Bán chạy</h2>
+        {data.topProducts.length === 0 ? <p>Chưa có sản phẩm bán chạy trong khoảng thời gian này.</p> : (
+          <ol className="space-y-3">
+            {data.topProducts.map((product, index) => (
+              <li key={product.productId} className="flex items-start gap-3 border-b border-ink/10 pb-3 last:border-0 last:pb-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/10 font-bold">{index + 1}</span>
+                <div className="min-w-0"><span className="block break-words font-semibold">{product.name}</span><small>{product.quantity} món đã bán</small></div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
+    </div>
+  );
+}
+
 function Vouchers() {
   const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>('/admin/vouchers');
   const [kind, setKind] = useState('percent');
@@ -1060,7 +1134,7 @@ export default function AdminPage() {
                   ? <Promotions />
                   : section === 'quy-tac'
                     ? <RuleSets />
-                    : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
+                    : <Dashboard />}
         </section>
       </div>
     </main>
