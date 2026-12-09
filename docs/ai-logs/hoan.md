@@ -7417,3 +7417,23 @@ Ca `gửi schema, key và văn bản, trả kết quả 800k`: 1 pass, 6 skipped
 ### Phản biện, quyết định và người kiểm tra
 
 Hoàn tự điền sau khi xem kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-cleanup-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện bước lọc output AI. Codex lọc owned theo useType trong RuleSet đang phát hành, kiểm tra các trường số, bỏ trường dư, xóa thẻ HTML và ký tự điều khiển rồi cắt note 200 ký tự.
+
+### Kiểm tra
+
+Ca nghiệm thu lọc useType và cắt note: 1 pass. Chạy kit-ai-cleanup.spec.ts và kit-ai.spec.ts: 9 pass, 1 fail ở giới hạn IP thuộc bước sau. Lint và build API pass. Gemini và RuleSet được giả lập; chưa thử Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.

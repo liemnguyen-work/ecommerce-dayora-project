@@ -52,6 +52,18 @@ export class KitAiService {
     if (typeof value.scenario !== 'string' || !['PICNIC', 'DATE', 'BEACH'].includes(value.scenario) || !Number.isInteger(value.people) || (value.people as number) < 1 || (value.people as number) > 8 || (value.budget !== null && (!Number.isSafeInteger(value.budget) || (value.budget as number) < 0)) || !Array.isArray(value.owned) || typeof value.note !== 'string') {
       throw new UnprocessableEntityException('Invalid AI data');
     }
-    return value;
+    const owned: Array<{ useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }> = [];
+    for (const item of value.owned as unknown[]) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) throw new UnprocessableEntityException('Invalid AI data');
+      const row = item as Record<string, unknown>;
+      if (typeof row.useType !== 'string') throw new UnprocessableEntityException('Invalid AI data');
+      if (!types.includes(row.useType)) continue;
+      if ((row.quantity !== undefined && (!Number.isSafeInteger(row.quantity) || (row.quantity as number) < 0)) ||
+          (row.capacityPeople !== undefined && (!Number.isSafeInteger(row.capacityPeople) || (row.capacityPeople as number) < 1)) ||
+          (row.selfProvided !== undefined && typeof row.selfProvided !== 'boolean')) throw new UnprocessableEntityException('Invalid AI data');
+      owned.push({ useType: row.useType, ...(row.quantity !== undefined ? { quantity: row.quantity as number } : {}), ...(row.capacityPeople !== undefined ? { capacityPeople: row.capacityPeople as number } : {}), ...(row.selfProvided !== undefined ? { selfProvided: row.selfProvided as boolean } : {}) });
+    }
+    const note = (value.note as string).replace(/<[^>]*>/g, '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 200);
+    return { scenario: value.scenario, people: value.people, budget: value.budget, owned, note };
   }
 }
