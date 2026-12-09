@@ -7505,3 +7505,23 @@ Codex triển khai gọi Supabase xác minh token, chuẩn hóa email, tạo tà
 ### Kiểm tra
 
 Ca nghiệm thu tạo tài khoản pass; test auth 28 pass, một ca tạo đồng thời P2002 fail thuộc bước tiếp theo. Lint và build API pass. Supabase và database được giả lập; chưa kiểm thử provider thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-existing-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.4
+
+### Mục đích và kết quả
+
+Codex bổ sung đọc lại tài khoản theo email khi tạo đồng thời gặp P2002; lỗi khác được chuyển tiếp và tài khoản đọc lại vẫn được kiểm tra trạng thái hoạt động.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 29/29 pass; lint và build API pass. Supabase và database được giả lập, chưa kiểm tra tình huống giao dịch đồng thời với database thật.
+
+### Kiểm tra bổ sung trên database QA
+
+Theo yêu cầu của Hoàn, chạy hai lời gọi OAuth đồng thời với Supabase giả lập và PostgreSQL DAYORA-QA thật qua TLS. Hai lời gọi trả cùng id, database có đúng một tài khoản thử; test pass và đã xóa tài khoản thử. Không xác nhận lần chạy này có thực sự kích hoạt P2002; nhánh P2002 vẫn được kiểm tra bằng mock.

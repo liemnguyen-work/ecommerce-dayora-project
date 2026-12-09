@@ -57,7 +57,13 @@ export class AuthService {
     if (!user) {
       const passwordHash = await hashPassword(randomBytes(32).toString('hex'));
       const fullName = identity.user_metadata?.full_name || identity.user_metadata?.name || email.split('@')[0];
-      user = await this.prisma.user.create({ data: { email, fullName, passwordHash }, select: publicUser });
+      try {
+        user = await this.prisma.user.create({ data: { email, fullName, passwordHash }, select: publicUser });
+      } catch (error: unknown) {
+        if (typeof error !== 'object' || error === null || !('code' in error) || error.code !== 'P2002') throw error;
+        user = await this.prisma.user.findUnique({ where: { email }, select: publicUser });
+        if (!user) throw error;
+      }
     }
     if (!user.isActive) throw new UnauthorizedException('Invalid OAuth login');
     return user;
