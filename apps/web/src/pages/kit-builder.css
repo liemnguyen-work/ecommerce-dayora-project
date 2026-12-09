@@ -16,3 +16,7 @@
 .kit-line-option { display: block; width: 100%; margin-top: 8px; border-radius: 12px; text-align: left; }
 .kit-line-choice:focus-visible, .kit-line-remove:focus-visible, .kit-line-option:focus-visible, .kit-demo-quantity button:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
 .kit-result-image[hidden] { display: none; }
+.kit-form .kit-counter input[type=number] { width: 52px; min-width: 0; margin: 0; padding: 10px 4px; border: 0; border-radius: 0; text-align: center; font-weight: 700; appearance: textfield; }
+.kit-counter input::-webkit-inner-spin-button, .kit-counter input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.kit-demo-quantity input[type=number] { border-inline: 1px solid #cbd7c8; font-weight: 700; cursor: text; }
+.kit-demo-quantity input:focus-visible { outline: 2px solid #a95a00; outline-offset: -2px; }
