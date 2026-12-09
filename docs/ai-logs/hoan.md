@@ -7577,3 +7577,19 @@ Hoàn yêu cầu kiểm tra tài khoản bị khóa và thiếu cấu hình. Ph�
 ### Kiểm tra
 
 `npm test -w api -- auth.spec.ts -t "rejects missing configuration and locked users"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-2.8
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời về các test và sáu bước OAuth. Codex đối chiếu, ghi nhận câu trả lời, làm rõ giới hạn test passwordHash và ca database QA thật với Supabase giả lập.
+
+### Phản biện và quyết định
+
+Hoàn giải thích tài khoản bị khóa không được cấp cookie và cách xử lý P2002. Ca P2002 với tài khoản đọc lại bị khóa chưa có test riêng; OAuth với provider thật chưa kiểm thử.
