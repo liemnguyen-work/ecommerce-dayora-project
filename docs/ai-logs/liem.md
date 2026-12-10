@@ -8303,3 +8303,282 @@ AI kiểm nguồn liên kết GitHub, bốn câu trả lời, các mục luyện
 - Git fetch xác nhận nhánh local và origin/prj/p3-pm-1 cùng fd4cdb5a5ed129dead60c65abd59cb53b4709624 trước commit mới.
 - Kiểm git diff --check và giới hạn định danh trên phần thêm mới trước commit; không chạy lại test vì chỉ đổi Markdown. Log cũ giữ nguyên byte.
 - Mục này được ghi trước lệnh commit/push; kết quả xuất bản và SHA chỉ xác nhận sau khi lệnh thực chạy thành công.
+
+---
+
+## P5 - Mô tả phân quyền / LIEM-20261211-P5ACCESS-N7Q-001
+
+* Thời gian ghi: 2026-12-11T01:40:02.119+07:00
+* Thời gian thực hiện: Đọc mã nguồn, chạy test và viết báo cáo ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5ACCESS-N7Q
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PM-1.1; PR767 đã merge; phạm vi kế tiếp sau P4
+
+### Công cụ
+
+Git, Node, TypeScript AST, Vitest, GitHub CLI và tài liệu chính thức OWASP/NestJS.
+
+### Mục đích
+
+Viết mục 1 chương bảo mật: xác thực, quyền sở hữu tài nguyên, chống IDOR và Guard quản trị, kèm bằng chứng đúng nguồn.
+
+### Prompt
+
+Tóm lược: Liêm gửi yêu cầu PRJ-P5-PM-1.1 và yêu cầu chuyển sang phase 5, làm bước .1 trước.
+
+### Kết quả đề xuất
+
+Đã tạo worktree riêng dưới .codex/worktrees/p5-pm11/ecommerce-dayora-project, nhánh prj/p5-pm-1 từ origin/main edc2cbd292374a2749501fd3cd569cc7a1efbbf7. PR767 đã MERGED; worktree P4 có nhật ký chưa commit được giữ nguyên, không stash/reset hoặc chuyển nhánh trên đó.
+
+Đọc AGENTS, quy tắc/mẫu log, lộ trình PM P5, hướng dẫn phase, PROJECT_PLAN, NFR04, DECISIONS và mã liên quan. Theo file task cụ thể dùng docs/report/CH4-bao-mat.md; không tự tạo bản English trùng hoặc bảng đóng góp của bước sau.
+
+Đã viết sơ đồ và giải thích JwtAuthGuard đọc cookie access_token, kiểm HMAC/exp, đọc lại tài khoản active; RolesGuard kiểm role ADMIN; Service truy vấn đơn theo id và userId, giỏ theo cart.userId và hồ sơ theo id từ phiên. Lập kiểm kê static bằng TypeScript AST: 31 route admin, 8 controller đều có hai Guard và role ADMIN. Có ghi giới hạn một số hàm catalog còn chưa triển khai, Guard bảo vệ không chứng minh nghiệp vụ đã hoàn thành.
+
+Lượt test đầu thiếu đường dẫn @nestjs/config trong worktree; bổ sung junction tới đúng thư viện API đã cài, giữ cache và không sửa package/lockfile/test. Prisma generate chỉ sinh client với URL local giả trong process; không kết nối DB. Chạy lại cùng lệnh: 10 file, 67/67 Pass, 0 Fail, 0 Pending, exit 0. Đối chiếu 37 file nguồn/test/tài liệu khớp Git sau chuẩn hóa LF/CRLF; không sửa mã nghiệp vụ.
+
+Tạo report và hai JSON bằng chứng trong docs/report/evidence/PRJ-P5-PM-1.1. Dẫn biên bản IDOR QA lịch sử ngày 09/12 của backend, giữ rõ SHA deploy lúc đó chưa xác minh và PM không chạy lại QA trong lượt này.
+
+### Phản biện
+
+Không khẳng định 67 test đều là IDOR, mọi route đã gọi trên QA hoặc toàn NFR04 đã đạt. Một số HTTP test giả lập JwtAuthGuard để cô lập RolesGuard; test cookie active/locked riêng dùng AuthService thật với khóa giả. Ca checkout IDOR dùng Prisma mock, không phải hai tài khoản thật trên PostgreSQL. Quyền vai trò lấy từ DB, không nhận role từ body; không diễn giải chặn trước Service là không đọc User trong DB.
+
+AI đối chiếu OWASP về IDOR/UUID và NestJS về Guard trả false dẫn tới ForbiddenException. Không tuyên bố nhóm đã chốt mọi quyết định còn đề xuất, không ghi reviewer đã duyệt. Bước .2 chống tấn công và bảng đóng góp chưa thực hiện.
+
+### Quyết định của nhóm
+
+Liêm giao thực hiện đúng bước .1, tiếp tục quy trình commit/push một commit theo task và chuẩn bị PR review. Chưa có quyết định mới thay đổi nghiệp vụ, security code, vai trò, database hoặc cấu hình. Không đóng issue ngoài repo nhóm hoặc tự merge PR.
+
+### Người kiểm tra
+
+AI đọc kết quả JSON 67 test, kiểm inventory, manifest nguồn, link nội bộ và phần nội dung thêm mới. Chờ Ngọc review chương báo cáo; chưa có nghiệm thu bảo mật độc lập mới.
+
+### Kiểm tra và minh chứng
+
+- docs/report/CH4-bao-mat.md.
+- docs/report/evidence/PRJ-P5-PM-1.1/access-control-verification.json; admin-route-inventory.json.
+- npm test -w api theo danh sách 10 file trong report: 67/67 Pass, exit 0; không thêm test hay sửa Expected.
+- https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+- https://docs.nestjs.com/guards
+- Nhật ký này chỉ nối thêm trong worktree P5; các nhật ký chưa commit ở worktree P4 được giữ riêng.
+
+---
+
+## P5 - Xác minh commit và PR phân quyền / LIEM-20261211-P5ACCESS-N7Q-002
+
+* Thời gian ghi: 2026-12-11T01:44:02.431+07:00
+* Thời gian thực hiện: Sau commit/push và kiểm tra PR803 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5ACCESS-N7Q
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P5ACCESS-N7Q-001; PRJ-P5-PM-1.1
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bước .1 đã lên nhánh đúng và các kiểm tra PR hoàn tất trước khi bàn giao link commit.
+
+### Prompt
+
+Tiếp tục yêu cầu hoàn thiện PRJ-P5-PM-1.1 của Liêm ở mục 001.
+
+### Kết quả đề xuất
+
+Commit 3bed36aa256ab95f4489a4027bfc9e3648b5df98 có tiêu đề docs(report): add access control and IDOR section, body Task: PRJ-P5-PM-1.1. Đúng bốn file: báo cáo, hai JSON bằng chứng và mục log 001. Push origin/prj/p5-pm-1 thành công; remote và PR head cùng SHA.
+
+Mở PR803 Draft trong repo nhóm; OPEN, MERGEABLE, REVIEW_REQUIRED. CI check Pass sau 1m33s; contract-check Pass sau 58s; Vercel deployment và Preview Comments đều Pass. Không tự merge hoặc đóng issue.
+
+### Phản biện
+
+CI/deployment Pass không thay cho reviewer nghiệm thu nội dung, toàn bộ NFR04 hoặc kiểm thử QA thực tế. Báo cáo giữ giới hạn mock/static và nghiệp vụ catalog chưa triển khai. Không thực hiện bước .2/bảng đóng góp trong commit .1.
+
+### Quyết định của nhóm
+
+Bàn giao commit để Liêm nộp bước .1, giữ PR chờ review. Nhật ký xác minh 002 nối sau commit và tạm ở worktree P5, không tạo thêm commit chỉ để ghi lại SHA của chính commit đã nộp.
+
+### Người kiểm tra
+
+AI đối chiếu staged đúng bốn file, remote SHA, PR head/state và gh pr checks. Chưa có review mới của Ngọc.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/3bed36aa256ab95f4489a4027bfc9e3648b5df98
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/803
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48619247021
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48619246735
+- https://vercel.com/dayora4/ecommerce-dayora-project/EBkEhriCiDvnB59b971r2oJquDqQ
+- Log chỉ nối thêm, bảo toàn byte trước; nhật ký cục bộ của worktree P4 không bị thay đổi trong task này.
+
+---
+
+## P5 - Mô tả bảo vệ ứng dụng / LIEM-20261211-P5PROTECT-J4S-001
+
+* Thời gian ghi: 2026-12-11T01:58:56.796+07:00
+* Thời gian thực hiện: Đọc nguồn, chạy test/probe và viết mục 2 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5PROTECT-J4S
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PM-1.2; PR803; LIEM-20261211-P5ACCESS-N7Q-002
+
+### Công cụ
+
+Git, Node, Vitest, HTTP local qua Supertest và tài liệu chính thức MDN/OWASP.
+
+### Mục đích
+
+Mô tả bốn biện pháp cookie, CORS, chống dò mật khẩu và lọc dữ liệu/lỗi theo code thực tế, lập biên bản rà soát có nguồn.
+
+### Prompt
+
+Tóm lược: Liêm gửi task PRJ-P5-PM-1.2 và yêu cầu tiếp tục bước này trên nhánh báo cáo P5.
+
+### Kết quả đề xuất
+
+Đọc yêu cầu, AGENTS, log rules/template và các file thực thi/test. Nguồn 3bed36aa256ab95f4489a4027bfc9e3648b5df98; origin/main vẫn edc2cbd, PR803 OPEN Draft. Giữ nguyên mục 1 và bằng chứng bước .1.
+
+Bổ sung mục 2 docs/report/CH4-bao-mat.md với bốn biện pháp và code minh họa. Ghi đúng JWT DAYORA dùng cookie HttpOnly/Secure production/SameSite=Lax; frontend dùng credentials include, không ghi JWT phiên vào Web Storage trong phạm vi rà. Token OAuth tạm ở fragment được phân biệt với cookie phiên.
+
+Xác nhận common/auth-rate-limit.ts re-export lớp ở auth/auth-rate-limit.ts; 5 lần UnauthorizedException theo IP/email, khóa thêm 15 phút, lần tiếp theo 429/Retry-After; bộ đếm Map trong process. Login/OAuth có limiter nhưng register chưa gắn, không mô tả sai thành đăng ký đã được bảo vệ.
+
+Chạy đúng security filter: 5/5 Pass. Chạy auth-rate-limit 7/7, auth 20/20 và ba probe bổ sung phục vụ báo cáo 3/3 ở lượt cuối; tổng hai lượt cuối 35/35, exit 0. Không cộng kết quả 67 ca .1 vì có trùng phạm vi Auth.
+
+Repo nguồn chưa có results/T34.md; lập mới biên bản từ lượt local này, không giả là QA report có sẵn. Lưu manifest 17 file nguồn và scan có giới hạn: 33 file frontend không thấy dangerouslySetInnerHTML, 82 file runtime API không thấy unsafe Prisma calls hoặc mã tên csrf/csurf. Không coi text search là chứng minh tuyệt đối.
+
+Probe cookie dùng AuthController/security HTTP thật với AuthService giả: đủ HttpOnly/Secure/SameSite=Lax và cờ logout. Probe CORS chứng minh POST đơn giản có thể tới handler echo dù không có header cho origin lạ; endpoint giả không có tài khoản/database. JSON hỏng Actual 400 không stack. Harness chuyển ra docs/report/evidence/PRJ-P5-PM-1.2 sau chạy, không để trong source API hoặc triển khai.
+
+### Phản biện
+
+Probe mới ban đầu dự đoán JSON hỏng trả 500 dựa vào TODO trong filter; lần đó 29 Pass/1 Fail, Actual 400. Kiểm tra cho thấy Nest đã chuyển parser error thành HttpException. Sửa dự đoán riêng của probe sang yêu cầu 400/no stack và giữ dấu vết lần đầu trong manifest; không sửa source hoặc assertion test có sẵn. Không mô tả đây là lỗi ứng dụng đã được sửa.
+
+HttpOnly không ngăn mọi XSS; CORS không là tường lửa và SameSite không chứng minh CSRF đầy đủ. Chưa xác minh Origin/Referer/CSRF-token bao phủ mọi API. SEC-11 plan còn SAMEORIGIN trong khi code/test DENY; giữ Actual theo code, không sửa hộ trạng thái QA. Không chạy browser HTTPS, QA/Production, SQLi/XSS runtime hoặc SEC-12 secret scan.
+
+### Quyết định của nhóm
+
+Liêm giao hoàn thiện đúng tài liệu .2. Chuẩn bị một commit bước .2 trên prj/p5-pm-1 và cập nhật PR803, giữ Draft chờ review. Không bổ sung chính sách bảo mật, sửa runtime, biến môi trường, quyền, database, seed hoặc migration. Chưa làm bảng đóng góp bước .3.
+
+### Người kiểm tra
+
+AI đối chiếu kết quả JSON, quan sát HTTP, source hash/Git, link tài liệu, mục 1 không đổi và git diff --check. Chưa có QA/reviewer mới nghiệm thu tài liệu hoặc toàn NFR04.
+
+### Kiểm tra và minh chứng
+
+- docs/report/CH4-bao-mat.md, mục 2.
+- results/T34.md.
+- docs/report/evidence/PRJ-P5-PM-1.2/web-protections-verification.json; probe-observations.json; pm-web-protection-probe.spec.ts; README.md.
+- Test sẵn có: 32/32; probe final: 3/3; lần dự đoán probe sai được ghi riêng.
+- MDN Set-Cookie/CORS và OWASP CSRF được dẫn gần các nhận định; không đưa thông tin đăng nhập/khóa thật vào bằng chứng.
+- Log chỉ nối thêm, giữ các mục cũ và mục xác minh .1 đã có ở worktree.
+
+---
+
+## P5 - Xác minh bàn giao bảo vệ ứng dụng / LIEM-20261211-P5PROTECT-J4S-002
+
+* Thời gian ghi: 2026-12-11T02:01:47.348+07:00
+* Thời gian thực hiện: Sau commit/push và kiểm tra PR803 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5PROTECT-J4S
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P5PROTECT-J4S-001; PRJ-P5-PM-1.2
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bước .2 đã lên đúng nhánh PR và kiểm tra tự động hoàn tất trước khi bàn giao.
+
+### Prompt
+
+Tiếp tục yêu cầu hoàn thiện PRJ-P5-PM-1.2 của Liêm ở mục 001.
+
+### Kết quả đề xuất
+
+Đã tạo một commit bước .2: 4f574a2de8270bc7c752f45889d9a59fb9dc5eca, tiêu đề docs(report): add web attack protections section, body Task: PRJ-P5-PM-1.2. Đúng bảy file được stage/commit, gồm report, T34, bốn file bằng chứng và log nối thêm. Source API/test có sẵn, lockfile và mục 1 không thay đổi.
+
+Push origin/prj/p5-pm-1 thành công; remote và PR803 head cùng SHA. Cập nhật title/body PR quanh phạm vi .1–.2, các lượt test riêng và giới hạn đã nêu. PR vẫn OPEN/Draft, MERGEABLE, REVIEW_REQUIRED, không tự merge hoặc đóng issue.
+
+CI check Pass sau 1m12s, contract-check Pass sau 47s, Vercel deployment và Preview Comments đều Pass.
+
+### Phản biện
+
+Kết quả CI và deployment không thay cho kiểm thử CSRF/browser/QA hoặc review tài liệu. Những giới hạn register, bộ đếm process, CORS và kế hoạch SEC-11 được giữ nguyên trong báo cáo/T34. Không gọi toàn bộ NFR04 đã đạt.
+
+### Quyết định của nhóm
+
+Bàn giao link commit .2 để Liêm nộp; chưa chuyển sang bảng đóng góp .3 nếu chưa được giao. Mục xác minh 002 ở cục bộ sau commit, không thêm commit chỉ để ghi lại SHA của chính commit đã đẩy.
+
+### Người kiểm tra
+
+AI xác nhận staged scope, commit body, SHA remote/PR và kết quả gh pr checks. Chưa có review mới từ Ngọc.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4f574a2de8270bc7c752f45889d9a59fb9dc5eca
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/803
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48622846970
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48622846817
+- https://vercel.com/dayora4/ecommerce-dayora-project/3q1ZYPSeAkkw5GMaY7ZfKKuGMeu3
+- 35/35 kiểm tra local ở lượt cuối được dẫn trong report/manifest, không cộng trùng với lượt .1.
+- Nhật ký chỉ nối thêm, bảo toàn byte cũ.
+
+---
+
+## P5 - Bảng đóng góp từ Git và AI log / LIEM-20261211-P5CONTRIB-F6D-001
+
+* Thời gian ghi: 2026-12-11T02:13:02.733+07:00
+* Thời gian thực hiện: Tổng hợp, đối chiếu và viết bảng đóng góp ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5CONTRIB-F6D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PM-1.3; PR803; LIEM-20261211-P5PROTECT-J4S-002
+
+### Công cụ
+
+Git shortlog/log/rev-list, Node, GitHub REST API qua gh và các tài liệu phân công/log đã commit.
+
+### Mục đích
+
+Tạo bảng đủ tám thành viên với trách nhiệm, task tiêu biểu, số commit và mã AI log có thật; không tự chấm tỷ lệ công sức hoặc chứng nhận hiểu code.
+
+### Prompt
+
+Tóm lược: Liêm gửi task PRJ-P5-PM-1.3 và yêu cầu tiếp tục bước lập bảng đóng góp.
+
+### Kết quả đề xuất
+
+Tạo docs/report/DONG-GOP.md và bốn file bằng chứng trong docs/report/evidence/PRJ-P5-PM-1.3. Snapshot cố định 4f574a2de8270bc7c752f45889d9a59fb9dc5eca trước chính commit tạo bảng: lịch sử tích lũy gồm P6 đã có, không chỉ P5; không đếm các nhánh cá nhân chưa nhập snapshot. Main mới tại lần fetch là 24e29d2, bảng ghi rõ không giả là thống kê main mới nhất.
+
+Tổng 674 commit không merge và loại 267 merge commit. Tám số: Liêm78, Đạt48, Thành99, Phúc52, Hoàn193, Châu106, Ngọc50, Kiệt48. Gộp 11 tên Author theo ROLES và tài khoản GitHub của commit mẫu/alias cũ. Không xuất email. Shortlog và rev-list khớp; đếm riêng từng Author bằng git log khớp; rerun script cho JSON giống từng byte.
+
+Đối chiếu 16 mã/mục log mẫu tại đúng blob snapshot và các task đúng role trong ROADMAP. Thư mục log thực là docs/ai-logs, không tự tạo docs/AI-LOG/members. Phúc có Mã log trong nội dung; Kiệt dùng một mã task làm heading; giữ đúng định dạng gốc. Không chỉnh hoặc viết lại log của người khác.
+
+Đọc tám commit ví dụ, file đã đổi và metadata tác giả/PR. Bảy PR mẫu đã merge có Approved đúng head trước merge, merge commit hai parent. PR803 còn Draft/Open và chưa có review trong lượt đọc. PR777 do Liêm mở hộ nhưng commit Author của Châu được giữ; không gán công viết code cho người mở/merge PR.
+
+### Phản biện
+
+Tỷ trọng commit làm tròn tổng 100,01% chỉ là tỷ trọng số SHA trong tập 674, không phải giờ làm, chất lượng, tỷ lệ hoàn thành hay điểm. Không xác nhận thay nhóm rằng cả tám người tự gõ mọi code, không sao chép hoặc hiểu toàn bộ. Số liệu không đủ để kết luận một người gánh nhóm. Bằng chứng log là tự ghi nhận, không tự thành kết quả nghiệm thu độc lập.
+
+Không dùng câu mọi PR Rebase and merge khi các PR mẫu thực có hai parent. Không suy bảy PR mẫu thành toàn bộ lịch sử đều được review đúng. Không tính chính commit tạo bảng hoặc log chưa commit vào snapshot để tránh số đếm tự thay đổi.
+
+Một mã P6 được thấy trong commit/PR nhưng không có trong ROADMAP tại snapshot đã không tự đưa vào danh sách task phân công; script được giới hạn về các mã thực sự có trong ROADMAP, không đổi số commit hoặc dữ liệu gốc.
+
+### Quyết định của nhóm
+
+Liêm giao hoàn thiện tài liệu .3 trên prj/p5-pm-1, tiếp tục quy trình một commit/mỗi bước và cập nhật PR803. Chưa có quyết định nhóm chốt phần trăm công sức hoặc điểm; chưa thực hiện bước .4 P5. Không sửa Author, mailmap, source nghiệp vụ hoặc lịch sử.
+
+### Người kiểm tra
+
+AI kiểm số commit, SHA duy nhất, task/log, ánh xạ Author/GitHub và review mẫu. Chờ nhóm/Ngọc review ma trận đóng góp; chưa có phản hồi chốt tỷ lệ cá nhân.
+
+### Kiểm tra và minh chứng
+
+- docs/report/DONG-GOP.md.
+- contribution-snapshot.json; collect-contributions.mjs; github-evidence.json; README.md trong thư mục bằng chứng bước .3.
+- 674 SHA duy nhất, tổng tám người 674; 11 kiểm tra riêng Author khớp; script tái hiện JSON giống từng byte.
+- Bảy PR mẫu đã merge: 761,794,792,800,777,765,789; PR803 đang chờ review tại lúc đọc.
+- Link nội bộ/fence/JSON và git diff --check được kiểm; không chạy lại test chức năng vì chỉ thêm tài liệu/script phân tích Git.
+- Nhật ký chỉ nối thêm, bảo toàn các mục trước; không gộp các nhật ký cục bộ ở worktree P4.
