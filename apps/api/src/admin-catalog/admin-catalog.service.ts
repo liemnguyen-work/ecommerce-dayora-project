@@ -59,24 +59,64 @@ export class AdminCatalogService {
     return this.prisma.category.findMany({});
   }
 
-  async createCategory(_dto: CreateCategoryDto) {
-    void _dto;
+  async createCategory(dto: CreateCategoryDto) {
+    try {
+      return await this.prisma.category.create({
+        data: {
+          code: dto.code.trim(),
+          name: dto.name.trim(),
+          sortOrder: dto.sortOrder ?? 0,
+        },
+      });
+    } catch (error: unknown) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Mã nhóm hàng đã tồn tại',
+        );
+      }
 
-    throw new NotImplementedException(
-      'Create category is not implemented yet',
-    );
+      this.handlePrismaError(error);
+    }
   }
 
   async updateCategory(
-    _id: string,
-    _dto: UpdateCategoryDto,
+    id: string,
+    dto: UpdateCategoryDto,
   ) {
-    void _id;
-    void _dto;
+    try {
+      return await this.prisma.category.update({
+        where: { id },
+        data: {
+          ...(dto.code !== undefined
+            ? { code: dto.code.trim() }
+            : {}),
+          ...(dto.name !== undefined
+            ? { name: dto.name.trim() }
+            : {}),
+          ...(dto.sortOrder !== undefined
+            ? { sortOrder: dto.sortOrder }
+            : {}),
+        },
+      });
+    } catch (error: unknown) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Mã nhóm hàng đã tồn tại',
+        );
+      }
 
-    throw new NotImplementedException(
-      'Update category is not implemented yet',
-    );
+      this.handlePrismaError(error);
+    }
   }
 
   // PRODUCT

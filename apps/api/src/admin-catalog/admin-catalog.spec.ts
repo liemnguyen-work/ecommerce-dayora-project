@@ -1,4 +1,3 @@
-
 import 'reflect-metadata';
 
 import {
@@ -80,6 +79,204 @@ function cookie() {
 }
 
 describe('admin catalog HTTP', () => {
+  it('creates a category successfully', async () => {
+    const input = {
+      code: 'TEST',
+      name: 'Nhóm hàng mới',
+      sortOrder: 5,
+    };
+
+    const category = {
+      id: 'c-new',
+      ...input,
+    };
+
+    prisma.category.create.mockResolvedValueOnce(category);
+
+    const response = await request(app.getHttpServer())
+      .post('/api/admin/categories')
+      .set('Cookie', cookie())
+      .send(input)
+      .expect(201);
+
+    expect(response.body).toEqual(category);
+
+    expect(prisma.category.create).toHaveBeenCalledWith({
+      data: input,
+    });
+  });
+
+  it('returns 409 when creating a duplicate category code', async () => {
+    prisma.category.create.mockRejectedValueOnce({
+      code: 'P2002',
+    });
+
+    await request(app.getHttpServer())
+      .post('/api/admin/categories')
+      .set('Cookie', cookie())
+      .send({
+        code: 'TM',
+        name: 'Nhóm hàng trùng mã',
+        sortOrder: 0,
+      })
+      .expect(409);
+  });
+
+  it('updates category name and sort order', async () => {
+    const updated = {
+      id: 'c1',
+      code: 'TM',
+      name: 'Thảm picnic mới',
+      sortOrder: 3,
+    };
+
+    prisma.category.update.mockResolvedValueOnce(updated);
+
+    const response = await request(app.getHttpServer())
+      .patch('/api/admin/categories/c1')
+      .set('Cookie', cookie())
+      .send({
+        name: 'Thảm picnic mới',
+        sortOrder: 3,
+      })
+      .expect(200);
+
+    expect(response.body).toEqual(updated);
+
+    expect(prisma.category.update).toHaveBeenCalledWith({
+      where: { id: 'c1' },
+      data: {
+        name: 'Thảm picnic mới',
+        sortOrder: 3,
+      },
+    });
+  });
+
+  it('preserves omitted category fields on partial update', async () => {
+    prisma.category.update.mockResolvedValueOnce({
+      id: 'c1',
+      code: 'TM',
+      name: 'Tên mới',
+      sortOrder: 2,
+    });
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/categories/c1')
+      .set('Cookie', cookie())
+      .send({ name: 'Tên mới' })
+      .expect(200);
+
+    expect(prisma.category.update).toHaveBeenCalledWith({
+      where: { id: 'c1' },
+      data: {
+        name: 'Tên mới',
+      },
+    });
+  });
+
+  it('returns 404 when updating a missing category', async () => {
+    prisma.category.update.mockRejectedValueOnce({
+      code: 'P2025',
+    });
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/categories/missing')
+      .set('Cookie', cookie())
+      .send({ name: 'Tên mới' })
+      .expect(404);
+  });
+
+  it('returns 409 when updating to a duplicate category code', async () => {
+    prisma.category.update.mockRejectedValueOnce({
+      code: 'P2002',
+    });
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/categories/c1')
+      .set('Cookie', cookie())
+      .send({ code: 'BL' })
+      .expect(409);
+  });
+
+  it('rejects invalid category data before Prisma', async () => {
+    const valid = {
+      code: 'TEST',
+      name: 'Nhóm hàng test',
+      sortOrder: 1,
+    };
+
+    for (const input of [
+      { ...valid, code: '' },
+      { ...valid, code: '   ' },
+      { ...valid, name: '' },
+      { ...valid, name: '   ' },
+      { ...valid, sortOrder: -1 },
+      { ...valid, sortOrder: 1.5 },
+      { ...valid, sortOrder: null },
+    ]) {
+      await request(app.getHttpServer())
+        .post('/api/admin/categories')
+        .set('Cookie', cookie())
+        .send(input)
+        .expect(400);
+    }
+
+    for (const input of [
+      { name: '' },
+      { name: '   ' },
+      { name: null },
+      { code: null },
+      { sortOrder: null },
+      { sortOrder: -1 },
+      { sortOrder: 1.5 },
+    ]) {
+      await request(app.getHttpServer())
+        .patch('/api/admin/categories/c1')
+        .set('Cookie', cookie())
+        .send(input)
+        .expect(400);
+    }
+
+    expect(prisma.category.create).not.toHaveBeenCalled();
+    expect(prisma.category.update).not.toHaveBeenCalled();
+  });
+
+  it('requires admin role for category creation and update', async () => {
+    const input = {
+      code: 'TEST',
+      name: 'Nhóm hàng test',
+      sortOrder: 1,
+    };
+
+    await request(app.getHttpServer())
+      .post('/api/admin/categories')
+      .send(input)
+      .expect(401);
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/categories/c1')
+      .send({ name: 'Tên mới' })
+      .expect(401);
+
+    currentRole = 'CUSTOMER';
+
+    await request(app.getHttpServer())
+      .post('/api/admin/categories')
+      .set('Cookie', cookie())
+      .send(input)
+      .expect(403);
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/categories/c1')
+      .set('Cookie', cookie())
+      .send({ name: 'Tên mới' })
+      .expect(403);
+
+    expect(prisma.category.create).not.toHaveBeenCalled();
+    expect(prisma.category.update).not.toHaveBeenCalled();
+  });
+
+
   it('returns products with SKU relations for the admin editor', async () => {
     const products = [{ id: 'p1', ...product, status: 'ACTIVE', skus: [sku] }];
     prisma.product.findMany.mockResolvedValue(products);

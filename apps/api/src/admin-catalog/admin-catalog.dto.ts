@@ -13,6 +13,7 @@ import {
   Max,
   Min,
   Validate,
+  ValidateIf,
   ValidatorConstraint,
 } from 'class-validator';
 
@@ -66,13 +67,15 @@ export class SalePriceBelowPrice
 export class CreateCategoryDto {
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   code!: string;
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name!: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
@@ -84,17 +87,19 @@ export class CreateCategoryDto {
 // =====================================================
 
 export class UpdateCategoryDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   code?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
