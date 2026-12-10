@@ -8929,3 +8929,102 @@ AI đối chiếu nguồn 708addd1f72d34354534980b7b0024698825071a; kiểm route
 - git diff --check đạt; app/DECISIONS và môi trường triển khai không đổi. Không chạy test ứng dụng mới cho thay đổi tài liệu; CI sau push ghi bổ sung khi có kết quả.
 - JSON kiểm tra: C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm24-docs-validation.json.
 - Log chỉ nối thêm, giữ nguyên byte trước; phần xác minh .3 còn cục bộ được đưa cùng commit tiếp theo theo quy trình đã ghi.
+
+---
+
+## P6 - Xác minh commit route và phase / LIEM-20261211-P6ROUTES-N4T-002
+
+* Thời gian ghi: 2026-12-11T03:00:48.358+07:00
+* Thời gian thực hiện: Sau push và kiểm tra PR805 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6ROUTES-N4T
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6ROUTES-N4T-001; PRJ-P6-PM-2.4
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác minh commit .4 đã lên đúng nhánh và các kiểm tra PR đã hoàn tất.
+
+### Prompt
+
+Tiếp tục yêu cầu đã giao trong mục 001: commit/push riêng bước .4 và cung cấp link để Liêm tự nộp.
+
+### Kết quả đề xuất
+
+Commit 7af9dd500d01c45f1fc7c52f3f1b7b094f7dd0e5, docs(phases): align routes and file ownership, body Task: PRJ-P6-PM-2.4. Có 35 file tài liệu/log, 322 dòng thêm và 142 dòng bỏ; gồm bảng route mới và mục xác minh .3 trước đó còn cục bộ. Push origin/prj/p6-pm-2 thành công; remote và PR805 head khớp SHA. PR đã cập nhật .1–.4, OPEN/Draft/MERGEABLE/REVIEW_REQUIRED.
+
+### Phản biện
+
+Kiểm tra route/link và CI đạt không thay thế review tài liệu hoặc nghiệm thu nghiệp vụ trên QA/Production. Không tự coi phân công mới là bằng chứng thành viên đã hoàn thành task.
+
+### Quyết định của nhóm
+
+Bàn giao commit bước .4 để Liêm tự nộp. Chưa merge, đóng issue hay thực hiện .5–.6. Mục xác minh sau commit này nối ở cục bộ; không tạo commit thứ hai chỉ để ghi SHA.
+
+### Người kiểm tra
+
+AI kiểm SHA remote/PR, trạng thái không conflict và tất cả checks. Chưa có reviewer mới xác nhận tài liệu.
+
+### Kiểm tra và minh chứng
+
+- CI check Pass 1m44s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48634445549
+- Contract check Pass 15s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48634445593
+- Vercel deployment và Preview Comments Pass.
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/7af9dd500d01c45f1fc7c52f3f1b7b094f7dd0e5
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805
+- Worktree sạch sau push trước khi nối mục này; log nối thêm giữ nguyên byte cũ.
+
+---
+
+## P6 - Kịch bản demo có căn cứ merge / LIEM-20261211-P6DEMO-K9P-001
+
+* Thời gian ghi: 2026-12-11T03:04:47.720+07:00
+* Thời gian thực hiện: Lượt làm PRJ-P6-PM-2.5 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6DEMO-K9P
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-2.5; PR805; LIEM-20261211-P6ROUTES-N4T-002
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI.
+
+### Mục đích
+
+Kịch bản chỉ trình bày lưu phiên bản quy tắc sau khi PRJ-P6-BD1-5 merge, đồng thời không khẳng định môi trường demo đã chạy đúng bản khi chưa kiểm chứng.
+
+### Prompt
+
+Tóm lược: Liêm giao tiếp bước .5 trên nhánh prj/p6-pm-2, sửa DEMO-SCRIPT theo trạng thái backend đã xác minh, mỗi bước một commit và push.
+
+### Kết quả đề xuất
+
+Xác minh PR798 đúng nhánh prj/p6-bd1-5, base main, body có mã task, trạng thái MERGED. Merge commit 7fd2228b83ccb6f559667a7f82b911311984f657 lúc 2026-12-10T16:10:14Z, tức 23:10:14 ngày 10/12 UTC+07; là ancestor của cả HEAD và origin/main. Checks của PR798 đều SUCCESS tại lần đọc.
+
+DEMO-SCRIPT có trạng thái merge và nguồn, nêu chính xác ruleSetVersion/kitSnapshot lưu ở OrderItem thuộc bộ Kit, không là trường chung của Order hoặc bắt buộc ở mọi dòng mua lẻ. Đối chiếu CheckoutService và test hiện có về RULESET_CHANGED, KIT_SNAPSHOT_REQUIRED và sao chép dữ liệu vào dòng đơn. Cập nhật câu nói ở luồng Kit/FAQ, thêm điều kiện kiểm SHA/schema/đơn Kit trước demo và cách ghi đang làm/chờ kiểm chứng khi chưa đủ điều kiện. PROGRESS ghi bước .5 trong PR805, .6 chưa làm.
+
+### Phản biện
+
+AI không mặc định task backend chưa merge từ mô tả cũ: GitHub và ancestry cho thấy đã merge. Có cột schema hoặc test mock không đủ xác nhận bản Render/database thực tế; không ghi đã chạy demo hay áp migration. Chỉ sửa lời trình bày liên quan lưu phiên bản, không mở rộng kiểm thử chức năng khác. Chưa có reviewer góp ý mới.
+
+### Quyết định của nhóm
+
+Liêm giao phạm vi bước .5. Cập nhật tài liệu theo trạng thái quan sát được; không sửa code/schema/cấu hình/data, không gọi môi trường thanh toán hoặc AI. Tiếp tục một commit cho subtask và PR805, chưa tự merge/đóng issue hoặc làm .6.
+
+### Người kiểm tra
+
+AI đọc metadata/merge ancestry, schema và CheckoutService/test có sẵn; kiểm diff và 15 link cục bộ của hai tài liệu sửa. Chờ review tài liệu; chưa kiểm thử đơn Kit trên môi trường demo.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/798
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/7fd2228b83ccb6f559667a7f82b911311984f657
+- Source trước sửa: 7af9dd500d01c45f1fc7c52f3f1b7b094f7dd0e5.
+- C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm25-pr798.json.
+- git merge-base --is-ancestor đạt trên HEAD và origin/main; git diff --check đạt.
+- Không chạy test ứng dụng mới cho thay đổi tài liệu. Kết quả test cũ chỉ được đọc trong nguồn; CI của commit tài liệu sau push sẽ ghi bổ sung.
+- Log nối thêm giữ nguyên byte trước; mục xác minh .4 còn cục bộ được đưa vào commit kế tiếp như đã ghi.
