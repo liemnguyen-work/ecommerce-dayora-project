@@ -4,8 +4,7 @@ import {
   ConflictException,
   Inject,
   Injectable,
-  NotFoundException,
-  NotImplementedException,
+   NotFoundException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -13,7 +12,8 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import type {
   CreateCategoryDto,
   CreateProductDto,
-  CreateSkuDto,
+   CreateSkuDto,
+  SkuQueryDto,
   UpdateCategoryDto,
   UpdateProductDto,
   UpdateSkuDto,
@@ -179,18 +179,86 @@ async updateProduct(
 }
   // SKU
 
-  async listSkus() {
-    throw new NotImplementedException(
-      'List SKU is not implemented yet',
-    );
+
+  async listSkus(query: SkuQueryDto) {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+
+    const where = query.productId
+      ? { productId: query.productId }
+      : {};
+
+    const [items, total] = await Promise.all([
+      this.prisma.sku.findMany({
+        where,
+        orderBy: [
+          { code: 'asc' },
+          { id: 'asc' },
+        ],
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      this.prisma.sku.count({ where }),
+    ]);
+
+    return {
+      items,
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    };
   }
 
-  async createSku(_dto: CreateSkuDto) {
-    void _dto;
+  async createSku(dto: CreateSkuDto) {
+    const product = await this.prisma.product.findUnique({
+      where: { id: dto.productId },
+      select: { id: true },
+    });
 
-    throw new NotImplementedException(
-      'Create SKU is not implemented yet',
-    );
+    if (!product) {
+      throw new NotFoundException(
+        'Không tìm thấy sản phẩm',
+      );
+    }
+
+    try {
+      return await this.prisma.sku.create({
+        data: {
+          code: dto.code,
+          productId: dto.productId,
+          price: dto.price,
+          salePrice: dto.salePrice,
+          color: dto.color,
+          unit: dto.unit,
+          useType: dto.useType,
+          stock: dto.stock ?? 0,
+          reserved: 0,
+          unitQty: dto.unitQty ?? 1,
+          lengthCm: dto.lengthCm,
+          widthCm: dto.widthCm,
+          heightCm: dto.heightCm,
+          volumeMl: dto.volumeMl,
+          capacityPeople: dto.capacityPeople,
+          imageUrl: dto.imageUrl,
+          imageSource: dto.imageSource,
+          status: dto.status ?? 'ACTIVE',
+        },
+      });
+    } catch (error: unknown) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException(
+          'Mã SKU đã tồn tại',
+        );
+      }
+
+      this.handlePrismaError(error);
+    }
   }
 
   async updateSku(id: string, dto: UpdateSkuDto) {

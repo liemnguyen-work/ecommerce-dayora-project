@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import { Scenario } from '../generated/prisma/enums.js';
 import {
   IsArray,
@@ -194,6 +195,27 @@ scenarios?: Scenario[];
 // 5. CREATE SKU
 // =====================================================
 
+export class SkuQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(1000000)
+  page?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit?: number;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  @Matches(/\S/)
+  productId?: string;
+}
 export class CreateSkuDto {
   @IsString()
   @Matches(SKU_CODE_PATTERN)
