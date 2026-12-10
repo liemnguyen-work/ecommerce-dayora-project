@@ -201,11 +201,16 @@ type AdminUser = {
 
 function Users() {
   const { user: actor } = useAuth();
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const query = new URLSearchParams();
+  if (q) query.set('q', q);
+  if (page > 1) query.set('page', String(page));
   const { data, error, loading, reload } = useLoad<{
     items: AdminUser[];
     total: number;
     page: number;
-  }>('/admin/users');
+  }>(`/admin/users?${query}`);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
   const [actionError, setActionError] = useState('');
@@ -234,13 +239,17 @@ function Users() {
 
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
+      <SearchBox label="Tìm theo tên hoặc email" placeholder="Tên hoặc email" maxLength={100} onSearch={value => {
+        setQ(value.trim());
+        setPage(1);
+      }} />
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       {loading && <p role="status">Đang tải…</p>}
       {error && <p role="alert" className="text-berry">{error}</p>}
       {data && <>
         <p>Tổng số: {data.total} tài khoản. Trang {data.page}, hiển thị {data.items.length} tài khoản.</p>
-        {data.items.length === 0 ? <p>Chưa có tài khoản.</p> : (
+        {data.items.length === 0 ? <p className="shop-muted">Không có tài khoản phù hợp.</p> : (
           <div className="admin-table-wrap" tabIndex={0}>
             <table className="admin-table admin-cards">
               <caption className="sr-only">Danh sách tài khoản và trạng thái hoạt động</caption>
@@ -808,7 +817,7 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
   );
 }
 
-function SearchBox({ placeholder, onSearch }: { placeholder: string; onSearch: (value: string) => void }) {
+function SearchBox({ label, placeholder, maxLength, onSearch }: { label: string; placeholder: string; maxLength: number; onSearch: (value: string) => void }) {
   const [value, setValue] = useState('');
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -819,8 +828,8 @@ function SearchBox({ placeholder, onSearch }: { placeholder: string; onSearch: (
   return (
     <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
       <label className="grid min-w-0 flex-1 gap-2">
-        <span className="font-semibold">Tìm theo mã đơn, tên người nhận hoặc email</span>
-        <input type="search" value={value} className="admin-input !w-full" maxLength={200}
+        <span className="font-semibold">{label}</span>
+        <input type="search" value={value} className="admin-input !w-full" maxLength={maxLength}
           placeholder={placeholder} onChange={event => setValue(event.target.value)} />
       </label>
       <button type="submit" className="admin-button">Tìm</button>
@@ -853,7 +862,7 @@ function Orders() {
           </button>
         ))}
       </div>
-      <SearchBox placeholder="Mã đơn, tên người nhận, email" onSearch={value => {
+      <SearchBox label="Tìm theo mã đơn, tên người nhận hoặc email" placeholder="Mã đơn, tên người nhận, email" maxLength={200} onSearch={value => {
         setQ(value.trim().replace(/^#/, ''));
         setPage(1);
         setOpenedId(null);
