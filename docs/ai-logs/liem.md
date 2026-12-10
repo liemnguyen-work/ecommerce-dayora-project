@@ -8637,3 +8637,95 @@ AI đối chiếu nguồn phí/vùng, dữ liệu seed và UI/DTO, đọc JSON t
 - JSON cục bộ: C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm21-shipping.json.
 - Nguồn fad8a7003e31b5aab7d7ce675f33ac9b5d359414; code backend/frontend và các quyết định khác giữ nguyên.
 - Log chỉ nối thêm và bảo toàn byte trước; worktree P5 không bị sửa trong task này.
+
+---
+
+## P6 - Xác minh commit và PR D02 / LIEM-20261211-P6SHIPPING-V8R-002
+
+* Thời gian ghi: 2026-12-11T02:26:42.292+07:00
+* Thời gian thực hiện: Sau commit/push và kiểm tra PR805 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6SHIPPING-V8R
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6SHIPPING-V8R-001; PRJ-P6-PM-2.1
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận quyết định D02 đã lên nhánh P6 đúng phạm vi và kiểm tra PR đã hoàn tất.
+
+### Prompt
+
+Tiếp tục yêu cầu ghi quyết định vùng giao hàng của Liêm ở mục 001.
+
+### Kết quả đề xuất
+
+Commit a66acb200e880f459033d6cb9993377053489993 có tiêu đề docs(decisions): record confirmed shipping zones and fees, body Task: PRJ-P6-PM-2.1. Hai file là docs/DECISIONS.md và mục log 001 nối thêm. Push origin/prj/p6-pm-2 thành công; remote và PR805 head cùng SHA.
+
+Đã mở PR805 Draft; OPEN, MERGEABLE, REVIEW_REQUIRED. CI check Pass sau 1m29s; contract-check Pass sau 12s; Vercel deployment và Preview Comments đều Pass. Hai test phí giao/tính tiền local trước đó đạt 12/12.
+
+### Phản biện
+
+Checks Pass không thay cho reviewer nghiệm thu hoặc xác nhận cấu hình ShippingRate trong database live. Ngày quyết định được ghi đúng 10/12 theo task; không tự coi các quyết định khác hoặc năm bước còn lại đã xong.
+
+### Quyết định của nhóm
+
+Bàn giao link commit để Liêm nộp bước .1; giữ PR chờ review/các bước tiếp theo. Không tự merge, đóng issue hoặc gửi thông báo cho người khác. Mục xác minh này ở cục bộ sau commit, không thêm commit chỉ để ghi SHA của commit đã đẩy.
+
+### Người kiểm tra
+
+AI kiểm staged scope, remote SHA/PR head, trạng thái không conflict và gh pr checks. Chưa có reviewer mới xác nhận D02.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/a66acb200e880f459033d6cb9993377053489993
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48627755399
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48627755480
+- Nhật ký chỉ nối thêm, bảo toàn byte trước; không sửa worktree P5.
+
+---
+
+## P6 - Ghi các quyết định phạm vi / LIEM-20261211-P6SCOPE-R3N-001
+
+* Thời gian ghi: 2026-12-11T02:31:59.194+07:00
+* Thời gian thực hiện: Lượt đối chiếu và ghi tài liệu ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6SCOPE-R3N
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-2.2; PR805; LIEM-20261211-P6SHIPPING-V8R-002
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI.
+
+### Mục đích
+
+Ghi năm quyết định phạm vi vào docs/DECISIONS.md, giữ D02 đã hoàn thành ở bước trước.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục PRJ-P6-PM-2.2 theo năm tiêu chí đã cung cấp: Bán chạy, loại gợi ý ở giỏ, phân công CSS, mục Quản trị và giữ hai API. Tiếp tục một commit cho mỗi bước trên nhánh prj/p6-pm-2.
+
+### Kết quả đề xuất
+
+Đã bổ sung K13 và D13–D16 cùng phần đối chiếu nguồn. Phạm vi theo task do Liêm cung cấp; ngày 11/12 là ngày ghi nhận, không tự gán ngày chốt khác. FR01 có bán chạy; mã hiện tại lấy /products chưa xếp theo lượng bán. CSS đã tách/nạp; header chưa có mục Quản trị; hai route còn tồn tại. Chỉ sửa tài liệu và nối log, không sửa code, schema hoặc database.
+
+### Phản biện
+
+AI tách quyết định phạm vi khỏi mức hoàn thành code. Giữ D10 và mọi quyết định cũ; không ghi bán chạy/điều hướng ADMIN đã nghiệm thu. Lý do loại gợi ý ở giỏ là ưu tiên luồng chính và giới hạn phạm vi, không mở rộng sang loại Kit Builder/AI chat. Chưa có phản biện mới của reviewer.
+
+### Quyết định của nhóm
+
+Liêm giao ghi năm quyết định đã chốt như nội dung task. Phân công CSS theo vai trò FD1, FD2, PD. Chỉ thực hiện bước .2, không tự làm .3–.6, merge hoặc đóng issue.
+
+### Người kiểm tra
+
+AI đối chiếu REQUIREMENTS.md, catalog/home/header, ba file CSS và controllers. Chờ thành viên review phần tài liệu mới.
+
+### Kiểm tra và minh chứng
+
+Nguồn đối chiếu fad8a7003e31b5aab7d7ce675f33ac9b5d359414; nhánh bắt đầu ở a66acb200e880f459033d6cb9993377053489993. Sẽ kiểm diff, liên kết cục bộ, giữ nguyên nội dung cũ và log nối thêm trước commit. Không chạy test ứng dụng mới cho thay đổi chỉ ghi quyết định; trạng thái CI sau push ghi ở mục bổ sung.

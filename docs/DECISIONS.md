@@ -21,6 +21,7 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | K10 | Phương án giao diện mang phong cách portfolio; được thay bằng K11 để phù hợp mục tiêu bán hàng | áp dụng theo xác nhận của QA do Liêm cung cấp; ngày và người duyệt chưa xác minh; thời điểm thay thế chưa xác minh |
 | K11 | Dùng bố cục giao diện phù hợp website bán hàng thay cho phương án K10 | áp dụng theo xác nhận của QA do Liêm cung cấp; ngày và người duyệt chưa xác minh |
 | K12 | Thay VNPay Sandbox bằng **SePay** (QR VietQR và webhook). Lý do: nhóm không tự đăng ký được VNPay Sandbox. Dùng Test mode khi phát triển; xác thực webhook bằng khóa API, giữ nguyên nguyên tắc giữ tồn, xử lý đến muộn và ba trục trạng thái D06–D08. ZaloPay, MoMo và giả lập nội bộ là phương án dự phòng; payOS không được chọn vì cần gắn tài khoản ngân hàng thật. | chốt 26/11/2026 theo quyết định nhóm |
+| K13 | Tách phần CSS giỏ hàng từ `catalog.css` sang `cart.css` do FD1 phụ trách; phần quản trị sang `admin.css` do FD2 phụ trách; màu và token chung ở `index.css` do PD phụ trách. Mỗi file có một người sửa theo phân công; thay đổi dùng chung phối hợp trước để tránh ghi đè hoặc xung đột. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
 
 ## Nghiệp vụ (bảng 2.6 — câu hỏi cần chốt trước khi code)
 | Mã | Câu hỏi | Phương án đề xuất | Trạng thái |
@@ -37,6 +38,10 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | D10 | Dashboard | Doanh thu = tổng `total` của đơn đã thanh toán, chưa hủy; bán chạy theo số lượng; mặc định 30 ngày gần nhất | đề xuất |
 | D11 | Innovation | FR18 (checklist + email nhắc) chỉ làm nếu cuối P5 core đạt; quyết định ở buổi chốt P5. Có thể thay bằng phương án khác nếu nhóm chốt và ghi CHANGELOG | đề xuất |
 | D12 | Đối soát webhook chưa tìm thấy đơn | Bổ sung bảng `PaymentWebhookEvent` độc lập, chống trùng `(provider, txnNo)`, lưu giao dịch đã xác thực ở trạng thái `UNMATCHED` trước khi trả HTTP 200. Giữ `Payment.orderId` và `OrderStatusLog.orderId` bắt buộc; không tạo đơn giả. Lỗi lưu trả 5xx; giao dịch lặp không phát sinh tác động lần hai. | chốt phương án 01/12/2026 bởi PM Liêm; Hoàn triển khai, Châu review model/migration/hợp đồng trước merge |
+| D13 | Khối “Bán chạy” trên trang chủ | Làm theo FR01; xếp theo tổng số lượng bán của đơn đã thanh toán (`paymentStatus = PAID`), chưa hủy, trong 30 ngày gần nhất, dùng cùng định nghĩa số lượng/thời gian của D10. Không xếp theo doanh thu hoặc số lượt xem. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
+| D14 | “Gợi ý bổ sung” ở giỏ | **Ngoài phạm vi** phiên bản hiện tại. Lý do: tập trung hoàn thiện luồng giỏ–checkout–thanh toán và khối Bán chạy đã có trong FR01; tránh mở thêm luồng gợi ý và ca kiểm thử chưa thuộc phạm vi đã chốt. Quyết định này chỉ áp dụng gợi ý ở giỏ, không loại bỏ Kit Builder hoặc AI chat. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
+| D15 | Điều hướng quản trị | Header hiện mục **“Quản trị”** khi tài khoản đã đăng nhập có role `ADMIN`; khách chưa đăng nhập và tài khoản khác không thấy mục này. API quản trị vẫn kiểm tra quyền tại backend; hiển thị/ẩn điều hướng không thay thế phân quyền. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
+| D16 | Giữ các API hiện có | Giữ `DELETE /cart` cho nút **“Xóa giỏ”** và `POST /kits/ai-chat` cho hội thoại Kit Builder. Với tiền tố API hiện tại, URL công khai tương ứng là `/api/cart` và `/api/kits/ai-chat`. Không loại bỏ hai API khi đồng bộ phạm vi/tài liệu. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
 
 ### D02 — Quy tắc vùng giao hàng đã chốt ngày 10/12/2026
 
@@ -52,6 +57,17 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 - **Biên kiểm thử:** 499.999 ₫ sau giảm vẫn chịu phí theo vùng; 500.000 ₫ sau giảm được miễn tại TP. Hồ Chí Minh. Nếu trước giảm đạt ngưỡng nhưng sau giảm thấp hơn ngưỡng thì chưa được miễn.
 
 Đối chiếu ngày 11/12/2026 tại [fad8a70](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/fad8a7003e31b5aab7d7ce675f33ac9b5d359414): [xác định vùng/phí](../apps/api/src/pricing/shipping.ts), [tính tiền sau giảm](../apps/api/src/pricing/pricing.ts), [cấu hình phí trong seed](../apps/api/prisma/seed.ts), [địa chỉ checkout](../apps/web/src/pages/CheckoutPage.tsx). Code đọc phí/ngưỡng từ ShippingRate; bước tài liệu này không chạy seed hoặc xác nhận cấu hình database triển khai đã đồng bộ.
+
+### Phạm vi P6 — các quyết định K13, D13–D16
+
+Các dòng trên ghi lại phạm vi đã chốt trong PRJ-P6-PM-2.2, không phải biên bản nghiệm thu chức năng. D13 dùng định nghĩa bán chạy của D10; không tự chuyển toàn bộ dòng D10 hoặc các dòng còn ở trạng thái đề xuất sang đã duyệt.
+
+Đối chiếu mã nguồn ngày 11/12/2026 tại [fad8a70](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/fad8a7003e31b5aab7d7ce675f33ac9b5d359414):
+
+- **Bán chạy (D13):** [FR01](../REQUIREMENTS.md#fr01-trang-chủ-và-điều-hướng) có yêu cầu khối bán chạy. [HomeSections](../apps/web/src/components/home/HomeSections.tsx) hiện lấy danh sách từ `/products`; [CatalogService](../apps/api/src/catalog/catalog.service.ts) chưa xếp danh sách này theo lượng bán trong 30 ngày. Cần triển khai/kiểm thử trước khi ghi đã đạt D13.
+- **Phân công CSS (K13):** [cart.css](../apps/web/src/cart.css), [admin.css](../apps/web/src/admin.css) và [index.css](../apps/web/src/index.css) đã tồn tại, được nạp trong [main.tsx](../apps/web/src/main.tsx). FD1/FD2/PD tiếp tục sửa theo file được giao; không gom lại vào [catalog.css](../apps/web/src/catalog.css). Phân công là trách nhiệm sửa file, không phải kết luận mọi style/token đã được chuyển đầy đủ.
+- **Điều hướng (D15):** [SiteHeader](../apps/web/src/components/SiteHeader.tsx) chưa có mục “Quản trị” tại bản đối chiếu. Quyết định chốt hành vi cần bổ sung; chưa xác nhận giao diện desktop/mobile đã nghiệm thu.
+- **API giữ lại (D16):** [CartController](../apps/api/src/cart/cart.controller.ts) có `@Delete()` trong controller `cart` và kiểm tra đăng nhập; [KitController](../apps/api/src/kit/kit.controller.ts) có `@Post('ai-chat')` với giới hạn tần suất gọi. Bước này giữ nguyên code, không xác nhận kết nối AI hoặc hành vi nút trên bản triển khai.
 
 ## Ghi chú dữ liệu
 - Chỗ dữ liệu sản phẩm mâu thuẫn (xem [PITFALLS](learning/PITFALLS.md#b1)): ghi ngày, quyết định, người duyệt ở đây.
