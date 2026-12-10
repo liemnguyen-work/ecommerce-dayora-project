@@ -38,7 +38,11 @@ describe('Promotions', () => {
       id: true, title: true, subtitle: true, imageUrl: true, linkUrl: true,
       startsAt: true, endsAt: true,
     });
-    expect(options.orderBy).toEqual([{ startsAt: 'desc' }, { id: 'asc' }]);
+       expect(options.orderBy).toEqual([
+      { sortOrder: 'asc' },
+      { startsAt: 'desc' },
+      { id: 'asc' },
+    ]);
   });
 
   it('lấy thời gian mới mỗi request và truyền lỗi DB cho Nest xử lý', async () => {

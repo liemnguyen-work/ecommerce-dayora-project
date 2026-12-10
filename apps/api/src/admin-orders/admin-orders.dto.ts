@@ -1,11 +1,13 @@
 import { Type } from 'class-transformer';
 import {
+  IsDateString,
   IsEnum,
   IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
+  Matches,
   MaxLength,
   Min,
 } from 'class-validator';
@@ -16,7 +18,23 @@ import {
   ShippingStatus,
 } from '../generated/prisma/enums.js';
 
+
 export class OrdersQueryDto {
+  @IsOptional()
+  @IsString()
+  @IsDateString({ strict: true })
+  @Matches(
+    /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/,
+  )
+  from?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsDateString({ strict: true })
+  @Matches(
+    /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/,
+  )
+  to?: string;
   @IsOptional()
   @IsEnum(OrderStatus)
   status?: OrderStatus;

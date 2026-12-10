@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
@@ -55,14 +56,107 @@ function getAllowedTransitions(
 
   return ALLOWED_SHIPPING_TRANSITIONS[order.shippingStatus] ?? [];
 }
+
+function parseOrderFilterDate(value: string): {
+  date: Date;
+  dateOnly: boolean;
+} {
+  const datePattern =
+    /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/;
+
+  if (
+    typeof value !== 'string' ||
+    !datePattern.test(value)
+  ) {
+    throw new BadRequestException(
+      'Ngày lọc đơn hàng không hợp lệ',
+    );
+  }
+
+  const calendarDate = value.slice(0, 10);
+  const calendarCheck = new Date(
+    `${calendarDate}T00:00:00.000Z`,
+  );
+
+  if (
+    !Number.isFinite(calendarCheck.getTime()) ||
+    calendarCheck.toISOString().slice(0, 10) !== calendarDate
+  ) {
+    throw new BadRequestException(
+      'Ngày lọc đơn hàng không hợp lệ',
+    );
+  }
+
+  const dateOnly = value.length === 10;
+
+  const date = new Date(
+    dateOnly
+      ? `${value}T00:00:00.000+07:00`
+      : value,
+  );
+
+  if (!Number.isFinite(date.getTime())) {
+    throw new BadRequestException(
+      'Ngày lọc đơn hàng không hợp lệ',
+    );
+  }
+
+  return { date, dateOnly };
+}
+
+function buildOrderDateFilter(query: OrdersQueryDto) {
+  const from = query.from !== undefined
+    ? parseOrderFilterDate(query.from)
+    : undefined;
+
+  const to = query.to !== undefined
+    ? parseOrderFilterDate(query.to)
+    : undefined;
+
+  const upperBound = to
+    ? new Date(
+        to.date.getTime() +
+        (to.dateOnly ? 24 * 60 * 60 * 1000 : 0),
+      )
+    : undefined;
+
+  if (
+    from &&
+    to &&
+    upperBound &&
+    (
+      to.dateOnly
+        ? from.date >= upperBound
+        : from.date > upperBound
+    )
+  ) {
+    throw new BadRequestException(
+      'Khoảng ngày lọc đơn hàng không hợp lệ',
+    );
+  }
+
+  return {
+    ...(from ? { gte: from.date } : {}),
+    ...(to && upperBound
+      ? to.dateOnly
+        ? { lt: upperBound }
+        : { lte: upperBound }
+      : {}),
+  };
+}
 @Injectable()
 export class AdminOrdersService {
   constructor(private readonly prisma: PrismaService) {}
 async list(query: OrdersQueryDto = {}) {
-  const page = query.page ?? 1;
+   const page = query.page ?? 1;
   const skip = (page - 1) * 10;
 
+  const createdAt = buildOrderDateFilter(query);
+
   const where = {
+    ...(Object.keys(createdAt).length > 0
+      ? { createdAt }
+      : {}),
     ...(query.status ? { status: query.status } : {}),
     ...(query.paymentStatus
       ? { paymentStatus: query.paymentStatus }
