@@ -8729,3 +8729,104 @@ AI đối chiếu REQUIREMENTS.md, catalog/home/header, ba file CSS và controll
 ### Kiểm tra và minh chứng
 
 Nguồn đối chiếu fad8a7003e31b5aab7d7ce675f33ac9b5d359414; nhánh bắt đầu ở a66acb200e880f459033d6cb9993377053489993. Sẽ kiểm diff, liên kết cục bộ, giữ nguyên nội dung cũ và log nối thêm trước commit. Không chạy test ứng dụng mới cho thay đổi chỉ ghi quyết định; trạng thái CI sau push ghi ở mục bổ sung.
+
+---
+
+## P6 - Xác minh commit và PR phạm vi / LIEM-20261211-P6SCOPE-R3N-002
+
+* Thời gian ghi: 2026-12-11T02:34:38.024+07:00
+* Thời gian thực hiện: Sau commit/push và kiểm tra PR805 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6SCOPE-R3N
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6SCOPE-R3N-001; PRJ-P6-PM-2.2
+
+### Công cụ
+
+Git, GitHub CLI và Node.js.
+
+### Mục đích
+
+Xác minh kết quả ghi năm quyết định và commit nộp bước .2.
+
+### Prompt
+
+Tiếp tục yêu cầu của Liêm trong mục 001: kiểm tra, commit/push và cập nhật PR của bước .2.
+
+### Kết quả đề xuất
+
+Commit 853917fac854fd56afb4524b1e433a96a4e1f9bb, tiêu đề docs(decisions): record confirmed P6 scope, body Task: PRJ-P6-PM-2.2. Push origin/prj/p6-pm-2 thành công, remote và PR805 head cùng SHA. Chỉ hai file DECISIONS.md và log Liêm, 108 dòng thêm; log gồm xác minh bước .1 còn cục bộ và hoạt động bước .2. PR805 được cập nhật phạm vi .1–.2, vẫn Draft/OPEN/MERGEABLE/REVIEW_REQUIRED.
+
+### Phản biện
+
+CI đạt không thay thế reviewer; không xác nhận chức năng Bán chạy hoặc điều hướng ADMIN đã triển khai/kiểm thử trên môi trường thật. Không có test mới cho nội dung tài liệu.
+
+### Quyết định của nhóm
+
+Bàn giao commit bước .2 để Liêm tự nộp. Không tự merge/đóng issue hoặc làm .3–.6. Mục xác minh này nối cục bộ sau commit; không tạo thêm commit cho cùng subtask chỉ để ghi SHA đã tạo.
+
+### Người kiểm tra
+
+AI kiểm tra diff/link, tính duy nhất mã quyết định, bảo toàn quyết định và log cũ, SHA remote/PR và kết quả CI. Chưa có review tài liệu mới của thành viên.
+
+### Kiểm tra và minh chứng
+
+- 23 dòng quyết định cũ giữ nguyên, gồm D02; 28 mã quyết định không trùng; 16 liên kết cục bộ có đích.
+- git diff --check và staged diff --check đạt. Quét nội dung mới không có tham chiếu ngoài phạm vi hoặc khóa bí mật.
+- CI check Pass 1m28s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48629352211
+- Contract check Pass 12s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48629352117
+- Vercel deployment và Preview Comments Pass.
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805
+
+---
+
+## P6 - Đồng bộ tài liệu gốc và tiến độ / LIEM-20261211-P6ROOT-C7M-001
+
+* Thời gian ghi: 2026-12-11T02:43:15.074+07:00
+* Thời gian thực hiện: Lượt làm PRJ-P6-PM-2.3 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6ROOT-C7M
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-2.3; PR805; LIEM-20261211-P6SCOPE-R3N-002
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI và script roadmap:report hiện có.
+
+### Mục đích
+
+Đưa PROJECT.md, AGENTS.md, lệnh start và PROGRESS về đúng repo ứng dụng ở P6; bỏ bản nhật ký/quy tắc dư sau khi đối chiếu bảo toàn nội dung.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục bước .3 trên nhánh prj/p6-pm-2: bỏ nhận định repo chưa có apps, bỏ khóa khởi động vào Buổi 2/nhánh bài tập, giữ một nguồn nhật ký và quy tắc, cập nhật tiến độ P6; mỗi bước một commit rồi push.
+
+### Kết quả đề xuất
+
+PROJECT.md ghi apps/web, apps/api, stack hiện có, Node 24 và lệnh đúng package.json; AGENTS.md chỉ áp giới hạn Buổi 2 trong session2. Lệnh start chọn task/phase/nhánh và AGENTS theo phạm vi, tiếp tục quyền đã được xác nhận. HOME.md dẫn cách đọc tiến độ mới. Đã bỏ AI_USAGE_LOG.md ở gốc và docs/ai-logging-rules.md; giữ bản chuẩn trong docs/ai-logs nguyên nội dung. Bản tổng hợp chuẩn đã chứa toàn bộ lịch sử bản dư sau quy đổi liên kết và có thêm mục hồi cứu. Hai quy tắc chỉ khác diễn đạt thư mục/đường dẫn mẫu, không có quy tắc riêng bị mất.
+
+PROGRESS lấy lại bảng GitHub lúc 02:38:27 ngày 11/12: 10/10 bài tập, 8/78 đồ án theo trạng thái issue cha của ROADMAP. Chín task cha P6 trong bảng vẫn OPEN. Ghi rõ bảng chưa chứa đầy đủ việc P6 bổ sung, số PR theo người mở không phải đóng góp, và code/issue/nghiệm thu là ba loại bằng chứng khác nhau. Có phần đối chiếu AI/OAuth/quản trị và trạng thái từng bước PM; các bước .4–.6 chưa làm. Không tạo/đóng issue để sửa số liệu.
+
+### Phản biện
+
+AI không giữ nguyên kết luận giai đoạn Buổi 2 khi repo đã có ứng dụng. Không cập nhật tiến độ bằng cách tự đánh dấu task đã xong từ code. Kiểm byte bản chuẩn so với Git ban đầu báo khác do CRLF ở working tree và LF trong Git; kiểm lại sau chuẩn hóa xuống dòng cho kết quả nội dung giống hệt, không sửa bản chuẩn để làm kiểm tra đạt. Chưa có reviewer góp ý mới.
+
+### Quyết định của nhóm
+
+Liêm giao rõ phạm vi .3, gồm hợp nhất các bản dư và cập nhật hướng dẫn. Thực hiện trong phạm vi đó; giữ quy tắc bảo mật, log chỉ nối thêm và mọi quyết định D02/K13/D13–D16. Không sửa app, seed/migration, cấu hình triển khai hoặc hướng dẫn route các phase của bước .4.
+
+### Người kiểm tra
+
+AI đối chiếu source 853917fac854fd56afb4524b1e433a96a4e1f9bb và trạng thái GitHub repo nhóm, đọc script, kiểm link và diff. Chờ thành viên review tài liệu mới.
+
+### Kiểm tra và minh chứng
+
+- 66 liên kết cục bộ trong năm file tài liệu sửa đều có đích.
+- Quét 2.321 liên kết Markdown trong các file đang có: không còn liên kết trỏ vào hai bản đã bỏ.
+- Chỉ còn docs/ai-logs/AI_USAGE_LOG.md và docs/ai-logs/ai-logging-rules.md; nội dung bản chuẩn giữ nguyên khi so với HEAD sau chuẩn hóa xuống dòng.
+- Đối chiếu tám script npm; PROJECT/AGENTS mô tả P6; không còn nhận định apps chưa có và lệnh start không ép nhánh bài tập.
+- git diff --check đạt; không chạy test ứng dụng mới cho thay đổi tài liệu. CI sau push ghi bổ sung khi có kết quả.
+- C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm23-docs-validation.json
+- C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm23-parent-issues.json
+- Số liệu thô do roadmap:report sinh được lưu ngoài repo; phần P6 giữ riêng khi cập nhật để script không ghi đè.
