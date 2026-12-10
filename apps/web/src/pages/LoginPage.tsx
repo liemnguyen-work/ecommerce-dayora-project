@@ -4,6 +4,41 @@ import { useAuth } from '../lib/auth.tsx';
 
 type FormErrors = { fullName?: string; email?: string; password?: string };
 
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/+$/, '');
+
+function oauthHref(provider: 'google' | 'facebook', next: string) {
+  const back = `${window.location.origin}/dang-nhap/callback?next=${encodeURIComponent(next)}`;
+  const params = new URLSearchParams({ provider, redirect_to: back });
+  return `${SUPABASE_URL}/auth/v1/authorize?${params}`;
+}
+
+function SocialButtons({ next }: { next: string }) {
+  if (!SUPABASE_URL) return null;
+
+  const linkClass = 'relative flex min-h-12 items-center justify-center rounded-full border border-ink/30 bg-paper px-12 py-3 text-center font-semibold text-ink hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+  return (
+    <div className="mt-6 space-y-3">
+      <a href={oauthHref('google', next)} className={linkClass}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" className="absolute left-5 h-5 w-5">
+          <path fill="#4285f4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z" />
+          <path fill="#34a853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20.4 20.4 0 0 0 24 44z" />
+          <path fill="#fbbc05" d="M12.6 27.5a12.2 12.2 0 0 1 0-7V15.2H5.8a20.1 20.1 0 0 0 0 17.6z" />
+          <path fill="#ea4335" d="M24 12.1c3 0 5.6 1 7.7 3l5.8-5.8A19.3 19.3 0 0 0 24 4 20.4 20.4 0 0 0 5.8 15.2l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z" />
+        </svg>
+        Tiếp tục với Google
+      </a>
+      <a href={oauthHref('facebook', next)} className={linkClass}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="absolute left-5 h-5 w-5">
+          <circle cx="12" cy="12" r="12" fill="#0866ff" />
+          <path fill="#fff" d="M16.7 15.5l.5-3.5h-3.4V9.7c0-1 .5-1.9 1.9-1.9h1.6v-3s-1.4-.3-2.7-.3c-2.8 0-4.7 1.7-4.7 4.8V12H6.8v3.5h3.1V24h3.9v-8.5z" />
+        </svg>
+        Tiếp tục với Facebook
+      </a>
+      <p aria-hidden="true" className="text-center text-sm text-ink/70">hoặc dùng email</p>
+    </div>
+  );
+}
+
 function safeNext(value: string | null): string {
   if (
     !value ||
@@ -90,6 +125,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <h1 id="auth-title" className="mt-3 text-3xl font-extrabold">{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
         <p className="mt-3 text-sm">{register ? 'Tạo tài khoản để chuẩn bị cho những chuyến đi cùng DAYORA.' : 'Chào mừng bạn trở lại DAYORA.'}</p>
 
+        <SocialButtons next={next} />
         <form noValidate onSubmit={submit} aria-busy={sending} className="mt-8 space-y-5">
           <fieldset disabled={sending} className="min-w-0 space-y-5 border-0 p-0">
             <legend className="sr-only">{register ? 'Thông tin đăng ký' : 'Thông tin đăng nhập'}</legend>
