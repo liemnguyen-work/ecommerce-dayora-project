@@ -8582,3 +8582,54 @@ AI kiểm số commit, SHA duy nhất, task/log, ánh xạ Author/GitHub và rev
 - Bảy PR mẫu đã merge: 761,794,792,800,777,765,789; PR803 đang chờ review tại lúc đọc.
 - Link nội bộ/fence/JSON và git diff --check được kiểm; không chạy lại test chức năng vì chỉ thêm tài liệu/script phân tích Git.
 - Nhật ký chỉ nối thêm, bảo toàn các mục trước; không gộp các nhật ký cục bộ ở worktree P4.
+
+---
+
+## P6 - Chạy thử đồng bộ issue / LIEM-20261211-P6MIRROR-P2C-001
+
+* Thời gian ghi: 2026-12-11T03:16:14.577+07:00
+* Thời gian thực hiện: Lượt làm PRJ-P6-PM-1.1 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-P2C
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-1.1; SYNC-MIRROR-PM
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI và bản mirror-issues.mjs theo hướng dẫn đồng bộ.
+
+### Mục đích
+
+Chạy thử để liệt kê mã P6 còn thiếu, chưa thực hiện đồng bộ thật hoặc gắn Project.
+
+### Prompt
+
+Tóm lược: Liêm chuyển sang PRJ-P6-PM-1.1, yêu cầu dùng bản script mới nhất trong hướng dẫn, kiểm quyền gh, chạy node mirror-issues.mjs không có --apply, mỗi bước một commit trên prj/p6-pm-1 và cung cấp bằng chứng để tự nộp.
+
+### Kết quả đề xuất
+
+Tạo worktree/nhánh riêng từ origin/main 5e87a2f, giữ nguyên nhánh và log cục bộ của công việc khác. Tài khoản liemnguyen-work có viewerPermission ADMIN với repo nhóm; gh auth có quyền repo/project. Đã đối chiếu hướng dẫn SYNC-MIRROR-PM và phần cập nhật; script lưu ngoài repo tại C:/Users/MYPC/.codex/dayora-pm-tools/mirror-issues.mjs, không commit script hoặc thông tin hành chính nguồn.
+
+Đã kiểm node --check và chạy đúng node mirror-issues.mjs, exit 0, không có --apply. Tổng kết nguyên văn: SẼ: tạo 169, đóng 427, mở lại 1 (trên 739 issue nguồn). Có 134 mã P6 mới gồm 21 cha và 113 con, không trùng. Tạo docs/sync/PRJ-P6-PM-1.1.md và JSON đi kèm, chứa kế hoạch theo mã task và giới hạn; không có nội dung issue riêng tư hay đường dẫn ngoài phạm vi repo nhóm.
+
+### Phản biện
+
+AI rà cú pháp và nhánh dry-run trước khi chạy. Có mã PRJ-P3-PM-CONTRACT xuất hiện hai lần trong kế hoạch tạo: 169 lượt nhưng 168 mã khác nhau. Script dry-run không tính lần đóng sau khi tạo issue mới; tổng đóng của một lượt apply có thể khác 427. Hướng dẫn có ghi nhận mã trùng từ trước, cần đối chiếu định danh trước .2; không coi dry-run là nghiệm thu cơ chế đồng bộ. Chưa có reviewer phản biện mới.
+
+### Quyết định của nhóm
+
+Liêm giao duy nhất bước chạy thử. Tuân theo hướng dẫn giữ script quản trị ngoài repo; commit biên bản kết quả và log để có bằng chứng nộp. Không tạo/đóng/mở lại issue, không sửa label/milestone/quan hệ cha-con, không gắn Project, không tự thực hiện .2–.4 hoặc gửi bình luận vào task.
+
+### Người kiểm tra
+
+AI đối chiếu bản script, hash, các chốt apply, đầu ra thật, số lượng mã, quyền truy cập và diff. Chờ reviewer kiểm biên bản; Liêm tự dán dòng tổng kết/link commit khi nộp.
+
+### Kiểm tra và minh chứng
+
+- node --check: PASS; node mirror-issues.mjs: exit 0, không --apply.
+- SHA-256 script: ae5490feddf1fb11167d36e4f4b026c3e814f09e82b3d195f6810a8fb41ec0cd.
+- JSON đếm khớp 169 lượt tạo, 427 đóng, một mở lại; 134 mã P6 là duy nhất và đều có trong Markdown.
+- Kế hoạch tạo có một mã trùng, đã ghi rõ; các nhóm close/reopen không có mã lặp trong đầu ra.
+- docs/sync/PRJ-P6-PM-1.1.md; docs/sync/PRJ-P6-PM-1.1.json.
+- Script và đầu ra thô ở ngoài repo; không đưa tên/đích bị loại vào file mới, commit hoặc PR.
+- Log chỉ nối thêm, bảo toàn byte trước. Không chạy test ứng dụng vì không sửa app; kiểm tra PR sau push sẽ ghi bổ sung.
