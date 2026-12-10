@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { calculatePricing, PricingError } from '../pricing/pricing.js';
+import { shippingFee } from '../pricing/shipping.js';
 import { OrdersService } from './orders.service.js';
 import type { ExpectedDto, AddressDto } from './orders.dto.js';
 
@@ -196,6 +197,11 @@ if (shippingZone === null) {
         }
       }
 
+      const shippingRate = await tx.shippingRate.findUnique({ where: { zone: shippingZone } });
+      if (!shippingRate) throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
+      const currentShipping = shippingFee(shippingRate, preview.subtotal - (preview.voucher?.discount ?? 0));
+      if (currentShipping !== preview.shippingFee) throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
+
       let voucherId: string | undefined;
       let discount = 0;
       if (voucherCode) {
@@ -214,6 +220,7 @@ if (shippingZone === null) {
               quantity: line.quantity,
             })),
             voucher: { ...voucher, usedCount, userUsedCount },
+            shippingRate,
             now: new Date(),
           });
           if (

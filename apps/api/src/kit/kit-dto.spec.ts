@@ -21,6 +21,14 @@ describe('DTO Kit Builder', () => {
     expect(errors.map((error) => error.property)).toEqual(expect.arrayContaining(['scenario', 'budget', 'extra']));
   });
 
+  it.each([0, -1])('rejects nonpositive budget %i', async (budget) => {
+    expect((await check({ ...valid, budget })).some((error) => error.property === 'budget')).toBe(true);
+  });
+  it('accepts a positive budget or no budget', async () => {
+    expect(await check({ ...valid, budget: 1 })).toHaveLength(0);
+    expect(await check({ ...valid, budget: undefined })).toHaveLength(0);
+  });
+
   it('kiểm tra vật dụng đã có và điều chỉnh lồng nhau', async () => {
     const errors = await check({ ...valid, owned: [{ useType: 'drink', quantity: -1 }], lines: [{ ruleId: 'PICNIC:drink', selected: 'yes', quantity: 1 }] });
     expect(errors.map((error) => error.property)).toEqual(expect.arrayContaining(['owned', 'lines']));

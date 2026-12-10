@@ -7991,3 +7991,65 @@ Codex added a failing cancellation test, then changed pending payment records to
 * Task: PRJ-P6-BD1-5.5
 
 Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc về phối hợp tích hợp với Thành. Codex ghi lại các câu trả lời; việc đối chiếu frontend và kiểm tra luồng tích hợp vẫn chưa hoàn tất. Chưa ghi nhận phần luyện thêm hai câu hỏi hay xác nhận checklist kiến thức.
+
+---
+
+## Phase 6 / hoan-20261210-sale-discount-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.1
+
+After confirming PRs #795 and #798 were merged, Codex added a failing preview test and calculated saleDiscount from regular and sale prices without changing the total. The test covers multiple items, a regular price and a zero sale price. Preview and pricing tests use mock data; the full API suite passed 385/385.
+
+---
+
+## Phase 6 / hoan-20261210-shipping-wip-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.2
+
+Codex inspected checkout, pricing and Kit Engine and added preliminary pure helpers and six tests for address classification and configured shipping rates. These helpers are not yet wired into checkout, pricing or Kit Engine; the existing checkbox is still present. The subtask is not complete.
+
+### Follow-up
+
+Codex integrated the shared rate calculation with order preview, checkout and Kit Engine; removed the client-selected inner-city flag and updated checkout to require a ward selection. Missing ward in HCM remains an estimate and cannot complete checkout. Checkout rechecks the configured rate. Verified DAYORA ShippingRate rows read-only: HCM inner 20000, outer 30000 (both free from 500000), other 40000 with no free threshold. API suite passed 400/400; repository lint and build succeeded, with a Vite large-chunk warning. Tests use mocks; real browser-to-database checkout was not run. Frontend/API deployments must be coordinated since older clients send isInnerHcm.
+
+### Follow-up: web bundle warning
+
+At Hoan's request, Codex split large web routes into lazy-loaded chunks. The main JavaScript output fell from approximately 653 kB to 465 kB before gzip; web build and lint passed without the previous chunk-size warning. Browser navigation and production network performance have not yet been verified. Checkout compatibility still requires coordinated frontend/API rollout; the previous isInnerHcm field is rejected by the new API.
+
+---
+
+## Phase 6 / hoan-20261210-kit-vietnamese-budget-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.3
+
+Codex reproduced the malformed message and zero-budget acceptance in HTTP tests, replaced customer-facing English and malformed messages in the Kit engine, and required a positive budget in build and AI chat DTOs. The existing over-budget engine test now uses 1 instead of 0 because zero no longer meets the API rule. Full API suite passed 406/406; after a lint-only test adjustment, the DTO suite passed 22/22, and API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-phone-rule-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.4
+
+Codex added an HTTP validation test using mocked profile and checkout services; it reproduced rejection of +84 in profile, then aligned ProfileDto with RecipientDto. The test checks local and +84 examples and invalid values. The full API suite passed 407/407 and API lint passed. Existing frontend profile validation differs and is assigned to FD1; the mock test does not verify persistence in a real database.
+
+---
+
+## Phase 6 / hoan-20261210-catalog-dimensions-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.5
+
+Codex reproduced string dimensions in list JSON using Decimal-like mocked values and added one shared mapper for list, detail and related products. The unused SepayUnmatchedService and its spec were removed because the actual webhook already creates unmatched events inside its own transaction and retains webhook tests for unmatched, duplicates and failures. API suite passed 405/405, API lint and build passed. Tests use mocks, not a live SePay transfer.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-6
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-6.6
+
+Hoàn tự cung cấp câu trả lời về năm bước và những điểm còn cần các thành viên đối chiếu khi tích hợp. Codex ghi nhận nội dung theo lời của Hoàn; chưa ghi nhận phần luyện thêm hai câu hỏi hoặc xác nhận checklist kiến thức.
