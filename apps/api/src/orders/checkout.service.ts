@@ -246,6 +246,8 @@ if (shippingZone === null) {
           recipientName: dto.recipient.name,
           recipientPhone: dto.recipient.phone,
           address: dto.recipient.address,
+          province: dto.recipient.province,
+          district: dto.recipient.district ?? null,
           shippingZone,
           voucherCode: voucherId ? voucherCode : null,
           subtotal: preview.subtotal,

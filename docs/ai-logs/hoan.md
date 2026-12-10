@@ -7935,3 +7935,19 @@ Hoàn tự giải thích ba bước và việc phối hợp với thành viên l
 ### Phản biện
 
 Hai câu luyện thêm đã được đưa ra nhưng Hoàn chưa trả lời; không ghi nhận là đã hoàn thành phần luyện. Cấu trúc phản hồi voucher vẫn cần Châu và Thành đối chiếu khi tích hợp.
+
+---
+
+## Phase 6 / hoan-20261210-order-location-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-5.1
+
+### Mục đích và kết quả
+
+Sau khi kiểm tra PR #795 đã merge, Codex viết test đỏ rồi thêm cột nullable province và district cho Order, lưu từ recipient khi checkout. Migration 20261210222000_order_location đã chạy trên Supabase DAYORA; kiểm tra information_schema thấy cả hai cột nullable.
+
+### Kiểm tra và phản biện
+
+Test checkout 12/12 pass; lint và build API pass. SQL migration đã thử với dòng cũ trong bảng tạm QA rồi rollback. Lần chạy migrate đầu báo lỗi BOM tại shadow database; sửa mã hóa migration mới chưa merge rồi chạy lại thành công, không reset database. Test checkout dùng Prisma mock; chưa kiểm thử tạo đơn thật. PR cần ghi tên migration và nhắc npm run db:migrate -w api.

@@ -283,3 +283,19 @@ expect(tx.orderStatusLog.create).toHaveBeenNthCalledWith(
     }));
   });
 });
+
+describe('PRJ-P6-BD1-5.1 — địa chỉ đơn hàng', () => {
+  it('tạo đơn có tỉnh và phường thì đọc lại đơn thấy đủ', async () => {
+    const { service, tx, prisma, order } = await makeService();
+    tx.order.create.mockImplementationOnce(async ({ data }: { data: Record<string, unknown> }) => {
+      const saved = { ...order, province: data.province, district: data.district };
+      prisma.order.findFirst.mockResolvedValueOnce(saved);
+      return saved;
+    });
+    const dto = request();
+    const created = await service.create(userId, { ...dto, recipient: { ...dto.recipient, district: 'Phường Bến Nghé' } });
+    expect(created).toMatchObject({ province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' });
+    const detail = await service.detail(userId, created.id);
+    expect(detail).toMatchObject({ province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' });
+  });
+});

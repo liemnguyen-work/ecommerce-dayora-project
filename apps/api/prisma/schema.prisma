@@ -224,6 +224,8 @@ model Order {
 
   recipientName    String
   recipientPhone   String
+  province         String?
+  district         String?
   address String
 
   subtotal    Int
