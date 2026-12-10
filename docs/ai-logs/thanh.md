@@ -7427,3 +7427,132 @@ Thành tự trả lời; Codex nhận xét.
 ### Kiểm tra và minh chứng
 
 Đã ghi câu trả lời và phần luyện tập; ca SKU hết tồn và phần reviewer hỏi ngẫu nhiên chưa được xác minh.
+
+---
+
+## P6 / thanh-20261210-home-layout-prep-01
+
+* Thời gian ghi: 2026-12-10T20:18:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-layout-prep
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị thư mục riêng cho task bố cục trang chủ.
+
+### Prompt
+
+Thành yêu cầu tạo folder mới từ main mới nhất để làm từng subtask.
+
+### Kết quả đề xuất
+
+Tạo worktree và nhánh prj/p6-fd1-3 từ main tại 3472fa8.
+
+### Phản biện
+
+Chưa cài dependencies hoặc chạy ứng dụng; cần làm khi bắt đầu subtask.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ nội dung subtask đầu tiên.
+
+### Người kiểm tra
+
+Codex kiểm tra trạng thái Git.
+
+### Kiểm tra và minh chứng
+
+Nhánh tạo thành công từ origin/main; chưa chạy kiểm thử hoặc migration trong thư mục mới.
+
+---
+
+## P6 / thanh-20261210-category-strip-01
+
+* Thời gian ghi: 2026-12-10T20:23:02+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-category-strip
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.1.
+
+### Công cụ
+
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+
+Tạo dải nhóm hàng dưới hero và hỗ trợ người dùng bàn phím, giảm chuyển động.
+
+### Prompt
+
+Thành gửi yêu cầu bước 1 và yêu cầu triển khai.
+
+### Kết quả đề xuất
+
+Thay danh sách nhóm hàng bằng dải thẻ nối vòng, dừng khi hover hoặc focus, ẩn bản sao với trình đọc màn hình và ngừng chuyển động theo tùy chọn hệ thống.
+
+### Phản biện
+
+Cần Thành kiểm tra liên kết, phím Tab, 1366 px, 390 px và chế độ giảm chuyển động trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ Thành kiểm tra.
+
+### Người kiểm tra
+
+Codex chạy lint, build, migration và kiểm tra API nhóm hàng.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Migration báo đồng bộ; API trả sáu mã nhóm. Chưa kiểm thử trực quan hay bàn phím.
+
+---
+
+## P6 / thanh-20261210-category-strip-02
+
+* Thời gian ghi: 2026-12-10T20:24:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-category-strip
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-category-strip-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi kiểm tra dải nhóm hàng trước khi commit.
+
+### Prompt
+
+Thành xác nhận đã kiểm tra và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi nhận Thành đồng ý kết quả để commit bước 1.
+
+### Phản biện
+
+Thành không cung cấp chi tiết riêng cho từng thao tác; ảnh minh chứng chưa được cung cấp.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã kiểm tra; Codex đã chạy lint và build ở mục trước.
+
+### Kiểm tra và minh chứng
+
+Thành báo kết quả ổn; chưa có ảnh đính kèm PR.

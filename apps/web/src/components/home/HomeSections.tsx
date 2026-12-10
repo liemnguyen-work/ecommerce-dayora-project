@@ -37,6 +37,8 @@ const trips = [
   { title: 'Hẹn hò buổi chiều', image: '/home/trip-date.jpg' },
   { title: 'Đi biển trong ngày', image: '/home/trip-beach.jpg' },
 ];
+const categoryIcons: Record<string, string> = { TM: '▦', BL: '◒', HD: '▣', GN: '◈', VS: '✳', PK: '◇' };
+const categoryCodes = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
 
 export default function HomeSections() {
   const products = useHomeData<{ items: FeaturedProduct[] }>('/products');
@@ -46,9 +48,9 @@ export default function HomeSections() {
 
   return (
     <div className="home-sections">
-      <nav className="home-section home-categories" aria-label="Nhóm hàng">
-        <p className="home-kicker">KHÁM PHÁ NHÓM HÀNG</p>
-        {categories.loading ? <p role="status">Đang tải nhóm hàng...</p> : categories.error ? <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p> : !categories.data?.length ? <p>Hiện chưa có nhóm hàng.</p> : <ul className="home-category-list">{categories.data.map((category) => <li key={category.id}><Link to={`/san-pham?category=${encodeURIComponent(category.code)}`}>{category.name} <span aria-hidden="true">→</span></Link></li>)}</ul>}
+      <nav className="home-section strip" aria-label="Nhóm hàng">
+        <div className="strip-heading"><div><p className="home-kicker">KHÁM PHÁ DAYORA</p><h2>Chọn món cho cuộc vui</h2></div><span>Những điều nhỏ, cho một ngày thật trọn vẹn ✦</span></div>
+        {categories.loading ? <p role="status">Đang tải nhóm hàng...</p> : categories.error ? <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p> : !categories.data?.some((category) => categoryCodes.includes(category.code)) ? <p>Hiện chưa có nhóm hàng.</p> : <div className="strip-viewport"><div className="strip-track">{[false, true].map((duplicate) => <ul className="strip-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>{categoryCodes.flatMap((code) => { const category = categories.data?.find((item) => item.code === code); return category ? [<li key={category.id}><Link className="strip-card" tabIndex={duplicate ? -1 : undefined} to={`/san-pham?category=${encodeURIComponent(category.code)}`}><span className="strip-icon" aria-hidden="true">{categoryIcons[category.code]}</span><span className="strip-copy"><strong>{category.name}</strong><small>Xem nhóm này <span aria-hidden="true">→</span></small></span></Link></li>] : []; })}</ul>)}</div></div>}
       </nav>
       <section className="home-section home-story" id="story">
         <p className="home-kicker">CHUẨN BỊ THẬT NHẸ NHÀNG</p><h2>Một chuyến đi, bốn bước đơn giản.</h2>
