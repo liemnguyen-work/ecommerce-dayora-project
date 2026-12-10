@@ -4,7 +4,7 @@ import AccountPage from './pages/AccountPage';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import LoginPage from './pages/LoginPage';
+import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
@@ -61,6 +61,7 @@ export default function App() {
         <Route path="/san-pham" element={<CatalogPage />} />
         <Route path="/san-pham/:slug" element={<ProductPage />} />
         <Route path="/dang-nhap" element={<LoginPage />} />
+        <Route path="/dang-nhap/callback" element={<OAuthCallbackPage />} />
         <Route path="/dang-ky" element={<RegisterPage />} />
         <Route path="/ve-chung-toi" element={<AboutPage />} />
         <Route path="/about" element={<AboutPage />} />

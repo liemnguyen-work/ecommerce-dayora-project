@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
 
@@ -59,6 +59,38 @@ function safeNext(value: string | null): string {
   } catch {
     return '/';
   }
+}
+
+export function OAuthCallbackPage() {
+  const { oauthLogin } = useAuth();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const [error, setError] = useState(() => {
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    return hash.get('access_token') ? '' : hash.get('error_description') || 'Đăng nhập bị hủy hoặc không thành công.';
+  });
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const token = hash.get('access_token');
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (!token) return;
+    void oauthLogin(token)
+      .then(() => navigate(safeNext(params.get('next')), { replace: true }))
+      .catch(() => setError('Đăng nhập không thành công. Vui lòng thử lại.'));
+  }, [oauthLogin, navigate, params]);
+
+  return (
+    <main className="min-h-[65vh] bg-paper px-4 py-12 text-ink sm:px-6 sm:py-16">
+      <section className="mx-auto max-w-md rounded-3xl border border-ink/15 bg-leaf/20 p-6 sm:p-8">
+        {error ? <><p role="alert">{error}</p><Link to="/dang-nhap" className="mt-4 inline-block font-semibold underline">Quay lại đăng nhập</Link></>
+          : <p role="status">Đang đăng nhập…</p>}
+      </section>
+    </main>
+  );
 }
 
 export function AuthPage({ register = false }: { register?: boolean }) {
