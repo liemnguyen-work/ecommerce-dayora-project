@@ -158,6 +158,7 @@ model CartItem {
   skuId      String
   quantity   Int    @default(1)
   kitGroupId String @default("SINGLE")
+  ruleSetVersion Int?
 
   cart Cart @relation(fields: [cartId], references: [id])
   sku  Sku  @relation(fields: [skuId], references: [id])

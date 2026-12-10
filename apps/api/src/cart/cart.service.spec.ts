@@ -188,4 +188,32 @@ describe('CartService - PRJ-P2-BD2-1', () => {
       service.remove('user-b', 'item-a'),
     ).rejects.toBeInstanceOf(NotFoundException);
   });
+  it('stores version 3 on newly added kit cart items', async () => {
+    prisma.cart.upsert.mockResolvedValueOnce({ id: 'cart-a', userId: 'user-a' });
+    prisma.cart.upsert.mockImplementationOnce(async () => ({
+      id: 'cart-a', userId: 'user-a',
+      items: [{ id: 'item-kit', ...prisma.cartItem.create.mock.calls[0][0].data, sku: skuA }],
+    }));
+    prisma.ruleSet.findFirst.mockResolvedValue({ version: 3 });
+    prisma.sku.findUnique.mockResolvedValue(skuA);
+    prisma.cartItem.findMany.mockResolvedValue([]);
+    const result = await service.add('user-a', {
+      items: [{ skuId: 'sku-a', quantity: 1 }], ruleSetVersion: 3,
+    });
+    expect(result.items[0]).toMatchObject({ ruleSetVersion: 3, quantity: 1 });
+    expect(result.items[0].kitGroupId).not.toBe('SINGLE');
+  });
+
+  it('rejects mixing versions in an existing kit group', async () => {
+    prisma.cart.upsert.mockResolvedValue({ id: 'cart-a', userId: 'user-a', items: [] });
+    prisma.ruleSet.findFirst.mockResolvedValue({ version: 3 });
+    prisma.cartItem.findFirst.mockResolvedValue({ ruleSetVersion: 2 });
+    await expect(service.add('user-a', {
+      kitId: 'kit-existing', ruleSetVersion: 3,
+      items: [{ skuId: 'sku-a', quantity: 1 }],
+    })).rejects.toThrow();
+    expect(prisma.cartItem.create).not.toHaveBeenCalled();
+    expect(prisma.cartItem.update).not.toHaveBeenCalled();
+  });
+
 });

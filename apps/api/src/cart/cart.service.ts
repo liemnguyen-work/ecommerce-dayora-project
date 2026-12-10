@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
@@ -114,7 +115,10 @@ async add(userId: string, dto: AddCartDto) {
     throw new BadRequestException('Danh sách sản phẩm trống');
   }
 
-  const kitGroupId = dto.kitId ?? 'SINGLE';
+  if (dto.kitId === 'SINGLE' && dto.ruleSetVersion !== undefined) {
+    throw new BadRequestException('A kit cannot use the single-item group');
+  }
+  const kitGroupId = dto.kitId ?? (dto.ruleSetVersion !== undefined ? randomUUID() : 'SINGLE');
 
   await this.prisma.$transaction(async (tx) => {
     const cart = await tx.cart.upsert({
@@ -132,6 +136,15 @@ async add(userId: string, dto: AddCartDto) {
         throw new BadRequestException(
           'Không tìm thấy phiên bản quy tắc',
         );
+      }
+    }
+
+    if (dto.kitId && dto.kitId !== 'SINGLE') {
+      const existingGroup = await tx.cartItem.findFirst({
+        where: { cartId: cart.id, kitGroupId },
+      });
+      if (existingGroup && (existingGroup.ruleSetVersion ?? null) !== (dto.ruleSetVersion ?? null)) {
+        throw new BadRequestException('Kit group rule version does not match');
       }
     }
 
@@ -208,6 +221,7 @@ async add(userId: string, dto: AddCartDto) {
             cartId: cart.id,
             skuId: entry.skuId,
             kitGroupId,
+            ruleSetVersion: dto.ruleSetVersion ?? null,
             quantity: entry.quantity,
           },
         });

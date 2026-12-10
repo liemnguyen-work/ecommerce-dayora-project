@@ -7951,3 +7951,14 @@ Sau khi kiểm tra PR #795 đã merge, Codex viết test đỏ rồi thêm cột
 ### Kiểm tra và phản biện
 
 Test checkout 12/12 pass; lint và build API pass. SQL migration đã thử với dòng cũ trong bảng tạm QA rồi rollback. Lần chạy migrate đầu báo lỗi BOM tại shadow database; sửa mã hóa migration mới chưa merge rồi chạy lại thành công, không reset database. Test checkout dùng Prisma mock; chưa kiểm thử tạo đơn thật. PR cần ghi tên migration và nhắc npm run db:migrate -w api.
+
+---
+
+## Phase 6 / hoan-20261210-cart-version-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.2
+
+Codex added a cart test before implementation, stored the supplied rule version and separated versioned kit groups from single items. Existing kit groups reject a different rule version. The nullable migration `20261210223000_cart_rule_version` was applied to shared Supabase DAYORA; information_schema confirmed the column is nullable.
+
+The cart test uses Prisma mocks; it does not prove a real cart write. The full API suite initially had an unrelated admin test timeout under load, then passed 377/377 when rerun. Step 5.3 still needs checkout version validation and kit input snapshot handling.
