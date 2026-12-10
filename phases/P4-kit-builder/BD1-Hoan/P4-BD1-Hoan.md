@@ -14,7 +14,7 @@ dates: "25/11 – 01/12/2026"
 ## 1. Việc của bạn trong phase này
 - [ ] Tự làm + commit: `kit.service.ts` hàm thuần `buildKit(input, ruleSet, skus)` áp R01–R04, chọn SKU ổn định (ưu tiên + thứ tự)
 - [ ] Tự làm + commit: `adjustKit` áp R05 (thay món phải cùng công dụng, đủ sức chứa, tồn, ngân sách)
-- [ ] Tự làm + commit: `POST /kit/build`, `POST /kit/adjust` validate đầu vào
+- [ ] Tự làm + commit: `POST /kits/build`, `POST /kits/adjust` validate đầu vào
 - [ ] Chạy 24+ test Kit (cùng QA), sửa đến khi pass
 
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).

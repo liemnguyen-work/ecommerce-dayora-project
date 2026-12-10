@@ -20,7 +20,7 @@ dates: "28/10 – 03/11/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/web/src/pages/admin/`
+- `apps/web/src/pages/AdminPage.tsx`
 - `apps/web/src/components/admin/`
 
 ## 3. Kiến thức cần học (theo thứ tự)

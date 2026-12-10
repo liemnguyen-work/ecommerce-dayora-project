@@ -12,7 +12,7 @@ dates: "09/12 – 15/12/2026"
 **Mục tiêu chung của phase:** Chạy toàn bộ bộ test, test đồng thời, thử nghiệm 8 người dùng; sửa lỗi; nếu core đạt thì làm FR18 checklist + email nhắc.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Sửa bug UI khách theo danh sách QA/PD
+- [ ] Sửa bug UI khách theo danh sách QA/PD; tích hợp AI Kit Builder/Catalog và tự tính lại số lượng theo các task P6 trong ROADMAP.
 - [ ] Nếu làm FR18: trang checklist từ đơn đã mua + form chọn ngày đi, đăng ký/đổi/hủy nhắc
 - [ ] Tự chạy smoke Playwright (cùng QA) các luồng chính
 - [ ] Ôn bảo vệ: tự sửa 2 bài tập trong module của mình
@@ -20,8 +20,13 @@ dates: "09/12 – 15/12/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/web/src/`
-- `apps/web/src/pages/account/ChecklistPage.tsx (nếu làm FR18)`
+- `apps/web/src/pages/KitBuilderPage.tsx`, `apps/web/src/pages/CatalogPage.tsx`, `apps/web/src/pages/HomePage.tsx`.
+- `apps/web/src/pages/CartPage.tsx`, `apps/web/src/pages/CheckoutPage.tsx` — sửa lỗi UI khách theo task.
+- `apps/web/src/components/home/`, `apps/web/src/components/catalog/`, `apps/web/src/components/KitAiPrompt.tsx`, `apps/web/src/components/kit-ai-prompt.css`.
+- `apps/web/src/components/SiteHeader.tsx`, `apps/web/src/App.tsx` — đầu mối điều hướng/router; FD2 gửi thay đổi route cần tích hợp.
+- `apps/web/src/lib/api.ts`, `apps/web/src/lib/cart.ts`, `apps/web/src/lib/catalog.ts`, `apps/web/src/cart.css`.
+
+Không sở hữu cả src: Auth/Login/Privacy/Admin và admin.css do FD2; màu/token index.css do PD. Chỉ đọc phần của người khác và phối hợp trước khi sửa. Xem [phân công P6](../../ROUTES-AND-OWNERSHIP.md#phân-công-p6).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

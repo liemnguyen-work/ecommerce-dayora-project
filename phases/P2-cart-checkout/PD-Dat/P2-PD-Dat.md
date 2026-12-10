@@ -27,8 +27,9 @@ dates: "11/11 – 17/11/2026"
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/DESIGN-SYSTEM.md`
-- `apps/web/src/catalog.css` (review phần giỏ/checkout)
+- `docs/DESIGN-SYSTEM.md`.
+- `apps/web/src/index.css` — màu và token chung, PD sửa theo K13.
+- Chỉ review cart.css của FD1 và admin.css của FD2; gửi góp ý, không sửa cùng file khi chưa bàn giao.
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

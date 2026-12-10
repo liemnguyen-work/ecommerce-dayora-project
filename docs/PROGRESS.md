@@ -42,7 +42,8 @@ Chín task P6 có trong ROADMAP hiện đều OPEN tại lần đọc này. Khô
 - Bước .1: D02 đã commit [a66acb2](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/a66acb200e880f459033d6cb9993377053489993); kiểm tra PR đã đạt.
 - Bước .2: năm quyết định phạm vi đã commit [853917f](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb); kiểm tra PR đã đạt.
 - Bước .3: tài liệu gốc, hướng dẫn mở phiên, hợp nhất bản nhật ký dư và tiến độ được cập nhật trong đợt này trên nhánh `prj/p6-pm-2`. Chờ reviewer của [PR805](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805); không ghi đã merge hoặc đóng task.
-- Các bước .4–.6 chưa được thực hiện trong đợt này. Không tự thay hướng dẫn route của các phase khi làm bước .3.
+- Bước .4: hướng dẫn phase và ROADMAP đồng bộ route/đường dẫn; ranh giới file P2/P6 ghi tại [ROUTES-AND-OWNERSHIP](../phases/ROUTES-AND-OWNERSHIP.md), trong cùng PR805, chờ review.
+- Các bước .5–.6 chưa được thực hiện trong đợt này.
 
 ## Số liệu issue/PR theo ROADMAP
 

@@ -30,7 +30,7 @@ Giải thích mỗi test kiểm cái gì bằng lời thường. Từ đó viế
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/TEST-CASES.md` (chưa có, bạn tạo)
+- `docs/testing/TEST-CASES.md` (bổ sung vào file hiện có)
 - `apps/api/src/auth/auth.spec.ts, catalog/catalog.spec.ts, me/me.spec.ts` (đọc)
 
 ## 3. Kiến thức cần học (theo thứ tự)

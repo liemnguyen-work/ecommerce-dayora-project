@@ -24,17 +24,18 @@ dates: "11/11 – 17/11/2026"
 
 **Prompt riêng cho phần code này** (dùng sau prompt khởi động ở mục 4):
 ```text
-Đây là cart.service.ts và orders.service.ts (preview) của DAYORA:
+Đây là checkout.service.ts và phần admin voucher/khuyến mãi của DAYORA:
 <dán code>
-Giải thích: vì sao web gửi giá "expected" nhưng server vẫn tự tính lại? Khi nào trả 409 CONFIRM_REQUIRED?
-Nếu GV bảo "miễn phí giao từ 400.000đ thay vì 500.000đ" thì sửa ở đâu? Để tôi tự sửa.
+Giải thích transaction đọc giỏ, tính lại giá, kiểm stock/reserved, lưu snapshot và xử lý hai đơn tranh tồn. DTO/preview/pricing do BD1 phụ trách; chỉ ra điểm cần phối hợp khi hợp đồng thay đổi. Để tôi tự sửa phần được giao.
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/src/cart/`
-- `apps/api/src/orders/orders.service.ts` (preview)
-- `apps/api/src/orders/orders.dto.ts`
-- `apps/api/prisma/seed.ts` (voucher demo)
+- `apps/api/src/orders/checkout.service.ts` và `apps/api/src/orders/checkout.service.spec.ts` — transaction tạo đơn/giữ tồn.
+- `apps/api/src/admin-vouchers/` — quản trị voucher.
+- `apps/api/src/promotions/admin-promotions.*.ts` — quản trị khuyến mãi.
+- `apps/api/prisma/` — schema/migration/seed, chỉ áp dụng database sau khi được duyệt.
+
+Chỉ đọc giỏ/preview/pricing và DTO do BD1 phụ trách; đề nghị BD1 tích hợp nếu cần đổi route/DTO. DO nhận cấu hình và chạy quy trình đã duyệt, không cùng sở hữu seed. Xem [phân công P2](../../ROUTES-AND-OWNERSHIP.md#phân-công-p2).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

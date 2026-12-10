@@ -21,7 +21,7 @@ dates: "28/10 – 03/11/2026"
 
 ## 2. File/thư mục bạn phụ trách
 - `docs/TEST-PLAN.md`
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 - `.github/ISSUE_TEMPLATE/bug.md`
 
 ## 3. Kiến thức cần học (theo thứ tự)

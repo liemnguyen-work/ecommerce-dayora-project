@@ -8830,3 +8830,102 @@ AI đối chiếu source 853917fac854fd56afb4524b1e433a96a4e1f9bb và trạng th
 - C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm23-docs-validation.json
 - C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm23-parent-issues.json
 - Số liệu thô do roadmap:report sinh được lưu ngoài repo; phần P6 giữ riêng khi cập nhật để script không ghi đè.
+
+---
+
+## P6 - Xác minh tài liệu gốc sau push / LIEM-20261211-P6ROOT-C7M-002
+
+* Thời gian ghi: 2026-12-11T02:46:04.978+07:00
+* Thời gian thực hiện: Sau commit/push và CI của PR805 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6ROOT-C7M
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6ROOT-C7M-001; PRJ-P6-PM-2.3
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bước .3 đã đẩy đúng nhánh và hoàn tất kiểm tra tự động.
+
+### Prompt
+
+Tiếp tục công việc Liêm đã giao ở mục 001: commit/push và bàn giao link nộp bước .3.
+
+### Kết quả đề xuất
+
+Commit 708addd1f72d34354534980b7b0024698825071a, docs(project): align root guidance and P6 progress, body Task: PRJ-P6-PM-2.3. Tám file tài liệu/log, 218 dòng thêm và 254 dòng bỏ; chỉ bỏ hai bản dư đã đối chiếu ở mục 001. Log có mục kiểm tra .2 còn cục bộ và hoạt động .3. Push thành công; remote nhánh prj/p6-pm-2 và head PR805 cùng SHA. PR được cập nhật .1–.3, OPEN/Draft/MERGEABLE/REVIEW_REQUIRED.
+
+### Phản biện
+
+CI không thay reviewer duyệt nội dung; không tự suy toàn bộ P6 đã nghiệm thu từ kiểm tra tài liệu hoặc số issue. Không cập nhật ngược lịch sử log, không sửa ứng dụng hay cấu hình môi trường.
+
+### Quyết định của nhóm
+
+Bàn giao commit để Liêm tự nộp bước .3. Chưa merge/đóng issue và chưa làm .4–.6. Mục xác minh sau commit nối cục bộ; không tạo thêm commit chỉ để ghi SHA đã đẩy.
+
+### Người kiểm tra
+
+AI xác minh staged scope, SHA trên nhánh/PR và tất cả kiểm tra tự động. Chưa có reviewer mới nghiệm thu tài liệu.
+
+### Kiểm tra và minh chứng
+
+- CI check Pass 1m53s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48631546967
+- Contract check Pass 14s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48631546878
+- Vercel và Preview Comments Pass.
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/708addd1f72d34354534980b7b0024698825071a
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805
+- Worktree sạch sau push trước khi nối mục này; các file app và docs/DECISIONS.md không đổi trong commit .3.
+
+---
+
+## P6 - Đồng bộ route và phân công phase / LIEM-20261211-P6ROUTES-N4T-001
+
+* Thời gian ghi: 2026-12-11T02:58:07.939+07:00
+* Thời gian thực hiện: Lượt làm PRJ-P6-PM-2.4 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6ROUTES-N4T
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-2.4; PR805; LIEM-20261211-P6ROOT-C7M-002
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI, ripgrep; đối chiếu controller/router và hướng dẫn hiện có.
+
+### Mục đích
+
+Sửa route/đường dẫn phase cho khớp code, làm rõ ranh giới file P2/P6 để không giao trùng phần sửa.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục bước .4 trên prj/p6-pm-2, đồng bộ route voucher/phí giao/Kit/thanh toán, đường dẫn ca kiểm thử và AdminPage, sửa callback/chính sách trong ROADMAP, mỗi bước một commit và push.
+
+### Kết quả đề xuất
+
+Thêm phases/ROUTES-AND-OWNERSHIP.md làm bảng route hiện hành và ranh giới sửa có link tới code. Voucher/phí giao xử lý trong orders/preview và kiểm lại lúc tạo đơn; Kit dùng namespace kits; thanh toán dùng controller SePay QR/webhook riêng. Guide P3 cập nhật cả checklist/prompt/nguồn file sang cơ chế Apikey/QR/webhook và bằng chứng đối chiếu DB, tránh chỉ đổi tên route mà giữ hướng dẫn cổng cũ. Các guide QA P0–P7 dùng docs/testing/TEST-CASES.md; đường dẫn quản trị trỏ AdminPage.tsx. ROADMAP dùng /dang-nhap/callback và /chinh-sach-bao-mat, phân biệt với trang chính sách tĩnh còn trong public.
+
+P2 sửa danh sách file BD1/BD2 trước đây bị đảo so với phần việc trong overview: Hoàn giữ giỏ/preview/pricing và DTO/controller, Châu giữ checkout transaction/admin/schema/seed. DO chỉ đọc seed và chạy phương án đã duyệt. P6 bỏ giao cả src cho nhiều người; tách module backend, Kit AI/engine với KitService tích hợp, router/header với Auth/Admin, CSS theo K13. Cập nhật overview và PROGRESS cho bước .4, không tự ghi các task đã done.
+
+### Phản biện
+
+AI đối chiếu route trong controller thay vì sửa chữ theo phỏng đoán: không tạo endpoint voucher/phí giao mới. Phân biệt quyền sửa với đọc/review; không mở quyền dữ liệu dùng chung vì được giao file. FR18 vẫn có điều kiện theo D11, không tự coi file/module dự kiến đã tồn tại. Không coi HTTP 200 là chứng minh PAID. Chưa có phản biện mới từ reviewer.
+
+### Quyết định của nhóm
+
+Liêm giao rõ tiêu chí bước .4 và phân công theo vai hiện có. Chỉ đồng bộ tài liệu/hướng dẫn và ghi log; không đổi API, schema, dữ liệu, quyền tài khoản hoặc cấu hình triển khai. Giữ một commit cho subtask, cập nhật PR805, không merge hay đóng issue hộ.
+
+### Người kiểm tra
+
+AI đối chiếu nguồn 708addd1f72d34354534980b7b0024698825071a; kiểm route, link, mở rộng quyền sửa thành danh sách file thực tế và kiểm diff. Chờ thành viên review tài liệu.
+
+### Kiểm tra và minh chứng
+
+- Quét phases và ROADMAP: không còn mẫu route/đường dẫn cũ theo tiêu chí task; không cần ngoại lệ lịch sử.
+- 12 route API trong bảng khớp controller; bốn route web khớp App.tsx.
+- 545 liên kết cục bộ trên 34 file tài liệu được kiểm tra có đích; không có tên/đích ngoài phạm vi trong phần sửa.
+- P2: 54 file thuộc phạm vi được khai báo; P6: 153 file. Sau khi mở rộng thư mục/glob và loại mục chỉ đọc/review, không có file được giao sửa cho hai vai trong cùng phase.
+- git diff --check đạt; app/DECISIONS và môi trường triển khai không đổi. Không chạy test ứng dụng mới cho thay đổi tài liệu; CI sau push ghi bổ sung khi có kết quả.
+- JSON kiểm tra: C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm24-docs-validation.json.
+- Log chỉ nối thêm, giữ nguyên byte trước; phần xác minh .3 còn cục bộ được đưa cùng commit tiếp theo theo quy trình đã ghi.

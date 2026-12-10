@@ -30,7 +30,7 @@ Giải thích "upsert" là gì và vì sao chạy seed 2 lần không bị trùn
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/prisma/seed.ts` (phần demo, phối hợp BD2)
+- Chỉ đọc `apps/api/prisma/seed.ts` do BD2 sở hữu; đề nghị BD2 sửa dữ liệu demo. Chạy lệnh áp dụng chỉ khi được duyệt, không tự ghi database chung.
 - `README.md` (phần Dữ liệu mẫu)
 
 ## 3. Kiến thức cần học (theo thứ tự)
