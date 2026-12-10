@@ -271,4 +271,20 @@ describe('OrdersService - PRJ-P2-BD2-2', () => {
 
     expect(result.total).toBe(230000);
   });
+  it('preview báo chính xác số tiền còn thiếu của voucher', async () => {
+    mockCart(298000);
+    prisma.voucher.findUnique.mockResolvedValue({
+      id: 'voucher-a', code: 'DAYORA10', isActive: true,
+      startsAt: new Date('2020-01-01'), endsAt: new Date('2099-01-01'),
+      usageLimit: 100, perUserLimit: 5, minOrderValue: 300000,
+      percentOff: 10, amountOff: null, maxDiscount: null,
+    });
+    const result = await preview({ voucherCode: 'DAYORA10' });
+    expect(result.voucher).toMatchObject({
+      valid: false, code: 'DAYORA10', minOrder: 300000, missing: 2000,
+      error: { code: 'VOUCHER_MINIMUM', minOrder: 300000, missing: 2000 },
+      reason: 'Cần thêm 2.000 ₫ để dùng mã DAYORA10',
+    });
+    expect(result.subtotal).toBe(298000);
+  });
 });

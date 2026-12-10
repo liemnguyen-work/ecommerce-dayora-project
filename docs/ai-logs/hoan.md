@@ -7897,3 +7897,25 @@ Codex viết test trước, sau đó thêm nhãn tiếng Việt cho bảy công 
 ### Kiểm tra
 
 Test mới ban đầu fail do thiếu label. Sau sửa, `npm test -w api`: 370/370 pass; test HTTP nhãn và đơn vị: 19/19 pass sau khi bổ sung; lint và build API pass trước test HTTP cuối. Dữ liệu HTTP được giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-voucher-minimum-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.3
+
+### Mục đích và kết quả
+
+Codex viết test đỏ trước và bổ sung details gồm minOrder, missing cho PricingError khi đơn chưa đạt ngưỡng; đơn bằng ngưỡng vẫn được chấp nhận.
+
+### Kiểm tra và phối hợp
+
+Test pricing 6/6 pass; lint và build API pass. Preview thuộc OrdersService của Châu hiện trả mã voucher tại voucher.code; chưa sửa phản hồi preview, cần báo Châu trước theo task và thống nhất cách truyền mã lỗi, số tiền thiếu. Chưa kiểm thử HTTP và chưa hoàn thành bước.
+
+### Hoàn tất preview voucher
+
+Hoàn xác nhận đã báo Châu trước khi sửa OrdersService. Codex giữ voucher.code là mã voucher, bổ sung voucher.minOrder, voucher.missing và voucher.error chứa code VOUCHER_MINIMUM cùng chi tiết; reason ghi số tiền thiếu. Preview vẫn HTTP 201 với voucher.valid=false theo cấu trúc hiện có.
+
+Test service và HTTP giả lập kiểm trường hợp 298.000/300.000 pass; `npm test -w api` 374/374 pass, lint và build API pass. Chưa kiểm thử bằng curl với database thật; Châu và Thành cần đối chiếu cấu trúc phản hồi khi review.
