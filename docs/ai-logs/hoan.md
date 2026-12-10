@@ -8026,3 +8026,12 @@ At Hoan's request, Codex split large web routes into lazy-loaded chunks. The mai
 * Task: PRJ-P6-BD1-6.3
 
 Codex reproduced the malformed message and zero-budget acceptance in HTTP tests, replaced customer-facing English and malformed messages in the Kit engine, and required a positive budget in build and AI chat DTOs. The existing over-budget engine test now uses 1 instead of 0 because zero no longer meets the API rule. Full API suite passed 406/406; after a lint-only test adjustment, the DTO suite passed 22/22, and API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-phone-rule-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.4
+
+Codex added an HTTP validation test using mocked profile and checkout services; it reproduced rejection of +84 in profile, then aligned ProfileDto with RecipientDto. The test checks local and +84 examples and invalid values. The full API suite passed 407/407 and API lint passed. Existing frontend profile validation differs and is assigned to FD1; the mock test does not verify persistence in a real database.
