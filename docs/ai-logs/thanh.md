@@ -8115,3 +8115,46 @@ Thành xác nhận đã kiểm tra; Codex kiểm tra trạng thái Git.
 ### Kiểm tra và minh chứng
 
 Thành xác nhận giao diện ổn; lint và build web đã pass ở mục trước.
+
+---
+
+## P6 / thanh-20261210-home-knowledge-01
+
+* Thời gian ghi: 2026-12-10T20:59:52+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-knowledge
+* Người prompt: Thành
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-FD1-3.7.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi câu trả lời tự đánh giá do Thành cung cấp.
+
+### Prompt
+
+Thành trả lời bảy câu và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi nguyên văn câu trả lời vào tệp kiểm tra kiến thức.
+
+### Phản biện
+
+Cần xem lại mô tả thẻ trên điện thoại và cách căn ảnh: CSS hiện dùng cuộn ngang và object-fit cover, khác với câu trả lời đã cung cấp.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ Thành xem lại các điểm góp ý và reviewer duyệt.
+
+### Người kiểm tra
+
+Thành viết câu trả lời; Codex đối chiếu hai chi tiết CSS.
+
+### Kiểm tra và minh chứng
+
+Đã đối chiếu quy tắc CSS cho khối 4 bước; chưa kiểm tra câu trả lời cùng reviewer.
