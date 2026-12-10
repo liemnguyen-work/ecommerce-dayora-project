@@ -7771,3 +7771,89 @@ Thành xác nhận đã xem giao diện; Codex đã chạy lint và build trư�
 ### Kiểm tra và minh chứng
 
 Git diff --check pass sau điều chỉnh CSS; chưa có ảnh minh chứng bản cuối trong PR.
+
+---
+
+## P6 / thanh-20261210-home-kit-panel-01
+
+* Thời gian ghi: 2026-12-10T20:37:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-kit-panel
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.3.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Đưa khối xem trước bộ vào tấm nền riêng sau khối kể chuyện.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Bọc KitPreview bằng panel chuyển màu với tiêu đề và giới thiệu hai cột, chuyển vị trí lên trước kệ sản phẩm; giữ logic xem trước.
+
+### Phản biện
+
+Cần kiểm tra thứ tự và bố cục tại 1366 px, 390 px trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ Thành kiểm tra.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa xác minh độ rộng trang trên mobile.
+
+---
+
+## P6 / thanh-20261210-home-kit-panel-02
+
+* Thời gian ghi: 2026-12-10T20:39:57+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-kit-panel
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-kit-panel-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận kiểm tra panel xem trước trước khi commit.
+
+### Prompt
+
+Thành xác nhận ổn và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Giữ bố cục panel và đưa thay đổi vào commit bước 3.
+
+### Phản biện
+
+Thành chưa cung cấp ảnh hoặc số đo chiều rộng sau kiểm tra.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận kết quả; Codex kiểm tra diff.
+
+### Kiểm tra và minh chứng
+
+Thành báo ổn; lint và build web đã pass ở mục trước.

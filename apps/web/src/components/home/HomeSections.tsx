@@ -72,6 +72,12 @@ export default function HomeSections() {
         {categories.loading ? <p role="status">Đang tải nhóm hàng...</p> : categories.error ? <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p> : !categories.data?.some((category) => categoryCodes.includes(category.code)) ? <p>Hiện chưa có nhóm hàng.</p> : <div className="strip-viewport"><div className="strip-track">{[false, true].map((duplicate) => <ul className="strip-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>{categoryCodes.flatMap((code) => { const category = categories.data?.find((item) => item.code === code); return category ? [<li key={category.id}><Link className="strip-card" tabIndex={duplicate ? -1 : undefined} to={`/san-pham?category=${encodeURIComponent(category.code)}`}><span className="strip-icon" aria-hidden="true">{categoryIcons[category.code]}</span><span className="strip-copy"><strong>{category.name}</strong><small>Xem nhóm này <span aria-hidden="true">→</span></small></span></Link></li>] : []; })}</ul>)}</div></div>}
       </nav>
       <HomeStory />
+      <section className="home-section home-kit" aria-labelledby="home-kit-title">
+        <div className="kit-panel">
+          <div className="kit-head"><div><p className="home-kicker">TẠO BỘ</p><h2 id="home-kit-title">Thử ngay: bộ đồ đúng số người</h2></div><p>Kể chuyến đi bằng một câu: AI hiểu nhu cầu, quy tắc DAYORA chọn từng món và cho bạn xem vì sao.</p></div>
+          <KitPreview />
+        </div>
+      </section>
       <section className="home-section" id="products">
         <div className="home-section-head"><div><p className="home-kicker">CỬA HÀNG</p><h2>Chọn món cho chuyến đi</h2></div><Link to="/san-pham">Xem tất cả →</Link></div>
         {products.loading ? <p role="status">Đang tải sản phẩm...</p> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !featured.length ? <p>Hiện chưa có sản phẩm nổi bật.</p> : <div className="catalog-grid" role="region" aria-label="Danh sách sản phẩm" tabIndex={0}>{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
@@ -80,7 +86,6 @@ export default function HomeSections() {
         <p className="home-kicker">BA CHUYẾN ĐI</p><h2>Mỗi cuộc hẹn, một niềm vui.</h2>
         <div className="home-trip-grid" role="region" aria-label="Danh sách chuyến đi" tabIndex={0}>{trips.map((trip) => <article className="home-trip" key={trip.title}><img src={trip.image} alt="" loading="lazy" /><h3>{trip.title}</h3></article>)}</div>
       </section>
-      <KitPreview />
       <section className="home-section home-offers" id="promotions">
         <p className="home-kicker">ƯU ĐÃI</p><h2>Thêm niềm vui cho chuyến đi.</h2>
         {promotions.loading ? <p role="status">Đang tải ưu đãi...</p> : promotions.error ? <p role="alert">Chưa tải được ưu đãi. <button type="button" onClick={promotions.retry}>Thử lại</button></p> : !promotions.data?.length ? <p>Hiện chưa có ưu đãi đang áp dụng.</p> : <div className="home-offer-grid">{promotions.data.map((promotion) => <article key={promotion.id}>{promotion.imageUrl && <img src={promotion.imageUrl} alt="" loading="lazy" />}<h3>{promotion.title}</h3>{promotion.subtitle && <p>{promotion.subtitle}</p>}</article>)}</div>}
