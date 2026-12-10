@@ -8029,3 +8029,89 @@ Thành gửi ảnh giao diện; Codex rà ảnh và chạy lint.
 ### Kiểm tra và minh chứng
 
 Lint web và git diff --check pass; build web đã pass ở mục trước. Chưa kiểm tra lại tiêu đề bằng ảnh sau khi đổi màu.
+
+---
+
+## P6 / thanh-20261210-home-footer-01
+
+* Thời gian ghi: 2026-12-10T20:55:50+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-footer
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.6.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện dải CTA và footer chung của trang khách.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3.6 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Cập nhật dải CTA, footer thương hiệu và ba nhóm liên kết; giữ đường dẫn chính sách và xóa dữ liệu.
+
+### Phản biện
+
+Cần kiểm tra giao diện ở 1366 px và 390 px cùng các liên kết trên trình duyệt; ảnh trước và sau cần chuẩn bị cho PR.
+
+### Quyết định của nhóm
+
+Chờ Thành kiểm tra; chưa ghi nhận quyết định duyệt.
+
+### Người kiểm tra
+
+Codex kiểm tra mã, lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint, build web và git diff --check pass; build cảnh báo kích thước bundle. Đã đối chiếu route và sự tồn tại của hai trang pháp lý; chưa bấm kiểm tra từng liên kết.
+
+---
+
+## P6 / thanh-20261210-home-footer-02
+
+* Thời gian ghi: 2026-12-10T20:56:59+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-footer
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-footer-01.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi nhận phản hồi trước khi commit bước 3.6.
+
+### Prompt
+
+Thành báo đã kiểm tra và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Commit các thay đổi CTA, footer và nhật ký liên quan.
+
+### Phản biện
+
+Chưa có ảnh toàn trang trước và sau trong PR; chưa có minh chứng chi tiết từng liên kết.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã kiểm tra; Codex kiểm tra trạng thái Git.
+
+### Kiểm tra và minh chứng
+
+Thành xác nhận giao diện ổn; lint và build web đã pass ở mục trước.
