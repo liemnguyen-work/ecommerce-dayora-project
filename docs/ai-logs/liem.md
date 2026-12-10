@@ -9028,3 +9028,396 @@ AI đọc metadata/merge ancestry, schema và CheckoutService/test có sẵn; ki
 - git merge-base --is-ancestor đạt trên HEAD và origin/main; git diff --check đạt.
 - Không chạy test ứng dụng mới cho thay đổi tài liệu. Kết quả test cũ chỉ được đọc trong nguồn; CI của commit tài liệu sau push sẽ ghi bổ sung.
 - Log nối thêm giữ nguyên byte trước; mục xác minh .4 còn cục bộ được đưa vào commit kế tiếp như đã ghi.
+
+---
+
+## P6 - Chạy thử đồng bộ issue / LIEM-20261211-P6MIRROR-P2C-001
+
+* Thời gian ghi: 2026-12-11T03:16:14.577+07:00
+* Thời gian thực hiện: Lượt làm PRJ-P6-PM-1.1 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-P2C
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-1.1; SYNC-MIRROR-PM
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI và bản mirror-issues.mjs theo hướng dẫn đồng bộ.
+
+### Mục đích
+
+Chạy thử để liệt kê mã P6 còn thiếu, chưa thực hiện đồng bộ thật hoặc gắn Project.
+
+### Prompt
+
+Tóm lược: Liêm chuyển sang PRJ-P6-PM-1.1, yêu cầu dùng bản script mới nhất trong hướng dẫn, kiểm quyền gh, chạy node mirror-issues.mjs không có --apply, mỗi bước một commit trên prj/p6-pm-1 và cung cấp bằng chứng để tự nộp.
+
+### Kết quả đề xuất
+
+Tạo worktree/nhánh riêng từ origin/main 5e87a2f, giữ nguyên nhánh và log cục bộ của công việc khác. Tài khoản liemnguyen-work có viewerPermission ADMIN với repo nhóm; gh auth có quyền repo/project. Đã đối chiếu hướng dẫn SYNC-MIRROR-PM và phần cập nhật; script lưu ngoài repo tại C:/Users/MYPC/.codex/dayora-pm-tools/mirror-issues.mjs, không commit script hoặc thông tin hành chính nguồn.
+
+Đã kiểm node --check và chạy đúng node mirror-issues.mjs, exit 0, không có --apply. Tổng kết nguyên văn: SẼ: tạo 169, đóng 427, mở lại 1 (trên 739 issue nguồn). Có 134 mã P6 mới gồm 21 cha và 113 con, không trùng. Tạo docs/sync/PRJ-P6-PM-1.1.md và JSON đi kèm, chứa kế hoạch theo mã task và giới hạn; không có nội dung issue riêng tư hay đường dẫn ngoài phạm vi repo nhóm.
+
+### Phản biện
+
+AI rà cú pháp và nhánh dry-run trước khi chạy. Có mã PRJ-P3-PM-CONTRACT xuất hiện hai lần trong kế hoạch tạo: 169 lượt nhưng 168 mã khác nhau. Script dry-run không tính lần đóng sau khi tạo issue mới; tổng đóng của một lượt apply có thể khác 427. Hướng dẫn có ghi nhận mã trùng từ trước, cần đối chiếu định danh trước .2; không coi dry-run là nghiệm thu cơ chế đồng bộ. Chưa có reviewer phản biện mới.
+
+### Quyết định của nhóm
+
+Liêm giao duy nhất bước chạy thử. Tuân theo hướng dẫn giữ script quản trị ngoài repo; commit biên bản kết quả và log để có bằng chứng nộp. Không tạo/đóng/mở lại issue, không sửa label/milestone/quan hệ cha-con, không gắn Project, không tự thực hiện .2–.4 hoặc gửi bình luận vào task.
+
+### Người kiểm tra
+
+AI đối chiếu bản script, hash, các chốt apply, đầu ra thật, số lượng mã, quyền truy cập và diff. Chờ reviewer kiểm biên bản; Liêm tự dán dòng tổng kết/link commit khi nộp.
+
+### Kiểm tra và minh chứng
+
+- node --check: PASS; node mirror-issues.mjs: exit 0, không --apply.
+- SHA-256 script: ae5490feddf1fb11167d36e4f4b026c3e814f09e82b3d195f6810a8fb41ec0cd.
+- JSON đếm khớp 169 lượt tạo, 427 đóng, một mở lại; 134 mã P6 là duy nhất và đều có trong Markdown.
+- Kế hoạch tạo có một mã trùng, đã ghi rõ; các nhóm close/reopen không có mã lặp trong đầu ra.
+- docs/sync/PRJ-P6-PM-1.1.md; docs/sync/PRJ-P6-PM-1.1.json.
+- Script và đầu ra thô ở ngoài repo; không đưa tên/đích bị loại vào file mới, commit hoặc PR.
+- Log chỉ nối thêm, bảo toàn byte trước. Không chạy test ứng dụng vì không sửa app; kiểm tra PR sau push sẽ ghi bổ sung.
+
+---
+
+## P6 - Hợp nhất nhật ký khi main cập nhật / LIEM-20261211-P6MIRROR-P2C-002
+
+* Thời gian ghi: 2026-12-11T03:19:24.965+07:00
+* Thời gian thực hiện: Sau push task .1 và khi PR808 báo conflict ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-P2C
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6MIRROR-P2C-001; PRJ-P6-PM-1.1; PR808
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Giữ PR bằng chứng có thể review khi main cập nhật trong lúc thực hiện.
+
+### Prompt
+
+Tiếp tục quyền đã có của Liêm để hoàn thiện nhánh/PR cho bước chạy thử; giữ thay đổi của mọi phía và không force push.
+
+### Kết quả đề xuất
+
+Commit task 5a705ccb09774d719a288c416eaab83dce0625d4 đã push và mở PR808 Draft. Main cập nhật tới efb0341, gồm PR805 đã merge và thay đổi thiết kế. Chỉ docs/ai-logs/liem.md conflict: cả hai phía là phần nối thêm từ cùng base. Giữ nguyên toàn bộ nội dung incoming trước, sau đó giữ nguyên phần nối thêm của task .1; mục 001 chỉ có một bản. Chuẩn bị commit merge main riêng để giải conflict, không tạo lại commit task hoặc viết lại lịch sử.
+
+### Phản biện
+
+Không chọn bỏ một phía ở file log; so sánh nội dung stage 1/2/3 để chứng minh cùng prefix và bảo toàn cả hai phần bổ sung. Tình trạng GitHub issue/Project vẫn chưa áp thay đổi; merge nhánh mã không phải đồng bộ issue.
+
+### Quyết định của nhóm
+
+Tiếp tục hoàn thiện PR trong phạm vi đã giao; commit task .1 giữ nguyên, commit merge chỉ cập nhật main và giải conflict. Không chạy --apply hay đóng task.
+
+### Người kiểm tra
+
+AI xác minh prefix chung, incoming nguyên nội dung, phần log .1 được giữ và mã mục không lặp; kiểm diff trước commit merge. Chưa có reviewer duyệt PR808.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/5a705ccb09774d719a288c416eaab83dce0625d4
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/808
+- git show các stage 1/2/3; không có mất mục khi hợp nhất.
+
+---
+
+## P6 - Xác minh PR chạy thử sau cập nhật main / LIEM-20261211-P6MIRROR-P2C-003
+
+* Thời gian ghi: 2026-12-11T03:21:41.496+07:00
+* Thời gian thực hiện: Sau commit task, merge main và kiểm tra PR808 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-P2C
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6MIRROR-P2C-001; LIEM-20261211-P6MIRROR-P2C-002; PRJ-P6-PM-1.1
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bằng chứng .1 đã lên nhánh và PR không còn xung đột.
+
+### Prompt
+
+Tiếp tục phạm vi chạy thử đã giao: bàn giao link commit và dòng tổng kết để Liêm tự nộp.
+
+### Kết quả đề xuất
+
+Commit task 5a705ccb09774d719a288c416eaab83dce0625d4 giữ nguyên. Commit merge 235a17ab8ba12a3383a61efdc458909a2b35eb86 cập nhật main và giữ cả hai phần nối log. PR808 hiện OPEN/Draft/MERGEABLE/REVIEW_REQUIRED; diff so main chỉ có ba file bằng chứng/log. Mục 001/002 đã nằm trên nhánh. Tổng kết chạy thử vẫn tạo 169, đóng 427, mở lại một; 134 mã P6 duy nhất; chưa chạy --apply.
+
+### Phản biện
+
+Mã PRJ-P3-PM-CONTRACT trùng trong kế hoạch phải đối chiếu trước .2. CI của PR không xác nhận độ đúng khi đồng bộ thật. Vercel của commit task trước merge đã Pass; tại head merge chỉ quan sát hai checks CI/contract, không ghi deploy của head mới đã được kiểm chứng.
+
+### Quyết định của nhóm
+
+Giữ PR chờ review và Liêm tự nộp/đóng task. Không tự thực hiện .2–.4, không thay đổi issue/Project. Mục 003 nối cục bộ sau push, không tạo thêm commit chỉ để ghi kết quả CI.
+
+### Người kiểm tra
+
+AI kiểm SHA, diff, bảo toàn log và trạng thái PR/checks; chưa có reviewer nghiệm thu biên bản.
+
+### Kiểm tra và minh chứng
+
+- CI check Pass 1m16s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48638598549
+- Contract check Pass 14s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48638598520
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/5a705ccb09774d719a288c416eaab83dce0625d4
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/808
+- Worktree sạch sau merge/push trước khi nối mục này; prefix log cũ được bảo toàn.
+
+---
+
+## P6 - Chuẩn bị đồng bộ và tạm dừng theo yêu cầu / LIEM-20261211-P6MIRROR-R6D-001
+
+* Thời gian ghi: 2026-12-11T03:37:26.067+07:00
+* Thời gian thực hiện: Chuẩn bị PRJ-P6-PM-1.2; tạm dừng trước apply để hỗ trợ QA.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-R6D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-1.2; LIEM-20261211-P6MIRROR-P2C-003
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI.
+
+### Mục đích
+
+Chuẩn bị ghép định danh cho mã trùng và gắn Project; tạm dừng khi Liêm yêu cầu chuyển sang QA.
+
+### Prompt
+
+Tóm lược: Liêm giao bước .2, yêu cầu xử lý mã trùng rồi đồng bộ thật. Sau khi chuẩn bị/chạy thử, Liêm yêu cầu dừng một lúc để hỗ trợ Ngọc chạy QA.
+
+### Kết quả đề xuất
+
+Đã đọc snapshot trước đồng bộ và Project DAYORA số 1; chuẩn bị script quản trị ngoài repo theo marker số issue, tách hai bản PRJ-P3-PM-CONTRACT với trạng thái khác nhau, giữ hai bản FIX-P0-DO. Bổ sung kiểm thử định danh, nhãn/milestone/quan hệ cha-con, gắn Project cho cả issue cũ/mới, giữ tiến độ của issue mở và kiểm payload không có thông tin đã loại. Script/config/snapshot ở thư mục công cụ riêng, chưa commit vào repo.
+
+Kiểm thử fixture cuối 13/13 PASS; ca khớp title đã phát hiện phụ thuộc thứ tự ở lần đầu, sửa ghép marker rồi title duy nhất trước fallback mã và chạy lại đạt. Chạy node mirror-issues.mjs --project 1 --owner liemnguyen-work không --apply, exit 0. Kế hoạch mới: tạo 169, đóng 498, mở lại 1; 155 cập nhật metadata, 170 mục Project thiếu, 601 trạng thái Project cần đối chiếu, 117 quan hệ cha-con, một nhãn thiếu, 739 issue hợp lệ. Số đóng gồm cả 71 issue mới sẽ cần đóng sau tạo.
+
+### Phản biện
+
+Kế hoạch chưa phải kết quả áp dụng. Dùng định danh để tránh gộp các task có cùng mã; dừng khi ghép không chắc chắn. Không viết báo cáo hoàn thành hoặc gắn Project đã xong khi chưa chạy apply.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu tạm dừng để chuyển sang QA. Tất cả tiến trình đọc đã kết thúc; chưa gọi --apply, chưa tạo/đóng/mở issue, sửa metadata/quan hệ hay gắn thẻ Project. Chưa commit/push bước .2. Chỉ tiếp tục đồng bộ khi người dùng quay lại yêu cầu.
+
+### Người kiểm tra
+
+AI kiểm cú pháp, fixture và đầu ra dry-run; chưa có reviewer xác nhận script/không có kết quả apply.
+
+### Kiểm tra và minh chứng
+
+- C:/Users/MYPC/.codex/dayora-pm-tools/mirror-core.test.mjs: 13/13 PASS.
+- C:/Users/MYPC/.codex/dayora-pm-tools/snapshots/p6-pm12-last-result.json: mode dry-run.
+- Project nhóm: https://github.com/users/liemnguyen-work/projects/1.
+- Log chỉ nối thêm, giữ nguyên phần cục bộ trước đó; ghi checkpoint khi dừng, không tiếp tục thao tác đồng bộ.
+
+---
+
+## P4 - Xác minh lỗi tạo Kit trên QA / LIEM-20261211-QAKIT-5JH-001
+
+* Thời gian ghi: 2026-12-11T03:39:42.092+07:00
+* Thời gian thực hiện: Đối chiếu code và thử API QA tại 2026-12-11T03:38:39.395+07:00.
+* Mã phiên nhật ký: LIEM-20261211-QAKIT-5JH
+* Người prompt: Liêm (PM), chuyển phản hồi của Ngọc
+* Loại mục: Kiểm tra
+* Liên quan: P4 Kit Builder QA; PRJ-P6-PM-1.2 đang tạm dừng
+
+### Công cụ
+
+Codex, Node.js fetch và đọc source trong worktree.
+
+### Mục đích
+
+Xác định đầu mối và kiểm chứng lỗi HTTP 500 khi QA tạo bộ hợp lệ.
+
+### Prompt
+
+Tóm lược: Ngọc báo POST /api/kits/build lỗi 500 lúc khoảng 03:24 ngày 11/12 với PICNIC, hai người, ngân sách 600000 và owned rỗng; nhờ PM chỉ đầu mối hoặc hỗ trợ xem log. Ảnh hiển thị gọi localhost:5173; các ca cần bộ gợi ý đang tạm dừng.
+
+### Kết quả đề xuất
+
+Đối chiếu BuildKitDto: payload được báo phù hợp các ràng buộc scenario/people/budget/owned. Theo phân công, Châu giữ KitService tích hợp/data, Hoàn giữ engine/DTO/controller, Kiệt giữ môi trường và log API QA. Cấu hình Vite trong source đọc không khai báo proxy; không suy máy Ngọc đang dùng cùng cấu hình hoặc request localhost chắc chắn tới Render.
+
+Đã gửi một POST trực tiếp tới https://dayora-api-qa.onrender.com/api/kits/build với chính payload trên, không gọi AI và không ghi database theo đường code đã đọc. Nhận HTTP 500, body {"statusCode":500,"message":"Lỗi máy chủ"}, rndr-id 29b0b943-c7c2-4545. Lỗi được tái hiện trên API QA công khai; chưa có stack trace hoặc SHA runtime để kết luận nguyên nhân.
+
+### Phản biện
+
+Ảnh localhost chưa đủ xác nhận đích QA, nhưng lần gọi trực tiếp đã xác nhận 500 ở API QA tại thời điểm kiểm. Không quy kết thiếu RuleSet từ thông báo chung; trong mã, thiếu RuleSet/ShippingRate có nhánh 503 riêng. Cần log runtime mới biết lỗi nằm ở data/DB/service/engine.
+
+### Quyết định của nhóm
+
+Giữ nguyên trạng thái tạm dừng đồng bộ, chưa --apply hoặc sửa issue/Project. Không tự sửa backend, thay dữ liệu hay deploy. Chuẩn bị nội dung để Liêm chuyển Châu làm đầu mối, Kiệt lấy log và Hoàn phối hợp khi trace tới engine; không tự gửi tin nhắn.
+
+### Người kiểm tra
+
+AI kiểm source và kết quả HTTP thực tế; chưa đọc dashboard/log Render và chưa có xác nhận fix từ thành viên.
+
+### Kiểm tra và minh chứng
+
+- C:/Users/MYPC/AppData/Local/Temp/dayora-p4-kit-qa-20261211.json.
+- apps/api/src/kit/kit.dto.ts; kit.controller.ts; kit.service.ts; phases/ROUTES-AND-OWNERSHIP.md.
+- Ghi log nối thêm cục bộ, bảo toàn byte trước; không commit/push riêng hoặc khẳng định QA đã retest đạt.
+
+---
+
+## P6 - Hoàn tất đồng bộ thật và Project / LIEM-20261211-P6MIRROR-R6D-002
+
+* Thời gian ghi: 2026-12-11T04:24:03.820+07:00
+* Thời gian thực hiện: Tiếp tục sau yêu cầu quay lại PRJ-P6-PM-1.2; hậu kiểm lúc 2026-12-11T04:17:56.676+07:00.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-R6D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-1.2; LIEM-20261211-P6MIRROR-R6D-001; LIEM-20261211-QAKIT-5JH-001; PR808
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI; script quản trị và kiểm thử định danh ở ngoài repo.
+
+### Mục đích
+
+Theo yêu cầu tiếp tục của Liêm, xử lý mã trùng, đồng bộ issue thật và gắn Project DAYORA số 1; kiểm tra lại tới khi không còn chênh lệch.
+
+### Prompt
+
+Tóm lược: Sau khi gửi thông tin lỗi QA cho nhóm, Liêm yêu cầu tiếp tục PRJ-P6-PM-1.2, đồng bộ issue và gắn Project từ điểm đã dừng. Phạm vi apply đã được xác nhận; không tự thực hiện .3 hoặc .4.
+
+### Kết quả đề xuất
+
+Đã chạy script --apply --project 1 --owner liemnguyen-work. Tạo 169 issue mới so với snapshot số issue trước, cập nhật 155 metadata, đóng 498, mở lại một, bổ sung 117 quan hệ cha–con và một nhãn thiếu. Thẻ Project được thêm lúc tạo, qua workflow có sẵn hoặc gắn bù; script ghi 28 lần gắn bù và 29 lần chỉnh Status. Đối chiếu cuối: 739 input ghép một-một tới 739 issue khác nhau, 737 mã task; 628 CLOSED/Done và 111 OPEN/Todo.
+
+Mã FIX-P0-DO giữ riêng #163/#166, đều CLOSED/Done. Mã PRJ-P3-PM-CONTRACT giữ riêng #977 CLOSED/Done và #978 OPEN/Todo. Định danh marker được ưu tiên, không gộp hai issue có cùng mã hoặc tự đổi mã task. Các trường hợp ghép mơ hồ bị từ chối trong fixture.
+
+Đã chạy lại node mirror-issues.mjs không --apply, exit 0: SẼ: tạo 0, đóng 0, mở lại 0. Metadata, Project thiếu/sai trạng thái, quan hệ cha–con, nhãn/milestone đều 0. Công cụ chỉ đọc riêng xác minh trực tiếp marker, trạng thái, thẻ Project; không có lỗi định danh/trạng thái/Project hoặc lệch lý do đóng.
+
+### Phản biện
+
+13/13 fixture test đã đạt trước apply, gồm ca title bị phụ thuộc thứ tự được sửa trước khi ghi dữ liệu. Hai lỗi HTTP 502 khi tạo được khôi phục bằng đọc lại marker; tám issue tạo xong nhưng ngắt phản hồi được xác minh theo số issue trước/sau, không tạo lại. Chuyển sang tạo từng issue REST, gắn Project riêng.
+
+Một trường stateReason không được UpdateIssueInput hỗ trợ khiến lượt đầu bị từ chối; truy vấn introspection ba kiểu cùng lúc cũng bị giới hạn. Đã đọc schema từng kiểu và dùng closeIssue/reopenIssue đúng API, rồi hoàn tất. Năm issue vốn đã đóng nhưng sai lý do được sửa riêng, không mở lại. Không che các lần bị ngắt hoặc suy kết quả từ việc có script.
+
+Số issue mới được xác minh theo số issue GitHub trước/sau, không suy chỉ từ mã vì tiêu đề/mã cũ có thể đã được chuẩn hóa theo định danh. Số đóng 498 có cả 71 issue mới cần đóng, khác số đóng dry-run gốc ở .1. Kết quả là snapshot tại thời điểm kiểm; không tự coi CLOSED là chức năng/QA đã đạt.
+
+### Quyết định của nhóm
+
+Liêm cho tiếp tục apply và xử lý mã trùng. Chỉ ghi issue/Project repo nhóm, giữ Project có sẵn và độ hiển thị/quyền hiện hành; không sao chép thông tin quản trị riêng vào đích. Không sửa app, database QA hoặc cấu hình deploy. Lưu biên bản để commit/push một commit task .2 trên nhánh prj/p6-pm-1; không tự gửi bình luận hay đóng task nộp.
+
+### Người kiểm tra
+
+AI kiểm fixture, schema, đầu ra apply/dry-run và hậu kiểm chỉ đọc độc lập. Chưa có reviewer nghiệm thu biên bản mới; các dữ liệu GitHub đã được đối chiếu sau apply.
+
+### Kiểm tra và minh chứng
+
+- Project: https://github.com/users/liemnguyen-work/projects/1.
+- docs/sync/PRJ-P6-PM-1.2.md và JSON cùng tên: manifest 739 issue, cặp trùng, số đếm, zero-diff và hash script.
+- node mirror-issues.mjs: không --apply, exit 0; tạo 0, đóng 0, mở lại 0 và mọi kiểm tra bổ sung 0.
+- Công cụ hậu kiểm riêng: 739/739 đúng định danh, trạng thái và Project; lý do đóng khớp; 13/13 fixture test.
+- Script/config/snapshot thô giữ ngoài repo; log chỉ nối thêm, bảo toàn mọi mục đang có (kể cả ghi nhận QA và checkpoint trước đó).
+
+---
+
+## P6 - Xác minh commit và PR đồng bộ thật / LIEM-20261211-P6MIRROR-R6D-003
+
+* Thời gian ghi: 2026-12-11T04:27:25.403+07:00
+* Thời gian thực hiện: Sau apply, hậu kiểm, commit/push và CI của PR808 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-R6D
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6MIRROR-R6D-002; PRJ-P6-PM-1.2; PR808
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bằng chứng .2 đã lên nhánh và PR kiểm tra đạt.
+
+### Prompt
+
+Tiếp tục yêu cầu đồng bộ thật của Liêm: hoàn thiện bằng chứng, commit/push riêng bước .2 và bàn giao link nộp.
+
+### Kết quả đề xuất
+
+Commit b967b607f82b223e345fd9e3bb40cd50c8ff6a7d, docs(sync): record applied issue and project mirror, body Task: PRJ-P6-PM-1.2. Ba file biên bản/manifest/log, 1111 dòng thêm; các ghi nhận cục bộ trước đó được giữ nguyên trong log. Remote prj/p6-pm-1 và PR808 head khớp SHA. PR đã cập nhật .1–.2, OPEN/Draft/MERGEABLE/REVIEW_REQUIRED.
+
+Đồng bộ đã hoàn tất và kiểm lại không --apply ra tạo 0, đóng 0, mở lại 0; các kiểm tra bổ sung cũng 0. Hậu kiểm độc lập ghi 739/739 issue đúng định danh, trạng thái, Project và lý do đóng, tại mốc ghi trong biên bản; 628 Done, 111 Todo.
+
+### Phản biện
+
+CI không thay thế review biên bản hoặc nghiệm thu code ứng dụng. Trạng thái GitHub có thể đổi sau snapshot khi thành viên cập nhật bảng việc; không khẳng định số liệu sẽ cố định. Không tự coi bước .3/.4 đã xong.
+
+### Quyết định của nhóm
+
+Bàn giao commit .2 cho Liêm tự nộp/đóng task. Chưa merge PR808 hoặc làm .3/.4. Mục kiểm tra sau push này nối cục bộ, không tạo thêm commit chỉ để ghi SHA/kết quả CI.
+
+### Người kiểm tra
+
+AI kiểm remote SHA, scope ba file, trạng thái không conflict và toàn bộ checks. Chưa có reviewer mới nghiệm thu PR.
+
+### Kiểm tra và minh chứng
+
+- CI check Pass 1m54s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48651023577
+- Contract check Pass 15s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48651024031
+- Vercel deployment và Preview Comments Pass.
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/b967b607f82b223e345fd9e3bb40cd50c8ff6a7d
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/808
+- https://github.com/users/liemnguyen-work/projects/1
+- Worktree sạch sau push trước khi nối mục này; các byte log trước giữ nguyên.
+
+---
+
+## P6 - Đối chiếu năm mã task / LIEM-20261211-P6FIVECODES-L8S-001
+
+* Thời gian ghi: 2026-12-11T04:41:34.277+07:00
+* Thời gian thực hiện: Lượt đối chiếu PRJ-P6-PM-1.3 ngày 11/12/2026; snapshot 2026-12-11T04:37:51.683+07:00.
+* Mã phiên nhật ký: LIEM-20261211-P6FIVECODES-L8S
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-PM-1.3; PR808; LIEM-20261211-P6MIRROR-R6D-003
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI; chỉ đọc dữ liệu issue.
+
+### Mục đích
+
+Lập bảng đúng năm mã yêu cầu, đối chiếu người làm/trạng thái và chuẩn bị minh chứng nộp; không suy người làm từ tác giả PR.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục bước .3 gồm PRJ-P6-FD1-6, PRJ-P6-FD2-4, PRJ-P6-BD1-5, PRJ-P6-BD2-2 và PRJ-P6-QA-2; mỗi bước một commit trên prj/p6-pm-1, rồi push để tự nộp.
+
+### Kết quả đề xuất
+
+Đọc trực tiếp năm cặp issue bằng định danh đã đồng bộ, kiểm mã và marker. Bảng gồm #828 Thành/FD1 OPEN, #830 Phúc/FD2 OPEN, #824 Hoàn/BD1 CLOSED, #826 Châu/BD2 OPEN, #816 Ngọc/QA OPEN. Năm trạng thái khớp; người phụ trách khớp dòng phân công trong task và ROLES.
+
+Bốn dòng có assignee đúng tài khoản và khớp ở hai bảng. Riêng Châu: dòng phân công ghi BD2 Châu, nhưng assignee API trống ở cả hai bảng. GET kiểm khả năng gán nbchau571 trong repo nhóm trả HTTP 404. Ghi rõ ngoại lệ trong bảng/JSON, không gọi là đã gán tài khoản và không suy nguyên nhân bị hạn chế.
+
+### Phản biện
+
+AI phân biệt người làm theo phân công với trường assignee. Không dùng việc hai mảng rỗng bằng nhau để tuyên bố Châu đã được gán trên GitHub; không tự thay bằng tài khoản PM hoặc người khác. OPEN/CLOSED là snapshot, không tự chứng minh mã hoặc QA hoàn thành. Chưa có reviewer góp ý mới.
+
+### Quyết định của nhóm
+
+Liêm giao đối chiếu và chuẩn bị bảng nộp. Chỉ thêm docs/sync/PRJ-P6-PM-1.3.md và JSON bằng chứng, nối log. Không sửa issue/Project, không thử gán assignee, không chạy apply lại hoặc đăng comment/đóng task. Tiếp tục một commit cho .3; .4 chưa làm.
+
+### Người kiểm tra
+
+AI đối chiếu 10 lượt đọc issue, bảng ROLES và endpoint khả năng gán tài khoản; kiểm JSON và link. Chờ thành viên review/nộp bảng, không có xác nhận assignee Châu đã gán.
+
+### Kiểm tra và minh chứng
+
+- docs/sync/PRJ-P6-PM-1.3.md: bảng 5 dòng và ghi chú assignee.
+- docs/sync/PRJ-P6-PM-1.3.json: trạng thái/assignee đã đọc và dòng phân công.
+- Năm marker/mã task/trạng thái đúng; bốn assignee có giá trị đúng, một ô Châu trống có chú thích.
+- Link nội bộ và git diff --check đạt; không chạy test ứng dụng cho thay đổi tài liệu chỉ đối chiếu.
+- Nhật ký nối thêm giữ nguyên byte trước; không đưa tên/đích ngoài phạm vi vào bằng chứng.
