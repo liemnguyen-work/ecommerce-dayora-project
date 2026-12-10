@@ -83,6 +83,186 @@ function cookie() {
   return `access_token=${auth.signToken('test-user')}`;
 }
 describe('admin catalog HTTP', () => {
+  it('updates SKU width with one decimal place', async () => {
+    prisma.sku.findUnique.mockResolvedValueOnce(sku);
+
+    prisma.sku.updateMany.mockResolvedValueOnce({
+      count: 1,
+    });
+
+    prisma.sku.findUniqueOrThrow.mockResolvedValueOnce({
+      ...sku,
+      widthCm: '2.5',
+    });
+
+    const response = await request(app.getHttpServer())
+      .patch('/api/admin/skus/s1')
+      .set('Cookie', cookie())
+      .send({ widthCm: 2.5 })
+      .expect(200);
+
+    expect(response.body.widthCm).toBe('2.5');
+
+    expect(prisma.sku.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: 's1',
+        price: 100,
+        salePrice: 80,
+        stock: 10,
+        reserved: 3,
+      },
+      data: expect.objectContaining({
+        widthCm: 2.5,
+      }),
+    });
+  });
+
+  it('accepts one decimal place for all SKU dimensions', async () => {
+    const dimensions = {
+      lengthCm: 140.5,
+      widthCm: 150.2,
+      heightCm: 2.5,
+    };
+
+    prisma.sku.findUnique.mockResolvedValueOnce(sku);
+    prisma.sku.updateMany.mockResolvedValueOnce({ count: 1 });
+
+    prisma.sku.findUniqueOrThrow.mockResolvedValueOnce({
+      ...sku,
+      lengthCm: '140.5',
+      widthCm: '150.2',
+      heightCm: '2.5',
+    });
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/skus/s1')
+      .set('Cookie', cookie())
+      .send(dimensions)
+      .expect(200);
+
+    expect(prisma.sku.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining(dimensions),
+      }),
+    );
+  });
+
+  it('rejects invalid decimal SKU dimensions', async () => {
+    const fields = ['lengthCm', 'widthCm', 'heightCm'];
+
+    for (const field of fields) {
+      for (const value of [-0.1, 2.55, 100000, '2.5']) {
+        await request(app.getHttpServer())
+          .patch('/api/admin/skus/s1')
+          .set('Cookie', cookie())
+          .send({ [field]: value })
+          .expect(400);
+      }
+    }
+
+    expect(prisma.sku.findUnique).not.toHaveBeenCalled();
+    expect(prisma.sku.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('rejects null for non-nullable SKU fields', async () => {
+    const fields = [
+      'price',
+      'stock',
+      'color',
+      'unit',
+      'useType',
+      'unitQty',
+      'status',
+    ];
+
+    for (const field of fields) {
+      await request(app.getHttpServer())
+        .patch('/api/admin/skus/s1')
+        .set('Cookie', cookie())
+        .send({ [field]: null })
+        .expect(400);
+    }
+
+    expect(prisma.sku.findUnique).not.toHaveBeenCalled();
+    expect(prisma.sku.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('allows null for nullable SKU fields', async () => {
+    const nullableFields = {
+      salePrice: null,
+      lengthCm: null,
+      widthCm: null,
+      heightCm: null,
+      volumeMl: null,
+      capacityPeople: null,
+      imageUrl: null,
+      imageSource: null,
+    };
+
+    prisma.sku.findUnique.mockResolvedValueOnce(sku);
+    prisma.sku.updateMany.mockResolvedValueOnce({ count: 1 });
+
+    prisma.sku.findUniqueOrThrow.mockResolvedValueOnce({
+      ...sku,
+      ...nullableFields,
+    });
+
+    const response = await request(app.getHttpServer())
+      .patch('/api/admin/skus/s1')
+      .set('Cookie', cookie())
+      .send(nullableFields)
+      .expect(200);
+
+    expect(response.body.widthCm).toBeNull();
+    expect(response.body.salePrice).toBeNull();
+
+    expect(prisma.sku.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining(nullableFields),
+      }),
+    );
+  });
+
+  it('preserves omitted SKU fields during partial update', async () => {
+    prisma.sku.findUnique.mockResolvedValueOnce(sku);
+    prisma.sku.updateMany.mockResolvedValueOnce({ count: 1 });
+
+    prisma.sku.findUniqueOrThrow.mockResolvedValueOnce({
+      ...sku,
+      stock: 8,
+    });
+
+    await request(app.getHttpServer())
+      .patch('/api/admin/skus/s1')
+      .set('Cookie', cookie())
+      .send({ stock: 8 })
+      .expect(200);
+
+    expect(prisma.sku.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: 's1',
+        price: 100,
+        salePrice: 80,
+        stock: 10,
+        reserved: 3,
+      },
+      data: {
+        stock: 8,
+      },
+    });
+  });
+
+  it('keeps price, stock and quantity fields as integers', async () => {
+    for (const field of ['price', 'stock', 'unitQty']) {
+      await request(app.getHttpServer())
+        .patch('/api/admin/skus/s1')
+        .set('Cookie', cookie())
+        .send({ [field]: 2.5 })
+        .expect(400);
+    }
+
+    expect(prisma.sku.updateMany).not.toHaveBeenCalled();
+  });
   it('lists SKUs with default pagination', async () => {
     prisma.sku.findMany.mockResolvedValueOnce([sku]);
     prisma.sku.count.mockResolvedValueOnce(1);
@@ -577,11 +757,17 @@ describe('admin catalog HTTP', () => {
     }));
   });
 
-  beforeEach(() => {
+    beforeEach(() => {
     vi.clearAllMocks();
+
+    for (const model of Object.values(prisma)) {
+      for (const mock of Object.values(model)) {
+        mock.mockReset();
+      }
+    }
+
     currentRole = 'ADMIN';
   });
-
   afterAll(async () => {
     if (app) {
       await app.close();

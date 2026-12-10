@@ -313,12 +313,8 @@ const result = await this.prisma.sku.updateMany({
     stock: current.stock,
     reserved: current.reserved,
   },
-  data: {
+    data: {
     ...dto,
-    color: dto.color ?? undefined,
-    unit: dto.unit ?? undefined,
-    useType: dto.useType ?? undefined,
-    unitQty: dto.unitQty ?? undefined,
   },
 });
 
