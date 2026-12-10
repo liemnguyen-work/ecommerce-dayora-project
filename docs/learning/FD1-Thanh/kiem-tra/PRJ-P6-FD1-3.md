@@ -1,0 +1,15 @@
+# PRJ-P6-FD1-3 — Kiểm tra kiến thức
+
+- [x] **Dải nhóm hàng chạy ngang:** Dải này giúp khách lướt nhanh toàn bộ các danh mục sản phẩm có sẵn và bấm vào để đi thẳng tới nhóm hàng mong muốn mà không cần mở menu phức tạp. Khi kiểm tra, cần chú ý bản sao dùng để lặp vô tận không bị trống, lệch nhịp hay chặn thao tác bấm, đồng thời dải phải dừng chạy và cho phép cuộn ngang bình thường khi bật chế độ giảm chuyển động (`prefers-reduced-motion`). Nếu bỏ đi, khách sẽ khó hình dung sự đa dạng của cửa hàng ngay từ trang chủ và tốn thêm bước tìm kiếm danh mục.
+
+- [x] **Khối 4 bước ghim khi cuộn:** Khối này giúp khách hình dung rõ quy trình 4 bước từ lúc chọn món, phối đồ đến khi hoàn tất một bộ sản phẩm hoàn chỉnh. Trên máy tính nội dung được ghim cố định để nội dung chuyển đổi theo nhịp cuộn, còn trên điện thoại các bước xếp dọc tuần tự để tránh bị kẹt màn hình. Nếu bỏ khối này, khách mới sẽ không hiểu cách thức hoạt động của tính năng tạo bộ và dễ thoát trang vì bối rối.
+
+- [x] **Khối “Thử ngay”:** Việc đặt phần xem trước trong một tấm nền riêng có tiêu đề rõ ràng giúp khách nhận ra đây là khu vực tương tác trực tiếp ngay tại chỗ chứ không chỉ là hình ảnh minh họa tĩnh. Nếu bỏ phần xem trước này, khách sẽ mất cơ hội trải nghiệm thử cảm giác phối đồ thực tế trên trang chủ trước khi quyết định bấm vào trang chi tiết hoặc tạo tài khoản.
+
+- [x] **Kệ “Tự chọn từng món”:** Các chip lọc giúp khách thu hẹp nhanh danh sách và tìm đúng món lẻ theo nhu cầu ngay trên trang chủ mà không phải tải lại toàn bộ trang. Nếu bỏ hoặc xử lý thiếu các trạng thái phụ, khách sẽ gặp trải nghiệm hụt hẫng: thiếu khung xương (skeleton) khi đang tải dễ gây cảm giác web bị đơ, không có thông báo khi trống sản phẩm khiến khách tưởng lỗi, và thiếu nút thử lại khi tải lỗi làm đứt gãy hành trình mua sắm.
+
+- [x] **Ba chuyến đi, ưu đãi và phí giao:** Ba thẻ này đóng vai trò điều hướng khách đến đúng các trang đích theo từng mục đích mua sắm hoặc gói dịch vụ cụ thể. Việc hiển thị rõ ưu đãi và phí giao ngay trên trang chủ giúp khách nắm trước chi phí thực tế để yên tâm ra quyết định, nếu bỏ đi khách sẽ dễ bỏ giỏ hàng ở bước thanh toán cuối vì bất ngờ với phí phát sinh.
+
+- [x] **CTA đỏ và footer:** Hai nút hành động nổi bật ở cuối trang giúp khách chốt lại hành trình xem thông tin bằng cách chuyển sang bước mua hàng hoặc tạo bộ ngay lập tức. Trong khi đó, footer đóng vai trò bản đồ điều hướng dự phòng giúp khách tìm lại mọi nhóm hàng, các chuyến đi và quản lý thông tin tài khoản bất cứ lúc nào. Nếu thiếu hai phần này, khách cuộn đến cuối trang sẽ rơi vào ngõ cụt và không có lối dẫn để tiếp tục tương tác.
+
+- [x] **Khó khăn thực tế:** Mình từng gặp lỗi hình ảnh minh họa trong khối 4 bước bị cắt mất phần đầu hoặc chi tiết sản phẩm khi đổi giữa các bước trên màn hình dọc. Mình đã góp ý để Codex chỉnh lại tỷ lệ khung chứa ảnh sang `object-fit: contain` và đặt chiều cao linh hoạt theo kích thước màn hình thay vì cố định cứng. Sau đó mình kiểm tra lại bằng cách kéo co giãn trình duyệt qua nhiều độ rộng từ điện thoại đến máy tính để chắc chắn ảnh luôn hiển thị trọn vẹn.
