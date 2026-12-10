@@ -75,12 +75,10 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
       }
     }
     await tx.voucherUsage.deleteMany({ where: { orderId: id } });
-    if (expired) {
-      await tx.payment.updateMany({
-        where: { orderId: id, status: 'UNPAID' },
-        data: { status: 'EXPIRED' },
-      });
-    }
+    await tx.payment.updateMany({
+      where: { orderId: id, status: 'UNPAID' },
+      data: { status: 'EXPIRED' },
+    });
     await tx.orderStatusLog.create({
       data: {
         orderId: id,

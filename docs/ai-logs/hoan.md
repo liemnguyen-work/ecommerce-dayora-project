@@ -7973,3 +7973,12 @@ The cart test uses Prisma mocks; it does not prove a real cart write. The full A
 Codex implemented checkout rule-version comparison, snapshot storage and the publication advisory lock. Migration `20261210224500_cart_kit_snapshot` was applied to shared Supabase DAYORA and the nullable column was verified. Missing snapshots block kit checkout; current frontend does not yet send them and needs coordination. Tests use mocks and do not establish real end-to-end checkout.
 
 API tests passed 381/381; API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-cancel-payment-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.4
+
+Codex added a failing cancellation test, then changed pending payment records to EXPIRED on customer cancellation in the existing transaction. Order paymentStatus remains UNPAID so late SePay transfers keep the manually cancelled order cancelled and require a manual refund. A mock webhook regression test checks that path and the full API suite passed 384/384. No schema migration was added; these tests do not exercise a real SePay transaction.

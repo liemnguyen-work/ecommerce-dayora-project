@@ -332,3 +332,23 @@ describe('PRJ-P6-BD1-5.3 - kit checkout', () => {
     expect(tx.order.create).not.toHaveBeenCalled();
   });
 });
+
+
+describe('PRJ-P6-BD1-5.4 - cancel pending payments', () => {
+  it('expires unpaid payment records when a customer cancels an unpaid order', async () => {
+    const { service, tx } = await makeService();
+    await service.cancel(userId, 'order-a');
+    expect(tx.payment.updateMany).toHaveBeenCalledWith({
+      where: { orderId: 'order-a', status: 'UNPAID' }, data: { status: 'EXPIRED' },
+    });
+    expect(tx.order.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      data: { status: 'CANCELLED' },
+    }));
+  });
+  it('does not update payments when the order cannot be cancelled', async () => {
+    const { service, tx } = await makeService();
+    tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
+    await expect(service.cancel(userId, 'order-a')).rejects.toMatchObject({ status: 409 });
+    expect(tx.payment.updateMany).not.toHaveBeenCalled();
+  });
+});
