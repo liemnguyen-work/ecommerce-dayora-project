@@ -69,12 +69,15 @@ export default function KitBuilderPage() {
     });
   }, [loading, user, navigate, pendingRetry]);
   const [actionError, setActionError] = useState('');
-  const [lineError, setLineError] = useState<{ ruleId: string; message: string } | null>(null);
-  function showAdjustmentError(error: unknown, fallback: string) {
+  const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
+  function clearLineError(ruleId: string) {
+    setLineErrors((previous) => { const next = { ...previous }; delete next[ruleId]; return next; });
+  }
+  function showAdjustmentError(error: unknown, fallback: string, targetRuleId: string) {
     const message = error instanceof Error ? error.message : fallback;
     const body = typeof error === 'object' && error !== null && 'body' in error ? error.body : null;
-    if (typeof body === 'object' && body !== null && 'ruleId' in body && typeof body.ruleId === 'string') setLineError({ ruleId: body.ruleId, message });
-    else setActionError(message);
+    const ruleId = typeof body === 'object' && body !== null && 'ruleId' in body && typeof body.ruleId === 'string' ? body.ruleId : targetRuleId;
+    setLineErrors((previous) => ({ ...previous, [ruleId]: message }));
   }
   function snapshotLines(lines: KitLine[]) {
     return lines.map((item) => ({ ruleId: item.ruleId, selected: Boolean(item.sku), ...(item.sku ? { skuId: item.sku.id, quantity: item.quantity } : {}) }));
@@ -96,12 +99,12 @@ export default function KitBuilderPage() {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
     setActionError('');
-    setLineError(null);
     try {
       const lines = snapshotLines(kit.lines);
       setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines, change: { ruleId: line.ruleId, skuId } }) }));
+      clearLineError(line.ruleId);
       setOptions((previous) => { const next = { ...previous }; delete next[line.ruleId]; return next; });
-    } catch (error) { showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 \u0111\u1ed5i m\u00f3n.'); }
+    } catch (error) { showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 \u0111\u1ed5i m\u00f3n.', line.ruleId); }
     finally { setAdjusting(false); }
   }
   const [kitInput, setKitInput] = useState<{ scenario: Scenario; people: number; budget?: number; owned: { useType: string; quantity: number; capacityPeople?: number }[] } | null>(null);
@@ -109,15 +112,15 @@ export default function KitBuilderPage() {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
     setActionError('');
-    setLineError(null);
     try {
       const lines = snapshotLines(kit.lines);
       const body = selected
         ? { ...kitInput, lines, change: { ruleId: target.ruleId, quantity } }
         : { ...kitInput, lines: lines.map((line) => line.ruleId === target.ruleId ? { ...line, selected: false } : line) };
       setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify(body) }));
+      clearLineError(target.ruleId);
     } catch (error) {
-      showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt b\u1ed9.');
+      showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt b\u1ed9.', target.ruleId);
     } finally {
       setAdjusting(false);
     }
@@ -145,6 +148,7 @@ export default function KitBuilderPage() {
     }
   }
   async function handleAiParsed(data: AiParse) {
+    setLineErrors({});
     const names: Record<string, string> = { seating: 'Thảm picnic', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly hoặc cốc', utensils: 'Dụng cụ ăn uống' };
     setScenario(data.scenario);
     setPeople(data.people);
@@ -177,6 +181,7 @@ export default function KitBuilderPage() {
   }
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setLineErrors({});
     setBuilding(true);
     setBuildError('');
     setKit(null);
@@ -228,7 +233,7 @@ export default function KitBuilderPage() {
             <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting || loadingOptions !== null} onClick={() => void loadOptions(line)}>{loadingOptions === line.ruleId ? 'Đang tải…' : 'Chọn món'}</button>
             {options[line.ruleId] && options[line.ruleId].length === 0 && <p role="status">Chưa có sản phẩm phù hợp cho mục này.</p>}
             {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}><strong>{option.name}</strong> · {money(option.price)}<small>Mã {option.code} · {option.capacityPeople ? `Đủ chỗ ${option.capacityPeople} người · ` : ''}Còn {option.availableStock} {option.unit}</small></button>)}
-            {lineError?.ruleId === line.ruleId && <p className="kit-item-warning" role="alert">{lineError.message}</p>}
+            {lineErrors[line.ruleId] && <p className="kit-item-warning" role="alert">{lineErrors[line.ruleId]}</p>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
           <strong>{money(line.lineTotal)}</strong>
@@ -237,7 +242,7 @@ export default function KitBuilderPage() {
           <p><span>Tạm tính đồ dùng</span><strong>{money(kit.subtotal)}</strong></p>
           <p><span>Phí giao ước tính</span><strong>{money(kit.shippingFee)}</strong></p>
           <p className="kit-summary-total"><span>Tổng chi phí</span><strong>{money(kit.total)}</strong></p>
-          {kit.overBudget && <p role="alert">Bộ đang vượt ngân sách {money(kit.overBy)}.</p>}
+          {kit.overBudget && <p className="kit-budget-warning" role="alert"><span aria-hidden="true">!</span><span>Bộ đang vượt ngân sách <strong>{money(kit.overBy)}</strong>.</span></p>}
           {actionError && <p role="alert">{actionError}</p>}
           <button className="kit-submit" type="button" disabled={adjusting || !kit.complete} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : "Đưa cả bộ vào giỏ hàng"}</button>
         </aside>

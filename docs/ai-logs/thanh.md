@@ -7212,3 +7212,89 @@ Codex kiểm tra API cục bộ và lint; Thành cung cấp ảnh giao diện.
 ### Kiểm tra và minh chứng
 
 Đổi thảm từ 229000 sang bốn thảm giá 89000: thành tiền 356000, tổng từ 1731000 sang 1858000; phép cộng kiểm tra đúng. Lint web pass.
+
+---
+
+## P6 / thanh-20261210-kit-inline-error-01
+
+* Thời gian ghi: 2026-12-10T09:35:34+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-inline-error
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.3.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hiện và giữ lỗi theo từng món khi chỉnh bộ.
+
+### Prompt
+
+Thành cung cấp subtask hiện lỗi tại món để tiếp tục.
+
+### Kết quả đề xuất
+
+Lưu lỗi theo ruleId, xóa lỗi của món khi chỉnh thành công, giữ lỗi món khác và dùng kiểu cảnh báo đã chỉnh.
+
+### Phản biện
+
+API danh sách lọc SKU hết tồn, vì vậy cần phối hợp dữ liệu kiểm thử để tái hiện trường hợp hết hàng thật.
+
+### Quyết định của nhóm
+
+Chưa xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm thử UI-K01 với SKU hết tồn và UI-K02 sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-kit-inline-error-02
+
+* Thời gian ghi: 2026-12-10T09:39:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-inline-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-kit-inline-error-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Kiểm tra lỗi được giữ riêng theo món và xóa khi thay đổi hợp lệ.
+
+### Prompt
+
+Thành thực hiện theo hướng dẫn và gửi ảnh kết quả.
+
+### Kết quả đề xuất
+
+Lỗi bình nước biến mất sau khi chọn lại; lỗi thảm vẫn hiển thị.
+
+### Phản biện
+
+Trường hợp thử dùng lỗi vượt ngân sách, chưa chứng minh ca SKU hết tồn UI-K01.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả trên trình duyệt; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành kiểm tra và gửi ảnh; Codex đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Ảnh hiển thị lỗi ở thảm và không còn lỗi ở bình nước. Chưa kiểm thử SKU hết tồn.
