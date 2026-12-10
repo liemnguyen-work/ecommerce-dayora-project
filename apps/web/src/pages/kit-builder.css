@@ -14,6 +14,7 @@
 .kit-line-remove { border-color: #c9776d; color: #a13b32; }
 .kit-line-remove:hover { background: #fcf0ee; }
 .kit-line-option { display: block; width: 100%; margin-top: 8px; border-radius: 12px; text-align: left; }
+.kit-line-option small { display: block; margin-top: 4px; color: #52685a; font-size: .82rem; font-weight: 600; line-height: 1.4; }
 .kit-line-choice:focus-visible, .kit-line-remove:focus-visible, .kit-line-option:focus-visible, .kit-demo-quantity button:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
 .kit-result-image[hidden] { display: none; }
 

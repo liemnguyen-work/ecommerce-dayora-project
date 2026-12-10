@@ -7126,3 +7126,89 @@ Thành kiểm tra trình duyệt; Codex đối chiếu ảnh và kiểm tra gi�
 ### Kiểm tra và minh chứng
 
 Ảnh response cho thấy overBy 960000; kiểm tra giả lập giữ body pass. Phần thay đổi màu cảnh báo vẫn chưa commit.
+
+---
+
+## P6 / thanh-20261210-kit-options-01
+
+* Thời gian ghi: 2026-12-10T09:28:05+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-options
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.2.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện danh sách SKU từ API cho từng món trong bộ.
+
+### Prompt
+
+Thành gửi yêu cầu subtask chọn SKU và tiếp tục kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Hiển thị trạng thái tải, trường hợp không có lựa chọn và thông tin SKU từ API; giữ luồng gửi thay đổi để server tính số lượng.
+
+### Phản biện
+
+API hiện tại không trả màu sắc; không tự tạo dữ liệu màu. Cần kiểm tra lựa chọn và số lượng thực tế trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu bước 2.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm tra luồng chọn SKU sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-kit-options-02
+
+* Thời gian ghi: 2026-12-10T09:31:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-options
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-kit-options-01.
+
+### Công cụ
+
+Codex, API cục bộ và ESLint.
+
+### Mục đích
+
+Kiểm tra phép tính khi đổi SKU khác giá và sửa bố cục thông tin lựa chọn.
+
+### Prompt
+
+Thành cung cấp ảnh hai SKU đồng giá và yêu cầu kiểm tra cách tính tiền.
+
+### Kết quả đề xuất
+
+Tách dòng mã SKU khỏi giá; API tính lại thành tiền và tổng bộ.
+
+### Phản biện
+
+Hai SKU trong ảnh có cùng đơn giá nên tổng giữ nguyên là hợp lý khi số lượng không đổi; kết quả thử chỉ xác minh một trường hợp khác giá.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu mới.
+
+### Người kiểm tra
+
+Codex kiểm tra API cục bộ và lint; Thành cung cấp ảnh giao diện.
+
+### Kiểm tra và minh chứng
+
+Đổi thảm từ 229000 sang bốn thảm giá 89000: thành tiền 356000, tổng từ 1731000 sang 1858000; phép cộng kiểm tra đúng. Lint web pass.

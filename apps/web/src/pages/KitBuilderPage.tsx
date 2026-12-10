@@ -7,6 +7,7 @@ import KitAiPrompt, { type AiParse } from '../components/KitAiPrompt';
 
 interface KitLine { essential: boolean; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
 interface Kit { complete: boolean; ruleSetVersion: number; lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
+interface KitOption { id: string; code: string; name: string; price: number; capacityPeople: number | null; unit: string; unitQty: number; availableStock: number }
 
 type Scenario = 'PICNIC' | 'DATE' | 'BEACH';
 const scenarios: [Scenario, string, string][] = [
@@ -78,15 +79,18 @@ export default function KitBuilderPage() {
   function snapshotLines(lines: KitLine[]) {
     return lines.map((item) => ({ ruleId: item.ruleId, selected: Boolean(item.sku), ...(item.sku ? { skuId: item.sku.id, quantity: item.quantity } : {}) }));
   }
-  const [options, setOptions] = useState<Record<string, { id: string; name: string; price: number }[]>>({});
+  const [options, setOptions] = useState<Record<string, KitOption[]>>({});
+  const [loadingOptions, setLoadingOptions] = useState<string | null>(null);
   async function loadOptions(line: KitLine) {
     if (!kitInput) return;
     setActionError('');
+    setLoadingOptions(line.ruleId);
     try {
       const query = new URLSearchParams({ scenario: kitInput.scenario, ruleId: line.ruleId });
-      const result = await api<{ id: string; name: string; price: number }[]>('/kits/options?' + query.toString());
-      setOptions((previous) => ({ ...previous, [line.ruleId]: result }));
+      const result = await api<KitOption[] | { items: KitOption[] }>('/kits/options?' + query.toString());
+      setOptions({ [line.ruleId]: Array.isArray(result) ? result : result.items });
     } catch (error) { setActionError(error instanceof Error ? error.message : 'Không thể tải lựa chọn.'); }
+    finally { setLoadingOptions(null); }
   }
   async function chooseSku(line: KitLine, skuId: string) {
     if (!kit || !kitInput || adjusting) return;
@@ -221,8 +225,9 @@ export default function KitBuilderPage() {
               <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } event.currentTarget.value = String(line.quantity); if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
               <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
             </div>}
-            <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting} onClick={() => void loadOptions(line)}>Chọn món</button>
-            {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}>{option.name} · {money(option.price)}</button>)}
+            <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting || loadingOptions !== null} onClick={() => void loadOptions(line)}>{loadingOptions === line.ruleId ? 'Đang tải…' : 'Chọn món'}</button>
+            {options[line.ruleId] && options[line.ruleId].length === 0 && <p role="status">Chưa có sản phẩm phù hợp cho mục này.</p>}
+            {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}><strong>{option.name}</strong> · {money(option.price)}<small>Mã {option.code} · {option.capacityPeople ? `Đủ chỗ ${option.capacityPeople} người · ` : ''}Còn {option.availableStock} {option.unit}</small></button>)}
             {lineError?.ruleId === line.ruleId && <p className="kit-item-warning" role="alert">{lineError.message}</p>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
