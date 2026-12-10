@@ -808,6 +808,26 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
   );
 }
 
+function SearchBox({ placeholder, onSearch }: { placeholder: string; onSearch: (value: string) => void }) {
+  const [value, setValue] = useState('');
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onSearch(value);
+  }
+
+  return (
+    <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
+      <label className="grid min-w-0 flex-1 gap-2">
+        <span className="font-semibold">Tìm theo mã đơn, tên người nhận hoặc email</span>
+        <input type="search" value={value} className="admin-input !w-full" maxLength={200}
+          placeholder={placeholder} onChange={event => setValue(event.target.value)} />
+      </label>
+      <button type="submit" className="admin-button">Tìm</button>
+    </form>
+  );
+}
+
 function Orders() {
   const [filter, setFilter] = useState('');
   const [q, setQ] = useState('');
@@ -833,18 +853,18 @@ function Orders() {
           </button>
         ))}
       </div>
-      <label className="block">
-        <span className="mb-2 block font-semibold">Tìm theo mã đơn, tên người nhận hoặc email</span>
-        <input type="search" value={q} className="admin-input" style={{ width: '100%' }} maxLength={200}
-          onChange={event => { setQ(event.target.value); setPage(1); setOpenedId(null); }} />
-      </label>
+      <SearchBox placeholder="Mã đơn, tên người nhận, email" onSearch={value => {
+        setQ(value.trim().replace(/^#/, ''));
+        setPage(1);
+        setOpenedId(null);
+      }} />
       {loading && <p role="status">Đang tải đơn hàng…</p>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {message && <p role="status">{message}</p>}
       {!loading && !error && data && (
         <>
           <p role="status">Tổng số: {data.total} đơn hàng. Trang {data.page}{data.totalPages > 0 ? ` / ${data.totalPages}` : ''}.</p>
-          {data.items.length === 0 ? <p>Không có đơn hàng phù hợp.</p> : (
+          {data.items.length === 0 ? <p className="shop-muted">Không có đơn phù hợp.</p> : (
             <div className="admin-table-wrap">
               <table className="admin-table admin-cards">
                 <caption className="sr-only">Danh sách đơn hàng</caption>
