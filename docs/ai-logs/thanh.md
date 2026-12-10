@@ -6954,3 +6954,175 @@ Thành cung cấp câu trả lời; Codex nhận xét.
 ### Kiểm tra và minh chứng
 
 Đã ghi lại câu trả lời và phần luyện tập; chưa xác minh phần trả lời ngẫu nhiên với reviewer.
+
+---
+
+## P6 / thanh-20261210-kit-adjust-prep-01
+
+* Thời gian ghi: 2026-12-10T09:10:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-adjust-prep
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.
+
+### Công cụ
+
+Codex, Git và Prisma.
+
+### Mục đích
+
+Chuẩn bị nhánh cho task chỉnh bộ và xử lý lỗi.
+
+### Prompt
+
+Thành yêu cầu cập nhật main và chuẩn bị trước khi gửi subtask đầu tiên.
+
+### Kết quả đề xuất
+
+Lưu bản nháp cũ vào Git stash, cập nhật nhánh từ main và kiểm tra các commit phụ thuộc.
+
+### Phản biện
+
+Seed đã thay đổi và có thể cập nhật giá cùng công dụng SKU trên cơ sở dữ liệu chung; chưa chạy seed để tránh ghi đè dữ liệu nhóm.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ nội dung subtask 1.
+
+### Người kiểm tra
+
+Codex kiểm tra Git và migration.
+
+### Kiểm tra và minh chứng
+
+Migration báo cơ sở dữ liệu đồng bộ; các commit hỗ trợ số lượng SKU và overBy có trong main. Chưa chạy seed và chưa kiểm thử chức năng.
+
+---
+
+## P6 / thanh-20261210-api-error-01
+
+* Thời gian ghi: 2026-12-10T09:13:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-api-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-FD1-2.1.
+
+### Công cụ
+
+Codex, Node.js và Vite.
+
+### Mục đích
+
+Kiểm tra hàm API giữ dữ liệu lỗi 422.
+
+### Prompt
+
+Thành gửi yêu cầu bước 1 về giữ body lỗi và trường overBy.
+
+### Kết quả đề xuất
+
+Hàm API hiện có gắn toàn bộ body vào Error; backend có trường overBy trong lỗi nghiệp vụ.
+
+### Phản biện
+
+Phản hồi giả không chứng minh luồng giao diện và API thực tế đã hoạt động đầy đủ.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu mới.
+
+### Người kiểm tra
+
+Codex kiểm tra mã và chạy thử phản hồi giả.
+
+### Kiểm tra và minh chứng
+
+Giả lập HTTP 422 giữ message, ruleId, overBy 45000; JSON không hợp lệ trả lỗi dự phòng. Chưa thử luồng 422 thật trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-kit-warning-01
+
+* Thời gian ghi: 2026-12-10T09:18:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-warning
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-FD1-2.1, thanh-20261210-api-error-01.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Làm nổi bật thông báo vượt ngân sách và lỗi tại món.
+
+### Prompt
+
+Thành gửi ảnh cảnh báo sau khi tăng số lượng và đề nghị màu nổi bật hơn.
+
+### Kết quả đề xuất
+
+Thêm kiểu cảnh báo tương phản tại món và tại bảng tổng chi phí.
+
+### Phản biện
+
+Ảnh cho thấy cảnh báo từ chối tăng giá; chưa có ảnh response 422 để xác nhận overBy thực tế.
+
+### Quyết định của nhóm
+
+Thành yêu cầu chỉnh giao diện; chờ xác nhận sau khi kiểm tra lại.
+
+### Người kiểm tra
+
+Codex chạy lint và build; Thành kiểm tra trước khi chỉnh màu.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass, build có cảnh báo bundle; chưa kiểm tra lại màu mới trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-api-error-02
+
+* Thời gian ghi: 2026-12-10T09:24:45+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-api-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-FD1-2.1, thanh-20261210-api-error-01.
+
+### Công cụ
+
+Codex, trình duyệt và API cục bộ.
+
+### Mục đích
+
+Kiểm tra phản hồi lỗi vượt ngân sách thật.
+
+### Prompt
+
+Thành kiểm tra request adjust trong Network và cung cấp ảnh response.
+
+### Kết quả đề xuất
+
+Response hiển thị HTTP 422, ruleId và overBy; hàm API đã giữ body khi kiểm tra giả lập.
+
+### Phản biện
+
+Ảnh response là của mục seating; cảnh báo nhìn thấy ở món khác có thể thuộc lần thao tác khác.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit kết quả kiểm tra bước 1.
+
+### Người kiểm tra
+
+Thành kiểm tra trình duyệt; Codex đối chiếu ảnh và kiểm tra giả lập.
+
+### Kiểm tra và minh chứng
+
+Ảnh response cho thấy overBy 960000; kiểm tra giả lập giữ body pass. Phần thay đổi màu cảnh báo vẫn chưa commit.
