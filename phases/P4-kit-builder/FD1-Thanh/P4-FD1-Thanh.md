@@ -14,7 +14,7 @@ dates: "25/11 – 01/12/2026"
 ## 1. Việc của bạn trong phase này
 - [ ] Tự làm + commit: form Kit Builder (tình huống, số người 1–8, ngân sách, đồ đã có theo số lượng/sức chứa) báo lỗi tại ô
 - [ ] Tự làm + commit: hiển thị bộ gợi ý + giải thích + nhãn thiết yếu/tùy chọn + ruleSetVersion
-- [ ] Tự làm + commit: thay món/đổi số lượng gọi `/kit/adjust`, tổng chạy + cảnh báo
+- [ ] Tự làm + commit: thay món/đổi số lượng gọi `/kits/adjust`, tổng chạy + cảnh báo
 - [ ] Tự làm + commit: đưa bộ vào giỏ (đăng nhập theo D04), gỡ nhãn "đầy đủ" khi bỏ món thiết yếu
 
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).

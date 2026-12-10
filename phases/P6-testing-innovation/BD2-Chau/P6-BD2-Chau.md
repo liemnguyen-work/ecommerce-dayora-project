@@ -20,8 +20,12 @@ dates: "09/12 – 15/12/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/src/`
-- `apps/api/prisma/`
+- `apps/api/src/admin-catalog/`, `apps/api/src/admin-users/`, `apps/api/src/admin-orders/`, `apps/api/src/admin-rulesets/`, `apps/api/src/admin-vouchers/`, `apps/api/src/admin-dashboard/` — quản trị.
+- `apps/api/src/catalog/` và `apps/api/src/promotions/admin-promotions.*.ts` — task dữ liệu/catalog và admin promotions được giao.
+- `apps/api/src/kit/kit.service.ts` — tích hợp build/adjust/options; test tích hợp KitService tương ứng, không sửa engine/AI của BD1.
+- `apps/api/prisma/` — schema/migration/seed; áp dữ liệu dùng chung phải theo phương án đã được duyệt.
+
+Không sở hữu cả src. Auth, thanh toán, DTO/controller Kit và engine do BD1; đọc để tích hợp và đề nghị người sở hữu sửa khi cần. Xem [phân công P6](../../ROUTES-AND-OWNERSHIP.md#phân-công-p6).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
