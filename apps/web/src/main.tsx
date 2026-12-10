@@ -7,6 +7,8 @@ import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/800.css';
 import './index.css';
+import './admin.css';
+import './cart.css';
 
 const root = document.getElementById('root');
 
