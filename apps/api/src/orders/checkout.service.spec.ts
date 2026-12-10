@@ -299,3 +299,36 @@ describe('PRJ-P6-BD1-5.1 — địa chỉ đơn hàng', () => {
     expect(detail).toMatchObject({ province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' });
   });
 });
+
+
+describe('PRJ-P6-BD1-5.3 - kit checkout', () => {
+  const snapshot = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 1 }] };
+  async function setupKit(version: number, currentVersion: number, input: unknown = snapshot) {
+    const data = await makeService();
+    const kitItem = { ...structuredClone(item), kitGroupId: 'kit-a', ruleSetVersion: version, kitSnapshot: input };
+    data.tx.cartItem.findMany.mockResolvedValue([kitItem]);
+    data.orders.preview.mockResolvedValue({ ...preview(), lines: [kitItem] });
+    Object.assign(data.tx, { ruleSet: { findFirst: vi.fn().mockResolvedValue({ version: currentVersion }) } });
+    return data;
+  }
+  it('rejects changed rules before creating an order', async () => {
+    const { service, tx } = await setupKit(3, 4);
+    await expect(service.create(userId, request())).rejects.toMatchObject({
+      status: 409, response: { code: 'RULESET_CHANGED', oldVersion: 3, newVersion: 4 },
+    });
+    expect(tx.order.create).not.toHaveBeenCalled();
+    expect(tx.cartItem.deleteMany).not.toHaveBeenCalled();
+  });
+  it('writes version and kit input snapshot to order items', async () => {
+    const { service, tx } = await setupKit(3, 3);
+    await service.create(userId, request());
+    expect(tx.order.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({
+      items: { create: [expect.objectContaining({ ruleSetVersion: 3, kitSnapshot: snapshot })] },
+    }) }));
+  });
+  it('rejects a kit without the input snapshot', async () => {
+    const { service, tx } = await setupKit(3, 3, null);
+    await expect(service.create(userId, request())).rejects.toMatchObject({ status: 409, response: { code: 'KIT_SNAPSHOT_REQUIRED' } });
+    expect(tx.order.create).not.toHaveBeenCalled();
+  });
+});

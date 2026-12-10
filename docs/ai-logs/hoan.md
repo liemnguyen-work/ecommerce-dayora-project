@@ -7962,3 +7962,14 @@ Test checkout 12/12 pass; lint và build API pass. SQL migration đã thử vớ
 Codex added a cart test before implementation, stored the supplied rule version and separated versioned kit groups from single items. Existing kit groups reject a different rule version. The nullable migration `20261210223000_cart_rule_version` was applied to shared Supabase DAYORA; information_schema confirmed the column is nullable.
 
 The cart test uses Prisma mocks; it does not prove a real cart write. The full API suite initially had an unrelated admin test timeout under load, then passed 377/377 when rerun. Step 5.3 still needs checkout version validation and kit input snapshot handling.
+
+---
+
+## Phase 6 / hoan-20261210-kit-checkout-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.3
+
+Codex implemented checkout rule-version comparison, snapshot storage and the publication advisory lock. Migration `20261210224500_cart_kit_snapshot` was applied to shared Supabase DAYORA and the nullable column was verified. Missing snapshots block kit checkout; current frontend does not yet send them and needs coordination. Tests use mocks and do not establish real end-to-end checkout.
+
+API tests passed 381/381; API lint and build passed.

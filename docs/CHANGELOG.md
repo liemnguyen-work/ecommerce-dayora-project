@@ -23,3 +23,5 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 | 10/12/2026 | Thêm migration `20261210222000_order_location` cho `Order.province` và `Order.district` nullable | Lưu đầy đủ tỉnh/thành và xã/phường khi checkout | Đã áp dụng trên Supabase DAYORA; đơn cũ giữ null; cần đồng bộ migration khi triển khai | Chờ Châu review |
 
 | 10/12/2026 | Add nullable `CartItem.ruleSetVersion` (migration `20261210223000_cart_rule_version`) | Preserve kit rule version in cart | Applied to shared Supabase DAYORA; old cart items remain nullable; frontend must run `npm run db:migrate -w api` after merge | Pending review |
+
+| 10/12/2026 | Add nullable `CartItem.kitSnapshot` (migration `20261210224500_cart_kit_snapshot`) | Preserve kit inputs for checkout | Applied to Supabase DAYORA; frontend must send snapshot and run `npm run db:migrate -w api` after merge | Pending review |

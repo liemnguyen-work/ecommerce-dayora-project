@@ -182,6 +182,22 @@ if (shippingZone === null) {
         throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
       }
 
+      const kitItems = cartItems.filter((item) => item.kitGroupId !== 'SINGLE');
+      if (kitItems.length) {
+        // Use the same advisory lock as RuleSet publication during checkout.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(704002)`;
+        const current = await tx.ruleSet.findFirst({
+          where: { status: 'PUBLISHED' }, orderBy: { version: 'desc' }, select: { version: true },
+        });
+        if (!current) throw new ConflictException({ code: 'RULESET_UNAVAILABLE' });
+        for (const item of kitItems) {
+          if (item.ruleSetVersion !== current.version) {
+            throw new ConflictException({ code: 'RULESET_CHANGED', oldVersion: item.ruleSetVersion, newVersion: current.version });
+          }
+          if (!item.kitSnapshot) throw new ConflictException({ code: 'KIT_SNAPSHOT_REQUIRED' });
+        }
+      }
+
       let voucherId: string | undefined;
       let discount = 0;
       if (voucherCode) {
@@ -266,6 +282,9 @@ if (shippingZone === null) {
               quantity: line.quantity,
               lineTotal: line.lineTotal,
               kitGroupId: line.kitGroupId,
+              ruleSetVersion: cartItems.find((item) => item.id === line.id)?.ruleSetVersion ?? null,
+              ...(cartItems.find((item) => item.id === line.id)?.kitSnapshot != null
+                ? { kitSnapshot: cartItems.find((item) => item.id === line.id)!.kitSnapshot as Prisma.InputJsonValue } : {}),
             })),
           },
         },

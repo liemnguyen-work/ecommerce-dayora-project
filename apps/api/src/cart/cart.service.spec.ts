@@ -216,4 +216,14 @@ describe('CartService - PRJ-P2-BD2-1', () => {
     expect(prisma.cartItem.update).not.toHaveBeenCalled();
   });
 
+  it('persists the kit input snapshot when adding a kit', async () => {
+    const snapshot = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 1 }] };
+    prisma.cart.upsert.mockResolvedValue({ id: 'cart-a', userId: 'user-a', items: [] });
+    prisma.ruleSet.findFirst.mockResolvedValue({ version: 3 });
+    prisma.sku.findUnique.mockResolvedValue(skuA);
+    prisma.cartItem.findMany.mockResolvedValue([]);
+    await service.add('user-a', { items: [{ skuId: 'sku-a', quantity: 1 }], ruleSetVersion: 3, kitSnapshot: snapshot });
+    expect(prisma.cartItem.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ ruleSetVersion: 3, kitSnapshot: snapshot }) }));
+  });
+
 });
