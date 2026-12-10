@@ -1,0 +1,14 @@
+{
+  "sourceSha": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+  "legacyFile": "docs/report/evidence/PRJ-P4-PM-1.2/r05-http-review.spec.ts",
+  "legacySha256": "b7268bfc3440d95556def464409a437c32e99aa9a1f95ed5f76029a7d071f93d",
+  "legacyAssertionCount": 12,
+  "legacyAssertionsUnchanged": true,
+  "adapterChanges": [
+    "Mock Prisma class before importing to avoid DB client",
+    "Provide ShippingRate fixture to current service",
+    "Provide unused AI provider required by current controller",
+    "Append two current-frontend-payload tests and one RuleSet validation test"
+  ],
+  "harnessSha256": "f664479c324ba090766215285e6b33563844db9c7daf5f41e5c045a023f859a8"
+}
