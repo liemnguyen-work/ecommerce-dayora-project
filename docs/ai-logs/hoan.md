@@ -7881,3 +7881,19 @@ Sau khi xác nhận PR #790 đã merge, Codex thêm test trước cho BEACH 5 ng
 ### Kiểm tra và phản biện
 
 Ca test đầu đỏ vì output chưa có selected; các assertion phía sau chưa chạy ở lần đỏ. Sau sửa, `npm test -w api` 369/369 pass, lint API và build API pass. Kịch bản HTTP dùng Prisma giả lập, chưa kiểm tra database thật hoặc giao diện. Không sửa expected test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-labels-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.2
+
+### Mục đích và kết quả
+
+Codex viết test trước, sau đó thêm nhãn tiếng Việt cho bảy công dụng, thay mã nội bộ trong reason và cảnh báo bằng nội dung dễ đọc; service truyền đơn vị quy tắc để engine kết hợp với đơn vị SKU. Công dụng chưa có nhãn dùng 'Hạng mục'.
+
+### Kiểm tra
+
+Test mới ban đầu fail do thiếu label. Sau sửa, `npm test -w api`: 370/370 pass; test HTTP nhãn và đơn vị: 19/19 pass sau khi bổ sung; lint và build API pass trước test HTTP cuối. Dữ liệu HTTP được giả lập.

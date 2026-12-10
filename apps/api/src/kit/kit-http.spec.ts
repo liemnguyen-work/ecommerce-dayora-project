@@ -564,4 +564,11 @@ describe('Kit HTTP routes', () => {
       ]),
     });
   });
+  it('returns Vietnamese labels and rule and SKU units through the build API', async () => {
+    const response = await post('build', { scenario: 'PICNIC', people: 4 });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ lines: expect.arrayContaining([
+      expect.objectContaining({ ruleId: 'PICNIC:seating', label: 'Thảm / chỗ ngồi', reason: 'Cần 4 người, đã có 0; mua 1 Tấm.' }),
+    ]) });
+  });
 });

@@ -121,6 +121,7 @@ export class KitService {
         kind: essential ? 'ESSENTIAL' : 'OPTIONAL',
         mode: mode === 'shared' ? 'shared' : 'personal',
         perPerson,
+        unit: typeof rule.unit === 'string' ? rule.unit : undefined,
       };
     });
   }

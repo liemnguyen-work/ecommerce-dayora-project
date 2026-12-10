@@ -319,3 +319,25 @@ describe('PRJ-P6-BD1-4.1 — mặc định món tùy chọn', () => {
     expect(adjusted.lines[1]).toMatchObject({ selected: true, sku: { id: 'cup' }, quantity: 5, lineTotal: 25000 });
   });
 });
+
+describe('PRJ-P6-BD1-4.2 — nhãn công dụng', () => {
+  it('trả nhãn tiếng Việt cho 7 công dụng và reason không lộ mã nội bộ', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const labels: Record<string, string> = {
+      seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình mang nước', food_container: 'Hộp đựng đồ ăn',
+      drink_cup: 'Ly uống tại chỗ', utensils: 'Dụng cụ ăn cá nhân', tissue: 'Khăn giấy', trash_bag: 'Túi thu gom rác',
+    };
+    const vietnameseRules = Object.keys(labels).map((useType) => ({ id: `PICNIC:${useType}`, scenario: 'PICNIC', useType, mode: useType === 'seating' ? 'shared' : 'personal', kind: 'ESSENTIAL', perPerson: 1, unit: 'người' }));
+    const items = Object.keys(labels).map((useType) => sku(useType, useType, 1000, { capacityPeople: useType === 'seating' ? 4 : null, unit: 'cái' }));
+    const result = buildKitSnapshot(input(4), vietnameseRules, items);
+    for (const item of result.lines) {
+      expect(item).toMatchObject({ label: labels[item.useType] });
+      expect(item.reason).not.toMatch(/[a-z]+_[a-z]+|seating|utensils|tissue/);
+    }
+    expect(result.lines[0].reason).toContain('người');
+    expect(result.lines[0].reason).toContain('cái');
+    const missing = buildKitSnapshot(input(4), vietnameseRules, []);
+    expect(missing.warnings.join(' ')).not.toMatch(/[a-z]+_[a-z]+|seating|utensils|tissue/);
+    expect(missing.warnings.join(' ')).toContain('Thảm / chỗ ngồi');
+  });
+});
