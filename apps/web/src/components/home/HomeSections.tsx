@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../catalog/ProductCard';
 import { api } from '../../lib/api';
@@ -26,12 +27,30 @@ function useHomeData<T>(path: string) {
   return { ...result, retry: () => { setResult({ data: null, loading: true, error: false }); setRetry((value) => value + 1); } };
 }
 
-const steps = [
-  ['01', 'Chọn ngày', 'Chọn một ngày để cùng nhau ra ngoài.'],
-  ['02', 'Chọn món đồ', 'Chuẩn bị những món phù hợp với chuyến đi.'],
-  ['03', 'Nhận hàng gọn gàng', 'Sắp xếp đồ dùng trước khi khởi hành.'],
-  ['04', 'Tận hưởng', 'Dành thời gian cho những khoảnh khắc bên nhau.'],
+const chapters = [
+  { tab: 'Chọn chuyến đi', title: 'Hôm nay mình đi đâu?', text: 'Một buổi picnic, một cuộc hẹn hay một ngày bên biển? Hãy bắt đầu bằng chuyến đi bạn mong đợi.', image: '/home/story-1.jpg' },
+  { tab: 'Cho biết số người', title: 'Đi cùng những ai?', text: 'Chia sẻ số người và ngân sách dự kiến để DAYORA cùng bạn chuẩn bị vừa đủ cho cả nhóm.', image: '/home/story-2.jpg' },
+  { tab: 'Nhận bộ gợi ý', title: 'Để DAYORA gợi ý', text: 'Một bộ đồ được gợi ý theo chuyến đi và những món bạn đã có sẵn, kèm lý do cho từng lựa chọn.', image: '/home/story-3.jpg' },
+  { tab: 'Đổi món, đặt hàng', title: 'Chỉnh theo ý bạn', text: 'Chọn lại món phù hợp, hoàn tất đơn hàng và dành thời gian cho những khoảnh khắc bên nhau.', image: '/home/story-4.jpg' },
 ];
+function ChapterProgress({ progress, index }: { progress: MotionValue<number>; index: number }) {
+  const scaleX = useTransform(progress, [index / 4, (index + 1) / 4], [0, 1], { clamp: true });
+  return <span className="story-progress"><motion.span style={{ scaleX }} /></span>;
+}
+function HomeStory() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const [active, setActive] = useState(0);
+  useMotionValueEvent(scrollYProgress, 'change', (value) => setActive(Math.min(3, Math.floor(value * 4))));
+  const chapter = chapters[active];
+  return <section ref={ref} className="home-story-section" id="story" aria-label="Hành trình cùng DAYORA">
+    <div className="story-sticky"><div className="story-content">
+      <div className="story-copy"><p className="home-kicker">MỘT NGÀY CÙNG DAYORA</p><p className="story-count"><span>0{active + 1}</span> <span>HÀNH TRÌNH<br />CỦA BẠN / 04</span></p><AnimatePresence mode="wait" initial={false}><motion.div key={active} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .3 }}><h2>{chapter.title}</h2><p>{chapter.text}</p><div className="story-caption"><span aria-hidden="true">✳</span> MỖI CHUYẾN ĐI ĐỀU CÓ MỘT CÂU CHUYỆN</div></motion.div></AnimatePresence></div>
+      <div className="story-image"><AnimatePresence mode="wait" initial={false}><motion.img key={chapter.image} src={chapter.image} alt="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .3 }} /></AnimatePresence><div className="story-image-label"><span>DAYORA · ĐI MỘT NGÀY</span><strong>{chapter.tab}</strong></div><span className="story-image-spark" aria-hidden="true">✳</span></div>
+    </div><ol className="story-tabs">{chapters.map((item, index) => <li key={item.tab} className={active === index ? 'is-active' : ''}><span>0{index + 1}</span><strong>{item.tab}</strong><ChapterProgress progress={scrollYProgress} index={index} /></li>)}</ol></div>
+    <div className="story-mobile"><p className="home-kicker">MỘT NGÀY CÙNG DAYORA</p><h2>Hành trình của bạn, thật nhẹ nhàng.</h2><ol aria-label="Bốn bước chuẩn bị chuyến đi" tabIndex={0}>{chapters.map((item, index) => <li key={item.tab}><img src={item.image} alt="" loading="lazy" /><div><span>BƯỚC 0{index + 1} · {item.tab}</span><h3>{item.title}</h3><p>{item.text}</p></div></li>)}</ol><p className="story-swipe-hint">Vuốt ngang để xem các bước →</p></div>
+  </section>;
+}
 const trips = [
   { title: 'Picnic ăn nhẹ', image: '/home/trip-picnic.jpg' },
   { title: 'Hẹn hò buổi chiều', image: '/home/trip-date.jpg' },
@@ -52,10 +71,7 @@ export default function HomeSections() {
         <div className="strip-heading"><div><p className="home-kicker">KHÁM PHÁ DAYORA</p><h2>Chọn món cho cuộc vui</h2></div><span>Những điều nhỏ, cho một ngày thật trọn vẹn ✦</span></div>
         {categories.loading ? <p role="status">Đang tải nhóm hàng...</p> : categories.error ? <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p> : !categories.data?.some((category) => categoryCodes.includes(category.code)) ? <p>Hiện chưa có nhóm hàng.</p> : <div className="strip-viewport"><div className="strip-track">{[false, true].map((duplicate) => <ul className="strip-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>{categoryCodes.flatMap((code) => { const category = categories.data?.find((item) => item.code === code); return category ? [<li key={category.id}><Link className="strip-card" tabIndex={duplicate ? -1 : undefined} to={`/san-pham?category=${encodeURIComponent(category.code)}`}><span className="strip-icon" aria-hidden="true">{categoryIcons[category.code]}</span><span className="strip-copy"><strong>{category.name}</strong><small>Xem nhóm này <span aria-hidden="true">→</span></small></span></Link></li>] : []; })}</ul>)}</div></div>}
       </nav>
-      <section className="home-section home-story" id="story">
-        <p className="home-kicker">CHUẨN BỊ THẬT NHẸ NHÀNG</p><h2>Một chuyến đi, bốn bước đơn giản.</h2>
-        <div className="home-story-grid">{steps.map(([number, title, text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
+      <HomeStory />
       <section className="home-section" id="products">
         <div className="home-section-head"><div><p className="home-kicker">CỬA HÀNG</p><h2>Chọn món cho chuyến đi</h2></div><Link to="/san-pham">Xem tất cả →</Link></div>
         {products.loading ? <p role="status">Đang tải sản phẩm...</p> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !featured.length ? <p>Hiện chưa có sản phẩm nổi bật.</p> : <div className="catalog-grid" role="region" aria-label="Danh sách sản phẩm" tabIndex={0}>{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div>}

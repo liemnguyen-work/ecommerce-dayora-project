@@ -7556,3 +7556,218 @@ Thành xác nhận đã kiểm tra; Codex đã chạy lint và build ở mục t
 ### Kiểm tra và minh chứng
 
 Thành báo kết quả ổn; chưa có ảnh đính kèm PR.
+
+---
+
+## P6 / thanh-20261210-home-story-01
+
+* Thời gian ghi: 2026-12-10T20:27:55+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.2.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Tạo khối kể chuyện bốn bước theo cuộn và phiên bản thẻ ngang.
+
+### Prompt
+
+Thành cung cấp yêu cầu subtask 2 và đề nghị làm tiếp.
+
+### Kết quả đề xuất
+
+Thêm khối sticky bốn bước, ảnh và thanh tiến trình; màn hình nhỏ hoặc giảm chuyển động dùng danh sách thẻ cuộn ngang.
+
+### Phản biện
+
+Cần kiểm tra thực tế hiệu ứng ghim, thứ tự bước, ảnh và thao tác vuốt ở hai kích thước.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa xác minh chuyển bước trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-story-02
+
+* Thời gian ghi: 2026-12-10T20:31:37+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-01.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Tạo điểm nhấn cho khối hành trình bốn bước.
+
+### Prompt
+
+Thành gửi ảnh, nhận xét bố cục cơ bản ổn nhưng muốn nổi bật hơn.
+
+### Kết quả đề xuất
+
+Thêm số bước lớn, nhãn ảnh, nền chuyển sắc và chiều sâu cho khối desktop; giữ bố cục thẻ của mobile.
+
+### Phản biện
+
+Chờ Thành kiểm tra hình thức mới và hiệu ứng sau thay đổi.
+
+### Quyết định của nhóm
+
+Thành yêu cầu cải thiện giao diện; chưa xác nhận bản mới.
+
+### Người kiểm tra
+
+Codex chạy lint, build; Thành kiểm tra bản trước qua trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa kiểm tra trực quan phiên bản mới.
+
+---
+
+## P6 / thanh-20261210-home-story-03
+
+* Thời gian ghi: 2026-12-10T20:33:05+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-02.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Hiển thị toàn bộ ảnh hành trình mà không cắt khung.
+
+### Prompt
+
+Thành gửi ảnh và yêu cầu giữ đầy đủ hình ảnh.
+
+### Kết quả đề xuất
+
+Chuyển kiểu ảnh desktop và mobile sang contain, giữ tỉ lệ và thêm nền cho khoảng trống.
+
+### Phản biện
+
+Ảnh có thể có khoảng trống do tỉ lệ ảnh và khung khác nhau; chờ Thành kiểm tra lại.
+
+### Quyết định của nhóm
+
+Thành yêu cầu chỉnh ảnh; chưa xác nhận bản sau sửa.
+
+### Người kiểm tra
+
+Codex kiểm tra diff; chờ Thành xem trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Git diff --check pass; chưa kiểm tra trực quan sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-home-story-04
+
+* Thời gian ghi: 2026-12-10T20:34:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-03.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Điều chỉnh khung ảnh hành trình theo ảnh tham khảo của Thành.
+
+### Prompt
+
+Thành gửi ảnh tham khảo và góp ý cách hiển thị ảnh trước đó chưa đẹp.
+
+### Kết quả đề xuất
+
+Đổi khung theo tỉ lệ ảnh gốc 1130:636, để ảnh lấp đầy khung không bị kéo giãn; ẩn trang trí phủ ảnh.
+
+### Phản biện
+
+Cần kiểm tra lại thực tế bốn ảnh ở desktop và mobile sau điều chỉnh.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu bản mới.
+
+### Người kiểm tra
+
+Codex kiểm tra tỉ lệ ảnh gốc và diff; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Bốn ảnh đều 1130x636; git diff --check pass. Chưa kiểm tra trực quan sau điều chỉnh.
+
+---
+
+## P6 / thanh-20261210-home-story-05
+
+* Thời gian ghi: 2026-12-10T20:35:29+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-story-04.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi về khung ảnh trước khi commit bước 2.
+
+### Prompt
+
+Thành xác nhận giao diện ổn và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Giữ khung ảnh theo tỉ lệ gốc và các thay đổi của khối hành trình.
+
+### Phản biện
+
+Thành không cung cấp thêm ảnh hoặc kết quả chi tiết cho từng kích thước sau điều chỉnh.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã xem giao diện; Codex đã chạy lint và build trước điều chỉnh CSS cuối.
+
+### Kiểm tra và minh chứng
+
+Git diff --check pass sau điều chỉnh CSS; chưa có ảnh minh chứng bản cuối trong PR.
