@@ -25,3 +25,13 @@ export class RegisterDto extends LoginDto {
   @MaxLength(20)
   phone?: string;
 }
+
+export class OAuthDto {
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() : value,
+  )
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(4096)
+  accessToken!: string;
+}

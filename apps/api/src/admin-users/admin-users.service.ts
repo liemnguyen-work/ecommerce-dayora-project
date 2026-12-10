@@ -29,20 +29,36 @@ export class AdminUsersService {
   async list(query: UserQueryDto) {
     const page = query.page ?? 1;
 
-    const where: Prisma.UserWhereInput = query.q
-      ? {
-          OR: [
-            { email: { contains: query.q, mode: 'insensitive' } },
-            { fullName: { contains: query.q, mode: 'insensitive' } },
-          ],
-        }
-      : {};
+    const where: Prisma.UserWhereInput = {
+      role: 'CUSTOMER',
+      ...(query.q
+        ? {
+            OR: [
+              {
+                email: {
+                  contains: query.q,
+                  mode: 'insensitive' as const,
+                },
+              },
+              {
+                fullName: {
+                  contains: query.q,
+                  mode: 'insensitive' as const,
+                },
+              },
+            ],
+          }
+        : {}),
+    };
 
     const [users, total] = await Promise.all([
       this.prisma.user.findMany({
         where,
         select,
-        orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+        orderBy: [
+          { createdAt: 'desc' },
+          { id: 'asc' },
+        ],
         skip: (page - 1) * 20,
         take: 20,
       }),
@@ -59,25 +75,38 @@ export class AdminUsersService {
     };
   }
 
-  async update(actorId: string, id: string, isActive: boolean) {
+  async update(
+    actorId: string,
+    id: string,
+    isActive: boolean,
+  ) {
     if (actorId === id && !isActive) {
-      throw new BadRequestException('Không thể tự khóa tài khoản');
+      throw new BadRequestException(
+        'Không thể tự khóa tài khoản',
+      );
     }
 
     try {
-      const { _count, ...user } = await this.prisma.user.update({
-        where: { id },
-        data: { isActive },
-        select,
-      });
+      const { _count, ...user } =
+        await this.prisma.user.update({
+          where: { id },
+          data: { isActive },
+          select,
+        });
 
-      return { ...user, orderCount: _count.orders };
+      return {
+        ...user,
+        orderCount: _count.orders,
+      };
     } catch (error: unknown) {
       if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error instanceof
+          Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2025'
       ) {
-        throw new NotFoundException('Không tìm thấy tài khoản');
+        throw new NotFoundException(
+          'Không tìm thấy tài khoản',
+        );
       }
 
       throw error;

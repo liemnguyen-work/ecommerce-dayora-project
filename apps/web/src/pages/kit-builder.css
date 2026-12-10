@@ -7,6 +7,9 @@
 .kit-demo-quantity input[type=number]{width:52px;min-width:0;margin:0;padding:5px;border:0;border-radius:0;text-align:center;background:#fff;appearance:textfield}.kit-demo-quantity input::-webkit-inner-spin-button,.kit-demo-quantity input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.kit-missing-warning{padding:14px 18px;border:1px solid #e6b874;border-radius:14px;background:#fff4df;color:#75431e;font-weight:700}
 
 .kit-page .kit-item-warning { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: #fff1d6; color: #75431e; font-weight: 700; }
+.kit-page .kit-line-actions .kit-item-warning { flex-basis: 100%; margin: 2px 0; padding: 12px 14px; border: 1px solid #e99f94; border-left: 4px solid #b83128; background: #fff0ed; color: #8b241c; line-height: 1.45; }
+.kit-page .kit-summary .kit-budget-warning { display: flex; justify-content: flex-start; align-items: flex-start; gap: 10px; margin: 14px 0; padding: 12px 14px; border: 1px solid #f2c483; border-radius: 12px; background: #fff3dd; color: #67380f; font-weight: 700; line-height: 1.5; }
+.kit-budget-warning > span:first-child { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; background: #a73529; color: #fff; font-weight: 800; }
 
 .kit-line-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .kit-line-choice, .kit-line-remove, .kit-line-option { min-height: 40px; padding: 8px 15px; border: 1px solid #315b3b; border-radius: 999px; background: #fff; color: #23412e; font-weight: 700; cursor: pointer; }
@@ -14,5 +17,22 @@
 .kit-line-remove { border-color: #c9776d; color: #a13b32; }
 .kit-line-remove:hover { background: #fcf0ee; }
 .kit-line-option { display: block; width: 100%; margin-top: 8px; border-radius: 12px; text-align: left; }
+.kit-line-option small { display: block; margin-top: 4px; color: #52685a; font-size: .82rem; font-weight: 600; line-height: 1.4; }
+.kit-raise-budget { flex-basis: 100%; min-height: 44px; padding: 12px 16px; border: 1px solid #a44920; border-radius: 12px; background: #fff1d6; color: #70320d; font-weight: 800; text-align: left; cursor: pointer; }
+.kit-raise-budget:hover:not(:disabled) { background: #ffe3ab; }
+.kit-raise-budget:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
+.kit-raise-budget:disabled { opacity: .6; cursor: wait; }
 .kit-line-choice:focus-visible, .kit-line-remove:focus-visible, .kit-line-option:focus-visible, .kit-demo-quantity button:focus-visible { outline: 3px solid #a95a00; outline-offset: 3px; }
 .kit-result-image[hidden] { display: none; }
+
+/* Làm rõ nhóm số lượng khi điều khiển bên trong nhận focus bàn phím. */
+.kit-counter:focus-within,
+.kit-demo-quantity:focus-within {
+  outline: 3px solid #a93a30;
+  outline-offset: 3px;
+}
+
+.kit-form .kit-counter input[type=number] { width: 52px; min-width: 0; margin: 0; padding: 10px 4px; border: 0; border-radius: 0; text-align: center; font-weight: 700; appearance: textfield; }
+.kit-counter input::-webkit-inner-spin-button, .kit-counter input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.kit-demo-quantity input[type=number] { border-inline: 1px solid #cbd7c8; font-weight: 700; cursor: text; }
+.kit-demo-quantity input:focus-visible { outline: 2px solid #a95a00; outline-offset: -2px; }

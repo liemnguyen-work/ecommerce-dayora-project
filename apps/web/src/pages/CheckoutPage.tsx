@@ -5,8 +5,46 @@ import { expectedOf, getCart, previewOrder, savedVoucher, saveVoucher, type Cart
 import { formatPrice } from '../lib/catalog';
 import { API_BASE } from '../lib/api';
 import '../catalog.css';
+import vietnamWards from '../data/vietnam-wards.json';
 
-type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province', string>>;
+const provinces = [
+  "An Giang",
+  "Bắc Ninh",
+  "Cà Mau",
+  "Cao Bằng",
+  "Cần Thơ",
+  "Đà Nẵng",
+  "Đắk Lắk",
+  "Điện Biên",
+  "Đồng Nai",
+  "Đồng Tháp",
+  "Gia Lai",
+  "Hà Nội",
+  "Hà Tĩnh",
+  "Hải Phòng",
+  "Hồ Chí Minh",
+  "Huế",
+  "Hưng Yên",
+  "Khánh Hòa",
+  "Lai Châu",
+  "Lâm Đồng",
+  "Lạng Sơn",
+  "Lào Cai",
+  "Nghệ An",
+  "Ninh Bình",
+  "Phú Thọ",
+  "Quảng Ngãi",
+  "Quảng Ninh",
+  "Quảng Trị",
+  "Sơn La",
+  "Tây Ninh",
+  "Thái Nguyên",
+  "Thanh Hóa",
+  "Tuyên Quang",
+  "Vĩnh Long"
+];
+
+type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province' | 'district', string>>;
 type ErrorBody = { code?: string; message?: string | string[]; preview?: Preview };
 type Confirmation = { before: Preview; after: Preview };
 
@@ -28,7 +66,6 @@ function CheckoutForm({ user }: { user: User }) {
   const [address, setAddress] = useState('');
   const [province, setProvince] = useState('');
   const [district, setDistrict] = useState('');
-  const [isInnerHcm, setIsInnerHcm] = useState(false);
   const [errors, setErrors] = useState<RecipientErrors>({});
   const [ready, setReady] = useState(false);
   const [cart, setCart] = useState<Cart | null>(null);
@@ -61,12 +98,9 @@ function CheckoutForm({ user }: { user: User }) {
     }
 
     let active = true;
-    const normalizedProvince = province.trim().toLocaleLowerCase('vi');
-    const isHcm = ['hồ chí minh', 'tp hồ chí minh', 'thành phố hồ chí minh', 'hcm', 'tphcm'].includes(normalizedProvince);
     const zone = {
       province: province.trim(),
       district: district.trim() || '-',
-      ...(isHcm ? { isInnerHcm } : {}),
     };
 
     Promise.resolve()
@@ -88,7 +122,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (active) setPreviewing(false);
       });
     return () => { active = false; };
-  }, [cart, district, isInnerHcm, province, voucher]);
+  }, [cart, district, province, voucher]);
 
   function validate() {
     const next: RecipientErrors = {};
@@ -96,14 +130,13 @@ function CheckoutForm({ user }: { user: User }) {
     if (!/^(0|\+84)\d{9}$/.test(phone.replace(/\s/g, ''))) next.phone = 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.';
     if (!address.trim()) next.address = 'Vui lòng nhập địa chỉ giao hàng.';
     if (!province.trim()) next.province = 'Vui lòng nhập tỉnh hoặc thành phố.';
+    if (!district.trim()) next.district = 'Vui l\u00f2ng ch\u1ecdn ph\u01b0\u1eddng, x\u00e3 ho\u1eb7c \u0111\u1eb7c khu.';
     setErrors(next);
     return Object.keys(next).length === 0;
   }
 
   async function placeOrder(total: number, orderCart = cart, voucherCode = voucher) {
     if (!orderCart) throw new Error('Giỏ hàng chưa sẵn sàng.');
-    const normalizedProvince = province.trim().toLocaleLowerCase('vi');
-    const isHcm = ['hồ chí minh', 'tp hồ chí minh', 'thành phố hồ chí minh', 'hcm', 'tphcm'].includes(normalizedProvince);
     const response = await fetch(`${API_BASE}/orders`, {
       method: 'POST',
       credentials: 'include',
@@ -115,7 +148,6 @@ function CheckoutForm({ user }: { user: User }) {
           address: address.trim(),
           province: province.trim(),
           district: district.trim() || '-',
-          ...(isHcm ? { isInnerHcm } : {}),
         },
         voucherCode: voucherCode || undefined,
         expected: expectedOf(orderCart),
@@ -212,36 +244,32 @@ function CheckoutForm({ user }: { user: User }) {
           </div>
 
           <div className="checkout-fields">
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-name">
               <span>Họ và tên *</span>
-              <input {...inputProps('name')} autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setReady(false); }} />
-              {errors.name && <small id="checkout-name-error">{errors.name}</small>}
+              <input id="checkout-name" name="name" required {...inputProps('name')} autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setReady(false); }} />
+              {errors.name && <small id="checkout-name-error" role="alert">{errors.name}</small>}
             </label>
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-phone">
               <span>Số điện thoại *</span>
-              <input {...inputProps('phone')} autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setReady(false); }} placeholder="0901234567" />
-              {errors.phone && <small id="checkout-phone-error">{errors.phone}</small>}
+              <input id="checkout-phone" name="phone" type="tel" required {...inputProps('phone')} autoComplete="tel" inputMode="tel" value={phone} onChange={(event) => { setPhone(event.target.value); setReady(false); }} placeholder="0901234567" />
+              {errors.phone && <small id="checkout-phone-error" role="alert">{errors.phone}</small>}
             </label>
-            <label className="checkout-field checkout-field-wide">
+            <label className="checkout-field checkout-field-wide" htmlFor="checkout-address">
               <span>Địa chỉ *</span>
-              <input {...inputProps('address')} autoComplete="street-address" value={address} onChange={(event) => { setAddress(event.target.value); setReady(false); }} placeholder="Số nhà, tên đường, phường/xã" />
-              {errors.address && <small id="checkout-address-error">{errors.address}</small>}
+              <input id="checkout-address" name="address" required {...inputProps('address')} autoComplete="street-address" value={address} onChange={(event) => { setAddress(event.target.value); setReady(false); }} placeholder="Số nhà, tên đường, phường/xã" />
+              {errors.address && <small id="checkout-address-error" role="alert">{errors.address}</small>}
             </label>
-            <label className="checkout-field">
+            <label className="checkout-field" htmlFor="checkout-province">
               <span>Tỉnh / Thành phố *</span>
-              <input {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setReady(false); }} placeholder="Ví dụ: Hồ Chí Minh" />
-              {errors.province && <small id="checkout-province-error">{errors.province}</small>}
+              <select id="checkout-province" name="province" required {...inputProps('province')} autoComplete="address-level1" value={province} onChange={(event) => { setProvince(event.target.value); setDistrict(''); setReady(false); }}><option value="">Chọn tỉnh / thành phố</option>{provinces.map((item) => <option key={item} value={item}>{item}</option>)}</select>
+              {errors.province && <small id="checkout-province-error" role="alert">{errors.province}</small>}
             </label>
-            <label className="checkout-field">
-              <span>Quận / Huyện</span>
-              <input autoComplete="address-level2" value={district} onChange={(event) => { setDistrict(event.target.value); setReady(false); }} placeholder="Ví dụ: Quận 1" />
+            <label className="checkout-field" htmlFor="checkout-district">
+              <span>Xã / Phường / Đặc khu</span>
+              <select id="checkout-district" name="district" required aria-invalid={Boolean(errors.district)} aria-describedby={errors.district ? "checkout-district-error" : undefined} autoComplete="address-level2" value={district} disabled={!province} onChange={(event) => { setDistrict(event.target.value); setReady(false); }}><option value="">{province ? "Chọn xã / phường / đặc khu" : "Chọn tỉnh / thành phố trước"}</option>{(vietnamWards.wards[province as keyof typeof vietnamWards.wards] ?? []).map((ward) => <option key={ward} value={ward}>{ward}</option>)}</select>
+              {errors.district && <small id="checkout-district-error" role="alert">{errors.district}</small>}
             </label>
           </div>
-
-          <label className="checkout-checkbox">
-            <input type="checkbox" checked={isInnerHcm} onChange={(event) => { setIsInnerHcm(event.target.checked); setReady(false); }} />
-            <span>Địa chỉ thuộc khu vực nội thành Hồ Chí Minh</span>
-          </label>
 
           {ready && <p className="checkout-ready" role="status">Thông tin người nhận hợp lệ. Bạn đã sẵn sàng sang bước tính phí giao hàng.</p>}
 
@@ -260,7 +288,7 @@ function CheckoutForm({ user }: { user: User }) {
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
             {!loadingCart && !cart?.items.length && <p>Giỏ hàng chưa có sản phẩm.</p>}
-            {cart?.items.length && !province.trim() ? <p>Nhập tỉnh/thành để server tính phí giao.</p> : null}
+            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để server tính phí giao.</p> : null}
             {previewing && <p className="checkout-previewing" role="status">Đang cập nhật chi phí…</p>}
             {preview && province.trim() && (
               <div className="checkout-price-breakdown">
@@ -284,8 +312,7 @@ function CheckoutForm({ user }: { user: User }) {
         </aside>
       </div>
       {confirm && (
-        <div className="confirm-backdrop" role="presentation">
-          <section className="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+          <dialog className="confirm-dialog" aria-labelledby="confirm-title" ref={(element) => { if (element && !element.open) element.showModal(); }} onCancel={(event) => { event.preventDefault(); if (!sending) setConfirm(null); }}>
             <p className="confirm-eyebrow">ĐƠN HÀNG VỪA THAY ĐỔI</p>
             <h2 id="confirm-title">Xác nhận tổng tiền mới</h2>
             <p>Giá hoặc phí của đơn đã thay đổi. Vui lòng đối chiếu trước khi tiếp tục đặt hàng.</p>
@@ -299,13 +326,12 @@ function CheckoutForm({ user }: { user: User }) {
               <p className="confirm-warning">Voucher không còn áp dụng: {confirm.after.voucher.reason ?? 'Điều kiện voucher đã thay đổi.'}</p>
             )}
             <div className="confirm-actions">
-              <button className="cart-button" type="button" disabled={sending} onClick={() => setConfirm(null)}>Hủy đơn</button>
+              <button className="cart-button" type="button" autoFocus disabled={sending} onClick={() => setConfirm(null)}>Hủy đơn</button>
               <button className="cart-button cart-button-primary" type="button" disabled={sending} onClick={() => void acceptChanges()}>
                 {sending ? 'Đang xử lý…' : 'Đồng ý thay đổi & Đặt hàng'}
               </button>
             </div>
-          </section>
-        </div>
+          </dialog>
       )}
     </main>
   );

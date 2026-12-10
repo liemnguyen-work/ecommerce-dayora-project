@@ -149,7 +149,7 @@ function Products() {
       {data && (data.length === 0
         ? <p>Chưa có sản phẩm.</p>
         : <div className="admin-table-wrap" tabIndex={0}>
-          <table className="admin-table">
+          <table className="admin-table admin-cards">
             <caption className="sr-only">Sản phẩm và các biến thể SKU; giá tính bằng đồng Việt Nam</caption>
             <thead><tr>{['Sản phẩm / SKU', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
             <tbody>
@@ -159,18 +159,18 @@ function Products() {
                     <Link to={`/san-pham/${encodeURIComponent(product.slug)}`} className="underline underline-offset-4">{product.name}</Link>
                     <span className="ml-3 text-sm font-normal">{product.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span>
                   </th>
-                  <td className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
+                  <td data-label="Hành động" className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
                 </tr>
-                {product.skus.length === 0 && <tr><td colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
+                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
                 {product.skus.map(sku => {
                   const formId = `sku-${sku.id}`;
                   return <tr key={sku.id} className="border-b border-ink/15">
                     <th scope="row" className="p-3 font-normal"><form id={formId} onSubmit={event => { void saveSku(event, sku); }} />{sku.code} · {sku.color || 'Không phân màu'}<span className="block text-sm">{sku.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span></th>
-                    <td className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
-                    <td className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
-                    <td className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
-                    <td className="p-3">{sku.reserved}</td>
-                    <td className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
+                    <td data-label="Giá (đ)" className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
+                    <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
+                    <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
+                    <td data-label="Đang giữ" className="p-3">{sku.reserved}</td>
+                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
                   </tr>;
                 })}
               </Fragment>)}
@@ -201,11 +201,16 @@ type AdminUser = {
 
 function Users() {
   const { user: actor } = useAuth();
+  const [q, setQ] = useState('');
+  const [page, setPage] = useState(1);
+  const query = new URLSearchParams();
+  if (q) query.set('q', q);
+  if (page > 1) query.set('page', String(page));
   const { data, error, loading, reload } = useLoad<{
     items: AdminUser[];
     total: number;
     page: number;
-  }>('/admin/users');
+  }>(`/admin/users?${query}`);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
   const [actionError, setActionError] = useState('');
@@ -234,24 +239,28 @@ function Users() {
 
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
+      <SearchBox label="Tìm theo tên hoặc email" placeholder="Tên hoặc email" maxLength={100} onSearch={value => {
+        setQ(value.trim());
+        setPage(1);
+      }} />
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       {loading && <p role="status">Đang tải…</p>}
       {error && <p role="alert" className="text-berry">{error}</p>}
       {data && <>
         <p>Tổng số: {data.total} tài khoản. Trang {data.page}, hiển thị {data.items.length} tài khoản.</p>
-        {data.items.length === 0 ? <p>Chưa có tài khoản.</p> : (
+        {data.items.length === 0 ? <p className="shop-muted">Không có tài khoản phù hợp.</p> : (
           <div className="admin-table-wrap" tabIndex={0}>
-            <table className="admin-table">
+            <table className="admin-table admin-cards">
               <caption className="sr-only">Danh sách tài khoản và trạng thái hoạt động</caption>
               <thead><tr>{['Họ tên và email', 'Vai trò', 'Số đơn hàng', 'Ngày tạo', 'Hoạt động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
               <tbody>{data.items.map(account => (
                 <tr key={account.id} className="border-b border-ink/15">
                   <th scope="row" className="p-3 text-left font-normal"><span className="block font-semibold">{account.fullName}</span><span className="break-all text-sm">{account.email}</span></th>
-                  <td className="p-3"><span className="whitespace-nowrap rounded-full bg-leaf px-3 py-1 text-sm">{account.role === 'ADMIN' ? 'Quản trị' : 'Khách'}</span></td>
-                  <td className="p-3">{account.orderCount}</td>
-                  <td className="whitespace-nowrap p-3"><time dateTime={account.createdAt}>{new Date(account.createdAt).toLocaleDateString('vi-VN')}</time></td>
-                  <td className="p-3">
+                  <td data-label="Vai trò" className="p-3"><span className="whitespace-nowrap rounded-full bg-leaf px-3 py-1 text-sm">{account.role === 'ADMIN' ? 'Quản trị' : 'Khách'}</span></td>
+                  <td data-label="Số đơn hàng" className="p-3">{account.orderCount}</td>
+                  <td data-label="Ngày tạo" className="whitespace-nowrap p-3"><time dateTime={account.createdAt}>{new Date(account.createdAt).toLocaleDateString('vi-VN')}</time></td>
+                  <td data-label="Hoạt động" className="p-3"><div>
                     <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
                       <input
                         type="checkbox"
@@ -265,12 +274,13 @@ function Users() {
                       <span className="whitespace-nowrap">{account.isActive ? 'Đang mở' : 'Đã khóa'}</span>
                     </label>
                     {account.id === actor?.id && <p id="admin-self-lock-help" className="text-sm">Không thể tự khóa tài khoản đang đăng nhập.</p>}
-                  </td>
+                  </div></td>
                 </tr>
               ))}</tbody>
             </table>
           </div>
         )}
+        <Pager page={data.page} total={data.total} size={20} onPage={setPage} />
       </>}
       <button type="button" disabled={loading || saving} onClick={() => { void reload(); }} className="admin-button">
         {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}
@@ -295,6 +305,80 @@ type VoucherItem = {
 };
 
 const formatPrice = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
+
+type DashboardData = {
+  revenue: number;
+  orders: { total: number; byStatus: Record<string, number> };
+  pendingShipping: number;
+  users: { total: number; new: number };
+  topProducts: { productId: string; name: string; quantity: number }[];
+  revenueByDay: { date: string; revenue: number; orders: number }[];
+};
+
+function Dashboard() {
+  const { data, error, loading, reload } = useLoad<DashboardData>('/admin/dashboard');
+
+  if (loading) return <p className="mt-4" role="status">Đang tải số liệu tổng quan…</p>;
+  if (error) return <div className="mt-4 space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div>;
+  if (!data) return <p className="mt-4">Không có số liệu tổng quan.</p>;
+
+  const maxRevenue = Math.max(1, ...data.revenueByDay.map(day => day.revenue));
+
+  return (
+    <div className="space-y-6">
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Chỉ số tổng quan">
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu 30 ngày</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng 30 ngày</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Chờ giao</span><strong className="mt-2 block text-xl">{data.pendingShipping}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong 30 ngày</small></div>
+    </div>
+    <section aria-label="Đơn hàng theo trạng thái">
+      <h2 className="mb-3 text-lg font-bold">Đơn hàng theo trạng thái</h2>
+      {Object.keys(data.orders.byStatus).length === 0 ? <p>Chưa có đơn hàng trong khoảng thời gian này.</p> : (
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(data.orders.byStatus).map(([status, count]) => (
+            <span key={status} className="rounded-full border border-ink/20 px-4 py-2">{orderStatusLabel[status] ?? status}: <strong>{count}</strong></span>
+          ))}
+        </div>
+      )}
+    </section>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
+        <h2 className="mb-4 text-lg font-bold">Doanh thu theo ngày</h2>
+        {data.revenueByDay.length === 0 ? <p>Chưa có dữ liệu doanh thu.</p> : <>
+          <p className="mb-3 text-sm text-ink/70">Cao nhất: {formatPrice(Math.max(...data.revenueByDay.map(day => day.revenue)))}</p>
+          <div className="flex h-48 items-end gap-0.5 border-b border-ink/30 sm:gap-1" role="img" aria-label="Biểu đồ doanh thu 30 ngày">
+            {data.revenueByDay.map(day => (
+              <div key={day.date} className="flex h-full min-w-0 flex-1 items-end justify-center" title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
+                <span className="w-full max-w-5 rounded-t-sm bg-berry/85" style={{ height: `${(day.revenue / maxRevenue) * 100}%`, minHeight: day.revenue === 0 ? '2px' : undefined, opacity: day.revenue === 0 ? 0.2 : 1 }} />
+              </div>
+            ))}
+          </div>
+          <div className="relative mt-2 h-6 text-xs text-ink/70 sm:text-sm" aria-label="Mốc thời gian">
+            <span className="absolute left-0">{data.revenueByDay[0]?.date.slice(5)}</span>
+            <span className="absolute left-1/2 -translate-x-1/2">{data.revenueByDay[Math.floor((data.revenueByDay.length - 1) / 2)]?.date.slice(5)}</span>
+            <span className="absolute right-0">{data.revenueByDay.at(-1)?.date.slice(5)}</span>
+          </div>
+          <p className="mt-1 text-xs text-ink/70">Ngày theo định dạng tháng-ngày · Di chuột lên cột để xem chi tiết</p>
+        </>}
+      </section>
+      <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
+        <h2 className="mb-4 text-lg font-bold">Bán chạy</h2>
+        {data.topProducts.length === 0 ? <p>Chưa có sản phẩm bán chạy trong khoảng thời gian này.</p> : (
+          <ol className="space-y-3">
+            {data.topProducts.map((product, index) => (
+              <li key={product.productId} className="flex items-start gap-3 border-b border-ink/10 pb-3 last:border-0 last:pb-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink/10 font-bold">{index + 1}</span>
+                <div className="min-w-0"><span className="block break-words font-semibold">{product.name}</span><small>{product.quantity} món đã bán</small></div>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </div>
+    </div>
+  );
+}
 
 function Vouchers() {
   const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>('/admin/vouchers');
@@ -734,6 +818,39 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
   );
 }
 
+function Pager({ page, total, size, onPage }: { page: number; total: number; size: number; onPage: (page: number) => void }) {
+  const last = Math.max(1, Math.ceil(total / size));
+  if (last === 1) return null;
+
+  return (
+    <nav className="admin-pager flex flex-wrap items-center gap-3" aria-label="Phân trang">
+      <button type="button" className="admin-button" disabled={page <= 1} onClick={() => onPage(page - 1)}>‹ Trước</button>
+      <span>Trang {page}/{last} · {total} mục</span>
+      <button type="button" className="admin-button" disabled={page >= last} onClick={() => onPage(page + 1)}>Sau ›</button>
+    </nav>
+  );
+}
+
+function SearchBox({ label, placeholder, maxLength, onSearch }: { label: string; placeholder: string; maxLength: number; onSearch: (value: string) => void }) {
+  const [value, setValue] = useState('');
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    onSearch(value);
+  }
+
+  return (
+    <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
+      <label className="grid min-w-0 flex-1 gap-2">
+        <span className="font-semibold">{label}</span>
+        <input type="search" value={value} className="admin-input !w-full" maxLength={maxLength}
+          placeholder={placeholder} onChange={event => setValue(event.target.value)} />
+      </label>
+      <button type="submit" className="admin-button">Tìm</button>
+    </form>
+  );
+}
+
 function Orders() {
   const [filter, setFilter] = useState('');
   const [q, setQ] = useState('');
@@ -759,43 +876,40 @@ function Orders() {
           </button>
         ))}
       </div>
-      <label className="block">
-        <span className="mb-2 block font-semibold">Tìm theo mã đơn, tên người nhận hoặc email</span>
-        <input type="search" value={q} className="admin-input" style={{ width: '100%' }} maxLength={200}
-          onChange={event => { setQ(event.target.value); setPage(1); setOpenedId(null); }} />
-      </label>
+      <SearchBox label="Tìm theo mã đơn, tên người nhận hoặc email" placeholder="Mã đơn, tên người nhận, email" maxLength={200} onSearch={value => {
+        setQ(value.trim().replace(/^#/, ''));
+        setPage(1);
+        setOpenedId(null);
+      }} />
       {loading && <p role="status">Đang tải đơn hàng…</p>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {message && <p role="status">{message}</p>}
       {!loading && !error && data && (
         <>
           <p role="status">Tổng số: {data.total} đơn hàng. Trang {data.page}{data.totalPages > 0 ? ` / ${data.totalPages}` : ''}.</p>
-          {data.items.length === 0 ? <p>Không có đơn hàng phù hợp.</p> : (
+          {data.items.length === 0 ? <p className="shop-muted">Không có đơn phù hợp.</p> : (
             <div className="admin-table-wrap">
-              <table className="admin-table admin-cards min-w-[900px]">
+              <table className="admin-table admin-cards">
                 <caption className="sr-only">Danh sách đơn hàng</caption>
                 <thead><tr>{['Mã đơn', 'Khách hàng', 'Tổng tiền', 'Trạng thái đơn', 'Thanh toán', 'Giao hàng', 'Thao tác'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
                 <tbody>{data.items.map(order => (
                   <Fragment key={order.id}>
                     <tr>
                       <th scope="row" data-label="Mã đơn"><span className="block" title={order.code}>#{order.code.slice(0, 8)}</span><time className="block text-sm font-normal" dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString('vi-VN')}</time></th>
-                      <td data-label="Khách hàng"><span className="block">{order.recipientName}</span><span className="block break-all">{order.user.email}</span></td>
+                      <td data-label="Khách hàng"><span><span className="block">{order.recipientName}</span><span className="block break-all">{order.user.email}</span></span></td>
                       <td data-label="Tổng tiền">{formatPrice(order.total)}</td>
                       <td data-label="Trạng thái đơn">{orderStatusLabel[order.status] ?? 'Chưa xác định'}</td>
                       <td data-label="Thanh toán">{paymentLabel[order.paymentStatus] ?? 'Chưa xác định'}</td>
                       <td data-label="Giao hàng">{shippingLabel[order.shippingStatus] ?? 'Chưa xác định'}</td>
                       <td data-label="Thao tác"><button type="button" className="admin-button" aria-expanded={openedId === order.id} aria-controls={`order-${order.id}`} aria-label={`${openedId === order.id ? 'Đóng' : 'Xử lý'} đơn ${order.code}`} onClick={() => setOpenedId(openedId === order.id ? null : order.id)}>{openedId === order.id ? 'Đóng' : 'Xử lý'}</button></td>
                     </tr>
-                    {openedId === order.id && <tr id={`order-${order.id}`} className="admin-detail-row"><td colSpan={7}><OrderDetailPanel key={order.id} id={order.id} onChanged={async () => { setMessage('Đã cập nhật trạng thái đơn hàng.'); await reload(); }} /></td></tr>}
+                    {openedId === order.id && <tr id={`order-${order.id}`} className="admin-detail-row"><td data-label="Chi tiết đơn hàng" colSpan={7}><OrderDetailPanel key={order.id} id={order.id} onChanged={async () => { setMessage('Đã cập nhật trạng thái đơn hàng.'); await reload(); }} /></td></tr>}
                   </Fragment>
                 ))}</tbody>
               </table>
             </div>
           )}
-          <nav className="flex flex-wrap items-center gap-3" aria-label="Phân trang đơn hàng">
-            <button type="button" className="admin-button" disabled={data.page <= 1} onClick={() => { setPage(data.page - 1); setOpenedId(null); }}>Trang trước</button>
-            <button type="button" className="admin-button" disabled={data.page >= data.totalPages} onClick={() => { setPage(data.page + 1); setOpenedId(null); }}>Trang sau</button>
-          </nav>
+          <Pager page={data.page} total={data.total} size={10} onPage={nextPage => { setPage(nextPage); setOpenedId(null); }} />
         </>
       )}
       <button type="button" className="admin-button" disabled={loading} onClick={() => { void reload(); }}>{loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}</button>
@@ -1060,7 +1174,7 @@ export default function AdminPage() {
                   ? <Promotions />
                   : section === 'quy-tac'
                     ? <RuleSets />
-                    : <p className="mt-4">Mục {title} đang được xây dựng.</p>}
+                    : <Dashboard />}
         </section>
       </div>
     </main>
