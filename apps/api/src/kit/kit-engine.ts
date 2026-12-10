@@ -73,14 +73,14 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
   if (input.change) {
     const { ruleId, skuId, quantity } = input.change;
     if (!scenarioRules.some((rule) => rule.id === ruleId)) {
-      throw new KitAdjustmentError(ruleId, 'H?ng m?c ?i?u ch?nh kh?ng h?p l?.');
+      throw new KitAdjustmentError(ruleId, 'H\u1ea1ng m\u1ee5c \u0111i\u1ec1u ch\u1ec9nh kh\u00f4ng h\u1ee3p l\u1ec7.');
     }
     const previous = beforeChange?.lines.find((line) => line.ruleId === ruleId);
     if ((skuId === undefined && quantity === undefined) || (skuId !== undefined && (typeof skuId !== 'string' || !skuId.trim()))) {
-      throw new KitAdjustmentError(ruleId, 'Invalid kit change');
+      throw new KitAdjustmentError(ruleId, 'Thay \u0111\u1ed5i b\u1ed9 kh\u00f4ng h\u1ee3p l\u1ec7.');
     }
     const targetSkuId = skuId ?? previous?.sku?.id;
-    if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'No item selected for quantity change');
+    if (!targetSkuId) throw new KitAdjustmentError(ruleId, 'Ch\u01b0a ch\u1ecdn s\u1ea3n ph\u1ea9m \u0111\u1ec3 \u0111i\u1ec1u ch\u1ec9nh s\u1ed1 l\u01b0\u1ee3ng.');
     adjustments.set(ruleId, { ruleId, skuId: targetSkuId, quantity: quantity ?? (skuId !== undefined ? undefined : previous?.quantity), selected: true });
   }
   const lines = scenarioRules

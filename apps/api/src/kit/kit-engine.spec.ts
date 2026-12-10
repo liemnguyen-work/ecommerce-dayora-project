@@ -83,9 +83,9 @@ describe('Kit engine R01–R05 — PRJ-P4-BD1-1', () => {
 
   it('báo vượt ngân sách không bỏ thiết yếu', async () => {
     const { buildKitSnapshot } = await loadEngine();
-    const result = buildKitSnapshot(input(1, { budget: 0 }), rules, skus);
+    const result = buildKitSnapshot(input(1, { budget: 1 }), rules, skus);
     expect(result).toMatchObject({ overBudget: true, complete: true });
-    expect(result.overBy).toBe(result.total);
+    expect(result.overBy).toBe(result.total - 1);
     expect(line(result, 'drink')).toMatchObject({ quantity: 1 });
   });
 

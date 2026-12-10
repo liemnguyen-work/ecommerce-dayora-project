@@ -8017,3 +8017,12 @@ Codex integrated the shared rate calculation with order preview, checkout and Ki
 ### Follow-up: web bundle warning
 
 At Hoan's request, Codex split large web routes into lazy-loaded chunks. The main JavaScript output fell from approximately 653 kB to 465 kB before gzip; web build and lint passed without the previous chunk-size warning. Browser navigation and production network performance have not yet been verified. Checkout compatibility still requires coordinated frontend/API rollout; the previous isInnerHcm field is rejected by the new API.
+
+---
+
+## Phase 6 / hoan-20261210-kit-vietnamese-budget-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.3
+
+Codex reproduced the malformed message and zero-budget acceptance in HTTP tests, replaced customer-facing English and malformed messages in the Kit engine, and required a positive budget in build and AI chat DTOs. The existing over-budget engine test now uses 1 instead of 0 because zero no longer meets the API rule. Full API suite passed 406/406; after a lint-only test adjustment, the DTO suite passed 22/22, and API lint and build passed.

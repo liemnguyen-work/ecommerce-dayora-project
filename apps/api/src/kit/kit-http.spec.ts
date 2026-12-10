@@ -178,6 +178,17 @@ describe('Kit HTTP routes', () => {
     });
   }
 
+  it.each([0, -1])('rejects nonpositive budget %i with 400', async (budget) => {
+    expect((await post('build', { scenario: 'PICNIC', people: 4, budget })).status).toBe(400);
+    expect((await post('adjust', { scenario: 'PICNIC', people: 4, budget })).status).toBe(400);
+  });
+  it('returns a Vietnamese message for an unknown adjustment rule', async () => {
+    const response = await post('adjust', { scenario: 'PICNIC', people: 4, change: { ruleId: 'PICNIC:unknown', skuId: 'mat-1' } });
+    expect(response.status).toBe(422);
+    const body = await response.json();
+    expect(body).toMatchObject({ ruleId: 'PICNIC:unknown', message: 'H\u1ea1ng m\u1ee5c \u0111i\u1ec1u ch\u1ec9nh kh\u00f4ng h\u1ee3p l\u1ec7.' });
+  });
+
   it('POST /api/kits/build returns 201 without authentication', async () => {
     const response = await post('build', {
       scenario: 'PICNIC',
