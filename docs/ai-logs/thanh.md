@@ -7943,3 +7943,89 @@ Thành xác nhận ổn; Codex đã chạy lint và build tại mục trước.
 ### Kiểm tra và minh chứng
 
 Thành báo ổn; chưa có ảnh minh chứng trong PR, chưa kiểm tra offline và retry.
+
+---
+
+## P6 / thanh-20261210-home-trips-01
+
+* Thời gian ghi: 2026-12-10T20:48:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-trips
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.5.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện khối ba chuyến đi, ưu đãi và phí giao hàng trên trang chủ.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3.5 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Cập nhật các thẻ chuyến đi và liên kết tạo bộ, bố trí khung ưu đãi cạnh thông tin phí giao hàng; giữ câu hỏi thường gặp ở trang giới thiệu.
+
+### Phản biện
+
+Cần kiểm tra giao diện và liên kết trên trình duyệt, bao gồm trạng thái lỗi và thử lại ưu đãi.
+
+### Quyết định của nhóm
+
+Chờ Thành kiểm tra; chưa ghi nhận quyết định duyệt.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra mã; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web thành công; build cảnh báo kích thước bundle. Chưa kiểm tra các trạng thái giao diện trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-trips-02
+
+* Thời gian ghi: 2026-12-10T20:53:21+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-trips
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-trips-01.
+
+### Công cụ
+
+Codex và ESLint.
+
+### Mục đích
+
+Kiểm tra phản hồi giao diện trước khi commit bước 3.5.
+
+### Prompt
+
+Thành gửi ảnh giao diện và yêu cầu kiểm tra, commit nếu ổn.
+
+### Kết quả đề xuất
+
+Điều chỉnh màu tiêu đề trên nền tối để dễ đọc.
+
+### Phản biện
+
+Ảnh cho thấy tiêu đề bị chìm; chưa có minh chứng cho trạng thái lỗi, thử lại và màn hình 390 px.
+
+### Quyết định của nhóm
+
+Thành đề nghị commit sau khi kiểm tra; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành gửi ảnh giao diện; Codex rà ảnh và chạy lint.
+
+### Kiểm tra và minh chứng
+
+Lint web và git diff --check pass; build web đã pass ở mục trước. Chưa kiểm tra lại tiêu đề bằng ảnh sau khi đổi màu.

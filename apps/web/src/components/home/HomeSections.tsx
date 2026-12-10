@@ -4,12 +4,10 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../catalog/ProductCard';
 import { api } from '../../lib/api';
 import type { Product } from '../../lib/catalog';
-import { FaqItem } from './FaqItem';
-import { faqs } from './faqs';
 import KitPreview from './KitPreview';
 import './home-sections.css';
 
-type Promotion = { id: string; title: string; subtitle?: string | null; imageUrl: string | null };
+type Promotion = { id: string; title: string; subtitle?: string | null; imageUrl: string | null; linkUrl?: string | null };
 type Category = { id: string; code: string; name: string };
 type Result<T> = { data: T | null; loading: boolean; error: boolean };
 
@@ -50,9 +48,9 @@ function HomeStory() {
   </section>;
 }
 const trips = [
-  { title: 'Picnic ăn nhẹ', image: '/home/trip-picnic.jpg' },
-  { title: 'Hẹn hò buổi chiều', image: '/home/trip-date.jpg' },
-  { title: 'Đi biển trong ngày', image: '/home/trip-beach.jpg' },
+  { code: 'PICNIC', title: 'Picnic ăn nhẹ', image: '/home/trip-picnic.jpg', description: 'Một khoảng xanh, vài món ngon và thời gian bên những người thương.' },
+  { code: 'DATE', title: 'Hẹn hò buổi chiều', image: '/home/trip-date.jpg', description: 'Chuẩn bị một buổi hẹn dịu dàng, gọn nhẹ mà vẫn đầy bất ngờ.' },
+  { code: 'BEACH', title: 'Đi biển trong ngày', image: '/home/trip-beach.jpg', description: 'Mang theo những món cần thiết và tận hưởng nắng gió bên biển.' },
 ];
 const categoryIcons: Record<string, string> = { TM: '▦', BL: '◒', HD: '▣', GN: '◈', VS: '✳', PK: '◇' };
 const categoryCodes = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
@@ -85,17 +83,14 @@ export default function HomeSections() {
         {products.loading ? <div className="home-shelf-skeletons" role="status" aria-label="Đang tải sản phẩm">{Array.from({ length: 8 }, (_, index) => <span key={index} aria-hidden="true" />)}</div> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !visibleProducts.length ? <p role="status">Nhóm này chưa có sản phẩm.</p> : <motion.ul layout={!reducedMotion} className="home-shelf-grid" aria-label="Danh sách sản phẩm"><AnimatePresence initial={false}>{visibleProducts.map((product) => <motion.li layout={!reducedMotion} key={product.id} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reducedMotion ? undefined : { opacity: 0 }}><ProductCard product={product} showFrom /></motion.li>)}</AnimatePresence></motion.ul>}
         <Link className="home-shelf-more" to={filter ? `/san-pham?${new URLSearchParams({ category: filter }).toString()}` : '/san-pham'}>Xem tất cả sản phẩm <span aria-hidden="true">→</span></Link>
       </section>
-      <section className="home-section" id="trips-title">
-        <p className="home-kicker">BA CHUYẾN ĐI</p><h2>Mỗi cuộc hẹn, một niềm vui.</h2>
-        <div className="home-trip-grid" role="region" aria-label="Danh sách chuyến đi" tabIndex={0}>{trips.map((trip) => <article className="home-trip" key={trip.title}><img src={trip.image} alt="" loading="lazy" /><h3>{trip.title}</h3></article>)}</div>
+      <section className="home-section home-trips" id="trips-title">
+        <p className="home-kicker">BA CHUYẾN ĐI · VÔ VÀN KỶ NIỆM</p><h2>Mỗi chuyến đi một bộ đồ</h2><p className="home-trips-intro">Chọn một cuộc vui, để DAYORA giúp bạn chuẩn bị phần còn lại.</p>
+        <div className="home-trip-grid" role="region" aria-label="Danh sách chuyến đi" tabIndex={0}>{trips.map((trip) => <Link className="home-trip" key={trip.code} to={`/tao-bo?scenario=${trip.code}`}><img src={trip.image} alt="" loading="lazy" /><div className="home-trip-copy"><h3>{trip.title}</h3><p>{trip.description}</p><span>Tạo bộ {trip.title.toLocaleLowerCase('vi')} →</span></div></Link>)}</div>
       </section>
       <section className="home-section home-offers" id="promotions">
-        <p className="home-kicker">ƯU ĐÃI</p><h2>Thêm niềm vui cho chuyến đi.</h2>
-        {promotions.loading ? <p role="status">Đang tải ưu đãi...</p> : promotions.error ? <p role="alert">Chưa tải được ưu đãi. <button type="button" onClick={promotions.retry}>Thử lại</button></p> : !promotions.data?.length ? <p>Hiện chưa có ưu đãi đang áp dụng.</p> : <div className="home-offer-grid">{promotions.data.map((promotion) => <article key={promotion.id}>{promotion.imageUrl && <img src={promotion.imageUrl} alt="" loading="lazy" />}<h3>{promotion.title}</h3>{promotion.subtitle && <p>{promotion.subtitle}</p>}</article>)}</div>}
-      </section>
-      <section className="home-section home-faq" id="faq">
-        <p className="home-kicker">CÂU HỎI THƯỜNG GẶP</p><h2>Chuẩn bị chuyến đi cùng DAYORA.</h2>
-        {faqs.map((faq) => <FaqItem key={faq.question} {...faq} />)}
+        <div className="home-offers-layout"><div className="home-offer-panel"><p className="home-kicker">MỘT CHÚT NIỀM VUI</p><h2>Ưu đãi đang có</h2>
+          {promotions.loading ? <p role="status">Đang tải ưu đãi...</p> : promotions.error ? <p role="alert">Chưa tải được ưu đãi. <button type="button" onClick={promotions.retry}>Thử lại</button></p> : !promotions.data?.length ? <p>Hiện chưa có ưu đãi đang áp dụng.</p> : <div className="home-promotion-list">{promotions.data.map((promotion) => <article key={promotion.id}>{promotion.imageUrl && <img src={promotion.imageUrl} alt="" loading="lazy" />}<div><h3>{promotion.title}</h3>{promotion.subtitle && <p>{promotion.subtitle}</p>}{promotion.linkUrl && (/^\/(?!\/)/.test(promotion.linkUrl) ? <Link to={promotion.linkUrl}>Xem ưu đãi →</Link> : /^https?:\/\//i.test(promotion.linkUrl) ? <a href={promotion.linkUrl} target="_blank" rel="noopener noreferrer">Xem ưu đãi →</a> : null)}</div></article>)}</div>}</div>
+          <div className="home-shipping-panel"><p className="home-kicker">GIAO HÀNG CÙNG DAYORA</p><h2>Phí giao hàng</h2><p>Chuẩn bị cho chuyến đi, bắt đầu từ một đơn hàng thật nhẹ nhàng.</p><dl><div><dt>Nội thành TP.HCM</dt><dd>20.000đ</dd></div><div><dt>Ngoại thành TP.HCM</dt><dd>30.000đ</dd></div><div><dt>Tỉnh khác</dt><dd>40.000đ</dd></div></dl><p className="home-shipping-note">Miễn phí giao trong TP.HCM cho đơn từ 500.000đ sau giảm giá.</p></div></div>
       </section>
       <section className="home-cta" id="cta"><p className="home-kicker">SẴN SÀNG LÊN ĐƯỜNG?</p><h2>Gói gọn đồ dùng,<br />mở trọn cuộc vui.</h2><Link to="/tao-bo">Tạo bộ cho chuyến đi →</Link></section>
     </div>
