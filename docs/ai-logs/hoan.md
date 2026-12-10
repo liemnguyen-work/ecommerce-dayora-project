@@ -7991,3 +7991,12 @@ Codex added a failing cancellation test, then changed pending payment records to
 * Task: PRJ-P6-BD1-5.5
 
 Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc về phối hợp tích hợp với Thành. Codex ghi lại các câu trả lời; việc đối chiếu frontend và kiểm tra luồng tích hợp vẫn chưa hoàn tất. Chưa ghi nhận phần luyện thêm hai câu hỏi hay xác nhận checklist kiến thức.
+
+---
+
+## Phase 6 / hoan-20261210-sale-discount-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.1
+
+After confirming PRs #795 and #798 were merged, Codex added a failing preview test and calculated saleDiscount from regular and sale prices without changing the total. The test covers multiple items, a regular price and a zero sale price. Preview and pricing tests use mock data; the full API suite passed 385/385.

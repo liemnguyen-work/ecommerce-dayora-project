@@ -191,7 +191,14 @@ if (voucherCode) {
 }
 
 const subtotal = pricing.subtotal;
-const saleDiscount = 0;
+const saleDiscountValue = items.reduce(
+  (sum, item) => sum + BigInt(item.price - (item.salePrice ?? item.price)) * BigInt(item.quantity),
+  0n,
+);
+if (saleDiscountValue > BigInt(Number.MAX_SAFE_INTEGER)) {
+  throw new PricingError('INVALID_INPUT', 'Sale discount exceeds safe integer range');
+}
+const saleDiscount = Number(saleDiscountValue);
 const shippingFee = pricing.shippingFee;
 const shippingIsEstimate = pricing.shippingEstimated;
 const total = pricing.total;

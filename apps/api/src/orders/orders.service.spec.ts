@@ -75,6 +75,18 @@ describe('OrdersService - PRJ-P2-BD2-2', () => {
     prisma.voucherUsage.count.mockResolvedValue(0);
   });
 
+  it('reports sale discounts without changing the checkout total', async () => {
+    cart.get.mockResolvedValue({
+      subtotal: 190000, warnings: [], items: [
+        { id: 'a', skuId: 'a', quantity: 2, sku: { price: 100000, salePrice: 70000, effectivePrice: 70000 }, lineTotal: 140000 },
+        { id: 'b', skuId: 'b', quantity: 1, sku: { price: 50000, salePrice: null, effectivePrice: 50000 }, lineTotal: 50000 },
+        { id: 'c', skuId: 'c', quantity: 1, sku: { price: 10000, salePrice: 0, effectivePrice: 0 }, lineTotal: 0 },
+      ],
+    });
+    const result = await preview({});
+    expect(result).toMatchObject({ subtotal: 190000, saleDiscount: 70000, shippingFee: 30000, total: 220000 });
+  });
+
   it('áp dụng mã voucher nhập chữ thường', async () => {
     mockCart(200000);
     prisma.voucher.findUnique.mockResolvedValue({
