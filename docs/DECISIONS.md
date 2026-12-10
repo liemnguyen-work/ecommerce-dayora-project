@@ -26,7 +26,7 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | Mã | Câu hỏi | Phương án đề xuất | Trạng thái |
 |---|---|---|---|
 | D01 | Đếm SKU, định mức Kit | 30 SKU = 30 biến thể bán. Định mức + danh sách thiết yếu/tùy chọn mỗi tình huống lưu trong RuleSet v1 (JSON), PM + BD2 chốt | đề xuất |
-| D02 | Phí giao | Tạm tính khi chưa có địa chỉ: 30.000đ. Chính thức: HCM nội thành 20.000đ, ngoại thành 30.000đ, tỉnh khác 40.000đ; miễn phí HCM khi tiền hàng sau giảm ≥ 500.000đ | đề xuất |
+| D02 | Phí giao và vùng giao hàng | Tạm tính khi chưa đủ địa chỉ: 30.000 ₫. Trong TP. Hồ Chí Minh: “Phường …” là nội thành 20.000 ₫; “Xã …” hoặc “Đặc khu …” là ngoại thành 30.000 ₫. Tỉnh/thành khác: 40.000 ₫. Miễn phí trong TP. Hồ Chí Minh khi tiền hàng sau giảm ≥ 500.000 ₫. Vùng lấy từ tỉnh/thành và phường/xã/đặc khu khách chọn, không có ô tự tích nội/ngoại thành. | **chốt 10/12/2026**; ghi nhận theo PRJ-P6-PM-2.1 |
 | D03 | Kết hợp ưu đãi | Giá sale trên SKU + **1** voucher/đơn. Voucher tính trên tiền hàng sau sale, không trên phí giao. Giảm % làm tròn xuống, có trần `maxDiscount` | đề xuất |
 | D04 | Đăng nhập khi mua | Khách vãng lai xem hàng + thử Kit Builder; giỏ/checkout cần đăng nhập; bộ kit đang dở lưu `sessionStorage` và đưa vào giỏ sau khi đăng nhập | đề xuất |
 | D05 | Điều kiện đánh giá | Chỉ khi đơn đã thanh toán và đã giao; mỗi (user, sản phẩm, đơn) 1 đánh giá | đề xuất |
@@ -37,6 +37,21 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | D10 | Dashboard | Doanh thu = tổng `total` của đơn đã thanh toán, chưa hủy; bán chạy theo số lượng; mặc định 30 ngày gần nhất | đề xuất |
 | D11 | Innovation | FR18 (checklist + email nhắc) chỉ làm nếu cuối P5 core đạt; quyết định ở buổi chốt P5. Có thể thay bằng phương án khác nếu nhóm chốt và ghi CHANGELOG | đề xuất |
 | D12 | Đối soát webhook chưa tìm thấy đơn | Bổ sung bảng `PaymentWebhookEvent` độc lập, chống trùng `(provider, txnNo)`, lưu giao dịch đã xác thực ở trạng thái `UNMATCHED` trước khi trả HTTP 200. Giữ `Payment.orderId` và `OrderStatusLog.orderId` bắt buộc; không tạo đơn giả. Lỗi lưu trả 5xx; giao dịch lặp không phát sinh tác động lần hai. | chốt phương án 01/12/2026 bởi PM Liêm; Hoàn triển khai, Châu review model/migration/hợp đồng trước merge |
+
+### D02 — Quy tắc vùng giao hàng đã chốt ngày 10/12/2026
+
+| Tỉnh/thành khách chọn | Phường/xã/đặc khu khách chọn | Vùng do server xác định | Phí giao cơ bản |
+|---|---|---|---:|
+| TP. Hồ Chí Minh | “Phường …” | HCM_INNER — nội thành | 20.000 ₫ |
+| TP. Hồ Chí Minh | “Xã …” hoặc “Đặc khu …” | HCM_OUTER — ngoại thành | 30.000 ₫ |
+| Tỉnh/thành khác | Theo địa chỉ khách chọn | OTHER | 40.000 ₫ |
+
+- **Miễn phí:** cả hai vùng trong TP. Hồ Chí Minh được miễn khi **tiền hàng sau giảm từ 500.000 ₫ trở lên**. Tính theo giá sale hợp lệ của SKU rồi trừ giảm voucher hợp lệ; không cộng phí giao vào ngưỡng. Tỉnh/thành khác vẫn 40.000 ₫ tại ngưỡng này.
+- **Xác định vùng:** lấy tỉnh/thành và phường/xã/đặc khu trong địa chỉ khách chọn. Không có ô khách tự tích nội thành hoặc ngoại thành; server tính và kiểm tra lại vùng/phí, không tin cờ vùng do khách tự khai.
+- **Chưa đủ địa chỉ:** phí giao tạm tính 30.000 ₫, chưa áp ngưỡng miễn phí của địa chỉ đã xác định; tính lại khi có địa chỉ hợp lệ và trước khi chốt đơn. Địa chỉ trong TP. Hồ Chí Minh thiếu tiền tố nhận diện không được tự coi là nội thành.
+- **Biên kiểm thử:** 499.999 ₫ sau giảm vẫn chịu phí theo vùng; 500.000 ₫ sau giảm được miễn tại TP. Hồ Chí Minh. Nếu trước giảm đạt ngưỡng nhưng sau giảm thấp hơn ngưỡng thì chưa được miễn.
+
+Đối chiếu ngày 11/12/2026 tại [fad8a70](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/fad8a7003e31b5aab7d7ce675f33ac9b5d359414): [xác định vùng/phí](../apps/api/src/pricing/shipping.ts), [tính tiền sau giảm](../apps/api/src/pricing/pricing.ts), [cấu hình phí trong seed](../apps/api/prisma/seed.ts), [địa chỉ checkout](../apps/web/src/pages/CheckoutPage.tsx). Code đọc phí/ngưỡng từ ShippingRate; bước tài liệu này không chạy seed hoặc xác nhận cấu hình database triển khai đã đồng bộ.
 
 ## Ghi chú dữ liệu
 - Chỗ dữ liệu sản phẩm mâu thuẫn (xem [PITFALLS](learning/PITFALLS.md#b1)): ghi ngày, quyết định, người duyệt ở đây.

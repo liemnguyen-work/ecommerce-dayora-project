@@ -8582,3 +8582,58 @@ AI kiểm số commit, SHA duy nhất, task/log, ánh xạ Author/GitHub và rev
 - Bảy PR mẫu đã merge: 761,794,792,800,777,765,789; PR803 đang chờ review tại lúc đọc.
 - Link nội bộ/fence/JSON và git diff --check được kiểm; không chạy lại test chức năng vì chỉ thêm tài liệu/script phân tích Git.
 - Nhật ký chỉ nối thêm, bảo toàn các mục trước; không gộp các nhật ký cục bộ ở worktree P4.
+
+---
+
+## P6 - Ghi quyết định vùng giao hàng / LIEM-20261211-P6SHIPPING-V8R-001
+
+* Thời gian ghi: 2026-12-11T02:23:24.350+07:00
+* Thời gian thực hiện: Đối chiếu code và ghi D02 ngày 11/12/2026; ngày chốt nghiệp vụ 10/12/2026 theo yêu cầu được cung cấp.
+* Mã phiên nhật ký: LIEM-20261211-P6SHIPPING-V8R
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-PM-2.1; P5 đã merge qua PR803
+
+### Công cụ
+
+Git, Node, Vitest và GitHub CLI.
+
+### Mục đích
+
+Ghi lại quy tắc vùng/phí giao đã chốt vào D02 để backend, frontend và QA dùng cùng nguồn.
+
+### Prompt
+
+Tóm lược: Liêm giao PRJ-P6-PM-2.1. D02 cần ghi ngày chốt 10/12, phân vùng theo tỉnh và tiền tố phường/xã/đặc khu, mức phí 20.000/30.000/40.000 đồng, ngưỡng miễn phí 500.000 đồng sau giảm trong TP. Hồ Chí Minh, không còn ô khách tự tích vùng.
+
+### Kết quả đề xuất
+
+Tạo nhánh prj/p6-pm-2 từ origin/main fad8a7003e31b5aab7d7ce675f33ac9b5d359414 trong worktree riêng. PR803 đã MERGED; worktree P5 và nhật ký chưa commit được giữ nguyên.
+
+Sửa đúng dòng D02 và thêm chi tiết D02 trong docs/DECISIONS.md. Trạng thái chốt 10/12/2026 theo quyết định đã được cung cấp; không tự chốt các D khác. Nêu rõ HCM_INNER/HCM_OUTER/OTHER, ngưỡng sau giá sale/voucher không gồm phí giao, biên 499.999/500.000, tạm tính khi chưa đủ địa chỉ và server suy vùng từ địa chỉ chọn.
+
+Đọc shipping.ts, pricing.ts, cấu hình ShippingRate trong seed, phần preview/create order, AddressDto và lựa chọn tỉnh/phường ở CheckoutPage. Các mức phí đọc từ cấu hình, không hardcode thành quyết định mới. Không có ô tự tích vùng trong form đã đối chiếu. Không chạy seed hoặc đọc database live để xác nhận cấu hình chung.
+
+Đọc AGENTS, quy tắc/mẫu log và hướng dẫn phase thực có ở phases/P6-testing-innovation/PM-Liem/P6-PM-Liem.md. Lộ trình LP-PM-Liem-P6.md và đường dẫn phase phiên âm trong mô tả không có ở checkout; dùng task chi tiết và nguồn thực, không tự tạo các tài liệu hướng dẫn thuộc bước sau.
+
+Chạy hai file test có sẵn shipping.spec.ts và pricing.spec.ts: 12/12 Pass, 0 Fail, exit 0; mỗi file 6 ca. Chỉ dùng thư viện cục bộ đã cài qua junction, không dùng database.
+
+### Phản biện
+
+Ngày quyết định 10/12 là thông tin task được Liêm cung cấp, khác ngày AI ghi tài liệu 11/12. Test local chứng minh các ca trong phạm vi đó, không xác nhận ShippingRate trên Supabase hoặc toàn luồng deploy đã nghiệm thu. Không mở rộng sang năm bước P6-PM-2 còn lại. Địa danh bắt buộc trong chính sách được giữ nguyên; không thêm tên cá nhân hoặc đích ngoài phạm vi nhóm.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu ghi lại quy tắc đã chốt, không thay đổi nghiệp vụ. Tiếp tục một commit cho bước .1 trên nhánh mới và chuẩn bị PR review; không sửa code/configuration/database hoặc tự đóng issue.
+
+### Người kiểm tra
+
+AI đối chiếu nguồn phí/vùng, dữ liệu seed và UI/DTO, đọc JSON test và kiểm diff. Chưa có review tài liệu mới của thành viên.
+
+### Kiểm tra và minh chứng
+
+- docs/DECISIONS.md: D02 và mục chi tiết.
+- npm test -w api -- src/pricing/shipping.spec.ts src/pricing/pricing.spec.ts --reporter=json --outputFile=<JSON ngoài repo>: 12/12 Pass.
+- JSON cục bộ: C:/Users/MYPC/AppData/Local/Temp/dayora-p6-pm21-shipping.json.
+- Nguồn fad8a7003e31b5aab7d7ce675f33ac9b5d359414; code backend/frontend và các quyết định khác giữ nguyên.
+- Log chỉ nối thêm và bảo toàn byte trước; worktree P5 không bị sửa trong task này.
