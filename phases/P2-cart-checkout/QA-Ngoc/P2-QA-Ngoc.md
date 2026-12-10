@@ -30,7 +30,7 @@ Liệt kê các ca biên đã có. Đề xuất 8 ca kiểm thử tay cho giỏ 
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 - `apps/api/src/pricing/pricing.spec.ts` (đọc)
 - `apps/api/src/orders/checkout.service.spec.ts` (đọc)
 

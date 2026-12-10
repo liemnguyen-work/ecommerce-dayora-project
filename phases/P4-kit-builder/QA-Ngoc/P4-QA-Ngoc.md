@@ -31,7 +31,7 @@ Lập bảng 33 ca: tên, đầu vào, kết quả mong đợi, quy tắc R nào
 
 ## 2. File/thư mục bạn phụ trách
 - `apps/api/src/kit/kit-engine.spec.ts` (đọc)
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

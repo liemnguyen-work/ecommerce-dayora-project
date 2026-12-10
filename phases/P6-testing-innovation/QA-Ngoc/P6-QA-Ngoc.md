@@ -20,7 +20,7 @@ dates: "09/12 – 15/12/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 - `apps/web/e2e/ (nếu có Playwright)`
 - `docs/report/BUG-REPORT.md`
 

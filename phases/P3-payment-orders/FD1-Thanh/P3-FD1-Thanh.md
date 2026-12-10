@@ -6,7 +6,7 @@ phase: P3
 dates: "18/11 – 24/11/2026"
 ---
 
-> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+> **Cập nhật 11/12/2026 — K12:** Hướng dẫn dùng SePay Test mode, xác thực Apikey và webhook. Xem [route hiện hành](../../ROUTES-AND-OWNERSHIP.md) và ARCHITECTURE mục 4.4. Đã đổi cổng; kết quả kiểm thử luồng trước đây không chứng minh SePay đã đạt.
 
 # P3 · FD1 Thành — Frontend 1 — khách hàng
 
@@ -16,15 +16,15 @@ Tại trang chi tiết đơn, bấm **Thanh toán bằng chuyển khoản QR**. 
 
 Trong khi chờ, web kiểm tra đơn mỗi 3 giây và dừng khi hết hạn hoặc rời trang. Khi backend xác nhận `PAID`, web mở `/thanh-toan/ket-qua?orderId=…`. Trang kết quả đọc `GET /orders/:id` để phân biệt đã thanh toán, hết hạn và chưa thanh toán. Khi thử, dùng môi trường SePay Test mode đã được nhóm cấu hình.
 
-Các ví dụ về VNPay, Return và IPN bên dưới thuộc luồng cũ. Kết quả kiểm tra trước đây được giữ làm minh chứng lịch sử.
+Luồng dưới đây dùng SePay hiện hành; không suy lại kết quả kiểm thử cũ thành kết quả của webhook mới.
 
 > [!NOTE] Phase: [P3-OVERVIEW](../P3-OVERVIEW.md) (18/11 – 24/11/2026) · Vai trò: [ROLES](../../../docs/ROLES.md) · **Log AI của bạn:** [log cá nhân](../../../docs/ai-logs/thanh.md) · Mẫu: [mẫu log](../../../docs/ai-logs/TEMPLATE.md)
 
-**Mục tiêu chung của phase:** Thanh toán VNPay Sandbox đủ ca thành công/thất bại/hủy/sai chữ ký/sai tiền/lặp; trạng thái đơn 3 trục; admin xử lý đơn; khách theo dõi đơn và đánh giá sau mua.
+**Mục tiêu chung của phase:** SePay Test mode: QR chuyển khoản, webhook đúng/sai khóa, sai số tiền, gửi lặp và đến muộn; trạng thái đơn 3 trục; quản trị đơn, theo dõi và đánh giá sau mua.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Tự làm + commit: nút "Thanh toán VNPay" gọi API lấy URL rồi chuyển hướng
-- [ ] Tự làm + commit: trang `/checkout/result` đọc trạng thái đơn từ API (không tin query string)
+- [ ] Nút thanh toán gọi `POST /payments/sepay/:orderId`, hiển thị QR/số tiền/nội dung và thời hạn; khách chuyển khoản.
+- [ ] Tự làm + commit: trang `/thanh-toan/ket-qua` đọc trạng thái đơn từ API (không tin query string)
 - [ ] Tự làm + commit: Đơn của tôi, chi tiết đơn, timeline
 - [ ] Tự làm + commit: form đánh giá chỉ hiện khi đủ điều kiện (D05)
 
@@ -37,7 +37,7 @@ Các ví dụ về VNPay, Return và IPN bên dưới thuộc luồng cũ. Kết
 ```text
 Đây là OrderPage.tsx và PaymentResultPage.tsx của DAYORA:
 <dán code>
-Giải thích: bấm "Thanh toán qua VNPay" → web gọi API nào → chuyển sang VNPay → quay về trang kết quả đọc gì?
+Giải thích: bấm thanh toán QR → gọi API nào → khách chuyển khoản → webhook cập nhật → web hỏi lại trạng thái và mở trang kết quả đọc gì?
 Vì sao trang kết quả không tự đánh dấu đã thanh toán? Hỏi tôi 3 câu.
 ```
 
@@ -50,8 +50,8 @@ Vì sao trang kết quả không tự đánh dấu đã thanh toán? Hỏi tôi 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
 |---|---|---|---|---|
-| 1 | Chuyển hướng trang (window.location) | Sang cổng VNPay | [Tài liệu](https://developer.mozilla.org/en-US/docs/Web/API/Location/assign) | Giải thích vì sao không mở iframe |
-| 2 | Polling trạng thái | IPN có thể đến sau Return | [Tài liệu](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) | Hỏi lại API mỗi 2 giây tối đa 30 giây |
+| 1 | Hiển thị QR và trạng thái chờ | Khách chuyển đúng nội dung/số tiền | [Luồng thanh toán](../../../docs/ARCHITECTURE.md) | QR hiển thị chưa chứng minh đã thanh toán |
+| 2 | Polling trạng thái | Webhook có thể đến sau lúc web hỏi trạng thái | [Tài liệu](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) | Hỏi lại API mỗi 2 giây tối đa 30 giây |
 
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
@@ -62,8 +62,8 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Thành, vai trò Frontend 1 — khách hàng trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
-Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán VNPay, đơn hàng, tồn kho, đánh giá.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
+Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán SePay, đơn hàng, tồn kho, đánh giá.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
 không viết code thay tôi khi tôi chưa yêu cầu; nếu không chắc thì nói không chắc.
@@ -84,12 +84,12 @@ Bắt đầu bằng việc hỏi tôi đã biết gì về <chủ đề đầu t
 ```text
 Đây là PaymentResultPage.tsx:
 <dán>
-Vì sao trang này hỏi lại API thay vì tin tham số vnp_ResponseCode trên URL? Nếu IPN đến chậm thì trang hiển thị gì?
+Vì sao trang kết quả hỏi lại API thay vì tin trạng thái trên URL? Nếu webhook chưa được xử lý thì giao diện hiển thị gì?
 ```
 
 ### 4. Luyện sửa: đổi hiển thị
 ```text
-GV yêu cầu "hiện mã giao dịch VNPay trong chi tiết đơn". Dữ liệu này nằm ở bảng nào? Cần API trả thêm gì? Hướng dẫn tôi tự sửa.
+GV yêu cầu "hiện mã giao dịch SePay trong chi tiết đơn". Dữ liệu này nằm ở bảng nào? Cần API trả thêm gì? Hướng dẫn tôi tự sửa.
 ```
 
 ### 5. Luyện bảo vệ (cuối phase)

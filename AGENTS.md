@@ -26,9 +26,11 @@ AI hỗ trợ phân tích, giải thích, viết mã, sửa lỗi, kiểm thử 
 
 ## 2. Scope
 
-### Giai đoạn hiện tại: Bài tập nhóm Buổi 2 (HTML5 & CSS3)
+### Giai đoạn hiện tại: P6 — kiểm thử tổng và Innovation
 
-Đang làm giao diện tĩnh trong thư mục `session2/`. Mọi việc trong thư mục này theo `session2/AGENTS.md`: chỉ HTML5 và CSS3, không JavaScript, không framework, không React/NestJS/database. Hướng dẫn từng bước và phân công: `docs/SESSION2-GUIDE.md`. Công nghệ ở mục 1 là kế hoạch các phase sau; không cài hay tạo cấu trúc React/NestJS khi chưa có Issue giao việc.
+Cập nhật ngày 11/12/2026: repo đã có hai ứng dụng `apps/web/` (React/Vite) và `apps/api/` (NestJS/Prisma), cùng workspace npm, mã nghiệp vụ và kiểm thử. Làm theo task/nhánh của phase đang được giao; xem `PROJECT.md`, `docs/PROGRESS.md`, `docs/ROADMAP.md` và hướng dẫn tương ứng trong `phases/`. Không coi mã đã có, issue đóng và nghiệm thu môi trường triển khai là cùng một trạng thái.
+
+Buổi 2 và Buổi 3 là phạm vi bài tập riêng còn lưu trong `session2/` và `session3/`. Chỉ khi làm trong thư mục nào mới đọc thêm AGENTS ở thư mục đó. Giới hạn chỉ HTML5/CSS3 của `session2/AGENTS.md` áp dụng cho Buổi 2; không áp đặt lên ứng dụng React/NestJS đang có. Hướng dẫn bài tập ở `docs/SESSION2-GUIDE.md`.
 
 ### Điều hướng tài liệu
 
@@ -199,6 +201,6 @@ Không tự quyết định chính sách nghiệp vụ chưa được nhóm th�
 
 Không bịa kết quả khảo sát, kiểm thử, triển khai hoặc đóng góp.
 
-Đầu ra AI phải được thành viên phụ trách kiểm tra và ghi nhận trung thực trong log cá nhân được dẫn từ AI_USAGE_LOG.md.
+Đầu ra AI phải được thành viên phụ trách kiểm tra và ghi nhận trung thực trong log cá nhân được dẫn từ `docs/ai-logs/AI_USAGE_LOG.md`.
 
 Cập nhật tài liệu này khi nhóm thống nhất thay đổi công nghệ, kiến trúc hoặc quy trình.

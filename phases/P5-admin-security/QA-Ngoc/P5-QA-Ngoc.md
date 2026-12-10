@@ -31,7 +31,7 @@ Viết 8 ca kiểm thử bảo mật tay: IDOR (xem đơn người khác), khác
 
 ## 2. File/thư mục bạn phụ trách
 - `apps/api/src/common/security.spec.ts` (đọc)
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 - `docs/report/CH4-security.md` (phần test)
 
 ## 3. Kiến thức cần học (theo thứ tự)

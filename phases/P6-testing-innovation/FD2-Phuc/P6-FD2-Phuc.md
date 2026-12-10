@@ -12,7 +12,8 @@ dates: "09/12 – 15/12/2026"
 **Mục tiêu chung của phase:** Chạy toàn bộ bộ test, test đồng thời, thử nghiệm 8 người dùng; sửa lỗi; nếu core đạt thì làm FR18 checklist + email nhắc.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Sửa bug UI admin
+- [ ] Sửa bug UI admin; tìm/lọc/phân trang và hiển thị trên điện thoại theo task P6.
+- [ ] Nút Google/Facebook và callback `/dang-nhap/callback`; chính sách `/chinh-sach-bao-mat`; phối hợp FD1 tích hợp router.
 - [ ] Nếu làm FR18: màn nhật ký email nhắc (đã gửi, lỗi, hủy)
 - [ ] Kiểm tra mọi form admin có thông báo thành công/lỗi
 - [ ] Ôn bảo vệ: tự sửa 2 bài trong admin
@@ -20,7 +21,10 @@ dates: "09/12 – 15/12/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/web/src/pages/admin/`
+- `apps/web/src/pages/AdminPage.tsx` và `apps/web/src/admin.css` — quản trị.
+- `apps/web/src/pages/LoginPage.tsx`, `apps/web/src/pages/PrivacyPage.tsx`, `apps/web/src/lib/auth.tsx` — OAuth/callback và chính sách.
+
+Router tại App.tsx và header do FD1 giữ đầu mối: phối hợp để khai `/dang-nhap/callback`, `/chinh-sach-bao-mat` hoặc mục Quản trị, không tự nhận cả thư mục pages. index.css do PD sở hữu. Xem [phân công P6](../../ROUTES-AND-OWNERSHIP.md#phân-công-p6).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

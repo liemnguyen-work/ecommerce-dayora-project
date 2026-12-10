@@ -242,6 +242,6 @@ Innovation (thay FR18) chỉ làm khi nhóm chốt ở cuối P5 và ghi vào [D
 | PRJ-P6-BD1-3 | BD1 Hoàn | Engine tự tính số lượng khi đổi SKU, `overBy` trong lỗi R05, AI "mua lại" món tự lo | `kit-engine.spec.ts`, `kit-ai.spec.ts` | PRJ-P6-BD1-1 |
 | PRJ-P6-FD1-2 | FD1 Thành | Kit Builder: "Chọn món", lỗi tại món, nút nâng ngân sách | — | PRJ-P6-BD1-3, PRJ-P6-FD1-1 |
 | PRJ-P6-FD2-1 | FD2 Phúc | Quản trị trên điện thoại + tìm/lọc/phân trang đơn và tài khoản | — | PRJ-P5-FD2-1 |
-| PRJ-P6-FD2-2 | FD2 Phúc | Nút Google/Facebook, trang `/login/callback`, trang chính sách `/privacy-policy` | — | PRJ-P6-BD1-2, PRJ-P1-FD2-1 |
+| PRJ-P6-FD2-2 | FD2 Phúc | Nút Google/Facebook, trang `/dang-nhap/callback`, trang chính sách `/chinh-sach-bao-mat` | — | PRJ-P6-BD1-2, PRJ-P1-FD2-1 |
 
 Tổng: 88 task (10 bài tập Buổi 2 + 78 task đồ án). P7 không có task code mới: đóng gói, báo cáo, bảo vệ theo [P7-OVERVIEW](../phases/P7-release-defense/P7-OVERVIEW.md).

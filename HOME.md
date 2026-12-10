@@ -7,7 +7,7 @@ Mọi tài liệu là `.md`, xem trực tiếp trên GitHub. Mới vào nhóm: �
 
 - **Bắt đầu:** [README](README.md) · [PROJECT](PROJECT.md) · [ROLES](docs/ROLES.md) · [PHASES](phases/PHASES.md) · [ROADMAP](docs/ROADMAP.md)
 - **Bài tập trên lớp (làm trước):** [ASSIGNMENTS](docs/ASSIGNMENTS.md) · Buổi 2: [SESSION2-GUIDE](docs/SESSION2-GUIDE.md)
-- **Tiến độ repo chung:** [PROGRESS](docs/PROGRESS.md) (sinh bằng `npm run roadmap:report`) · bảng theo dõi trong từng `phases/P*/P*-OVERVIEW.md`
+- **Tiến độ repo chung:** [PROGRESS](docs/PROGRESS.md) (số liệu GitHub và đối chiếu P6; `roadmap:report` dùng để lấy bảng thống kê) · bảng theo dõi trong từng `phases/P*/P*-OVERVIEW.md`
 - **Yêu cầu & thiết kế:** [REQUIREMENTS](REQUIREMENTS.md) · [PROJECT_PLAN](PROJECT_PLAN.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DECISIONS](docs/DECISIONS.md) · [CHANGELOG](docs/CHANGELOG.md) · [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md)
 - **Nghiệp vụ:** [business-workflow](docs/business-workflow.md) · [user-roles](docs/user-roles.md) · [competitor-analysis](docs/competitor-analysis.md)
 - **Học:** [LEARNING-PATH](docs/learning/LEARNING-PATH.md) · [PITFALLS](docs/learning/PITFALLS.md) · thư mục riêng `docs/learning/<VAI>-<Tên>/`

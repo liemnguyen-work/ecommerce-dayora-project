@@ -21,7 +21,7 @@ dates: "16/12 – 22/12/2026"
 
 ## 2. File/thư mục bạn phụ trách
 - `docs/report/CH4-test-report.md`
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |

@@ -6,19 +6,19 @@ phase: P3
 dates: "18/11 – 24/11/2026"
 ---
 
-> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+> **Cập nhật 11/12/2026 — K12:** Hướng dẫn dùng SePay Test mode, xác thực Apikey và webhook. Xem [route hiện hành](../../ROUTES-AND-OWNERSHIP.md) và ARCHITECTURE mục 4.4. Đã đổi cổng; kết quả kiểm thử luồng trước đây không chứng minh SePay đã đạt.
 
 # P3 · DO Kiệt — DevOps
 
 > [!NOTE] Phase: [P3-OVERVIEW](../P3-OVERVIEW.md) (18/11 – 24/11/2026) · Vai trò: [ROLES](../../../docs/ROLES.md) · **Log AI của bạn:** [log cá nhân](../../../docs/ai-logs/kiet.md) · Mẫu: [mẫu log](../../../docs/ai-logs/TEMPLATE.md)
 
-**Mục tiêu chung của phase:** Thanh toán VNPay Sandbox đủ ca thành công/thất bại/hủy/sai chữ ký/sai tiền/lặp; trạng thái đơn 3 trục; admin xử lý đơn; khách theo dõi đơn và đánh giá sau mua.
+**Mục tiêu chung của phase:** SePay Test mode: QR chuyển khoản, webhook đúng/sai khóa, sai số tiền, gửi lặp và đến muộn; trạng thái đơn 3 trục; quản trị đơn, theo dõi và đánh giá sau mua.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Đăng ký VNPay Sandbox (cùng BD1), đặt VNP_* trên Render
-- [ ] Cấu hình IPN URL public HTTPS trên cổng sandbox trỏ Render
+- [ ] Dùng tài khoản SePay Test mode do PM đứng tên; cấu hình SEPAY_ACCOUNT_NUMBER, SEPAY_ACCOUNT_NAME, SEPAY_BANK, SEPAY_WEBHOOK_KEY trên API đúng môi trường.
+- [ ] Cấu hình webhook HTTPS công khai trỏ API QA `/api/payments/sepay/webhook`; nhận khóa qua kho chung và đối chiếu với biến backend.
 - [ ] Render free ngủ sau 15 phút: thiết lập cách đánh thức trước demo (ghi vào RUNBOOK)
-- [ ] Kiểm tra secret VNPay không xuất hiện trong repo/log
+- [ ] Kiểm tra khóa SePay không xuất hiện trong repo/log/frontend.
 
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
@@ -29,7 +29,7 @@ dates: "18/11 – 24/11/2026"
 ```text
 Đây là render.yaml và .env.example của DAYORA:
 <dán, KHÔNG dán giá trị thật>
-Hướng dẫn tôi từng bước thêm biến VNPay trên Render và khai IPN URL trên trang VNPay Sandbox. Vì sao IPN phải là URL public?
+Hướng dẫn cấu hình bốn biến SEPAY_* trên Render và webhook trong SePay Test mode bằng tên biến, không hiện giá trị thật. Vì sao URL phải công khai HTTPS và trỏ đúng môi trường QA?
 ```
 
 ## 2. File/thư mục bạn phụ trách
@@ -40,8 +40,8 @@ Hướng dẫn tôi từng bước thêm biến VNPay trên Render và khai IPN 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
 |---|---|---|---|---|
-| 1 | Webhook/IPN cần URL public | VNPay gọi server của mình | [Tài liệu](https://developer.mozilla.org/en-US/docs/Glossary/Webhook) | Giải thích vì sao localhost không nhận được IPN |
-| 2 | Quản lý secret | Hash secret VNPay là chìa khoá | [Tài liệu](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) | Bật secret scanning trên repo |
+| 1 | Webhook cần URL công khai | SePay gọi server QA | [RUNBOOK](../../../docs/RUNBOOK.md) | Localhost không phải endpoint công khai; phân biệt /api/health với route webhook |
+| 2 | Quản lý khóa webhook | Khóa chỉ ở SePay/backend và kho được cấp quyền | [Quy tắc bảo mật](../../../AGENTS.md) | Không chụp hoặc dán khóa vào bằng chứng |
 
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
@@ -52,8 +52,8 @@ Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay ph�
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Kiệt, vai trò DevOps trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
-Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán VNPay, đơn hàng, tồn kho, đánh giá.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
+Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán SePay, đơn hàng, tồn kho, đánh giá.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
 không viết code thay tôi khi tôi chưa yêu cầu; nếu không chắc thì nói không chắc.
@@ -70,9 +70,9 @@ Bắt đầu bằng việc hỏi tôi đã biết gì về <chủ đề đầu t
 4) Hỏi tôi 3 câu; chỉ khi tôi trả lời đúng mới coi như tôi đã hiểu.
 ```
 
-### 3. Kiểm tra cấu hình VNPay
+### 3. Kiểm tra cấu hình SePay
 ```text
-Liệt kê các biến cấu hình VNPay Sandbox cần cho dự án (TMN code, hash secret, URL, return URL, IPN URL), mỗi biến đặt ở đâu (Render, cổng VNPay, web), biến nào là bí mật.
+Liệt kê bốn biến SEPAY_* theo .env.example, URL webhook có tiền tố /api và nơi lưu khóa. Kiểm tra tên biến/đúng môi trường, không in giá trị. Vì sao Gửi thử HTTP 200 chưa chứng minh thanh toán đơn QA thành công?
 ```
 
 ### 4. Kế hoạch chống Render ngủ
@@ -97,15 +97,15 @@ Chỉ dùng thông tin có trong cuộc trò chuyện. Không tự điền Phả
 Sau đó **tự viết** các phần còn trống bằng lời của bạn và **nối thêm vào cuối** log cá nhân theo [quy tắc ghi log](../../../docs/ai-logs/ai-logging-rules.md). Không sửa mục cũ.
 
 ## 5. Minh chứng cần có trước khi kết thúc phase
-- [ ] IPN nhận được trên Render (ảnh log)
+- [ ] Webhook tới đúng API; có SHA/thời gian/HTTP và log đã che bí mật; phối hợp QA đối chiếu đơn và tồn
 - [ ] RUNBOOK chống ngủ
 - [ ] Ảnh secret scanning bật
 - [ ] Ít nhất 1 mục AI-LOG thật trong [log cá nhân](../../../docs/ai-logs/kiet.md)
 - [ ] Commit/PR mang tên tài khoản GitHub của bạn (xem [ROLES](../../../docs/ROLES.md))
 
 ## 6. Câu hỏi GV có thể hỏi — tự trả lời được thì đạt
-1. Vì sao IPN không gọi được về localhost?
-2. Nếu hash secret bị lộ thì hậu quả gì?
+1. Vì sao webhook cần URL công khai và phải xác minh đúng môi trường?
+2. Nếu khóa webhook SePay bị lộ, cần phối hợp thu hồi/đổi khóa và đối chiếu cấu hình thế nào?
 
 ## Liên kết
 [REQUIREMENTS](../../../REQUIREMENTS.md) · [ARCHITECTURE](../../../docs/ARCHITECTURE.md) · [DECISIONS](../../../docs/DECISIONS.md) · [DESIGN-SYSTEM](../../../docs/DESIGN-SYSTEM.md) · [PROJECT](../../../PROJECT.md)
