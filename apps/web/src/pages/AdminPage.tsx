@@ -280,6 +280,7 @@ function Users() {
             </table>
           </div>
         )}
+        <Pager page={data.page} total={data.total} size={20} onPage={setPage} />
       </>}
       <button type="button" disabled={loading || saving} onClick={() => { void reload(); }} className="admin-button">
         {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}
@@ -817,6 +818,19 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
   );
 }
 
+function Pager({ page, total, size, onPage }: { page: number; total: number; size: number; onPage: (page: number) => void }) {
+  const last = Math.max(1, Math.ceil(total / size));
+  if (last === 1) return null;
+
+  return (
+    <nav className="admin-pager flex flex-wrap items-center gap-3" aria-label="Phân trang">
+      <button type="button" className="admin-button" disabled={page <= 1} onClick={() => onPage(page - 1)}>‹ Trước</button>
+      <span>Trang {page}/{last} · {total} mục</span>
+      <button type="button" className="admin-button" disabled={page >= last} onClick={() => onPage(page + 1)}>Sau ›</button>
+    </nav>
+  );
+}
+
 function SearchBox({ label, placeholder, maxLength, onSearch }: { label: string; placeholder: string; maxLength: number; onSearch: (value: string) => void }) {
   const [value, setValue] = useState('');
 
@@ -895,10 +909,7 @@ function Orders() {
               </table>
             </div>
           )}
-          <nav className="flex flex-wrap items-center gap-3" aria-label="Phân trang đơn hàng">
-            <button type="button" className="admin-button" disabled={data.page <= 1} onClick={() => { setPage(data.page - 1); setOpenedId(null); }}>Trang trước</button>
-            <button type="button" className="admin-button" disabled={data.page >= data.totalPages} onClick={() => { setPage(data.page + 1); setOpenedId(null); }}>Trang sau</button>
-          </nav>
+          <Pager page={data.page} total={data.total} size={10} onPage={nextPage => { setPage(nextPage); setOpenedId(null); }} />
         </>
       )}
       <button type="button" className="admin-button" disabled={loading} onClick={() => { void reload(); }}>{loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}</button>
