@@ -149,7 +149,7 @@ function Products() {
       {data && (data.length === 0
         ? <p>Chưa có sản phẩm.</p>
         : <div className="admin-table-wrap" tabIndex={0}>
-          <table className="admin-table">
+          <table className="admin-table admin-cards">
             <caption className="sr-only">Sản phẩm và các biến thể SKU; giá tính bằng đồng Việt Nam</caption>
             <thead><tr>{['Sản phẩm / SKU', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
             <tbody>
@@ -159,18 +159,18 @@ function Products() {
                     <Link to={`/san-pham/${encodeURIComponent(product.slug)}`} className="underline underline-offset-4">{product.name}</Link>
                     <span className="ml-3 text-sm font-normal">{product.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span>
                   </th>
-                  <td className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
+                  <td data-label="Hành động" className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
                 </tr>
-                {product.skus.length === 0 && <tr><td colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
+                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
                 {product.skus.map(sku => {
                   const formId = `sku-${sku.id}`;
                   return <tr key={sku.id} className="border-b border-ink/15">
                     <th scope="row" className="p-3 font-normal"><form id={formId} onSubmit={event => { void saveSku(event, sku); }} />{sku.code} · {sku.color || 'Không phân màu'}<span className="block text-sm">{sku.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span></th>
-                    <td className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
-                    <td className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
-                    <td className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
-                    <td className="p-3">{sku.reserved}</td>
-                    <td className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
+                    <td data-label="Giá (đ)" className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
+                    <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
+                    <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
+                    <td data-label="Đang giữ" className="p-3">{sku.reserved}</td>
+                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
                   </tr>;
                 })}
               </Fragment>)}
@@ -242,16 +242,16 @@ function Users() {
         <p>Tổng số: {data.total} tài khoản. Trang {data.page}, hiển thị {data.items.length} tài khoản.</p>
         {data.items.length === 0 ? <p>Chưa có tài khoản.</p> : (
           <div className="admin-table-wrap" tabIndex={0}>
-            <table className="admin-table">
+            <table className="admin-table admin-cards">
               <caption className="sr-only">Danh sách tài khoản và trạng thái hoạt động</caption>
               <thead><tr>{['Họ tên và email', 'Vai trò', 'Số đơn hàng', 'Ngày tạo', 'Hoạt động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
               <tbody>{data.items.map(account => (
                 <tr key={account.id} className="border-b border-ink/15">
                   <th scope="row" className="p-3 text-left font-normal"><span className="block font-semibold">{account.fullName}</span><span className="break-all text-sm">{account.email}</span></th>
-                  <td className="p-3"><span className="whitespace-nowrap rounded-full bg-leaf px-3 py-1 text-sm">{account.role === 'ADMIN' ? 'Quản trị' : 'Khách'}</span></td>
-                  <td className="p-3">{account.orderCount}</td>
-                  <td className="whitespace-nowrap p-3"><time dateTime={account.createdAt}>{new Date(account.createdAt).toLocaleDateString('vi-VN')}</time></td>
-                  <td className="p-3">
+                  <td data-label="Vai trò" className="p-3"><span className="whitespace-nowrap rounded-full bg-leaf px-3 py-1 text-sm">{account.role === 'ADMIN' ? 'Quản trị' : 'Khách'}</span></td>
+                  <td data-label="Số đơn hàng" className="p-3">{account.orderCount}</td>
+                  <td data-label="Ngày tạo" className="whitespace-nowrap p-3"><time dateTime={account.createdAt}>{new Date(account.createdAt).toLocaleDateString('vi-VN')}</time></td>
+                  <td data-label="Hoạt động" className="p-3"><div>
                     <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
                       <input
                         type="checkbox"
@@ -265,7 +265,7 @@ function Users() {
                       <span className="whitespace-nowrap">{account.isActive ? 'Đang mở' : 'Đã khóa'}</span>
                     </label>
                     {account.id === actor?.id && <p id="admin-self-lock-help" className="text-sm">Không thể tự khóa tài khoản đang đăng nhập.</p>}
-                  </td>
+                  </div></td>
                 </tr>
               ))}</tbody>
             </table>
@@ -846,21 +846,21 @@ function Orders() {
           <p role="status">Tổng số: {data.total} đơn hàng. Trang {data.page}{data.totalPages > 0 ? ` / ${data.totalPages}` : ''}.</p>
           {data.items.length === 0 ? <p>Không có đơn hàng phù hợp.</p> : (
             <div className="admin-table-wrap">
-              <table className="admin-table admin-cards min-w-[900px]">
+              <table className="admin-table admin-cards">
                 <caption className="sr-only">Danh sách đơn hàng</caption>
                 <thead><tr>{['Mã đơn', 'Khách hàng', 'Tổng tiền', 'Trạng thái đơn', 'Thanh toán', 'Giao hàng', 'Thao tác'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
                 <tbody>{data.items.map(order => (
                   <Fragment key={order.id}>
                     <tr>
                       <th scope="row" data-label="Mã đơn"><span className="block" title={order.code}>#{order.code.slice(0, 8)}</span><time className="block text-sm font-normal" dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleString('vi-VN')}</time></th>
-                      <td data-label="Khách hàng"><span className="block">{order.recipientName}</span><span className="block break-all">{order.user.email}</span></td>
+                      <td data-label="Khách hàng"><span><span className="block">{order.recipientName}</span><span className="block break-all">{order.user.email}</span></span></td>
                       <td data-label="Tổng tiền">{formatPrice(order.total)}</td>
                       <td data-label="Trạng thái đơn">{orderStatusLabel[order.status] ?? 'Chưa xác định'}</td>
                       <td data-label="Thanh toán">{paymentLabel[order.paymentStatus] ?? 'Chưa xác định'}</td>
                       <td data-label="Giao hàng">{shippingLabel[order.shippingStatus] ?? 'Chưa xác định'}</td>
                       <td data-label="Thao tác"><button type="button" className="admin-button" aria-expanded={openedId === order.id} aria-controls={`order-${order.id}`} aria-label={`${openedId === order.id ? 'Đóng' : 'Xử lý'} đơn ${order.code}`} onClick={() => setOpenedId(openedId === order.id ? null : order.id)}>{openedId === order.id ? 'Đóng' : 'Xử lý'}</button></td>
                     </tr>
-                    {openedId === order.id && <tr id={`order-${order.id}`} className="admin-detail-row"><td colSpan={7}><OrderDetailPanel key={order.id} id={order.id} onChanged={async () => { setMessage('Đã cập nhật trạng thái đơn hàng.'); await reload(); }} /></td></tr>}
+                    {openedId === order.id && <tr id={`order-${order.id}`} className="admin-detail-row"><td data-label="Chi tiết đơn hàng" colSpan={7}><OrderDetailPanel key={order.id} id={order.id} onChanged={async () => { setMessage('Đã cập nhật trạng thái đơn hàng.'); await reload(); }} /></td></tr>}
                   </Fragment>
                 ))}</tbody>
               </table>
