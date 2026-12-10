@@ -1,6 +1,6 @@
 # Chương 4 · Bảo mật
 
-Phạm vi bản này: **PRJ-P5-PM-1.1 — Mô tả phân quyền**, kiểm tra ngày **11/12/2026** trên mã nguồn **edc2cbd292374a2749501fd3cd569cc7a1efbbf7** của repo nhóm. Mục 1 phân tích phần kiểm soát truy cập của [NFR04](../../REQUIREMENTS.md#nfr04-phân-quyền-và-bảo-mật-hệ-thống); không tự kết luận toàn bộ NFR04 hoặc các bước P5 còn lại đã đạt.
+Phạm vi bản này: **PRJ-P5-PM-1.1 — Mô tả phân quyền** và **PRJ-P5-PM-1.2 — Mô tả bảo vệ ứng dụng**, kiểm tra ngày **11/12/2026**. Mục 1 giữ biên bản nguồn edc2cbd; mục 2 bổ sung bốn biện pháp tại nguồn 3bed36a, code thực thi không đổi so với edc2cbd. Đây là mô tả/bằng chứng có giới hạn cho [NFR04](../../REQUIREMENTS.md#nfr04-phân-quyền-và-bảo-mật-hệ-thống), không tự kết luận toàn bộ phase P5 đã đạt.
 
 ## 1. Kiểm soát truy cập và phân quyền
 
@@ -144,6 +144,166 @@ Lượt đầu chưa chạy đủ vì thiếu đường dẫn thư viện @nestj
 
 Chưa nghiệm thu lại toàn bộ route trên QA/Production, chưa xác minh RLS/Storage hoặc kiểm thử bảo mật độc lập cho toàn ứng dụng. XSS, SQL injection, CSRF, headers và các biện pháp khác thuộc bước tiếp theo; bảng đóng góp từ Git chưa được tổng hợp trong bước .1. Không tự đánh dấu toàn bộ phase P5 đã hoàn thành hoặc reviewer đã duyệt.
 
-## 2. Bảo vệ tầng truyền thông và chống tấn công
+## 2. Bảo vệ tầng truyền thông và phòng chống tấn công mạng
 
-Chưa thực hiện trong PRJ-P5-PM-1.1; bổ sung theo task bước .2.
+### 2.1. Phạm vi và bảng biện pháp
+
+Phần này phục vụ **PRJ-P5-PM-1.2**, kiểm tra ngày **11/12/2026** tại SHA **3bed36aa256ab95f4489a4027bfc9e3648b5df98**. Các file bảo mật thực thi khớp bản main edc2cbd dùng ở mục 1. Không thay đổi cấu hình triển khai hoặc code để viết báo cáo.
+
+| # | Biện pháp | File thực thi | Rủi ro được giảm | Giá trị cụ thể và giới hạn |
+|---|---|---|---|---|
+| 1 | Cookie phiên HttpOnly, Secure, SameSite | auth/auth.controller.ts | JavaScript đọc trực tiếp JWT, truyền cookie qua HTTP, một phần CSRF | httpOnly=true, sameSite=lax, secure khi NODE_ENV=production; path=/; maxAge 7 ngày. Không thay thế phòng chống XSS/CSRF đầy đủ. |
+| 2 | CORS theo allowlist WEB_ORIGIN | common/security.ts; main.ts | Trang ngoài origin được phép đọc phản hồi API có credential | Tách danh sách bằng dấu phẩy, trim, loại chuỗi trống và dấu *; credentials=true. CORS không thay xác thực/quyền và không chặn mọi request tại server. |
+| 3 | Hạn chế đăng nhập sai | common/auth-rate-limit.ts → auth/auth-rate-limit.ts; auth.controller.ts | Dò mật khẩu tự động trên cùng cặp IP + email | 5 lần sai trong cửa sổ 15 phút; sau lần thứ 5 khóa 15 phút, request tiếp theo HTTP 429 + Retry-After. Hiện chưa gắn vào register. |
+| 4 | ValidationPipe, giới hạn body, SafeExceptionFilter | common/security.ts; common/safe-exception.filter.ts | Trường ngoài DTO, dữ liệu quá lớn, lộ lỗi nội bộ qua response | whitelist=true, forbidNonWhitelisted=true, transform=true; JSON/form limit=100kb; body quá lớn 413; lỗi nội bộ trả 500 với thông báo chung. |
+
+Các lớp này bổ sung cho phân quyền ở mục 1, không phải chứng nhận toàn bộ ứng dụng đã an toàn. [Biên bản T34](../../results/T34.md) được lập mới từ lượt kiểm tra local này; [bằng chứng chi tiết](evidence/PRJ-P5-PM-1.2/web-protections-verification.json) giữ nguồn, tên ca và giới hạn.
+
+### 2.2. Cookie phiên — bảo vệ JWT và giới hạn XSS/CSRF
+
+Trích [AuthController.cookieOptions](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/api/src/auth/auth.controller.ts):
+
+~~~typescript
+return {
+  httpOnly: true,
+  sameSite: 'lax' as const,
+  secure: this.config.get<string>('NODE_ENV') === 'production',
+  path: '/',
+};
+~~~
+
+Sau đăng nhập thành công, server ghi access_token vào Set-Cookie với maxAge=7×24×60×60×1000; body trả thông tin tài khoản, không trả JWT phiên DAYORA. Logout xóa cookie bằng cùng bộ tùy chọn. Không ghi giá trị cookie vào bằng chứng.
+
+[AuthProvider](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/web/src/lib/auth.tsx) gọi API và giữ thông tin user trong state; [hàm api](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/web/src/lib/api.ts) dùng fetch với credentials=include. Trong mã frontend đã rà, JWT phiên DAYORA không được ghi vào localStorage hoặc sessionStorage. Các chỗ sessionStorage giữ voucher/kit đang nhập không phải token đăng nhập.
+
+Luồng OAuth có access_token của Supabase tạm thời ở URL fragment, được trang callback đọc vào bộ nhớ, xóa fragment bằng history.replaceState rồi trao đổi qua /auth/oauth để nhận cookie DAYORA. Đây là token đầu vào OAuth, khác cookie phiên DAYORA; báo cáo không mô tả thành “không có token nào đi qua JavaScript”.
+
+Ý nghĩa các cờ:
+
+- HttpOnly ngăn JavaScript đọc cookie qua document.cookie; trình duyệt vẫn có thể gửi cookie trong request do JavaScript khởi tạo. Vì vậy XSS còn có thể thao tác bằng phiên người dùng dù không đọc được JWT.
+- Secure yêu cầu HTTPS khi dùng cookie trên môi trường deploy. Cờ này không tự cấu hình chứng chỉ TLS cho Render/Vercel.
+- SameSite=Lax hạn chế gửi cookie trong nhiều request khác site, nhưng không bảo vệ mọi trường hợp CSRF. Khái niệm site không giống origin; không chỉ dựa vào CORS hoặc SameSite để khẳng định CSRF đã được xử lý đầy đủ.
+
+Các giới hạn trên theo [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) và [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+Trong phạm vi API đã rà, chưa thấy middleware kiểm CSRF token hoặc xác minh Origin/Referer độc lập cho mọi request thay đổi trạng thái. Đây là phần cần rà bổ sung, không tự thêm cơ chế mới hoặc tắt bảo vệ. [vercel.json](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/vercel.json) và frontend production dùng /api qua rewrite cùng origin web; vẫn cần kiểm tra cookie/CSRF trên trình duyệt và cấu hình triển khai thực tế.
+
+Kiểm tra HTTP local với NODE_ENV được ConfigService giả lập là production cho thấy Set-Cookie có **HttpOnly, Secure, SameSite=Lax, Path=/, Max-Age=604800**; logout giữ cờ tương ứng và xóa cookie. AuthService trong probe là mock, nên đây là kiểm chứng cách serialize header, chưa chứng minh trình duyệt HTTPS hoặc đăng nhập người dùng thật.
+
+### 2.3. CORS — cho phép origin cụ thể khi dùng cookie
+
+[main.ts](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/api/src/main.ts) truyền WEB_ORIGIN cho configureSecurity; nếu thiếu biến thì mặc định http://localhost:5173. Không tự coi giá trị fallback đó là domain production đã cấu hình đúng.
+
+Trích [configureSecurity](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/api/src/common/security.ts):
+
+~~~typescript
+const origins = webOrigin
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter((origin) => origin !== '' && origin !== '*');
+
+app.enableCors({ origin: origins, credentials: true });
+~~~
+
+Ví dụ local: WEB_ORIGIN=http://localhost:5173. Với web production, giá trị cần khớp origin HTTPS của web, chẳng hạn https://ecommerce-dayora-project.vercel.app, không thêm path. Đây là ví dụ cấu hình theo domain nhóm, không phải kết quả đọc biến môi trường Render trong lượt này.
+
+Khi origin được phép, response trả Access-Control-Allow-Origin khớp origin và Access-Control-Allow-Credentials=true. Với origin ngoài danh sách, không trả header cho phép origin đó. Nếu cấu hình chỉ có dấu *, code loại nó khỏi allowlist; không tự chuyển thành cho phép mọi origin khi bật credential.
+
+**CORS kiểm soát việc trình duyệt đọc phản hồi, không phải phân quyền API.** Một request đơn giản có thể vẫn đến handler; request từ công cụ ngoài trình duyệt cũng không bị chính sách CORS của trình duyệt ngăn lại. Probe local gửi POST form từ origin không được phép đến endpoint echo giả lập: server trả 201 và handler được gọi, nhưng không có Access-Control-Allow-Origin. Không phải một cuộc khai thác CSRF hoặc thao tác dữ liệu khách hàng; endpoint probe không có xác thực và không có database. Cách diễn giải CORS dựa trên [MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
+
+### 2.4. Brute-force — giới hạn đăng nhập sai và thời gian chờ
+
+File common/auth-rate-limit.ts hiện **re-export** lớp từ auth/auth-rate-limit.ts, không phải một limiter thứ hai. [AuthRateLimit](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/api/src/auth/auth-rate-limit.ts) dùng các hằng số:
+
+~~~typescript
+const WINDOW_MS = 15 * 60 * 1000;
+const BLOCK_MS = 15 * 60 * 1000;
+const MAX_FAILURES = 5;
+const identity = `${ip}|${email.trim().toLowerCase()}`;
+~~~
+
+IP lấy từ req.ip, dự phòng req.socket.remoteAddress. main.ts đặt trust proxy=1; độ tin cậy IP thực tế còn phụ thuộc đúng cấu hình proxy/deploy, không được suy từ test local.
+
+Luồng xử lý:
+
+1. Chuẩn hóa khóa IP + email và xếp tuần tự các request cùng khóa để giảm khả năng vượt bộ đếm khi gọi đồng thời.
+2. Chỉ UnauthorizedException được cộng là thông tin đăng nhập sai; lỗi nội bộ/database không bị tính thành sai mật khẩu.
+3. Năm lần sai đầu trả 401. Sau lần sai thứ 5, blockedUntil được đặt thêm 15 phút; request tiếp theo, kể cả cố nhập đúng khi đang bị khóa, nhận 429 trước khi gọi hàm đăng nhập.
+4. Khi trả 429, run gắn Retry-After bằng số giây cần chờ, làm tròn lên.
+5. Đăng nhập thành công trước khi bị khóa xóa bộ đếm. Cửa sổ quan sát hoặc thời gian khóa hết hạn cũng xóa trạng thái tương ứng. Không diễn giải thành mọi lần gọi API đều bị giới hạn tổng cộng 5 request.
+
+AuthController.login dùng IP + email; auth/oauth dùng IP + chuỗi cố định oauth. **register hiện gọi thẳng auth.register, không đi qua limiter**; không ghi rằng lớp này đã bảo vệ cả đăng ký. Chặn dò mật khẩu phân tán nhiều IP hoặc bảo vệ đăng ký là phạm vi còn cần đánh giá.
+
+Bộ đếm/queue lưu trong Map của process, tối đa 10.000 entry với cơ chế loại entry; không phải kho dùng chung giữa nhiều instance, khởi động lại có thể mất bộ đếm. DISABLE_RATE_LIMIT=1 chỉ bỏ qua run khi không phải production; báo cáo không bật biến này. Test hiện có chứng minh các nhánh được nêu ở mục 2.7, không thay cho đo tải hoặc bảo vệ phân tán.
+
+### 2.5. Lọc đầu vào và phản hồi lỗi
+
+Trích configureSecurity:
+
+~~~typescript
+app.useGlobalPipes(new ValidationPipe({
+  whitelist: true,
+  forbidNonWhitelisted: true,
+  transform: true,
+}));
+app.useGlobalFilters(new SafeExceptionFilter());
+app.use(json({ limit: '100kb' }));
+app.use(urlencoded({ extended: false, limit: '100kb' }));
+~~~
+
+whitelist xác định các trường thuộc DTO có decorator validation; forbidNonWhitelisted=true làm request có trường ngoài DTO nhận **400**, thay vì âm thầm bỏ trường rồi chấp nhận. transform chuyển dữ liệu theo DTO/cấu hình, không thay cho kiểm tra kiểu/ràng buộc. Hiệu lực còn phụ thuộc handler có DTO phù hợp, không tự làm mọi plain object đều được validate.
+
+Ví dụ gửi { name: "fixture", extra: true } vào endpoint test có DTO chỉ cho name nhận 400; body 110KiB nhận 413 do vượt limit=100kb. Các phép thử này chạy trên HTTP local, không phải gửi body lớn vào API QA.
+
+[SafeExceptionFilter](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/api/src/common/safe-exception.filter.ts) giữ mã và body các HttpException dưới 500. Lỗi 5xx hoặc lỗi nội bộ thông thường được log phía server và trả response chung:
+
+~~~json
+{"statusCode":500,"message":"Lỗi máy chủ"}
+~~~
+
+Test gây lỗi giả PRIVATE_SQL_ERROR xác nhận chuỗi nội bộ và stack không có trong response. Điều này không đồng nghĩa chi tiết lỗi biến mất khỏi log server hoặc mọi response 4xx tự được làm sạch; không đưa bí mật vào lỗi/log.
+
+JSON sai cú pháp trong probe nhận **HTTP 400** và thông báo parser, không có stack: Nest chuyển lỗi parser thành HttpException trước khi filter bảo toàn response dưới 500. Không suy từ comment TODO trong filter thành việc mọi JSON hỏng đều trả 500. Probe đầu đã dự đoán sai 500; giữ rõ lần thử đó trong biên bản rồi sửa dự đoán để kiểm đúng yêu cầu 400, không sửa code hoặc test có sẵn.
+
+### 2.6. Các lớp hỗ trợ và giới hạn kết luận
+
+configureSecurity còn tắt X-Powered-By và đặt:
+
+| Header | Giá trị tại nguồn đối chiếu |
+|---|---|
+| X-Content-Type-Options | nosniff |
+| X-Frame-Options | DENY |
+| Referrer-Policy | strict-origin-when-cross-origin |
+| Cross-Origin-Resource-Policy | same-site |
+| Strict-Transport-Security | max-age=31536000; includeSubDomains, chỉ khi production |
+
+Bộ security.spec.ts đã đối chiếu các giá trị này. Kế hoạch SEC-11 trong TEST-CASES còn ghi SAMEORIGIN, khác code/test DENY; biên bản giữ **Actual=DENY**, không đổi Actual theo Expected cũ. Đồng bộ kế hoạch QA cần thực hiện riêng, không sửa hộ kết quả của QA trong task báo cáo.
+
+Về XSS, [ProductPage](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/3bed36aa256ab95f4489a4027bfc9e3648b5df98/apps/web/src/pages/ProductPage.tsx) hiển thị review.comment bằng biểu thức text của React, không chèn HTML thô ở vị trí đã kiểm tra. Rà mã frontend không thấy dangerouslySetInnerHTML. Đây là kiểm tra code có giới hạn, chưa phải lượt chạy payload XSS trên trình duyệt. HttpOnly không được dùng làm bằng chứng “đã chặn mọi XSS”.
+
+Về SQL injection, các truy vấn Prisma và các tagged template $queryRaw/$executeRaw được rà trong API dùng giá trị tham số, ví dụ voucherCode ở CheckoutService; không coi ValidationPipe hoặc ẩn lỗi 500 là biện pháp thay thế tham số hóa. Chưa chạy kiểm thử SQLi/penetration test độc lập hoặc xác minh cấu hình DB trong bước này.
+
+### 2.7. Kết quả kiểm tra, T34 và trạng thái còn chờ
+
+Ngày 11/12/2026 chạy hai lệnh trên bản nguồn được ghi ở mục 2.1:
+
+~~~text
+npm test -w api -- security --reporter=json --outputFile=<JSON ngoài repo>
+npm test -w api -- src/auth/auth-rate-limit.spec.ts src/auth/auth.spec.ts src/common/pm-web-protection-probe.spec.ts --reporter=json --outputFile=<JSON ngoài repo>
+~~~
+
+| Nhóm kiểm tra | Kết quả | Phạm vi |
+|---|---:|---|
+| common/security.spec.ts | 5/5 Pass | Headers/CORS, 5 lần sai rồi 429, reset khi thành công, trường thừa/body lớn, ẩn lỗi nội bộ |
+| auth/auth-rate-limit.spec.ts | 7/7 Pass | Chuẩn hóa, cửa sổ/khóa 15 phút, reset, đồng thời, Retry-After, lỗi khác và tách IP |
+| auth/auth.spec.ts | 20/20 Pass | Test Auth có sẵn, gồm token/cookie và OAuth mock; không phải 20 ca tấn công mới |
+| Probe phục vụ báo cáo | 3/3 Pass | Header cookie production/logout, giới hạn CORS với POST đơn giản, JSON hỏng trả 400 |
+| **Tổng lượt cuối** | **35/35 Pass, 0 Fail, 0 Pending** | 32 ca có sẵn + 3 probe; không cộng thêm 67 ca của lượt .1 |
+
+Probe ban đầu có 1 Fail do dự đoán JSON hỏng phải 500, trong khi Actual đúng là 400; 29 ca còn lại của lượt đó Pass. Bản cuối thay dự đoán bổ sung này thành yêu cầu 400 và không sửa assertion của bất kỳ test có sẵn nào. Bằng chứng giữ riêng kết quả ban đầu và lý do sửa; 35 Pass không chứng minh rằng mọi rủi ro đã được xử lý.
+
+Repo ở SHA nguồn chưa có results/T34.md. Lượt này lập mới [T34 — rà soát có giới hạn](../../results/T34.md), không trình bày nó như biên bản QA đã có từ trước. [Manifest và kết quả](evidence/PRJ-P5-PM-1.2/web-protections-verification.json), [quan sát HTTP đã bỏ giá trị cookie](evidence/PRJ-P5-PM-1.2/probe-observations.json), [harness](evidence/PRJ-P5-PM-1.2/pm-web-protection-probe.spec.ts) và [cách tái hiện](evidence/PRJ-P5-PM-1.2/README.md) được lưu cùng báo cáo. Harness được chuyển ra thư mục bằng chứng sau kiểm tra, không thêm vào bộ test API hoặc code chạy production.
+
+Các ca SEC-08–11 trong [kế hoạch QA](../testing/TEST-CASES.md) có phần tương ứng được đối chiếu local; không tự đổi trạng thái Chưa chạy trong kế hoạch thành QA Pass. Cookie/CORS trên trình duyệt HTTPS, CSRF đầy đủ, XSS/SQLi runtime và quét bí mật SEC-12 chưa được thực hiện trong lượt này.
+
+**Kết luận bước .2:** đã mô tả đủ bốn biện pháp với giá trị thực tế, đoạn code minh họa, kết quả test và biên bản rà soát; sẵn sàng review tài liệu. Chưa kết luận toàn bộ NFR04 hoặc phase P5 đã nghiệm thu. Bảng đóng góp ở bước .3 chưa thực hiện.
