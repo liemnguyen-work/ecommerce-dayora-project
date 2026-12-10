@@ -66,13 +66,45 @@ describe('OrdersService - PRJ-P2-BD2-2', () => {
   beforeEach(() => {
     vi.resetAllMocks();
 
-    prisma.shippingRate.findUnique.mockResolvedValue({
-      zone: 'HCM_INNER',
-      fee: 20000,
-      freeFromValue: 500000,
-    });
+    prisma.shippingRate.findUnique.mockImplementation(async ({ where }: { where: { zone: string } }) => ({
+      zone: where.zone, fee: where.zone === 'HCM_INNER' ? 20000 : where.zone === 'OTHER' ? 40000 : 30000,
+      freeFromValue: where.zone === 'OTHER' ? null : 500000,
+    }));
+
 
     prisma.voucherUsage.count.mockResolvedValue(0);
+  });
+
+  it.each([
+    [{ province: 'H\u1ed3 Ch\u00ed Minh', district: 'Ph\u01b0\u1eddng B\u1ebfn Ngh\u00e9' }, 100000, 'HCM_INNER', 20000],
+    [{ province: 'H\u1ed3 Ch\u00ed Minh', district: 'X\u00e3 B\u00ecnh Ch\u00e1nh' }, 100000, 'HCM_OUTER', 30000],
+    [{ province: 'H\u00e0 N\u1ed9i', district: 'Ph\u01b0\u1eddng C\u1eeda Nam' }, 100000, 'OTHER', 40000],
+    [{ province: 'H\u1ed3 Ch\u00ed Minh', district: 'Ph\u01b0\u1eddng B\u1ebfn Ngh\u00e9' }, 500000, 'HCM_INNER', 0],
+  ])('computes delivery from address and configured rate %#', async (address, subtotal, zone, fee) => {
+    mockCart(subtotal);
+    const result = await preview({ address });
+    expect(result).toMatchObject({ zone, shippingFee: fee, total: subtotal + fee, shippingIsEstimate: false });
+    expect(prisma.shippingRate.findUnique).toHaveBeenCalledWith({ where: { zone } });
+  });
+
+  it('keeps an estimated fee when the ward is unknown', async () => {
+    mockCart(500000);
+    const result = await preview({ address: { province: 'H\u1ed3 Ch\u00ed Minh', district: '-' } });
+    expect(result).toMatchObject({ zone: null, shippingFee: 30000, shippingIsEstimate: true, total: 530000 });
+  });
+
+  it('checks free shipping after the voucher discount', async () => {
+    mockCart(500000);
+    prisma.voucher.findUnique.mockResolvedValue({ id: 'v1', code: 'SALE10', isActive: true, startsAt: new Date('2020-01-01'), endsAt: new Date('2099-01-01'), usageLimit: 100, perUserLimit: 5, minOrderValue: 0, percentOff: 10, amountOff: null, maxDiscount: null });
+    const result = await preview({ voucherCode: 'SALE10', address: { province: 'H\u1ed3 Ch\u00ed Minh', district: 'Ph\u01b0\u1eddng B\u1ebfn Ngh\u00e9' } });
+    expect(result).toMatchObject({ shippingFee: 20000, total: 470000 });
+  });
+
+  it('uses database changes for delivery charges', async () => {
+    mockCart(100000);
+    prisma.shippingRate.findUnique.mockResolvedValueOnce({ fee: 17000, freeFromValue: 900000 });
+    const result = await preview({ address: { province: 'H\u00e0 N\u1ed9i' } });
+    expect(result).toMatchObject({ zone: 'OTHER', shippingFee: 17000, total: 117000 });
   });
 
   it('reports sale discounts without changing the checkout total', async () => {
@@ -161,7 +193,7 @@ describe('OrdersService - PRJ-P2-BD2-2', () => {
     const result = await preview({
       address: {
         province: 'Hồ Chí Minh',
-        isInnerHcm: true,
+        district: 'Phuong Ben Nghe',
       },
     });
 
@@ -234,7 +266,7 @@ describe('OrdersService - PRJ-P2-BD2-2', () => {
     const result = await preview({
       address: {
         province: 'TP. Hồ Chí Minh',
-        isInnerHcm: false,
+        district: 'Xa Binh Chanh',
       },
     });
 

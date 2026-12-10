@@ -10,6 +10,7 @@ import type { PrismaService } from '../prisma/prisma.service';
 
 function setup(ruleset: unknown, skus: unknown[] = []) {
   const prisma = {
+    shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 30000, freeFromValue: null }) },
     ruleSet: {
       findFirst: vi.fn().mockResolvedValue(ruleset),
     },
@@ -695,4 +696,14 @@ describe('KitService persisted mode mapping', () => {
       ).toThrow(ServiceUnavailableException);
     },
   );
+});
+
+
+describe('kit shipping estimate uses configured rate', () => {
+  it('uses the current shipping rate instead of a fixed amount', async () => {
+    const { service, prisma } = setup({ version: 1, rules: [] });
+    prisma.shippingRate.findUnique.mockResolvedValueOnce({ fee: 17000, freeFromValue: null });
+    await expect(service.build({ scenario: 'PICNIC', people: 1 })).resolves.toMatchObject({ shippingFee: 17000, total: 17000, shippingFeeEstimated: true });
+    expect(prisma.shippingRate.findUnique).toHaveBeenCalledWith({ where: { zone: 'HCM_OUTER' } });
+  });
 });

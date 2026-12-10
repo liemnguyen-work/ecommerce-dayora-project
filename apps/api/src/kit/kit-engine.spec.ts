@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 // TDD: the engine will be supplied in the next steps. Each case imports it
 // separately so Vitest reports which acceptance cases cannot run yet.
-const loadEngine = () => import('./kit-engine.js');
+const loadEngine = async () => {
+  const engine = await import('./kit-engine.js');
+  return { ...engine, buildKitSnapshot: (input: Parameters<typeof engine.buildKitSnapshot>[0], rules: Parameters<typeof engine.buildKitSnapshot>[1], skus: Parameters<typeof engine.buildKitSnapshot>[2]) => engine.buildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null }) };
+};
 
 const rules = [
   { id: 'PICNIC:drink', scenario: 'PICNIC', useType: 'drink', mode: 'personal', kind: 'ESSENTIAL', perPerson: 1 },

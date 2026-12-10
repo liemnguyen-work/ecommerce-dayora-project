@@ -38,7 +38,7 @@ const request = () => ({
     phone: '0900000000',
     address: 'Địa chỉ thử',
     province: 'Hồ Chí Minh',
-    isInnerHcm: true,
+
   },
   expected: [{ skuId, unitPrice: 80_000 }],
   expectedTotal: 180_000,
@@ -54,6 +54,7 @@ function fixture() {
     items: [{ skuId, quantity: 2 }],
   };
   const tx = {
+    shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 20000, freeFromValue: 500000 }) },
     cartItem: {
       findMany: vi.fn().mockResolvedValue([structuredClone(item)]),
       deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
@@ -350,5 +351,15 @@ describe('PRJ-P6-BD1-5.4 - cancel pending payments', () => {
     tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
     await expect(service.cancel(userId, 'order-a')).rejects.toMatchObject({ status: 409 });
     expect(tx.payment.updateMany).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('shipping changes during checkout', () => {
+  it('requires confirmation if the configured fee changed after preview', async () => {
+    const { service, tx } = await makeService();
+    tx.shippingRate.findUnique.mockResolvedValueOnce({ fee: 25000, freeFromValue: 500000 });
+    await expect(service.create(userId, request())).rejects.toMatchObject({ status: 409, response: expect.objectContaining({ code: 'CONFIRM_REQUIRED' }) });
+    expect(tx.order.create).not.toHaveBeenCalled();
   });
 });

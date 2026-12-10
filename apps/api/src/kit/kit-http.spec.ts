@@ -107,6 +107,7 @@ describe('Kit HTTP routes', () => {
   let baseUrl: string;
 
   const prisma = {
+    shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 30000, freeFromValue: null }) },
     ruleSet: {
       findFirst: vi.fn().mockResolvedValue({
         version: 1,

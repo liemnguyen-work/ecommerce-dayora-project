@@ -1,8 +1,10 @@
 import {
   BadRequestException,
   Injectable,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 
+import { resolveShippingZone } from '../pricing/shipping.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CartService } from '../cart/cart.service.js';
 import type { PreviewDto } from './orders.dto.js';
@@ -85,33 +87,14 @@ const items = lines.map((item) => ({
   salePrice: item.sku.salePrice,
   quantity: item.quantity,
 }));
-const province = (dto.address?.province ?? '')
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/đ/g, 'd')
-  .trim()
-  .toLowerCase()
-  .replace(/[.\s-]+/g, ' ');
-
-const isHcm = [
-  'ho chi minh',
-  'tp ho chi minh',
-  'thanh pho ho chi minh',
-  'hcm',
-  'tphcm',
-].includes(province);
-
-const zone: PricingInput['zone'] = !dto.address
-  ? null
-  : isHcm
-    ? dto.address.isInnerHcm
-      ? 'HCM_INNER'
-      : 'HCM_OUTER'
-    : 'OTHER';
+const zone = resolveShippingZone(dto.address);
+const rate = await this.prisma.shippingRate.findUnique({ where: { zone: zone ?? 'HCM_OUTER' } });
+if (!rate) throw new ServiceUnavailableException('Shipping rate unavailable');
 
 const base: PricingInput = {
   items,
   zone,
+  shippingRate: rate,
   now: new Date(),
 };
 

@@ -44,7 +44,7 @@ const provinces = [
   "Vĩnh Long"
 ];
 
-type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province', string>>;
+type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province' | 'district', string>>;
 type ErrorBody = { code?: string; message?: string | string[]; preview?: Preview };
 type Confirmation = { before: Preview; after: Preview };
 
@@ -66,7 +66,6 @@ function CheckoutForm({ user }: { user: User }) {
   const [address, setAddress] = useState('');
   const [province, setProvince] = useState('');
   const [district, setDistrict] = useState('');
-  const [isInnerHcm, setIsInnerHcm] = useState(false);
   const [errors, setErrors] = useState<RecipientErrors>({});
   const [ready, setReady] = useState(false);
   const [cart, setCart] = useState<Cart | null>(null);
@@ -99,12 +98,9 @@ function CheckoutForm({ user }: { user: User }) {
     }
 
     let active = true;
-    const normalizedProvince = province.trim().toLocaleLowerCase('vi');
-    const isHcm = ['hồ chí minh', 'tp hồ chí minh', 'thành phố hồ chí minh', 'hcm', 'tphcm'].includes(normalizedProvince);
     const zone = {
       province: province.trim(),
       district: district.trim() || '-',
-      ...(isHcm ? { isInnerHcm } : {}),
     };
 
     Promise.resolve()
@@ -126,7 +122,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (active) setPreviewing(false);
       });
     return () => { active = false; };
-  }, [cart, district, isInnerHcm, province, voucher]);
+  }, [cart, district, province, voucher]);
 
   function validate() {
     const next: RecipientErrors = {};
@@ -134,14 +130,13 @@ function CheckoutForm({ user }: { user: User }) {
     if (!/^(0|\+84)\d{9}$/.test(phone.replace(/\s/g, ''))) next.phone = 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.';
     if (!address.trim()) next.address = 'Vui lòng nhập địa chỉ giao hàng.';
     if (!province.trim()) next.province = 'Vui lòng nhập tỉnh hoặc thành phố.';
+    if (!district.trim()) next.district = 'Vui l\u00f2ng ch\u1ecdn ph\u01b0\u1eddng, x\u00e3 ho\u1eb7c \u0111\u1eb7c khu.';
     setErrors(next);
     return Object.keys(next).length === 0;
   }
 
   async function placeOrder(total: number, orderCart = cart, voucherCode = voucher) {
     if (!orderCart) throw new Error('Giỏ hàng chưa sẵn sàng.');
-    const normalizedProvince = province.trim().toLocaleLowerCase('vi');
-    const isHcm = ['hồ chí minh', 'tp hồ chí minh', 'thành phố hồ chí minh', 'hcm', 'tphcm'].includes(normalizedProvince);
     const response = await fetch(`${API_BASE}/orders`, {
       method: 'POST',
       credentials: 'include',
@@ -153,7 +148,6 @@ function CheckoutForm({ user }: { user: User }) {
           address: address.trim(),
           province: province.trim(),
           district: district.trim() || '-',
-          ...(isHcm ? { isInnerHcm } : {}),
         },
         voucherCode: voucherCode || undefined,
         expected: expectedOf(orderCart),
@@ -272,14 +266,10 @@ function CheckoutForm({ user }: { user: User }) {
             </label>
             <label className="checkout-field" htmlFor="checkout-district">
               <span>Xã / Phường / Đặc khu</span>
-              <select id="checkout-district" name="district" autoComplete="address-level2" value={district} disabled={!province} onChange={(event) => { setDistrict(event.target.value); setReady(false); }}><option value="">{province ? "Chọn xã / phường / đặc khu" : "Chọn tỉnh / thành phố trước"}</option>{(vietnamWards.wards[province as keyof typeof vietnamWards.wards] ?? []).map((ward) => <option key={ward} value={ward}>{ward}</option>)}</select>
+              <select id="checkout-district" name="district" required aria-invalid={Boolean(errors.district)} aria-describedby={errors.district ? "checkout-district-error" : undefined} autoComplete="address-level2" value={district} disabled={!province} onChange={(event) => { setDistrict(event.target.value); setReady(false); }}><option value="">{province ? "Chọn xã / phường / đặc khu" : "Chọn tỉnh / thành phố trước"}</option>{(vietnamWards.wards[province as keyof typeof vietnamWards.wards] ?? []).map((ward) => <option key={ward} value={ward}>{ward}</option>)}</select>
+              {errors.district && <small id="checkout-district-error" role="alert">{errors.district}</small>}
             </label>
           </div>
-
-          <label className="checkout-checkbox">
-            <input type="checkbox" checked={isInnerHcm} onChange={(event) => { setIsInnerHcm(event.target.checked); setReady(false); }} />
-            <span>Địa chỉ thuộc khu vực nội thành Hồ Chí Minh</span>
-          </label>
 
           {ready && <p className="checkout-ready" role="status">Thông tin người nhận hợp lệ. Bạn đã sẵn sàng sang bước tính phí giao hàng.</p>}
 

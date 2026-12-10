@@ -1,3 +1,4 @@
+import { shippingFee as calculateShippingFee, type ShippingRate } from '../pricing/shipping.js';
 export interface KitInput {
   scenario: string;
   people: number;
@@ -54,10 +55,10 @@ export class KitAdjustmentError extends Error {
 }
 
 /** Compute the kit from the provided rules and stock snapshot. */
-export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[]) {
+export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[], shippingRate: ShippingRate) {
   // Compare an explicit replacement with the kit supplied before the change.
   const beforeChange: { total: number; lines: Array<{ ruleId: string; sku: KitSku | null; quantity: number }> } | undefined = input.change
-    ? buildKitSnapshot({ ...input, change: undefined }, rules, skus)
+    ? buildKitSnapshot({ ...input, change: undefined }, rules, skus, shippingRate)
     : undefined;
   const used = new Map<string, number>();
   const warnings: string[] = [];
@@ -141,7 +142,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
 
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
   // The actual shipping charge depends on the delivery address at checkout.
-  const shippingFee = 30000;
+  const shippingFee = calculateShippingFee({ ...shippingRate, freeFromValue: null }, subtotal);
   const total = subtotal + shippingFee;
   if (input.change && input.budget !== undefined && beforeChange && total > input.budget && total > beforeChange.total) {
     throw new KitAdjustmentError(input.change.ruleId, 'Thay \u0111\u1ed5i l\u00e0m t\u0103ng t\u1ed5ng ti\u1ec1n v\u01b0\u1ee3t ng\u00e2n s\u00e1ch.', total - input.budget);

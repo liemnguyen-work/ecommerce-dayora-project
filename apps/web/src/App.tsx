@@ -1,6 +1,6 @@
 
-import { useEffect } from 'react';
-import AccountPage from './pages/AccountPage';
+import { lazy, Suspense, useEffect } from 'react';
+const AccountPage = lazy(() => import('./pages/AccountPage'));
 import { Route, Routes, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
@@ -8,15 +8,15 @@ import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
 import PrivacyPage from './pages/PrivacyPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
-import CatalogPage from './pages/CatalogPage';
-import AdminPage from './pages/AdminPage';
-import ProductPage from './pages/ProductPage';
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ProductPage = lazy(() => import('./pages/ProductPage'));
 import AboutPage from './pages/AboutPage';
-import CartPage from './pages/CartPage';
-import CheckoutPage from './pages/CheckoutPage';
-import OrderPage from './pages/OrderPage';
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrderPage = lazy(() => import('./pages/OrderPage'));
 import PaymentResultPage from './pages/PaymentResultPage';
-import KitBuilderPage from './pages/KitBuilderPage';
+const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 import './motion.css';
 
 function ScrollOnNavigation() {
@@ -57,6 +57,7 @@ export default function App() {
     <>
       <ScrollOnNavigation />
       <SiteHeader />
+      <Suspense fallback={<main role="status">{'\u0110ang t\u1ea3i...'}</main>}>
       <Routes>
 <Route path="/" element={<HomePage />} />
         <Route path="/san-pham" element={<CatalogPage />} />
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1></main>} />
       </Routes>
+      </Suspense>
       <SiteFooter />
     </>
   );

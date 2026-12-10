@@ -8000,3 +8000,20 @@ Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc
 * Task: PRJ-P6-BD1-6.1
 
 After confirming PRs #795 and #798 were merged, Codex added a failing preview test and calculated saleDiscount from regular and sale prices without changing the total. The test covers multiple items, a regular price and a zero sale price. Preview and pricing tests use mock data; the full API suite passed 385/385.
+
+---
+
+## Phase 6 / hoan-20261210-shipping-wip-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.2
+
+Codex inspected checkout, pricing and Kit Engine and added preliminary pure helpers and six tests for address classification and configured shipping rates. These helpers are not yet wired into checkout, pricing or Kit Engine; the existing checkbox is still present. The subtask is not complete.
+
+### Follow-up
+
+Codex integrated the shared rate calculation with order preview, checkout and Kit Engine; removed the client-selected inner-city flag and updated checkout to require a ward selection. Missing ward in HCM remains an estimate and cannot complete checkout. Checkout rechecks the configured rate. Verified DAYORA ShippingRate rows read-only: HCM inner 20000, outer 30000 (both free from 500000), other 40000 with no free threshold. API suite passed 400/400; repository lint and build succeeded, with a Vite large-chunk warning. Tests use mocks; real browser-to-database checkout was not run. Frontend/API deployments must be coordinated since older clients send isInnerHcm.
+
+### Follow-up: web bundle warning
+
+At Hoan's request, Codex split large web routes into lazy-loaded chunks. The main JavaScript output fell from approximately 653 kB to 465 kB before gzip; web build and lint passed without the previous chunk-size warning. Browser navigation and production network performance have not yet been verified. Checkout compatibility still requires coordinated frontend/API rollout; the previous isInnerHcm field is rejected by the new API.
