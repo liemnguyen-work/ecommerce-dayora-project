@@ -8035,3 +8035,12 @@ Codex reproduced the malformed message and zero-budget acceptance in HTTP tests,
 * Task: PRJ-P6-BD1-6.4
 
 Codex added an HTTP validation test using mocked profile and checkout services; it reproduced rejection of +84 in profile, then aligned ProfileDto with RecipientDto. The test checks local and +84 examples and invalid values. The full API suite passed 407/407 and API lint passed. Existing frontend profile validation differs and is assigned to FD1; the mock test does not verify persistence in a real database.
+
+---
+
+## Phase 6 / hoan-20261210-catalog-dimensions-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.5
+
+Codex reproduced string dimensions in list JSON using Decimal-like mocked values and added one shared mapper for list, detail and related products. The unused SepayUnmatchedService and its spec were removed because the actual webhook already creates unmatched events inside its own transaction and retains webhook tests for unmatched, duplicates and failures. API suite passed 405/405, API lint and build passed. Tests use mocks, not a live SePay transfer.
