@@ -1283,3 +1283,49 @@ Kiệt sửa cấu hình, chạy build và test API, triển khai bản QA và x
 - **1.3 — `c766b5d`.** Production trả HTTP 200 qua Render và Vercel lúc 23:08–23:09 ngày 09/12/2026 (GMT+7). QA trả HTTP 200 lúc 23:26:38 GMT+7. Kiệt xác nhận `req.ip` trong log QA ghi nhận IP công khai. Request ID của health check QA: `56925784-5deb-41c5`.
 - **1.4 — `14de0b8`.** Bài tự đánh giá đã lên nhánh `prj/p5-do-1`.
 - **PR #789.** Đã mở Draft với đủ bốn commit. Chờ hoàn tất các check và phần review. Kiểm tra `req.ip` trên Production và CORS trên trình duyệt còn chờ minh chứng.
+
+---
+
+## P2 — Rà lại checklist dữ liệu demo / KIET-20261210-P2FIX-01
+
+* Thời gian ghi: 2026-12-10T22:43:14+07:00
+* Thời gian thực hiện: Cùng phiên ghi log.
+* Mã phiên nhật ký: KIET-20261210-P2FIX
+* Người prompt: Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: Issue #58, PR #703 và commit `1b62791` trên nhánh P2 cũ.
+
+### Công cụ
+
+Codex, GitHub, Git, npm, Prisma và PostgreSQL cục bộ.
+
+### Mục đích
+
+Rà lại PR P2 đã đóng, cập nhật checklist dữ liệu demo theo mã hiện tại và bổ sung bằng chứng chạy thử trước khi gửi BD2 review.
+
+### Prompt
+
+Tóm lược: Đọc lại PR #703 và sửa phần còn thiếu để có thể đóng issue #58.
+
+### Kết quả đề xuất
+
+Bổ sung checklist P2 vào RUNBOOK hiện tại với điều kiện SKU, voucher, ca lỗi, checkout và cách kiểm tra seed chạy lại. Giữ nội dung tự đánh giá đã sửa trong commit `1b62791` của Kiệt.
+
+### Phản biện
+
+PR #703 có nhận xét “PR này không đạt” và chưa ghi tiêu chí cụ thể. Codex đối chiếu issue #58 với mã seed, yêu cầu nghiệp vụ và tình huống B4. Việc có voucher trong dữ liệu seed cần được kiểm riêng với việc voucher áp đúng trên checkout.
+
+### Quyết định của nhóm
+
+Chờ BD2 Châu review theo issue #58.
+
+### Người kiểm tra
+
+Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại thay đổi và BD2 Châu xác nhận kết quả nghiệm thu.
+
+### Kiểm tra và minh chứng
+
+- `npm run lint` và `npm run build` đạt. `npm test -- --maxWorkers=2` đạt 374/374 trên 51 tệp.
+- Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
+- Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
+- Chưa chạy lại checkout thủ công trên database demo dùng chung.

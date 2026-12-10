@@ -1,3 +1,38 @@
+## Checklist dữ liệu demo P2
+
+Dùng database thử riêng đã thống nhất với BD2 Châu và QA. Ghi tên môi trường, SHA backend và thời điểm kiểm tra trước khi chuẩn bị dữ liệu. Tài khoản, địa chỉ và đơn mẫu dùng thông tin giả.
+
+### Dữ liệu cần có
+
+| Dữ liệu | Điều kiện trước demo |
+| --- | --- |
+| Sản phẩm và SKU | Seed mẫu có 26 sản phẩm và 30 SKU cho picnic, hẹn hò và đi biển. SKU dùng để trình diễn phải đang bán, có giá và ảnh, với ít nhất 10 đơn vị khả dụng (`stock - reserved`). Mức 50 đơn vị của seed chỉ áp dụng khi tạo SKU lần đầu. |
+| `DAYORA10` | Giảm 10%, tối đa 50.000 đồng, tiền hàng tối thiểu 300.000 đồng. |
+| `PICNIC50K` | Giảm cố định 50.000 đồng, tiền hàng tối thiểu 500.000 đồng. |
+| Voucher lỗi và khuyến mãi | Chuẩn bị một voucher QA đã hết hạn hoặc hết lượt. Kiểm tra khuyến mãi **Ưu đãi mùa picnic** còn hiệu lực và xuất hiện trên web nếu dùng trong demo. |
+| Tài khoản và đơn mẫu | Có một tài khoản khách thử đăng nhập được và một đơn mẫu tạo qua checkout bằng địa chỉ giả. Dùng tài khoản chưa dùng voucher tương ứng để chạy ca thành công. |
+
+Đối chiếu hiệu lực, trạng thái, lượt còn lại và giới hạn mỗi người của voucher trên DB demo. Seed giữ số lượt đã dùng và lịch hiệu lực của voucher đã có. Dùng [mã seed](../apps/api/prisma/seed.ts) để đối chiếu giá trị khi tạo mới.
+
+### Chuẩn bị và kiểm tra chạy lại seed
+
+1. Xác nhận `DATABASE_URL` và `DIRECT_URL` đều trỏ tới database thử riêng. Kiểm tra migration theo [SETUP](SETUP.md#4-kiểm-tra-schema-migration-và-seed), sau đó chạy `npm run db:seed -w api`.
+2. Kiểm tra log seed và dữ liệu của cả hai voucher, khuyến mãi và SKU. Nếu cần trình diễn Kit Builder, chuẩn bị thêm biến seed admin theo SETUP và kiểm tra có RuleSet `PUBLISHED`.
+3. Trên database thử riêng, thay đổi tồn kho của một SKU thử rồi ghi lại mã SKU, `stock`, `reserved` và số SKU. Chạy seed lần hai và đối chiếu các giá trị. Ca đạt khi tồn, số giữ và số SKU giữ nguyên. Nhánh cập nhật của seed giữ các trường tồn của SKU đã có. Xem [tình huống B4](learning/PITFALLS.md#b4).
+4. Tạo tài khoản và đơn mẫu qua luồng web. Thống nhất danh sách bản ghi thử cần dọn với Châu. Nếu cần cố định thời gian sống của đơn khi chạy kiểm thử cục bộ, dùng `DISABLE_ORDER_EXPIRY=1` trong phiên kiểm thử và bỏ biến sau khi chạy.
+
+### Xác nhận trước giờ demo
+
+| Ca | Thao tác và kết quả mong đợi |
+| --- | --- |
+| API và tồn | `GET /api/health` trả `status: ok`. Đăng nhập, mở sản phẩm mẫu, kiểm tra đủ tồn khả dụng rồi thêm vào giỏ. |
+| Giảm phần trăm | Áp `DAYORA10` với tiền hàng đủ ngưỡng. Ví dụ 300.000 đồng giảm 30.000 đồng và 600.000 đồng chỉ giảm 50.000 đồng. |
+| Giảm cố định | Dùng giỏ riêng hoặc bỏ voucher trước, áp `PICNIC50K` với tiền hàng từ 500.000 đồng và đối chiếu mức giảm 50.000 đồng. |
+| Từ chối voucher | Thử voucher QA đã hết hạn hoặc hết lượt. Web báo lỗi và tổng tiền giữ nguyên phần giảm trước lần thử. |
+| Checkout | Dùng dữ liệu giả. Đối chiếu tiền hàng, giảm giá, phí giao theo địa chỉ và tổng thực trả với chi tiết đơn. Ghi mã đơn mẫu và trạng thái thanh toán thực tế. |
+
+Khi xác nhận, ghi ngày giờ, URL hoặc tên môi trường, SHA, mã SKU hoặc mã đơn, giá trị mong đợi, giá trị quan sát và người kiểm tra. Đối chiếu luồng checkout và voucher với [yêu cầu nghiệp vụ](../REQUIREMENTS.md) và [quyết định nhóm](DECISIONS.md). Các mục chưa chạy giữ trạng thái **Chờ kiểm tra**.
+
 ## Cấu hình thanh toán SePay Test mode
 
 Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo PRJ-P3-DO-SEPAY.
