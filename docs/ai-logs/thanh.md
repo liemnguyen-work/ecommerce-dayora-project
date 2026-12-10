@@ -7384,3 +7384,46 @@ Thành thử trên trình duyệt; Codex đối chiếu ảnh.
 ### Kiểm tra và minh chứng
 
 Ảnh cho thấy nút và kết quả tăng số lượng tại hai bố cục; phép tính và phản hồi API được kiểm tra tại mục trước.
+
+---
+
+## P6 / thanh-20261210-kit-knowledge-01
+
+* Thời gian ghi: 2026-12-10T09:48:38+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-knowledge
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi lại tự kiểm tra kiến thức và hai câu luyện tập về điều chỉnh bộ.
+
+### Prompt
+
+Thành tự trả lời, chỉnh câu 2, 4, 5 sau góp ý và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi các câu trả lời của Thành và góp ý về cách xác nhận SKU trong file kiểm tra.
+
+### Phản biện
+
+Đơn giá bằng nhau không chứng minh SKU đã đổi; cần kiểm tra dữ liệu API nếu giao diện không hiện mã.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chưa có xác nhận từ reviewer.
+
+### Người kiểm tra
+
+Thành tự trả lời; Codex nhận xét.
+
+### Kiểm tra và minh chứng
+
+Đã ghi câu trả lời và phần luyện tập; ca SKU hết tồn và phần reviewer hỏi ngẫu nhiên chưa được xác minh.
