@@ -7919,3 +7919,19 @@ Test pricing 6/6 pass; lint và build API pass. Preview thuộc OrdersService c�
 Hoàn xác nhận đã báo Châu trước khi sửa OrdersService. Codex giữ voucher.code là mã voucher, bổ sung voucher.minOrder, voucher.missing và voucher.error chứa code VOUCHER_MINIMUM cùng chi tiết; reason ghi số tiền thiếu. Preview vẫn HTTP 201 với voucher.valid=false theo cấu trúc hiện có.
 
 Test service và HTTP giả lập kiểm trường hợp 298.000/300.000 pass; `npm test -w api` 374/374 pass, lint và build API pass. Chưa kiểm thử bằng curl với database thật; Châu và Thành cần đối chiếu cấu trúc phản hồi khi review.
+
+---
+
+## Phase 6 / hoan-20261210-kit-voucher-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-4.4
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích ba bước và việc phối hợp với thành viên liên quan. Codex ghi câu trả lời, đồng thời làm rõ ví dụ nhãn đúng theo bảng hiện tại và test số tiền voucher còn thiếu.
+
+### Phản biện
+
+Hai câu luyện thêm đã được đưa ra nhưng Hoàn chưa trả lời; không ghi nhận là đã hoàn thành phần luyện. Cấu trúc phản hồi voucher vẫn cần Châu và Thành đối chiếu khi tích hợp.
