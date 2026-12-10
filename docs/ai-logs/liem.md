@@ -9321,3 +9321,103 @@ AI kiểm fixture, schema, đầu ra apply/dry-run và hậu kiểm chỉ đọc
 - node mirror-issues.mjs: không --apply, exit 0; tạo 0, đóng 0, mở lại 0 và mọi kiểm tra bổ sung 0.
 - Công cụ hậu kiểm riêng: 739/739 đúng định danh, trạng thái và Project; lý do đóng khớp; 13/13 fixture test.
 - Script/config/snapshot thô giữ ngoài repo; log chỉ nối thêm, bảo toàn mọi mục đang có (kể cả ghi nhận QA và checkpoint trước đó).
+
+---
+
+## P6 - Xác minh commit và PR đồng bộ thật / LIEM-20261211-P6MIRROR-R6D-003
+
+* Thời gian ghi: 2026-12-11T04:27:25.403+07:00
+* Thời gian thực hiện: Sau apply, hậu kiểm, commit/push và CI của PR808 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P6MIRROR-R6D
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P6MIRROR-R6D-002; PRJ-P6-PM-1.2; PR808
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bằng chứng .2 đã lên nhánh và PR kiểm tra đạt.
+
+### Prompt
+
+Tiếp tục yêu cầu đồng bộ thật của Liêm: hoàn thiện bằng chứng, commit/push riêng bước .2 và bàn giao link nộp.
+
+### Kết quả đề xuất
+
+Commit b967b607f82b223e345fd9e3bb40cd50c8ff6a7d, docs(sync): record applied issue and project mirror, body Task: PRJ-P6-PM-1.2. Ba file biên bản/manifest/log, 1111 dòng thêm; các ghi nhận cục bộ trước đó được giữ nguyên trong log. Remote prj/p6-pm-1 và PR808 head khớp SHA. PR đã cập nhật .1–.2, OPEN/Draft/MERGEABLE/REVIEW_REQUIRED.
+
+Đồng bộ đã hoàn tất và kiểm lại không --apply ra tạo 0, đóng 0, mở lại 0; các kiểm tra bổ sung cũng 0. Hậu kiểm độc lập ghi 739/739 issue đúng định danh, trạng thái, Project và lý do đóng, tại mốc ghi trong biên bản; 628 Done, 111 Todo.
+
+### Phản biện
+
+CI không thay thế review biên bản hoặc nghiệm thu code ứng dụng. Trạng thái GitHub có thể đổi sau snapshot khi thành viên cập nhật bảng việc; không khẳng định số liệu sẽ cố định. Không tự coi bước .3/.4 đã xong.
+
+### Quyết định của nhóm
+
+Bàn giao commit .2 cho Liêm tự nộp/đóng task. Chưa merge PR808 hoặc làm .3/.4. Mục kiểm tra sau push này nối cục bộ, không tạo thêm commit chỉ để ghi SHA/kết quả CI.
+
+### Người kiểm tra
+
+AI kiểm remote SHA, scope ba file, trạng thái không conflict và toàn bộ checks. Chưa có reviewer mới nghiệm thu PR.
+
+### Kiểm tra và minh chứng
+
+- CI check Pass 1m54s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48651023577
+- Contract check Pass 15s: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48651024031
+- Vercel deployment và Preview Comments Pass.
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/b967b607f82b223e345fd9e3bb40cd50c8ff6a7d
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/808
+- https://github.com/users/liemnguyen-work/projects/1
+- Worktree sạch sau push trước khi nối mục này; các byte log trước giữ nguyên.
+
+---
+
+## P6 - Đối chiếu năm mã task / LIEM-20261211-P6FIVECODES-L8S-001
+
+* Thời gian ghi: 2026-12-11T04:41:34.277+07:00
+* Thời gian thực hiện: Lượt đối chiếu PRJ-P6-PM-1.3 ngày 11/12/2026; snapshot 2026-12-11T04:37:51.683+07:00.
+* Mã phiên nhật ký: LIEM-20261211-P6FIVECODES-L8S
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-PM-1.3; PR808; LIEM-20261211-P6MIRROR-R6D-003
+
+### Công cụ
+
+Codex, Node.js, Git và GitHub CLI; chỉ đọc dữ liệu issue.
+
+### Mục đích
+
+Lập bảng đúng năm mã yêu cầu, đối chiếu người làm/trạng thái và chuẩn bị minh chứng nộp; không suy người làm từ tác giả PR.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu tiếp tục bước .3 gồm PRJ-P6-FD1-6, PRJ-P6-FD2-4, PRJ-P6-BD1-5, PRJ-P6-BD2-2 và PRJ-P6-QA-2; mỗi bước một commit trên prj/p6-pm-1, rồi push để tự nộp.
+
+### Kết quả đề xuất
+
+Đọc trực tiếp năm cặp issue bằng định danh đã đồng bộ, kiểm mã và marker. Bảng gồm #828 Thành/FD1 OPEN, #830 Phúc/FD2 OPEN, #824 Hoàn/BD1 CLOSED, #826 Châu/BD2 OPEN, #816 Ngọc/QA OPEN. Năm trạng thái khớp; người phụ trách khớp dòng phân công trong task và ROLES.
+
+Bốn dòng có assignee đúng tài khoản và khớp ở hai bảng. Riêng Châu: dòng phân công ghi BD2 Châu, nhưng assignee API trống ở cả hai bảng. GET kiểm khả năng gán nbchau571 trong repo nhóm trả HTTP 404. Ghi rõ ngoại lệ trong bảng/JSON, không gọi là đã gán tài khoản và không suy nguyên nhân bị hạn chế.
+
+### Phản biện
+
+AI phân biệt người làm theo phân công với trường assignee. Không dùng việc hai mảng rỗng bằng nhau để tuyên bố Châu đã được gán trên GitHub; không tự thay bằng tài khoản PM hoặc người khác. OPEN/CLOSED là snapshot, không tự chứng minh mã hoặc QA hoàn thành. Chưa có reviewer góp ý mới.
+
+### Quyết định của nhóm
+
+Liêm giao đối chiếu và chuẩn bị bảng nộp. Chỉ thêm docs/sync/PRJ-P6-PM-1.3.md và JSON bằng chứng, nối log. Không sửa issue/Project, không thử gán assignee, không chạy apply lại hoặc đăng comment/đóng task. Tiếp tục một commit cho .3; .4 chưa làm.
+
+### Người kiểm tra
+
+AI đối chiếu 10 lượt đọc issue, bảng ROLES và endpoint khả năng gán tài khoản; kiểm JSON và link. Chờ thành viên review/nộp bảng, không có xác nhận assignee Châu đã gán.
+
+### Kiểm tra và minh chứng
+
+- docs/sync/PRJ-P6-PM-1.3.md: bảng 5 dòng và ghi chú assignee.
+- docs/sync/PRJ-P6-PM-1.3.json: trạng thái/assignee đã đọc và dòng phân công.
+- Năm marker/mã task/trạng thái đúng; bốn assignee có giá trị đúng, một ô Châu trống có chú thích.
+- Link nội bộ và git diff --check đạt; không chạy test ứng dụng cho thay đổi tài liệu chỉ đối chiếu.
+- Nhật ký nối thêm giữ nguyên byte trước; không đưa tên/đích ngoài phạm vi vào bằng chứng.
