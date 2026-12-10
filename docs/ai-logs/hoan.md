@@ -8044,3 +8044,12 @@ Codex added an HTTP validation test using mocked profile and checkout services; 
 * Task: PRJ-P6-BD1-6.5
 
 Codex reproduced string dimensions in list JSON using Decimal-like mocked values and added one shared mapper for list, detail and related products. The unused SepayUnmatchedService and its spec were removed because the actual webhook already creates unmatched events inside its own transaction and retains webhook tests for unmatched, duplicates and failures. API suite passed 405/405, API lint and build passed. Tests use mocks, not a live SePay transfer.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-6
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-6.6
+
+Hoàn tự cung cấp câu trả lời về năm bước và những điểm còn cần các thành viên đối chiếu khi tích hợp. Codex ghi nhận nội dung theo lời của Hoàn; chưa ghi nhận phần luyện thêm hai câu hỏi hoặc xác nhận checklist kiến thức.
