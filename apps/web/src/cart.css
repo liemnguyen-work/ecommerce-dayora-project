@@ -1548,8 +1548,6 @@ dialog.confirm-dialog::backdrop {
 
 @media (max-width: 640px) {
   .sepay-qr { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 380px) {
   .sepay-qr-details .sepay-transfer { grid-template-columns: minmax(0, 1fr); }
 }
 
