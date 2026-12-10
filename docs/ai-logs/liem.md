@@ -8303,3 +8303,61 @@ AI kiểm nguồn liên kết GitHub, bốn câu trả lời, các mục luyện
 - Git fetch xác nhận nhánh local và origin/prj/p3-pm-1 cùng fd4cdb5a5ed129dead60c65abd59cb53b4709624 trước commit mới.
 - Kiểm git diff --check và giới hạn định danh trên phần thêm mới trước commit; không chạy lại test vì chỉ đổi Markdown. Log cũ giữ nguyên byte.
 - Mục này được ghi trước lệnh commit/push; kết quả xuất bản và SHA chỉ xác nhận sau khi lệnh thực chạy thành công.
+
+---
+
+## P5 - Mô tả phân quyền / LIEM-20261211-P5ACCESS-N7Q-001
+
+* Thời gian ghi: 2026-12-11T01:40:02.119+07:00
+* Thời gian thực hiện: Đọc mã nguồn, chạy test và viết báo cáo ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5ACCESS-N7Q
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PM-1.1; PR767 đã merge; phạm vi kế tiếp sau P4
+
+### Công cụ
+
+Git, Node, TypeScript AST, Vitest, GitHub CLI và tài liệu chính thức OWASP/NestJS.
+
+### Mục đích
+
+Viết mục 1 chương bảo mật: xác thực, quyền sở hữu tài nguyên, chống IDOR và Guard quản trị, kèm bằng chứng đúng nguồn.
+
+### Prompt
+
+Tóm lược: Liêm gửi yêu cầu PRJ-P5-PM-1.1 và yêu cầu chuyển sang phase 5, làm bước .1 trước.
+
+### Kết quả đề xuất
+
+Đã tạo worktree riêng dưới .codex/worktrees/p5-pm11/ecommerce-dayora-project, nhánh prj/p5-pm-1 từ origin/main edc2cbd292374a2749501fd3cd569cc7a1efbbf7. PR767 đã MERGED; worktree P4 có nhật ký chưa commit được giữ nguyên, không stash/reset hoặc chuyển nhánh trên đó.
+
+Đọc AGENTS, quy tắc/mẫu log, lộ trình PM P5, hướng dẫn phase, PROJECT_PLAN, NFR04, DECISIONS và mã liên quan. Theo file task cụ thể dùng docs/report/CH4-bao-mat.md; không tự tạo bản English trùng hoặc bảng đóng góp của bước sau.
+
+Đã viết sơ đồ và giải thích JwtAuthGuard đọc cookie access_token, kiểm HMAC/exp, đọc lại tài khoản active; RolesGuard kiểm role ADMIN; Service truy vấn đơn theo id và userId, giỏ theo cart.userId và hồ sơ theo id từ phiên. Lập kiểm kê static bằng TypeScript AST: 31 route admin, 8 controller đều có hai Guard và role ADMIN. Có ghi giới hạn một số hàm catalog còn chưa triển khai, Guard bảo vệ không chứng minh nghiệp vụ đã hoàn thành.
+
+Lượt test đầu thiếu đường dẫn @nestjs/config trong worktree; bổ sung junction tới đúng thư viện API đã cài, giữ cache và không sửa package/lockfile/test. Prisma generate chỉ sinh client với URL local giả trong process; không kết nối DB. Chạy lại cùng lệnh: 10 file, 67/67 Pass, 0 Fail, 0 Pending, exit 0. Đối chiếu 37 file nguồn/test/tài liệu khớp Git sau chuẩn hóa LF/CRLF; không sửa mã nghiệp vụ.
+
+Tạo report và hai JSON bằng chứng trong docs/report/evidence/PRJ-P5-PM-1.1. Dẫn biên bản IDOR QA lịch sử ngày 09/12 của backend, giữ rõ SHA deploy lúc đó chưa xác minh và PM không chạy lại QA trong lượt này.
+
+### Phản biện
+
+Không khẳng định 67 test đều là IDOR, mọi route đã gọi trên QA hoặc toàn NFR04 đã đạt. Một số HTTP test giả lập JwtAuthGuard để cô lập RolesGuard; test cookie active/locked riêng dùng AuthService thật với khóa giả. Ca checkout IDOR dùng Prisma mock, không phải hai tài khoản thật trên PostgreSQL. Quyền vai trò lấy từ DB, không nhận role từ body; không diễn giải chặn trước Service là không đọc User trong DB.
+
+AI đối chiếu OWASP về IDOR/UUID và NestJS về Guard trả false dẫn tới ForbiddenException. Không tuyên bố nhóm đã chốt mọi quyết định còn đề xuất, không ghi reviewer đã duyệt. Bước .2 chống tấn công và bảng đóng góp chưa thực hiện.
+
+### Quyết định của nhóm
+
+Liêm giao thực hiện đúng bước .1, tiếp tục quy trình commit/push một commit theo task và chuẩn bị PR review. Chưa có quyết định mới thay đổi nghiệp vụ, security code, vai trò, database hoặc cấu hình. Không đóng issue ngoài repo nhóm hoặc tự merge PR.
+
+### Người kiểm tra
+
+AI đọc kết quả JSON 67 test, kiểm inventory, manifest nguồn, link nội bộ và phần nội dung thêm mới. Chờ Ngọc review chương báo cáo; chưa có nghiệm thu bảo mật độc lập mới.
+
+### Kiểm tra và minh chứng
+
+- docs/report/CH4-bao-mat.md.
+- docs/report/evidence/PRJ-P5-PM-1.1/access-control-verification.json; admin-route-inventory.json.
+- npm test -w api theo danh sách 10 file trong report: 67/67 Pass, exit 0; không thêm test hay sửa Expected.
+- https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+- https://docs.nestjs.com/guards
+- Nhật ký này chỉ nối thêm trong worktree P5; các nhật ký chưa commit ở worktree P4 được giữ riêng.
