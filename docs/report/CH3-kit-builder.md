@@ -1,6 +1,6 @@
 # Chương 3 · Kit Builder
 
-Phạm vi đã soạn: **PRJ-P4-PM-1.1 — Mô tả đầu vào tạo bộ** và **PRJ-P4-PM-1.2 — Giải thích quy tắc (đã soạn, chờ review tài liệu)**. Mục 1 đối chiếu mã nguồn trên main tại commit [00865f6](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/00865f64ab9e9bd55c78f8d055e550ec978c55c6). Nội dung mô tả hợp đồng đầu vào và hành vi engine hiện có; chưa phải kết quả nghiệm thu API hoặc dữ liệu Supabase.
+Phạm vi: **PRJ-P4-PM-1.1**, **PRJ-P4-PM-1.2** và **PRJ-P4-PM-1.3 — Minh họa kết quả**. Mục1–2 ghi nhận các phiên bản P4 đã dẫn trong từng mục. Mục3 bổ sung ba bảng tính tay–máy và bằng chứng local ngày11/12/2026 tại SHA b0a5151; kết quả local dùng fixture công khai, còn ba lượt gọi QA trả HTTP500 được ghi riêng. Chưa thực hiện bước kiểm tra kiến thức .4 hoặc xác nhận nghiệm thu dữ liệu Supabase.
 
 ## 1. Mô hình đầu vào (Input Model)
 
@@ -242,4 +242,125 @@ Kết luận về code: bản sửa đã xử lý được nhánh change tăng t
 
 ## 3. Kịch bản thực nghiệm và kiểm chứng số liệu
 
-Thực hiện ở bước PRJ-P4-PM-1.3 sau khi có dữ liệu và bằng chứng tương ứng; chưa có kết quả thực nghiệm mới được ghi nhận ở bước .1.
+### 3.1. Mục tiêu, phiên bản và phạm vi
+
+Bước **PRJ-P4-PM-1.3** kiểm tra ba nhóm **1, 4 và 5 người** bằng bảng tính tay độc lập, rồi gửi dữ liệu qua **HTTP local `POST /api/kits/build`**. Controller, DTO, KitService, engine và hàm phí giao lấy nguyên trạng từ [main b0a5151](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/b0a5151ded32f533eb31a788e10e5b710ea5e5f8). Dữ liệu Prisma được giả lập; không seed, publish RuleSet hoặc ghi Supabase.
+
+**Bộ dữ liệu charter dưới đây là fixture minh họa riêng**, không phải danh mục giá đang bán hoặc RuleSet v1 trong mục 2.8. Phiên bản `1001` chỉ là nhãn của RuleSet giả lập trong test, chưa được phát hành trong database. Giá, quy cách và định mức dùng để tái hiện phép tính trong đề được công khai tại mục 3.2 và trong [output đầy đủ](evidence/PRJ-P4-PM-1.3/cross-check-results.json). Không dùng kết quả này để khẳng định API QA/Supabase đã nghiệm thu.
+
+**Quyết định PM ngày 11/12/2026:** giữ ngân sách 350.000đ và ghi số tiền đúng theo engine. Con số **335.500đ là tiền hàng**; cộng phí giao tạm tính 30.000đ thì **total = 365.500đ**, vượt **15.500đ**. Không bỏ phí giao, đổi giá hoặc nâng ngân sách để làm ví dụ trông nằm trong trần.
+
+### 3.2. Bộ dữ liệu tính tay và các giả định có thể tái hiện
+
+| Công dụng / SKU minh họa | Kiểu định mức | Sức chứa hoặc quy cách | Đơn giá (đ) | Cách chọn |
+|---|---|---|---:|---|
+| Thảm — `DEMO-MAT4` | Thiết yếu, dùng chung, 1 chỗ/người | 4 người/tấm | 85.000 | Làm tròn lên sau khấu trừ chỗ đã có. |
+| Bộ chén dĩa — `DEMO-SET5` | Thiết yếu, 1 suất/người | 5 suất/set (`unitQty=5`) | 45.000 | `ceil(số người / 5)`. |
+| Ly — `DEMO-CUP1` | Thiết yếu, 1 ly/người | 1 ly/đơn vị | 5.000 | Số người còn thiếu ly. |
+| Khăn ướt — `DEMO-WIPE5` | Thiết yếu, 1 lượt dùng/người | Giả định 5 lượt/gói trong fixture | 20.000 | `ceil(số người / 5)`. |
+| Túi rác — `DEMO-TRASH5` | Thiết yếu, 1 lượt dùng/người | Giả định 5 lượt/cuộn trong fixture | 15.000 | `ceil(số người / 5)`. |
+| Túi giữ nhiệt — `DEMO-COOLER5` | Thiết yếu, dùng chung | 5 người/túi; khách đã có 1 túi | 100.000 | Ba ca chính không mua mới, thành tiền 0đ. Giá này chỉ phục vụ ca kiểm soát khi thiếu thông tin sức chứa. |
+| Boardgame — `DEMO-GAME5` | Tùy chọn, dùng chung | 5 người/bộ trong fixture | 60.500 | Khách chủ động chọn 1 bộ; không phải món tự được engine thêm. |
+
+Tất cả SKU minh họa có `status=ACTIVE`, Product ACTIVE, `scenarios=[PICNIC]`, `stock=100`, `reserved=0`, không có salePrice. Phí HCM_OUTER trong Prisma mock là 30.000đ, `freeFromValue=null`; engine gắn `shippingFeeEstimated=true`. Hai thông số 5 lượt/gói khăn và 5 lượt/cuộn rác là **giả định của fixture để định lượng ví dụ**, không phải quy cách thực tế đã xác minh hay thay đổi RuleSet chung.
+
+Để engine trừ đúng túi giữ nhiệt dùng chung, request khai báo thêm `capacityPeople=5`. Để đưa boardgame tùy chọn vào tổng, request có dòng `lines` chọn rõ SKU đó. Payload nguyên văn trong đề chỉ có quantity của túi và chưa chọn boardgame, nên không tự mang đủ hai ý nghĩa này; mục 3.7 kiểm tra riêng thay vì âm thầm sửa output.
+
+Đầu vào cả ba ca giống nhau ở scenario, budget, owned và lựa chọn boardgame; chỉ thay `people` lần lượt 1, 4, 5. Payload nhóm charter:
+
+```json
+{
+  "scenario": "PICNIC",
+  "people": 5,
+  "budget": 350000,
+  "owned": [{ "useType": "cooler_bag", "quantity": 1, "capacityPeople": 5 }],
+  "lines": [{ "ruleId": "PICNIC:boardgame", "skuId": "DEMO-GAME5", "quantity": 1, "selected": true }]
+}
+```
+
+### 3.3. Nhóm 1 người — tính tay và output HTTP local
+
+| Món | Công thức | SL tay | SL máy | Tiền tay (đ) | Tiền máy (đ) | Δ (đ) |
+|---|---|---:|---:|---:|---:|---:|
+| Thảm4chỗ | ceil(1/4) | 1 | 1 | 85.000 | 85.000 | 0 |
+| Set chén dĩa5suất | ceil(1/5) | 1 | 1 | 45.000 | 45.000 | 0 |
+| Ly | 1 | 1 | 1 | 5.000 | 5.000 | 0 |
+| Khăn ướt5lượt/gói | ceil(1/5) | 1 | 1 | 20.000 | 20.000 | 0 |
+| Túi rác5lượt/cuộn | ceil(1/5) | 1 | 1 | 15.000 | 15.000 | 0 |
+| Túi giữ nhiệt đã có | max(1−1×5,0)=0 | 0 | 0 | 0 | 0 | 0 |
+| Boardgame tùy chọn | ceil(1/5), khách chọn | 1 | 1 | 60.500 | 60.500 | 0 |
+| **Tiền hàng** | | | | **230.500** | **230.500** | **0** |
+| **Phí giao tạm tính** | | | | **30.000** | **30.000** | **0** |
+| **Tổng dự kiến** | | | | **260.500** | **260.500** | **0** |
+| **Vượt ngân sách** | | | | **0** | **0** | **0** |
+
+### 3.4. Nhóm 4 người — tính tay và output HTTP local
+
+| Món | Công thức | SL tay | SL máy | Tiền tay (đ) | Tiền máy (đ) | Δ (đ) |
+|---|---|---:|---:|---:|---:|---:|
+| Thảm4chỗ | ceil(4/4) | 1 | 1 | 85.000 | 85.000 | 0 |
+| Set chén dĩa5suất | ceil(4/5) | 1 | 1 | 45.000 | 45.000 | 0 |
+| Ly | 4 | 4 | 4 | 20.000 | 20.000 | 0 |
+| Khăn ướt5lượt/gói | ceil(4/5) | 1 | 1 | 20.000 | 20.000 | 0 |
+| Túi rác5lượt/cuộn | ceil(4/5) | 1 | 1 | 15.000 | 15.000 | 0 |
+| Túi giữ nhiệt đã có | max(4−1×5,0)=0 | 0 | 0 | 0 | 0 | 0 |
+| Boardgame tùy chọn | ceil(4/5), khách chọn | 1 | 1 | 60.500 | 60.500 | 0 |
+| **Tiền hàng** | | | | **245.500** | **245.500** | **0** |
+| **Phí giao tạm tính** | | | | **30.000** | **30.000** | **0** |
+| **Tổng dự kiến** | | | | **275.500** | **275.500** | **0** |
+| **Vượt ngân sách** | | | | **0** | **0** | **0** |
+
+### 3.5. Nhóm charter 5 người — làm tròn thảm và tách tiền hàng/phí giao
+
+| Món | Công thức | SL tay | SL máy | Tiền tay (đ) | Tiền máy (đ) | Δ (đ) |
+|---|---|---:|---:|---:|---:|---:|
+| Thảm4chỗ | ceil(5/4) | 2 | 2 | 170.000 | 170.000 | 0 |
+| Set chén dĩa5suất | ceil(5/5) | 1 | 1 | 45.000 | 45.000 | 0 |
+| Ly | 5 | 5 | 5 | 25.000 | 25.000 | 0 |
+| Khăn ướt5lượt/gói | ceil(5/5) | 1 | 1 | 20.000 | 20.000 | 0 |
+| Túi rác5lượt/cuộn | ceil(5/5) | 1 | 1 | 15.000 | 15.000 | 0 |
+| Túi giữ nhiệt đã có | max(5−1×5,0)=0 | 0 | 0 | 0 | 0 | 0 |
+| Boardgame tùy chọn | ceil(5/5), khách chọn | 1 | 1 | 60.500 | 60.500 | 0 |
+| **Tiền hàng** | | | | **335.500** | **335.500** | **0** |
+| **Phí giao tạm tính** | | | | **30.000** | **30.000** | **0** |
+| **Tổng dự kiến** | | | | **365.500** | **365.500** | **0** |
+| **Vượt ngân sách** | | | | **15.500** | **15.500** | **0** |
+
+Tiền hàng charter: **170.000 + 45.000 + 25.000 + 20.000 + 15.000 + 0 + 60.500 = 335.500đ**. Hai tấm thảm đáp ứng 8 chỗ cho 5 người; một tấm chỉ đủ 4 chỗ nên không hợp lệ. Có thể `complete=true` vì đủ món thiết yếu nhưng vẫn `overBudget=true` vì tổng dự kiến 365.500đ lớn hơn 350.000đ.
+
+### 3.6. Biên bản đối chiếu ba kịch bản
+
+| Nhóm | HTTP | Tiền hàng tay/máy (đ) | Phí giao tay/máy (đ) | Total tay/máy (đ) | Vượt trần tay/máy (đ) | Δ total (đ) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 người | 201 | 230.500 / 230.500 | 30.000 / 30.000 | 260.500 / 260.500 | 0 / 0 | 0 |
+| 4 người | 201 | 245.500 / 245.500 | 30.000 / 30.000 | 275.500 / 275.500 | 0 / 0 | 0 |
+| 5 người | 201 | 335.500 / 335.500 | 30.000 / 30.000 | 365.500 / 365.500 | 15.500 / 15.500 | 0 |
+
+Cả ba phản hồi local là **HTTP 201**; `ruleSetVersion=1001`, `complete=true`, `warnings=[]`. Từng số lượng và tiền dòng đều khớp bảng tính tay, không chỉ tổng cuối. Phí giao 30.000đ, subtotal, total và overBy đều có chênh lệch bằng 0. Hai ca 1/4 người không vượt ngân sách; ca 5 người vượt 15.500đ. Phần dư tương ứng 89.500đ và 74.500đ của hai ca đầu tính sau phí giao.
+
+### 3.7. Ba kiểm tra kiểm soát, tránh khẳng định sai ví dụ charter
+
+| Kiểm tra | Output thực tế trên cùng fixture | Ý nghĩa |
+|---|---|---|
+| Cộng đủ phí giao vào charter | subtotal 335.500; shippingFee 30.000; total 365.500; overBy 15.500 | 335.500đ không phải total đã gồm giao; không bỏ phí để làm test Pass. |
+| Gửi đúng payload ngắn trong đề: owned chỉ có quantity=1, không capacityPeople và không lines | Túi được tính owned=0 chỗ, phải mua 1 túi 100.000đ; boardgame chưa chọn. subtotal 375.000; total 405.000; overBy 55.000 | Kết quả này thuộc fixture minh họa, không phải dữ liệu Supabase. Quantity đơn thuần chưa mô tả được sức chứa đồ dùng chung. |
+| Đã khai đúng sức chứa túi nhưng chưa chọn boardgame | subtotal 275.000; shippingFee 30.000; total 305.000; overBudget=false | Có thể nằm trong trần khi chưa chọn món tùy chọn. Đây là lựa chọn của khách, không tự bỏ món thiết yếu. |
+
+### 3.8. Lệnh chạy, bằng chứng và kết quả trên QA
+
+Lượt chạy ngày 11/12/2026 trên bản nguồn cô lập b0a5151:
+
+```text
+npm test -w api -- kit-engine kit-report-cross-check --reporter=json --outputFile=kit-report-vitest.json
+```
+
+- **kit-engine.spec.ts: 45/45 Pass**; file test và code nghiệp vụ khớp nguyên bản SHA được ghi nhận.
+- **kit-report-cross-check.spec.ts: 6/6 Pass** — ba ca tính tay/HTTP và ba ca kiểm soát ở mục 3.7.
+- Tổng **51/51 Pass**, 0 Fail, 0 Pending. Đây là kiểm thử fixture local; không sửa test nghiệm thu hiện có.
+- [verification.json](evidence/PRJ-P4-PM-1.3/verification.json): số test, tên ca, SHA nguồn và đối chiếu Git blob của các file thực thi.
+- [cross-check-results.json](evidence/PRJ-P4-PM-1.3/cross-check-results.json): đầu vào, fixture, output HTTP đầy đủ và mảng chênh lệch từng dòng.
+- [harness tái hiện](evidence/PRJ-P4-PM-1.3/kit-report-cross-check.spec.ts) và [hướng dẫn](evidence/PRJ-P4-PM-1.3/README.md). Chạy trong checkout cô lập của đúng SHA theo hướng dẫn; không copy vào API làm việc rồi nhầm fixture này với dữ liệu chung.
+
+Kiểm tra bổ sung **API DAYORA-QA thực tế**: gửi ba request 1/4/5 người, budget 350.000đ, owned `cooler_bag` quantity=1, không thêm capacityPeople/boardgame. Cả ba trả **HTTP 500, “Lỗi máy chủ”**, không có output tính bộ. Chi tiết request/response và thời gian ở [qa-build-results.json](evidence/PRJ-P4-PM-1.3/qa-build-results.json). Chưa xác minh SHA deployment từ Render trong lượt này nên không gán lỗi QA cho nguồn b0a5151, thiếu RuleSet hoặc một thành viên cụ thể.
+
+**Kết luận phạm vi:** ba bảng tính tay đã khớp 100% với output controller/service/engine local theo fixture công khai; PM đã xác nhận cách tính phí giao đúng. Không coi đây là nghiệm thu API QA hoặc RuleSet/danh mục Supabase. Lỗi HTTP 500 và sự khác nhau giữa dữ liệu charter với RuleSet v1 được giữ rõ để QA/backend đối chiếu; chưa tự đóng task hoặc xác nhận reviewer đã duyệt.

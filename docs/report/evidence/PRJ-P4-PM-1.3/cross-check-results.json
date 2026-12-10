@@ -1,0 +1,1850 @@
+{
+  "sourceSha": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+  "at": "2026-12-10T17:21:46.562Z",
+  "scope": "Local HTTP controller/DTO/service/engine; Prisma mocked; no Supabase writes or Gemini calls",
+  "fixture": {
+    "label": "Charter illustration; not shared catalog or RuleSet v1",
+    "version": 1001,
+    "rules": [
+      {
+        "scenario": "PICNIC",
+        "useType": "seating",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "chỗ"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "utensils",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "suất"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "drink_cup",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "ly"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "tissue",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "lượt dùng"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "trash_bag",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "lượt dùng"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "cooler_bag",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "người"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "boardgame",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "người"
+      }
+    ],
+    "skus": [
+      {
+        "id": "DEMO-MAT4",
+        "code": "DEMO-MAT4",
+        "useType": "seating",
+        "price": 85000,
+        "salePrice": null,
+        "unitQty": 1,
+        "capacityPeople": 4,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-MAT4",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-SET5",
+        "code": "DEMO-SET5",
+        "useType": "utensils",
+        "price": 45000,
+        "salePrice": null,
+        "unitQty": 5,
+        "capacityPeople": null,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-SET5",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-CUP1",
+        "code": "DEMO-CUP1",
+        "useType": "drink_cup",
+        "price": 5000,
+        "salePrice": null,
+        "unitQty": 1,
+        "capacityPeople": null,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-CUP1",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-WIPE5",
+        "code": "DEMO-WIPE5",
+        "useType": "tissue",
+        "price": 20000,
+        "salePrice": null,
+        "unitQty": 5,
+        "capacityPeople": null,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-WIPE5",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-TRASH5",
+        "code": "DEMO-TRASH5",
+        "useType": "trash_bag",
+        "price": 15000,
+        "salePrice": null,
+        "unitQty": 5,
+        "capacityPeople": null,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-TRASH5",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-COOLER5",
+        "code": "DEMO-COOLER5",
+        "useType": "cooler_bag",
+        "price": 100000,
+        "salePrice": null,
+        "unitQty": 1,
+        "capacityPeople": 5,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-COOLER5",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      },
+      {
+        "id": "DEMO-GAME5",
+        "code": "DEMO-GAME5",
+        "useType": "boardgame",
+        "price": 60500,
+        "salePrice": null,
+        "unitQty": 1,
+        "capacityPeople": 5,
+        "unit": "đơn vị bán",
+        "stock": 100,
+        "reserved": 0,
+        "status": "ACTIVE",
+        "product": {
+          "name": "DEMO-GAME5",
+          "status": "ACTIVE",
+          "scenarios": [
+            "PICNIC"
+          ]
+        }
+      }
+    ],
+    "shippingRate": {
+      "fee": 30000,
+      "freeFromValue": null
+    }
+  },
+  "cases": [
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 1,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1,
+            "capacityPeople": 5
+          }
+        ],
+        "lines": [
+          {
+            "ruleId": "PICNIC:boardgame",
+            "skuId": "DEMO-GAME5",
+            "quantity": 1,
+            "selected": true
+          }
+        ]
+      },
+      "httpStatus": 201,
+      "hand": {
+        "people": 1,
+        "quantities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "amounts": [
+          85000,
+          45000,
+          5000,
+          20000,
+          15000,
+          0,
+          60500
+        ],
+        "subtotal": 230500,
+        "total": 260500,
+        "overBy": 0
+      },
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 chỗ, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-MAT4",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 85000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-SET5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 ly, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-CUP1",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 5000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-WIPE5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-TRASH5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 1,
+            "owned": 5,
+            "toBuy": 0,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 1,
+            "owned": 0,
+            "toBuy": 1,
+            "reason": "Cần 1 người, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-GAME5",
+              "code": "DEMO-GAME5",
+              "useType": "boardgame",
+              "price": 60500,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 5,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-GAME5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 60500,
+            "essential": false
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 230500,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 260500,
+        "overBy": 0,
+        "overBudget": false,
+        "ruleSetVersion": 1001
+      },
+      "difference": {
+        "quantities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subtotal": 0,
+        "total": 0,
+        "shippingFee": 0,
+        "overBy": 0
+      }
+    },
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1,
+            "capacityPeople": 5
+          }
+        ],
+        "lines": [
+          {
+            "ruleId": "PICNIC:boardgame",
+            "skuId": "DEMO-GAME5",
+            "quantity": 1,
+            "selected": true
+          }
+        ]
+      },
+      "httpStatus": 201,
+      "hand": {
+        "people": 4,
+        "quantities": [
+          1,
+          1,
+          4,
+          1,
+          1,
+          0,
+          1
+        ],
+        "amounts": [
+          85000,
+          45000,
+          20000,
+          20000,
+          15000,
+          0,
+          60500
+        ],
+        "subtotal": 245500,
+        "total": 275500,
+        "overBy": 0
+      },
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 chỗ, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-MAT4",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 85000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-SET5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 ly, đã có 0; mua 4 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-CUP1",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 4,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-WIPE5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-TRASH5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 4,
+            "owned": 5,
+            "toBuy": 0,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-GAME5",
+              "code": "DEMO-GAME5",
+              "useType": "boardgame",
+              "price": 60500,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 5,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-GAME5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 60500,
+            "essential": false
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 245500,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 275500,
+        "overBy": 0,
+        "overBudget": false,
+        "ruleSetVersion": 1001
+      },
+      "difference": {
+        "quantities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subtotal": 0,
+        "total": 0,
+        "shippingFee": 0,
+        "overBy": 0
+      }
+    },
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 5,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1,
+            "capacityPeople": 5
+          }
+        ],
+        "lines": [
+          {
+            "ruleId": "PICNIC:boardgame",
+            "skuId": "DEMO-GAME5",
+            "quantity": 1,
+            "selected": true
+          }
+        ]
+      },
+      "httpStatus": 201,
+      "hand": {
+        "people": 5,
+        "quantities": [
+          2,
+          1,
+          5,
+          1,
+          1,
+          0,
+          1
+        ],
+        "amounts": [
+          170000,
+          45000,
+          25000,
+          20000,
+          15000,
+          0,
+          60500
+        ],
+        "subtotal": 335500,
+        "total": 365500,
+        "overBy": 15500
+      },
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 chỗ, đã có 0; mua 2 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-MAT4",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 2,
+            "lineTotal": 170000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-SET5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 ly, đã có 0; mua 5 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-CUP1",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 5,
+            "lineTotal": 25000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-WIPE5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-TRASH5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 5,
+            "toBuy": 0,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 người, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-GAME5",
+              "code": "DEMO-GAME5",
+              "useType": "boardgame",
+              "price": 60500,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 5,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-GAME5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 60500,
+            "essential": false
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 335500,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 365500,
+        "overBy": 15500,
+        "overBudget": true,
+        "ruleSetVersion": 1001
+      },
+      "difference": {
+        "quantities": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "amounts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "subtotal": 0,
+        "total": 0,
+        "shippingFee": 0,
+        "overBy": 0
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "Shipping included in budget",
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 chỗ, đã có 0; mua 2 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 2,
+            "lineTotal": 170000
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 ly, đã có 0; mua 5 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 5,
+            "lineTotal": 25000
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 5,
+            "toBuy": 0,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 người, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-GAME5",
+              "code": "DEMO-GAME5",
+              "useType": "boardgame",
+              "price": 60500,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 5,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 60500
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 335500,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 365500,
+        "overBy": 15500,
+        "overBudget": true
+      }
+    },
+    {
+      "name": "Exact raw charter payload",
+      "input": {
+        "scenario": "PICNIC",
+        "people": 5,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1
+          }
+        ]
+      },
+      "httpStatus": 201,
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 chỗ, đã có 0; mua 2 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-MAT4",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 2,
+            "lineTotal": 170000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-SET5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 ly, đã có 0; mua 5 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-CUP1",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 5,
+            "lineTotal": 25000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-WIPE5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-TRASH5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 người, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-COOLER5",
+              "code": "DEMO-COOLER5",
+              "useType": "cooler_bag",
+              "price": 100000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 5,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-COOLER5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 100000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": false
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 375000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 405000,
+        "overBy": 55000,
+        "overBudget": true,
+        "ruleSetVersion": 1001
+      }
+    },
+    {
+      "name": "Optional item not selected",
+      "input": {
+        "scenario": "PICNIC",
+        "people": 5,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1,
+            "capacityPeople": 5
+          }
+        ]
+      },
+      "httpStatus": 201,
+      "actual": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 chỗ, đã có 0; mua 2 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-MAT4",
+              "code": "DEMO-MAT4",
+              "useType": "seating",
+              "price": 85000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": 4,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-MAT4",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 2,
+            "lineTotal": 170000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:utensils",
+            "useType": "utensils",
+            "label": "Dụng cụ ăn cá nhân",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 suất, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-SET5",
+              "code": "DEMO-SET5",
+              "useType": "utensils",
+              "price": 45000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-SET5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 45000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:drink_cup",
+            "useType": "drink_cup",
+            "label": "Ly uống tại chỗ",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 ly, đã có 0; mua 5 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-CUP1",
+              "code": "DEMO-CUP1",
+              "useType": "drink_cup",
+              "price": 5000,
+              "salePrice": null,
+              "unitQty": 1,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-CUP1",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 5,
+            "lineTotal": 25000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:tissue",
+            "useType": "tissue",
+            "label": "Khăn giấy",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-WIPE5",
+              "code": "DEMO-WIPE5",
+              "useType": "tissue",
+              "price": 20000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-WIPE5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:trash_bag",
+            "useType": "trash_bag",
+            "label": "Túi thu gom rác",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Cần 5 lượt dùng, đã có 0; mua 1 đơn vị bán.",
+            "selected": true,
+            "sku": {
+              "id": "DEMO-TRASH5",
+              "code": "DEMO-TRASH5",
+              "useType": "trash_bag",
+              "price": 15000,
+              "salePrice": null,
+              "unitQty": 5,
+              "capacityPeople": null,
+              "unit": "đơn vị bán",
+              "stock": 100,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "DEMO-TRASH5",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 15000,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:cooler_bag",
+            "useType": "cooler_bag",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 5,
+            "toBuy": 0,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": true
+          },
+          {
+            "ruleId": "PICNIC:boardgame",
+            "useType": "boardgame",
+            "label": "Hạng mục",
+            "required": 5,
+            "owned": 0,
+            "toBuy": 5,
+            "reason": "Chưa chọn hạng mục này.",
+            "selected": false,
+            "sku": null,
+            "quantity": 0,
+            "lineTotal": 0,
+            "essential": false
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 275000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 305000,
+        "overBy": 0,
+        "overBudget": false,
+        "ruleSetVersion": 1001
+      }
+    }
+  ]
+}
