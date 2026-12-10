@@ -7857,3 +7857,89 @@ Thành xác nhận kết quả; Codex kiểm tra diff.
 ### Kiểm tra và minh chứng
 
 Thành báo ổn; lint và build web đã pass ở mục trước.
+
+---
+
+## P6 / thanh-20261210-home-shelf-01
+
+* Thời gian ghi: 2026-12-10T20:43:01+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-shelf
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.4.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Thêm kệ sản phẩm với bộ lọc nhóm ngay trên trang chủ.
+
+### Prompt
+
+Thành cung cấp yêu cầu subtask 4 và đề nghị làm tiếp.
+
+### Kết quả đề xuất
+
+Lọc sản phẩm đã tải theo nhóm, giới hạn tám món, thêm trạng thái tải, lỗi và rỗng, liên kết danh mục theo nhóm và giá từ mức thấp nhất.
+
+### Phản biện
+
+Cần kiểm tra thực tế các chip, đường dẫn và trường hợp mất mạng trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa kiểm tra trạng thái offline và retry trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-shelf-02
+
+* Thời gian ghi: 2026-12-10T20:45:29+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-shelf
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-shelf-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi về kệ sản phẩm trước khi commit.
+
+### Prompt
+
+Thành báo ổn và yêu cầu commit sau khi được hướng dẫn thử chip và đường dẫn.
+
+### Kết quả đề xuất
+
+Giữ thay đổi kệ lọc sản phẩm và commit bước 4.
+
+### Phản biện
+
+Chưa có kết quả chi tiết hoặc ảnh cho từng trường hợp; ca offline và retry chưa được xác minh.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận ổn; Codex đã chạy lint và build tại mục trước.
+
+### Kiểm tra và minh chứng
+
+Thành báo ổn; chưa có ảnh minh chứng trong PR, chưa kiểm tra offline và retry.

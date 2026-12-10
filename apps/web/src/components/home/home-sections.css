@@ -32,6 +32,17 @@
 .home-kit .kit-preview { width: 100%; margin: 0; padding: clamp(28px, 4vw, 48px) 0 0; }
 @media (max-width: 760px) { .kit-head { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; } .kit-panel { padding: 22px; } .home-kit .kit-preview { padding-top: 28px; } }
 .home-section-head a { color: #a93a30; font-weight: 700; margin-bottom: 2rem; }
+.home-shelf-intro { color: var(--ink-soft); margin: -1rem 0 1.5rem; line-height: 1.6; }
+.home-shelf-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+.home-shelf-filters button { min-height: 44px; padding: 9px 18px; border: 1px solid var(--color-leaf); border-radius: 999px; background: var(--color-paper); color: var(--color-ink); font-weight: 700; cursor: pointer; }
+.home-shelf-filters button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.home-shelf-grid, .home-shelf-skeletons { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+.home-shelf-grid > li { min-width: 0; }
+.home-shelf-grid .catalog-image { aspect-ratio: 1; }
+.home-shelf-skeletons > span { min-height: 300px; border-radius: 16px; background: var(--color-leaf); }
+.home-shelf-more { display: table; margin: 32px auto 0; padding: 13px 22px; border: 1px solid var(--color-ink); border-radius: 999px; color: var(--color-ink); font-weight: 800; text-decoration: none; }
+.home-shelf-more:hover { background: var(--color-leaf); }
+@media (max-width: 768px) { .home-shelf-grid, .home-shelf-skeletons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .home-shelf-skeletons > span { min-height: 220px; } .home-shelf-filters { flex-wrap: nowrap; overflow-x: auto; padding: 4px; } .home-shelf-filters button { flex: none; } }
 .home-story-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .home-story-grid article { padding: 1.5rem; border-radius: 20px; background: #dde8c9; }
 .home-story-grid span { color: #a93a30; font-weight: 800; }

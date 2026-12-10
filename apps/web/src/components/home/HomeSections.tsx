@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../catalog/ProductCard';
 import { api } from '../../lib/api';
 import type { Product } from '../../lib/catalog';
-import { selectFeaturedProducts } from './featured-products';
 import { FaqItem } from './FaqItem';
 import { faqs } from './faqs';
 import KitPreview from './KitPreview';
@@ -12,7 +11,6 @@ import './home-sections.css';
 
 type Promotion = { id: string; title: string; subtitle?: string | null; imageUrl: string | null };
 type Category = { id: string; code: string; name: string };
-type FeaturedProduct = Product & { isFeatured: boolean };
 type Result<T> = { data: T | null; loading: boolean; error: boolean };
 
 function useHomeData<T>(path: string) {
@@ -60,10 +58,12 @@ const categoryIcons: Record<string, string> = { TM: '▦', BL: '◒', HD: '▣',
 const categoryCodes = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
 
 export default function HomeSections() {
-  const products = useHomeData<{ items: FeaturedProduct[] }>('/products');
+  const products = useHomeData<{ items: Product[] }>('/products');
   const categories = useHomeData<Category[]>('/categories');
   const promotions = useHomeData<Promotion[]>('/promotions');
-  const featured = selectFeaturedProducts(products.data?.items ?? []);
+  const [filter, setFilter] = useState('');
+  const reducedMotion = useReducedMotion();
+  const visibleProducts = (products.data?.items ?? []).filter((item) => !filter || item.category.code === filter).slice(0, 8);
 
   return (
     <div className="home-sections">
@@ -79,8 +79,11 @@ export default function HomeSections() {
         </div>
       </section>
       <section className="home-section" id="products">
-        <div className="home-section-head"><div><p className="home-kicker">CỬA HÀNG</p><h2>Chọn món cho chuyến đi</h2></div><Link to="/san-pham">Xem tất cả →</Link></div>
-        {products.loading ? <p role="status">Đang tải sản phẩm...</p> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !featured.length ? <p>Hiện chưa có sản phẩm nổi bật.</p> : <div className="catalog-grid" role="region" aria-label="Danh sách sản phẩm" tabIndex={0}>{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+        <div className="home-section-head"><div><p className="home-kicker">CỬA HÀNG DAYORA</p><h2>Tự chọn từng món</h2><p className="home-shelf-intro">Những món đồ nhỏ xinh, sẵn sàng đồng hành cùng chuyến đi của bạn.</p></div></div>
+        <div className="home-shelf-filters" role="group" aria-label="Lọc theo nhóm hàng"><button type="button" aria-pressed={filter === ''} onClick={() => setFilter('')}>Tất cả</button>{categoryCodes.map((code) => { const category = categories.data?.find((item) => item.code === code); return category ? <button type="button" key={code} aria-pressed={filter === code} onClick={() => setFilter(code)}>{category.name}</button> : null; })}</div>
+        {categories.error && <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p>}
+        {products.loading ? <div className="home-shelf-skeletons" role="status" aria-label="Đang tải sản phẩm">{Array.from({ length: 8 }, (_, index) => <span key={index} aria-hidden="true" />)}</div> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !visibleProducts.length ? <p role="status">Nhóm này chưa có sản phẩm.</p> : <motion.ul layout={!reducedMotion} className="home-shelf-grid" aria-label="Danh sách sản phẩm"><AnimatePresence initial={false}>{visibleProducts.map((product) => <motion.li layout={!reducedMotion} key={product.id} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reducedMotion ? undefined : { opacity: 0 }}><ProductCard product={product} showFrom /></motion.li>)}</AnimatePresence></motion.ul>}
+        <Link className="home-shelf-more" to={filter ? `/san-pham?${new URLSearchParams({ category: filter }).toString()}` : '/san-pham'}>Xem tất cả sản phẩm <span aria-hidden="true">→</span></Link>
       </section>
       <section className="home-section" id="trips-title">
         <p className="home-kicker">BA CHUYẾN ĐI</p><h2>Mỗi cuộc hẹn, một niềm vui.</h2>
