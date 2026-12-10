@@ -1626,8 +1626,20 @@ dialog.confirm-dialog::backdrop {
 @media (max-width: 767px) {
   .admin-page { padding: 24px 16px; }
   .admin-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .admin-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; border-radius: 16px; }
-  .admin-table th, .admin-table td { padding: 12px 10px; }
+  .admin-nav { position: static; display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 8px; border-radius: 16px; }
+  .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-nav-button { flex: 0 0 auto; border-radius: 999px; white-space: nowrap; }
+  .admin-table-wrap:has(.admin-cards) { overflow: visible; border: 0; background: transparent; }
+  .admin-table.admin-cards, .admin-cards tbody { display: block; width: 100%; min-width: 0; }
+  .admin-cards thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .admin-cards tbody tr { display: block; min-width: 0; margin-bottom: 12px; overflow: hidden; border: 1px solid var(--color-leaf); border-radius: 16px; background: var(--color-paper); box-shadow: 0 2px 8px rgb(0 0 0 / 5%); }
+  .admin-cards tbody th, .admin-cards tbody td { min-width: 0; padding: 12px; overflow-wrap: anywhere; }
+  .admin-cards tbody th { display: block; text-align: left; }
+  .admin-cards td[data-label] { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .admin-cards td[data-label]::before { content: attr(data-label); flex: 0 0 38%; color: var(--ink-soft); font-weight: 600; }
+  .admin-cards td[data-label] > * { min-width: 0; }
+  .admin-cards .admin-detail-row td[data-label] { display: block; }
+  .admin-cards .admin-detail-row td[data-label]::before { display: block; margin-bottom: 12px; }
 }
 
 /* Payment result */
