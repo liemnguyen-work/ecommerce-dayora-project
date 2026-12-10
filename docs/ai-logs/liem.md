@@ -6814,6 +6814,204 @@ Liêm duyệt phạm vi; AI kiểm tra từng dòng trước và sau khi ghi. Ch
 
 ---
 
+## P4 / LIEM-20261207-P4INPUT-Q8D-001
+
+* Thời gian ghi: 2026-12-07T20:39:06.224+07:00
+* Thời gian thực hiện: Lượt bắt đầu báo cáo Kit Builder bước1, đối chiếu code và kiểm tra cục bộ ngày07/12/2026.
+* Mã phiên nhật ký: LIEM-20261207-P4INPUT-Q8D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-PM-1.1; task nhóm93 và310; PR nhóm744
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI, Vitest, ESLint và bộ build API/web hiện có.
+
+### Mục đích
+
+Mô tả bốn nhóm đầu vào Kit Builder đúng DTO và code hiện tại, kèm JSON mẫu, không ghi vượt bằng chứng tích hợp.
+
+### Prompt
+
+Tóm lược: Liêm chuyển sang Phase4 và gửi yêu cầu bước1 mô tả đầu vào tạo bộ; yêu cầu giữ nội dung tài liệu, task và AI log trong phạm vi nhóm tiếp tục áp dụng. Các bước là commit riêng để Liêm có link nộp.
+
+### Kết quả đề xuất
+
+Đọc task cha nhóm93, lộ trình LP-PM-Liem-P4 và hướng dẫn phase; fetch main00865f64ab9e9bd55c78f8d055e550ec978c55c6 rồi tạo nhánh prj/p4-pm-1. Nhánh P4 chưa tồn tại trên remote ở lần kiểm tra. Tạo docs/report/CH3-kit-builder.md, viết mục1 về scenario, people, budget và owned cùng hai JSON mẫu; mục2/mục3 ghi rõ dành cho bước sau, chưa có kết quả. Nội dung do AI hỗ trợ soạn theo code, chưa được coi là Liêm tự đánh giá kiến thức hoặc QA nghiệm thu.
+
+Main chưa chứa phần làm sạch đã được Liêm cho phép trước đây. Áp lại đúng thay đổi của30e93a7 và6772938 thành a4a740e562b7dc75eaf0a31095064dd6c8756b43 và6b507279a57057ad46393d1dfbe87b801a04211d. Có xung đột log Liêm: giữ lịch sử main, thay đúng19 đoạn cũ theo patch làm sạch và nối lại mục lịch sử tương ứng; không lấy toàn bộ log nhánh P3 để ghi đè main. Các thay đổi là tài liệu/nhật ký, không sửa code/test hoặc chức năng. Những commit làm sạch được tách khỏi commit chức năng bước1.
+
+### Phản biện
+
+DTO cho phép budget0 và bỏ trường ngân sách; FR06 hiện ghi ngân sách dương. Báo cáo chỉ nêu chênh lệch để đối chiếu, không tự đổi chính sách hoặc validation. Owned.quantity và capacityPeople tùy chọn theo DTO nhưng engine coi giá trị thiếu là0; đồ chung cần gửi sức chứa để được khấu trừ đúng. Giao diện hiện gửi quantity1 cho món chọn, không đồng nghĩa có UI chỉnh mọi trường. API main chưa nối controller/service/module Kit Builder; không tuyên bố route hoặc dữ liệu Supabase đã nghiệm thu. Phí30.000đ trong engine là tạm tính, không phải phí giao cuối cùng.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu triển khai bước1P4; tiếp tục quy trình mỗi bước một commit và xuất bản nhánh để có link kiểm tra. Phần làm sạch chỉ áp lại phạm vi đã được cho phép trước. Chưa có quyết định mới về budget0, phê duyệt QA, seed/publish RuleSet, merge hoặc đóng issue.
+
+### Người kiểm tra
+
+AI đối chiếu DTO, engine, giao diện, main.ts, AppModule và REQUIREMENTS; kiểm JSON, link và phạm vi diff. Ngọc là reviewer theo task cha, chưa review hoặc nghiệm thu bước1 trong lượt này. Liêm cần đọc lại và giải thích mô hình đầu vào.
+
+### Kiểm tra và minh chứng
+
+- Checkout kiểm tra cô lập C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig ở cùng SHA00865f6; không sao chép .env hoặc kết nối DB.
+- npm test -w api -- src/kit/kit-dto.spec.ts:9/9 Pass,0Fail,exit0; JSON kết quả ở C:/Users/MYPC/AppData/Local/Temp/dayora-p4-input-dto-20261207.json. Đây là test DTO hiện có, không phải test HTTP/E2E.
+- npm run lint và npm run build đều exit0; log ở Temp/dayora-p4-input-lint-20261207.txt và Temp/dayora-p4-input-build-20261207.txt. Build có cảnh báo frontendchunk>500kB, chưa xử lý ngoài phạm vi.
+- Kiểm hai JSON parse được, chín link nội bộ tồn tại, nội dung mới không có định danh đã loại trừ; git diff --check trước commit. API/web không khác sourceSHA đã kiểm.
+- Phần log hiện có được giữ nguyên byte khi nối mục này, sau các chỉnh sửa làm sạch đã được cho phép. Không kiểm tra toàn bộ lịch sử Git hoặc khẳng định mọi tham chiếu cũ trên tất cả nhánh đã biến mất.
+- Mục này ghi trước commit/push bước1; SHA xuất bản và URL PR chỉ được xác nhận khi thao tác thực chạy thành công. Không đóng issue ngoài repo nhóm.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-001
+
+* Thời gian ghi: 2026-12-07T20:48:01.553+07:00
+* Thời gian thực hiện: Lượt đối chiếu và soạn bước PRJ-P4-PM-1.2.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P4-PM-1.2; LIEM-20261207-P4INPUT-Q8D-001; PR nhóm767; task nhóm311,460,510
+
+### Công cụ
+
+Codex, Node.js, Git, GitHub CLI, TypeScript và Vitest.
+
+### Mục đích
+
+Viết phần giải thích R01–R05, bảng định mức v1 và đối chiếu công thức với code đã push; ghi đúng phần triển khai còn thiếu trước khi nghiệm thu.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu làm bước2P4 từ tài liệu được gửi, gồm quy tắc định lượng, khấu trừ đồ có sẵn, thiết yếu/tùy chọn và tồn, ngân sách, thay món và D09. Tiếp tục yêu cầu mỗi bước một commit và không đưa định danh ngoài phạm vi nhóm vào tài liệu/log.
+
+### Kết quả đề xuất
+
+Fetch main68f52367ad0a55e9cd2fe090696fff7b5a25f597, nhánh Hoàn fc0a0b1c30487ee19a44019d45c63e06ff40bd4d và Châu225e441a5bda34bb34e90bd47b77bc25ab402a20 để đọc code. Engine cùng blob e9e89db4bbdb6bcbcac00c1dedc9845d1459799a ở ba nguồn và bản PM; PR748 đã MERGED. Task theo dõi nhóm460/510 còn OPEN; KitService có trong nhánh Châu, chưa nối trên main. Không merge backend hoặc sửa code trong lượt báo cáo.
+
+Bổ sung mục2 chương Kit Builder với bảng năm quy tắc, công thức làm tròn sau khấu trừ, điều kiện đủ toàn bộ tồn, so tổng tiền dòng thay đơn giá, ngân sách bằng tổng không vượt, cách đổi món và ánh xạ mode/essential/ruleSetVersion. Bảng đề xuất docs/catalog còn trống và đường dẫn design/catalog không tồn tại; lấy định mức từ apps/api/prisma/kit-rules-v1.ts của Châu, validate21 quy tắc,7 mỗi tình huống; khăn giấy PICNIC/DATE5,BEACH10 tờ/người. Giữ mục3 chưa thực hiện. Thêm evidence/PRJ-P4-PM-1.2/rules-review.json với kết quả test và kiểm tra bổ sung.
+
+### Phản biện
+
+Phát hiện yêu cầu chặn đổi món làm tăng tổng tiền khi vượt ngân sách chưa có trong engine đã đọc. Tái hiện ngoại tuyến: budget40.000, đơn vị rẻ10.000 + giao30.000 cho total40.000; đổi sang20.000 cho total50.000, engine không ném lỗi mà trả overBudget=true/overBy10.000. Vì vậy43 test hiện có Pass không chứng minh điều kiện chặn R05 đã đạt; evidence ghi MISMATCH_WITH_TASK_REQUIREMENT. Tài liệu phân biệt mục tiêu nghiệp vụ với hành vi thật, chưa kết luận bước2 đủ điều kiện đóng. Không tự sửa engine, đổi quy tắc hoặc ghi là QA đã duyệt.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu soạn bước2. Chỉ xuất bản bản mô tả và bằng chứng để review trên nhánh P4; chưa có quyết định bỏ/chỉnh điều kiện R05 hoặc xác nhận nghiệm thu hai phụ thuộc. Chờ Hoàn/QA đối chiếu khoảng thiếu và Châu xác nhận KitService. Không đóng issue hay đánh dấu bước2 hoàn tất trong PR.
+
+### Người kiểm tra
+
+AI đọc nguồn, chạy test và kiểm tra ngoại tuyến. Liêm cần đọc lại báo cáo; Ngọc chưa review bước2 trong thông tin hiện có. Không thay xác nhận của Hoàn/Châu/QA bằng trạng thái test mock hoặc lời AI.
+
+### Kiểm tra và minh chứng
+
+- npm test -w api -- src/kit/kit-engine.spec.ts src/kit/kit-integration.spec.ts:2files,43/43Pass,0Fail,exit0 trong checkout cô lập dùng cùng blob engine. Kết quả Temp/dayora-p4-rules-tests-20261207.json. Không phải kiểm thử HTTP/DB thật.
+- Thực thi riêng engine và file rules thuần bằng TypeScript để kiểm tra ví dụ; không import seed.ts hoặc đọc .env. Validate21 rules;5 người/thảm4 chỗ ra2, có sẵn2 chỗ ra1; bằng trần40.000 không vượt; đổi lên50.000 tái hiện khoảng thiếu. Kết quả Temp/dayora-p4-rules-probes-20261207.json và evidence trong repo.
+- Đối chiếu đủ21 ô định mức/essential trong bảng với rules được thực thi; kiểm JSON, link nội bộ và git diff --check trước commit. Nội dung mới không có định danh đã loại trừ; mục3 giữ nguyên.
+- Chỉ sửa báo cáo, thêm JSON bằng chứng và nối log này; tiền tố log giữ nguyên byte. Không chạy lại lint/build vì không đổi code; kết quả lint/build của bước1 không được nhận là lần chạy mới.
+- Mục này ghi trước commit/push; dự kiến commit riêng Task: PRJ-P4-PM-1.2, giữ PR767 ở Draft và bước2 đang chờ đối chiếu, chưa đóng issue.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-002
+
+* Thời gian ghi: 2026-12-07T21:51:55.835+07:00
+* Thời gian thực hiện: Lượt review bản sửa R05 Hoàn bàn giao và đối chiếu tích hợp với KitService.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P4-PM-1.2; LIEM-20261207-P4RULES-L6P-001; PR nhóm767; engine53c6228; KitService225e441
+
+### Công cụ
+
+Codex, Git/GitHub CLI, Node.js, TypeScript, Vitest, Nest Testing, ESLint và build API.
+
+### Mục đích
+
+Kiểm chứng bản sửa chặn đổi SKU tăng tiền vượt ngân sách, sau đó kiểm tra hợp đồng điều chỉnh giữa giao diện, KitService và engine trước khi chốt báo cáo .2.
+
+### Prompt
+
+Tóm lược phản hồi Hoàn do Liêm chuyển: đã push53c6228 lên prj/p4-bd1-1, chặn đổi SKU tăng tiền vượt trần; bằng ngân sách hợp lệ, bộ ban đầu vượt trần được giữ và cảnh báo. Hoàn báo57/57 test cùng lint/build API Pass và nhờ Liêm/Ngọc đối chiếu tích hợp KitService.
+
+### Kết quả đề xuất
+
+Fetch xác nhận engine53c622838711cc927e51dc3ffa7b903af514cf18, KitService/controller nhánh Châu225e441a5bda34bb34e90bd47b77bc25ab402a20, main68f52367ad0a55e9cd2fe090696fff7b5a25f597. Tạo thư mục tạm dayora-r05-53c6228-FT4zEp từ code225e441, ghép riêng engine/test ngân sách53c6228; dùng dependency có sẵn, generate Prisma client tại chỗ, không sao chép .env hoặc kết nối DB. Đây là bản ghép kiểm tra, không phải SHA đã merge/deploy.
+
+Tái lập57/57 test Hoàn.35/35 test KitService/HTTP có sẵn cũng Pass. Tạo7 ca HTTP review dùng controller/KitService thật, Prisma mock;5Pass,2Fail. API lint/build exit0. Lưu payload/response và harness vào docs/report/evidence/PRJ-P4-PM-1.2/, cập nhật mục2.10 cùng mô tả hiện hành của báo cáo; giữ kết quả trước bản sửa như bằng chứng lịch sử, không ghi đè rules-review.json.
+
+### Phản biện
+
+Nhánh change đã chặn đúng: tăng tiền vượt ngân sách trả422 có ruleId; bằng trần trả201; bộ ban đầu vượt trần vẫn giữ thiết yếu. Tuy vậy guard chỉ chạy khi có input.change, trong khi frontend adjustLine gửi lines không có change. Ca quantity1→2 với SKU10.000đ, giao30.000đ, budget40.000đ vẫn được201/total50.000đ/overBy10.000đ; theo yêu cầu R05 điều chỉnh tăng tiền vượt trần, ca này chưa đạt.
+
+Điểm thứ hai: chooseSku trên frontend main bỏ dòng sắp đổi khỏi lines. Trong trạng thái giả lập total60.000đ/budget35.000đ, đổi sang50.000đ được201 khi kèm dòng cũ; bỏ dòng cũ thì422 vì beforeChange được dựng về bộ rẻ40.000đ. Đây là khác biệt hợp đồng truyền trạng thái, không được khẳng định server đã biết bộ cũ nếu payload không chứa nó. Trạng thái trước được tạo qua build có lines; chưa chạy hành trình trình duyệt thực tế. Hoàn/Châu cần phối hợp frontend thống nhất cách so tổng trước/sau và tính lại lượng theo sức chứa, không chỉ thêm một điều kiện bỏ qua kiểm tra.
+
+### Quyết định của nhóm
+
+Liêm chuyển bản sửa để tiếp tục kiểm tra trong công việc .2. Chỉ ghi kết quả và xuất bản tài liệu review trên nhánh báo cáo; không sửa engine, KitService, frontend hoặc dữ liệu chung. Chưa có quyết định thay yêu cầu R05, nghiệm thu Ngọc hoặc đóng phụ thuộc. Bước .2 tiếp tục chưa đủ điều kiện đóng.
+
+### Người kiểm tra
+
+AI trực tiếp chạy57 ca cùng35 ca hiện có,7 ca review và kiểm tra payload frontend tại main68f5236. Hoàn là người cung cấp bản sửa và báo kết quả ban đầu; Ngọc chưa xác nhận nghiệm thu lượt này.
+
+### Kiểm tra và minh chứng
+
+- npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change:57/57Pass,0Fail,exit0.
+- npm test -w api -- kit.service kit-http r05-review-http:42ca,40Pass/2Fail,exit1; gồm35ca hiện có Pass và7ca mới có5Pass/2Fail.
+- Chạy lại riêng7ca review với phần ghi response:5Pass/2Fail,exit1,8response HTTP được lưu. Hai lần cùng tái hiện lỗi; không coi lệnh bọc Node exit0 là test Pass.
+- npm run lint -w api và npm run build -w api trên bản ghép:exit0. Không chạy test PostgreSQL hoặc Supabase.
+- Bằng chứng mới r05-53c6228-review.json, R05-REVIEW.md và r05-http-review.spec.ts; bản harness kèm chỉ đổi nơi ghi artifact sang đường dẫn tương đối/env, logic kiểm tra giữ nguyên. File dưới docs không tự được suite src của API thu thập.
+- Tiền tố AI log giữ nguyên byte khi nối mục này, bằng chứng lượt trước giữ nguyên; rà định danh/JSON/link và git diff --check trước commit. Chỉ thay tài liệu/evidence, chuẩn bị commit hỗ trợ riêng sau commit .2 đã xuất bản.
+
+
+---
+
+## P4 / LIEM-20261207-P4RULES-L6P-003
+
+* Thời gian ghi: 2026-12-07T22:05:22.992+07:00
+* Thời gian thực hiện: Lượt đối chiếu bảng tiến độ do Liêm cung cấp sau phản hồi các task P4 đã xong.
+* Mã phiên nhật ký: LIEM-20261207-P4RULES-L6P
+* Người prompt: Liêm (PM)
+* Loại mục: Đính chính
+* Liên quan: LIEM-20261207-P4RULES-L6P-001 và002; PRJ-P4-PM-1.2; PR nhóm767
+
+### Công cụ
+
+Codex, GitHub CLI/GraphQL chỉ đọc, Node.js và Git.
+
+### Mục đích
+
+Phân biệt trạng thái task P4 đã hoàn thành, hai lỗi tích hợp mới phát hiện và công việc P5; sửa suy luận chặn bước báo cáo chưa đủ căn cứ.
+
+### Prompt
+
+Tóm lược: Liêm báo mọi người đã xong P4, gửi bảng tiến độ và hỏi có phải đang kẹt ở P5 hay không.
+
+### Kết quả đề xuất
+
+Đọc trực tiếp bảng tiến độ được cung cấp, chỉ giữ các trạng thái liên quan: Kit API của Châu, engine của Hoàn, Kit Builder frontend của Thành đã CLOSED/Done; hai bước phụ thuộc PRJ-P4-BD2-1.2 vàPRJ-P4-BD1-1.5 cũng CLOSED/Done. Không cập nhật bảng hoặc issue. Đính chính mô tả hiện hành trong báo cáo, bổ sung progress-reconciliation-20261207.json không chứa địa chỉ hoặc định danh ngoài phạm vi nhóm. Giữ nguyên log và bằng chứng test cũ.
+
+### Phản biện
+
+Mục001/002 dùng trạng thái OPEN của mirror nhóm460/510 và suy ra chưa thể hoàn thành bước .2; suy luận đó chưa chính xác vì bản theo dõi nhóm chưa đồng bộ với trạng thái task thực tế. Task P4 đã Done không tự chứng minh hai ca mới đạt; hai kết quả Fail ở lượt review vẫn là bằng chứng chưa xử lý, không xóa hoặc đổi thành Pass. Chúng thuộc chức năng Kit Builder P4, không tự thành công việc P5.
+
+Đồng thời tách tiêu chí hoàn thành tài liệu .2 (giải thích đủ năm quy tắc, khớp code và nêu giới hạn) khỏi nghiệm thu toàn bộ tích hợp runtime. Không tự thêm yêu cầu Liêm phải chờ mọi task P5 hoặc mọi lỗi mới được sửa xong mới được nộp review tài liệu. Điều này sửa kết luận chặn quá rộng ở các mục trước, không giả lập phê duyệt QA hoặc kết quả chạy mới.
+
+### Quyết định của nhóm
+
+Chưa có quyết định chuyển hai lỗi sang P5 hoặc chấp nhận bỏ qua chúng. Liêm yêu cầu làm rõ tiến độ; AI cập nhật thông tin đúng theo nguồn đã đọc. Tài liệu sẵn sàng review theo phạm vi .2; chưa đổi checklist nghiệm thu, đóng issue hoặc tự nhận Ngọc đã duyệt.
+
+### Người kiểm tra
+
+AI trực tiếp đọc trạng thái bảng; Liêm cung cấp nguồn và phản biện suy luận trước. Chưa có phản hồi review mới của Ngọc, không chạy thêm test trong lượt đính chính tiến độ.
+
+### Kiểm tra và minh chứng
+
+- Ghi các mã task P4 và trạng thái đã đọc vào artifact tiến độ; không lưu liên kết/định danh ngoài phạm vi hoặc toàn bộ dữ liệu bảng không liên quan.
+- Chỉ sửa tài liệu và nối log; tiền tố log giữ nguyên byte, JSON review và hai ca Fail trước đây không thay đổi.
+- Kiểm JSON/link và git diff --check; không sửa code, truy cập DB hoặc thay trạng thái GitHub Issues/Project.
 ## P3 / LIEM-20261201-PAYMENT-R74-006
 
 * Thời gian ghi: 2026-12-01T12:13:54.949+07:00

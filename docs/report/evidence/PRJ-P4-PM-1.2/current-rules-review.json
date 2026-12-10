@@ -1,0 +1,401 @@
+{
+  "task": "PRJ-P4-PM-1.2",
+  "recordedAt": "2026-12-11T00:52:24.987+07:00",
+  "sourceSha": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+  "originMainObserved": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+  "testStartedAt": "2026-12-10T17:35:08.659Z",
+  "environment": "Isolated Windows API; real Nest controller/service/engine; Prisma mock; no DB or Gemini",
+  "command": "npm test -w api -- kit-engine kit-budget-change kit-quantity-change kit-rules-current-http-review --reporter=json --outputFile=kit-rules-current-vitest.json",
+  "total": 66,
+  "passed": 64,
+  "failed": 2,
+  "exitCode": 1,
+  "sourceManifest": [
+    {
+      "file": "apps/api/src/kit/kit-engine.ts",
+      "gitBlob": "05e7efc422fd21d58205866649f923def045ce46",
+      "sourceSha256": "e14543023288c8c4bbc07e8a26ef8e68195dbdcf700028e99da99c4fb7620679",
+      "executedSha256": "8c6239bea4e60364a03c17061fb8a15c0dc8e3eea96aa74bcd3db7b8ed6be4de",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit.service.ts",
+      "gitBlob": "0e3edfcaf7a0ab53f058a4b6ae80cdce78a03805",
+      "sourceSha256": "f59d00d0fcf97430790f116f51f1c1a7869447bb83f6dc9efd66f1f18fe467a7",
+      "executedSha256": "12adfcda081e50fed89ed61ee7ed652c7f86ac63417a5ab08657d56b93fa497c",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit.dto.ts",
+      "gitBlob": "4f70298b80d6426e3c9effed929e2bcbafdc34cf",
+      "sourceSha256": "f17fe801f6d1b84e86726918207022b4975b6995d4e6f6580209399c77cee4e5",
+      "executedSha256": "b59ecd51a0907177dc582a68d232a41128b0b6c421a563e198050e9714ad0fe4",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit.controller.ts",
+      "gitBlob": "27e4336d6b25a623c394fa0674dc0f18ab8d4fdc",
+      "sourceSha256": "50744e264617eda26e34d2a3b7fd264c1104fe7070da8675b5d58e94cbb7579a",
+      "executedSha256": "74c91fef7431022a34e85f2f0a3854e3f82cf4fd36698bb7c6cfd9f8d8d940b6",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/pricing/shipping.ts",
+      "gitBlob": "bb721058f57e0622076f15fc1e8903bf9996d70b",
+      "sourceSha256": "94596c88be65681b969a12c864306f5734e1dc97150fffca8712bc1bd76030ee",
+      "executedSha256": "64180ab912e2832ba69e1109735b3e01365e13952502bec8b07d94f5956b9841",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/prisma/kit-rules-v1.ts",
+      "gitBlob": "efa1bac2661f3d70631e772acc943224b280420e",
+      "sourceSha256": "bf43d48f51dd8f0d18216ed124c4592df52b0ab0871f0ec98086b4998c122508",
+      "executedSha256": "cf945169acb6db12135c68b35197af36bdc3e071a0ac077570557943a6ae1783",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit-engine.spec.ts",
+      "gitBlob": "8d556ccb201824ef7814e38ce7fd45111f52b55a",
+      "sourceSha256": "ecbb94abb8489f0c0e52fb6aa7c0cab3285dc795eb543e1bf9f722d3b214762d",
+      "executedSha256": "f31491dff6189a2c5179eb46cf37f670a68fd0cc9b04147d2e91a9fe5e474ce3",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit-budget-change.spec.ts",
+      "gitBlob": "b7e493f53c542bf68c15ab3506fca22a8cec7ce3",
+      "sourceSha256": "b0e2e2f351cab14a7354378577c6e6fcff56b79dfc383e027401f95e44a8c9f7",
+      "executedSha256": "e29d5aac19c611551cbcd9a7d12f0442d3afa0930a1c76f7c0c6b008d528dde2",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/api/src/kit/kit-quantity-change.spec.ts",
+      "gitBlob": "7a0d71833c436f62fe1841c11e4d96e78b917c95",
+      "sourceSha256": "5a986c3fdb4164ca57b2ba51ca61536ea5639af7ab0c08f37f175ec3f585e856",
+      "executedSha256": "3018b153e65d2c333b91c7f729756270f13837cd9baa4a91ae4c6b7c3ac04197",
+      "exactBytes": false,
+      "normalizedLfMatch": true,
+      "difference": "Windows CRLF versus Git LF only"
+    },
+    {
+      "file": "apps/web/src/pages/KitBuilderPage.tsx",
+      "gitBlob": "602da3c29a1c64040ccd9594e9dcd3fb8b253ad8",
+      "inspection": "Read source, no browser run"
+    }
+  ],
+  "harnessSha256": "f664479c324ba090766215285e6b33563844db9c7daf5f41e5c045a023f859a8",
+  "originalAssertionsUnchanged": true,
+  "originalAssertionCount": 12,
+  "suites": [
+    {
+      "file": "src/kit/kit-budget-change.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "R05 budget when replacing an item rejects an increase above budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 budget when replacing an item allows an increase exactly to budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 budget when replacing an item keeps the essential item and warns when the initial kit exceeds budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 budget when replacing an item allows reducing the total even if still over budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 budget when replacing an item allows replacement without a budget",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/kit/kit-engine.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ cá nhân đúng công dụng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ dư không âm",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 làm tròn đóng gói sau khấu trừ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ sức chứa đồ dùng chung",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 chọn SKU khác khi tồn bị giữ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 chọn SKU theo tổng tiền dòng thay vì đơn giá",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thiếu thiết yếu đánh dấu chưa đầy đủ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách bằng tổng không vượt",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 báo vượt ngân sách không bỏ thiết yếu",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay thiếu sức chứa bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 0, còn 1",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 1, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 2, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 0, còn 4",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 1, còn 3",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 4, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 8 người, đã có 3, còn 5",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 8 người, đã có 9, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 1 người, có 0, thiếu 5, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 7, thiếu 13, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 19, thiếu 1, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 20, thiếu 0, mua 0 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 21, thiếu 0, mua 0 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 4, reserved 0, đủ hàng true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 5, reserved 1, đủ hàng true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 4, reserved 1, đủ hàng false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 20, reserved 20, đủ hàng false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng -100: vượt true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng -1: vượt true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng 0: vượt false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng 1: vượt false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay sai công dụng bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay vượt tồn bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay thiếu số lượng cá nhân bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 cộng các vật dụng đã có cùng công dụng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tổng tiền gồm phí giao hàng tạm tính",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 dùng giá sale khi so tổng tiền dòng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 không chọn SKU đã ngừng kinh doanh",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — báo số vượt ngân sách KB-26 thay món làm tăng tổng vượt ngân sách bị từ chối đúng ruleId",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — tự tính số lượng đổi thảm và bật tùy chọn với SKU tự tính số lượng",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — tự tính số lượng bật món tùy chọn và tự tính số lượng theo quy cách",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — số lượng đổi SKU theo P6 tự tính theo nhu cầu còn thiếu sau khi trừ đồ tự lo",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — số lượng đổi SKU theo P6 tôn trọng số lượng khách chọn và từ chối khi không đủ sức chứa",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-4.1 — mặc định món tùy chọn món OPTIONAL không có adjustment thì selected=false, quantity=0, lineTotal=0",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-4.2 — nhãn công dụng trả nhãn tiếng Việt cho 7 công dụng và reason không lộ mã nội bộ",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/kit/kit-quantity-change.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "R05 quantity changes rejects increasing quantity from 1 to 2 when total rises above budget with ruleId",
+          "status": "passed"
+        },
+        {
+          "name": "R05 quantity changes allows increasing quantity when total equals budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 quantity changes allows reducing quantity from 3 to 2 even when still above budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 quantity changes allows an over-budget initial kit without a change",
+          "status": "passed"
+        },
+        {
+          "name": "R05 quantity changes recalculates quantity when replacing SKU and honors an explicit quantity",
+          "status": "passed"
+        },
+        {
+          "name": "R05 quantity changes rejects missing changes and invalid quantities",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/kit/kit-rules-current-http-review.spec.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "R05 review actual controller and service with mocked Prisma maps over-budget SKU replacement to HTTP 422 with ruleId",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma accepts replacement exactly at the budget and returns version",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma keeps an initially over-budget essential kit and warns",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma accepts replacement without a budget",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma accepts a reduction still over budget when the old target line is supplied",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma must reject a lines-only quantity increase from 40000 to 50000 at budget 40000",
+          "status": "failed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma must retain the reduction decision when the frontend omits the old target line",
+          "status": "failed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma current frontend quantity payload sends prior lines plus change.quantity",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma current frontend SKU payload retains the previous target line",
+          "status": "passed"
+        },
+        {
+          "name": "R05 review actual controller and service with mocked Prisma source RuleSet v1 has 21 valid rules and seven use types per scenario",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Two legacy payload assertions fail; both current frontend payload cases pass",
+    "Mock HTTP tests do not prove browser or deployed-QA acceptance",
+    "RuleSet validation checks source code, not Supabase publication",
+    "No runtime code, DB, seeds, migrations, keys or configuration changed"
+  ],
+  "knowledgeStep": "Step .4 excluded by PM decision on 2026-12-11; not marked completed"
+}
