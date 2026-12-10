@@ -8471,3 +8471,114 @@ AI đối chiếu kết quả JSON, quan sát HTTP, source hash/Git, link tài l
 - Test sẵn có: 32/32; probe final: 3/3; lần dự đoán probe sai được ghi riêng.
 - MDN Set-Cookie/CORS và OWASP CSRF được dẫn gần các nhận định; không đưa thông tin đăng nhập/khóa thật vào bằng chứng.
 - Log chỉ nối thêm, giữ các mục cũ và mục xác minh .1 đã có ở worktree.
+
+---
+
+## P5 - Xác minh bàn giao bảo vệ ứng dụng / LIEM-20261211-P5PROTECT-J4S-002
+
+* Thời gian ghi: 2026-12-11T02:01:47.348+07:00
+* Thời gian thực hiện: Sau commit/push và kiểm tra PR803 ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5PROTECT-J4S
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra
+* Liên quan: LIEM-20261211-P5PROTECT-J4S-001; PRJ-P5-PM-1.2
+
+### Công cụ
+
+Git và GitHub CLI.
+
+### Mục đích
+
+Xác nhận bước .2 đã lên đúng nhánh PR và kiểm tra tự động hoàn tất trước khi bàn giao.
+
+### Prompt
+
+Tiếp tục yêu cầu hoàn thiện PRJ-P5-PM-1.2 của Liêm ở mục 001.
+
+### Kết quả đề xuất
+
+Đã tạo một commit bước .2: 4f574a2de8270bc7c752f45889d9a59fb9dc5eca, tiêu đề docs(report): add web attack protections section, body Task: PRJ-P5-PM-1.2. Đúng bảy file được stage/commit, gồm report, T34, bốn file bằng chứng và log nối thêm. Source API/test có sẵn, lockfile và mục 1 không thay đổi.
+
+Push origin/prj/p5-pm-1 thành công; remote và PR803 head cùng SHA. Cập nhật title/body PR quanh phạm vi .1–.2, các lượt test riêng và giới hạn đã nêu. PR vẫn OPEN/Draft, MERGEABLE, REVIEW_REQUIRED, không tự merge hoặc đóng issue.
+
+CI check Pass sau 1m12s, contract-check Pass sau 47s, Vercel deployment và Preview Comments đều Pass.
+
+### Phản biện
+
+Kết quả CI và deployment không thay cho kiểm thử CSRF/browser/QA hoặc review tài liệu. Những giới hạn register, bộ đếm process, CORS và kế hoạch SEC-11 được giữ nguyên trong báo cáo/T34. Không gọi toàn bộ NFR04 đã đạt.
+
+### Quyết định của nhóm
+
+Bàn giao link commit .2 để Liêm nộp; chưa chuyển sang bảng đóng góp .3 nếu chưa được giao. Mục xác minh 002 ở cục bộ sau commit, không thêm commit chỉ để ghi lại SHA của chính commit đã đẩy.
+
+### Người kiểm tra
+
+AI xác nhận staged scope, commit body, SHA remote/PR và kết quả gh pr checks. Chưa có review mới từ Ngọc.
+
+### Kiểm tra và minh chứng
+
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4f574a2de8270bc7c752f45889d9a59fb9dc5eca
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/803
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48622846970
+- https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48622846817
+- https://vercel.com/dayora4/ecommerce-dayora-project/3q1ZYPSeAkkw5GMaY7ZfKKuGMeu3
+- 35/35 kiểm tra local ở lượt cuối được dẫn trong report/manifest, không cộng trùng với lượt .1.
+- Nhật ký chỉ nối thêm, bảo toàn byte cũ.
+
+---
+
+## P5 - Bảng đóng góp từ Git và AI log / LIEM-20261211-P5CONTRIB-F6D-001
+
+* Thời gian ghi: 2026-12-11T02:13:02.733+07:00
+* Thời gian thực hiện: Tổng hợp, đối chiếu và viết bảng đóng góp ngày 11/12/2026.
+* Mã phiên nhật ký: LIEM-20261211-P5CONTRIB-F6D
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-PM-1.3; PR803; LIEM-20261211-P5PROTECT-J4S-002
+
+### Công cụ
+
+Git shortlog/log/rev-list, Node, GitHub REST API qua gh và các tài liệu phân công/log đã commit.
+
+### Mục đích
+
+Tạo bảng đủ tám thành viên với trách nhiệm, task tiêu biểu, số commit và mã AI log có thật; không tự chấm tỷ lệ công sức hoặc chứng nhận hiểu code.
+
+### Prompt
+
+Tóm lược: Liêm gửi task PRJ-P5-PM-1.3 và yêu cầu tiếp tục bước lập bảng đóng góp.
+
+### Kết quả đề xuất
+
+Tạo docs/report/DONG-GOP.md và bốn file bằng chứng trong docs/report/evidence/PRJ-P5-PM-1.3. Snapshot cố định 4f574a2de8270bc7c752f45889d9a59fb9dc5eca trước chính commit tạo bảng: lịch sử tích lũy gồm P6 đã có, không chỉ P5; không đếm các nhánh cá nhân chưa nhập snapshot. Main mới tại lần fetch là 24e29d2, bảng ghi rõ không giả là thống kê main mới nhất.
+
+Tổng 674 commit không merge và loại 267 merge commit. Tám số: Liêm78, Đạt48, Thành99, Phúc52, Hoàn193, Châu106, Ngọc50, Kiệt48. Gộp 11 tên Author theo ROLES và tài khoản GitHub của commit mẫu/alias cũ. Không xuất email. Shortlog và rev-list khớp; đếm riêng từng Author bằng git log khớp; rerun script cho JSON giống từng byte.
+
+Đối chiếu 16 mã/mục log mẫu tại đúng blob snapshot và các task đúng role trong ROADMAP. Thư mục log thực là docs/ai-logs, không tự tạo docs/AI-LOG/members. Phúc có Mã log trong nội dung; Kiệt dùng một mã task làm heading; giữ đúng định dạng gốc. Không chỉnh hoặc viết lại log của người khác.
+
+Đọc tám commit ví dụ, file đã đổi và metadata tác giả/PR. Bảy PR mẫu đã merge có Approved đúng head trước merge, merge commit hai parent. PR803 còn Draft/Open và chưa có review trong lượt đọc. PR777 do Liêm mở hộ nhưng commit Author của Châu được giữ; không gán công viết code cho người mở/merge PR.
+
+### Phản biện
+
+Tỷ trọng commit làm tròn tổng 100,01% chỉ là tỷ trọng số SHA trong tập 674, không phải giờ làm, chất lượng, tỷ lệ hoàn thành hay điểm. Không xác nhận thay nhóm rằng cả tám người tự gõ mọi code, không sao chép hoặc hiểu toàn bộ. Số liệu không đủ để kết luận một người gánh nhóm. Bằng chứng log là tự ghi nhận, không tự thành kết quả nghiệm thu độc lập.
+
+Không dùng câu mọi PR Rebase and merge khi các PR mẫu thực có hai parent. Không suy bảy PR mẫu thành toàn bộ lịch sử đều được review đúng. Không tính chính commit tạo bảng hoặc log chưa commit vào snapshot để tránh số đếm tự thay đổi.
+
+Một mã P6 được thấy trong commit/PR nhưng không có trong ROADMAP tại snapshot đã không tự đưa vào danh sách task phân công; script được giới hạn về các mã thực sự có trong ROADMAP, không đổi số commit hoặc dữ liệu gốc.
+
+### Quyết định của nhóm
+
+Liêm giao hoàn thiện tài liệu .3 trên prj/p5-pm-1, tiếp tục quy trình một commit/mỗi bước và cập nhật PR803. Chưa có quyết định nhóm chốt phần trăm công sức hoặc điểm; chưa thực hiện bước .4 P5. Không sửa Author, mailmap, source nghiệp vụ hoặc lịch sử.
+
+### Người kiểm tra
+
+AI kiểm số commit, SHA duy nhất, task/log, ánh xạ Author/GitHub và review mẫu. Chờ nhóm/Ngọc review ma trận đóng góp; chưa có phản hồi chốt tỷ lệ cá nhân.
+
+### Kiểm tra và minh chứng
+
+- docs/report/DONG-GOP.md.
+- contribution-snapshot.json; collect-contributions.mjs; github-evidence.json; README.md trong thư mục bằng chứng bước .3.
+- 674 SHA duy nhất, tổng tám người 674; 11 kiểm tra riêng Author khớp; script tái hiện JSON giống từng byte.
+- Bảy PR mẫu đã merge: 761,794,792,800,777,765,789; PR803 đang chờ review tại lúc đọc.
+- Link nội bộ/fence/JSON và git diff --check được kiểm; không chạy lại test chức năng vì chỉ thêm tài liệu/script phân tích Git.
+- Nhật ký chỉ nối thêm, bảo toàn các mục trước; không gộp các nhật ký cục bộ ở worktree P4.
