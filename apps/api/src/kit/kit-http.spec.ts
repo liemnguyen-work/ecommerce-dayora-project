@@ -544,4 +544,24 @@ describe('Kit HTTP routes', () => {
     expect(response.status).toBe(422);
     expect(await response.json()).toMatchObject({ ruleId: 'PICNIC:seating', overBy: 160000 });
   });
+  it('BEACH build leaves optional items unselected and below budget', async () => {
+    prisma.ruleSet.findFirst.mockResolvedValueOnce({ version: 1, rules: [
+      { scenario: 'BEACH', useType: 'seating', essential: true, mode: 'shared', perPerson: 1, unit: 'người' },
+      { scenario: 'BEACH', useType: 'drink_cup', essential: false, mode: 'per_person', perPerson: 1, unit: 'ly' },
+    ] });
+    prisma.sku.findMany.mockResolvedValueOnce([
+      { ...matSku, id: 'beach-mat', price: 100000, product: { ...matSku.product, scenarios: ['BEACH'] } },
+      { ...bottleSku, id: 'beach-cup', useType: 'drink_cup', price: 5000, product: { ...bottleSku.product, scenarios: ['BEACH'] } },
+    ]);
+    const response = await post('build', { scenario: 'BEACH', people: 5, budget: 900000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }] });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({
+      total: 130000,
+      overBudget: false,
+      lines: expect.arrayContaining([
+        expect.objectContaining({ ruleId: 'BEACH:seating', selected: true, quantity: 1 }),
+        expect.objectContaining({ ruleId: 'BEACH:drink_cup', selected: false, quantity: 0, lineTotal: 0 }),
+      ]),
+    });
+  });
 });

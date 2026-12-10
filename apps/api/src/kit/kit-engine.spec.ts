@@ -293,3 +293,29 @@ describe('PRJ-P6-BD1-3 — số lượng đổi SKU theo P6', () => {
     expect(() => buildKitSnapshot({ ...previous, change: { ruleId: rule.id, skuId: 'small', quantity: 1 } }, [rule], options)).toThrow(KitAdjustmentError);
   });
 });
+
+describe('PRJ-P6-BD1-4.1 — mặc định món tùy chọn', () => {
+  it('món OPTIONAL không có adjustment thì selected=false, quantity=0, lineTotal=0', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const beachRules = [
+      { id: 'BEACH:seating', scenario: 'BEACH', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 },
+      { id: 'BEACH:cup', scenario: 'BEACH', useType: 'cup', mode: 'personal', kind: 'OPTIONAL', perPerson: 1 },
+      { id: 'BEACH:food', scenario: 'BEACH', useType: 'food', mode: 'personal', kind: 'OPTIONAL', perPerson: 1 },
+    ];
+    const beachSkus = [
+      sku('mat', 'seating', 100000, { scenarios: ['BEACH'], capacityPeople: 4 }),
+      sku('cup', 'cup', 5000, { scenarios: ['BEACH'] }),
+      sku('food', 'food', 10000, { scenarios: ['BEACH'] }),
+    ];
+    const base = { scenario: 'BEACH', people: 5, budget: 900000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }] };
+    const result = buildKitSnapshot(base, beachRules, beachSkus);
+    expect(result.lines[0]).toMatchObject({ sku: { id: 'mat' }, selected: true, quantity: 1, lineTotal: 100000 });
+    for (const optional of result.lines.slice(1)) {
+      expect(optional).toMatchObject({ selected: false, sku: null, quantity: 0, lineTotal: 0, reason: 'Chưa chọn hạng mục này.' });
+    }
+    expect(result.total).toBe(130000);
+    expect(result.overBudget).toBe(false);
+    const adjusted = buildKitSnapshot({ ...base, lines: [{ ruleId: 'BEACH:cup', selected: true, skuId: 'cup' }] }, beachRules, beachSkus);
+    expect(adjusted.lines[1]).toMatchObject({ selected: true, sku: { id: 'cup' }, quantity: 5, lineTotal: 25000 });
+  });
+});

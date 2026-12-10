@@ -88,10 +88,10 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         return totalDifference || needed(a) - needed(b) || a.code.localeCompare(b.code);
       });
       const adjustment = adjustments.get(rule.id);
-      let selected = toBuy > 0 ? candidates[0] ?? null : null;
+      let selected = toBuy > 0 && rule.kind === 'ESSENTIAL' ? candidates[0] ?? null : null;
       let quantity = selected ? needed(selected) : 0;
       if (adjustment?.selected) {
-        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : selected;
+        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : (selected ?? candidates[0]);
         if (!requested || !eligible(rule, [requested]).length) {
           throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
         }
@@ -118,7 +118,8 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         required,
         owned,
         toBuy,
-        reason: `Công dụng ${rule.useType}: cần ${required}, đã có ${owned}; còn thiếu ${toBuy}.`,
+        reason: selected ? `Công dụng ${rule.useType}: cần ${required}, đã có ${owned}; còn thiếu ${toBuy}.` : 'Chưa chọn hạng mục này.',
+        selected: selected !== null,
         sku: selected,
         quantity,
         lineTotal,
