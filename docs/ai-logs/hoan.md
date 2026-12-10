@@ -7982,3 +7982,12 @@ API tests passed 381/381; API lint and build passed.
 * Task: PRJ-P6-BD1-5.4
 
 Codex added a failing cancellation test, then changed pending payment records to EXPIRED on customer cancellation in the existing transaction. Order paymentStatus remains UNPAID so late SePay transfers keep the manually cancelled order cancelled and require a manual refund. A mock webhook regression test checks that path and the full API suite passed 384/384. No schema migration was added; these tests do not exercise a real SePay transaction.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-5
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-5.5
+
+Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc về phối hợp tích hợp với Thành. Codex ghi lại các câu trả lời; việc đối chiếu frontend và kiểm tra luồng tích hợp vẫn chưa hoàn tất. Chưa ghi nhận phần luyện thêm hai câu hỏi hay xác nhận checklist kiến thức.
