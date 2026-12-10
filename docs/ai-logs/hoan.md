@@ -7865,3 +7865,73 @@ Theo quyết định P6 của Liêm và yêu cầu của Hoàn, Codex cập nh�
 ### Kiểm tra
 
 `npm test`: 367/367 pass; `npm run lint`: pass. Cần push thay đổi rồi kiểm tra lại CI trên GitHub; chưa xác nhận CI hoặc reviewer đã duyệt.
+
+---
+
+## Phase 6 / hoan-20261210-kit-optional-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.1
+
+### Mục đích và kết quả
+
+Sau khi xác nhận PR #790 đã merge, Codex thêm test trước cho BEACH 5 người, rồi sửa engine chỉ tự chọn món thiết yếu; món tùy chọn không chọn có selected=false, quantity=0, lineTotal=0 và reason phù hợp. Khách vẫn bật được tùy chọn; bổ sung test HTTP với RuleSet và SKU giả lập.
+
+### Kiểm tra và phản biện
+
+Ca test đầu đỏ vì output chưa có selected; các assertion phía sau chưa chạy ở lần đỏ. Sau sửa, `npm test -w api` 369/369 pass, lint API và build API pass. Kịch bản HTTP dùng Prisma giả lập, chưa kiểm tra database thật hoặc giao diện. Không sửa expected test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-labels-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.2
+
+### Mục đích và kết quả
+
+Codex viết test trước, sau đó thêm nhãn tiếng Việt cho bảy công dụng, thay mã nội bộ trong reason và cảnh báo bằng nội dung dễ đọc; service truyền đơn vị quy tắc để engine kết hợp với đơn vị SKU. Công dụng chưa có nhãn dùng 'Hạng mục'.
+
+### Kiểm tra
+
+Test mới ban đầu fail do thiếu label. Sau sửa, `npm test -w api`: 370/370 pass; test HTTP nhãn và đơn vị: 19/19 pass sau khi bổ sung; lint và build API pass trước test HTTP cuối. Dữ liệu HTTP được giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-voucher-minimum-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.3
+
+### Mục đích và kết quả
+
+Codex viết test đỏ trước và bổ sung details gồm minOrder, missing cho PricingError khi đơn chưa đạt ngưỡng; đơn bằng ngưỡng vẫn được chấp nhận.
+
+### Kiểm tra và phối hợp
+
+Test pricing 6/6 pass; lint và build API pass. Preview thuộc OrdersService của Châu hiện trả mã voucher tại voucher.code; chưa sửa phản hồi preview, cần báo Châu trước theo task và thống nhất cách truyền mã lỗi, số tiền thiếu. Chưa kiểm thử HTTP và chưa hoàn thành bước.
+
+### Hoàn tất preview voucher
+
+Hoàn xác nhận đã báo Châu trước khi sửa OrdersService. Codex giữ voucher.code là mã voucher, bổ sung voucher.minOrder, voucher.missing và voucher.error chứa code VOUCHER_MINIMUM cùng chi tiết; reason ghi số tiền thiếu. Preview vẫn HTTP 201 với voucher.valid=false theo cấu trúc hiện có.
+
+Test service và HTTP giả lập kiểm trường hợp 298.000/300.000 pass; `npm test -w api` 374/374 pass, lint và build API pass. Chưa kiểm thử bằng curl với database thật; Châu và Thành cần đối chiếu cấu trúc phản hồi khi review.
+
+---
+
+## Phase 6 / hoan-20261210-kit-voucher-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-4.4
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích ba bước và việc phối hợp với thành viên liên quan. Codex ghi câu trả lời, đồng thời làm rõ ví dụ nhãn đúng theo bảng hiện tại và test số tiền voucher còn thiếu.
+
+### Phản biện
+
+Hai câu luyện thêm đã được đưa ra nhưng Hoàn chưa trả lời; không ghi nhận là đã hoàn thành phần luyện. Cấu trúc phản hồi voucher vẫn cần Châu và Thành đối chiếu khi tích hợp.

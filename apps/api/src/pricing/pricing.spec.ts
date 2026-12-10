@@ -78,3 +78,18 @@ describe('calculatePricing', () => {
     expect(result.discount).toBe(Number(BigInt(max) * 99n / 100n));
   });
 });
+
+describe('PRJ-P6-BD1-4.3 — đơn tối thiểu voucher', () => {
+  it('báo ngưỡng và số tiền thiếu, chấp nhận đơn bằng ngưỡng', async () => {
+    const { calculatePricing, PricingError } = await import('./pricing.js');
+    const input = { items: [{ price: 298000, quantity: 1 }], voucher: voucher({ minOrderValue: 300000 }), now };
+    expect.assertions(4);
+    try { calculatePricing(input); } catch (error) {
+      expect(error).toBeInstanceOf(PricingError);
+      expect(error).toMatchObject({ code: 'VOUCHER_MINIMUM', details: { minOrder: 300000, missing: 2000 } });
+    }
+    const exact = calculatePricing({ ...input, items: [{ price: 300000, quantity: 1 }] });
+    expect(exact.subtotal).toBe(300000);
+    expect(exact.discount).toBe(30000);
+  });
+});

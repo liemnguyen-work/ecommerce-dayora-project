@@ -14,6 +14,7 @@ export interface KitRule {
   mode: string;
   kind: string;
   perPerson: number;
+  unit?: string;
 }
 
 export interface KitSku {
@@ -24,12 +25,22 @@ export interface KitSku {
   price: number;
   salePrice?: number | null;
   unitQty: number;
+  unit?: string;
   capacityPeople?: number | null;
   status: string;
   stock: number;
   reserved: number;
 }
 
+const useTypeLabels: Record<string, string> = {
+  seating: 'Thảm / chỗ ngồi',
+  drink_personal: 'Bình mang nước',
+  food_container: 'Hộp đựng đồ ăn',
+  drink_cup: 'Ly uống tại chỗ',
+  utensils: 'Dụng cụ ăn cá nhân',
+  tissue: 'Khăn giấy',
+  trash_bag: 'Túi thu gom rác',
+};
 export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
   return skus.filter((sku) => sku.useType === rule.useType && sku.scenarios.includes(rule.scenario) && sku.status === 'ACTIVE' &&
     (rule.mode === 'shared' ? (sku.capacityPeople ?? 0) : sku.unitQty) > 0 && sku.stock - sku.reserved > 0);
@@ -73,6 +84,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
   }
   const lines = scenarioRules
     .map((rule) => {
+      const label = useTypeLabels[rule.useType] ?? 'Hạng mục';
       const required = rule.perPerson * input.people;
       const owned = (input.owned ?? [])
         .filter((item) => item.useType === rule.useType)
@@ -88,10 +100,10 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         return totalDifference || needed(a) - needed(b) || a.code.localeCompare(b.code);
       });
       const adjustment = adjustments.get(rule.id);
-      let selected = toBuy > 0 ? candidates[0] ?? null : null;
+      let selected = toBuy > 0 && rule.kind === 'ESSENTIAL' ? candidates[0] ?? null : null;
       let quantity = selected ? needed(selected) : 0;
       if (adjustment?.selected) {
-        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : selected;
+        const requested = adjustment.skuId ? skus.find((sku) => sku.id === adjustment.skuId) : (selected ?? candidates[0]);
         if (!requested || !eligible(rule, [requested]).length) {
           throw new KitAdjustmentError(rule.id, 'SKU không phù hợp công dụng, sức chứa hoặc không còn bán.');
         }
@@ -110,15 +122,17 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
       }
       const lineTotal = selected ? quantity * (selected.salePrice ?? selected.price) : 0;
       if (selected) used.set(selected.id, (used.get(selected.id) ?? 0) + quantity);
-      if (toBuy > 0 && !selected && rule.kind === 'ESSENTIAL') warnings.push(`Thiếu hạng mục thiết yếu: ${rule.useType}`);
+      if (toBuy > 0 && !selected && rule.kind === 'ESSENTIAL') warnings.push(`Thiếu hạng mục thiết yếu: ${label}`);
 
       return {
         ruleId: rule.id,
         useType: rule.useType,
+        label,
         required,
         owned,
         toBuy,
-        reason: `Công dụng ${rule.useType}: cần ${required}, đã có ${owned}; còn thiếu ${toBuy}.`,
+        reason: selected ? `Cần ${required} ${rule.unit || 'đơn vị'}, đã có ${owned}; mua ${quantity} ${selected.unit || 'đơn vị'}.` : 'Chưa chọn hạng mục này.',
+        selected: selected !== null,
         sku: selected,
         quantity,
         lineTotal,

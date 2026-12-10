@@ -26,6 +26,7 @@ export class PricingError extends Error {
   constructor(
     public readonly code: 'INVALID_INPUT' | 'OVERFLOW' | 'VOUCHER_INACTIVE' | 'VOUCHER_TIME' | 'VOUCHER_MINIMUM' | 'VOUCHER_LIMIT',
     message: string,
+    public readonly details?: { minOrder: number; missing: number },
   ) {
     super(message);
     this.name = 'PricingError';
@@ -86,7 +87,7 @@ export function calculatePricing(input: PricingInput) {
       throw new PricingError('VOUCHER_TIME', 'Voucher ngoài hạn hiệu lực');
     }
     if (subtotal < (voucher.minOrderValue ?? 0)) {
-      throw new PricingError('VOUCHER_MINIMUM', 'Chưa đạt đơn tối thiểu');
+      throw new PricingError('VOUCHER_MINIMUM', 'Chưa đạt đơn tối thiểu', { minOrder: voucher.minOrderValue ?? 0, missing: (voucher.minOrderValue ?? 0) - subtotal });
     }
     if ((voucher.usageLimit != null && voucher.usedCount >= voucher.usageLimit) ||
         (voucher.perUserLimit != null && voucher.userUsedCount >= voucher.perUserLimit)) {

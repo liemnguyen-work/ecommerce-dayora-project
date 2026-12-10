@@ -122,6 +122,9 @@ let voucher: {
   code?: string;
   percentOff?: number | null;
   reason?: string;
+  minOrder?: number;
+  missing?: number;
+  error?: { code: string; minOrder: number; missing: number };
   discount?: number;
 } | null = null;
 
@@ -175,11 +178,13 @@ if (voucherCode) {
         throw error;
       }
 
+      const minimum = error.code === 'VOUCHER_MINIMUM' ? error.details : undefined;
       voucher = {
         valid: false,
         code: found.code,
         percentOff: found.percentOff,
-        reason: error.message,
+        reason: minimum ? `Cần thêm ${new Intl.NumberFormat('vi-VN').format(minimum.missing)} ₫ để dùng mã ${found.code}` : error.message,
+        ...(minimum ? { minOrder: minimum.minOrder, missing: minimum.missing, error: { code: error.code, ...minimum } } : {}),
       };
     }
   }
