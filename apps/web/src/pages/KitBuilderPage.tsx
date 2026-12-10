@@ -70,6 +70,7 @@ export default function KitBuilderPage() {
   }, [loading, user, navigate, pendingRetry]);
   const [actionError, setActionError] = useState('');
   const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
+  const [pendingRaise, setPendingRaise] = useState<{ ruleId: string; change: { ruleId: string; skuId?: string; quantity?: number }; overBy: number; kit: Kit } | null>(null);
   function clearLineError(ruleId: string) {
     setLineErrors((previous) => { const next = { ...previous }; delete next[ruleId]; return next; });
   }
@@ -98,19 +99,21 @@ export default function KitBuilderPage() {
   async function chooseSku(line: KitLine, skuId: string) {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
+    setPendingRaise(null);
     setActionError('');
     try {
       const lines = snapshotLines(kit.lines);
       setKit(await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...kitInput, lines, change: { ruleId: line.ruleId, skuId } }) }));
       clearLineError(line.ruleId);
       setOptions((previous) => { const next = { ...previous }; delete next[line.ruleId]; return next; });
-    } catch (error) { showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 \u0111\u1ed5i m\u00f3n.', line.ruleId); }
+    } catch (error) { showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 \u0111\u1ed5i m\u00f3n.', line.ruleId); rememberRaise(error, line.ruleId, { ruleId: line.ruleId, skuId }, kit); }
     finally { setAdjusting(false); }
   }
   const [kitInput, setKitInput] = useState<{ scenario: Scenario; people: number; budget?: number; owned: { useType: string; quantity: number; capacityPeople?: number }[] } | null>(null);
   async function adjustLine(target: KitLine, selected: boolean, quantity: number) {
     if (!kit || !kitInput || adjusting) return;
     setAdjusting(true);
+    setPendingRaise(null);
     setActionError('');
     try {
       const lines = snapshotLines(kit.lines);
@@ -121,9 +124,32 @@ export default function KitBuilderPage() {
       clearLineError(target.ruleId);
     } catch (error) {
       showAdjustmentError(error, 'Kh\u00f4ng th\u1ec3 c\u1eadp nh\u1eadt b\u1ed9.', target.ruleId);
+      if (selected) rememberRaise(error, target.ruleId, { ruleId: target.ruleId, quantity }, kit);
     } finally {
       setAdjusting(false);
     }
+  }
+  function rememberRaise(error: unknown, ruleId: string, change: { ruleId: string; skuId?: string; quantity?: number }, snapshot: Kit) {
+    const body = typeof error === 'object' && error !== null && 'body' in error ? error.body : null;
+    if (typeof body === 'object' && body !== null && 'overBy' in body && typeof body.overBy === 'number' && Number.isSafeInteger(body.overBy) && body.overBy > 0 && kitInput?.budget !== undefined) {
+      setPendingRaise({ ruleId, change, overBy: body.overBy, kit: snapshot });
+    }
+  }
+  async function raiseBudget() {
+    if (!pendingRaise || !kitInput || kitInput.budget === undefined || adjusting || kit !== pendingRaise.kit) return;
+    const nextBudget = kitInput.budget + Math.ceil(pendingRaise.overBy / 10000) * 10000;
+    if (!Number.isSafeInteger(nextBudget)) { setActionError('Ngân sách mới không hợp lệ.'); return; }
+    const nextInput = { ...kitInput, budget: nextBudget };
+    setAdjusting(true);
+    try {
+      const result = await api<Kit>('/kits/adjust', { method: 'POST', body: JSON.stringify({ ...nextInput, lines: snapshotLines(pendingRaise.kit.lines), change: pendingRaise.change }) });
+      setKit(result); setKitInput(nextInput); setBudget(String(nextBudget)); clearLineError(pendingRaise.ruleId);
+      setOptions((previous) => { const next = { ...previous }; delete next[pendingRaise.ruleId]; return next; });
+      setPendingRaise(null); setActionError('');
+    } catch (error) {
+      showAdjustmentError(error, 'Không thể cập nhật bộ. Vui lòng thử lại.', pendingRaise.ruleId);
+      setPendingRaise(null);
+    } finally { setAdjusting(false); }
   }
   async function addKit() {
     if (!kit || adjusting) return;
@@ -149,6 +175,7 @@ export default function KitBuilderPage() {
   }
   async function handleAiParsed(data: AiParse) {
     setLineErrors({});
+    setPendingRaise(null);
     const names: Record<string, string> = { seating: 'Thảm picnic', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly hoặc cốc', utensils: 'Dụng cụ ăn uống' };
     setScenario(data.scenario);
     setPeople(data.people);
@@ -182,6 +209,7 @@ export default function KitBuilderPage() {
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLineErrors({});
+    setPendingRaise(null);
     setBuilding(true);
     setBuildError('');
     setKit(null);
@@ -211,7 +239,7 @@ export default function KitBuilderPage() {
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
     <KitAiPrompt initialText={params.get('mo-ta') ?? ''} onParsed={handleAiParsed} />
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
-    <form className="kit-form" onChange={() => { setKit(null); setBuildError(""); }} onSubmit={buildKit}>
+    <form className="kit-form" onChange={() => { setKit(null); setPendingRaise(null); setBuildError(""); }} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { setScenario(value); }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
       <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn hoặc nhập từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => { setPeople(people - 1); setPeopleDraft(String(people - 1)); }}>−</button><input aria-label="Số người" type="number" min="1" max="8" step="1" inputMode="numeric" value={peopleDraft} onChange={(event) => { const value = event.target.value; setPeopleDraft(value); const number = Number(value); if (value && Number.isInteger(number) && number >= 1 && number <= 8) setPeople(number); }} onBlur={() => setPeopleDraft(String(people))} /><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => { setPeople(people + 1); setPeopleDraft(String(people + 1)); }}>+</button></div></section>
       <section><h2>3. Ngân sách dự kiến</h2><p>Để trống nếu bạn chưa giới hạn ngân sách.</p><label htmlFor="kit-budget">Ngân sách (đồng)</label><input id="kit-budget" type="number" min="0" step="1" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder="Ví dụ: 500000" /></section>
@@ -234,6 +262,7 @@ export default function KitBuilderPage() {
             {options[line.ruleId] && options[line.ruleId].length === 0 && <p role="status">Chưa có sản phẩm phù hợp cho mục này.</p>}
             {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}><strong>{option.name}</strong> · {money(option.price)}<small>Mã {option.code} · {option.capacityPeople ? `Đủ chỗ ${option.capacityPeople} người · ` : ''}Còn {option.availableStock} {option.unit}</small></button>)}
             {lineErrors[line.ruleId] && <p className="kit-item-warning" role="alert">{lineErrors[line.ruleId]}</p>}
+            {pendingRaise?.ruleId === line.ruleId && <button type="button" className="kit-raise-budget" disabled={adjusting} onClick={() => void raiseBudget()}>Nâng ngân sách thêm {money(Math.ceil(pendingRaise.overBy / 10000) * 10000)} và giữ món này</button>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
           <strong>{money(line.lineTotal)}</strong>

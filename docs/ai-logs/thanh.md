@@ -7298,3 +7298,89 @@ Thành kiểm tra và gửi ảnh; Codex đối chiếu.
 ### Kiểm tra và minh chứng
 
 Ảnh hiển thị lỗi ở thảm và không còn lỗi ở bình nước. Chưa kiểm thử SKU hết tồn.
+
+---
+
+## P6 / thanh-20261210-budget-raise-01
+
+* Thời gian ghi: 2026-12-10T09:42:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-budget-raise
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.4.
+
+### Công cụ
+
+Codex, API cục bộ, ESLint và Vite.
+
+### Mục đích
+
+Cho phép khách tự chọn nâng ngân sách và thử lại thay đổi bị từ chối.
+
+### Prompt
+
+Thành gửi yêu cầu bước 4 để thực hiện và kiểm tra.
+
+### Kết quả đề xuất
+
+Hiện nút làm tròn mức nâng lên bội số 10000; chỉ cập nhật ngân sách và bộ khi API thử lại thành công.
+
+### Phản biện
+
+Nếu thử lại thất bại, giữ nguyên bộ và ngân sách cũ; cần Thành kiểm tra cả hai kích thước trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint, build và thử API; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. API thử overBy 788000 làm tròn 790000, nâng ngân sách từ 300000 lên 1090000, thử lại thành công và số lượng từ 1 lên 2. Chưa kiểm thử giao diện 1366 và 390 px.
+
+---
+
+## P6 / thanh-20261210-budget-raise-02
+
+* Thời gian ghi: 2026-12-10T09:45:41+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-budget-raise
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-budget-raise-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Kiểm tra nút nâng ngân sách và kết quả thử lại trên giao diện.
+
+### Prompt
+
+Thành gửi ảnh giao diện và xác nhận kết quả.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy nút nâng 790000 đồng và sau đó số lượng thảm tăng từ một lên hai.
+
+### Phản biện
+
+Ảnh không hiển thị giá trị ô ngân sách hoặc số đo viewport; chưa xác minh hai thông tin đó từ ảnh.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành thử trên trình duyệt; Codex đối chiếu ảnh.
+
+### Kiểm tra và minh chứng
+
+Ảnh cho thấy nút và kết quả tăng số lượng tại hai bố cục; phép tính và phản hồi API được kiểm tra tại mục trước.
