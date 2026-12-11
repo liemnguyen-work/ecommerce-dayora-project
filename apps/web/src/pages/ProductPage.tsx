@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -44,6 +44,7 @@ interface Reviews {
   }[];
   average: number;
   count: number;
+  page: number;
 }
 
 function useCatalogApi<T>(path: string) {
@@ -72,7 +73,38 @@ function ProductReviews({ slug }: { slug: string }) {
   const { data, loading, error } = useCatalogApi<Reviews>(
     `/products/${encodeURIComponent(slug)}/reviews`,
   );
+  const [additional, setAdditional] = useState<Reviews['items']>([]);
+  const [lastPage, setLastPage] = useState(1);
+  const [total, setTotal] = useState<number | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState(false);
+  const loadingLock = useRef(false);
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+
+  async function loadMore() {
+    if (loadingLock.current) return;
+    loadingLock.current = true;
+    setLoadingMore(true);
+    setMoreError(false);
+    try {
+      const next = await api<Reviews>(`/products/${encodeURIComponent(slug)}/reviews?page=${lastPage + 1}`);
+      if (!active.current) return;
+      setAdditional(existing => {
+        const seen = new Set([...(data?.items ?? []), ...existing].map(item => item.id));
+        return [...existing, ...next.items.filter(item => !seen.has(item.id))];
+      });
+      setLastPage(next.page);
+      setTotal(next.count);
+    } catch {
+      if (active.current) setMoreError(true);
+    } finally {
+      loadingLock.current = false;
+      if (active.current) setLoadingMore(false);
+    }
+  }
   const roundedAverage = data ? Math.round(data.average) : 0;
+  const items = [...(data?.items ?? []), ...additional];
 
   return (
     <section aria-labelledby="product-reviews" className="product-reviews">
@@ -104,7 +136,7 @@ function ProductReviews({ slug }: { slug: string }) {
       )}
       {data && data.count > 0 && (
         <ul className="review-list" aria-label="Danh sách đánh giá sản phẩm">
-          {data.items.map((review) => (
+          {items.map((review) => (
             <li key={review.id} className="review-card">
               <div className="review-card-heading">
                 <div>
@@ -124,6 +156,8 @@ function ProductReviews({ slug }: { slug: string }) {
           ))}
         </ul>
       )}
+      {moreError && <p role="alert" className="mt-4 text-berry">Chưa tải được đánh giá tiếp theo. Vui lòng thử lại.</p>}
+      {data && lastPage * 10 < (total ?? data.count) && <button type="button" className="catalog-button mt-4" disabled={loadingMore} onClick={() => { void loadMore(); }}>{loadingMore ? 'Đang tải…' : 'Xem thêm đánh giá'}</button>}
     </section>
   );
 }
@@ -230,7 +264,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
       <div className="min-w-0 space-y-4 break-words">
         <p className="font-semibold text-berry">{product.category.name}</p>
         <h1 className="text-3xl font-bold">{product.name}</h1>
-        {sku && <p className="text-2xl font-bold text-berry">{formatPrice(sku.effectivePrice)}</p>}
+        {sku && <p className="flex flex-wrap items-baseline gap-3"><span className="text-2xl font-bold text-berry">{formatPrice(sku.effectivePrice)}</span>{sku.salePrice !== null && sku.salePrice < sku.price && <del className="text-base text-ink/70"><span className="sr-only">Giá gốc: </span>{formatPrice(sku.price)}</del>}</p>}
         {product.description?.trim() && <p>{product.description}</p>}
         {scenarios.length > 0 && <p><strong>Phù hợp:</strong> {scenarios.join(', ')}</p>}
         <p>Miễn phí giao trong TP.HCM cho đơn từ 500.000đ · <Link to="/tao-bo" className="font-semibold underline">Tạo bộ có món này</Link></p>

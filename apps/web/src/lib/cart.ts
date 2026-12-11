@@ -30,6 +30,14 @@ export interface CartWarning {
   type: 'OUT_OF_STOCK' | 'INSUFFICIENT_STOCK';
 }
 
+export type PreviewWarning = CartWarning | {
+  skuId: string;
+  type: 'PRICE_CHANGED';
+  oldPrice: number;
+  newPrice: number;
+  message?: string;
+};
+
 export interface Cart {
   items: CartItem[];
   subtotal: number;
@@ -52,7 +60,7 @@ export interface Preview {
   shippingFee: number;
   shippingIsEstimate: boolean;
   total: number;
-  warnings: CartWarning[];
+  warnings: PreviewWarning[];
 }
 
 export interface ShippingAddress {
