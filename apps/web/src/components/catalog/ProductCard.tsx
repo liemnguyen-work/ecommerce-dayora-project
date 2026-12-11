@@ -1,6 +1,8 @@
 import { forwardRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { formatPrice, type Product } from '../../lib/catalog';
+import { useAuth } from '../../lib/auth';
+import { addToCart } from '../../lib/cart';
 import '../../catalog.css';
 
 function ProductImage({ src, alt }: { src?: string | null; alt: string }) {
@@ -12,8 +14,13 @@ function ProductImage({ src, alt }: { src?: string | null; alt: string }) {
   );
 }
 
-const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string; showFrom?: boolean }>(
-  function ProductCard({ product, search = '', showFrom = false }, ref) {
+const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string; showFrom?: boolean; quickAdd?: boolean }>(
+  function ProductCard({ product, search = '', showFrom = false, quickAdd = false }, ref) {
+    const { user, loading } = useAuth();
+    const navigate = useNavigate();
+    const [adding, setAdding] = useState(false);
+    const [notice, setNotice] = useState('');
+    const productPath = `/san-pham/${encodeURIComponent(product.slug)}${search}`;
     const image = product.skus.find((sku) => sku.imageUrl)?.imageUrl;
     const sku = product.skus.reduce<Product['skus'][number] | undefined>((lowest, current) => {
       const effective = current.salePrice !== null && current.salePrice < current.price ? current.salePrice : current.price;
@@ -21,6 +28,23 @@ const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string;
       return previous === undefined || effective < previous ? current : lowest;
     }, undefined);
     const discounted = sku && sku.salePrice !== null && sku.salePrice < sku.price;
+
+    async function quickAddToCart() {
+      if (product.skus.length !== 1) { navigate(productPath); return; }
+      const onlySku = product.skus[0];
+      if (!onlySku.inStock || onlySku.availableStock <= 0) return;
+      if (!user) {
+        try { sessionStorage.setItem('dayora:pendingAdd', JSON.stringify({ skuId: onlySku.id, quantity: 1, at: Date.now() })); }
+        catch { setNotice('Không thể lưu món đã chọn. Vui lòng đăng nhập rồi thử lại.'); return; }
+        navigate(`/dang-nhap?next=${encodeURIComponent(productPath)}&reason=cart`);
+        return;
+      }
+      setAdding(true);
+      setNotice('');
+      try { await addToCart(onlySku.id, 1); setNotice('Đã thêm vào giỏ.'); }
+      catch (error) { setNotice(error instanceof Error ? error.message : 'Chưa thêm được vào giỏ.'); }
+      finally { setAdding(false); }
+    }
 
     return (
       <article ref={ref} className="catalog-card">
@@ -31,6 +55,7 @@ const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string;
             {sku ? <p className="catalog-card__price"><span>{showFrom ? 'Từ ' : ''}{formatPrice(discounted ? sku.salePrice! : sku.price)}</span>{discounted && <del>{formatPrice(sku.price)}</del>}</p> : <p className="catalog-card__price">Giá đang cập nhật</p>}
           </div>
         </Link>
+        {quickAdd && <div className="catalog-quick-add"><button type="button" disabled={loading || adding || product.skus.length === 0 || (product.skus.length === 1 && (!product.skus[0].inStock || product.skus[0].availableStock <= 0))} onClick={() => void quickAddToCart()}>{adding ? 'Đang thêm…' : '+ Thêm vào giỏ'}</button>{notice && <p role="status">{notice}</p>}</div>}
       </article>
     );
   },
