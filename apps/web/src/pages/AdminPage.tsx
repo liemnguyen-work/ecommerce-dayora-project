@@ -158,6 +158,41 @@ function Products() {
   const [saving, setSaving] = useState(false);
   const locked = useRef(false);
 
+  async function createSku(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (locked.current) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const code = String(values.get('code') ?? '').trim().toUpperCase();
+    const color = String(values.get('color') ?? '').trim();
+    const unit = String(values.get('unit') ?? '').trim();
+    const productId = String(values.get('productId') ?? '');
+    const useType = String(values.get('useType') ?? '');
+    const price = Number(values.get('price'));
+    const stock = Number(values.get('stock'));
+    const optional: Record<string, number> = {};
+    for (const key of ['lengthCm', 'widthCm', 'heightCm', 'capacityPeople']) {
+      const raw = String(values.get(key) ?? '').trim();
+      if (!raw) continue;
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < 0 || (key === 'capacityPeople' ? !Number.isInteger(value) || value > 2147483647 : value > 99999.9 || Math.abs(value * 10 - Math.round(value * 10)) > 1e-7)) {
+        setActionError('Kích thước cần không âm, tối đa một chữ số thập phân; sức chứa phải là số nguyên không âm.'); return;
+      }
+      optional[key] = value;
+    }
+    if (!/^DAY-[A-Z]{2}-[0-9]{3}$/.test(code) || !productId || !color || !unit || !useType || ![price, stock].every(value => Number.isInteger(value) && value >= 0 && value <= 2147483647)) {
+      setActionError('Nhập đủ thông tin; mã SKU dạng DAY-XX-001, giá và tồn là số nguyên không âm.'); return;
+    }
+    locked.current = true; setSaving(true); setMsg(''); setActionError('');
+    try {
+      await api('/admin/skus', { method: 'POST', body: JSON.stringify({ productId, code, color, unit, useType, price, stock, ...optional }) });
+      form.reset();
+      setMsg(`Đã tạo SKU ${code}.`);
+      await reload();
+    } catch (error: unknown) { setActionError(errText(error)); }
+    finally { locked.current = false; setSaving(false); }
+  }
+
   async function mutate(path: string, body?: object) {
     if (locked.current) return;
     locked.current = true;
@@ -215,6 +250,21 @@ function Products() {
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
       <Categories />
+      <section className="space-y-3 rounded-2xl border border-ink/15 bg-white/40 p-4 text-sm sm:p-5" aria-labelledby="create-sku-heading">
+        <h2 id="create-sku-heading" className="text-base font-bold">Tạo SKU cho sản phẩm</h2>
+        <form onSubmit={event => { void createSku(event); }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="grid gap-1">Sản phẩm<select name="productId" className="admin-input !w-full" required defaultValue=""><option value="" disabled>Chọn sản phẩm</option>{data?.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>
+          <label className="grid gap-1">Mã SKU<input name="code" className="admin-input !w-full" required pattern="DAY-[A-Za-z]{2}-[0-9]{3}" placeholder="DAY-XX-001" /></label>
+          <label className="grid gap-1">Màu<input name="color" className="admin-input !w-full" required /></label>
+          <label className="grid gap-1">Đơn vị<input name="unit" className="admin-input !w-full" required placeholder="Ví dụ: cái" /></label>
+          <label className="grid gap-1">Công dụng<select name="useType" className="admin-input !w-full" defaultValue="" required><option value="" disabled>Chọn công dụng</option>{Object.entries(skuUseTypeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="grid gap-1">Giá (đ)<input name="price" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} required /></label>
+          <label className="grid gap-1">Tồn kho<input name="stock" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} required /></label>
+          {(['lengthCm', 'widthCm', 'heightCm'] as const).map((field, index) => <label key={field} className="grid gap-1">{['Dài (cm)', 'Rộng (cm)', 'Cao (cm)'][index]}<input name={field} className="admin-input !w-full" type="number" min={0} max={99999.9} step="0.1" /></label>)}
+          <label className="grid gap-1">Sức chứa (người)<input name="capacityPeople" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} /></label>
+          <button type="submit" className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] disabled:opacity-50" disabled={saving || loading || !data?.length}>{saving ? 'Đang xử lý…' : 'Tạo SKU'}</button>
+        </form>
+      </section>
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       {loading && <p role="status">Đang tải…</p>}
