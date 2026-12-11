@@ -381,7 +381,13 @@ function Dashboard() {
 }
 
 function Vouchers() {
-  const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>('/admin/vouchers');
+  const [page, setPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('');
+  const params = new URLSearchParams({ page: String(page) });
+  if (query) params.set('q', query);
+  if (status) params.set('status', status);
+  const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>(`/admin/vouchers?${params}`);
   const [kind, setKind] = useState('percent');
   const [sending, setSending] = useState(false);
   const [msg, setMsg] = useState('');
@@ -457,7 +463,8 @@ function Vouchers() {
         method: 'PATCH', body: JSON.stringify({ isActive }),
       });
       setMsg(isActive ? 'Đã bật voucher.' : 'Đã tắt voucher.');
-      await reload();
+      if (status && page > 1 && data?.items.length === 1) setPage(page - 1);
+      else await reload();
     } catch (error: unknown) {
       setActionError(errText(error));
     } finally {
@@ -491,11 +498,15 @@ function Vouchers() {
       </form>
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
+      <div className="flex flex-wrap items-end gap-3">
+        <SearchBox label="Tìm mã voucher" placeholder="Nhập mã voucher" maxLength={100} onSearch={value => { setQuery(value.trim()); setPage(1); }} />
+        <label className="grid w-full gap-2 font-semibold sm:w-52">Trạng thái<select className="admin-input !w-full" value={status} onChange={event => { setStatus(event.target.value); setPage(1); }}><option value="">Tất cả trạng thái</option><option value="active">Đang hiệu lực</option><option value="scheduled">Chưa bắt đầu</option><option value="expired">Đã hết hạn</option><option value="disabled">Đã tắt</option></select></label>
+      </div>
       {loading && <p role="status" className="shop-muted">Đang tải…</p>}
       {error && <p role="alert" className="text-berry">{error}</p>}
       {data && <>
         <p>Tổng số: {data.total} voucher. Trang {data.page}, hiển thị {data.items.length} voucher.</p>
-        {data.items.length === 0 ? <p>Chưa có voucher.</p> : (
+        {data.items.length === 0 ? <p>Không tìm thấy voucher phù hợp.</p> : (
           <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Danh sách voucher, cuộn ngang để xem thêm">
             <table className="admin-table admin-cards">
               <caption className="sr-only">Mã giảm giá, điều kiện và trạng thái từ hệ thống</caption>
@@ -515,6 +526,7 @@ function Vouchers() {
             </table>
           </div>
         )}
+        <Pager page={data.page} total={data.total} size={20} onPage={setPage} />
       </>}
       <button type="button" disabled={loading || sending} onClick={() => { void reload(); }} className="admin-button">
         {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}
