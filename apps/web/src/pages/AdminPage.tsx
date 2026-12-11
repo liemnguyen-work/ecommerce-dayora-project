@@ -71,12 +71,21 @@ type AdminProduct = {
     id: string;
     code: string;
     color: string | null;
+    useType: string;
+    capacityPeople: number | null;
     price: number;
     salePrice: number | null;
     stock: number;
     reserved: number;
     status: string;
   }[];
+};
+
+const skuUseTypeLabels: Record<string, string> = {
+  seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn',
+  drink_cup: 'Ly uống nước', utensils: 'Dụng cụ ăn uống', tissue: 'Khăn giấy',
+  trash_bag: 'Túi thu gom rác', bag: 'Túi đựng đồ', carry: 'Mang đồ',
+  cleaning: 'Vệ sinh', cooler: 'Giữ lạnh', mat_accessory: 'Phụ kiện thảm', used_items: 'Đựng đồ đã dùng',
 };
 
 function Products() {
@@ -151,21 +160,23 @@ function Products() {
         : <div className="admin-table-wrap" tabIndex={0}>
           <table className="admin-table admin-cards">
             <caption className="sr-only">Sản phẩm và các biến thể SKU; giá tính bằng đồng Việt Nam</caption>
-            <thead><tr>{['Sản phẩm / SKU', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
+            <thead><tr>{['Sản phẩm / SKU', 'Công dụng', 'Sức chứa', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
             <tbody>
               {data.map(product => <Fragment key={product.id}>
                 <tr className="admin-group">
-                  <th scope="rowgroup" colSpan={5} className="p-3">
+                  <th scope="rowgroup" colSpan={7} className="p-3">
                     <Link to={`/san-pham/${encodeURIComponent(product.slug)}`} className="underline underline-offset-4">{product.name}</Link>
                     <span className="ml-3 text-sm font-normal">{product.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span>
                   </th>
                   <td data-label="Hành động" className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
                 </tr>
-                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
+                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={8} className="p-3">Chưa có SKU.</td></tr>}
                 {product.skus.map(sku => {
                   const formId = `sku-${sku.id}`;
                   return <tr key={sku.id} className="border-b border-ink/15">
                     <th scope="row" className="p-3 font-normal"><form id={formId} onSubmit={event => { void saveSku(event, sku); }} />{sku.code} · {sku.color || 'Không phân màu'}<span className="block text-sm">{sku.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span></th>
+                    <td data-label="Công dụng" className="p-3">{skuUseTypeLabels[sku.useType] ?? sku.useType}</td>
+                    <td data-label="Sức chứa" className="p-3">{sku.capacityPeople != null ? `${sku.capacityPeople} người` : 'Không có thông tin'}</td>
                     <td data-label="Giá (đ)" className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
@@ -316,21 +327,44 @@ type DashboardData = {
 };
 
 function Dashboard() {
-  const { data, error, loading, reload } = useLoad<DashboardData>('/admin/dashboard');
+  const [range, setRange] = useState({ from: '', to: '' });
+  const [dateError, setDateError] = useState('');
+  const [focusedDay, setFocusedDay] = useState<string | null>(null);
+  const query = new URLSearchParams();
+  if (range.from) query.set('from', range.from);
+  if (range.to) query.set('to', range.to);
+  const { data, error, loading, reload } = useLoad<DashboardData>(`/admin/dashboard${query.size ? `?${query}` : ''}`);
 
-  if (loading) return <p className="mt-4" role="status">Đang tải số liệu tổng quan…</p>;
-  if (error) return <div className="mt-4 space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div>;
-  if (!data) return <p className="mt-4">Không có số liệu tổng quan.</p>;
+  function applyRange(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const from = String(values.get('from') ?? '');
+    const to = String(values.get('to') ?? '');
+    if ((from && !to) || (!from && to) || (from && to && from > to)) {
+      setDateError('Chọn đủ hai ngày và ngày bắt đầu không được sau ngày kết thúc.');
+      return;
+    }
+    setDateError('');
+    setFocusedDay(null);
+    setRange({ from, to });
+  }
 
-  const maxRevenue = Math.max(1, ...data.revenueByDay.map(day => day.revenue));
+  const maxRevenue = Math.max(1, ...(data?.revenueByDay.map(day => day.revenue) ?? []));
 
   return (
     <div className="space-y-6">
+    <form onSubmit={applyRange} className="mt-4 flex flex-wrap items-end gap-3">
+      <label className="grid max-w-full gap-2 font-semibold">Từ ngày<input className="admin-input !w-44 max-w-full" type="date" name="from" /></label>
+      <label className="grid max-w-full gap-2 font-semibold">Đến ngày<input className="admin-input !w-44 max-w-full" type="date" name="to" /></label>
+      <button className="admin-button" type="submit">Áp dụng</button>
+      {dateError && <p role="alert" className="w-full text-berry">{dateError}</p>}
+    </form>
+    {loading ? <p role="status">Đang tải số liệu tổng quan…</p> : error ? <div className="space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div> : !data ? <p>Không có số liệu tổng quan.</p> : <>
     <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Chỉ số tổng quan">
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu 30 ngày</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng 30 ngày</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu trong kỳ</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng trong kỳ</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
       <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Chờ giao</span><strong className="mt-2 block text-xl">{data.pendingShipping}</strong></div>
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong 30 ngày</small></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong kỳ</small></div>
     </div>
     <section aria-label="Đơn hàng theo trạng thái">
       <h2 className="mb-3 text-lg font-bold">Đơn hàng theo trạng thái</h2>
@@ -347,11 +381,11 @@ function Dashboard() {
         <h2 className="mb-4 text-lg font-bold">Doanh thu theo ngày</h2>
         {data.revenueByDay.length === 0 ? <p>Chưa có dữ liệu doanh thu.</p> : <>
           <p className="mb-3 text-sm text-ink/70">Cao nhất: {formatPrice(Math.max(...data.revenueByDay.map(day => day.revenue)))}</p>
-          <div className="flex h-48 items-end gap-0.5 border-b border-ink/30 sm:gap-1" role="img" aria-label="Biểu đồ doanh thu 30 ngày">
+          <div className="flex h-48 items-end gap-0.5 overflow-x-auto border-b border-ink/30 sm:gap-1" role="group" aria-label="Biểu đồ doanh thu theo ngày">
             {data.revenueByDay.map(day => (
-              <div key={day.date} className="flex h-full min-w-0 flex-1 items-end justify-center" title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
+              <button type="button" key={day.date} className="flex h-full min-w-3 flex-1 items-end justify-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink" aria-label={`Ngày ${day.date}, doanh thu ${formatPrice(day.revenue)}, ${day.orders} đơn`} onFocus={() => setFocusedDay(day.date)} onBlur={() => setFocusedDay(null)} title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
                 <span className="w-full max-w-5 rounded-t-sm bg-berry/85" style={{ height: `${(day.revenue / maxRevenue) * 100}%`, minHeight: day.revenue === 0 ? '2px' : undefined, opacity: day.revenue === 0 ? 0.2 : 1 }} />
-              </div>
+              </button>
             ))}
           </div>
           <div className="relative mt-2 h-6 text-xs text-ink/70 sm:text-sm" aria-label="Mốc thời gian">
@@ -359,7 +393,7 @@ function Dashboard() {
             <span className="absolute left-1/2 -translate-x-1/2">{data.revenueByDay[Math.floor((data.revenueByDay.length - 1) / 2)]?.date.slice(5)}</span>
             <span className="absolute right-0">{data.revenueByDay.at(-1)?.date.slice(5)}</span>
           </div>
-          <p className="mt-1 text-xs text-ink/70">Ngày theo định dạng tháng-ngày · Di chuột lên cột để xem chi tiết</p>
+          <p className="mt-1 text-sm text-ink">{(() => { const day = data.revenueByDay.find(item => item.date === focusedDay); return day ? `Ngày ${day.date} · Doanh thu ${formatPrice(day.revenue)} · ${day.orders} đơn` : 'Dùng Tab hoặc di chuột lên cột để xem chi tiết.'; })()}</p>
         </>}
       </section>
       <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
@@ -376,12 +410,19 @@ function Dashboard() {
         )}
       </section>
     </div>
+    </>}
     </div>
   );
 }
 
 function Vouchers() {
-  const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>('/admin/vouchers');
+  const [page, setPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('');
+  const params = new URLSearchParams({ page: String(page) });
+  if (query) params.set('q', query);
+  if (status) params.set('status', status);
+  const { data, error, loading, reload } = useLoad<{ items: VoucherItem[]; total: number; page: number }>(`/admin/vouchers?${params}`);
   const [kind, setKind] = useState('percent');
   const [sending, setSending] = useState(false);
   const [msg, setMsg] = useState('');
@@ -457,7 +498,8 @@ function Vouchers() {
         method: 'PATCH', body: JSON.stringify({ isActive }),
       });
       setMsg(isActive ? 'Đã bật voucher.' : 'Đã tắt voucher.');
-      await reload();
+      if (status && page > 1 && data?.items.length === 1) setPage(page - 1);
+      else await reload();
     } catch (error: unknown) {
       setActionError(errText(error));
     } finally {
@@ -491,11 +533,15 @@ function Vouchers() {
       </form>
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
+      <div className="flex flex-wrap items-end gap-3">
+        <SearchBox label="Tìm mã voucher" placeholder="Nhập mã voucher" maxLength={100} onSearch={value => { setQuery(value.trim()); setPage(1); }} />
+        <label className="grid w-full gap-2 font-semibold sm:w-52">Trạng thái<select className="admin-input !w-full" value={status} onChange={event => { setStatus(event.target.value); setPage(1); }}><option value="">Tất cả trạng thái</option><option value="active">Đang hiệu lực</option><option value="scheduled">Chưa bắt đầu</option><option value="expired">Đã hết hạn</option><option value="disabled">Đã tắt</option></select></label>
+      </div>
       {loading && <p role="status" className="shop-muted">Đang tải…</p>}
       {error && <p role="alert" className="text-berry">{error}</p>}
       {data && <>
         <p>Tổng số: {data.total} voucher. Trang {data.page}, hiển thị {data.items.length} voucher.</p>
-        {data.items.length === 0 ? <p>Chưa có voucher.</p> : (
+        {data.items.length === 0 ? <p>Không tìm thấy voucher phù hợp.</p> : (
           <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Danh sách voucher, cuộn ngang để xem thêm">
             <table className="admin-table admin-cards">
               <caption className="sr-only">Mã giảm giá, điều kiện và trạng thái từ hệ thống</caption>
@@ -515,6 +561,7 @@ function Vouchers() {
             </table>
           </div>
         )}
+        <Pager page={data.page} total={data.total} size={20} onPage={setPage} />
       </>}
       <button type="button" disabled={loading || sending} onClick={() => { void reload(); }} className="admin-button">
         {loading ? 'Đang tải…' : error ? 'Thử lại' : 'Tải lại'}
@@ -696,6 +743,7 @@ type OrderDetail = Omit<AdminOrder, 'user'> & {
     id: string; field: string; fromValue: string; toValue: string;
     note: string | null; createdAt: string;
   }[];
+  payments: { id: string; createdAt: string; amount: number; status: string; referenceCode: string }[];
 };
 
 const historyFields: Record<string, { label: string; values: Record<string, string> }> = {
@@ -814,6 +862,10 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
           })}</ol>
         )}
       </section>
+      <section className="min-w-0 space-y-3 lg:col-span-3">
+        <h2 className="text-lg font-bold">Giao dịch thanh toán</h2>
+        {detail.payments.length === 0 ? <p>Chưa có giao dịch thanh toán.</p> : <div className="admin-table-wrap"><table className="admin-table admin-cards"><caption className="sr-only">Giao dịch thanh toán của đơn {detail.code}</caption><thead><tr><th scope="col">Thời điểm</th><th scope="col">Số tiền</th><th scope="col">Trạng thái</th><th scope="col">Mã tham chiếu</th></tr></thead><tbody>{detail.payments.map(payment => <tr key={payment.id}><td data-label="Thời điểm"><time dateTime={payment.createdAt}>{new Date(payment.createdAt).toLocaleString('vi-VN')}</time></td><td data-label="Số tiền">{formatPrice(payment.amount)}</td><td data-label="Trạng thái">{paymentLabel[payment.status] ?? payment.status}</td><td data-label="Mã tham chiếu" className="break-all">{payment.referenceCode}</td></tr>)}</tbody></table></div>}
+      </section>
     </div>
   );
 }
@@ -857,8 +909,12 @@ function Orders() {
   const [page, setPage] = useState(1);
   const [openedId, setOpenedId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
+  const [dates, setDates] = useState({ from: '', to: '' });
+  const [dateError, setDateError] = useState('');
   const query = new URLSearchParams(filter);
   if (q.trim()) query.set('q', q.trim());
+  if (dates.from) query.set('from', `${dates.from}T00:00:00+07:00`);
+  if (dates.to) query.set('to', `${dates.to}T23:59:59.999+07:00`);
   if (page > 1) query.set('page', String(page));
   const { data, loading, error, reload } = useLoad<{
     items: AdminOrder[]; total: number; page: number; pageSize: number; totalPages: number;
@@ -881,6 +937,22 @@ function Orders() {
         setPage(1);
         setOpenedId(null);
       }} />
+      <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
+        event.preventDefault();
+        const values = new FormData(event.currentTarget);
+        const from = String(values.get('from') ?? '');
+        const to = String(values.get('to') ?? '');
+        if (from && to && from > to) { setDateError('Ngày bắt đầu không được sau ngày kết thúc.'); return; }
+        setDateError('');
+        setDates({ from, to });
+        setPage(1);
+        setOpenedId(null);
+      }}>
+        <label className="grid max-w-full gap-2 font-semibold">Từ ngày<input className="admin-input !w-44 max-w-full" type="date" name="from" /></label>
+        <label className="grid max-w-full gap-2 font-semibold">Đến ngày<input className="admin-input !w-44 max-w-full" type="date" name="to" /></label>
+        <button type="submit" className="admin-button">Lọc ngày</button>
+        {dateError && <p role="alert" className="w-full text-berry">{dateError}</p>}
+      </form>
       {loading && <p role="status">Đang tải đơn hàng…</p>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {message && <p role="status">{message}</p>}
@@ -939,7 +1011,7 @@ const ruleSetStatus = { DRAFT: 'Nháp', PUBLISHED: 'Đang dùng', ARCHIVED: 'Lư
 const ruleScenarios: Record<string, string> = { PICNIC: 'Dã ngoại', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
 
 function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Promise<void> }) {
-  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[] }>(
+  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[]; logs: { id: string; actorId: string; action: string; diff: unknown; createdAt: string }[] }>(
     `/admin/rulesets/${encodeURIComponent(id)}`,
   );
   const [editedRules, setEditedRules] = useState<Rule[] | null>(null);
@@ -961,6 +1033,10 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
 
   async function save() {
     if (current?.status !== 'DRAFT' || saveLock.current) return;
+    if (rules.some(rule => !Number.isInteger(rule.perPerson) || rule.perPerson < 1)) {
+      setSaveError('Định mức phải là số nguyên lớn hơn hoặc bằng 1.');
+      return;
+    }
     saveLock.current = true;
     setSaving(true);
     setMessage('');
@@ -971,6 +1047,8 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
       });
       setMessage('Đã lưu bản nháp.');
       setDirty(false);
+      setEditedRules(null);
+      await reload();
     } catch (error: unknown) {
       const body = (error as { body?: { errors?: { path: string; message: string }[] } } | null)?.body;
       setSaveError([errText(error), ...(Array.isArray(body?.errors) ? body.errors.map(item => `${item.path}: ${item.message}`) : [])].join('\n'));
@@ -1024,7 +1102,7 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
                 <td data-label="Chuyến đi">{ruleScenarios[rule.scenario] ?? rule.scenario}</td>
                 <th scope="row" data-label="Hạng mục">{rule.useType}{rule.unit && ` (${rule.unit})`}</th>
                 <td data-label="Cách tính">{rule.mode === 'shared' ? 'Dùng chung' : 'Cá nhân'}</td>
-                <td data-label="Định mức / người"><input type="number" className="admin-input" min={0} step={1}
+                <td data-label="Định mức / người"><input type="number" className="admin-input" min={1} step={1}
                   aria-label={`Định mức dòng ${index + 1}: ${rule.useType}`}
                   value={rule.perPerson} disabled={current.status !== 'DRAFT' || saving || publishing}
                   onChange={event => edit(index, { perPerson: Number(event.target.value) })} /></td>
@@ -1049,6 +1127,10 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
             onClick={() => { void publish(); }}>{publishing ? 'Đang phát hành…' : 'Phát hành'}</button>
         </div>
       </>}
+      <section aria-labelledby={`rule-logs-${id}`} className="space-y-3 border-t border-leaf pt-4">
+        <h3 id={`rule-logs-${id}`} className="text-lg font-bold">Nhật ký thay đổi</h3>
+        {current.logs.length === 0 ? <p>Chưa có lịch sử thay đổi.</p> : <ol className="space-y-4">{current.logs.map(log => <li key={log.id} className="border-b border-leaf pb-3"><p className="font-semibold">{{ CREATE_DRAFT: 'Tạo bản nháp', UPDATE: 'Cập nhật quy tắc', PUBLISH: 'Phát hành' }[log.action] ?? log.action}</p><p>Người thực hiện (ID): <span className="break-all">{log.actorId}</span></p><time dateTime={log.createdAt}>{new Date(log.createdAt).toLocaleString('vi-VN')}</time>{log.diff != null && <details className="mt-2"><summary className="cursor-pointer font-semibold">Xem nội dung thay đổi</summary><pre className="mt-2 max-w-full overflow-x-auto whitespace-pre-wrap break-words text-sm">{JSON.stringify(log.diff, null, 2)}</pre></details>}</li>)}</ol>}
+      </section>
     </section>
   );
 }
