@@ -9525,3 +9525,46 @@ Codex đã chạy lại kiểm tra tự động tại máy. Liêm là người r
 - Cú pháp script và roadmap dry-run: PASS; không chạy --apply.
 - Không có liên kết Markdown nội bộ mới bị hỏng trong tài liệu đã sửa; bảy đích lịch sử tồn tại trong commit nền.
 - Không chạy lại lint/build/test ứng dụng tại máy vì mã ứng dụng không đổi; CI của PR sẽ chạy theo cấu hình hiện có.
+
+
+---
+
+## P6 / LIEM-20261211-CHAUPR-H8Q-CATALOG-001
+
+* Thời gian ghi: 2026-12-11T18:16:35.427+07:00
+* Mã phiên nhật ký: LIEM-20261211-CHAUPR-H8Q
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD2-2; chuẩn bị PR trên nhánh gốc của Châu.
+
+### Công cụ
+
+Codex, Git, GitHub CLI và GitHub connector.
+
+### Mục đích
+
+Cập nhật nhánh Châu theo main và tạo PR riêng để Liêm merge sau kiểm tra.
+
+### Prompt
+
+Liêm yêu cầu tạo hai PR, cập nhật main và kiểm tra CI trước khi bàn giao để Liêm merge.
+
+### Kết quả đề xuất
+
+Tạo worktree riêng theo nhánh remote đã đọc, giữ commit/tác giả của Châu. Hợp nhất origin/main 746d818291a9bf2fad485e22827fd26f40ca50e0 vào nhánh, không có conflict. Chưa sửa nghiệp vụ trong lượt chuẩn bị này. Tiếp theo commit/push merge, mở PR Draft và kiểm tra CI trên SHA thực tế.
+
+### Phản biện
+
+Không suy CI đã đạt từ log local hoặc check Vercel cũ. Chưa thực hiện apply, seed, migration trên Supabase; merge mã nguồn không thay phê duyệt dữ liệu. Không tự merge PR hoặc ghi phần trả lời kiến thức của Châu.
+
+### Quyết định của nhóm
+
+Liêm cho phép cập nhật hai nhánh, tạo PR và xử lý lỗi CI liên quan; Liêm sẽ thực hiện merge sau review. Không có phê duyệt mới cho ghi database/cấu hình triển khai.
+
+### Người kiểm tra
+
+AI đối chiếu origin/main và nhánh nguồn, kiểm tra không có conflict; CI và reviewer sẽ xác nhận trên PR. Liêm quyết định merge.
+
+### Kiểm tra và minh chứng
+
+Git merge --no-commit --no-ff origin/main hoàn tất không conflict; giữ lịch sử hai bên. Mục ghi trước commit, kết quả CI sẽ nối thêm sau khi quan sát.
