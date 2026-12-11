@@ -1926,3 +1926,90 @@ Nguồn là tin nhắn trực tiếp của Châu. Không chạy lại test/curl,
 - Test sử dụng Prisma mock.
 - Chưa kiểm tra tích hợp giao diện với Phúc.
 - Không thay đổi schema hoặc dữ liệu database.
+
+---
+
+## P6 / chau-20261211-r7k2-001
+
+* Thời gian ghi: 2026-12-11T19:20:53+07:00
+* Thời gian thực hiện: Trong phiên phản biện hiện tại; chưa ghi mốc bắt đầu.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu (đã xác nhận trong chat)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.1; người dùng cung cấp #715, chưa xác minh nội dung Issue trực tuyến.
+
+### Công cụ
+
+Codex, công cụ đọc tệp và Git diff.
+
+### Mục đích
+
+Phản biện thay đổi seed voucher, promotion, giá/ảnh SKU và sản phẩm nổi bật; chưa sửa mã nguồn.
+
+### Prompt
+
+Tóm lược: Đọc code đã sửa trong apps/api/prisma/seed.ts, chỉ ra điểm chưa hợp lý, giải thích và gợi ý khắc phục; chưa sửa code.
+
+### Kết quả đề xuất
+
+Nêu nguy cơ bật lại featured sau khi Admin tắt; mô tả voucher lệch điều kiện đang lưu; hạn dùng bị ghi đè khi seed lại; bước kiểm tra tổng catalog chặn seed ưu đãi khi có sản phẩm bổ sung; promotion hết hạn sớm hơn voucher. Đề xuất phân biệt dữ liệu mặc định và cập nhật có chủ đích, kiểm tra chạy lại trên database thử nghiệm. Xác nhận cấu trúc main/finally và việc giữ giá/ảnh trong nhánh create phù hợp mục tiêu. Chỉ nối log, không sửa seed.
+
+### Phản biện
+
+Codex đối chiếu diff, schema, dịch vụ admin voucher và dịch vụ promotions. Chưa có phản hồi kiểm tra của thành viên về kết quả review.
+
+### Quyết định của nhóm
+
+Người dùng yêu cầu chỉ review; chưa có quyết định chung về phương án sửa.
+
+### Người kiểm tra
+
+Chờ Châu kiểm tra và lựa chọn phương án.
+
+### Kiểm tra và minh chứng
+
+Đọc git diff và các tệp liên quan; xác nhận route /san-pham và ảnh promotion có trong repo. Không chạy seed, không kết nối database, không chạy test. CLI gh không có nên chưa đọc được Issue; tài liệu sync cục bộ ánh xạ inputKey 715 sang Issue 928, cần đối chiếu trước nghiệm thu. Chưa xác minh dữ liệu triển khai thực tế.
+
+
+---
+
+## P6 / chau-20261211-r7k2-002
+
+* Thời gian ghi: 2026-12-11T19:23:25+07:00
+* Thời gian thực hiện: Ghi nhận phản hồi của Châu trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu (đã xác nhận trong chat)
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-001; PRJ-P6-BD2-3.1 (#715 theo thông tin Châu cung cấp, chưa xác minh Issue trực tuyến).
+
+### Công cụ
+
+Codex, công cụ đọc và nối thêm tệp nhật ký.
+
+### Mục đích
+
+Ghi nhận quyết định của Châu sau phản biện, giữ nguyên cách triển khai trong phạm vi task; không sửa mã nguồn hoặc mục log cũ.
+
+### Prompt
+
+Tóm lược: Giữ nguyên cách làm hiện tại vì task chỉ yêu cầu đưa voucher và promotion vào main(), bổ sung description, hạn voucher đến 30/06/2027, không ghi đè giá, tồn kho, ảnh SKU và có ít nhất 4 Product nổi bật. Ghi nhận các vấn đề còn lại nhưng chưa sửa vì ngoài phạm vi task. Nối thêm quyết định vào nhật ký đúng form, không sửa mục cũ và không sửa code.
+
+### Kết quả đề xuất
+
+Đã nối thêm mục quyết định này vào docs/ai-logs/chau.md, dẫn mục phản biện chau-20261211-r7k2-001. Giữ nguyên apps/api/prisma/seed.ts; không triển khai các hướng khắc phục đã đề xuất trong phản biện.
+
+### Phản biện
+
+Châu phản hồi về mục chau-20261211-r7k2-001: ghi nhận các vấn đề được nêu, nhưng chưa sửa vì ngoài phạm vi task theo xác nhận của Châu. Quyết định này không phủ nhận các giới hạn đã ghi nhận.
+
+### Quyết định của nhóm
+
+Châu xác nhận giữ nguyên cách làm hiện tại trong phạm vi công việc cá nhân PRJ-P6-BD2-3.1: voucher và promotion nằm trong main(); bổ sung description và hạn voucher đến 30/06/2027; không ghi đè giá, tồn kho, ảnh SKU; có ít nhất 4 Product nổi bật. Các vấn đề còn lại được ghi nhận và chưa xử lý trong task này. Nguồn: phản hồi trực tiếp của Châu trong chat. Chưa có minh chứng toàn nhóm duyệt hoặc nghiệm thu task.
+
+### Người kiểm tra
+
+Châu đã phản hồi và lựa chọn giữ nguyên phương án sau khi nhận phản biện. Chưa có kết quả kiểm thử hoặc xác nhận nghiệm thu mới được cung cấp trong lượt này.
+
+### Kiểm tra và minh chứng
+
+Codex đọc phần cuối log trước khi nối thêm và kiểm tra dữ liệu cũ được giữ nguyên, nội dung mới khớp phần nối thêm. Không sửa code, không chạy seed, không kết nối database, không chạy test; không cập nhật Issue, commit hoặc push. Nội dung phạm vi task được ghi theo xác nhận của Châu, chưa đối chiếu Issue trực tuyến.
