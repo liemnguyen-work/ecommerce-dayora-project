@@ -321,3 +321,11 @@ Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 09/12/2026, 23:08–23:09 | Production | https://ecommerce-dayora-project.vercel.app | https://ecommerce-dayora-project.onrender.com | Gọi trực tiếp Render và qua Vercel đều trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. | Render đang Live ở SHA `60b7066`. Chờ triển khai bản có `trust proxy` và đo lại `req.ip` trên Production. | Rewrite qua Vercel trả JSON khi kiểm tra bằng `curl`. Khi gọi trực tiếp Render với origin Vercel, phản hồi khai báo `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra Network và Console trên trình duyệt. | Codex đo HTTP, Kiệt đối chiếu SHA trên Render. Chờ Châu xác nhận. |
 | 09/12/2026, 23:25:58–23:26:38 | QA | Chưa có URL web QA riêng | https://dayora-api-qa.onrender.com | HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Request ID: `56925784-5deb-41c5`. | Kiệt kiểm tra log ứng dụng và xác nhận `req.ip` ghi nhận IP công khai. Commit chọn để deploy: `437ecc7`. | Phản hồi có `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra trên trình duyệt. | Kiệt kiểm tra health và log ứng dụng. Chờ Châu xác nhận. |
+
+### PRJ-P6-DO-2.1 — Kiểm tra và deploy lại main trên Render Production
+
+- Cấu hình tại thời điểm kiểm tra: Branch `main`, Auto-Deploy đã bật.
+- Nguyên nhân trực tiếp của HTTP `404`: Production đang chạy `437ecc7`, bản chưa có route `POST /api/kits/ai-parse`. Render Events cho thấy bản kế tiếp `7fd2228` đã Live lúc 23:19 ngày 10/12/2026 (GMT+7) và có route này.
+- Deploy thủ công từ `main` ngày 11/12/2026. Render Events ghi nhận bắt đầu lúc 22:57 và Live lúc 22:58 (GMT+7), SHA `6dd41dc`.
+- Kiểm tra sau deploy: `POST /api/kits/ai-parse` qua Vercel với body `{}` trả HTTP `400 Bad Request` vì thiếu trường `text`.
+- Minh chứng: ảnh Render Events đính kèm trong issue nhóm #840.
