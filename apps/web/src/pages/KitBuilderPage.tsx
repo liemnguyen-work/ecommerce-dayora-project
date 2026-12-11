@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
+import { notifyCartChanged } from '../lib/cart';
 import KitAiPrompt, { type AiParse } from '../components/KitAiPrompt';
 
 interface KitLine { essential: boolean; kind?: 'ESSENTIAL' | 'OPTIONAL'; label?: string; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
@@ -72,6 +73,7 @@ export default function KitBuilderPage() {
     pendingStarted.current = true;
     api('/cart/items/bulk', { method: 'POST', body: JSON.stringify(payload) }).then(() => {
       sessionStorage.removeItem(PENDING_KIT);
+      notifyCartChanged();
       navigate('/gio-hang', { replace: true });
     }).catch((error: unknown) => {
       pendingStarted.current = false;
@@ -204,6 +206,7 @@ export default function KitBuilderPage() {
     setActionError('');
     try {
       await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify(payload) });
+      notifyCartChanged();
       navigate('/gio-hang');
     } catch (error) {
       setActionError(error instanceof Error ? error.message : 'Không thể thêm bộ vào giỏ.');

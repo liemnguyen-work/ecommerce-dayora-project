@@ -75,7 +75,8 @@ function CheckoutForm({ user }: { user: User }) {
   const [requestError, setRequestError] = useState('');
   const [sending, setSending] = useState(false);
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
-  const voucher = savedVoucher();
+  const [voucher, setVoucher] = useState(savedVoucher);
+  const [voucherError, setVoucherError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -111,11 +112,15 @@ function CheckoutForm({ user }: { user: User }) {
         return previewOrder(cart, voucher, zone);
       })
       .then((nextPreview) => {
-        if (active && nextPreview) setPreview(nextPreview);
+        if (active && nextPreview) {
+          setPreview(nextPreview);
+          setVoucherError(voucher && !nextPreview.voucher?.valid ? (nextPreview.voucher?.reason ?? 'Mã không còn sử dụng được.') : '');
+        }
       })
       .catch((error: unknown) => {
         if (!active) return;
         setPreview(null);
+        if (voucher) setVoucherError(error instanceof Error ? error.message : 'Chưa kiểm tra được mã.');
         setRequestError(error instanceof Error ? error.message : 'Chưa tính được tổng tiền.');
       })
       .finally(() => {
@@ -165,7 +170,7 @@ function CheckoutForm({ user }: { user: User }) {
       const message = Array.isArray(body.message) ? body.message.join('. ') : body.message;
       throw new Error(message ?? `Không thể tạo đơn (lỗi ${response.status}).`);
     }
-    if (!body.id) throw new Error('Server không trả về mã đơn hàng.');
+    if (!body.id) throw new Error('Chưa nhận được mã đơn hàng. Vui lòng thử lại.');
     return { id: body.id };
   }
 
@@ -176,14 +181,15 @@ function CheckoutForm({ user }: { user: User }) {
       return;
     }
     if (!preview || previewing) {
-      setRequestError('Vui lòng chờ server tính xong tổng tiền.');
+      setRequestError('Đang tính tổng tiền, bạn chờ một chút.');
       return;
     }
     setReady(true);
     setSending(true);
     setRequestError('');
     try {
-      const order = await placeOrder(preview.total);
+      const acceptedVoucher = preview.voucher?.valid && (preview.voucher.discount ?? 0) > 0 ? voucher : '';
+      const order = await placeOrder(preview.total, cart, acceptedVoucher);
       saveVoucher('');
       navigate(`/don-hang/${encodeURIComponent(order.id)}?moi=1`);
     } catch (error) {
@@ -204,7 +210,7 @@ function CheckoutForm({ user }: { user: User }) {
     setRequestError('');
     try {
       const latestCart = await getCart();
-      const acceptedVoucher = confirm.after.voucher?.valid ? voucher : '';
+      const acceptedVoucher = confirm.after.voucher?.valid && (confirm.after.voucher.discount ?? 0) > 0 ? voucher : '';
       setCart(latestCart);
       setPreview(confirm.after);
       const order = await placeOrder(confirm.after.total, latestCart, acceptedVoucher);
@@ -285,10 +291,17 @@ function CheckoutForm({ user }: { user: User }) {
           <section className="checkout-summary" aria-label="Tóm tắt thanh toán" aria-busy={previewing}>
             <p className="checkout-summary-eyebrow">ĐƠN HÀNG CỦA BẠN</p>
             <h2>Tóm tắt chi phí</h2>
+            {cart && cart.items.length > 0 && <ul className="checkout-items" aria-label="Sản phẩm trong đơn hàng">
+              {cart.items.map((item) => <li className="checkout-item" key={item.id}>
+                <div className="checkout-item__image">{item.sku.imageUrl ? <img src={item.sku.imageUrl} alt="" /> : <span aria-hidden="true">D</span>}</div>
+                <div className="checkout-item__details"><strong>{item.sku.product.name}</strong><span className="checkout-item__variant">Màu: {item.sku.color}</span><span>Số lượng: {item.quantity}</span></div>
+                <strong className="checkout-item__total">{formatPrice(item.lineTotal)}</strong>
+              </li>)}
+            </ul>}
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
             {!loadingCart && !cart?.items.length && <p>Giỏ hàng chưa có sản phẩm.</p>}
-            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để server tính phí giao.</p> : null}
+            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để xem phí giao.</p> : null}
             {previewing && <p className="checkout-previewing" role="status">Đang cập nhật chi phí…</p>}
             {preview && province.trim() && (
               <div className="checkout-price-breakdown">
@@ -299,13 +312,14 @@ function CheckoutForm({ user }: { user: User }) {
                 <p className="checkout-summary-total"><span>Tổng thanh toán</span><strong>{formatPrice(preview.total)}</strong></p>
               </div>
             )}
-            {voucher && <small>Voucher đang áp dụng: <strong>{voucher}</strong></small>}
+            {voucher && preview?.voucher?.valid && (preview.voucher.discount ?? 0) > 0 && !previewing && <small>Voucher đang áp dụng: <strong>{voucher}</strong></small>}
+            {voucher && voucherError && <div role="alert"><p>Mã {voucher} chưa áp dụng được: {voucherError}</p><button type="button" className="cart-button" onClick={() => { saveVoucher(''); setVoucher(''); setVoucherError(''); setPreview(null); }}>Bỏ mã</button></div>}
           </section>
           <section className="checkout-help">
             <p>GIAO HÀNG DAYORA</p>
             <h2>Giao đúng nơi,<br />đi đúng lúc.</h2>
             <ul>
-              <li>Phí giao và tổng tiền đều do server tính.</li>
+              <li>Phí giao và tổng tiền được tính theo địa chỉ của bạn.</li>
               <li>Đổi tỉnh/thành sẽ tự cập nhật chi phí.</li>
             </ul>
           </section>
@@ -340,6 +354,6 @@ function CheckoutForm({ user }: { user: User }) {
 export default function CheckoutPage() {
   const { user, loading } = useAuth();
   if (loading) return <main className="checkout-page"><p role="status">Đang kiểm tra đăng nhập…</p></main>;
-  if (!user) return <Navigate to="/dang-nhap?next=/thanh-toan" replace />;
+  if (!user) return <Navigate to="/dang-nhap?next=/thanh-toan&reason=checkout" replace />;
   return <CheckoutForm key={user.id} user={user} />;
 }

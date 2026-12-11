@@ -8200,3 +8200,87 @@ Codex kiểm tra Git, lint và build.
 ### Kiểm tra và minh chứng
 
 Không còn file unmerged; git diff --check và lint web thành công. Build web thất bại như trên.
+
+---
+
+## P6 / thanh-20261211-cart-integrate-fd2-01
+
+* Thời gian ghi: 2026-12-11T21:14:24+07:00
+* Mã phiên nhật ký: thanh-20261211-cart-integrate-fd2
+* Người prompt: Thành
+* Loại mục: Tích hợp và kiểm thử
+* Liên quan: PRJ-P6-FD1-4.2, PRJ-P6-FD1-4.3.
+
+### Công cụ
+
+Codex, Git, npm, web và API local.
+
+### Mục đích
+
+Tích hợp thay đổi của Phúc sau khi nhánh FD2 được merge vào main, chuẩn bị nghiệm thu task 4.
+
+### Prompt
+
+Thành thông báo Phúc đã làm xong phần liên quan task 4.
+
+### Kết quả đề xuất
+
+Tích hợp main trong worktree riêng; xử lý conflict App và CSS, dùng hàm cập nhật số giỏ sau khi thêm bộ, giữ chuyển hướng đăng nhập theo ngữ cảnh và preview theo địa chỉ backend mới.
+
+### Phản biện
+
+Chưa commit hoặc push bản tích hợp. Lint web thành công; build web lỗi TS2322 ở AdminPage.tsx thuộc main, cần xử lý và chạy lại trước nghiệm thu. Chưa kiểm tra trên trình duyệt bằng phiên thực của Thành.
+
+### Quyết định của nhóm
+
+Chờ Thành test lại giao diện và luồng header.
+
+### Người kiểm tra
+
+Codex kiểm tra mã, lint, build và kết nối local.
+
+### Kiểm tra và minh chứng
+
+Không còn file unmerged; web localhost:5185 trả 200, API localhost:3001 chấp nhận origin. Lint thành công, build lỗi như trên. Không chạy migration hay reset database.
+
+---
+
+## P6 / thanh-20261211-cart-integrate-fd2-02
+
+* Thời gian ghi: 2026-12-11T21:19:03+07:00
+* Mã phiên nhật ký: thanh-20261211-cart-integrate-fd2
+* Người prompt: Thành
+* Loại mục: Kiểm thử và tích hợp
+* Liên quan: PRJ-P6-FD1-4; tiếp theo mục thanh-20261211-cart-integrate-fd2-01.
+
+### Công cụ
+
+Codex, Git, npm và web/API local.
+
+### Mục đích
+
+Hoàn tất kiểm tra bản tích hợp nhánh task 4 với phần FD2.
+
+### Prompt
+
+Thành xác nhận các bước kiểm thử đều ổn.
+
+### Kết quả đề xuất
+
+Giữ thay đổi số giỏ, đăng nhập có ngữ cảnh và xử lý checkout; chuyển số lượng thống kê thành chuỗi khi hiển thị để khắc phục lỗi TypeScript trang quản trị trên main.
+
+### Phản biện
+
+Bản tích hợp được Thành kiểm tra giao diện; reviewer chưa duyệt. Task vẫn cần review PR và kiểm tra các yêu cầu nghiệm thu khác nếu có. Không chạy migration hoặc reset database.
+
+### Quyết định của nhóm
+
+Thành xác nhận các bước kiểm thử đều ổn.
+
+### Người kiểm tra
+
+Thành kiểm tra giao diện; Codex chạy lint và build toàn workspace.
+
+### Kiểm tra và minh chứng
+
+npm run lint và npm run build thành công sau khi cấu hình dependencies trong worktree riêng; Prisma generate chỉ tạo client cục bộ, không thay đổi database. Mục nhật ký ghi trong bản tích hợp.
