@@ -45,8 +45,20 @@ const provinces = [
 ];
 
 type RecipientErrors = Partial<Record<'name' | 'phone' | 'address' | 'province' | 'district', string>>;
-type ErrorBody = { code?: string; message?: string | string[]; preview?: Preview };
+type ErrorBody = { code?: string; message?: string | string[]; preview?: Preview; oldVersion?: number; newVersion?: number };
 type Confirmation = { before: Preview; after: Preview };
+
+class RulesetChangedError extends Error {
+  oldVersion?: number;
+  newVersion?: number;
+
+  constructor(oldVersion?: number, newVersion?: number) {
+    super('Quy tắc chọn đồ vừa cập nhật.');
+    this.name = 'RulesetChangedError';
+    this.oldVersion = oldVersion;
+    this.newVersion = newVersion;
+  }
+}
 
 class ConfirmError extends Error {
   preview: Preview;
@@ -75,6 +87,7 @@ function CheckoutForm({ user }: { user: User }) {
   const [previewRetryCount, setPreviewRetryCount] = useState(0);
   const [previewing, setPreviewing] = useState(false);
   const [requestError, setRequestError] = useState('');
+  const [rulesetChange, setRulesetChange] = useState<RulesetChangedError | null>(null);
   const [sending, setSending] = useState(false);
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
   const [voucher, setVoucher] = useState(savedVoucher);
@@ -162,6 +175,9 @@ function CheckoutForm({ user }: { user: User }) {
       }),
     });
     const body = await response.json().catch(() => ({})) as ErrorBody & { id?: string };
+    if (response.status === 409 && body.code === 'RULESET_CHANGED') {
+      throw new RulesetChangedError(body.oldVersion, body.newVersion);
+    }
     if (response.status === 409 && body.code === 'CONFIRM_REQUIRED' && body.preview) {
       throw new ConfirmError(body.preview);
     }
@@ -189,13 +205,16 @@ function CheckoutForm({ user }: { user: User }) {
     setReady(true);
     setSending(true);
     setRequestError('');
+    setRulesetChange(null);
     try {
       const acceptedVoucher = preview.voucher?.valid && (preview.voucher.discount ?? 0) > 0 ? voucher : '';
       const order = await placeOrder(preview.total, cart, acceptedVoucher);
       saveVoucher('');
       navigate(`/don-hang/${encodeURIComponent(order.id)}?moi=1`);
     } catch (error) {
-      if (error instanceof ConfirmError) {
+      if (error instanceof RulesetChangedError) {
+        setRulesetChange(error);
+      } else if (error instanceof ConfirmError) {
         setConfirm({ before: preview, after: error.preview });
         setRequestError('');
       } else {
@@ -210,6 +229,7 @@ function CheckoutForm({ user }: { user: User }) {
     if (!confirm) return;
     setSending(true);
     setRequestError('');
+    setRulesetChange(null);
     try {
       const latestCart = await getCart();
       const acceptedVoucher = confirm.after.voucher?.valid && (confirm.after.voucher.discount ?? 0) > 0 ? voucher : '';
@@ -220,7 +240,10 @@ function CheckoutForm({ user }: { user: User }) {
       setConfirm(null);
       navigate(`/don-hang/${encodeURIComponent(order.id)}?moi=1`);
     } catch (error) {
-      if (error instanceof ConfirmError) {
+      if (error instanceof RulesetChangedError) {
+        setConfirm(null);
+        setRulesetChange(error);
+      } else if (error instanceof ConfirmError) {
         setConfirm({ before: confirm.after, after: error.preview });
       } else {
         setConfirm(null);
@@ -304,6 +327,10 @@ function CheckoutForm({ user }: { user: User }) {
                 <strong className="checkout-item__total">{formatPrice(item.lineTotal)}</strong>
               </li>)}
             </ul>}
+            {rulesetChange && <div className="checkout-preview-error" role="alert">
+              <p>Quy tắc chọn đồ vừa cập nhật (phiên bản {rulesetChange.oldVersion ?? 'không rõ'} → {rulesetChange.newVersion ?? 'không rõ'}). Hãy tạo lại bộ để có số lượng đúng.</p>
+              <Link className="cart-button" to="/tao-bo">Tạo lại bộ</Link>
+            </div>}
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
             {requestError && cart?.items.length && province && !preview && <button type="button" className="cart-button" onClick={() => setPreviewRetryCount((count) => count + 1)}>Thử lại</button>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
