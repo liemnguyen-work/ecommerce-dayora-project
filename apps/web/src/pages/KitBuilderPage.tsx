@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
@@ -249,6 +249,8 @@ export default function KitBuilderPage() {
   }
   return <main className="kit-page">
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
+    <div className="kit-builder-grid">
+    <div className="kit-input-column">
     <KitAiPrompt initialText={params.get('mo-ta') ?? ''} onParsed={handleAiParsed} />
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
     <form className="kit-form" onChange={invalidateKit} onSubmit={buildKit}>
@@ -259,10 +261,12 @@ export default function KitBuilderPage() {
       <button className="kit-submit" type="submit" disabled={building}>{building ? "Đang tạo bộ…" : "Tạo bộ đồ dùng cho chuyến đi →"}</button>
     </form>
     {buildError && <p role="alert">{buildError}</p>}
+    </div>
+    {!kit && <div className="kit-results-empty" role="status"><span className="kit-results-empty__icon" aria-hidden="true">✦</span><p className="kit-results-empty__eyebrow">CHUYẾN ĐI CỦA BẠN</p><h2>{building ? 'Đang chuẩn bị bộ đồ…' : 'Một chuyến đi hay bắt đầu từ đây.'}</h2><p>Chọn thông tin chuyến đi để DAYORA tự gợi ý bộ đồ phù hợp nhé.</p></div>}
     {kit && <section className="kit-results" aria-labelledby="kit-results-title">
+      <div className="kit-results-main">
       <h2 id="kit-results-title">Gợi ý cho chuyến đi</h2>
       {kit.warnings.map((warning) => <p role="alert" key={warning}>{warning}</p>)}
-      <div className="kit-result-layout">
         <div className="kit-result-lines">{kit.lines.map((line) => <article className="kit-result-card" key={line.ruleId}>
           {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p>
             {line.sku && <div className="kit-demo-quantity">
@@ -279,16 +283,19 @@ export default function KitBuilderPage() {
           </div>
           <strong>{money(line.lineTotal)}</strong>
         </article>)}</div>
-        <aside className="kit-summary"><h3>Chi phí dự kiến</h3>
+      </div>
+        <aside className="kit-summary"><h3>Bộ của bạn</h3>
+          <p className="kit-summary-status">{kit.overBudget ? `Vượt ngân sách ${money(kit.overBy)}` : kit.complete ? 'Đủ món thiết yếu' : 'Chưa đủ món thiết yếu'}</p>
           <p><span>Tạm tính đồ dùng</span><strong>{money(kit.subtotal)}</strong></p>
           <p><span>Phí giao ước tính</span><strong>{money(kit.shippingFee)}</strong></p>
           <p className="kit-summary-total"><span>Tổng chi phí</span><strong>{money(kit.total)}</strong></p>
           {kit.overBudget && <p className="kit-budget-warning" role="alert"><span aria-hidden="true">!</span><span>Bộ đang vượt ngân sách <strong>{money(kit.overBy)}</strong>.</span></p>}
           {actionError && <p role="alert">{actionError}</p>}
           <button className="kit-submit" type="button" disabled={adjusting || !kit.complete} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : "Đưa cả bộ vào giỏ hàng"}</button>
+          <Link className="kit-summary-catalog" to="/san-pham">Hoặc tự chọn từng món →</Link>
         </aside>
-      </div>
     </section>}
+    </div>
 
   </main>;
 }
