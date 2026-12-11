@@ -1385,3 +1385,46 @@ Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại tha
 - Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
 - Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
 - Chưa chạy lại checkout thủ công trên database demo dùng chung.
+
+## P6 — Khoanh vùng lỗi Gemini trên QA / KIET-20261212-QAGM-001
+
+* Thời gian ghi: 2026-12-12T00:05:50+07:00
+* Thời gian thực hiện: Kiểm thử cục bộ lúc 00:05 ngày 12/12/2026 (UTC+07:00).
+* Mã phiên nhật ký: KIET-20261212-QAGM
+* Người prompt: Kiệt
+* Loại mục: Hoạt động
+* Liên quan: KIET-20261211-P6DO1-001, bản QA `c5443ec`.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Xác định lỗi kết nối hoặc lỗi trả về từ Gemini khi QA gọi `ai-parse`.
+
+### Prompt
+
+Tóm lược: thêm log thời gian chờ header và đọc body, mã lỗi Gemini hoặc tên và mã lỗi kết nối. Triển khai riêng lên QA và đối chiếu request mới. Không ghi khóa hoặc payload.
+
+### Kết quả đề xuất
+
+Controller truyền `Rndr-Id` sang Kit AI. Service ghi thời gian từng bước và các trường lỗi đã lọc. API giữ hành vi trả lỗi hiện tại. Đã bổ sung ca kiểm thử HTTP 429 từ Gemini, lỗi DNS và lỗi đọc body.
+
+### Phản biện
+
+Kết quả gọi Gemini từ máy người dùng thành công nên chưa thể quy lỗi QA cho khóa hoặc schema. Cần đối chiếu log theo cùng request trên Render mới xác định được bước lỗi.
+
+### Quyết định của nhóm
+
+Kiệt cho phép tạo một commit trên nhánh `qa/gemini-diagnostics` và chỉ deploy SHA đó lên `dayora-api-qa`. Chưa có quyết định đưa thay đổi vào `main`.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ. Chờ Kiệt xác nhận kết quả QA sau deploy.
+
+### Kiểm tra và minh chứng
+
+- Build backend và lint ba tệp TypeScript đã sửa đều đạt.
+- `kit-ai.spec.ts` đạt 16/16 test. Ca log kiểm tra không có khóa hay payload trong thông báo.
+- Chưa có kết quả triển khai và retest tại thời điểm ghi mục này.

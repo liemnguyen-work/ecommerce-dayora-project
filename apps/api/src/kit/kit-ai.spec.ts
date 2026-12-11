@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { ValidationPipe, type INestApplication } from '@nestjs/common';
+import { Logger, ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -56,6 +56,39 @@ describe('POST /api/kits/ai-parse acceptance', () => {
     vi.stubEnv('GEMINI_API_KEY', 'fake-key-for-tests');
     fetchMock.mockRejectedValueOnce(new Error('network')).mockRejectedValueOnce(Object.assign(new Error('timeout'), { name: 'TimeoutError' })).mockResolvedValueOnce(new Response('', { status: 429 }));
     for (let i = 0; i < 3; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(503);
+  });
+  it('ghi thời gian, lỗi Gemini và lỗi kết nối theo Rndr-Id mà không ghi khóa hoặc payload', async () => {
+    const warn = vi.spyOn(Logger.prototype, 'warn').mockImplementation(() => {});
+    const requestId = '4b73c52e-3091-469c';
+    const brokenBody = new Response();
+    vi.spyOn(brokenBody, 'text').mockRejectedValueOnce(new TypeError(validText, { cause: { code: 'UND_ERR_SOCKET' } }));
+    fetchMock
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        error: {
+          code: 429,
+          status: 'RESOURCE_EXHAUSTED',
+          message: 'fake-key-for-tests',
+          details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'RATE_LIMIT_EXCEEDED' }],
+        },
+      }), { status: 429 }))
+      .mockRejectedValueOnce(new TypeError(validText, { cause: { code: 'ENOTFOUND' } }))
+      .mockResolvedValueOnce(brokenBody);
+    try {
+      for (let testAttempt = 0; testAttempt < 3; testAttempt += 1) {
+        await request(app.getHttpServer()).post('/api/kits/ai-parse')
+          .set('Rndr-Id', requestId).send({ text: validText }).expect(503);
+      }
+      const entries = warn.mock.calls.map(([message]) => String(message));
+      expect(entries.join('\n')).not.toContain(validText);
+      expect(entries.join('\n')).not.toContain('fake-key-for-tests');
+      expect(entries.map((entry) => JSON.parse(entry))).toEqual([
+        expect.objectContaining({ requestId, stage: 'response', headerWaitMs: expect.any(Number), bodyReadMs: expect.any(Number), upstreamHttpStatus: 429, googleErrorCode: 429, googleErrorStatus: 'RESOURCE_EXHAUSTED', googleErrorReason: 'RATE_LIMIT_EXCEEDED' }),
+        expect.objectContaining({ requestId, stage: 'headers', headerWaitMs: expect.any(Number), errorName: 'TypeError', causeCode: 'ENOTFOUND' }),
+        expect.objectContaining({ requestId, stage: 'body', headerWaitMs: expect.any(Number), bodyReadMs: expect.any(Number), upstreamHttpStatus: 200, errorName: 'TypeError', causeCode: 'UND_ERR_SOCKET' }),
+      ]);
+    } finally {
+      warn.mockRestore();
+    }
   });
   it('giới hạn 10 lượt theo IP', async () => {
     for (let i = 0; i < 10; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);

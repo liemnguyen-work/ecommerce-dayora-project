@@ -3,6 +3,7 @@ import {
   Body,
   Controller,
   Get,
+  Headers,
   Inject,
   Post,
   Query,
@@ -34,8 +35,11 @@ export class KitController {
 
   @Post('ai-parse')
   @UseGuards(KitAiRateLimitGuard)
-  parse(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiDto) {
-    return this.ai.parse(input.text);
+  parse(
+    @Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiDto,
+    @Headers('rndr-id') requestId?: string,
+  ) {
+    return this.ai.parse(input.text, requestId);
   }
 
   @Post('ai-chat')
