@@ -1213,6 +1213,62 @@ Kiệt trực tiếp sửa file, chạy kiểm tra local và đẩy commit lên 
 - **1.3.** API local khởi động thành công. `/api/health` trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Commit Blueprint: `66df9fe`. Chưa xác minh bản deploy bằng Blueprint trên Render trong phiên này.
 - **1.4.** File `docs/learning/DO-Kiet/kiem-tra/PRJ-P4-DO-1.md` đã lên nhánh P4 tại commit `dd5ce84`. Phần hỏi đáp với reviewer được ghi nhận trong PR khi thực hiện.
 
+## P6 — Cấu hình Gemini trên Render và ghi biên bản / KIET-20261211-P6DO1-001
+
+* Thời gian ghi: 2026-12-11T00:51:30+07:00.
+* Thời gian thực hiện: Tổng hợp hồi cứu. Ca có khóa trên Production được xác minh lúc 23:44:06 ngày 10/12/2026 (GMT+7). Thời điểm bắt đầu các bước trước chưa được xác minh đầy đủ.
+* Mã phiên nhật ký: KIET-20261211-P6DO1.
+* Người prompt: Kiệt.
+* Loại mục: Hoạt động cấu hình, xử lý lỗi, kiểm thử và soạn tài liệu.
+* Liên quan: PRJ-P6-DO-1, issue nhóm #106 và các bước #286–#289.
+
+### Công cụ
+
+Codex, Git Bash, VS Code, GitHub, Render Dashboard, Proton Pass, Supabase SQL Editor và DevTools.
+
+### Mục đích
+
+Khai báo biến Gemini cho backend DAYORA, ghi cách cấu hình trên Render, kiểm thử luồng gợi ý chuyến đi và lưu minh chứng để QA đối chiếu.
+
+### Prompt
+
+Tóm lược theo từng bước:
+
+- 1.1 — Kiểm tra `render.yaml` và `apps/api/.env.example`, chỉ ra cách khai báo `GEMINI_API_KEY` và `GEMINI_MODEL`.
+- 1.2 — Hướng dẫn ghi cách lấy khóa từ kho được cấp quyền, đặt biến trên service Render phù hợp và kiểm tra bản đang Live.
+- 1.3 — Đọc lỗi `42P05` của Prisma, đối chiếu dữ liệu `RuleSet` trên QA, kiểm tra SHA backend khi web chính trả `404` và ghi kết quả thử lại Gemini trên Production.
+- 1.4 — Lấy đúng bốn câu hỏi tự đánh giá, chuẩn bị khung Markdown và gợi ý cách giải thích lỗi thực tế đã gặp.
+
+### Kết quả đề xuất
+
+- 1.1 — Kiệt khai báo `GEMINI_API_KEY` với `sync: false` trong `render.yaml`, để trống giá trị trong `.env.example` và đặt model mẫu `gemini-flash-lite-latest`.
+- 1.2 — Kiệt ghi quy trình cấu hình ở `docs/report/deploy/AI-KEY.md`, gồm cách chọn service, áp dụng biến và đọc SHA Live.
+- 1.3 — Kiệt thử câu picnic trên web chính, ghi mã HTTP, phản hồi điền form và kết quả tạo bộ vào biên bản. Ca thiếu khóa được giữ ở trạng thái chưa xác minh.
+
+### Phản biện
+
+- Khi QA trả HTTP `500`, Kiệt đối chiếu Render Logs. Lỗi đầu tiên quan sát được là PostgreSQL `42P05` tại `prisma.ruleSet.findFirst()`. Sau khi chuyển sang Session pooler, log chuyển sang `Published rules unavailable`. Truy vấn Supabase chạy thành công nhưng chưa tìm thấy RuleSet `PUBLISHED` trên QA.
+- Khi web chính trả `404` cho `POST /api/kits/ai-parse`, Kiệt đối chiếu SHA trên Render. Commit `7fd2228` có route này và lần thử sau khi deploy trả `201`.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu Kiệt kiểm tra cấu hình Gemini trên cả QA và Production, báo tình trạng có khóa, tên model và SHA Live, đồng thời giữ kín giá trị khóa. Kiệt đã ghi kết quả ca có khóa trên Production vào biên bản. Chưa có xác nhận của QA Ngọc hoặc quyết định thay đổi tiêu chí ca thiếu khóa.
+
+### Người kiểm tra
+
+Kiệt thao tác trên Render, kiểm thử web và thu thập ảnh DevTools. Codex hỗ trợ đối chiếu mã nguồn, đọc log và soạn biên bản. QA Ngọc chưa xác nhận nghiệm thu trong đợt ghi này.
+
+### Kiểm tra và minh chứng
+
+- 1.1 — Commit `87e905f` khai báo biến Gemini.
+- 1.2 — Commit `46e64f6` ghi hướng dẫn cấu hình trên Render.
+- 1.3 — Commit `b82c068` ghi biên bản. Lúc 23:44:06 ngày 10/12/2026 (GMT+7), web Vercel gọi API Render Production tại SHA `7fd2228`. `POST /api/kits/ai-parse` trả HTTP `201 Created` và tự điền **Picnic, 4 người, ngân sách 500.000 đồng**. Tạo bộ thành công, tổng ước tính **1.179.000 đồng**, cảnh báo vượt ngân sách **679.000 đồng**.
+- Ca thiếu khóa — Chưa xác minh HTTP `503` và khả năng tạo bộ thủ công trong điều kiện thiếu khóa. Issue #288 vẫn mở tại thời điểm đối chiếu.
+- 1.4 — Đã chuẩn bị nội dung tham khảo. Chưa thấy file `docs/learning/DO-Kiet/kiem-tra/PRJ-P6-DO-1.md` trên nhánh GitHub tại thời điểm ghi và chưa có hỏi đáp với reviewer.
+
+Tệp đã được cập nhật trên nhánh P6: `render.yaml`, `apps/api/.env.example` và `docs/report/deploy/AI-KEY.md`. Mục nhật ký này được soạn để nối thêm vào `docs/ai-logs/kiet.md`.
+
+---
 ## P5 — Cấu hình proxy, quy trình deploy và biên bản kiểm tra / PRJ-P5-DO-1
 
 ### Thời gian thực hiện — 09/12/2026 (GMT+7)
@@ -1283,3 +1339,49 @@ Kiệt sửa cấu hình, chạy build và test API, triển khai bản QA và x
 - **1.3 — `c766b5d`.** Production trả HTTP 200 qua Render và Vercel lúc 23:08–23:09 ngày 09/12/2026 (GMT+7). QA trả HTTP 200 lúc 23:26:38 GMT+7. Kiệt xác nhận `req.ip` trong log QA ghi nhận IP công khai. Request ID của health check QA: `56925784-5deb-41c5`.
 - **1.4 — `14de0b8`.** Bài tự đánh giá đã lên nhánh `prj/p5-do-1`.
 - **PR #789.** Đã mở Draft với đủ bốn commit. Chờ hoàn tất các check và phần review. Kiểm tra `req.ip` trên Production và CORS trên trình duyệt còn chờ minh chứng.
+
+---
+
+## P2 — Rà lại checklist dữ liệu demo / KIET-20261210-P2FIX-01
+
+* Thời gian ghi: 2026-12-10T22:43:14+07:00
+* Thời gian thực hiện: Cùng phiên ghi log.
+* Mã phiên nhật ký: KIET-20261210-P2FIX
+* Người prompt: Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: Issue #58, PR #703 và commit `1b62791` trên nhánh P2 cũ.
+
+### Công cụ
+
+Codex, GitHub, Git, npm, Prisma và PostgreSQL cục bộ.
+
+### Mục đích
+
+Rà lại PR P2 đã đóng, cập nhật checklist dữ liệu demo theo mã hiện tại và bổ sung bằng chứng chạy thử trước khi gửi BD2 review.
+
+### Prompt
+
+Tóm lược: Đọc lại PR #703 và sửa phần còn thiếu để có thể đóng issue #58.
+
+### Kết quả đề xuất
+
+Bổ sung checklist P2 vào RUNBOOK hiện tại với điều kiện SKU, voucher, ca lỗi, checkout và cách kiểm tra seed chạy lại. Giữ nội dung tự đánh giá đã sửa trong commit `1b62791` của Kiệt.
+
+### Phản biện
+
+PR #703 có nhận xét “PR này không đạt” và chưa ghi tiêu chí cụ thể. Codex đối chiếu issue #58 với mã seed, yêu cầu nghiệp vụ và tình huống B4. Việc có voucher trong dữ liệu seed cần được kiểm riêng với việc voucher áp đúng trên checkout.
+
+### Quyết định của nhóm
+
+Chờ BD2 Châu review theo issue #58.
+
+### Người kiểm tra
+
+Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại thay đổi và BD2 Châu xác nhận kết quả nghiệm thu.
+
+### Kiểm tra và minh chứng
+
+- `npm run lint` và `npm run build` đạt. `npm test -- --maxWorkers=2` đạt 374/374 trên 51 tệp.
+- Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
+- Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
+- Chưa chạy lại checkout thủ công trên database demo dùng chung.

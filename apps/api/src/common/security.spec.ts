@@ -218,6 +218,48 @@ describe('Security - PRJ-P5-BD2-2', () => {
         }
     });
 
+    // PRJ-P6-BD2-2.5 (#713)
+    it('JSON không hợp lệ trả 400 thay vì 500', async () => {
+        const { configureSecurity } = await import('./security.js');
+
+        const moduleRef = await Test.createTestingModule({
+            controllers: [SecurityTestController],
+        }).compile();
+
+        const app = moduleRef.createNestApplication({
+            bodyParser: false,
+        });
+
+        try {
+            configureSecurity(app, true, 'http://localhost:5173');
+
+            await app.init();
+
+            const response = await request(app.getHttpServer())
+                .post('/security-test')
+                .set('Content-Type', 'application/json')
+                .send('{"name":"PRIVATE_JSON_MARKER",}')
+                .expect(400);
+
+            expect(response.body).toEqual({
+                statusCode: 400,
+                message: 'JSON không hợp lệ',
+            });
+
+            expect(response.text).not.toContain(
+                'PRIVATE_JSON_MARKER',
+            );
+
+            expect(response.body).not.toHaveProperty('stack');
+
+            await request(app.getHttpServer())
+                .post('/security-test')
+                .send({ name: 'Chau' })
+                .expect(201);
+        } finally {
+            await app.close();
+        }
+    });
     it('lỗi 500 không tiết lộ chi tiết và stack', async () => {
         const { configureSecurity } = await import('./security.js');
 

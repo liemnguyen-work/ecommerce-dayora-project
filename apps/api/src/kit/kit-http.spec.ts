@@ -107,6 +107,7 @@ describe('Kit HTTP routes', () => {
   let baseUrl: string;
 
   const prisma = {
+    shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 30000, freeFromValue: null }) },
     ruleSet: {
       findFirst: vi.fn().mockResolvedValue({
         version: 1,
@@ -176,6 +177,17 @@ describe('Kit HTTP routes', () => {
       body: JSON.stringify(body),
     });
   }
+
+  it.each([0, -1])('rejects nonpositive budget %i with 400', async (budget) => {
+    expect((await post('build', { scenario: 'PICNIC', people: 4, budget })).status).toBe(400);
+    expect((await post('adjust', { scenario: 'PICNIC', people: 4, budget })).status).toBe(400);
+  });
+  it('returns a Vietnamese message for an unknown adjustment rule', async () => {
+    const response = await post('adjust', { scenario: 'PICNIC', people: 4, change: { ruleId: 'PICNIC:unknown', skuId: 'mat-1' } });
+    expect(response.status).toBe(422);
+    const body = await response.json();
+    expect(body).toMatchObject({ ruleId: 'PICNIC:unknown', message: 'H\u1ea1ng m\u1ee5c \u0111i\u1ec1u ch\u1ec9nh kh\u00f4ng h\u1ee3p l\u1ec7.' });
+  });
 
   it('POST /api/kits/build returns 201 without authentication', async () => {
     const response = await post('build', {
@@ -543,5 +555,32 @@ describe('Kit HTTP routes', () => {
     });
     expect(response.status).toBe(422);
     expect(await response.json()).toMatchObject({ ruleId: 'PICNIC:seating', overBy: 160000 });
+  });
+  it('BEACH build leaves optional items unselected and below budget', async () => {
+    prisma.ruleSet.findFirst.mockResolvedValueOnce({ version: 1, rules: [
+      { scenario: 'BEACH', useType: 'seating', essential: true, mode: 'shared', perPerson: 1, unit: 'người' },
+      { scenario: 'BEACH', useType: 'drink_cup', essential: false, mode: 'per_person', perPerson: 1, unit: 'ly' },
+    ] });
+    prisma.sku.findMany.mockResolvedValueOnce([
+      { ...matSku, id: 'beach-mat', price: 100000, product: { ...matSku.product, scenarios: ['BEACH'] } },
+      { ...bottleSku, id: 'beach-cup', useType: 'drink_cup', price: 5000, product: { ...bottleSku.product, scenarios: ['BEACH'] } },
+    ]);
+    const response = await post('build', { scenario: 'BEACH', people: 5, budget: 900000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }] });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({
+      total: 130000,
+      overBudget: false,
+      lines: expect.arrayContaining([
+        expect.objectContaining({ ruleId: 'BEACH:seating', selected: true, quantity: 1 }),
+        expect.objectContaining({ ruleId: 'BEACH:drink_cup', selected: false, quantity: 0, lineTotal: 0 }),
+      ]),
+    });
+  });
+  it('returns Vietnamese labels and rule and SKU units through the build API', async () => {
+    const response = await post('build', { scenario: 'PICNIC', people: 4 });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ lines: expect.arrayContaining([
+      expect.objectContaining({ ruleId: 'PICNIC:seating', label: 'Thảm / chỗ ngồi', reason: 'Cần 4 người, đã có 0; mua 1 Tấm.' }),
+    ]) });
   });
 });

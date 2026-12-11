@@ -1,3 +1,4 @@
+import { contentByProductName, makeSlug } from './product-content.js';
 import { rules, validateRules } from './kit-rules-v1.js';
 
 import 'dotenv/config';
@@ -488,6 +489,7 @@ const scenariosByProductName: Record<string, SeedScenario[]> = {
   'Dây đai cuộn thảm': ['PICNIC', 'BEACH'],
 };
 
+
 function validateScenarioAssignments(): void {
   const productNames = new Set(items.map(getProductName));
   const assignedNames = Object.keys(scenariosByProductName);
@@ -516,17 +518,7 @@ function validateScenarioAssignments(): void {
   }
 }
 
-// Tạo slug từ tên Product
-function makeSlug(name: string): string {
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
+
 
 function getProductName(item: Item): string {
   return item.productName ?? item.name;
@@ -689,6 +681,35 @@ function validateCatalog(): void {
   console.log('Catalog validated: 30 SKUs and 26 Products');
 }
 
+function validateProductContent(): void {
+  const productNames = new Set(items.map(getProductName));
+
+  for (const productName of productNames) {
+    const content = contentByProductName[productName];
+
+    if (
+      !content ||
+      !content.description.trim() ||
+      !content.guide.trim()
+    ) {
+      throw new Error(
+        `Missing description or guide for product: ${productName}`,
+      );
+    }
+  }
+
+  for (const productName of Object.keys(contentByProductName)) {
+    if (!productNames.has(productName)) {
+      throw new Error(
+        `Unknown product in content mapping: ${productName}`,
+      );
+    }
+  }
+
+  console.log(
+    `Product content validated: ${productNames.size} Products`,
+  );
+}
 async function seedAdmin(): Promise<string | null> {
   const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.SEED_ADMIN_PASSWORD;
@@ -809,7 +830,7 @@ async function main(): Promise<void> {
   // Kiểm tra dữ liệu trước khi ghi vào database
   validateCatalog();
   validateScenarioAssignments();
-
+  validateProductContent();
   // Task #150: Seed 6 Category
   const categoryIds = new Map<string, string>();
 
@@ -858,11 +879,21 @@ async function main(): Promise<void> {
     const productName = getProductName(item);
     const slug = makeSlug(productName);
 
-    // Chỉ đồng bộ thông tin cơ bản khi chạy lại seed
+    // Đồng bộ thông tin cơ bản và nội dung sản phẩm
+    const content = contentByProductName[productName];
+
+    if (!content) {
+      throw new Error(
+        `Missing content for product: ${productName}`,
+      );
+    }
+
     const productData = {
       name: productName,
       categoryId,
       material: item.material,
+      description: content.description,
+      guide: content.guide,
     };
 
     const scenarios = scenariosByProductName[productName];

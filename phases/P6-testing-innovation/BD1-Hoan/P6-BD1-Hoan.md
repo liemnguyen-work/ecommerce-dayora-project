@@ -12,7 +12,7 @@ dates: "09/12 – 15/12/2026"
 **Mục tiêu chung của phase:** Chạy toàn bộ bộ test, test đồng thời, thử nghiệm 8 người dùng; sửa lỗi; nếu core đạt thì làm FR18 checklist + email nhắc.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Sửa bug backend khách
+- [ ] Sửa bug backend khách; API AI `POST /kits/ai-parse`, `POST /kits/ai-chat`, OAuth `POST /auth/oauth` và engine đổi SKU theo các task P6 trong ROADMAP.
 - [ ] Nếu làm FR18: API checklist, đăng ký nhắc (chỉ đơn của mình), đổi ngày, hủy
 - [ ] Chạy toàn bộ test, bổ sung test cho bug đã sửa
 - [ ] Ôn bảo vệ: SePay + Kit + voucher
@@ -20,7 +20,10 @@ dates: "09/12 – 15/12/2026"
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/src/`
+- `apps/api/src/auth/`, `apps/api/src/cart/`, `apps/api/src/orders/`, `apps/api/src/pricing/`, `apps/api/src/payments/`, `apps/api/src/reviews/` — các task backend khách được giao.
+- `apps/api/src/kit/kit-ai.service.ts`, `apps/api/src/kit/kit-ai-rate-limit.guard.ts`, `apps/api/src/kit/kit-engine.ts`, `apps/api/src/kit/kit.dto.ts`, `apps/api/src/kit/kit.controller.ts`, `apps/api/src/kit/kit.module.ts` và test AI/engine tương ứng.
+
+Không sở hữu cả src hoặc cả kit: KitService tích hợp do BD2 giữ; phần admin/catalog/schema/seed của BD2 chỉ đọc. Thay đổi DTO/controller/engine ảnh hưởng KitService phải phối hợp BD2 trước. Xem [phân công P6](../../ROUTES-AND-OWNERSHIP.md#phân-công-p6).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
@@ -31,7 +34,7 @@ dates: "09/12 – 15/12/2026"
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

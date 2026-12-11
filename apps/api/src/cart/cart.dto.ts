@@ -9,6 +9,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { BuildKitDto } from '../kit/kit.dto.js';
 
 export class QuantityDto {
   @IsInt()
@@ -37,4 +38,9 @@ export class BulkDto {
   @IsInt()
   @Min(1)
   ruleSetVersion?: number;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => BuildKitDto)
+  kitSnapshot?: BuildKitDto;
 }

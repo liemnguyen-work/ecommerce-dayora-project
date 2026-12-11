@@ -43,6 +43,59 @@
 
 ### Product
 
+> **PRJ-P6-BD2-2.6 (#714) — Product.createdAt**
+>
+> `createdAt` là trường bắt buộc, mặc định `now()` khi tạo
+> Product mới. API công khai trả về thời gian ISO 8601.
+>
+> Với Product tồn tại trước migration bổ sung trường này,
+> nếu không có nguồn ngày tạo lịch sử đáng tin cậy, tất cả
+> được backfill bằng cùng một mốc thời gian migration.
+> Đây là mốc kỹ thuật, không phải ngày tạo lịch sử.
+>
+> Chạy lại seed và cập nhật Product không thay đổi `createdAt`.
+
+#### Bestseller — PRJ-P6-BD2-2.6 (#714)
+
+Endpoint:
+
+`GET /api/products?sort=bestseller&limit=8`
+
+- `sort=bestseller`: sắp xếp theo tổng số lượng bán giảm dần.
+- `limit`: số nguyên từ 1 đến 100; áp dụng sau khi sắp xếp.
+- Chỉ tính OrderItem của đơn có `paymentStatus = PAID`
+  và `status != CANCELLED`.
+- Cửa sổ doanh số: 30 ngày liên tục (30 × 24 giờ),
+  tính theo `Order.createdAt`, bao gồm hai đầu mút
+  `[now - 30 ngày, now]`.
+- Không sử dụng `Payment.paidAt` làm mốc thời gian lọc.
+  Đơn được tạo ngoài cửa sổ 30 ngày không được tính,
+  kể cả khi mới được thanh toán trong cửa sổ này.
+- Tổng số lượng được cộng theo Product từ các SKU
+  thuộc Product đó, kể cả SKU hiện không còn ACTIVE
+  nhưng có doanh số lịch sử hợp lệ.
+- Giữ các bộ lọc catalog hiện có.
+- Chỉ trả về Product và SKU đủ điều kiện hiển thị công khai.
+
+Thứ tự xếp hạng:
+
+1. Tổng số lượng bán DESC.
+2. `isFeatured` DESC.
+3. `createdAt` DESC.
+4. `id` ASC.
+
+Khi không có doanh số hợp lệ, tất cả số lượng bán bằng 0
+và áp dụng thứ tự từ tiêu chí 2 đến 4.
+
+Response:
+
+- `items`: danh sách Product đã được Backend sắp xếp,
+  có trường `createdAt`.
+- `total`: tổng số Product phù hợp trước khi áp dụng `limit`.
+
+Frontend sử dụng thứ tự `items` do Backend trả về,
+không tự sắp xếp lại danh sách bestseller.
+
 | Trường | Kiểu | Rỗng được |
 |---|---|---|
 | `id` | `String` | không |
@@ -57,7 +110,6 @@
 | `status` | `ProductStatus` | không |
 | `isFeatured` | `Boolean` | không |
 | `createdAt` | `DateTime` | không |
-| `updatedAt` | `DateTime` | không |
 | `skus` | `Sku[]` (quan hệ) | không |
 | `reviews` | `Review[]` (quan hệ) | không |
 | `viewedBy` | `ViewedProduct[]` (quan hệ) | không |
@@ -600,13 +652,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "createdAt": {
-    "type": "DateTime",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "updatedAt": {
+      "createdAt": {
     "type": "DateTime",
     "list": false,
     "optional": false,
