@@ -2013,3 +2013,91 @@ Châu đã phản hồi và lựa chọn giữ nguyên phương án sau khi nh�
 ### Kiểm tra và minh chứng
 
 Codex đọc phần cuối log trước khi nối thêm và kiểm tra dữ liệu cũ được giữ nguyên, nội dung mới khớp phần nối thêm. Không sửa code, không chạy seed, không kết nối database, không chạy test; không cập nhật Issue, commit hoặc push. Nội dung phạm vi task được ghi theo xác nhận của Châu, chưa đối chiếu Issue trực tuyến.
+
+
+---
+
+## P6 / chau-20261211-r7k2-003
+
+* Thời gian ghi: 2026-12-11T19:41:54+07:00
+* Thời gian thực hiện: Review trong phiên hiện tại; chưa xác minh mốc bắt đầu.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.2 (#716 theo người dùng, chưa đối chiếu Issue trực tuyến).
+
+### Công cụ
+
+Codex, Git diff, công cụ đọc tệp và node tools/contract-check.mjs apps/api.
+
+### Mục đích
+
+Đối chiếu thay đổi docs/API-CONTRACT.md với Prisma schema, controller, DTO và service; chưa sửa tài liệu hoặc code.
+
+### Prompt
+
+Tóm lược: Phản biện phần đồng bộ model, route, contract-data và đặc tả đánh giá, admin catalog/SKU/voucher, lọc ngày, Promotion, PaymentWebhookEvent, đơn và Kit; giải thích điểm chưa khớp và gợi ý khắc phục; chưa sửa.
+
+### Kết quả đề xuất
+
+Đánh giá việc tách usedCount khỏi model phù hợp code. Ghi nhận giới hạn parser/checker chỉ kiểm tra cấu trúc, không xác minh nghiệp vụ hoặc quyết định thay hợp đồng. Đề xuất làm rõ model Prisma khác response API; bổ sung điều kiện và biên hiệu lực Promotion, giới hạn sortOrder và liên kết nội bộ; bổ sung response đánh giá, quy tắc page và các trường bắt buộc tạo SKU. Không kết luận có lỗi nghiệp vụ khi mới thiếu đặc tả.
+
+### Phản biện
+
+Codex đối chiếu code thực tế. Các mô tả đã đọc về voucher PATCH, usedCount/status, đánh giá và lọc ngày khớp triển khai. Những thay đổi nullable so với hợp đồng cũ cần có căn cứ quyết định nếu đây là thay đổi yêu cầu, không tự xem code hiện tại là bằng chứng PM đã duyệt. Chưa có phản hồi của Châu về review này.
+
+### Quyết định của nhóm
+
+Châu yêu cầu chỉ phản biện; chưa có quyết định sửa hoặc xác nhận PM duyệt thay đổi hợp đồng được cung cấp trong lượt này.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh và chạy contract-check; chờ Châu kiểm tra kết quả và xác nhận phạm vi.
+
+### Kiểm tra và minh chứng
+
+node tools/contract-check.mjs apps/api: exit 0, 0 lỗi, 0 ghi chú. Đọc tools/lib-contract.mjs, schema và controller/DTO/service liên quan. Không chạy HTTP test, không kết nối database, chưa xác minh Issue trực tuyến. Chỉ nối thêm log này; không sửa docs/API-CONTRACT.md hoặc code.
+
+
+---
+
+## P6 / chau-20261211-r7k2-004
+
+* Thời gian ghi: 2026-12-11T19:45:49+07:00
+* Thời gian thực hiện: Kiểm tra lại trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-003; PRJ-P6-BD2-3.2 (#716 theo Châu cung cấp).
+
+### Công cụ
+
+Codex, công cụ đọc tệp và node tools/contract-check.mjs apps/api.
+
+### Mục đích
+
+Kiểm tra các bổ sung tài liệu sau phản biện và ghi nhận lựa chọn bổ sung của Châu; giữ nguyên code và các mục log cũ.
+
+### Prompt
+
+Tóm lược: Kiểm tra lại phần vừa bổ sung vào docs/API-CONTRACT.md và nối thêm quyết định vào nhật ký theo form; không sửa mục cũ và không sửa code.
+
+### Kết quả đề xuất
+
+Đối chiếu phần phân biệt model Prisma với request/response, quy tắc và response đánh giá, trường bắt buộc tạo SKU, bảng PATCH SKU và ràng buộc Promotion với code hiện tại. Các nội dung bổ sung chính khớp phần code đã đọc. Lưu ý diễn đạt Promotion.link/linkUrl nên nói rõ khi có giá trị vì code chấp nhận null và cho bỏ qua; chuỗi chỉ chứa khoảng trắng ở color/unit/useType bị DTO PATCH từ chối. Gợi ý thêm dòng trống quanh heading và sau danh sách để dễ đọc. Chỉ nối log này, không sửa tài liệu hoặc code.
+
+### Phản biện
+
+Codex kiểm tra tĩnh các bổ sung của Châu. contract-check không xác minh hành vi HTTP; kết quả không thay thế nghiệm thu API. Chưa có xác nhận mới về việc PM duyệt các thay đổi nullable đã nêu ở mục 003.
+
+### Quyết định của nhóm
+
+Châu đã bổ sung tài liệu sau phản biện: phân biệt model lưu trữ với API; làm rõ đánh giá, request SKU và Promotion. Minh chứng là nội dung tệp hiện tại và yêu cầu kiểm tra lại trong chat. Châu yêu cầu chỉ kiểm tra và nối log ở lượt này, không sửa code hoặc mục cũ. Chưa có minh chứng toàn nhóm/PM duyệt hoặc nghiệm thu task; không suy ra quyết định về những vấn đề khác chưa được Châu xác nhận.
+
+### Người kiểm tra
+
+Codex đối chiếu tài liệu với ReviewsService, DTO SKU, DTO/service Promotion và chạy contract-check. Chờ Châu kiểm tra kết quả; chưa có xác nhận nghiệm thu mới.
+
+### Kiểm tra và minh chứng
+
+node tools/contract-check.mjs apps/api: exit 0, 0 lỗi, 0 ghi chú. Kiểm tra sau khi nối: toàn bộ nội dung log cũ giữ nguyên, chỉ thêm mục 004. Không chạy HTTP test, không kết nối database; không cập nhật Issue, commit hoặc push. Không sửa docs/API-CONTRACT.md hoặc mã nguồn.

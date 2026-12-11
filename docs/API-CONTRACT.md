@@ -13,7 +13,8 @@
 - `RuleSetStatus`: DRAFT, PUBLISHED, ARCHIVED
 
 ## Model
-
+Các bảng dưới đây mô tả cấu trúc lưu trữ Prisma,
+không phải toàn bộ request hoặc response của từng API.
 ### User
 
 | Trường | Kiểu | Rỗng được |
@@ -26,10 +27,11 @@
 | `role` | `Role` | không |
 | `isActive` | `Boolean` | không |
 | `createdAt` | `DateTime` | không |
+| `viewedProducts` | `ViewedProduct[]` (quan hệ) | không |
 | `cart` | `Cart` (quan hệ) | có |
+| `voucherUsages` | `VoucherUsage[]` (quan hệ) | không |
 | `orders` | `Order[]` (quan hệ) | không |
 | `reviews` | `Review[]` (quan hệ) | không |
-| `viewed` | `ViewedProduct[]` (quan hệ) | không |
 
 ### Category
 
@@ -101,18 +103,18 @@ không tự sắp xếp lại danh sách bestseller.
 | `id` | `String` | không |
 | `slug` | `String` | không |
 | `name` | `String` | không |
-| `description` | `String` | không |
+| `description` | `String` | có |
 | `guide` | `String` | có |
 | `categoryId` | `String` | không |
-| `category` | `Category` (quan hệ) | không |
 | `scenarios` | `Scenario[]` | không |
-| `material` | `String` | không |
+| `material` | `String` | có |
 | `status` | `ProductStatus` | không |
 | `isFeatured` | `Boolean` | không |
 | `createdAt` | `DateTime` | không |
+| `category` | `Category` (quan hệ) | không |
 | `skus` | `Sku[]` (quan hệ) | không |
+| `viewedProducts` | `ViewedProduct[]` (quan hệ) | không |
 | `reviews` | `Review[]` (quan hệ) | không |
-| `viewedBy` | `ViewedProduct[]` (quan hệ) | không |
 
 ### Sku
 
@@ -157,8 +159,9 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `userId` | `String` | không |
-| `user` | `User` (quan hệ) | không |
+| `createdAt` | `DateTime` | không |
 | `updatedAt` | `DateTime` | không |
+| `user` | `User` (quan hệ) | không |
 | `items` | `CartItem[]` (quan hệ) | không |
 
 ### CartItem
@@ -167,13 +170,13 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `cartId` | `String` | không |
-| `cart` | `Cart` (quan hệ) | không |
 | `skuId` | `String` | không |
-| `sku` | `Sku` (quan hệ) | không |
 | `quantity` | `Int` | không |
-| `kitGroupId` | `String` | có |
-| `ruleSetId` | `String` | có |
-| `kitComplete` | `Boolean` | có |
+| `kitGroupId` | `String` | không |
+| `ruleSetVersion` | `Int` | có |
+| `kitSnapshot` | `Json` | có |
+| `cart` | `Cart` (quan hệ) | không |
+| `sku` | `Sku` (quan hệ) | không |
 
 ### Voucher
 
@@ -181,14 +184,13 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `code` | `String` | không |
-| `description` | `String` | không |
+| `description` | `String` | có |
 | `percentOff` | `Int` | có |
 | `amountOff` | `Int` | có |
 | `maxDiscount` | `Int` | có |
-| `minOrderValue` | `Int` | không |
+| `minOrderValue` | `Int` | có |
 | `usageLimit` | `Int` | có |
-| `perUserLimit` | `Int` | không |
-| `usedCount` | `Int` | không |
+| `perUserLimit` | `Int` | có |
 | `startsAt` | `DateTime` | không |
 | `endsAt` | `DateTime` | không |
 | `isActive` | `Boolean` | không |
@@ -200,10 +202,12 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `voucherId` | `String` | không |
-| `voucher` | `Voucher` (quan hệ) | không |
 | `userId` | `String` | không |
 | `orderId` | `String` | không |
-| `createdAt` | `DateTime` | không |
+| `usedAt` | `DateTime` | không |
+| `voucher` | `Voucher` (quan hệ) | không |
+| `user` | `User` (quan hệ) | không |
+| `order` | `Order` (quan hệ) | không |
 
 ### Promotion
 
@@ -213,10 +217,11 @@ không tự sắp xếp lại danh sách bestseller.
 | `title` | `String` | không |
 | `subtitle` | `String` | có |
 | `imageUrl` | `String` | có |
-| `link` | `String` | có |
-| `startsAt` | `DateTime` | không |
-| `endsAt` | `DateTime` | không |
+| `linkUrl` | `String` | có |
+| `sortOrder` | `Int` | không |
 | `isActive` | `Boolean` | không |
+| `startsAt` | `DateTime` | có |
+| `endsAt` | `DateTime` | có |
 
 ### ShippingRate
 
@@ -224,7 +229,6 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `zone` | `String` | không |
-| `label` | `String` | không |
 | `fee` | `Int` | không |
 | `freeFromValue` | `Int` | có |
 
@@ -235,25 +239,29 @@ không tự sắp xếp lại danh sách bestseller.
 | `id` | `String` | không |
 | `code` | `String` | không |
 | `userId` | `String` | không |
-| `user` | `User` (quan hệ) | không |
 | `status` | `OrderStatus` | không |
 | `paymentStatus` | `PaymentStatus` | không |
 | `shippingStatus` | `ShippingStatus` | không |
 | `recipientName` | `String` | không |
 | `recipientPhone` | `String` | không |
+| `province` | `String` | có |
+| `district` | `String` | có |
 | `address` | `String` | không |
-| `shippingZone` | `String` | không |
 | `subtotal` | `Int` | không |
 | `discount` | `Int` | không |
 | `shippingFee` | `Int` | không |
 | `total` | `Int` | không |
+| `shippingZone` | `String` | không |
 | `voucherCode` | `String` | có |
 | `reserveExpiresAt` | `DateTime` | có |
 | `createdAt` | `DateTime` | không |
 | `updatedAt` | `DateTime` | không |
+| `user` | `User` (quan hệ) | không |
 | `items` | `OrderItem[]` (quan hệ) | không |
-| `payments` | `Payment[]` (quan hệ) | không |
+| `voucherUsage` | `VoucherUsage` (quan hệ) | có |
 | `statusLogs` | `OrderStatusLog[]` (quan hệ) | không |
+| `payments` | `Payment[]` (quan hệ) | không |
+| `reviews` | `Review[]` (quan hệ) | không |
 
 ### OrderItem
 
@@ -261,17 +269,19 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `orderId` | `String` | không |
-| `order` | `Order` (quan hệ) | không |
 | `skuId` | `String` | không |
-| `sku` | `Sku` (quan hệ) | không |
-| `skuCode` | `String` | không |
 | `productName` | `String` | không |
+| `skuCode` | `String` | không |
 | `color` | `String` | không |
+| `unitSnapshot` | `String` | có |
 | `unitPrice` | `Int` | không |
 | `quantity` | `Int` | không |
 | `lineTotal` | `Int` | không |
 | `kitGroupId` | `String` | có |
 | `ruleSetVersion` | `Int` | có |
+| `kitSnapshot` | `Json` | có |
+| `order` | `Order` (quan hệ) | không |
+| `sku` | `Sku` (quan hệ) | không |
 
 ### OrderStatusLog
 
@@ -279,13 +289,25 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `orderId` | `String` | không |
-| `order` | `Order` (quan hệ) | không |
 | `field` | `String` | không |
 | `fromValue` | `String` | không |
 | `toValue` | `String` | không |
 | `actorId` | `String` | có |
 | `note` | `String` | có |
 | `createdAt` | `DateTime` | không |
+| `order` | `Order` (quan hệ) | không |
+
+### PaymentWebhookEvent
+
+| Trường | Kiểu | Rỗng được |
+|---|---|---|
+| `id` | `String` | không |
+| `provider` | `String` | không |
+| `txnNo` | `String` | không |
+| `amount` | `Int` | không |
+| `receivedCode` | `String` | có |
+| `result` | `String` | không |
+| `receivedAt` | `DateTime` | không |
 
 ### Payment
 
@@ -294,15 +316,15 @@ không tự sắp xếp lại danh sách bestseller.
 | `id` | `String` | không |
 | `orderId` | `String` | không |
 | `referenceCode` | `String` | không |
-| `order` | `Order` (quan hệ) | không |
 | `provider` | `String` | không |
-| `amount` | `Int` | không |
 | `txnNo` | `String` | có |
 | `responseCode` | `String` | có |
-| `status` | `PaymentStatus` | không |
 | `rawPayload` | `Json` | không |
+| `amount` | `Int` | không |
+| `status` | `PaymentStatus` | không |
 | `paidAt` | `DateTime` | có |
 | `createdAt` | `DateTime` | không |
+| `order` | `Order` (quan hệ) | không |
 
 ### Review
 
@@ -310,13 +332,14 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `userId` | `String` | không |
-| `user` | `User` (quan hệ) | không |
 | `productId` | `String` | không |
-| `product` | `Product` (quan hệ) | không |
 | `orderId` | `String` | không |
 | `rating` | `Int` | không |
 | `comment` | `String` | có |
 | `createdAt` | `DateTime` | không |
+| `user` | `User` (quan hệ) | không |
+| `product` | `Product` (quan hệ) | không |
+| `order` | `Order` (quan hệ) | không |
 
 ### RuleSet
 
@@ -338,14 +361,15 @@ không tự sắp xếp lại danh sách bestseller.
 |---|---|---|
 | `id` | `String` | không |
 | `ruleSetId` | `String` | không |
-| `ruleSet` | `RuleSet` (quan hệ) | không |
 | `actorId` | `String` | không |
 | `action` | `String` | không |
 | `diff` | `Json` | có |
 | `createdAt` | `DateTime` | không |
+| `ruleSet` | `RuleSet` (quan hệ) | không |
 
 ## Route
 
+- `DELETE /admin/reviews/:id`
 - `DELETE /cart`
 - `DELETE /cart/items/:id`
 - `GET /admin/categories`
@@ -354,6 +378,7 @@ không tự sắp xếp lại danh sách bestseller.
 - `GET /admin/orders/:id`
 - `GET /admin/products`
 - `GET /admin/promotions`
+- `GET /admin/reviews`
 - `GET /admin/rulesets`
 - `GET /admin/rulesets/:id`
 - `GET /admin/skus`
@@ -365,7 +390,6 @@ không tự sắp xếp lại danh sách bestseller.
 - `GET /health`
 - `GET /kits/options`
 - `GET /me/profile`
-- `GET /me/reviewable`
 - `GET /me/viewed`
 - `GET /orders`
 - `GET /orders/:id`
@@ -373,6 +397,7 @@ không tự sắp xếp lại danh sách bestseller.
 - `GET /products/:slug`
 - `GET /products/:slug/reviews`
 - `GET /promotions`
+- `GET /reviews/reviewable`
 - `PATCH /admin/categories/:id`
 - `PATCH /admin/orders/:id/status`
 - `PATCH /admin/products/:id`
@@ -432,9 +457,217 @@ Bổ sung `PaymentWebhookEvent` cho thông báo đã xác thực nhưng chưa t�
 - Lặp giao dịch đã lưu: trả 200 mà không thêm tác động nghiệp vụ. Không coi mọi lỗi unique khác là đã xử lý thành công.
 - Lỗi lưu/DB: trả lỗi 5xx, không trả thành công khi chưa có bản ghi đối soát. DO cần bật retry cho HTTP ngoài 2xx theo tài liệu SePay.
 - Có đơn nhưng lệch tiền: tiếp tục ghi đối soát theo thiết kế Payment/OrderStatusLog; không tự xác nhận PAID.
+Model `PaymentWebhookEvent` đã được triển khai trong Prisma schema và migration. Hợp đồng dữ liệu được đồng bộ với schema hiện tại. Model có ràng buộc unique theo `(provider, txnNo)` và không có trường `orderId`.
+## Bổ sung hợp đồng Phase 6 — PRJ-P6-BD2-3.2
 
-Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi triển khai. Phần dữ liệu sinh tự động dưới đây vẫn phản ánh code/schema hiện có, chưa có model mới; không sửa tay để giả là đã triển khai.
+Các route dưới đây sử dụng tiền tố `/api`.
+Các route Admin yêu cầu JWT hợp lệ và role `ADMIN`.
 
+### Đánh giá sản phẩm
+
+| Route | Xác thực | Nội dung |
+|---|---|---|
+| `GET /products/:slug/reviews` | Công khai | Nhận `page`, mặc định 1, mỗi trang 10 đánh giá. Trả `{ items, average, count, page }`. |
+| `GET /reviews/reviewable` | JWT | Danh sách sản phẩm thuộc đơn của người dùng đã thanh toán, đã giao và chưa được đánh giá trong đơn tương ứng. |
+| `POST /reviews` | JWT | Nhận `orderId`, `productId`, `rating` từ 1 đến 5, `comment` tùy chọn tối đa 1000 ký tự. |
+| `GET /admin/reviews` | Admin | Danh sách đánh giá, sắp xếp `createdAt` DESC, `id` DESC. |
+| `DELETE /admin/reviews/:id` | Admin | Xóa đánh giá, trả `{ deleted: true }`; không tìm thấy trả 404. |
+
+- `POST /reviews` kiểm tra quyền sở hữu đơn, trạng thái
+  thanh toán `PAID`, giao hàng `DELIVERED` và sản phẩm
+  thuộc đơn.
+- Đơn không đủ điều kiện đánh giá trả 403.
+- Đánh giá trùng theo `(userId, productId, orderId)` trả 409.
+- Route `GET /me/reviewable` được thay bằng
+  `GET /reviews/reviewable`.
+- `GET /products/:slug/reviews`: `page` phải là số
+  nguyên an toàn từ 1 trở lên; sản phẩm không tồn tại
+  trả 404.
+- Danh sách đánh giá sắp xếp `createdAt` DESC,
+  `id` DESC; `average = 0` nếu chưa có đánh giá.
+- Tên `user.fullName` được rút gọn trước khi trả
+  về API công khai.
+- `GET /reviews/reviewable` trả mảng gồm
+  `{ orderId, productId, product }`, trong đó
+  `product` gồm `id`, `name`, `slug`.
+### Quản trị danh mục và SKU
+
+- `POST /admin/categories`: tạo nhóm hàng với `code`,
+  `name`, `sortOrder` tùy chọn.
+- `PATCH /admin/categories/:id`: cập nhật `code`,
+  `name`, `sortOrder`; mã trùng trả 409.
+- `POST /admin/products` và `PATCH /admin/products/:id`:
+  hỗ trợ thông tin sản phẩm, nhóm hàng, `description`,
+  `guide`, `material`, `scenarios`, `isFeatured` và `status`.
+- `PATCH /admin/products/:id/hide`: chuyển Product
+  sang `INACTIVE`, không xóa dữ liệu.
+- `GET /admin/skus`: hỗ trợ query `page`, `limit`,
+  `productId`. Mặc định `page=1`, `limit=20`;
+  `limit` từ 1 đến 100. Sắp xếp `code` ASC, `id` ASC.
+  Response: `{ items, total, page, limit, totalPages }`.
+- `POST /admin/skus`: tạo SKU thuộc Product tồn tại.
+  Mã SKU theo mẫu `DAY-XX-000`, mã trùng trả 409.
+  Product không tồn tại trả 404.
+- `PATCH /admin/skus/:id`: cập nhật các trường được
+  UpdateSkuDto cho phép; không cho sửa `code`,
+  `productId`, `reserved`.
+- `salePrice` nếu có phải nhỏ hơn `price`;
+  `stock` không được nhỏ hơn `reserved`.
+- `PATCH /admin/skus/:id/hide`: chuyển SKU sang
+  `INACTIVE`, không xóa dữ liệu.
+- Cập nhật và ẩn SKU kiểm tra xung đột dữ liệu giá
+  và tồn kho; có xung đột trả 409.
+#### Request tạo và cập nhật SKU
+
+`POST /admin/skus` yêu cầu các trường:
+`code`, `productId`, `price`, `color`, `unit`, `useType`.
+
+`PATCH /admin/skus/:id` cho phép các trường tùy chọn:
+
+| Trường | Kiểu dữ liệu |
+|---|---|
+| `price`, `stock`, `unitQty` | Số nguyên không âm |
+| `salePrice`, `volumeMl`, `capacityPeople` | Số nguyên không âm hoặc null |
+| `lengthCm`, `widthCm`, `heightCm` | Số từ 0 đến 99999.9, tối đa 1 chữ số thập phân, hoặc null |
+| `color`, `unit`, `useType` | String không rỗng |
+| `imageUrl`, `imageSource` | String hoặc null |
+| `status` | ACTIVE hoặc INACTIVE |
+
+Các trường số nguyên không vượt quá 2147483647.
+
+`null` ở `salePrice` dùng để bỏ giá khuyến mãi.
+`price`, `stock`, `unitQty` không nhận null.
+### Quản trị voucher
+
+`GET /admin/vouchers` hỗ trợ:
+
+- `q`: tìm kiếm theo mã voucher, không phân biệt hoa thường.
+- `status`: `disabled`, `expired`, `scheduled`, `active`.
+- `page`: mặc định 1, mỗi trang 20 voucher.
+
+Response: `{ items, total, page }`.
+
+`PATCH /admin/vouchers/:id` cho phép cập nhật:
+
+| Trường | Kiểu dữ liệu |
+|---|---|
+| `description` | string không rỗng |
+| `startsAt` | chuỗi ngày giờ hợp lệ |
+| `endsAt` | chuỗi ngày giờ hợp lệ |
+| `usageLimit` | integer hoặc null |
+| `perUserLimit` | integer hoặc null |
+| `minOrderValue` | integer hoặc null |
+| `maxDiscount` | integer hoặc null |
+
+- Chỉ cập nhật các trường được gửi trong request.
+- Không cho sửa `code`, `percentOff`, `amountOff`.
+- `startsAt` phải nhỏ hơn `endsAt` sau khi cập nhật.
+- Các giới hạn dạng số phải là số nguyên không âm,
+  không vượt quá 2147483647.
+- `usageLimit` không được thấp hơn số lượt đã sử dụng.
+- Dữ liệu không hợp lệ trả 400; không tìm thấy trả 404.
+- Response là bản ghi Voucher sau cập nhật.
+- `PATCH /admin/vouchers/:id/active` nhận
+  `{ isActive: boolean }` để bật hoặc tắt voucher.
+
+#### Trường tính động của voucher
+
+`usedCount` không phải cột lưu trong model `Voucher`.
+
+Backend tính số lượt sử dụng từ các bản ghi
+`VoucherUsage` tương ứng. API danh sách voucher Admin
+trả `usedCount` từ `_count.usages`.
+
+`userUsedCount` được tính theo `voucherId` và `userId`
+khi kiểm tra điều kiện sử dụng voucher của khách hàng.
+
+`status` trong API danh sách voucher cũng là trường
+tính động, xác định theo thứ tự:
+
+1. `disabled`: `isActive = false`.
+2. `expired`: `endsAt <= now`.
+3. `scheduled`: `startsAt > now`.
+4. `active`: các trường hợp còn lại.
+
+Các trường tính động không được khai báo thành
+cột Prisma trong `contract-data`.
+
+### Quản trị đơn hàng
+
+`GET /admin/orders` hỗ trợ các query tùy chọn:
+
+- `status`, `paymentStatus`, `shippingStatus`.
+- `q`: tìm theo mã đơn, tên người nhận hoặc email.
+- `page`: mặc định 1, mỗi trang 10 đơn.
+- `from`, `to`: lọc theo `Order.createdAt`.
+
+Ngày lọc chấp nhận dạng `YYYY-MM-DD` hoặc ngày giờ
+ISO 8601 có múi giờ theo định dạng DTO.
+
+- `from` dạng ngày: tính từ đầu ngày UTC+7, bao gồm
+  mốc bắt đầu.
+- `to` dạng ngày: tính đến trước đầu ngày kế tiếp UTC+7.
+- Nếu truyền ngày giờ cụ thể, sử dụng mốc thời gian
+  tương ứng và bao gồm hai đầu mút.
+- Ngày hoặc khoảng ngày không hợp lệ trả 400.
+
+Response:
+`{ items, total, page, pageSize, totalPages }`.
+
+Danh sách sắp xếp theo `createdAt` DESC.
+
+### Khuyến mãi
+
+- Model `Promotion` lưu liên kết bằng `linkUrl`,
+  không có cột `link`.
+- API Admin hỗ trợ `link` làm alias tương thích
+  của `linkUrl`.
+- Nếu gửi đồng thời `link` và `linkUrl` khác nhau,
+  Backend trả 400.
+- `startsAt` và `endsAt` có thể null. Khi cả hai
+  có giá trị, `startsAt` phải nhỏ hơn `endsAt`.
+- `sortOrder` là số nguyên không âm, mặc định 0.
+- `link` và `linkUrl` phải là đường dẫn nội bộ,
+  bắt đầu bằng `/`, không chấp nhận `//`, URL tuyệt đối,
+  dấu gạch chéo ngược, khoảng trắng hoặc ký tự điều khiển.
+- Khuyến mãi công khai có hiệu lực khi
+  `startsAt <= now` và `endsAt > now`.
+  Giá trị null nghĩa là không giới hạn ở mốc tương ứng.
+`GET /promotions` chỉ trả khuyến mãi có
+`isActive = true` và đang trong thời gian hiệu lực.
+
+Thứ tự:
+
+1. `sortOrder` ASC.
+2. `startsAt` DESC.
+3. `id` ASC.
+
+Response công khai gồm `id`, `title`, `subtitle`,
+`imageUrl`, `linkUrl`, `startsAt`, `endsAt`.
+
+`GET /admin/promotions` trả danh sách quản trị,
+sắp xếp `startsAt` DESC, `id` ASC và có alias `link`.
+
+### Địa chỉ đơn hàng và thông tin Kit Builder
+
+Đồng bộ theo PRJ-P6-BD1-5:
+
+- `Order.province`: String, nullable.
+- `Order.district`: String, nullable.
+- `OrderItem.unitSnapshot`: String, nullable.
+- `OrderItem.ruleSetVersion`: Int, nullable.
+- `OrderItem.kitSnapshot`: Json, nullable.
+- `CartItem.ruleSetVersion`: Int, nullable.
+- `CartItem.kitSnapshot`: Json, nullable.
+- `CartItem.kitGroupId`: String bắt buộc,
+  mặc định `SINGLE`.
+
+`CartItem` không có cột `ruleSetId` hoặc `kitComplete`.
+
+### Dữ liệu request không hợp lệ
+
+Request JSON sai cú pháp hoặc dữ liệu không hợp lệ
+theo DTO và ValidationPipe trả HTTP 400.
 ## Dữ liệu cho công cụ kiểm tra (không sửa tay)
 
 ```json contract-data
@@ -528,10 +761,22 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
+   "viewedProducts": {
+    "type": "ViewedProduct",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
    "cart": {
     "type": "Cart",
     "list": false,
     "optional": true,
+    "relation": true
+   },
+   "voucherUsages": {
+    "type": "VoucherUsage",
+    "list": true,
+    "optional": false,
     "relation": true
    },
    "orders": {
@@ -542,12 +787,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    },
    "reviews": {
     "type": "Review",
-    "list": true,
-    "optional": false,
-    "relation": true
-   },
-   "viewed": {
-    "type": "ViewedProduct",
     "list": true,
     "optional": false,
     "relation": true
@@ -607,7 +846,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "description": {
     "type": "String",
     "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
    "guide": {
@@ -622,12 +861,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "category": {
-    "type": "Category",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "scenarios": {
     "type": "Scenario",
     "list": true,
@@ -637,7 +870,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "material": {
     "type": "String",
     "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
    "status": {
@@ -652,11 +885,17 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-      "createdAt": {
+   "createdAt": {
     "type": "DateTime",
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "category": {
+    "type": "Category",
+    "list": false,
+    "optional": false,
+    "relation": true
    },
    "skus": {
     "type": "Sku",
@@ -664,14 +903,14 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": true
    },
-   "reviews": {
-    "type": "Review",
+   "viewedProducts": {
+    "type": "ViewedProduct",
     "list": true,
     "optional": false,
     "relation": true
    },
-   "viewedBy": {
-    "type": "ViewedProduct",
+   "reviews": {
+    "type": "Review",
     "list": true,
     "optional": false,
     "relation": true
@@ -856,17 +1095,23 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "user": {
-    "type": "User",
+   "createdAt": {
+    "type": "DateTime",
     "list": false,
     "optional": false,
-    "relation": true
+    "relation": false
    },
    "updatedAt": {
     "type": "DateTime",
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": false,
+    "relation": true
    },
    "items": {
     "type": "CartItem",
@@ -888,23 +1133,11 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "cart": {
-    "type": "Cart",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "skuId": {
     "type": "String",
     "list": false,
     "optional": false,
     "relation": false
-   },
-   "sku": {
-    "type": "Sku",
-    "list": false,
-    "optional": false,
-    "relation": true
    },
    "quantity": {
     "type": "Int",
@@ -915,20 +1148,32 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "kitGroupId": {
     "type": "String",
     "list": false,
-    "optional": true,
+    "optional": false,
     "relation": false
    },
-   "ruleSetId": {
-    "type": "String",
+   "ruleSetVersion": {
+    "type": "Int",
     "list": false,
     "optional": true,
     "relation": false
    },
-   "kitComplete": {
-    "type": "Boolean",
+   "kitSnapshot": {
+    "type": "Json",
     "list": false,
     "optional": true,
     "relation": false
+   },
+   "cart": {
+    "type": "Cart",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "sku": {
+    "type": "Sku",
+    "list": false,
+    "optional": false,
+    "relation": true
    }
   },
   "Voucher": {
@@ -947,7 +1192,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "description": {
     "type": "String",
     "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
    "percentOff": {
@@ -971,7 +1216,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "minOrderValue": {
     "type": "Int",
     "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
    "usageLimit": {
@@ -983,13 +1228,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
    "perUserLimit": {
     "type": "Int",
     "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "usedCount": {
-    "type": "Int",
-    "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
    "startsAt": {
@@ -1030,12 +1269,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "voucher": {
-    "type": "Voucher",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "userId": {
     "type": "String",
     "list": false,
@@ -1048,11 +1281,29 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "createdAt": {
+   "usedAt": {
     "type": "DateTime",
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "voucher": {
+    "type": "Voucher",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
    }
   },
   "Promotion": {
@@ -1080,20 +1331,14 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": true,
     "relation": false
    },
-   "link": {
+   "linkUrl": {
     "type": "String",
     "list": false,
     "optional": true,
     "relation": false
    },
-   "startsAt": {
-    "type": "DateTime",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "endsAt": {
-    "type": "DateTime",
+   "sortOrder": {
+    "type": "Int",
     "list": false,
     "optional": false,
     "relation": false
@@ -1102,6 +1347,18 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "type": "Boolean",
     "list": false,
     "optional": false,
+    "relation": false
+   },
+   "startsAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "endsAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": true,
     "relation": false
    }
   },
@@ -1113,12 +1370,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "relation": false
    },
    "zone": {
-    "type": "String",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "label": {
     "type": "String",
     "list": false,
     "optional": false,
@@ -1156,12 +1407,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "user": {
-    "type": "User",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "status": {
     "type": "OrderStatus",
     "list": false,
@@ -1192,13 +1437,19 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "address": {
+   "province": {
     "type": "String",
     "list": false,
-    "optional": false,
+    "optional": true,
     "relation": false
    },
-   "shippingZone": {
+   "district": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "address": {
     "type": "String",
     "list": false,
     "optional": false,
@@ -1228,6 +1479,12 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
+   "shippingZone": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
    "voucherCode": {
     "type": "String",
     "list": false,
@@ -1252,8 +1509,26 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
    "items": {
     "type": "OrderItem",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
+   "voucherUsage": {
+    "type": "VoucherUsage",
+    "list": false,
+    "optional": true,
+    "relation": true
+   },
+   "statusLogs": {
+    "type": "OrderStatusLog",
     "list": true,
     "optional": false,
     "relation": true
@@ -1264,8 +1539,8 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": true
    },
-   "statusLogs": {
-    "type": "OrderStatusLog",
+   "reviews": {
+    "type": "Review",
     "list": true,
     "optional": false,
     "relation": true
@@ -1284,25 +1559,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "order": {
-    "type": "Order",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "skuId": {
-    "type": "String",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "sku": {
-    "type": "Sku",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
-   "skuCode": {
     "type": "String",
     "list": false,
     "optional": false,
@@ -1314,10 +1571,22 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
+   "skuCode": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
    "color": {
     "type": "String",
     "list": false,
     "optional": false,
+    "relation": false
+   },
+   "unitSnapshot": {
+    "type": "String",
+    "list": false,
+    "optional": true,
     "relation": false
    },
    "unitPrice": {
@@ -1349,6 +1618,24 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": true,
     "relation": false
+   },
+   "kitSnapshot": {
+    "type": "Json",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "sku": {
+    "type": "Sku",
+    "list": false,
+    "optional": false,
+    "relation": true
    }
   },
   "OrderStatusLog": {
@@ -1363,12 +1650,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": false,
     "relation": false
-   },
-   "order": {
-    "type": "Order",
-    "list": false,
-    "optional": false,
-    "relation": true
    },
    "field": {
     "type": "String",
@@ -1405,6 +1686,56 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
+   }
+  },
+  "PaymentWebhookEvent": {
+   "id": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "provider": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "txnNo": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "amount": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedCode": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "result": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "receivedAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
    }
   },
   "Payment": {
@@ -1420,20 +1751,14 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "order": {
-    "type": "Order",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
-   "provider": {
+   "referenceCode": {
     "type": "String",
     "list": false,
     "optional": false,
     "relation": false
    },
-   "amount": {
-    "type": "Int",
+   "provider": {
+    "type": "String",
     "list": false,
     "optional": false,
     "relation": false
@@ -1450,26 +1775,20 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": true,
     "relation": false
    },
-   "status": {
-    "type": "PaymentStatus",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
    "rawPayload": {
     "type": "Json",
     "list": false,
     "optional": false,
     "relation": false
    },
-   "createdAt": {
-    "type": "DateTime",
+   "amount": {
+    "type": "Int",
     "list": false,
     "optional": false,
     "relation": false
    },
-   "referenceCode": {
-    "type": "String",
+   "status": {
+    "type": "PaymentStatus",
     "list": false,
     "optional": false,
     "relation": false
@@ -1479,6 +1798,18 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": true,
     "relation": false
+   },
+   "createdAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
    }
   },
   "Review": {
@@ -1494,23 +1825,11 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "user": {
-    "type": "User",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "productId": {
     "type": "String",
     "list": false,
     "optional": false,
     "relation": false
-   },
-   "product": {
-    "type": "Product",
-    "list": false,
-    "optional": false,
-    "relation": true
    },
    "orderId": {
     "type": "String",
@@ -1535,6 +1854,24 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": false,
     "relation": false
+   },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "product": {
+    "type": "Product",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
    }
   },
   "RuleSet": {
@@ -1606,12 +1943,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "optional": false,
     "relation": false
    },
-   "ruleSet": {
-    "type": "RuleSet",
-    "list": false,
-    "optional": false,
-    "relation": true
-   },
    "actorId": {
     "type": "String",
     "list": false,
@@ -1635,54 +1966,17 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
     "list": false,
     "optional": false,
     "relation": false
-   }
-  },
-  "PaymentWebhookEvent": {
-   "id": {
-    "type": "String",
+   },
+   "ruleSet": {
+    "type": "RuleSet",
     "list": false,
     "optional": false,
-    "relation": false
-   },
-   "provider": {
-    "type": "String",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "txnNo": {
-    "type": "String",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "amount": {
-    "type": "Int",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "receivedCode": {
-    "type": "String",
-    "list": false,
-    "optional": true,
-    "relation": false
-   },
-   "result": {
-    "type": "String",
-    "list": false,
-    "optional": false,
-    "relation": false
-   },
-   "receivedAt": {
-    "type": "DateTime",
-    "list": false,
-    "optional": false,
-    "relation": false
+    "relation": true
    }
   }
  },
  "routes": [
+  "DELETE /admin/reviews/:id",
   "DELETE /cart",
   "DELETE /cart/items/:id",
   "GET /admin/categories",
@@ -1691,6 +1985,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
   "GET /admin/orders/:id",
   "GET /admin/products",
   "GET /admin/promotions",
+  "GET /admin/reviews",
   "GET /admin/rulesets",
   "GET /admin/rulesets/:id",
   "GET /admin/skus",
@@ -1702,7 +1997,6 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
   "GET /health",
   "GET /kits/options",
   "GET /me/profile",
-  "GET /me/reviewable",
   "GET /me/viewed",
   "GET /orders",
   "GET /orders/:id",
@@ -1710,6 +2004,7 @@ Hoàn và Châu thống nhất model/migration và sinh lại hợp đồng khi 
   "GET /products/:slug",
   "GET /products/:slug/reviews",
   "GET /promotions",
+  "GET /reviews/reviewable",
   "PATCH /admin/categories/:id",
   "PATCH /admin/orders/:id/status",
   "PATCH /admin/products/:id",
