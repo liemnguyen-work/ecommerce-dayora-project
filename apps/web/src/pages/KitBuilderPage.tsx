@@ -21,8 +21,8 @@ const ownedOptions = [
   { name: 'Hộp đựng thức ăn', icon: '▣', detail: 'Đựng đồ ăn mang theo' },
   { name: 'Ly hoặc cốc', icon: '◡', detail: 'Dùng cho đồ uống' },
   { name: 'Dụng cụ ăn uống', icon: '✳', detail: 'Muỗng, nĩa hoặc đũa' },
-  { name: 'Túi đựng đồ', icon: '◇', detail: 'Sắp xếp đồ gọn gàng' },
 ];
+const ownedTypes: Record<string, string> = { 'Thảm picnic': 'seating', 'Bình nước': 'drink_personal', 'Hộp đựng thức ăn': 'food_container', 'Ly hoặc cốc': 'drink_cup', 'Dụng cụ ăn uống': 'utensils' };
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 const PENDING_KIT = 'dayora:pending-kit';
 const useTypeLabels: Record<string, string> = { seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly uống nước', utensils: 'Dụng cụ ăn uống', tissue: 'Khăn giấy', trash_bag: 'Túi thu gom rác', bag: 'Túi đựng đồ' };
@@ -43,6 +43,7 @@ export default function KitBuilderPage() {
   const [budget, setBudget] = useState(/^\d+$/.test(initialBudget) ? initialBudget : '');
   const initialSeatingCapacity = Number(params.get('ownedSeatingCapacity'));
   const [owned, setOwned] = useState<string[]>(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? ['Thảm picnic'] : []);
+  const [ownedQuantities, setOwnedQuantities] = useState<Record<string, string>>({ 'Thảm picnic': '1' });
   const [seatingCapacity, setSeatingCapacity] = useState(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? String(initialSeatingCapacity) : '');
   const [kit, setKit] = useState<Kit | null>(null);
   const inputRevision = useRef(0);
@@ -62,10 +63,10 @@ export default function KitBuilderPage() {
     try { raw = sessionStorage.getItem(PENDING_KIT); }
     catch { queueMicrotask(() => setPendingMessage('Không thể đọc bộ đã lưu trên trình duyệt.')); return; }
     if (!raw) return;
-    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion: number };
+    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion?: number };
     try {
       payload = JSON.parse(raw);
-      if (!Array.isArray(payload.items) || !payload.items.length || !Number.isInteger(payload.ruleSetVersion) ||
+      if (!Array.isArray(payload.items) || !payload.items.length || (payload.ruleSetVersion !== undefined && !Number.isInteger(payload.ruleSetVersion)) ||
           !payload.items.every((item) => typeof item.skuId === 'string' && item.skuId && Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 99)) throw new Error();
     } catch { queueMicrotask(() => setPendingMessage('Bộ đã lưu không hợp lệ. Vui lòng tạo lại bộ.')); return; }
     pendingStarted.current = true;
@@ -190,9 +191,11 @@ export default function KitBuilderPage() {
     if (!kit || kitStale || adjusting) return;
     const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
     if (!items.length) { setActionError('Hãy chọn ít nhất một món.'); return; }
+    if (kit.complete && !kitInput) { setActionError('Thông tin bộ chưa sẵn sàng. Vui lòng tạo lại bộ.'); return; }
+    const payload = kit.complete ? { items, ruleSetVersion: kit.ruleSetVersion, kitSnapshot: kitInput } : { items };
     if (!user) {
       try {
-        sessionStorage.setItem(PENDING_KIT, JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }));
+        sessionStorage.setItem(PENDING_KIT, JSON.stringify(payload));
         navigate('/dang-nhap?next=' + encodeURIComponent(location.pathname + location.search));
       } catch { setActionError('Không thể lưu bộ trên trình duyệt. Vui lòng thử lại.'); }
       return;
@@ -200,7 +203,7 @@ export default function KitBuilderPage() {
     setAdjusting(true);
     setActionError('');
     try {
-      await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }) });
+      await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify(payload) });
       navigate('/gio-hang');
     } catch (error) {
       setActionError(error instanceof Error ? error.message : 'Không thể thêm bộ vào giỏ.');
@@ -218,7 +221,7 @@ export default function KitBuilderPage() {
     setPeopleDraft(String(data.people));
     setBudget(data.budget === null ? '' : String(data.budget));
     setBuildError('');
-    const supported = data.owned.every((item) => item && typeof item.useType === 'string' && names[item.useType] && (item.quantity === undefined || item.quantity === 1));
+    const supported = data.owned.every((item) => item && typeof item.useType === 'string' && names[item.useType] && (item.quantity === undefined || (Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 20)));
     if (!supported || new Set(data.owned.map((item) => item.useType)).size !== data.owned.length) {
       setOwned([]);
       setBuildError('Một số đồ có sẵn chưa thể điền tự động. Hãy kiểm tra và chọn lại trong form.');
@@ -226,6 +229,7 @@ export default function KitBuilderPage() {
     }
     const seating = data.owned.find((item) => item.useType === 'seating');
     setOwned(data.owned.map((item) => names[item.useType]));
+    setOwnedQuantities(Object.fromEntries(data.owned.map((item) => [names[item.useType], String(item.quantity ?? 1)])));
     setSeatingCapacity(seating?.capacityPeople ? String(seating.capacityPeople) : '');
     if (seating && (!Number.isInteger(seating.capacityPeople) || seating.capacityPeople! < 1 || seating.capacityPeople! > 99)) {
       setBuildError('Hãy nhập sức chứa thảm trước khi tạo bộ.');
@@ -242,15 +246,12 @@ export default function KitBuilderPage() {
     setBuildError('');
     setKitStale(true);
     try {
-      const ownedTypes: Record<string, string> = {
-        'Thảm picnic': 'seating', 'Bình nước': 'drink_personal',
-        'Hộp đựng thức ăn': 'food_container', 'Ly hoặc cốc': 'drink_cup',
-        'Dụng cụ ăn uống': 'utensils',
-      };
       const unmapped = owned.filter((name) => !ownedTypes[name]);
       if (unmapped.length) throw new Error('Chưa thể tính món mang sẵn: ' + unmapped.join(', ') + '. Hãy bỏ chọn món này để tiếp tục.');
+      if (budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 1)) throw new Error('Ngân sách phải là số nguyên lớn hơn 0.');
+      if (owned.some((name) => !Number.isInteger(Number(ownedQuantities[name])) || Number(ownedQuantities[name]) < 1 || Number(ownedQuantities[name]) > 20)) throw new Error('Số lượng đồ mang sẵn phải từ 1 đến 20.');
       if (owned.includes('Thảm picnic') && (!Number.isInteger(Number(seatingCapacity)) || Number(seatingCapacity) < 1 || Number(seatingCapacity) > 99)) throw new Error('Vui lòng nhập sức chứa của thảm từ 1 đến 99 người.');
-      const input = { scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: 1, ...(name === "Thảm picnic" ? { capacityPeople: Number(seatingCapacity) } : {}) })) };
+      const input = { scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: Number(ownedQuantities[name]), ...(name === "Thảm picnic" ? { capacityPeople: Number(seatingCapacity) } : {}) })) };
       const result = await api<Kit>('/kits/build', {
         method: 'POST',
         body: JSON.stringify(input),
@@ -271,17 +272,17 @@ export default function KitBuilderPage() {
     const count = Number(peopleDraft);
     const capacity = Number(seatingCapacity);
     if (!peopleDraft || !Number.isInteger(count) || count !== people || people < 1 || people > 8) return;
-    if (budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 0)) return;
+    if (budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 1)) return;
     if (owned.includes('Thảm picnic') && (!Number.isInteger(capacity) || capacity < 1 || capacity > 99)) return;
-    const ownedTypes: Record<string, string> = { 'Thảm picnic': 'seating', 'Bình nước': 'drink_personal', 'Hộp đựng thức ăn': 'food_container', 'Ly hoặc cốc': 'drink_cup', 'Dụng cụ ăn uống': 'utensils' };
     if (owned.some((name) => !ownedTypes[name])) return;
+    if (owned.some((name) => !Number.isInteger(Number(ownedQuantities[name])) || Number(ownedQuantities[name]) < 1 || Number(ownedQuantities[name]) > 20)) return;
     const revision = inputRevision.current;
     let active = true;
     const controller = new AbortController();
     buildController.current = controller;
     const timer = window.setTimeout(() => {
       if (revision !== inputRevision.current) return;
-      const input = { scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: 1, ...(name === 'Thảm picnic' ? { capacityPeople: capacity } : {}) })) };
+      const input = { scenario, people, ...(budget !== '' ? { budget: Number(budget) } : {}), owned: owned.map((name) => ({ useType: ownedTypes[name], quantity: Number(ownedQuantities[name]), ...(name === 'Thảm picnic' ? { capacityPeople: capacity } : {}) })) };
       setBuilding(true);
       setBuildError('');
       void api<Kit>('/kits/build', { method: 'POST', signal: controller.signal, body: JSON.stringify(input) }).then((result) => {
@@ -295,7 +296,7 @@ export default function KitBuilderPage() {
       }).finally(() => { if (active) setBuilding(false); });
     }, 400);
     return () => { active = false; window.clearTimeout(timer); controller.abort(); };
-  }, [scenario, people, peopleDraft, budget, owned, seatingCapacity]);
+  }, [scenario, people, peopleDraft, budget, owned, ownedQuantities, seatingCapacity]);
   return <main className="kit-page">
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
     <div className="kit-builder-grid">
@@ -305,8 +306,8 @@ export default function KitBuilderPage() {
     <form className="kit-form" onChange={invalidateKit} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { if (value !== scenario) { invalidateKit(); setScenario(value); } }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
       <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn hoặc nhập từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => { invalidateKit(); setPeople(people - 1); setPeopleDraft(String(people - 1)); }}>−</button><input aria-label="Số người" type="number" min="1" max="8" step="1" inputMode="numeric" value={peopleDraft} onChange={(event) => { const value = event.target.value; setPeopleDraft(value); const number = Number(value); if (value && Number.isInteger(number) && number >= 1 && number <= 8) setPeople(number); }} onBlur={() => setPeopleDraft(String(people))} /><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => { invalidateKit(); setPeople(people + 1); setPeopleDraft(String(people + 1)); }}>+</button></div></section>
-      <section><h2>3. Ngân sách dự kiến</h2><p>Để trống nếu bạn chưa giới hạn ngân sách.</p><label htmlFor="kit-budget">Ngân sách (đồng)</label><input id="kit-budget" type="number" min="0" step="1" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder="Ví dụ: 500000" /></section>
-      <section><h2>4. Bạn đã có sẵn những gì?</h2><p>Chọn những món bạn dự định tự mang theo. Bạn có thể chọn nhiều món hoặc bỏ qua.</p><div className="kit-owned">{ownedOptions.map((item) => <label className="kit-owned-card" key={item.name}><input type="checkbox" checked={owned.includes(item.name)} onChange={(event) => setOwned(event.target.checked ? [...owned, item.name] : owned.filter((value) => value !== item.name))} /><span className="kit-owned-icon" aria-hidden="true">{item.icon}</span><span className="kit-owned-copy"><strong>{item.name}</strong><small>{item.detail}</small></span><span className="kit-owned-check" aria-hidden="true">✓</span></label>)}</div>{owned.includes("Thảm picnic") && <div className="kit-owned-capacity"><label htmlFor="kit-seating-capacity">Thảm đủ chỗ cho bao nhiêu người?</label><input id="kit-seating-capacity" type="number" min="1" max="99" step="1" required value={seatingCapacity} aria-describedby="kit-seating-hint" onChange={(event) => setSeatingCapacity(event.target.value)} />{(!Number.isInteger(Number(seatingCapacity)) || Number(seatingCapacity) < 1 || Number(seatingCapacity) > 99) && <p id="kit-seating-hint" role="status">Nhập sức chứa thảm từ 1 đến 99 người để tính bộ.</p>}</div>}<p className="kit-owned-count" aria-live="polite">{owned.length ? `Đã chọn ${owned.length} món mang sẵn` : 'Chưa chọn món mang sẵn'}</p></section>
+      <section><h2>3. Ngân sách dự kiến</h2><p>Để trống nếu bạn chưa giới hạn ngân sách.</p><label htmlFor="kit-budget">Ngân sách (đồng)</label><input id="kit-budget" type="number" min="1" step="1" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder="Ví dụ: 500000" aria-invalid={budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 1)} aria-describedby={budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 1) ? 'kit-budget-error' : undefined} />{budget !== '' && (!Number.isSafeInteger(Number(budget)) || Number(budget) < 1) && <p id="kit-budget-error" className="kit-field-error" role="alert">Ngân sách phải là số nguyên lớn hơn 0.</p>}</section>
+      <section><h2>4. Bạn đã có sẵn những gì?</h2><p>Chọn những món bạn dự định tự mang theo. Bạn có thể chọn nhiều món hoặc bỏ qua.</p><div className="kit-owned">{ownedOptions.map((item) => <label className="kit-owned-card" key={item.name}><input type="checkbox" checked={owned.includes(item.name)} onChange={(event) => { const checked = event.target.checked; setOwned(checked ? [...owned, item.name] : owned.filter((value) => value !== item.name)); if (checked) setOwnedQuantities((previous) => ({ ...previous, [item.name]: previous[item.name] || '1' })); }} /><span className="kit-owned-icon" aria-hidden="true">{item.icon}</span><span className="kit-owned-copy"><strong>{item.name}</strong><small>{item.detail}</small></span><span className="kit-owned-check" aria-hidden="true">✓</span></label>)}</div>{owned.map((name) => <div className="kit-owned-quantity" key={name}><label htmlFor={`owned-${ownedTypes[name]}`}>Số lượng {name.toLocaleLowerCase('vi')} đã có</label><input id={`owned-${ownedTypes[name]}`} type="number" inputMode="numeric" min="1" max="20" step="1" required value={ownedQuantities[name] ?? ''} onChange={(event) => setOwnedQuantities((previous) => ({ ...previous, [name]: event.target.value }))} aria-invalid={!Number.isInteger(Number(ownedQuantities[name])) || Number(ownedQuantities[name]) < 1 || Number(ownedQuantities[name]) > 20} />{(!Number.isInteger(Number(ownedQuantities[name])) || Number(ownedQuantities[name]) < 1 || Number(ownedQuantities[name]) > 20) && <p className="kit-field-error" role="alert">Nhập số lượng từ 1 đến 20.</p>}</div>)}{owned.includes("Thảm picnic") && <div className="kit-owned-capacity"><label htmlFor="kit-seating-capacity">Mỗi thảm đủ chỗ cho bao nhiêu người?</label><input id="kit-seating-capacity" type="number" min="1" max="99" step="1" required value={seatingCapacity} aria-describedby={(!Number.isInteger(Number(seatingCapacity)) || Number(seatingCapacity) < 1 || Number(seatingCapacity) > 99) ? 'kit-seating-hint' : undefined} onChange={(event) => setSeatingCapacity(event.target.value)} />{(!Number.isInteger(Number(seatingCapacity)) || Number(seatingCapacity) < 1 || Number(seatingCapacity) > 99) && <p id="kit-seating-hint" role="status">Nhập sức chứa thảm từ 1 đến 99 người để tính bộ.</p>}</div>}<p className="kit-owned-count" aria-live="polite">{owned.length ? `Đã chọn ${owned.length} món mang sẵn` : 'Chưa chọn món mang sẵn'}</p></section>
       <button className="kit-submit" type="submit" disabled={building}>{building ? "Đang tạo bộ…" : "Tạo bộ đồ dùng cho chuyến đi →"}</button>
     </form>
     {buildError && <p role="alert">{buildError}</p>}
@@ -316,7 +317,7 @@ export default function KitBuilderPage() {
       <div className={kitStale ? 'kit-results-main kit-results-main--stale' : 'kit-results-main'}>
       {kitStale && <p className="kit-stale-notice" role="status">Thông tin chuyến đi đã thay đổi. Bộ đang chờ tính lại.</p>}
       <h2 id="kit-results-title">Gợi ý cho chuyến đi</h2>
-      {kit.warnings.map((warning) => <p role="alert" key={warning}>{readableText(warning)}</p>)}
+      {kit.warnings.map((warning) => <p className="kit-result-warning" role="alert" key={warning}><span aria-hidden="true">!</span>{readableText(warning)}</p>)}
         <fieldset className="kit-result-lines" disabled={kitStale}>{([true, false] as const).map((essential) => <section className="kit-result-group" key={String(essential)} aria-label={essential ? 'Thiết yếu' : 'Thêm nếu cần'}><h3>{essential ? 'Thiết yếu' : 'Thêm nếu cần'}</h3>{kit.lines.filter((line) => isEssential(line) === essential).map((line) => <article className="kit-result-card" key={line.ruleId}>
           {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={isEssential(line) ? "kit-badge" : "kit-badge optional"}>{lineLabel(line)}</span><h3>{line.sku?.product?.name ?? 'Chưa thêm món'}</h3><p>{readableText(line.reason)}</p>{line.sku && <p>Số lượng: {line.quantity}</p>}
             {line.sku && <div className="kit-demo-quantity">
@@ -335,13 +336,14 @@ export default function KitBuilderPage() {
         </article>)}</section>)}</fieldset>
         </div>
         <aside className="kit-summary"><h3>Bộ của bạn</h3>
-          <p className="kit-summary-status">{kit.overBudget ? `Vượt ngân sách ${money(kit.overBy)}` : kit.complete ? 'Đủ món thiết yếu' : 'Chưa đủ món thiết yếu'}</p>
+          <p className={`kit-summary-status${kit.overBudget || !kit.complete ? ' kit-summary-status--attention' : ''}`}>{kit.overBudget ? `Vượt ngân sách ${money(kit.overBy)}` : kit.complete ? 'Đủ món thiết yếu' : 'Chưa đủ món thiết yếu'}</p>
           <p><span>Tạm tính đồ dùng</span><strong>{money(kit.subtotal)}</strong></p>
           <p><span>Phí giao ước tính</span><strong>{money(kit.shippingFee)}</strong></p>
           <p className="kit-summary-total"><span>Tổng chi phí</span><strong>{money(kit.total)}</strong></p>
           {kit.overBudget && <p className="kit-budget-warning" role="alert"><span aria-hidden="true">!</span><span>Bộ đang vượt ngân sách <strong>{money(kit.overBy)}</strong>.</span></p>}
           {actionError && <p role="alert">{actionError}</p>}
-          <button className="kit-submit" type="button" disabled={kitStale || adjusting || !kit.complete} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : "Đưa cả bộ vào giỏ hàng"}</button>
+          <button className="kit-submit" type="button" disabled={kitStale || adjusting || !kit.lines.some((line) => line.sku && line.quantity > 0)} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : kit.complete ? "Đưa cả bộ vào giỏ hàng" : "Đưa các món đã chọn vào giỏ"}</button>
+          <small className="kit-summary-version">Quy tắc phiên bản {kit.ruleSetVersion}</small>
           <Link className="kit-summary-catalog" to="/san-pham">Hoặc tự chọn từng món →</Link>
         </aside>
     </section>}

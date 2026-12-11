@@ -8158,3 +8158,45 @@ Thành viết câu trả lời; Codex đối chiếu hai chi tiết CSS.
 ### Kiểm tra và minh chứng
 
 Đã đối chiếu quy tắc CSS cho khối 4 bước; chưa kiểm tra câu trả lời cùng reviewer.
+
+---
+
+## P6 / thanh-20261211-kit6-conflict-01
+
+* Thời gian ghi: 2026-12-11T20:08:51+07:00
+* Mã phiên nhật ký: thanh-20261211-kit6-conflict
+* Người prompt: Thành
+* Loại mục: Giải quyết xung đột
+* Liên quan: PRJ-P6-FD1-6, PR nhóm #981.
+
+### Công cụ
+
+Codex, Git, npm và TypeScript.
+
+### Mục đích
+
+Giải quyết conflict giữa nhánh task 6 và main trong worktree riêng.
+
+### Prompt
+
+Thành yêu cầu giải quyết toàn bộ conflict trên PR.
+
+### Kết quả đề xuất
+
+Kết hợp giao diện và tự tính lại của task 5 với số lượng đồ có sẵn và xử lý bộ thiếu món của task 6; giữ nguyên worktree ban đầu.
+
+### Phản biện
+
+Lint web thành công; build web thất bại tại AdminPage.tsx của main với lỗi TypeScript TS2322. Không sửa phần quản trị ngoài phạm vi; cần nhóm kiểm tra. Chưa kiểm thử tương tác trình duyệt trên bản merge.
+
+### Quyết định của nhóm
+
+Thành yêu cầu giải quyết conflict; reviewer chưa duyệt bản merge.
+
+### Người kiểm tra
+
+Codex kiểm tra Git, lint và build.
+
+### Kiểm tra và minh chứng
+
+Không còn file unmerged; git diff --check và lint web thành công. Build web thất bại như trên.

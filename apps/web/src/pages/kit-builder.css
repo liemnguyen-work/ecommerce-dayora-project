@@ -47,7 +47,13 @@
 .kit-result-lines { min-width: 0; margin: 0; padding: 0; border: 0; }
 .kit-results-main--stale .kit-result-lines { opacity: .5; }
 .kit-stale-notice { padding: 12px 14px; border-radius: 12px; background: #fff1d6; color: #75431e; font-weight: 700; }
+.kit-result-warning { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px; padding: 14px 16px; border: 1px solid #bd4938; border-radius: 14px; background: #fff1df; color: #70251c; font-weight: 700; line-height: 1.5; }
+.kit-result-warning > span { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #a92f27; color: #fff; font-weight: 800; }
 .kit-owned-capacity p { margin: 8px 0 0; color: #9b2921; font-size: .85rem; }
+.kit-owned-quantity { display: grid; gap: 4px; margin-top: 14px; }
+.kit-owned-quantity label { font-size: .85rem; font-weight: 700; }
+.kit-owned-quantity input[type=number] { width: 100%; margin-top: 0; }
+.kit-form .kit-field-error { margin: 8px 0 0; color: #9b2921; font-size: .85rem; font-weight: 700; }
 .kit-result-group > h3 { margin: 8px 0 0; color: #23412e; font-size: 1.05rem; font-weight: 800; }
 .kit-results-empty { min-width: 0; padding: clamp(28px, 5vw, 64px); border: 1px solid #dce7d5; border-radius: 26px; background: linear-gradient(135deg, #f1f7e8, #fffdf7); color: #23412e; }
 .kit-results-empty__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 28px; border-radius: 15px; background: #23412e; color: #f2c14e; font-size: 1.4rem; }
@@ -66,6 +72,11 @@
 .kit-builder-grid .kit-summary .kit-summary-total { border-color: #ccd9c8; }
 .kit-builder-grid .kit-summary-catalog { color: #23412e; }
 .kit-builder-grid .kit-summary .kit-submit { width: 100%; }
+.kit-builder-grid .kit-summary h3 { margin: 0 0 14px; font-size: 1.35rem; font-weight: 800; }
+.kit-builder-grid .kit-summary .kit-summary-status { display: inline-block; margin: 0 0 12px; padding: 6px 12px; border-radius: 999px; background: #dce9c8; color: #234d2c; font-size: .85rem; line-height: 1.35; }
+.kit-builder-grid .kit-summary .kit-summary-status--attention { background: #fff0d9; color: #793c10; }
+.kit-builder-grid .kit-summary .kit-summary-version { margin-top: 14px; color: #435d4c; font-size: .85rem; line-height: 1.5; }
+.kit-builder-grid .kit-summary-catalog { margin-top: 20px; text-align: left; }
 
 @media (min-width: 1100px) {
   .kit-builder-grid { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(260px, 320px); }
