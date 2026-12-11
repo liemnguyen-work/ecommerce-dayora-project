@@ -176,7 +176,7 @@ function CheckoutForm({ user }: { user: User }) {
       const message = Array.isArray(body.message) ? body.message.join('. ') : body.message;
       throw new Error(message ?? `Không thể tạo đơn (lỗi ${response.status}).`);
     }
-    if (!body.id) throw new Error('Server không trả về mã đơn hàng.');
+    if (!body.id) throw new Error('Chưa nhận được mã đơn hàng. Vui lòng thử lại.');
     return { id: body.id };
   }
 
@@ -187,7 +187,7 @@ function CheckoutForm({ user }: { user: User }) {
       return;
     }
     if (!preview || previewing) {
-      setRequestError('Vui lòng chờ server tính xong tổng tiền.');
+      setRequestError('Đang tính tổng tiền, bạn chờ một chút.');
       return;
     }
     setReady(true);
@@ -301,10 +301,17 @@ function CheckoutForm({ user }: { user: User }) {
           <section className="checkout-summary" aria-label="Tóm tắt thanh toán" aria-busy={previewing}>
             <p className="checkout-summary-eyebrow">ĐƠN HÀNG CỦA BẠN</p>
             <h2>Tóm tắt chi phí</h2>
+            {cart && cart.items.length > 0 && <ul className="checkout-items" aria-label="Sản phẩm trong đơn hàng">
+              {cart.items.map((item) => <li className="checkout-item" key={item.id}>
+                <div className="checkout-item__image">{item.sku.imageUrl ? <img src={item.sku.imageUrl} alt="" /> : <span aria-hidden="true">D</span>}</div>
+                <div className="checkout-item__details"><strong>{item.sku.product.name}</strong><span className="checkout-item__variant">Màu: {item.sku.color}</span><span>Số lượng: {item.quantity}</span></div>
+                <strong className="checkout-item__total">{formatPrice(item.lineTotal)}</strong>
+              </li>)}
+            </ul>}
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
             {!loadingCart && !cart?.items.length && <p>Giỏ hàng chưa có sản phẩm.</p>}
-            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để server tính phí giao.</p> : null}
+            {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để xem phí giao.</p> : null}
             {previewing && <p className="checkout-previewing" role="status">Đang cập nhật chi phí…</p>}
             {preview && province.trim() && (
               <div className="checkout-price-breakdown">
@@ -322,7 +329,7 @@ function CheckoutForm({ user }: { user: User }) {
             <p>GIAO HÀNG DAYORA</p>
             <h2>Giao đúng nơi,<br />đi đúng lúc.</h2>
             <ul>
-              <li>Phí giao và tổng tiền đều do server tính.</li>
+              <li>Phí giao và tổng tiền được tính theo địa chỉ của bạn.</li>
               <li>Đổi tỉnh/thành sẽ tự cập nhật chi phí.</li>
             </ul>
           </section>

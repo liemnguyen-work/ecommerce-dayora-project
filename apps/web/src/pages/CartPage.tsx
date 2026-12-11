@@ -318,7 +318,7 @@ export default function CartPage() {
             {preview && <p><span>Phí giao {preview.shippingIsEstimate ? 'tạm tính' : ''}</span><strong>+{formatPrice(preview.shippingFee)}</strong></p>}
           </div>
           <p className="cart-summary-total"><span>Tổng dự kiến</span><strong>{formatPrice(preview?.total ?? cart.subtotal)}</strong></p>
-          <small>Đã gồm phí giao tạm tính. Giá trị được server kiểm tra và tính toán.</small>
+          <small>Đã gồm phí giao tạm tính. Tổng tiền sẽ được xác nhận khi bạn đặt hàng.</small>
           <button
             type="button"
             className="catalog-button cta-glow cart-checkout"
