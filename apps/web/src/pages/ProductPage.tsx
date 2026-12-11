@@ -12,6 +12,8 @@ type ProductDetail = {
   slug: string;
   name: string;
   description: string | null;
+  guide: string | null;
+  scenarios: string[];
   material: string | null;
   category: Category;
   skus: (Sku & { unit: string; lengthCm: number | null; widthCm: number | null; heightCm: number | null; volumeMl: number | null; capacityPeople: number | null })[];
@@ -22,6 +24,13 @@ type CartNotice = {
   ok: boolean;
   text: string;
 };
+
+const PENDING_ADD_KEY = 'dayora:pendingAdd';
+const PENDING_ADD_TTL = 30 * 60 * 1000;
+
+function savePendingAdd(skuId: string, quantity: number) {
+  sessionStorage.setItem(PENDING_ADD_KEY, JSON.stringify({ skuId, quantity, at: Date.now() }));
+}
 
 interface Reviews {
   items: {
@@ -124,6 +133,8 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { search } = location;
+  const scenarioLabels: Record<string, string> = { PICNIC: 'Picnic', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
+  const scenarios = (product.scenarios ?? []).map((value) => scenarioLabels[value] ?? value);
   const [selectedId, setSelectedId] = useState(product.skus[0]?.id);
   const [quantity, setQuantity] = useState(1);
   const [quantityInput, setQuantityInput] = useState('1');
@@ -146,6 +157,38 @@ function ProductDetails({ product }: { product: ProductDetail }) {
     }).catch(() => undefined);
   }, [user, product.id]);
 
+  useEffect(() => {
+    if (!user) return;
+    let raw: string | null;
+    try {
+      raw = sessionStorage.getItem(PENDING_ADD_KEY);
+      if (!raw) return;
+      const pending: unknown = JSON.parse(raw);
+      if (!pending || typeof pending !== 'object') throw new Error('Invalid pending cart item');
+      const { skuId, quantity: pendingQuantity, at } = pending as Record<string, unknown>;
+      if (typeof skuId !== 'string' || !Number.isInteger(pendingQuantity) ||
+          typeof pendingQuantity !== 'number' || pendingQuantity < 1 || pendingQuantity > 99 ||
+          typeof at !== 'number' || !Number.isFinite(at) || at > Date.now() || Date.now() - at >= PENDING_ADD_TTL) {
+        sessionStorage.removeItem(PENDING_ADD_KEY);
+        return;
+      }
+      const pendingSku = product.skus.find((item) => item.id === skuId);
+      if (!pendingSku) return;
+      // Consume before the request so rerenders and reloads cannot send it twice.
+      sessionStorage.removeItem(PENDING_ADD_KEY);
+      void addToCart(skuId, pendingQuantity)
+        .then(() => {
+          setSelectedId(skuId);
+          setQuantity(pendingQuantity);
+          setQuantityInput(String(pendingQuantity));
+          setNotice({ ok: true, text: `Đã thêm ${pendingQuantity} × ${product.name} (${pendingSku.color}) vào giỏ.` });
+        })
+        .catch((error: unknown) => setNotice({ ok: false, text: error instanceof Error ? error.message : 'Chưa thêm được vào giỏ. Vui lòng thử lại.' }));
+    } catch {
+      try { sessionStorage.removeItem(PENDING_ADD_KEY); } catch { /* Storage unavailable. */ }
+    }
+  }, [user, product]);
+
   function updateQuantity(value: number) {
     const next = Math.max(1, Math.min(maxQty, value));
     setQuantity(next);
@@ -155,8 +198,14 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   async function handleAddToCart() {
     if (!sku || !available) return;
     if (!user) {
+      try {
+        savePendingAdd(sku.id, quantity);
+      } catch {
+        setNotice({ ok: false, text: 'Không thể lưu món đã chọn. Vui lòng đăng nhập rồi thêm lại.' });
+        return;
+      }
       const next = `${location.pathname}${location.search}`;
-      navigate(`/dang-nhap?next=${encodeURIComponent(next)}`);
+      navigate(`/dang-nhap?next=${encodeURIComponent(next)}&reason=cart`);
       return;
     }
 
@@ -173,6 +222,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   }
   return (
     <>
+    <nav aria-label="Đường dẫn" className="mb-6 flex flex-wrap gap-2 text-sm"><Link className="underline" to={`/san-pham${search}`}>Sản phẩm</Link><span aria-hidden="true">/</span><Link className="underline" to={`/san-pham?${new URLSearchParams({ category: product.category.code })}`}>{product.category.name}</Link><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span></nav>
     <article className="grid min-w-0 gap-8 md:grid-cols-2">
       <div className="min-w-0 overflow-hidden rounded-3xl bg-leaf">
         {sku?.imageUrl ? <img className="h-full w-full object-cover" src={sku.imageUrl} alt={product.name} /> : <p className="p-8">Ảnh sản phẩm đang cập nhật.</p>}
@@ -181,7 +231,9 @@ function ProductDetails({ product }: { product: ProductDetail }) {
         <p className="font-semibold text-berry">{product.category.name}</p>
         <h1 className="text-3xl font-bold">{product.name}</h1>
         {sku && <p className="text-2xl font-bold text-berry">{formatPrice(sku.effectivePrice)}</p>}
-        <p>{product.description || 'Thông tin sản phẩm đang cập nhật.'}</p>
+        {product.description?.trim() && <p>{product.description}</p>}
+        {scenarios.length > 0 && <p><strong>Phù hợp:</strong> {scenarios.join(', ')}</p>}
+        <p>Miễn phí giao trong TP.HCM cho đơn từ 500.000đ · <Link to="/tao-bo" className="font-semibold underline">Tạo bộ có món này</Link></p>
         <fieldset className="space-y-3">
           <legend className="font-bold">Chọn biến thể</legend>
           <div className="flex flex-wrap gap-2">{product.skus.map((item) => (
@@ -201,11 +253,12 @@ function ProductDetails({ product }: { product: ProductDetail }) {
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <button type="button" disabled={!available || adding} onClick={() => void handleAddToCart()} className="catalog-button cta-glow product-add">{adding ? 'Đang thêm…' : available ? 'Thêm vào giỏ hàng' : 'Tạm hết hàng'}</button>
-          <Link className="rounded-full px-3 py-2 font-semibold text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry" to="/san-pham">← Về danh mục</Link>
+          <Link className="rounded-full px-3 py-2 font-semibold text-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-berry" to={`/san-pham${search}`}>← Về danh mục</Link>
         </div>
         {notice && <p role={notice.ok ? 'status' : 'alert'} className={`product-notice ${notice.ok ? 'is-ok' : 'is-error'}`}>{notice.text} {notice.ok && <Link to="/gio-hang">Xem giỏ hàng →</Link>}</p>}
       </div>
     </article>
+    {product.guide?.trim() && <section aria-labelledby="product-guide" className="mt-12 rounded-2xl border border-leaf bg-white p-6"><h2 id="product-guide" className="mb-3 text-2xl font-bold">Mang theo &amp; sử dụng</h2><p className="whitespace-pre-line">{product.guide}</p></section>}
     <section aria-labelledby="product-specs" className="mt-16">
       <h2 id="product-specs" className="mb-5 text-2xl font-bold">Thông số sản phẩm</h2>
       <dl className="overflow-hidden rounded-2xl border border-leaf bg-white">
@@ -221,24 +274,24 @@ function ProductDetails({ product }: { product: ProductDetail }) {
 }
 
 function ProductContent({ slug }: { slug: string }) {
+  const { search } = useLocation();
   const [retryCount, setRetryCount] = useState(0);
-  const [state, setState] = useState<{ loading: boolean; data: ProductDetail | null }>({ loading: true, data: null });
+  const [state, setState] = useState<{ loading: boolean; data: ProductDetail | null; notFound?: boolean }>({ loading: true, data: null });
 
   useEffect(() => {
     let active = true;
     api<ProductDetail>(`/products/${encodeURIComponent(slug)}`)
       .then((data) => { if (active) setState({ loading: false, data }); })
-      .catch(() => { if (active) setState({ loading: false, data: null }); });
+      .catch((error: unknown) => { if (active) setState({ loading: false, data: null, notFound: (error as { status?: number })?.status === 404 }); });
     return () => { active = false; };
   }, [slug, retryCount]);
 
   if (state.loading) return <p role="status" aria-busy="true">Đang tải chi tiết sản phẩm…</p>;
   if (!state.data) return (
     <div role="alert" className="space-y-4 rounded-3xl border border-leaf bg-white p-8">
-      <h1 className="text-2xl font-bold">Sản phẩm chưa khả dụng</h1>
-      <p>Sản phẩm có thể không còn hiển thị hoặc kết nối đang gián đoạn.</p>
-      <button className="rounded-full bg-berry px-5 py-3 font-semibold text-white" type="button" onClick={() => { setState({ loading: true, data: null }); setRetryCount((count) => count + 1); }}>Thử lại</button>
-      <div><Link className="underline" to="/san-pham">← Về danh mục</Link></div>
+      <h1 className="text-2xl font-bold">{state.notFound ? 'Không tìm thấy sản phẩm' : 'Sản phẩm chưa khả dụng'}</h1>
+      {!state.notFound && <><p>Kết nối có thể đang gián đoạn.</p><button className="rounded-full bg-berry px-5 py-3 font-semibold text-white" type="button" onClick={() => { setState({ loading: true, data: null }); setRetryCount((count) => count + 1); }}>Thử lại</button></>}
+      <div><Link className="underline" to={`/san-pham${search}`}>← Về danh mục</Link></div>
     </div>
   );
   return <ProductDetails key={state.data.id} product={state.data} />;

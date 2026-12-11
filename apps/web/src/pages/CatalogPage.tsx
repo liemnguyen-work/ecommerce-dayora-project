@@ -12,7 +12,7 @@ export default function CatalogPage() {
   const query = catalogQuery(params).toString();
   const [result, setResult] = useState<CatalogResult | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<'filter' | 'connection' | 'other' | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [categories, setCategories] = useState<Category[]>([]);
   const [categoryError, setCategoryError] = useState(false);
@@ -40,8 +40,8 @@ export default function CatalogPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     api<CatalogResult>(`/products${query ? `?${query}` : ''}`)
-      .then((data) => { if (active) { setResult(data); setError(false); } })
-      .catch(() => { if (active) { setResult(null); setError(true); } })
+      .then((data) => { if (active) { setResult(data); setError(null); } })
+      .catch((err: unknown) => { if (active) { const status = (err as { status?: number })?.status; setResult(null); setError(status === 400 ? 'filter' : status === 0 || (status !== undefined && status >= 500) ? 'connection' : 'other'); } })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [query, retryCount]);
@@ -72,12 +72,12 @@ export default function CatalogPage() {
 
   return (
     <main className="catalog-page">
-      <header className="catalog-heading"><p className="catalog-eyebrow">DAYORA · CHUYẾN ĐI TRONG NGÀY</p><h1>Sản phẩm</h1><p>Chọn những món đồ phù hợp cho cuộc vui của bạn.</p></header>
       <form className="catalog-ai" onSubmit={(event) => { event.preventDefault(); const text = String(new FormData(event.currentTarget).get('mo-ta') ?? '').trim(); if (text.length < 3) { setAiError('Vui lòng nhập ít nhất 3 ký tự.'); return; } setAiError(''); navigate(`/tao-bo?${new URLSearchParams({ 'mo-ta': text }).toString()}`); }}>
-        <div className="catalog-ai-copy"><span aria-hidden="true">✦</span><div><span className="catalog-ai-kicker">TRỢ LÝ CHUYẾN ĐI · DAYORA AI</span><label htmlFor="catalog-ai-text">Chưa biết chọn gì?</label><p>Kể DAYORA nghe kế hoạch của bạn, mình cùng chuẩn bị một bộ đồ thật vừa vặn.</p></div></div>
+        <label htmlFor="catalog-ai-text">Chưa biết chọn gì?</label>
         <div className="catalog-ai-fields"><input id="catalog-ai-text" name="mo-ta" minLength={3} maxLength={300} required placeholder="Kể chuyến đi, ví dụ: 5 người đi biển, tầm 900k" aria-describedby={aiError ? 'catalog-ai-error' : undefined} aria-invalid={!!aiError} /><button type="submit">AI lên bộ <span aria-hidden="true">→</span></button></div>
         {aiError && <p id="catalog-ai-error" className="catalog-ai-error" role="alert">{aiError}</p>}
       </form>
+      <header className="catalog-heading"><p className="catalog-eyebrow">DAYORA · CHUYẾN ĐI TRONG NGÀY</p><h1>Mang theo vừa đủ.</h1><p>Chọn những món đồ phù hợp cho cuộc vui của bạn.</p></header>
       <div className="catalog-layout">
         <aside aria-label="Tìm kiếm và bộ lọc">
           <details className="catalog-filters" open={filtersOpen} onToggle={(event) => setFiltersOpen(event.currentTarget.open)}>
@@ -97,7 +97,7 @@ export default function CatalogPage() {
             </form>
           </details>
         </aside>
-        <section aria-labelledby="catalog-products-heading" aria-busy={loading}><h2 id="catalog-products-heading" className="sr-only">Danh sách sản phẩm</h2>{loading ? <div className="catalog-message" role="status">Đang tìm sản phẩm phù hợp…</div> : error ? <div className="catalog-message catalog-message-error" role="alert"><h2>Chưa tải được danh mục sản phẩm</h2><p>Kết nối đang gián đoạn.</p><button type="button" onClick={retry}>Thử lại</button></div> : !result?.items.length ? <div className="catalog-message" role="status"><h2>Không có sản phẩm phù hợp với bộ lọc hiện tại</h2><p>Hãy thử xóa bớt tiêu chí lọc.</p></div> : <><p className="catalog-count">{result.total} sản phẩm</p><div className="catalog-grid">{result.items.map((product) => <ProductCard key={product.id} product={product} search={query ? `?${query}` : ''} />)}</div></>}</section>
+        <section aria-labelledby="catalog-products-heading" aria-busy={loading}><h2 id="catalog-products-heading" className="sr-only">Danh sách sản phẩm</h2>{loading ? <div className="catalog-message" role="status">Đang tìm sản phẩm phù hợp…</div> : error ? <div className="catalog-message catalog-message-error" role="alert">{error === 'filter' ? <><h2>Bộ lọc chưa hợp lệ{Number(params.get('minPrice')) > Number(params.get('maxPrice')) && params.has('maxPrice') ? ': giá tối thiểu lớn hơn giá tối đa' : '.'}</h2><button type="button" onClick={clearFilters}>Xóa bộ lọc</button></> : <><h2>Chưa tải được danh mục sản phẩm</h2><p>{error === 'connection' ? 'Kết nối đang gián đoạn.' : 'Không thể tải danh mục.'}</p>{error === 'connection' && <button type="button" onClick={retry}>Thử lại</button>}</>}</div> : !result?.items.length ? <div className="catalog-message" role="status"><h2>Không có sản phẩm phù hợp với bộ lọc hiện tại</h2><p>Hãy thử xóa bớt tiêu chí lọc.</p></div> : <><p className="catalog-count">{result.total} sản phẩm</p><div className="catalog-grid">{result.items.map((product) => <ProductCard key={product.id} product={product} search={query ? `?${query}` : ''} showFrom quickAdd />)}</div></>}</section>
       </div>
     </main>
   );
