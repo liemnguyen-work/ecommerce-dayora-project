@@ -158,6 +158,8 @@ model CartItem {
   skuId      String
   quantity   Int    @default(1)
   kitGroupId String @default("SINGLE")
+  ruleSetVersion Int?
+  kitSnapshot Json?
 
   cart Cart @relation(fields: [cartId], references: [id])
   sku  Sku  @relation(fields: [skuId], references: [id])
@@ -224,6 +226,8 @@ model Order {
 
   recipientName    String
   recipientPhone   String
+  province         String?
+  district         String?
   address String
 
   subtotal    Int

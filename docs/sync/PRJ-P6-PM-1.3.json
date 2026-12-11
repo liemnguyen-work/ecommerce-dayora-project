@@ -1,0 +1,140 @@
+{
+  "task": "PRJ-P6-PM-1.3",
+  "verifiedAt": "2026-12-11T04:37:51.683+07:00",
+  "mode": "read-only",
+  "githubIssueMutations": 0,
+  "summary": {
+    "tasksChecked": 5,
+    "statesMatching": 5,
+    "peopleMatchingDeclaredAssignment": 5,
+    "assigneeFieldsEqual": 5,
+    "populatedAssignees": 4,
+    "unassigned": 1
+  },
+  "limits": [
+    "Châu xác nhận theo phân công ghi trong task và ROLES; không coi trường assignee trống là đã gán tài khoản.",
+    "HTTP 404 kiểm khả năng gán không xác định nguyên nhân hạn chế tài khoản.",
+    "Trạng thái issue là snapshot, không tự chứng minh chức năng đã nghiệm thu.",
+    "Liêm tự dán bảng/link commit và đóng task; lượt này không đăng comment hoặc đổi trạng thái."
+  ],
+  "rows": [
+    {
+      "task": "PRJ-P6-FD1-6",
+      "issueNumber": 828,
+      "issueUrl": "https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/828",
+      "person": "Thành",
+      "role": "FD1",
+      "accountFromRoles": "thanhnguyen31241022712-UEH",
+      "assignmentText": "FD1 Thành",
+      "referenceState": "OPEN",
+      "observedState": "OPEN",
+      "referenceAssignees": [
+        "thanhnguyen31241022712-UEH"
+      ],
+      "observedAssignees": [
+        "thanhnguyen31241022712-UEH"
+      ],
+      "stateMatches": true,
+      "assigneeFieldsEqual": true,
+      "personMatchesAssignment": true,
+      "assigneePopulated": true,
+      "referenceUpdatedAt": "2026-12-10T14:21:44Z",
+      "groupUpdatedAt": "2026-12-10T20:46:20Z"
+    },
+    {
+      "task": "PRJ-P6-FD2-4",
+      "issueNumber": 830,
+      "issueUrl": "https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/830",
+      "person": "Phúc",
+      "role": "FD2",
+      "accountFromRoles": "hngphc61",
+      "assignmentText": "FD2 Phúc",
+      "referenceState": "OPEN",
+      "observedState": "OPEN",
+      "referenceAssignees": [
+        "hngphc61"
+      ],
+      "observedAssignees": [
+        "hngphc61"
+      ],
+      "stateMatches": true,
+      "assigneeFieldsEqual": true,
+      "personMatchesAssignment": true,
+      "assigneePopulated": true,
+      "referenceUpdatedAt": "2026-12-10T15:03:10Z",
+      "groupUpdatedAt": "2026-12-10T20:46:22Z"
+    },
+    {
+      "task": "PRJ-P6-BD1-5",
+      "issueNumber": 824,
+      "issueUrl": "https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/824",
+      "person": "Hoàn",
+      "role": "BD1",
+      "accountFromRoles": "Hoan1604",
+      "assignmentText": "BD1 Hoàn",
+      "referenceState": "CLOSED",
+      "observedState": "CLOSED",
+      "referenceAssignees": [
+        "Hoan1604"
+      ],
+      "observedAssignees": [
+        "Hoan1604"
+      ],
+      "stateMatches": true,
+      "assigneeFieldsEqual": true,
+      "personMatchesAssignment": true,
+      "assigneePopulated": true,
+      "referenceUpdatedAt": "2026-12-10T16:07:11Z",
+      "groupUpdatedAt": "2026-12-10T21:03:35Z"
+    },
+    {
+      "task": "PRJ-P6-BD2-2",
+      "issueNumber": 826,
+      "issueUrl": "https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/826",
+      "person": "Châu",
+      "role": "BD2",
+      "accountFromRoles": "nbchau571",
+      "assignmentText": "BD2 Châu",
+      "referenceState": "OPEN",
+      "observedState": "OPEN",
+      "referenceAssignees": [],
+      "observedAssignees": [],
+      "stateMatches": true,
+      "assigneeFieldsEqual": true,
+      "personMatchesAssignment": true,
+      "assigneePopulated": false,
+      "assignmentNote": "Phân công là BD2 Châu; assignees trống ở cả hai bảng, chưa ghi nhận đã gán tài khoản.",
+      "assignableCheck": {
+        "checkedAt": "2026-12-10T21:39:19.580Z",
+        "account": "nbchau571",
+        "httpStatus": 404,
+        "assignable": false
+      },
+      "referenceUpdatedAt": "2026-12-10T14:57:06Z",
+      "groupUpdatedAt": "2026-12-10T20:46:18Z"
+    },
+    {
+      "task": "PRJ-P6-QA-2",
+      "issueNumber": 816,
+      "issueUrl": "https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/816",
+      "person": "Ngọc",
+      "role": "QA",
+      "accountFromRoles": "ngocnguyen31241024603",
+      "assignmentText": "QA Ngọc",
+      "referenceState": "OPEN",
+      "observedState": "OPEN",
+      "referenceAssignees": [
+        "ngocnguyen31241024603"
+      ],
+      "observedAssignees": [
+        "ngocnguyen31241024603"
+      ],
+      "stateMatches": true,
+      "assigneeFieldsEqual": true,
+      "personMatchesAssignment": true,
+      "assigneePopulated": true,
+      "referenceUpdatedAt": "2026-12-10T14:30:07Z",
+      "groupUpdatedAt": "2026-12-10T20:46:04Z"
+    }
+  ]
+}

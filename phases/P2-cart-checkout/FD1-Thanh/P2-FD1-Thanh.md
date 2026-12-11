@@ -12,7 +12,7 @@ dates: "11/11 – 17/11/2026"
 **Mục tiêu chung của phase:** Giỏ hàng gắn tài khoản; voucher kiểm đủ 6 điều kiện; phí giao theo bảng demo; checkout preview → xác nhận thay đổi → tạo đơn có snapshot và giữ tồn.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Tự làm + commit: trang giỏ (sửa số lượng, xoá, tổng, gợi ý bổ sung)
+- [ ] Tự làm + commit: trang giỏ (sửa số lượng, xoá, tổng và Xóa giỏ qua `DELETE /cart`); gợi ý bổ sung ở giỏ ngoài phạm vi theo D14
 - [ ] Tự làm + commit: checkout (người nhận, địa chỉ, khu vực giao, voucher) gọi `/orders/preview`
 - [ ] Tự làm + commit: hộp đối chiếu thay đổi → khách xác nhận → `POST /orders`
 - [ ] Kit/giỏ khi chưa đăng nhập: lưu tạm và chuyển sau đăng nhập (D04)
@@ -34,7 +34,7 @@ Class `ConfirmError` để làm gì? Hỏi tôi 3 câu kiểm tra.
 - `apps/web/src/pages/CartPage.tsx`
 - `apps/web/src/pages/CheckoutPage.tsx`
 - `apps/web/src/lib/cart.ts`
-- `apps/web/src/catalog.css` (phần `.cart-*`, `.checkout-*`, `.voucher-*`)
+- `apps/web/src/cart.css` (phần giỏ/checkout/voucher, FD1 sửa theo K13; không chuyển lại vào catalog.css)
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
@@ -46,7 +46,7 @@ Class `ConfirmError` để làm gì? Hỏi tôi 3 câu kiểm tra.
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

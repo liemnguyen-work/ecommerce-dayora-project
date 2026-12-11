@@ -57,7 +57,6 @@ export interface Preview {
 export interface ShippingAddress {
   province: string;
   district: string;
-  isInnerHcm?: boolean;
 }
 
 export const expectedOf = (cart: Cart) =>

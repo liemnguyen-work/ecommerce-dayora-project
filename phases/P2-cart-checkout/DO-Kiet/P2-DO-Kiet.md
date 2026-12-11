@@ -30,7 +30,7 @@ Giải thích "upsert" là gì và vì sao chạy seed 2 lần không bị trùn
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/prisma/seed.ts` (phần demo, phối hợp BD2)
+- Chỉ đọc `apps/api/prisma/seed.ts` do BD2 sở hữu; đề nghị BD2 sửa dữ liệu demo. Chạy lệnh áp dụng chỉ khi được duyệt, không tự ghi database chung.
 - `README.md` (phần Dữ liệu mẫu)
 
 ## 3. Kiến thức cần học (theo thứ tự)
@@ -43,7 +43,7 @@ Giải thích "upsert" là gì và vì sao chạy seed 2 lần không bị trùn
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

@@ -7935,3 +7935,121 @@ Hoàn tự giải thích ba bước và việc phối hợp với thành viên l
 ### Phản biện
 
 Hai câu luyện thêm đã được đưa ra nhưng Hoàn chưa trả lời; không ghi nhận là đã hoàn thành phần luyện. Cấu trúc phản hồi voucher vẫn cần Châu và Thành đối chiếu khi tích hợp.
+
+---
+
+## Phase 6 / hoan-20261210-order-location-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-5.1
+
+### Mục đích và kết quả
+
+Sau khi kiểm tra PR #795 đã merge, Codex viết test đỏ rồi thêm cột nullable province và district cho Order, lưu từ recipient khi checkout. Migration 20261210222000_order_location đã chạy trên Supabase DAYORA; kiểm tra information_schema thấy cả hai cột nullable.
+
+### Kiểm tra và phản biện
+
+Test checkout 12/12 pass; lint và build API pass. SQL migration đã thử với dòng cũ trong bảng tạm QA rồi rollback. Lần chạy migrate đầu báo lỗi BOM tại shadow database; sửa mã hóa migration mới chưa merge rồi chạy lại thành công, không reset database. Test checkout dùng Prisma mock; chưa kiểm thử tạo đơn thật. PR cần ghi tên migration và nhắc npm run db:migrate -w api.
+
+---
+
+## Phase 6 / hoan-20261210-cart-version-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.2
+
+Codex added a cart test before implementation, stored the supplied rule version and separated versioned kit groups from single items. Existing kit groups reject a different rule version. The nullable migration `20261210223000_cart_rule_version` was applied to shared Supabase DAYORA; information_schema confirmed the column is nullable.
+
+The cart test uses Prisma mocks; it does not prove a real cart write. The full API suite initially had an unrelated admin test timeout under load, then passed 377/377 when rerun. Step 5.3 still needs checkout version validation and kit input snapshot handling.
+
+---
+
+## Phase 6 / hoan-20261210-kit-checkout-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.3
+
+Codex implemented checkout rule-version comparison, snapshot storage and the publication advisory lock. Migration `20261210224500_cart_kit_snapshot` was applied to shared Supabase DAYORA and the nullable column was verified. Missing snapshots block kit checkout; current frontend does not yet send them and needs coordination. Tests use mocks and do not establish real end-to-end checkout.
+
+API tests passed 381/381; API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-cancel-payment-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.4
+
+Codex added a failing cancellation test, then changed pending payment records to EXPIRED on customer cancellation in the existing transaction. Order paymentStatus remains UNPAID so late SePay transfers keep the manually cancelled order cancelled and require a manual refund. A mock webhook regression test checks that path and the full API suite passed 384/384. No schema migration was added; these tests do not exercise a real SePay transaction.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-5
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-5.5
+
+Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc về phối hợp tích hợp với Thành. Codex ghi lại các câu trả lời; việc đối chiếu frontend và kiểm tra luồng tích hợp vẫn chưa hoàn tất. Chưa ghi nhận phần luyện thêm hai câu hỏi hay xác nhận checklist kiến thức.
+
+---
+
+## Phase 6 / hoan-20261210-sale-discount-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.1
+
+After confirming PRs #795 and #798 were merged, Codex added a failing preview test and calculated saleDiscount from regular and sale prices without changing the total. The test covers multiple items, a regular price and a zero sale price. Preview and pricing tests use mock data; the full API suite passed 385/385.
+
+---
+
+## Phase 6 / hoan-20261210-shipping-wip-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.2
+
+Codex inspected checkout, pricing and Kit Engine and added preliminary pure helpers and six tests for address classification and configured shipping rates. These helpers are not yet wired into checkout, pricing or Kit Engine; the existing checkbox is still present. The subtask is not complete.
+
+### Follow-up
+
+Codex integrated the shared rate calculation with order preview, checkout and Kit Engine; removed the client-selected inner-city flag and updated checkout to require a ward selection. Missing ward in HCM remains an estimate and cannot complete checkout. Checkout rechecks the configured rate. Verified DAYORA ShippingRate rows read-only: HCM inner 20000, outer 30000 (both free from 500000), other 40000 with no free threshold. API suite passed 400/400; repository lint and build succeeded, with a Vite large-chunk warning. Tests use mocks; real browser-to-database checkout was not run. Frontend/API deployments must be coordinated since older clients send isInnerHcm.
+
+### Follow-up: web bundle warning
+
+At Hoan's request, Codex split large web routes into lazy-loaded chunks. The main JavaScript output fell from approximately 653 kB to 465 kB before gzip; web build and lint passed without the previous chunk-size warning. Browser navigation and production network performance have not yet been verified. Checkout compatibility still requires coordinated frontend/API rollout; the previous isInnerHcm field is rejected by the new API.
+
+---
+
+## Phase 6 / hoan-20261210-kit-vietnamese-budget-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.3
+
+Codex reproduced the malformed message and zero-budget acceptance in HTTP tests, replaced customer-facing English and malformed messages in the Kit engine, and required a positive budget in build and AI chat DTOs. The existing over-budget engine test now uses 1 instead of 0 because zero no longer meets the API rule. Full API suite passed 406/406; after a lint-only test adjustment, the DTO suite passed 22/22, and API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-phone-rule-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.4
+
+Codex added an HTTP validation test using mocked profile and checkout services; it reproduced rejection of +84 in profile, then aligned ProfileDto with RecipientDto. The test checks local and +84 examples and invalid values. The full API suite passed 407/407 and API lint passed. Existing frontend profile validation differs and is assigned to FD1; the mock test does not verify persistence in a real database.
+
+---
+
+## Phase 6 / hoan-20261210-catalog-dimensions-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.5
+
+Codex reproduced string dimensions in list JSON using Decimal-like mocked values and added one shared mapper for list, detail and related products. The unused SepayUnmatchedService and its spec were removed because the actual webhook already creates unmatched events inside its own transaction and retains webhook tests for unmatched, duplicates and failures. API suite passed 405/405, API lint and build passed. Tests use mocks, not a live SePay transfer.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-6
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-6.6
+
+Hoàn tự cung cấp câu trả lời về năm bước và những điểm còn cần các thành viên đối chiếu khi tích hợp. Codex ghi nhận nội dung theo lời của Hoàn; chưa ghi nhận phần luyện thêm hai câu hỏi hoặc xác nhận checklist kiến thức.

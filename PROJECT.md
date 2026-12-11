@@ -4,40 +4,41 @@ tags: [harness, project]
 # PROJECT.md — Thông tin riêng của DAYORA
 
 ## Tổng quan
-- Tên: **DAYORA** — website B2C bán đồ dùng cho chuyến đi trong ngày.
-- Môn: Phát triển ứng dụng TMĐT (UEH), 8 thành viên ([ROLES](docs/ROLES.md)).
-- Phạm vi: 30 SKU / 6 nhóm hàng, 3 tình huống (picnic ăn nhẹ, hẹn hò buổi chiều, đi biển trong ngày), Kit Builder theo quy tắc R01–R07. Chi tiết: [REQUIREMENTS](REQUIREMENTS.md), [PROJECT_PLAN](PROJECT_PLAN.md).
-- Đọc theo thứ tự: [REQUIREMENTS](REQUIREMENTS.md) → [DECISIONS](docs/DECISIONS.md) → [PHASES](phases/PHASES.md) → [ROADMAP](docs/ROADMAP.md).
-- Giai đoạn hiện tại: **Bài tập Buổi 2** (HTML5 + CSS3 trong `session2/`, hạn 04/11/2026). Đồ án React/NestJS bắt đầu theo ROADMAP sau khi bài tập của từng người xong.
+- **DAYORA** — website B2C bán đồ dùng cho chuyến đi trong ngày, đồ án môn Phát triển ứng dụng TMĐT (UEH), [8 thành viên](docs/ROLES.md).
+- Phạm vi dữ liệu theo đề: 30 SKU / 6 nhóm hàng, ba tình huống PICNIC, DATE, BEACH; mua lẻ và Kit Builder. Đây là phạm vi yêu cầu, không phải xác nhận số bản ghi trên database đang chạy.
+- Đọc [REQUIREMENTS](REQUIREMENTS.md) → [DECISIONS](docs/DECISIONS.md) → [PHASES](phases/PHASES.md) → [ROADMAP](docs/ROADMAP.md).
+- **Giai đoạn hiện tại: P6 — kiểm thử tổng và Innovation**, cập nhật ngày 11/12/2026. Repo đã có ứng dụng React/NestJS trong `apps/`; xem [tiến độ](docs/PROGRESS.md) và [hướng dẫn P6 của PM](phases/P6-testing-innovation/PM-Liem/P6-PM-Liem.md). Trạng thái issue, code đã có và kết quả nghiệm thu được ghi riêng.
 
-## Stack (kế hoạch, chốt ở [DECISIONS](docs/DECISIONS.md) K01–K07)
-- `apps/web`: React + TypeScript + Vite + Tailwind CSS.
-- `apps/api`: NestJS (Express) + ORM + PostgreSQL trên Supabase.
-- Thanh toán: SePay (QR chuyển khoản, Test mode; theo DECISIONS K12 từ 26/11/2026). Deploy: web → Vercel, API → Render, DB → Supabase.
-- Chi tiết: [ARCHITECTURE](docs/ARCHITECTURE.md).
+## Cấu trúc và công nghệ hiện có
+- `apps/web`: React, TypeScript, Vite, Tailwind CSS; router và các trang khách hàng/quản trị.
+- `apps/api`: NestJS trên Express, Prisma; schema/migration trong `apps/api/prisma/`, PostgreSQL trên Supabase. Frontend gọi REST API với tiền tố `/api`.
+- Thanh toán: SePay QR chuyển khoản, webhook và Test mode theo K12. OAuth Google/Facebook qua Supabase và Kit AI đã có mã; có mã không đồng nghĩa đã nghiệm thu cấu hình triển khai.
+- Triển khai theo [RUNBOOK](docs/RUNBOOK.md): web Vercel, API Render, database Supabase; QA dùng môi trường riêng. Xác minh SHA, biến môi trường và dữ liệu của đúng môi trường trước khi kiểm thử.
+- Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md); bản hiện hành tập trung vào đồ án trong `apps/` và quy trình Codex.
 
-## Lệnh
-Repo chưa có `apps/`. DO Kiệt dựng bộ khung ở PRJ-P0-DO-1 rồi cập nhật mục này. Dự kiến:
-- Cài đặt: `npm install` (ở thư mục gốc)
-- Env: copy `apps/api/.env.example` → `apps/api/.env`, `apps/web/.env.example` → `apps/web/.env`, điền giá trị thật (không commit).
-- Chạy: `npm run dev:api` và `npm run dev:web`
-- Test: `npm test`; build: `npm run build`; lint: `npm run lint`
+## Cài đặt và lệnh tại gốc repo
+Chuẩn bị Node.js 24 và npm theo [SETUP](docs/SETUP.md) / cấu hình CI. Hai workspace hiện có là `web` và `api`; các lệnh dưới đây đã khai báo trong package.json.
 
-Có sẵn ngay:
-- Kiểm bài Buổi 2: `python tools/check-session2.py session2`
-- Issue theo lộ trình: `npm run roadmap:issues` (dry run), thêm `-- --repo <owner>/<repo> --apply` để tạo thật
-- Tiến độ: `npm run roadmap:report -- --repo <owner>/<repo>` → `docs/PROGRESS.md`
+1. `npm ci` — cài từ package-lock.json.
+2. Sao chép `apps/api/.env.example` → `apps/api/.env` và `apps/web/.env.example` → `apps/web/.env`; nhận giá trị qua kho khóa/kênh riêng. Chỉ dùng khóa công khai cho VITE_*, không commit .env.
+3. `npm run prisma:generate -w api` — sinh Prisma Client trước khi chạy API trên máy mới.
+4. Chạy hai terminal: `npm run dev:api` và `npm run dev:web`. Cổng mặc định của mẫu cấu hình: API 3000, web 5173.
+5. `npm test` — test API; `npm run lint` và `npm run build` — chạy các workspace. Kiểm thử chọn file: `npm test -w api -- <file-test>`.
 
-## Phạm vi thư mục
-- Thành viên: phần mình sở hữu theo `docs/learning/<VAI>-<Tên>/LP-<VAI>-<Tên>.md` và bảng phân công của từng bài tập; log cá nhân `docs/ai-logs/<tên>.md` (chỉ nối thêm).
-- PM: `docs/ROADMAP.md`, `docs/ASSIGNMENTS.md`, `docs/CHANGELOG.md`, bảng theo dõi trong `phases/*/P*-OVERVIEW.md`.
-- Không ai sửa khi chưa được nhóm đồng ý: `REQUIREMENTS.md`, quyết định đã chốt trong `docs/DECISIONS.md`, ADR đã chấp nhận, mục cũ trong log của người khác.
+Không tự chạy seed/migration trên database dùng chung. Dùng quy trình được duyệt trong [SETUP](docs/SETUP.md) và [RUNBOOK](docs/RUNBOOK.md).
 
-## Ghi công cho thành viên
-- Mỗi task có **thành viên phụ trách**. Người đó tự làm, tự chạy lệnh kiểm tra, tự commit/mở PR bằng tài khoản GitHub của mình và ghi nhật ký AI thật của mình. Lịch sử commit phải phản ánh đúng người làm.
-- Chưa hiểu đoạn code: dùng prompt "giải thích" trong hướng dẫn phase của mình trước khi commit.
+## Công cụ tài liệu đồ án
+- Codex đọc `AGENTS.md`; hướng dẫn mở phiên tại [AI-SETUP](docs/AI-SETUP.md).
+- `npm run roadmap:issues` là xem trước; chế độ `--apply` tạo issue cần yêu cầu cụ thể. Không chạy để tự đồng bộ trạng thái task.
+- Lấy số liệu GitHub bằng `npm run roadmap:report -- --repo liemnguyen-work/ecommerce-dayora-project --out <file-so-lieu-rieng>`. Script đếm issue theo ROADMAP, không suy kết quả nghiệm thu từ code. Giữ phần đối chiếu P6 trong PROGRESS khi cập nhật bảng.
 
-## Không bao giờ
-- Không dùng dữ liệu cá nhân thật, tài khoản thật; dữ liệu mẫu ghi rõ nguồn.
-- Không dùng ảnh/mã không rõ quyền; ghi nguồn ở [SOURCE-INVENTORY](docs/SOURCE-INVENTORY.md).
-- Không để khóa bí mật (khóa webhook SePay, Supabase service key, JWT secret) trong frontend hay git.
+## Phạm vi sửa và ghi nhận
+- Dùng nhánh ghi trong task, ví dụ `prj/p6-pm-2`; kiểm git status trước khi chuyển nhánh. Không ghi đè thay đổi chưa commit hoặc sửa ngoài phần việc đã giao.
+- Tài liệu phân công: [ROLES](docs/ROLES.md), [ROADMAP](docs/ROADMAP.md), hướng dẫn theo vai trong `phases/`. Mỗi task ghi đúng người thực hiện và bằng chứng đã kiểm tra; không suy đóng góp từ người mở PR.
+- PM cập nhật tài liệu/tiến độ/quyết định trong phạm vi được giao. Thay đổi chính sách hoặc schema ngoài phạm vi phải được nhóm chốt trước.
+- Nguồn nhật ký duy nhất: [AI_USAGE_LOG](docs/ai-logs/AI_USAGE_LOG.md), [quy tắc](docs/ai-logs/ai-logging-rules.md), [mẫu](docs/ai-logs/TEMPLATE.md). Log cá nhân ở `docs/ai-logs/<tên>.md`, chỉ nối thêm.
+
+## Bảo mật và nguồn tài nguyên
+- Dùng dữ liệu thử trong QA/Test mode, không đưa dữ liệu cá nhân thật vào bằng chứng công khai.
+- Không để khóa SePay, Supabase có quyền cao, chuỗi kết nối hoặc JWT secret trong frontend/git/log. Khóa lưu ở kho chung được cấp quyền.
+- Ghi nguồn ảnh/mã và quyền sử dụng trong [SOURCE-INVENTORY](docs/SOURCE-INVENTORY.md).

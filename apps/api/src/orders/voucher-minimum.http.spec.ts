@@ -16,7 +16,7 @@ describe('voucher minimum preview HTTP', () => {
     const prisma = {
       voucher: { findUnique: vi.fn().mockResolvedValue({ id: 'v1', code: 'DAYORA10', isActive: true, startsAt: new Date('2020-01-01'), endsAt: new Date('2099-01-01'), usageLimit: 100, perUserLimit: 5, minOrderValue: 300000, percentOff: 10, amountOff: null, maxDiscount: null }) },
       voucherUsage: { count: vi.fn().mockResolvedValue(0) },
-      shippingRate: { findUnique: vi.fn().mockResolvedValue(null) },
+      shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 30000, freeFromValue: 500000 }) },
     };
     const cart = { get: vi.fn().mockResolvedValue({ subtotal: 298000, warnings: [], items: [{ id: 'i1', skuId: 'sku-a', quantity: 1, sku, lineTotal: 298000 }] }) };
     const module = await Test.createTestingModule({ controllers: [OrdersController], providers: [OrdersService, { provide: CheckoutService, useValue: {} }, { provide: PrismaService, useValue: prisma }, { provide: CartService, useValue: cart }] })

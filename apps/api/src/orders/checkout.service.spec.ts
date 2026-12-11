@@ -38,7 +38,7 @@ const request = () => ({
     phone: '0900000000',
     address: 'Địa chỉ thử',
     province: 'Hồ Chí Minh',
-    isInnerHcm: true,
+
   },
   expected: [{ skuId, unitPrice: 80_000 }],
   expectedTotal: 180_000,
@@ -54,6 +54,7 @@ function fixture() {
     items: [{ skuId, quantity: 2 }],
   };
   const tx = {
+    shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 20000, freeFromValue: 500000 }) },
     cartItem: {
       findMany: vi.fn().mockResolvedValue([structuredClone(item)]),
       deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
@@ -281,5 +282,84 @@ expect(tx.orderStatusLog.create).toHaveBeenNthCalledWith(
     expect(prisma.order.findFirst).toHaveBeenCalledWith(expect.objectContaining({
       where: { id: 'order-a', userId },
     }));
+  });
+});
+
+describe('PRJ-P6-BD1-5.1 — địa chỉ đơn hàng', () => {
+  it('tạo đơn có tỉnh và phường thì đọc lại đơn thấy đủ', async () => {
+    const { service, tx, prisma, order } = await makeService();
+    tx.order.create.mockImplementationOnce(async ({ data }: { data: Record<string, unknown> }) => {
+      const saved = { ...order, province: data.province, district: data.district };
+      prisma.order.findFirst.mockResolvedValueOnce(saved);
+      return saved;
+    });
+    const dto = request();
+    const created = await service.create(userId, { ...dto, recipient: { ...dto.recipient, district: 'Phường Bến Nghé' } });
+    expect(created).toMatchObject({ province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' });
+    const detail = await service.detail(userId, created.id);
+    expect(detail).toMatchObject({ province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' });
+  });
+});
+
+
+describe('PRJ-P6-BD1-5.3 - kit checkout', () => {
+  const snapshot = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 1 }] };
+  async function setupKit(version: number, currentVersion: number, input: unknown = snapshot) {
+    const data = await makeService();
+    const kitItem = { ...structuredClone(item), kitGroupId: 'kit-a', ruleSetVersion: version, kitSnapshot: input };
+    data.tx.cartItem.findMany.mockResolvedValue([kitItem]);
+    data.orders.preview.mockResolvedValue({ ...preview(), lines: [kitItem] });
+    Object.assign(data.tx, { ruleSet: { findFirst: vi.fn().mockResolvedValue({ version: currentVersion }) } });
+    return data;
+  }
+  it('rejects changed rules before creating an order', async () => {
+    const { service, tx } = await setupKit(3, 4);
+    await expect(service.create(userId, request())).rejects.toMatchObject({
+      status: 409, response: { code: 'RULESET_CHANGED', oldVersion: 3, newVersion: 4 },
+    });
+    expect(tx.order.create).not.toHaveBeenCalled();
+    expect(tx.cartItem.deleteMany).not.toHaveBeenCalled();
+  });
+  it('writes version and kit input snapshot to order items', async () => {
+    const { service, tx } = await setupKit(3, 3);
+    await service.create(userId, request());
+    expect(tx.order.create).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({
+      items: { create: [expect.objectContaining({ ruleSetVersion: 3, kitSnapshot: snapshot })] },
+    }) }));
+  });
+  it('rejects a kit without the input snapshot', async () => {
+    const { service, tx } = await setupKit(3, 3, null);
+    await expect(service.create(userId, request())).rejects.toMatchObject({ status: 409, response: { code: 'KIT_SNAPSHOT_REQUIRED' } });
+    expect(tx.order.create).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('PRJ-P6-BD1-5.4 - cancel pending payments', () => {
+  it('expires unpaid payment records when a customer cancels an unpaid order', async () => {
+    const { service, tx } = await makeService();
+    await service.cancel(userId, 'order-a');
+    expect(tx.payment.updateMany).toHaveBeenCalledWith({
+      where: { orderId: 'order-a', status: 'UNPAID' }, data: { status: 'EXPIRED' },
+    });
+    expect(tx.order.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      data: { status: 'CANCELLED' },
+    }));
+  });
+  it('does not update payments when the order cannot be cancelled', async () => {
+    const { service, tx } = await makeService();
+    tx.order.updateMany.mockResolvedValueOnce({ count: 0 });
+    await expect(service.cancel(userId, 'order-a')).rejects.toMatchObject({ status: 409 });
+    expect(tx.payment.updateMany).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('shipping changes during checkout', () => {
+  it('requires confirmation if the configured fee changed after preview', async () => {
+    const { service, tx } = await makeService();
+    tx.shippingRate.findUnique.mockResolvedValueOnce({ fee: 25000, freeFromValue: 500000 });
+    await expect(service.create(userId, request())).rejects.toMatchObject({ status: 409, response: expect.objectContaining({ code: 'CONFIRM_REQUIRED' }) });
+    expect(tx.order.create).not.toHaveBeenCalled();
   });
 });

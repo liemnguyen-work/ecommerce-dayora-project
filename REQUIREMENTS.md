@@ -648,4 +648,4 @@ Các điểm dễ mất điểm:
 - Phụ lục: GitHub, website, database, setup guide, demo account, screenshots, test cases, nhật ký AI ([docs/ai-logs](docs/ai-logs/AI_USAGE_LOG.md)), nguồn tài nguyên ([SOURCE-INVENTORY](docs/SOURCE-INVENTORY.md)).
 - Link phải truy cập được lúc chấm. Commit dồn cuối kỳ không hợp lệ.
 - Bảo vệ: GV yêu cầu sửa code trực tiếp (1 chức năng đơn giản + 1 nâng cao).
-- Bài tập trên lớp có hạn riêng, làm trước task đồ án ([ASSIGNMENTS](docs/ASSIGNMENTS.md)).
+- Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md), không thuộc bản phát hành đồ án; lịch sử phân công vẫn được giữ.

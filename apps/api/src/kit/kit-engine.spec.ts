@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 // TDD: the engine will be supplied in the next steps. Each case imports it
 // separately so Vitest reports which acceptance cases cannot run yet.
-const loadEngine = () => import('./kit-engine.js');
+const loadEngine = async () => {
+  const engine = await import('./kit-engine.js');
+  return { ...engine, buildKitSnapshot: (input: Parameters<typeof engine.buildKitSnapshot>[0], rules: Parameters<typeof engine.buildKitSnapshot>[1], skus: Parameters<typeof engine.buildKitSnapshot>[2]) => engine.buildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null }) };
+};
 
 const rules = [
   { id: 'PICNIC:drink', scenario: 'PICNIC', useType: 'drink', mode: 'personal', kind: 'ESSENTIAL', perPerson: 1 },
@@ -80,9 +83,9 @@ describe('Kit engine R01–R05 — PRJ-P4-BD1-1', () => {
 
   it('báo vượt ngân sách không bỏ thiết yếu', async () => {
     const { buildKitSnapshot } = await loadEngine();
-    const result = buildKitSnapshot(input(1, { budget: 0 }), rules, skus);
+    const result = buildKitSnapshot(input(1, { budget: 1 }), rules, skus);
     expect(result).toMatchObject({ overBudget: true, complete: true });
-    expect(result.overBy).toBe(result.total);
+    expect(result.overBy).toBe(result.total - 1);
     expect(line(result, 'drink')).toMatchObject({ quantity: 1 });
   });
 

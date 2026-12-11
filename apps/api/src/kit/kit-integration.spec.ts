@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { AdjustKitDto } from './kit.dto.js';
-import { buildKitSnapshot, eligible, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
+import { buildKitSnapshot as engineBuildKitSnapshot, eligible, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
+
+const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };
 const sku: KitSku = { id: 'seat', code: 'seat', useType: 'seating', scenarios: ['PICNIC'], price: 10, unitQty: 1, capacityPeople: 4, status: 'ACTIVE', stock: 2, reserved: 0 };
