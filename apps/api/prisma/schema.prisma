@@ -360,3 +360,6 @@ model RuleChangeLog {
 
   ruleSet RuleSet @relation(fields: [ruleSetId], references: [id])
 }
+model CiInvalidProbe {
+  id NoSuchPrismaType @id
+}
