@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth.tsx';
 import { api } from '../lib/api.ts';
 import '../catalog.css';
 
-type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan';
+type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan' | 'danh-gia';
 
 const sections: [Section, string][] = [
   ['tong-quan', 'Tổng quan'],
@@ -14,6 +14,7 @@ const sections: [Section, string][] = [
   ['khuyen-mai', 'Khuyến mãi'],
   ['quy-tac', 'Quy tắc Kit'],
   ['tai-khoan', 'Tài khoản'],
+  ['danh-gia', 'Đánh giá'],
 ];
 
 const errText = (error: unknown): string =>
@@ -88,12 +89,110 @@ const skuUseTypeLabels: Record<string, string> = {
   cleaning: 'Vệ sinh', cooler: 'Giữ lạnh', mat_accessory: 'Phụ kiện thảm', used_items: 'Đựng đồ đã dùng',
 };
 
+type AdminCategory = { id: string; name: string; code: string; sortOrder: number };
+
+function categorySlug(name: string): string {
+  return name.trim().toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function Categories() {
+  const { data, loading, error, reload } = useLoad<AdminCategory[]>('/admin/categories');
+  const [name, setName] = useState('');
+  const [slug, setSlug] = useState('');
+  const [slugError, setSlugError] = useState('');
+  const [message, setMessage] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const locked = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>, id?: string) {
+    event.preventDefault();
+    if (locked.current) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const categoryName = String(values.get('name') ?? '').trim();
+    const rawOrder = String(values.get('sortOrder') ?? '').trim();
+    const sortOrder = Number(rawOrder);
+    const code = String(values.get('code') ?? '').trim();
+    setSlugError(''); setActionError(''); setMessage('');
+    if (!categoryName || !rawOrder || !Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 2147483647 || (!id && !code)) {
+      setActionError('Nhập tên, slug và thứ tự hợp lệ (số nguyên không âm).');
+      return;
+    }
+    locked.current = true; setSaving(true);
+    try {
+      await api(id ? `/admin/categories/${encodeURIComponent(id)}` : '/admin/categories', {
+        method: id ? 'PATCH' : 'POST', body: JSON.stringify({ name: categoryName, sortOrder, ...(!id ? { code } : {}) }),
+      });
+      if (!id) { form.reset(); setName(''); setSlug(''); }
+      setMessage(id ? 'Đã cập nhật nhóm hàng.' : 'Đã tạo nhóm hàng.');
+      await reload();
+    } catch (err: unknown) {
+      if (!id && (err as { status?: number })?.status === 409) setSlugError('Slug này đã tồn tại. Vui lòng chọn slug khác.');
+      else setActionError(errText(err));
+    } finally { locked.current = false; setSaving(false); }
+  }
+
+  return <section className="space-y-4 rounded-2xl border border-ink/15 bg-white/40 p-4 text-sm sm:p-5" aria-labelledby="categories-heading" aria-busy={loading || saving}>
+    <div><h2 id="categories-heading" className="text-base font-bold">Nhóm hàng</h2><p className="mt-1 text-ink/70">Tạo nhóm mới hoặc cập nhật tên và thứ tự hiển thị.</p></div>
+    <form onSubmit={event => { void submit(event); }} className="grid gap-3 rounded-xl bg-leaf/30 p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_auto] lg:items-end">
+      <label className="grid min-w-0 gap-1">Tên nhóm<input className="admin-input !w-full" name="name" required value={name} onChange={event => { setName(event.target.value); setSlug(categorySlug(event.target.value)); setSlugError(''); }} /></label>
+      <label className="grid min-w-0 gap-1">Slug (mã nhóm)<input className="admin-input !w-full" name="code" required value={slug} onChange={event => { setSlug(event.target.value); setSlugError(''); }} aria-invalid={Boolean(slugError)} aria-describedby={slugError ? 'category-slug-error' : undefined} />{slugError && <span id="category-slug-error" role="alert" className="text-sm text-berry">{slugError}</span>}</label>
+      <label className="grid min-w-0 gap-1">Thứ tự<input className="admin-input !w-full" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={0} required /></label>
+      <button className="admin-button whitespace-nowrap" type="submit" disabled={saving || loading}>Tạo nhóm</button>
+    </form>
+    {message && <p role="status">{message}</p>}{actionError && <p role="alert" className="text-berry">{actionError}</p>}{loading && <p role="status">Đang tải nhóm hàng…</p>}{error && <p role="alert" className="text-berry">{error}</p>}
+    {data && (data.length ? <div className="space-y-2">{[...data].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'vi')).map(category => <form key={category.id} onSubmit={event => { void submit(event, category.id); }} className="grid gap-3 rounded-xl border border-ink/10 bg-paper p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_7rem_auto] lg:items-end">
+      <label className="grid min-w-0 gap-1">Tên nhóm<input className="admin-input !w-full" name="name" defaultValue={category.name} required /></label>
+      <p className="grid min-w-0 gap-1"><span className="text-ink/70">Slug (mã nhóm)</span><span className="min-h-10 break-all rounded-lg bg-leaf/30 px-3 py-2 font-semibold">{category.code}</span></p>
+      <label className="grid min-w-0 gap-1">Thứ tự<input className="admin-input !w-full" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={category.sortOrder} required /></label>
+      <button className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50" type="submit" disabled={saving || loading}>Lưu<span className="sr-only"> {category.name}</span></button>
+    </form>)}</div> : <p>Chưa có nhóm hàng.</p>)}
+    {error && <button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button>}
+  </section>;
+}
+
 function Products() {
   const { data, error, loading, reload } = useLoad<AdminProduct[]>('/admin/products');
   const [msg, setMsg] = useState('');
   const [actionError, setActionError] = useState('');
   const [saving, setSaving] = useState(false);
   const locked = useRef(false);
+
+  async function createSku(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (locked.current) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const code = String(values.get('code') ?? '').trim().toUpperCase();
+    const color = String(values.get('color') ?? '').trim();
+    const unit = String(values.get('unit') ?? '').trim();
+    const productId = String(values.get('productId') ?? '');
+    const useType = String(values.get('useType') ?? '');
+    const price = Number(values.get('price'));
+    const stock = Number(values.get('stock'));
+    const optional: Record<string, number> = {};
+    for (const key of ['lengthCm', 'widthCm', 'heightCm', 'capacityPeople']) {
+      const raw = String(values.get(key) ?? '').trim();
+      if (!raw) continue;
+      const value = Number(raw);
+      if (!Number.isFinite(value) || value < 0 || (key === 'capacityPeople' ? !Number.isInteger(value) || value > 2147483647 : value > 99999.9 || Math.abs(value * 10 - Math.round(value * 10)) > 1e-7)) {
+        setActionError('Kích thước cần không âm, tối đa một chữ số thập phân; sức chứa phải là số nguyên không âm.'); return;
+      }
+      optional[key] = value;
+    }
+    if (!/^DAY-[A-Z]{2}-[0-9]{3}$/.test(code) || !productId || !color || !unit || !useType || ![price, stock].every(value => Number.isInteger(value) && value >= 0 && value <= 2147483647)) {
+      setActionError('Nhập đủ thông tin; mã SKU dạng DAY-XX-001, giá và tồn là số nguyên không âm.'); return;
+    }
+    locked.current = true; setSaving(true); setMsg(''); setActionError('');
+    try {
+      await api('/admin/skus', { method: 'POST', body: JSON.stringify({ productId, code, color, unit, useType, price, stock, ...optional }) });
+      form.reset();
+      setMsg(`Đã tạo SKU ${code}.`);
+      await reload();
+    } catch (error: unknown) { setActionError(errText(error)); }
+    finally { locked.current = false; setSaving(false); }
+  }
 
   async function mutate(path: string, body?: object) {
     if (locked.current) return;
@@ -151,6 +250,22 @@ function Products() {
 
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
+      <Categories />
+      <section className="space-y-3 rounded-2xl border border-ink/15 bg-white/40 p-4 text-sm sm:p-5" aria-labelledby="create-sku-heading">
+        <h2 id="create-sku-heading" className="text-base font-bold">Tạo SKU cho sản phẩm</h2>
+        <form onSubmit={event => { void createSku(event); }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="grid gap-1">Sản phẩm<select name="productId" className="admin-input !w-full" required defaultValue=""><option value="" disabled>Chọn sản phẩm</option>{data?.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>
+          <label className="grid gap-1">Mã SKU<input name="code" className="admin-input !w-full" required pattern="DAY-[A-Za-z]{2}-[0-9]{3}" placeholder="DAY-XX-001" /></label>
+          <label className="grid gap-1">Màu<input name="color" className="admin-input !w-full" required /></label>
+          <label className="grid gap-1">Đơn vị<input name="unit" className="admin-input !w-full" required placeholder="Ví dụ: cái" /></label>
+          <label className="grid gap-1">Công dụng<select name="useType" className="admin-input !w-full" defaultValue="" required><option value="" disabled>Chọn công dụng</option>{Object.entries(skuUseTypeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="grid gap-1">Giá (đ)<input name="price" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} required /></label>
+          <label className="grid gap-1">Tồn kho<input name="stock" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} required /></label>
+          {(['lengthCm', 'widthCm', 'heightCm'] as const).map((field, index) => <label key={field} className="grid gap-1">{['Dài (cm)', 'Rộng (cm)', 'Cao (cm)'][index]}<input name={field} className="admin-input !w-full" type="number" min={0} max={99999.9} step="0.1" /></label>)}
+          <label className="grid gap-1">Sức chứa (người)<input name="capacityPeople" className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} /></label>
+          <button type="submit" className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] disabled:opacity-50" disabled={saving || loading || !data?.length}>{saving ? 'Đang xử lý…' : 'Tạo SKU'}</button>
+        </form>
+      </section>
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       {loading && <p role="status">Đang tải…</p>}
@@ -181,7 +296,7 @@ function Products() {
                     <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
                     <td data-label="Đang giữ" className="p-3">{sku.reserved}</td>
-                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
+                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={`${buttonClass} !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50`}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
                   </tr>;
                 })}
               </Fragment>)}
@@ -310,12 +425,57 @@ type VoucherItem = {
   minOrderValue: number | null;
   usageLimit: number | null;
   usedCount: number;
+  startsAt: string;
+  perUserLimit: number | null;
   endsAt: string;
   isActive: boolean;
   status: string;
 };
 
 const formatPrice = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
+
+function localDateTime(value: string | null): string {
+  if (!value) return '';
+  const date = new Date(value);
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 19);
+}
+
+function VoucherEdit({ voucher, onSaved, onClose }: { voucher: VoucherItem; onSaved: () => Promise<void>; onClose: () => void }) {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const lock = useRef(false);
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (lock.current) return;
+    const values = new FormData(event.currentTarget);
+    const description = String(values.get('description') ?? '').trim();
+    const from = String(values.get('startsAt') ?? '');
+    const to = String(values.get('endsAt') ?? '');
+    if (!description || !from || !to || new Date(from).getTime() >= new Date(to).getTime()) { setError('Nhập mô tả và khoảng thời gian hợp lệ.'); return; }
+    const body: Record<string, string | number | null> = { description };
+    for (const field of ['usageLimit', 'perUserLimit', 'minOrderValue', 'maxDiscount']) {
+      const raw = String(values.get(field) ?? '').trim();
+      const value = raw ? Number(raw) : null;
+      if (value !== null && (!Number.isSafeInteger(value) || value < 0 || value > 2147483647)) { setError('Giới hạn và ngưỡng phải là số nguyên không âm.'); return; }
+      body[field] = value;
+    }
+    if (from !== localDateTime(voucher.startsAt)) body.startsAt = new Date(from).toISOString();
+    if (to !== localDateTime(voucher.endsAt)) body.endsAt = new Date(to).toISOString();
+    lock.current = true; setSaving(true); setError(''); setMessage('');
+    try { await api(`/admin/vouchers/${encodeURIComponent(voucher.id)}`, { method: 'PATCH', body: JSON.stringify(body) }); await onSaved(); setMessage('Đã cập nhật voucher.'); }
+    catch (err: unknown) { setError(errText(err)); }
+    finally { lock.current = false; setSaving(false); }
+  }
+  return <form onSubmit={event => { void save(event); }} className="grid gap-3 sm:grid-cols-2" aria-label={`Sửa voucher ${voucher.code}`}>
+    <label className="grid gap-1">Mô tả<input name="description" className="admin-input !w-full" defaultValue={voucher.description ?? ''} required /></label>
+    <label className="grid gap-1">Bắt đầu<input name="startsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(voucher.startsAt)} required /></label>
+    <label className="grid gap-1">Hết hạn<input name="endsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(voucher.endsAt)} required /></label>
+    {([['usageLimit', 'Tổng lượt dùng', voucher.usageLimit], ['perUserLimit', 'Lượt mỗi tài khoản', voucher.perUserLimit], ['minOrderValue', 'Đơn tối thiểu (đ)', voucher.minOrderValue], ['maxDiscount', 'Trần giảm (đ)', voucher.maxDiscount]] as const).map(([field, label, value]) => <label key={field} className="grid gap-1">{label}<input name={field} className="admin-input !w-full" type="number" min={0} max={2147483647} step={1} defaultValue={value ?? ''} placeholder="Không giới hạn" /></label>)}
+    <p className="text-sm sm:col-span-2">Để trống giới hạn hoặc ngưỡng để bỏ giá trị. Thời gian theo múi giờ trên máy.</p><div className="flex flex-wrap gap-2"><button type="submit" className="admin-button" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu voucher'}</button><button type="button" className="admin-button" disabled={saving} onClick={onClose}>Đóng</button></div>{error && <p role="alert" className="text-berry">{error}</p>}{message && <p role="status">{message}</p>}
+  </form>;
+}
 
 type DashboardData = {
   revenue: number;
@@ -419,6 +579,7 @@ function Vouchers() {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('');
+  const [editingId, setEditingId] = useState<string | null>(null);
   const params = new URLSearchParams({ page: String(page) });
   if (query) params.set('q', query);
   if (status) params.set('status', status);
@@ -535,7 +696,7 @@ function Vouchers() {
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       <div className="flex flex-wrap items-end gap-3">
         <SearchBox label="Tìm mã voucher" placeholder="Nhập mã voucher" maxLength={100} onSearch={value => { setQuery(value.trim()); setPage(1); }} />
-        <label className="grid w-full gap-2 font-semibold sm:w-52">Trạng thái<select className="admin-input !w-full" value={status} onChange={event => { setStatus(event.target.value); setPage(1); }}><option value="">Tất cả trạng thái</option><option value="active">Đang hiệu lực</option><option value="scheduled">Chưa bắt đầu</option><option value="expired">Đã hết hạn</option><option value="disabled">Đã tắt</option></select></label>
+        <label className="grid w-full gap-2 font-semibold sm:w-48">Trạng thái<select className="admin-input !w-full" value={status} onChange={event => { setStatus(event.target.value); setPage(1); setEditingId(null); }}><option value="">Tất cả trạng thái</option><option value="active">Đang hiệu lực</option><option value="scheduled">Chưa bắt đầu</option><option value="expired">Đã hết hạn</option><option value="disabled">Đã tắt</option></select></label>
       </div>
       {loading && <p role="status" className="shop-muted">Đang tải…</p>}
       {error && <p role="alert" className="text-berry">{error}</p>}
@@ -545,9 +706,9 @@ function Vouchers() {
           <div className="admin-table-wrap" tabIndex={0} role="region" aria-label="Danh sách voucher, cuộn ngang để xem thêm">
             <table className="admin-table admin-cards">
               <caption className="sr-only">Mã giảm giá, điều kiện và trạng thái từ hệ thống</caption>
-              <thead><tr>{['Mã', 'Giảm', 'Điều kiện', 'Đã dùng', 'Hết hạn', 'Trạng thái'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+              <thead><tr>{['Mã', 'Giảm', 'Điều kiện', 'Đã dùng', 'Hết hạn', 'Trạng thái', 'Sửa'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
               <tbody>{data.items.map(voucher => (
-                <tr key={voucher.id}>
+                <Fragment key={voucher.id}><tr>
                   <th scope="row" data-label="Mã"><span className="block font-semibold">{voucher.code}</span><span className="block text-sm font-normal">{voucher.description}</span></th>
                   <td data-label="Giảm">{voucher.percentOff !== null
                     ? <>{voucher.percentOff}%{voucher.maxDiscount !== null && <span className="block">Tối đa {formatPrice(voucher.maxDiscount)}</span>}</>
@@ -556,7 +717,8 @@ function Vouchers() {
                   <td data-label="Đã dùng">{voucher.usedCount}/{voucher.usageLimit ?? '∞'}</td>
                   <td data-label="Hết hạn"><time dateTime={voucher.endsAt}>{new Date(voucher.endsAt).toLocaleDateString('vi-VN')}</time></td>
                   <td data-label="Trạng thái"><span className="block">{statusLabels[voucher.status] ?? voucher.status}</span><label className="inline-flex min-h-11 items-center gap-2"><input type="checkbox" checked={voucher.isActive} disabled={sending || loading} onChange={event => { void toggle(voucher.id, event.target.checked); }} aria-label={`Bật hoặc tắt voucher ${voucher.code}`} className="h-5 w-5 accent-ink" /></label></td>
-                </tr>
+                  <td data-label="Sửa"><button type="button" className="inline-grid min-h-11 min-w-11 place-items-center rounded-full border border-ink/20 hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" aria-label={`Sửa voucher ${voucher.code}`} aria-expanded={editingId === voucher.id} aria-controls={`voucher-edit-${voucher.id}`} onClick={() => setEditingId(editingId === voucher.id ? null : voucher.id)}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m4 20 4-.8L19 8.2 15.8 5 4.8 16zM14.5 6.3l3.2 3.2" /></svg></button></td>
+                </tr>{editingId === voucher.id && <tr id={`voucher-edit-${voucher.id}`} className="admin-detail-row"><td colSpan={7} data-label="Chỉnh sửa"><VoucherEdit voucher={voucher} onClose={() => setEditingId(null)} onSaved={async () => { await reload(); setEditingId(null); setMsg('Đã cập nhật voucher.'); }} /></td></tr>}</Fragment>
               ))}</tbody>
             </table>
           </div>
@@ -576,10 +738,40 @@ type PromotionItem = {
   subtitle: string | null;
   link: string | null;
   endsAt: string | null;
+  startsAt: string | null;
   isActive: boolean;
 };
 
 const validPromotionLink = (value: string) => /^\/(?!\/)[^\\\s\p{Cc}]*$/u.test(value);
+
+function PromotionEdit({ promotion, onSaved }: { promotion: PromotionItem; onSaved: () => Promise<void> }) {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const lock = useRef(false);
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (lock.current) return;
+    const values = new FormData(event.currentTarget);
+    const title = String(values.get('title') ?? '').trim();
+    const subtitle = String(values.get('subtitle') ?? '').trim();
+    const link = String(values.get('link') ?? '').trim();
+    const from = String(values.get('startsAt') ?? '');
+    const to = String(values.get('endsAt') ?? '');
+    if (!title || (link && !validPromotionLink(link)) || (from && to && new Date(from).getTime() >= new Date(to).getTime())) { setError('Kiểm tra tiêu đề, liên kết nội bộ và khoảng thời gian.'); return; }
+    const body: Record<string, string | null> = { title, subtitle: subtitle || null, link: link || null };
+    if (from !== localDateTime(promotion.startsAt)) body.startsAt = from ? new Date(from).toISOString() : null;
+    if (to !== localDateTime(promotion.endsAt)) body.endsAt = to ? new Date(to).toISOString() : null;
+    lock.current = true; setSaving(true); setError('');
+    try { await api(`/admin/promotions/${encodeURIComponent(promotion.id)}`, { method: 'PATCH', body: JSON.stringify(body) }); await onSaved(); }
+    catch (err: unknown) { setError(errText(err)); }
+    finally { lock.current = false; setSaving(false); }
+  }
+  return <details className="mt-2"><summary className="cursor-pointer font-semibold">Sửa khuyến mãi</summary><form onSubmit={event => { void save(event); }} className="mt-3 grid gap-3 sm:grid-cols-2">
+    <label className="grid gap-1">Tiêu đề<input name="title" className="admin-input !w-full" defaultValue={promotion.title} maxLength={120} required /></label><label className="grid gap-1">Mô tả ngắn<input name="subtitle" className="admin-input !w-full" defaultValue={promotion.subtitle ?? ''} maxLength={2000} /></label>
+    <label className="grid gap-1">Liên kết nội bộ<input name="link" className="admin-input !w-full" defaultValue={promotion.link ?? ''} maxLength={2000} /></label><label className="grid gap-1">Bắt đầu<input name="startsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.startsAt)} /></label><label className="grid gap-1">Hết hạn<input name="endsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.endsAt)} /></label>
+    <p className="text-sm sm:col-span-2">Để trống thời gian hoặc liên kết để bỏ giới hạn. Thời gian theo múi giờ trên máy.</p><button type="submit" className="admin-button" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu khuyến mãi'}</button>{error && <p role="alert" className="text-berry">{error}</p>}
+  </form></details>;
+}
 
 function Promotions() {
   const { data, error, loading, reload } = useLoad<PromotionItem[] | { items: PromotionItem[] }>('/admin/promotions');
@@ -675,14 +867,14 @@ function Promotions() {
             <caption className="sr-only">Các chương trình khuyến mãi</caption>
             <thead><tr>{['Tiêu đề', 'Liên kết', 'Hết hạn', 'Bật/Tắt'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{items.map(promotion => (
-              <tr key={promotion.id}>
+              <Fragment key={promotion.id}><tr>
                 <th scope="row" data-label="Tiêu đề"><span className="block font-semibold">{promotion.title}</span><span className="block text-sm font-normal">{promotion.subtitle}</span></th>
                 <td data-label="Liên kết">{promotion.link ? validPromotionLink(promotion.link)
                   ? <Link to={promotion.link} className="break-all underline underline-offset-4">{promotion.link}</Link>
                   : 'Liên kết không hợp lệ' : 'Không có liên kết'}</td>
                 <td data-label="Hết hạn">{promotion.endsAt ? <time dateTime={promotion.endsAt}>{new Date(promotion.endsAt).toLocaleDateString('vi-VN')}</time> : 'Không giới hạn'}</td>
                 <td data-label="Bật/Tắt"><label className="inline-flex min-h-11 items-center gap-2"><span>{promotion.isActive ? 'Đang bật' : 'Đã tắt'}</span><input type="checkbox" checked={promotion.isActive} disabled={loading || sending} onChange={event => { void toggle(promotion.id, event.target.checked); }} aria-label={`Bật hoặc tắt khuyến mãi ${promotion.title}`} className="h-5 w-5 accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink" /></label></td>
-              </tr>
+              </tr><tr className="admin-detail-row"><td colSpan={4} data-label="Chỉnh sửa"><PromotionEdit promotion={promotion} onSaved={async () => { await reload(); setMsg('Đã cập nhật khuyến mãi.'); }} /></td></tr></Fragment>
             ))}</tbody>
           </table>
         </div>
@@ -1199,6 +1391,34 @@ function RuleSets() {
   );
 }
 
+type AdminReview = { id: string; productId: string; rating: number; comment: string | null; createdAt: string; user: { fullName: string } };
+
+function Reviews() {
+  const { data, error, loading, reload } = useLoad<AdminReview[]>('/admin/reviews');
+  const { data: products } = useLoad<AdminProduct[]>('/admin/products');
+  const [deleting, setDeleting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [actionError, setActionError] = useState('');
+  const locked = useRef(false);
+
+  async function remove(review: AdminReview) {
+    if (locked.current || !window.confirm('Xóa đánh giá này? Thao tác không thể hoàn tác.')) return;
+    locked.current = true; setDeleting(true); setMessage(''); setActionError('');
+    try {
+      await api(`/admin/reviews/${encodeURIComponent(review.id)}`, { method: 'DELETE' });
+      await reload();
+      setMessage('Đã xóa đánh giá.');
+    } catch (err: unknown) { setActionError(errText(err)); }
+    finally { locked.current = false; setDeleting(false); }
+  }
+
+  return <div className="mt-6 space-y-4" aria-busy={loading || deleting}>
+    {loading && <p role="status">Đang tải đánh giá…</p>}{error && <p role="alert" className="text-berry">{error}</p>}{actionError && <p role="alert" className="text-berry">{actionError}</p>}{message && <p role="status">{message}</p>}
+    {data && (data.length === 0 ? <p>Chưa có đánh giá.</p> : <div className="admin-table-wrap"><table className="admin-table admin-cards"><caption className="sr-only">Đánh giá mới nhất</caption><thead><tr>{['Sản phẩm', 'Số sao', 'Nội dung', 'Người viết', 'Ngày', 'Thao tác'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead><tbody>{data.map(review => <tr key={review.id}><th scope="row" data-label="Sản phẩm">{products?.find(product => product.id === review.productId)?.name ?? `Mã sản phẩm: ${review.productId}`}</th><td data-label="Số sao">{review.rating}/5</td><td data-label="Nội dung" className="whitespace-pre-wrap break-words">{review.comment || 'Không có nội dung'}</td><td data-label="Người viết">{review.user?.fullName || 'Chưa có thông tin'}</td><td data-label="Ngày"><time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('vi-VN')}</time></td><td data-label="Thao tác"><button className="admin-button" type="button" disabled={deleting} onClick={() => { void remove(review); }} aria-label={`Xóa đánh giá ${review.id}`}>Xóa</button></td></tr>)}</tbody></table></div>)}
+    <button type="button" className="admin-button" disabled={loading || deleting} onClick={() => { void reload(); }}>{error ? 'Thử lại' : 'Tải lại'}</button>
+  </div>;
+}
+
 export default function AdminPage() {
   const { user, loading } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -1254,6 +1474,8 @@ export default function AdminPage() {
                 ? <Vouchers />
                 : section === 'khuyen-mai'
                   ? <Promotions />
+                  : section === 'danh-gia'
+                    ? <Reviews />
                   : section === 'quy-tac'
                     ? <RuleSets />
                     : <Dashboard />}
