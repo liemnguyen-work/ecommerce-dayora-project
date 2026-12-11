@@ -6,27 +6,27 @@ tags: [team, roadmap]
 Nhóm tự xây DAYORA trong repo này theo 8 phase ([PHASES](../phases/PHASES.md)): P0 nền móng → P1 catalog, tài khoản → P2 giỏ, checkout → P3 SePay, đơn hàng → P4 Kit Builder → P5 quản trị, bảo mật → P6 kiểm thử tổng, Innovation → P7 đóng gói, bảo vệ.
 
 Đọc kèm:
-- [ASSIGNMENTS](ASSIGNMENTS.md): bài tập trên lớp theo buổi. **Bài tập trong phase làm trước, task đồ án làm sau.**
+- [Lưu trữ bài tập cũ](history/HOMEWORK-ARCHIVE.md): giữ mốc và bằng chứng; không thuộc công việc phát hành hiện hành.
 - [LEARNING-PATH](learning/LEARNING-PATH.md): cách học, 7 bước prompt, nhật ký AI.
 - [PITFALLS](learning/PITFALLS.md): lỗi hay gặp, để tránh từ đầu.
 - Yêu cầu: [REQUIREMENTS](../REQUIREMENTS.md) (FR01–FR18), quyết định: [DECISIONS](DECISIONS.md).
 
-## Hai loại task
+## Task đồ án và dữ liệu bài tập lịch sử
 | Loại | Mã | Nhánh | Label | Ưu tiên |
 |---|---|---|---|---|
-| Bài tập trên lớp | `HW-P<phase>-<VAI>-<số>` | `hw/p<phase>-<vai>-<số>` | `homework` | Làm trước trong phase |
-| Đồ án | `PRJ-P<phase>-<VAI>-<số>` | `prj/p<phase>-<vai>-<số>` | `project` | Sau khi bài tập của mình trong phase đã merge |
+| Bài tập trên lớp | `HW-P<phase>-<VAI>-<số>` | `hw/p<phase>-<vai>-<số>` | `homework` | Chỉ giữ để truy vết lịch sử |
+| Đồ án | `PRJ-P<phase>-<VAI>-<số>` | `prj/p<phase>-<vai>-<số>` | `project` | Theo phụ thuộc đã ghi và phạm vi đồ án |
 
-Cột "Phải merge trước" giữ thứ tự này: task đồ án đầu tiên của mỗi người phụ thuộc task bài tập của chính người đó. Bài tập chiếm thời gian của phase thì PM dời task đồ án và ghi vào [CHANGELOG](CHANGELOG.md).
+Cột "Phải merge trước" giữ nguyên các phụ thuộc đã ghi, kể cả mã bài tập lịch sử. Đợt dọn không sửa ID, tiêu chí hay số liệu đóng góp. Các dòng HW không phải yêu cầu làm lại bài tập trong bản phát hành hiện hành.
 
 ## Quy trình một task
-Chi tiết từng task PRJ (file phải viết, các bước, tiêu chí xong) nằm ở mục 6 trong file phase của người phụ trách: `docs/learning/<VAI>-<Tên>/LP-<VAI>-<Tên>-P<số>.md` (việc P0 nằm trong `LP-<VAI>-<Tên>.md`). Chi tiết task bài tập nằm trong hướng dẫn của buổi đó (Buổi 2: [SESSION2-GUIDE](SESSION2-GUIDE.md)).
+Chi tiết từng task PRJ (file phải viết, các bước, tiêu chí xong) nằm ở mục 6 trong file phase của người phụ trách: `docs/learning/<VAI>-<Tên>/LP-<VAI>-<Tên>-P<số>.md` (việc P0 nằm trong `LP-<VAI>-<Tên>.md`). Chi tiết bài tập chỉ tham khảo tại [hướng dẫn lịch sử](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/SESSION2-GUIDE.md).
 
 1. **Nhận việc:** PM tạo issue đúng mã (`npm run roadmap:issues`). Bạn tự gán issue cho mình. Kiểm tra cột "Phải merge trước" đã xong.
 2. **Tạo nhánh:**
    ```bash
    git checkout main && git pull
-   git checkout -b prj/<mã-task-viết-thường>     # bài tập: hw/<mã-task-viết-thường>
+   git checkout -b prj/<mã-task-viết-thường>
    ```
 3. **Viết test hoặc ca kiểm thử trước** (cột "Kiểm chứng"):
    - Có tên file test: viết test cạnh file code, commit riêng `test(<phạm vi>): thêm test cho <mã task>`. Lúc này `npm test` đỏ: việc của bạn là làm nó xanh.
@@ -43,7 +43,6 @@ Chi tiết từng task PRJ (file phải viết, các bước, tiêu chí xong) n
    npm run build
    ```
    - Giao diện: ảnh 1366 px và 390 px, đối chiếu [DESIGN-SYSTEM](DESIGN-SYSTEM.md).
-   - Bài tập Buổi 2: `python tools/check-session2.py session2`.
 6. **Mở PR** về `main`. Mô tả gồm:
    - `Closes #<số issue>`;
    - lệnh đã chạy và kết quả;
@@ -102,11 +101,11 @@ Mỗi lần dùng mã hay ý tưởng từ nguồn ngoài, ghi rõ trong PR và 
 
 ### P0 Khởi động (28/10–03/11)
 
-**Bài tập trên lớp (làm trước): Buổi 2, hạn 04/11/2026.** Hướng dẫn và phân công: [SESSION2-GUIDE](SESSION2-GUIDE.md).
+**Bài tập Buổi 2: dữ liệu lịch sử, không thuộc bản phát hành hiện hành.** Giữ các dòng dưới để script và thống kê không mất định danh. [Mốc lưu trữ](history/HOMEWORK-ARCHIVE.md). Các đường dẫn trong nội dung task là đường dẫn ở phiên bản cũ, không phải file cần tạo lại.
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
 |---|---|---|---|---|
-| HW-P0-PM-1 | PM Liêm | Buổi 2 · B1 kế hoạch `session2/docs/plan.md` ([hướng dẫn](SESSION2-GUIDE.md)) | — | — |
+| HW-P0-PM-1 | PM Liêm | Buổi 2 · B1 kế hoạch `session2/docs/plan.md` ([hướng dẫn](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/SESSION2-GUIDE.md)) | — | — |
 | HW-P0-DO-1 | DO Kiệt | Buổi 2 · B2 khung thư mục, 4 file HTML rỗng, ảnh, quy ước đặt tên, gác cổng PR | `check-session2.py` chạy được | HW-P0-PM-1 |
 | HW-P0-PD-1 | PD Đạt | Buổi 2 · B3 `session2/docs/ui-design.md`, biến màu/font/khoảng cách | — | HW-P0-DO-1 |
 | HW-P0-FD1-1 | FD1 Thành | Buổi 2 · B4 header, menu, banner, footer; trang chủ `index.html` | `check-session2.py` không lỗi ở `index.html` | HW-P0-PD-1 |
@@ -125,7 +124,7 @@ Mỗi lần dùng mã hay ý tưởng từ nguồn ngoài, ghi rõ trong PR và 
 
 ### P1 Catalog, tài khoản, giao diện nền (04/11–10/11)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
@@ -151,7 +150,7 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 
 ### P2 Giỏ hàng, voucher, phí giao, checkout (11/11–17/11)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
@@ -173,7 +172,7 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 
 ### P3 Thanh toán SePay, đơn hàng, đánh giá (18/11–24/11)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
@@ -193,7 +192,7 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 
 ### P4 Kit Builder (25/11–01/12)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
@@ -211,7 +210,7 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 
 ### P5 Quản trị quy tắc, dashboard, bảo mật (02/12–08/12)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 
 | Mã | Người | Việc | Kiểm chứng (test nhóm tự viết) | Phải merge trước |
@@ -228,7 +227,7 @@ Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSI
 
 ### P6 Kiểm thử tổng, Innovation (09/12–15/12)
 
-Bài tập trên lớp: chưa có. Khi GV giao, PM thêm vào [ASSIGNMENTS](ASSIGNMENTS.md) và thêm task `HW-P<n>-*` vào đầu bảng.
+Phạm vi hiện hành: các task đồ án trong bảng; bài tập được quản lý ngoài phiên bản phát hành này.
 
 Innovation (thay FR18) chỉ làm khi nhóm chốt ở cuối P5 và ghi vào [DECISIONS](DECISIONS.md) D11. Các task P6 dưới đây là phương án đề xuất; nhóm có thể đổi.
 

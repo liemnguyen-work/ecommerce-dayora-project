@@ -3,7 +3,7 @@ tags: [changelog]
 ---
 # CHANGELOG — Thay đổi phạm vi và quyết định
 
-Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi ở đây và giải thích tác động. Gồm cả việc dời task đồ án vì bài tập trên lớp ([ASSIGNMENTS](ASSIGNMENTS.md)). Về [HOME](../HOME.md).
+Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi ở đây và giải thích tác động. Bài tập cũ đã [lưu riêng](history/HOMEWORK-ARCHIVE.md); các bản ghi thay đổi trước đây được giữ. Về [HOME](../HOME.md).
 
 | Ngày | Thay đổi | Lý do | Tác động (chức năng, test, tiến độ) | Người duyệt |
 |---|---|---|---|---|
@@ -25,3 +25,6 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 | 10/12/2026 | Add nullable `CartItem.ruleSetVersion` (migration `20261210223000_cart_rule_version`) | Preserve kit rule version in cart | Applied to shared Supabase DAYORA; old cart items remain nullable; frontend must run `npm run db:migrate -w api` after merge | Pending review |
 
 | 10/12/2026 | Add nullable `CartItem.kitSnapshot` (migration `20261210224500_cart_kit_snapshot`) | Preserve kit inputs for checkout | Applied to Supabase DAYORA; frontend must send snapshot and run `npm run db:migrate -w api` after merge | Pending review |
+
+
+| 11/12/2026 | Lưu riêng bài tập và cấu hình công cụ cũ; cập nhật tài liệu theo Codex | Liêm yêu cầu repo tập trung vào đồ án DAYORA | ZIP 155 tệp đã kiểm; giữ apps, lịch sử Git, log cũ và 88 task; bỏ kiểm Buổi 2; link GitHub Pages bài tập có thể ngừng khi merge. Xem [ghi nhận lưu trữ](history/HOMEWORK-ARCHIVE.md). Chưa commit/push hoặc nghiệm thu web | Liêm đồng ý phạm vi; kết quả chờ Liêm review |

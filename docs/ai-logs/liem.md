@@ -9421,3 +9421,107 @@ AI đối chiếu 10 lượt đọc issue, bảng ROLES và endpoint khả năng
 - Năm marker/mã task/trạng thái đúng; bốn assignee có giá trị đúng, một ô Châu trống có chú thích.
 - Link nội bộ và git diff --check đạt; không chạy test ứng dụng cho thay đổi tài liệu chỉ đối chiếu.
 - Nhật ký nối thêm giữ nguyên byte trước; không đưa tên/đích ngoài phạm vi vào bằng chứng.
+
+
+---
+
+## P6 - Dọn repo và lưu riêng bài tập / LIEM-20261211-REPOCLEANUP-001
+
+* Thời gian ghi: 2026-12-11T15:04:41+07:00
+* Thời gian thực hiện: Lượt dọn repo theo yêu cầu trực tiếp của Liêm trong chat này; không hồi cứu các lượt khác.
+* Mã phiên nhật ký: LIEM-20261211-REPOCLEANUP
+* Người prompt: Nguyễn Thanh Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: Dọn tài liệu và cấu trúc repo theo phạm vi Liêm đã xác nhận; chưa tạo Issue/PR mới.
+
+### Công cụ
+
+Codex, Git, GitHub CLI, Python, Node.js và công cụ GitHub chỉ đọc.
+
+### Mục đích
+
+Để repo tập trung vào đồ án DAYORA và Codex; lưu riêng bài tập Buổi 2–3, bỏ cấu hình công cụ không dùng, cập nhật hướng dẫn và giữ mã ứng dụng, lịch sử đóng góp, minh chứng và log cũ.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu thực hiện prompt dọn repo đã soạn trong chat: lưu riêng bài tập, xóa CLAUDE.md/.claude/session2/session3/bộ kiểm Buổi 2/hướng dẫn bài tập, cập nhật tài liệu liên quan, không đổi code đồ án, không viết lại Git hoặc log cũ; để thay đổi chưa commit cho Liêm kiểm tra.
+
+### Kết quả đề xuất
+
+Đã tạo nhánh chore/repo-cleanup-codex và worktree riêng từ origin/main 7b9e2eae28b0ef88d02b7da28d391902e7c5d00a. Bản Desktop đang ở setup/accounts-pm có năm tệp thay đổi; không chuyển nhánh hoặc sửa bản Desktop. Tạo ZIP dayora-bai-tap-va-claude-20261211-145739.zip ngoài repo, kiểm 155 tệp bằng SHA-256 và đọc lại ZIP trước khi xóa đúng 155 tệp trong phạm vi. Bỏ cả docs/ASSIGNMENTS.md vì chỉ quản lý bài tập; bản gốc nằm trong ZIP và commit nguồn.
+
+Cập nhật tài liệu lõi, hướng dẫn Codex, mẫu PR, checklist phát hành và hướng dẫn phase. Tạo docs/history/HOMEWORK-ARCHIVE.md dẫn link gắn commit. Script roadmap-issues giữ hướng dẫn PRJ, thay phần tham khảo HW bằng nguồn lịch sử; không chạy --apply. Giữ toàn bộ 88 task nguồn (78 PRJ, 10 HW), phụ thuộc, người làm và nội dung hướng dẫn task PRJ. Không sửa apps, database, cấu hình deploy, tài nguyên hoặc kết quả đóng góp.
+
+### Phản biện
+
+AI tự rà diff và phụ thuộc. Giữ mã HW để script không mất định danh và phụ thuộc; giữ nguyên các snapshot, ảnh báo cáo/kiểm thử và tham chiếu trong log cũ. Tìm thêm và bỏ checklist BTVN 3 trong mẫu PR. Không coi dọn repo là nghiệm thu chức năng. Chưa có reviewer con người kiểm tra bản thay đổi này.
+
+### Quyết định của nhóm
+
+Liêm trực tiếp chấp thuận thực hiện phạm vi dọn trong chat, xác nhận nhóm chỉ dùng Codex. Không suy rộng thành cho phép commit, push, mở/merge PR, đóng Issue hay đổi cấu hình GitHub. Thay đổi đang chờ Liêm review.
+
+### Người kiểm tra
+
+Codex kiểm bằng bản lưu, SHA-256, đối chiếu task/guide, diff, kiểm cú pháp script, dry-run và liên kết tài liệu. Liêm chưa review kết quả cuối.
+
+### Kiểm tra và minh chứng
+
+- git diff --check: PASS trước khi nối log; kiểm lại sau khi ghi.
+- ZIP đủ 155 tệp, đọc lại và băm khớp nguồn.
+- apps, tài nguyên, schema/migration, lockfile, CI đồ án và cấu hình deploy khớp bản nền; năm tệp đang dở trên Desktop không đổi.
+- Bộ đọc ROADMAP giữ 88 task, 78 hướng dẫn PRJ, vai trò và phụ thuộc; node --check và dry-run PASS. Không gọi thao tác tạo/sửa issue.
+- Liên kết Markdown ở các tệp đã cập nhật: không có đích nội bộ mới bị hỏng; bảy đích nguồn lịch sử tồn tại trong commit nền.
+- GitHub connector đọc branch protection bị 403; đọc lại qua GitHub CLI thành công: main chỉ yêu cầu check tên check, không có check-session2. Không sửa thiết lập.
+- GitHub Pages đang lấy main:/, kiểu legacy. Nếu thay đổi được đưa lên main và Pages cập nhật, link bài tập cũ có thể ngừng hoạt động; không tạo link thay thế hoặc đổi Pages.
+- Không chạy lint/build/test ứng dụng vì mã ứng dụng không đổi. Kiểm tra tập trung vào script tài liệu, định danh task, toàn vẹn tệp và liên kết.
+- Báo cáo chi tiết, manifest đối chiếu và ZIP lưu ngoài repo trong bộ bàn giao của chat. Không đưa archive hoặc cấu hình bí mật lên repo.
+
+
+---
+
+## P6 - Chuẩn bị commit, push và PR dọn repo / LIEM-20261211-REPOCLEANUP-002
+
+* Thời gian ghi: 2026-12-11T15:09:59+07:00
+* Mã phiên nhật ký: LIEM-20261211-REPOCLEANUP
+* Người prompt: Nguyễn Thanh Liêm (PM)
+* Loại mục: Quyết định / Kiểm tra
+* Liên quan: LIEM-20261211-REPOCLEANUP-001; nhánh chore/repo-cleanup-codex.
+
+### Công cụ
+
+Codex, Git, GitHub CLI, Python và Node.js.
+
+### Mục đích
+
+Đưa thay đổi dọn repo lên nhánh riêng và mở PR vào main để Liêm review trước khi merge.
+
+### Prompt
+
+Liêm yêu cầu: “Oke bạn commit, push nhánh dọn repo và mở PR giúp mình nha để mình xem lại trước khi merge vào main.”
+
+### Kết quả đề xuất
+
+Đã fetch và đối chiếu origin/main: cùng mốc 7b9e2eae28b0ef88d02b7da28d391902e7c5d00a, không có commit lệch. Đã chạy lại bộ kiểm toàn vẹn trước commit: 155 tệp xóa đúng phạm vi và khớp bản ZIP; 91 tệp sửa và tài liệu lưu trữ mới. Mã đồ án, cấu hình triển khai, CI đồ án, task và hướng dẫn PRJ được giữ. Thay đổi đang chuẩn bị commit/push và mở PR; tại thời điểm ghi chưa có SHA commit mới, số PR hoặc kết quả CI từ PR.
+
+### Phản biện
+
+Codex tự kiểm lại phạm vi và tính toàn vẹn; chưa có review của Liêm đối với diff cuối. Không đánh dấu CI đạt khi chưa quan sát được kết quả. Giữ ghi nhận cũ về tác động tới link Pages của bài tập sau khi merge.
+
+### Quyết định của nhóm
+
+Liêm cho phép commit, push nhánh dọn repo và mở PR. Yêu cầu xem lại trước khi merge; không bật tự động merge, không merge vào main, không force push hoặc viết lại lịch sử.
+
+### Người kiểm tra
+
+Codex đã chạy lại kiểm tra tự động tại máy. Liêm là người review PR sau khi mở, chưa ghi nhận kết quả review.
+
+### Kiểm tra và minh chứng
+
+- git diff --check: PASS.
+- ZIP và SHA-256 của 155 tệp lưu riêng: PASS.
+- Mã đồ án và năm tệp đang sửa trên bản Desktop: không thay đổi.
+- Nhật ký cũ: giữ nguyên; mục này chỉ được nối thêm.
+- 88 task, 78 task PRJ và hướng dẫn, thành viên, phụ thuộc: giữ nguyên.
+- Cú pháp script và roadmap dry-run: PASS; không chạy --apply.
+- Không có liên kết Markdown nội bộ mới bị hỏng trong tài liệu đã sửa; bảy đích lịch sử tồn tại trong commit nền.
+- Không chạy lại lint/build/test ứng dụng tại máy vì mã ứng dụng không đổi; CI của PR sẽ chạy theo cấu hình hiện có.

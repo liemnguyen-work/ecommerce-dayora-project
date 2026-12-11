@@ -14,7 +14,7 @@ tags: [harness, project]
 - `apps/api`: NestJS trên Express, Prisma; schema/migration trong `apps/api/prisma/`, PostgreSQL trên Supabase. Frontend gọi REST API với tiền tố `/api`.
 - Thanh toán: SePay QR chuyển khoản, webhook và Test mode theo K12. OAuth Google/Facebook qua Supabase và Kit AI đã có mã; có mã không đồng nghĩa đã nghiệm thu cấu hình triển khai.
 - Triển khai theo [RUNBOOK](docs/RUNBOOK.md): web Vercel, API Render, database Supabase; QA dùng môi trường riêng. Xác minh SHA, biến môi trường và dữ liệu của đúng môi trường trước khi kiểm thử.
-- `session2/` và `session3/` là bài tập riêng. Chỉ khi sửa các thư mục này mới áp dụng thêm AGENTS tương ứng; giới hạn HTML/CSS của Buổi 2 không áp đặt lên `apps/`.
+- Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md); bản hiện hành tập trung vào đồ án trong `apps/` và quy trình Codex.
 
 ## Cài đặt và lệnh tại gốc repo
 Chuẩn bị Node.js 24 và npm theo [SETUP](docs/SETUP.md) / cấu hình CI. Hai workspace hiện có là `web` và `api`; các lệnh dưới đây đã khai báo trong package.json.
@@ -27,8 +27,8 @@ Chuẩn bị Node.js 24 và npm theo [SETUP](docs/SETUP.md) / cấu hình CI. Ha
 
 Không tự chạy seed/migration trên database dùng chung. Dùng quy trình được duyệt trong [SETUP](docs/SETUP.md) và [RUNBOOK](docs/RUNBOOK.md).
 
-## Công cụ tài liệu và bài tập riêng
-- Kiểm Buổi 2 khi làm `session2/`: `python tools/check-session2.py session2`.
+## Công cụ tài liệu đồ án
+- Codex đọc `AGENTS.md`; hướng dẫn mở phiên tại [AI-SETUP](docs/AI-SETUP.md).
 - `npm run roadmap:issues` là xem trước; chế độ `--apply` tạo issue cần yêu cầu cụ thể. Không chạy để tự đồng bộ trạng thái task.
 - Lấy số liệu GitHub bằng `npm run roadmap:report -- --repo liemnguyen-work/ecommerce-dayora-project --out <file-so-lieu-rieng>`. Script đếm issue theo ROADMAP, không suy kết quả nghiệm thu từ code. Giữ phần đối chiếu P6 trong PROGRESS khi cập nhật bảng.
 
