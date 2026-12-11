@@ -21,7 +21,6 @@ const ownedOptions = [
   { name: 'Hộp đựng thức ăn', icon: '▣', detail: 'Đựng đồ ăn mang theo' },
   { name: 'Ly hoặc cốc', icon: '◡', detail: 'Dùng cho đồ uống' },
   { name: 'Dụng cụ ăn uống', icon: '✳', detail: 'Muỗng, nĩa hoặc đũa' },
-  { name: 'Túi đựng đồ', icon: '◇', detail: 'Sắp xếp đồ gọn gàng' },
 ];
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 const PENDING_KIT = 'dayora:pending-kit';
