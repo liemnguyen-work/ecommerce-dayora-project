@@ -36,3 +36,6 @@
 .kit-counter input::-webkit-inner-spin-button, .kit-counter input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .kit-demo-quantity input[type=number] { border-inline: 1px solid #cbd7c8; font-weight: 700; cursor: text; }
 .kit-demo-quantity input:focus-visible { outline: 2px solid #a95a00; outline-offset: -2px; }
+
+.kit-result-warning { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px; padding: 14px 16px; border: 1px solid #bd4938; border-radius: 14px; background: #fff1df; color: #70251c; font-weight: 700; line-height: 1.5; }
+.kit-result-warning > span { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #a92f27; color: #fff; font-weight: 800; }

@@ -54,10 +54,10 @@ export default function KitBuilderPage() {
     try { raw = sessionStorage.getItem(PENDING_KIT); }
     catch { queueMicrotask(() => setPendingMessage('Không thể đọc bộ đã lưu trên trình duyệt.')); return; }
     if (!raw) return;
-    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion: number };
+    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion?: number };
     try {
       payload = JSON.parse(raw);
-      if (!Array.isArray(payload.items) || !payload.items.length || !Number.isInteger(payload.ruleSetVersion) ||
+      if (!Array.isArray(payload.items) || !payload.items.length || (payload.ruleSetVersion !== undefined && !Number.isInteger(payload.ruleSetVersion)) ||
           !payload.items.every((item) => typeof item.skuId === 'string' && item.skuId && Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 99)) throw new Error();
     } catch { queueMicrotask(() => setPendingMessage('Bộ đã lưu không hợp lệ. Vui lòng tạo lại bộ.')); return; }
     pendingStarted.current = true;
@@ -156,9 +156,11 @@ export default function KitBuilderPage() {
     if (!kit || adjusting) return;
     const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
     if (!items.length) { setActionError('Hãy chọn ít nhất một món.'); return; }
+    if (kit.complete && !kitInput) { setActionError('Thông tin bộ chưa sẵn sàng. Vui lòng tạo lại bộ.'); return; }
+    const payload = kit.complete ? { items, ruleSetVersion: kit.ruleSetVersion, kitSnapshot: kitInput } : { items };
     if (!user) {
       try {
-        sessionStorage.setItem(PENDING_KIT, JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }));
+        sessionStorage.setItem(PENDING_KIT, JSON.stringify(payload));
         navigate('/dang-nhap?next=' + encodeURIComponent(location.pathname + location.search));
       } catch { setActionError('Không thể lưu bộ trên trình duyệt. Vui lòng thử lại.'); }
       return;
@@ -166,7 +168,7 @@ export default function KitBuilderPage() {
     setAdjusting(true);
     setActionError('');
     try {
-      await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify({ items, ruleSetVersion: kit.ruleSetVersion }) });
+      await api('/cart/items/bulk', { method: 'POST', body: JSON.stringify(payload) });
       navigate('/gio-hang');
     } catch (error) {
       setActionError(error instanceof Error ? error.message : 'Không thể thêm bộ vào giỏ.');
@@ -247,7 +249,7 @@ export default function KitBuilderPage() {
     {buildError && <p role="alert">{buildError}</p>}
     {kit && <section className="kit-results" aria-labelledby="kit-results-title">
       <h2 id="kit-results-title">Gợi ý cho chuyến đi</h2>
-      {kit.warnings.map((warning) => <p role="alert" key={warning}>{warning}</p>)}
+      {kit.warnings.map((warning) => <p className="kit-result-warning" role="alert" key={warning}><span aria-hidden="true">!</span>{warning}</p>)}
       <div className="kit-result-layout">
         <div className="kit-result-lines">{kit.lines.map((line) => <article className="kit-result-card" key={line.ruleId}>
           {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p>
@@ -271,7 +273,7 @@ export default function KitBuilderPage() {
           <p className="kit-summary-total"><span>Tổng chi phí</span><strong>{money(kit.total)}</strong></p>
           {kit.overBudget && <p className="kit-budget-warning" role="alert"><span aria-hidden="true">!</span><span>Bộ đang vượt ngân sách <strong>{money(kit.overBy)}</strong>.</span></p>}
           {actionError && <p role="alert">{actionError}</p>}
-          <button className="kit-submit" type="button" disabled={adjusting || !kit.complete} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : "Đưa cả bộ vào giỏ hàng"}</button>
+          <button className="kit-submit" type="button" disabled={adjusting || !kit.lines.some((line) => line.sku && line.quantity > 0)} onClick={() => void addKit()}>{adjusting ? "Đang xử lý…" : kit.complete ? "Đưa cả bộ vào giỏ hàng" : "Đưa các món đã chọn vào giỏ"}</button>
         </aside>
       </div>
     </section>}
