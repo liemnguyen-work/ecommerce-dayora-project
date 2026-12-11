@@ -43,7 +43,7 @@ Giúp tôi viết đoạn báo cáo "Quy tắc tính tiền" với 2 ví dụ s�
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

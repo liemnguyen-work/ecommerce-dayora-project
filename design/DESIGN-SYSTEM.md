@@ -4,7 +4,7 @@ Tài liệu hướng dẫn cho PRJ-P0-PD-1.5, thuộc task #25. Bản đề xu�
 
 ## 1. Phạm vi và nguồn đối chiếu
 
-Nguồn hiện trạng: [index.css](../apps/web/src/index.css), [main.tsx](../apps/web/src/main.tsx), [App.tsx](../apps/web/src/App.tsx). [Bản khung trong docs](../docs/DESIGN-SYSTEM.md) được giữ nguyên. Tài liệu này hướng dẫn giao diện React/Tailwind của `apps/web`, không tự áp dụng token Tailwind cho các bài HTML/CSS thuần ở `session2` hoặc `session3`.
+Nguồn hiện trạng: [index.css](../apps/web/src/index.css), [main.tsx](../apps/web/src/main.tsx), [App.tsx](../apps/web/src/App.tsx). [Bản khung trong docs](../docs/DESIGN-SYSTEM.md) được giữ nguyên. Tài liệu này hướng dẫn giao diện React/Tailwind của `apps/web`, các phiên bản bài tập HTML/CSS cũ đã [lưu riêng](../docs/history/HOMEWORK-ARCHIVE.md).
 
 - **Đã triển khai:** quan sát trực tiếp trong các file nguồn nêu trên; chưa đồng nghĩa đã kiểm thử trình duyệt.
 - **Quy chuẩn đề xuất:** hướng dẫn cho các thành phần tiếp theo; cần review trước khi áp dụng rộng. Việc viết tài liệu không tự sửa code hoặc xác nhận nghiệm thu.

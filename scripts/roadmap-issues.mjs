@@ -19,8 +19,8 @@ for (const t of tasks) {
 const title = t => `${t.id} — ${t.task.replace(/`/g, '').replace(/\s*\(\[hướng dẫn\]\([^)]+\)\)/, '')}`;
 // "`kit-engine.spec.ts`, `kit-ai.spec.ts`" → ['kit-engine.spec.ts', 'kit-ai.spec.ts']
 const specs = t => [...t.test.matchAll(/`([\w.-]+\.spec\.ts)`/g)].map(m => m[1]);
-// Bài tập buổi n → docs/BUOI<n>-GUIDE.md
-const guideOf = t => { const n = t.task.match(/Buổi (\d+)/)?.[1]; return n ? `docs/SESSION${n}-GUIDE.md` : 'docs/ASSIGNMENTS.md'; };
+// Hướng dẫn HW chỉ trỏ bản lịch sử đã lưu riêng; không yêu cầu file ở checkout hiện hành.
+const guideOf = t => { const n = t.task.match(/Buổi (\d+)/)?.[1]; return n ? `https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/SESSION${n}-GUIDE.md` : 'https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/ASSIGNMENTS.md'; };
 // Mỗi bước dạng "việc — Xong khi: kiểm tra" thành mục checklist, phần kiểm tra xuống dòng.
 const item = (n, text) => { const [work, check] = text.split(' — Xong khi: '); return `- [ ] **${n}.** ${work}${check ? `\n  _Xong khi:_ ${check}` : ''}`; };
 
@@ -34,14 +34,14 @@ function body(t) {
   const all = [
     `Tạo nhánh: \`git checkout main && git pull && git checkout -b ${branch}\` — Xong khi: \`git branch --show-current\` in \`${branch}\``,
     ...(spec.length ? [`Viết test trước: ${spec.map(s => `\`${s}\``).join(', ')} (cạnh file code), commit riêng \`test: thêm test cho ${t.id}\`, nhờ QA duyệt ca test — Xong khi: QA duyệt, \`npm test -w api\` đỏ ở đúng các ca mới`] : []),
-    ...(bt ? [`Làm phần của bạn theo \`${guide}\` (bảng phân công, thứ tự làm, prompt từng bước) — Xong khi: đạt checklist của bước đó trong hướng dẫn`]
+    ...(bt ? [`Đối chiếu phần bài tập lịch sử tại \`${guide}\`; không tạo lại file hoặc issue bài tập trong repo hiện hành — Xong khi: đối chiếu được bằng chứng cũ`]
       : steps.length ? steps : [`Làm theo mục 6 và bước 5 trong \`${guide}\` — Xong khi: đạt tiêu chí trong file đó`]),
-    bt ? `Kiểm tra: \`python tools/check-session2.py session2\`${t.test !== '—' ? ` (${t.test.replace(/`/g, '')})` : ''} — Xong khi: không lỗi ở phần của bạn`
+    bt ? `Kiểm chứng lịch sử tại \`${guide}\`${t.test !== '—' ? ` (${t.test.replace(/`/g, '')})` : ''} — Xong khi: đối chiếu bằng chứng ở phiên bản cũ, không chạy lại tool đã lưu riêng`
       : `Kiểm tra: ${spec.length ? `\`npm test -w api -- ${spec.map(f => f.replace('.spec.ts', '')).join(' ')}\`, ` : ''}\`npm run lint\`, \`npm run build\` — Xong khi: cả ba xanh`,
     `Mở PR về \`main\`: ghi \`Closes #<số issue này>\`, lệnh đã chạy + kết quả, ảnh (nếu là giao diện), link mục nhật ký AI trong \`docs/ai-logs/<tên>.md\`. Reviewer: ${reviewer ?? (bt ? 'theo bảng phân công trong hướng dẫn buổi' : 'theo file LP')} — Xong khi: CI xanh, reviewer duyệt${spec.length ? ', QA xác nhận test không bị nới lỏng sau khi đã duyệt' : ''}`,
   ];
   return [
-    `**Người làm:** ${t.person} · **Loại:** ${bt ? 'Bài tập trên lớp (làm trước)' : 'Đồ án'} · **Phase:** ${t.phaseTitle} · **Phải merge trước:** ${t.deps.length ? t.deps.join(', ') : '—'}`,
+    `**Người làm:** ${t.person} · **Loại:** ${bt ? 'Bài tập lịch sử (đã lưu riêng)' : 'Đồ án'} · **Phase:** ${t.phaseTitle} · **Phải merge trước:** ${t.deps.length ? t.deps.join(', ') : '—'}`,
     `**Việc:** ${t.task}`,
     `**Kiểm chứng:** ${t.test}`,
     '', '## Các bước', '',

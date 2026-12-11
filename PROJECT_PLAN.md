@@ -140,9 +140,9 @@ Mỗi công việc có một người chịu trách nhiệm chính. Người ph�
 
 ## 2. Các giai đoạn
 
-Lịch 8 phase, mỗi phase 1 tuần, chi tiết ở [PHASES](phases/PHASES.md). Phase nào có bài tập trên lớp thì làm bài tập trước ([ASSIGNMENTS](docs/ASSIGNMENTS.md)).
+Lịch 8 phase, mỗi phase 1 tuần, chi tiết ở [PHASES](phases/PHASES.md). Bài tập cũ đã [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md); các task và phụ thuộc lịch sử được giữ trong ROADMAP.
 
-| Phase | Tên | Thời gian | Bài tập trên lớp |
+| Phase | Tên | Thời gian | Ghi nhận bài tập lịch sử |
 | :--- | :--- | :--- | :--- |
 | P0 | Khởi động và nền móng | 28/10 – 03/11/2026 | Buổi 2, hạn 04/11 |
 | P1 | Catalog, tài khoản và giao diện nền | 04/11 – 10/11/2026 | chưa có |
@@ -157,7 +157,7 @@ Frontend và Backend thực hiện song song sau khi thống nhất cấu trúc 
 
 ## 3. Công việc
 
-Công việc chi tiết theo phase và từng người nằm trong [ROADMAP](docs/ROADMAP.md): task bài tập `HW-*` và task đồ án `PRJ-*`, mỗi task một GitHub Issue. Tiến độ tổng hợp: [PROGRESS](docs/PROGRESS.md) (`npm run roadmap:report`).
+Công việc chi tiết theo phase và từng người nằm trong [ROADMAP](docs/ROADMAP.md): task đồ án `PRJ-*` và các dòng `HW-*` lịch sử, mỗi task tương ứng GitHub Issue của nhóm. Tiến độ tổng hợp: [PROGRESS](docs/PROGRESS.md) (`npm run roadmap:report`).
 
 Trạng thái: todo (dự kiến), doing (đang thực hiện), review (chờ kiểm tra), done (hoàn thành). Task bị vướng ghi lý do trong issue.
 
