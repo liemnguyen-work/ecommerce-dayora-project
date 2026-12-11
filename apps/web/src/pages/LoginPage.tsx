@@ -98,7 +98,11 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
-  const otherRoute = `${register ? '/dang-nhap' : '/dang-ky'}?next=${encodeURIComponent(next)}`;
+  const otherRoute = `${register ? '/dang-nhap' : '/dang-ky'}${params.size ? `?${params}` : ''}`;
+  const reason = params.get('reason');
+  const reasonMessage = reason === 'cart'
+    ? 'Đăng nhập để thêm món vào giỏ hàng.'
+    : reason === 'checkout' ? 'Đăng nhập để thanh toán đơn hàng.' : null;
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -156,6 +160,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         <p className="text-sm font-semibold tracking-widest">DAYORA</p>
         <h1 id="auth-title" className="mt-3 text-3xl font-extrabold">{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
         <p className="mt-3 text-sm">{register ? 'Tạo tài khoản để chuẩn bị cho những chuyến đi cùng DAYORA.' : 'Chào mừng bạn trở lại DAYORA.'}</p>
+        {reasonMessage && <p role="status" className="mt-4 rounded-xl border border-ink/15 bg-paper px-4 py-3 text-sm">{reasonMessage}</p>}
 
         <SocialButtons next={next} />
         <form noValidate onSubmit={submit} aria-busy={sending} className="mt-8 space-y-5">
