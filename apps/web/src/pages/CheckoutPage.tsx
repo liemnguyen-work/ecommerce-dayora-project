@@ -364,6 +364,6 @@ function CheckoutForm({ user }: { user: User }) {
 export default function CheckoutPage() {
   const { user, loading } = useAuth();
   if (loading) return <main className="checkout-page"><p role="status">Đang kiểm tra đăng nhập…</p></main>;
-  if (!user) return <Navigate to="/dang-nhap?next=/thanh-toan" replace />;
+  if (!user) return <Navigate to="/dang-nhap?next=/thanh-toan&reason=checkout" replace />;
   return <CheckoutForm key={user.id} user={user} />;
 }
