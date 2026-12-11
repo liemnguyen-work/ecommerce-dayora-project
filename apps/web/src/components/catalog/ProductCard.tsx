@@ -50,12 +50,13 @@ const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string;
       <article ref={ref} className="catalog-card">
         <Link to={`/san-pham/${encodeURIComponent(product.slug)}${search}`} className="catalog-card__link">
           <ProductImage src={image} alt={product.name} />
-          <div className="catalog-card__body">
-            <h3>{product.name}</h3>
-            {sku ? <p className="catalog-card__price"><span>{showFrom ? 'Từ ' : ''}{formatPrice(discounted ? sku.salePrice! : sku.price)}</span>{discounted && <del>{formatPrice(sku.price)}</del>}</p> : <p className="catalog-card__price">Giá đang cập nhật</p>}
-          </div>
+          <div className="catalog-card__body"><h3>{product.name}</h3></div>
         </Link>
-        {quickAdd && <div className="catalog-quick-add"><button type="button" disabled={loading || adding || product.skus.length === 0 || (product.skus.length === 1 && (!product.skus[0].inStock || product.skus[0].availableStock <= 0))} onClick={() => void quickAddToCart()}>{adding ? 'Đang thêm…' : '+ Thêm vào giỏ'}</button>{notice && <p role="status">{notice}</p>}</div>}
+        <div className="catalog-card__footer">
+          {sku ? <p className="catalog-card__price"><span>{showFrom ? 'Từ ' : ''}{formatPrice(discounted ? sku.salePrice! : sku.price)}</span>{discounted && <del>{formatPrice(sku.price)}</del>}</p> : <p className="catalog-card__price">Giá đang cập nhật</p>}
+          {quickAdd && <button className="catalog-quick-add" type="button" aria-label={adding ? 'Đang thêm vào giỏ' : `Thêm ${product.name} vào giỏ`} title={adding ? 'Đang thêm vào giỏ' : 'Thêm vào giỏ'} disabled={loading || adding || product.skus.length === 0 || (product.skus.length === 1 && (!product.skus[0].inStock || product.skus[0].availableStock <= 0))} onClick={() => void quickAddToCart()}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></button>}
+        </div>
+        {notice && <p className="catalog-card__notice" role="status">{notice}</p>}
       </article>
     );
   },
