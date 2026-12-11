@@ -316,21 +316,44 @@ type DashboardData = {
 };
 
 function Dashboard() {
-  const { data, error, loading, reload } = useLoad<DashboardData>('/admin/dashboard');
+  const [range, setRange] = useState({ from: '', to: '' });
+  const [dateError, setDateError] = useState('');
+  const [focusedDay, setFocusedDay] = useState<string | null>(null);
+  const query = new URLSearchParams();
+  if (range.from) query.set('from', range.from);
+  if (range.to) query.set('to', range.to);
+  const { data, error, loading, reload } = useLoad<DashboardData>(`/admin/dashboard${query.size ? `?${query}` : ''}`);
 
-  if (loading) return <p className="mt-4" role="status">Đang tải số liệu tổng quan…</p>;
-  if (error) return <div className="mt-4 space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div>;
-  if (!data) return <p className="mt-4">Không có số liệu tổng quan.</p>;
+  function applyRange(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const values = new FormData(event.currentTarget);
+    const from = String(values.get('from') ?? '');
+    const to = String(values.get('to') ?? '');
+    if ((from && !to) || (!from && to) || (from && to && from > to)) {
+      setDateError('Chọn đủ hai ngày và ngày bắt đầu không được sau ngày kết thúc.');
+      return;
+    }
+    setDateError('');
+    setFocusedDay(null);
+    setRange({ from, to });
+  }
 
-  const maxRevenue = Math.max(1, ...data.revenueByDay.map(day => day.revenue));
+  const maxRevenue = Math.max(1, ...(data?.revenueByDay.map(day => day.revenue) ?? []));
 
   return (
     <div className="space-y-6">
+    <form onSubmit={applyRange} className="mt-4 flex flex-wrap items-end gap-3">
+      <label className="grid gap-2 font-semibold">Từ ngày<input className="admin-input" type="date" name="from" /></label>
+      <label className="grid gap-2 font-semibold">Đến ngày<input className="admin-input" type="date" name="to" /></label>
+      <button className="admin-button" type="submit">Áp dụng</button>
+      {dateError && <p role="alert" className="w-full text-berry">{dateError}</p>}
+    </form>
+    {loading ? <p role="status">Đang tải số liệu tổng quan…</p> : error ? <div className="space-y-3"><p role="alert">{error}</p><button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button></div> : !data ? <p>Không có số liệu tổng quan.</p> : <>
     <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Chỉ số tổng quan">
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu 30 ngày</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng 30 ngày</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Doanh thu trong kỳ</span><strong className="mt-2 block text-xl">{formatPrice(data.revenue)}</strong></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Đơn hàng trong kỳ</span><strong className="mt-2 block text-xl">{data.orders.total}</strong></div>
       <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Chờ giao</span><strong className="mt-2 block text-xl">{data.pendingShipping}</strong></div>
-      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong 30 ngày</small></div>
+      <div className="rounded-xl border border-ink/20 bg-paper p-4"><span>Khách hàng</span><strong className="mt-2 block text-xl">{data.users.total}</strong><small>+{data.users.new} mới trong kỳ</small></div>
     </div>
     <section aria-label="Đơn hàng theo trạng thái">
       <h2 className="mb-3 text-lg font-bold">Đơn hàng theo trạng thái</h2>
@@ -347,11 +370,11 @@ function Dashboard() {
         <h2 className="mb-4 text-lg font-bold">Doanh thu theo ngày</h2>
         {data.revenueByDay.length === 0 ? <p>Chưa có dữ liệu doanh thu.</p> : <>
           <p className="mb-3 text-sm text-ink/70">Cao nhất: {formatPrice(Math.max(...data.revenueByDay.map(day => day.revenue)))}</p>
-          <div className="flex h-48 items-end gap-0.5 border-b border-ink/30 sm:gap-1" role="img" aria-label="Biểu đồ doanh thu 30 ngày">
+          <div className="flex h-48 items-end gap-0.5 overflow-x-auto border-b border-ink/30 sm:gap-1" role="group" aria-label="Biểu đồ doanh thu theo ngày">
             {data.revenueByDay.map(day => (
-              <div key={day.date} className="flex h-full min-w-0 flex-1 items-end justify-center" title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
+              <button type="button" key={day.date} className="flex h-full min-w-3 flex-1 items-end justify-center focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink" aria-label={`Ngày ${day.date}, doanh thu ${formatPrice(day.revenue)}, ${day.orders} đơn`} onFocus={() => setFocusedDay(day.date)} onBlur={() => setFocusedDay(null)} title={`${day.date}: ${formatPrice(day.revenue)}, ${day.orders} đơn`}>
                 <span className="w-full max-w-5 rounded-t-sm bg-berry/85" style={{ height: `${(day.revenue / maxRevenue) * 100}%`, minHeight: day.revenue === 0 ? '2px' : undefined, opacity: day.revenue === 0 ? 0.2 : 1 }} />
-              </div>
+              </button>
             ))}
           </div>
           <div className="relative mt-2 h-6 text-xs text-ink/70 sm:text-sm" aria-label="Mốc thời gian">
@@ -359,7 +382,7 @@ function Dashboard() {
             <span className="absolute left-1/2 -translate-x-1/2">{data.revenueByDay[Math.floor((data.revenueByDay.length - 1) / 2)]?.date.slice(5)}</span>
             <span className="absolute right-0">{data.revenueByDay.at(-1)?.date.slice(5)}</span>
           </div>
-          <p className="mt-1 text-xs text-ink/70">Ngày theo định dạng tháng-ngày · Di chuột lên cột để xem chi tiết</p>
+          <p className="mt-1 text-sm text-ink">{(() => { const day = data.revenueByDay.find(item => item.date === focusedDay); return day ? `Ngày ${day.date} · Doanh thu ${formatPrice(day.revenue)} · ${day.orders} đơn` : 'Dùng Tab hoặc di chuột lên cột để xem chi tiết.'; })()}</p>
         </>}
       </section>
       <section className="min-w-0 rounded-xl border border-ink/20 bg-paper p-4">
@@ -376,6 +399,7 @@ function Dashboard() {
         )}
       </section>
     </div>
+    </>}
     </div>
   );
 }
