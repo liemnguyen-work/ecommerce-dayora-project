@@ -6,7 +6,8 @@ services:
     region: singapore
     plan: free
     buildCommand: npm ci -w api --include-workspace-root --include=dev && npm run build -w api
-    startCommand: npm run start -w api
+    # Free web services do not support preDeployCommand.
+    startCommand: npm exec -w api -- prisma migrate deploy && npm run start -w api
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -25,7 +26,15 @@ services:
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
+      - key: SEPAY_ACCOUNT_NUMBER
+        sync: false
+      - key: SEPAY_ACCOUNT_NAME
+        sync: false
+      - key: SEPAY_BANK
+        sync: false
+      - key: SEPAY_WEBHOOK_KEY
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-flash-lite-latest
+        sync: false

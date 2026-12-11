@@ -1428,3 +1428,50 @@ Codex đối chiếu kết quả smoke test và trạng thái Render. Kiệt rà
 ### Kiểm tra và minh chứng
 
 Đối chiếu đầu ra thực tế 10/10 route trên mỗi môi trường với commit `9a82457`. Cả hai endpoint health trả HTTP `200` và thiếu trường `sha`. Chuẩn bị RUNBOOK và mục nhật ký, giữ nguyên nội dung cũ.
+
+
+---
+
+## P6 — Đối chiếu biến Render và chạy migration / KIET-20261212-P6DO3-001
+
+* Thời gian ghi: 2026-12-12T01:28:35+07:00.
+* Thời gian thực hiện: Cùng phiên làm bước 3.1 ngày 12/12/2026, giờ Việt Nam.
+* Mã phiên nhật ký: KIET-20261212-P6DO3.
+* Người prompt: Kiệt.
+* Loại mục: Hoạt động triển khai và kiểm tra cục bộ.
+* Liên quan: PRJ-P6-DO-3.1, issue nhóm #860 và task cha #815.
+
+### Công cụ
+
+Codex, Git, GitHub, tài liệu Render, Node.js, Prisma CLI, PyYAML và PostgreSQL cục bộ.
+
+### Mục đích
+
+Bổ sung sáu biến SePay và Gemini mà Blueprint cần khai báo, sau đó kiểm tra lệnh chạy migration trước khi API khởi động.
+
+### Prompt
+
+Tóm lược: Kiệt yêu cầu tiếp tục bước PRJ-P6-DO-3.1 của DAYORA.
+
+### Kết quả đề xuất
+
+Bổ sung bốn tên biến SePay vào `render.yaml`, giữ `GEMINI_API_KEY` và đổi `GEMINI_MODEL` sang `sync: false` theo tiêu chí bước 3.1. Dùng `npm exec -w api -- prisma migrate deploy` trước lệnh khởi động API. Bước 3.1 đối chiếu sáu tên biến với mẫu API hiện có. Các chỉnh sửa mẫu môi trường thuộc bước 3.2.
+
+### Phản biện
+
+Blueprint dùng gói Free và tài liệu Render chỉ hỗ trợ `preDeployCommand` cho web service trả phí. Lệnh khởi động dùng `&&` để API chỉ khởi động khi migration thành công. Kiểm tra cục bộ dùng PostgreSQL riêng với dữ liệu trống.
+
+### Quyết định của nhóm
+
+Kiệt yêu cầu làm bước 3.1 theo issue được giao. Bản chuẩn bị trong nhánh làm việc cục bộ, chờ Kiệt kiểm tra và QA Ngọc review.
+
+### Người kiểm tra
+
+Codex kiểm tra YAML, tên biến và chạy lệnh khởi động cục bộ theo Blueprint.
+
+### Kiểm tra và minh chứng
+
+- YAML hợp lệ và cả 6/6 tên biến SePay/Gemini khớp `apps/api/.env.example`. Cả sáu khai `sync: false`.
+- Kiểm tra với lệnh mô phỏng xác nhận API khởi động sau migration thành công và dừng trước lệnh start nếu migration trả lỗi.
+- `npm run build -w api` đạt. Chạy lệnh khởi động trong Blueprint với PostgreSQL cục bộ trống đã áp dụng 10 migration. `GET /api/health` trả HTTP `200`, `sha: local`. Lần chạy migration kế tiếp báo không có migration đang chờ.
+- Tệp sửa gồm `render.yaml` và nhật ký này. Chưa triển khai hoặc chạy migration trên QA hay Production.
