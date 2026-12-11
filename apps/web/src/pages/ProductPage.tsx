@@ -23,6 +23,13 @@ type CartNotice = {
   text: string;
 };
 
+const PENDING_ADD_KEY = 'dayora:pendingAdd';
+const PENDING_ADD_TTL = 30 * 60 * 1000;
+
+function savePendingAdd(skuId: string, quantity: number) {
+  sessionStorage.setItem(PENDING_ADD_KEY, JSON.stringify({ skuId, quantity, at: Date.now() }));
+}
+
 interface Reviews {
   items: {
     id: string;
@@ -146,6 +153,38 @@ function ProductDetails({ product }: { product: ProductDetail }) {
     }).catch(() => undefined);
   }, [user, product.id]);
 
+  useEffect(() => {
+    if (!user) return;
+    let raw: string | null;
+    try {
+      raw = sessionStorage.getItem(PENDING_ADD_KEY);
+      if (!raw) return;
+      const pending: unknown = JSON.parse(raw);
+      if (!pending || typeof pending !== 'object') throw new Error('Invalid pending cart item');
+      const { skuId, quantity: pendingQuantity, at } = pending as Record<string, unknown>;
+      if (typeof skuId !== 'string' || !Number.isInteger(pendingQuantity) ||
+          typeof pendingQuantity !== 'number' || pendingQuantity < 1 || pendingQuantity > 99 ||
+          typeof at !== 'number' || !Number.isFinite(at) || at > Date.now() || Date.now() - at >= PENDING_ADD_TTL) {
+        sessionStorage.removeItem(PENDING_ADD_KEY);
+        return;
+      }
+      const pendingSku = product.skus.find((item) => item.id === skuId);
+      if (!pendingSku) return;
+      // Consume before the request so rerenders and reloads cannot send it twice.
+      sessionStorage.removeItem(PENDING_ADD_KEY);
+      void addToCart(skuId, pendingQuantity)
+        .then(() => {
+          setSelectedId(skuId);
+          setQuantity(pendingQuantity);
+          setQuantityInput(String(pendingQuantity));
+          setNotice({ ok: true, text: `Đã thêm ${pendingQuantity} × ${product.name} (${pendingSku.color}) vào giỏ.` });
+        })
+        .catch((error: unknown) => setNotice({ ok: false, text: error instanceof Error ? error.message : 'Chưa thêm được vào giỏ. Vui lòng thử lại.' }));
+    } catch {
+      try { sessionStorage.removeItem(PENDING_ADD_KEY); } catch { /* Storage unavailable. */ }
+    }
+  }, [user, product]);
+
   function updateQuantity(value: number) {
     const next = Math.max(1, Math.min(maxQty, value));
     setQuantity(next);
@@ -155,8 +194,14 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   async function handleAddToCart() {
     if (!sku || !available) return;
     if (!user) {
+      try {
+        savePendingAdd(sku.id, quantity);
+      } catch {
+        setNotice({ ok: false, text: 'Không thể lưu món đã chọn. Vui lòng đăng nhập rồi thêm lại.' });
+        return;
+      }
       const next = `${location.pathname}${location.search}`;
-      navigate(`/dang-nhap?next=${encodeURIComponent(next)}`);
+      navigate(`/dang-nhap?next=${encodeURIComponent(next)}&reason=cart`);
       return;
     }
 
