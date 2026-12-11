@@ -8053,3 +8053,12 @@ Codex reproduced string dimensions in list JSON using Decimal-like mocked values
 * Task: PRJ-P6-BD1-6.6
 
 Hoàn tự cung cấp câu trả lời về năm bước và những điểm còn cần các thành viên đối chiếu khi tích hợp. Codex ghi nhận nội dung theo lời của Hoàn; chưa ghi nhận phần luyện thêm hai câu hỏi hoặc xác nhận checklist kiến thức.
+
+---
+
+## Phase 3 / hoan-20261211-review-empty-comment
+
+* Requester: Hoan, following QA finding TC-P3-27.
+* Scope: reject an explicitly empty or whitespace-only review comment.
+
+FR05 does not explicitly require a comment and the QA guidance and web form describe it as optional, while TC-P3-27 requires an empty provided comment to fail. Codex reproduced HTTP 201 before the fix, added validation for non-whitespace when a comment is present, and preserved star-only reviews when the comment is omitted. HTTP tests use a mocked service. The API suite passed 405/405; API lint and build passed. No existing QA review was changed; this fix has not been deployed.
