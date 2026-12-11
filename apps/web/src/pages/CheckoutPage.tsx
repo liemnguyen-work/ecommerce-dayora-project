@@ -71,6 +71,8 @@ function CheckoutForm({ user }: { user: User }) {
   const [cart, setCart] = useState<Cart | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [loadingCart, setLoadingCart] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
+  const [previewRetryCount, setPreviewRetryCount] = useState(0);
   const [previewing, setPreviewing] = useState(false);
   const [requestError, setRequestError] = useState('');
   const [sending, setSending] = useState(false);
@@ -91,7 +93,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (active) setLoadingCart(false);
       });
     return () => { active = false; };
-  }, []);
+  }, [retryCount]);
 
   useEffect(() => {
     if (!cart?.items.length || !province.trim()) {
@@ -127,7 +129,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (active) setPreviewing(false);
       });
     return () => { active = false; };
-  }, [cart, district, province, voucher]);
+  }, [cart, district, province, voucher, previewRetryCount]);
 
   function validate() {
     const next: RecipientErrors = {};
@@ -234,6 +236,10 @@ function CheckoutForm({ user }: { user: User }) {
     'aria-describedby': errors[field] ? `checkout-${field}-error` : undefined,
   });
 
+  if (!loadingCart && !cart && requestError) {
+    return <main className="checkout-page"><h1>Chưa tải được giỏ hàng</h1><p role="alert">{requestError}</p><button className="cart-button cart-button-primary" type="button" onClick={() => { setLoadingCart(true); setRequestError(''); setRetryCount((count) => count + 1); }}>Thử lại</button></main>;
+  }
+
   return (
     <main className="checkout-page">
       <header className="checkout-heading">
@@ -299,6 +305,7 @@ function CheckoutForm({ user }: { user: User }) {
               </li>)}
             </ul>}
             {requestError && <p className="checkout-preview-error" role="alert">{requestError}</p>}
+            {requestError && cart?.items.length && province && !preview && <button type="button" className="cart-button" onClick={() => setPreviewRetryCount((count) => count + 1)}>Thử lại</button>}
             {loadingCart && <p role="status">Đang tải giỏ hàng…</p>}
             {!loadingCart && !cart?.items.length && <p>Giỏ hàng chưa có sản phẩm.</p>}
             {cart?.items.length && !province.trim() ? <p>Chọn tỉnh/thành để xem phí giao.</p> : null}
