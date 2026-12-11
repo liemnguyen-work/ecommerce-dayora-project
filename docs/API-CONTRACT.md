@@ -470,7 +470,7 @@ Các route Admin yêu cầu JWT hợp lệ và role `ADMIN`.
 | `GET /products/:slug/reviews` | Công khai | Nhận `page`, mặc định 1, mỗi trang 10 đánh giá. Trả `{ items, average, count, page }`. |
 | `GET /reviews/reviewable` | JWT | Danh sách sản phẩm thuộc đơn của người dùng đã thanh toán, đã giao và chưa được đánh giá trong đơn tương ứng. |
 | `POST /reviews` | JWT | Nhận `orderId`, `productId`, `rating` từ 1 đến 5, `comment` tùy chọn tối đa 1000 ký tự. |
-| `GET /admin/reviews` | Admin | Danh sách đánh giá, sắp xếp `createdAt` DESC, `id` DESC. |
+| `GET /admin/reviews` | Admin | Danh sách đánh giá, sắp xếp `createdAt` DESC, `id` DESC; mỗi đánh giá có `user: { fullName }` là tên người viết. |
 | `DELETE /admin/reviews/:id` | Admin | Xóa đánh giá, trả `{ deleted: true }`; không tìm thấy trả 404. |
 
 - `POST /reviews` kiểm tra quyền sở hữu đơn, trạng thái
