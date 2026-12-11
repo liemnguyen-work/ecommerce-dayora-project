@@ -71,12 +71,21 @@ type AdminProduct = {
     id: string;
     code: string;
     color: string | null;
+    useType: string;
+    capacityPeople: number | null;
     price: number;
     salePrice: number | null;
     stock: number;
     reserved: number;
     status: string;
   }[];
+};
+
+const skuUseTypeLabels: Record<string, string> = {
+  seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn',
+  drink_cup: 'Ly uống nước', utensils: 'Dụng cụ ăn uống', tissue: 'Khăn giấy',
+  trash_bag: 'Túi thu gom rác', bag: 'Túi đựng đồ', carry: 'Mang đồ',
+  cleaning: 'Vệ sinh', cooler: 'Giữ lạnh', mat_accessory: 'Phụ kiện thảm', used_items: 'Đựng đồ đã dùng',
 };
 
 function Products() {
@@ -151,21 +160,23 @@ function Products() {
         : <div className="admin-table-wrap" tabIndex={0}>
           <table className="admin-table admin-cards">
             <caption className="sr-only">Sản phẩm và các biến thể SKU; giá tính bằng đồng Việt Nam</caption>
-            <thead><tr>{['Sản phẩm / SKU', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
+            <thead><tr>{['Sản phẩm / SKU', 'Công dụng', 'Sức chứa', 'Giá (đ)', 'Giá giảm (đ)', 'Tồn kho', 'Đang giữ', 'Hành động'].map(label => <th key={label} scope="col" className="border-b border-ink/20 p-3">{label}</th>)}</tr></thead>
             <tbody>
               {data.map(product => <Fragment key={product.id}>
                 <tr className="admin-group">
-                  <th scope="rowgroup" colSpan={5} className="p-3">
+                  <th scope="rowgroup" colSpan={7} className="p-3">
                     <Link to={`/san-pham/${encodeURIComponent(product.slug)}`} className="underline underline-offset-4">{product.name}</Link>
                     <span className="ml-3 text-sm font-normal">{product.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span>
                   </th>
                   <td data-label="Hành động" className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
                 </tr>
-                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={6} className="p-3">Chưa có SKU.</td></tr>}
+                {product.skus.length === 0 && <tr><td data-label="SKU" colSpan={8} className="p-3">Chưa có SKU.</td></tr>}
                 {product.skus.map(sku => {
                   const formId = `sku-${sku.id}`;
                   return <tr key={sku.id} className="border-b border-ink/15">
                     <th scope="row" className="p-3 font-normal"><form id={formId} onSubmit={event => { void saveSku(event, sku); }} />{sku.code} · {sku.color || 'Không phân màu'}<span className="block text-sm">{sku.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span></th>
+                    <td data-label="Công dụng" className="p-3">{skuUseTypeLabels[sku.useType] ?? sku.useType}</td>
+                    <td data-label="Sức chứa" className="p-3">{sku.capacityPeople != null ? `${sku.capacityPeople} người` : 'Không có thông tin'}</td>
                     <td data-label="Giá (đ)" className="p-3"><input form={formId} name="price" type="number" min={0} max={2147483647} step={1} required defaultValue={sku.price} disabled={saving} aria-label={`Giá ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
