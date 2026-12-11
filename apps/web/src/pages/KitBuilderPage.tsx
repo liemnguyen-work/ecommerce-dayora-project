@@ -184,7 +184,7 @@ export default function KitBuilderPage() {
     setBudget(data.budget === null ? '' : String(data.budget));
     setKit(null);
     setBuildError('');
-    const supported = data.owned.every((item) => item && typeof item.useType === 'string' && names[item.useType] && (item.quantity === undefined || item.quantity === 1));
+    const supported = data.owned.every((item) => item && typeof item.useType === 'string' && names[item.useType] && (item.quantity === undefined || (Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 20)));
     if (!supported || new Set(data.owned.map((item) => item.useType)).size !== data.owned.length) {
       setOwned([]);
       setBuildError('Một số đồ có sẵn chưa thể điền tự động. Hãy kiểm tra và chọn lại trong form.');
@@ -192,12 +192,13 @@ export default function KitBuilderPage() {
     }
     const seating = data.owned.find((item) => item.useType === 'seating');
     setOwned(data.owned.map((item) => names[item.useType]));
+    setOwnedQuantities(Object.fromEntries(data.owned.map((item) => [names[item.useType], String(item.quantity ?? 1)])));
     setSeatingCapacity(seating?.capacityPeople ? String(seating.capacityPeople) : '');
     if (seating && (!Number.isInteger(seating.capacityPeople) || seating.capacityPeople! < 1 || seating.capacityPeople! > 99)) {
       setBuildError('Hãy nhập sức chứa thảm trước khi tạo bộ.');
       return;
     }
-    const input = { scenario: data.scenario, people: data.people, ...(data.budget !== null ? { budget: data.budget } : {}), owned: data.owned.map((item) => ({ useType: item.useType, quantity: 1, ...(item.useType === 'seating' ? { capacityPeople: item.capacityPeople } : {}) })) };
+    const input = { scenario: data.scenario, people: data.people, ...(data.budget !== null ? { budget: data.budget } : {}), owned: data.owned.map((item) => ({ useType: item.useType, quantity: item.quantity ?? 1, ...(item.useType === 'seating' ? { capacityPeople: item.capacityPeople } : {}) })) };
     setBuilding(true);
     try {
       const result = await api<Kit>('/kits/build', { method: 'POST', body: JSON.stringify(input) });
