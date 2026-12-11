@@ -52,6 +52,7 @@ export default function SiteHeader() {
         </Link>
         <nav aria-label="Điều hướng chính" className="mx-auto hidden items-center gap-0.5 md:flex lg:gap-2">
           {navigation.map(item => <NavLink key={item.href} to={item.href} end={item.href === '/'} className={({ isActive }) => `whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition-colors hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm ${isActive && !item.href.includes('#') ? 'bg-leaf' : ''}`}>{item.label}</NavLink>)}
+          {user?.role === 'ADMIN' && <NavLink to="/admin" className={({ isActive }) => `whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm ${isActive ? 'bg-leaf' : ''}`}>Quản trị</NavLink>}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0 lg:gap-2">
           <Link to="/gio-hang" aria-label={user && cartCount > 0 ? `Giỏ hàng, ${cartCount} món` : 'Giỏ hàng'} className="flex min-h-11 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm">
@@ -76,6 +77,7 @@ export default function SiteHeader() {
         </div>
         <nav aria-label="Điều hướng di động" className="mt-6 flex flex-col gap-1 border-t border-ink/10 pt-4">
           {navigation.map(item => <Link key={item.href} to={item.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{item.label}</Link>)}
+          {user?.role === 'ADMIN' && <Link to="/admin" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Quản trị</Link>}
           <Link to="/tao-bo" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-berry px-4 py-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Tạo bộ ngay</Link>
           <Link to="/gio-hang" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Giỏ hàng</Link>
           {loading ? (
