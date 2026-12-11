@@ -21,6 +21,7 @@ export function parseSchema(apiDir) {
   for (const m of text.matchAll(/^enum\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
     enums[m[1]] = m[2].split('\n').map((l) => l.replace(/\/\/.*/, '').trim()).filter(Boolean);
   }
+
   const names = [...text.matchAll(/^model\s+(\w+)\s*\{/gm)].map((m) => m[1]);
   const models = {};
   for (const m of text.matchAll(/^model\s+(\w+)\s*\{([\s\S]*?)^\}/gm)) {
@@ -37,7 +38,7 @@ export function parseSchema(apiDir) {
   return { enums, models };
 }
 
-// Trả danh sách "METHOD /đường/dẫn" của mọi controller trong src
+// Trả danh sách "METHOD /đường/dẫn" của mọi controller trong src.
 export function parseRoutes(apiDir) {
   const routes = new Set();
   for (const file of walk(path.join(apiDir, 'src')).filter((f) => f.endsWith('.controller.ts'))) {
@@ -51,17 +52,19 @@ export function parseRoutes(apiDir) {
   return [...routes].sort();
 }
 
-// So actual với contract. Trả danh sách { level: 'lỗi' | 'ghi chú', msg }
-export function compare(contract, actual) {
+// So actual với contract. Trả danh sách { level: 'lỗi' | 'ghi chú', msg }.
+export function compare(contract, actual, { strictRoutes = false } = {}) {
   const out = [];
   const err = (msg) => out.push({ level: 'lỗi', msg });
   const note = (msg) => out.push({ level: 'ghi chú', msg });
+
   for (const [en, vals] of Object.entries(contract.enums)) {
     const a = actual.enums[en];
     if (!a) { err(`Thiếu enum \`${en}\``); continue; }
     const miss = vals.filter((v) => !a.includes(v));
     if (miss.length) err(`Enum \`${en}\` thiếu giá trị: ${miss.join(', ')}`);
   }
+
   for (const [mn, fields] of Object.entries(contract.models)) {
     const a = actual.models[mn];
     if (!a) { err(`Thiếu model \`${mn}\``); continue; }
@@ -73,8 +76,16 @@ export function compare(contract, actual) {
     }
     for (const fn of Object.keys(a)) if (!(fn in fields)) note(`\`${mn}.${fn}\` có trong schema nhưng không có trong hợp đồng`);
   }
+
   for (const mn of Object.keys(actual.models)) if (!(mn in contract.models)) note(`Model \`${mn}\` không có trong hợp đồng`);
   for (const r of contract.routes) if (!actual.routes.includes(r)) err(`Thiếu route \`${r}\``);
-  for (const r of actual.routes) if (!contract.routes.includes(r)) note(`Route \`${r}\` không có trong hợp đồng`);
+
+  const reportUnknownRoute = strictRoutes ? err : note;
+  for (const r of actual.routes) {
+    if (!contract.routes.includes(r)) {
+      reportUnknownRoute(`Route \`${r}\` không có trong hợp đồng`);
+    }
+  }
+
   return out;
 }
