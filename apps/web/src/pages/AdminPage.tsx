@@ -1000,7 +1000,7 @@ const ruleSetStatus = { DRAFT: 'Nháp', PUBLISHED: 'Đang dùng', ARCHIVED: 'Lư
 const ruleScenarios: Record<string, string> = { PICNIC: 'Dã ngoại', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
 
 function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Promise<void> }) {
-  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[] }>(
+  const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[]; logs: { id: string; actorId: string; action: string; diff: unknown; createdAt: string }[] }>(
     `/admin/rulesets/${encodeURIComponent(id)}`,
   );
   const [editedRules, setEditedRules] = useState<Rule[] | null>(null);
@@ -1022,6 +1022,10 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
 
   async function save() {
     if (current?.status !== 'DRAFT' || saveLock.current) return;
+    if (rules.some(rule => !Number.isInteger(rule.perPerson) || rule.perPerson < 1)) {
+      setSaveError('Định mức phải là số nguyên lớn hơn hoặc bằng 1.');
+      return;
+    }
     saveLock.current = true;
     setSaving(true);
     setMessage('');
@@ -1032,6 +1036,8 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
       });
       setMessage('Đã lưu bản nháp.');
       setDirty(false);
+      setEditedRules(null);
+      await reload();
     } catch (error: unknown) {
       const body = (error as { body?: { errors?: { path: string; message: string }[] } } | null)?.body;
       setSaveError([errText(error), ...(Array.isArray(body?.errors) ? body.errors.map(item => `${item.path}: ${item.message}`) : [])].join('\n'));
@@ -1085,7 +1091,7 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
                 <td data-label="Chuyến đi">{ruleScenarios[rule.scenario] ?? rule.scenario}</td>
                 <th scope="row" data-label="Hạng mục">{rule.useType}{rule.unit && ` (${rule.unit})`}</th>
                 <td data-label="Cách tính">{rule.mode === 'shared' ? 'Dùng chung' : 'Cá nhân'}</td>
-                <td data-label="Định mức / người"><input type="number" className="admin-input" min={0} step={1}
+                <td data-label="Định mức / người"><input type="number" className="admin-input" min={1} step={1}
                   aria-label={`Định mức dòng ${index + 1}: ${rule.useType}`}
                   value={rule.perPerson} disabled={current.status !== 'DRAFT' || saving || publishing}
                   onChange={event => edit(index, { perPerson: Number(event.target.value) })} /></td>
@@ -1110,6 +1116,10 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
             onClick={() => { void publish(); }}>{publishing ? 'Đang phát hành…' : 'Phát hành'}</button>
         </div>
       </>}
+      <section aria-labelledby={`rule-logs-${id}`} className="space-y-3 border-t border-leaf pt-4">
+        <h3 id={`rule-logs-${id}`} className="text-lg font-bold">Nhật ký thay đổi</h3>
+        {current.logs.length === 0 ? <p>Chưa có lịch sử thay đổi.</p> : <ol className="space-y-4">{current.logs.map(log => <li key={log.id} className="border-b border-leaf pb-3"><p className="font-semibold">{{ CREATE_DRAFT: 'Tạo bản nháp', UPDATE: 'Cập nhật quy tắc', PUBLISH: 'Phát hành' }[log.action] ?? log.action}</p><p>Người thực hiện (ID): <span className="break-all">{log.actorId}</span></p><time dateTime={log.createdAt}>{new Date(log.createdAt).toLocaleString('vi-VN')}</time>{log.diff != null && <details className="mt-2"><summary className="cursor-pointer font-semibold">Xem nội dung thay đổi</summary><pre className="mt-2 max-w-full overflow-x-auto whitespace-pre-wrap break-words text-sm">{JSON.stringify(log.diff, null, 2)}</pre></details>}</li>)}</ol>}
+      </section>
     </section>
   );
 }
