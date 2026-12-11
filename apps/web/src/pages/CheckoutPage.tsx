@@ -76,7 +76,8 @@ function CheckoutForm({ user }: { user: User }) {
   const [requestError, setRequestError] = useState('');
   const [sending, setSending] = useState(false);
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
-  const voucher = savedVoucher();
+  const [voucher, setVoucher] = useState(savedVoucher);
+  const [voucherError, setVoucherError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -115,11 +116,15 @@ function CheckoutForm({ user }: { user: User }) {
         return previewOrder(cart, voucher, zone);
       })
       .then((nextPreview) => {
-        if (active && nextPreview) setPreview(nextPreview);
+        if (active && nextPreview) {
+          setPreview(nextPreview);
+          setVoucherError(voucher && !nextPreview.voucher?.valid ? (nextPreview.voucher?.reason ?? 'Mã không còn sử dụng được.') : '');
+        }
       })
       .catch((error: unknown) => {
         if (!active) return;
         setPreview(null);
+        if (voucher) setVoucherError(error instanceof Error ? error.message : 'Chưa kiểm tra được mã.');
         setRequestError(error instanceof Error ? error.message : 'Chưa tính được tổng tiền.');
       })
       .finally(() => {
@@ -189,7 +194,8 @@ function CheckoutForm({ user }: { user: User }) {
     setSending(true);
     setRequestError('');
     try {
-      const order = await placeOrder(preview.total);
+      const acceptedVoucher = preview.voucher?.valid && (preview.voucher.discount ?? 0) > 0 ? voucher : '';
+      const order = await placeOrder(preview.total, cart, acceptedVoucher);
       saveVoucher('');
       navigate(`/don-hang/${encodeURIComponent(order.id)}?moi=1`);
     } catch (error) {
@@ -210,7 +216,7 @@ function CheckoutForm({ user }: { user: User }) {
     setRequestError('');
     try {
       const latestCart = await getCart();
-      const acceptedVoucher = confirm.after.voucher?.valid ? voucher : '';
+      const acceptedVoucher = confirm.after.voucher?.valid && (confirm.after.voucher.discount ?? 0) > 0 ? voucher : '';
       setCart(latestCart);
       setPreview(confirm.after);
       const order = await placeOrder(confirm.after.total, latestCart, acceptedVoucher);
@@ -309,7 +315,8 @@ function CheckoutForm({ user }: { user: User }) {
                 <p className="checkout-summary-total"><span>Tổng thanh toán</span><strong>{formatPrice(preview.total)}</strong></p>
               </div>
             )}
-            {voucher && <small>Voucher đang áp dụng: <strong>{voucher}</strong></small>}
+            {voucher && preview?.voucher?.valid && (preview.voucher.discount ?? 0) > 0 && !previewing && <small>Voucher đang áp dụng: <strong>{voucher}</strong></small>}
+            {voucher && voucherError && <div role="alert"><p>Mã {voucher} chưa áp dụng được: {voucherError}</p><button type="button" className="cart-button" onClick={() => { saveVoucher(''); setVoucher(''); setVoucherError(''); setPreview(null); }}>Bỏ mã</button></div>}
           </section>
           <section className="checkout-help">
             <p>GIAO HÀNG DAYORA</p>

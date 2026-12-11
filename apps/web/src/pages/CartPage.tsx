@@ -19,6 +19,16 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Không thể cập nhật giỏ hàng.';
 }
 
+function voucherError(error: unknown, code: string): string {
+  if (typeof error === 'object' && error !== null && 'body' in error) {
+    const body = error.body;
+    if (typeof body === 'object' && body !== null && 'missing' in body && typeof body.missing === 'number' && body.missing > 0) {
+      return `Cần thêm ${formatPrice(body.missing)} để dùng mã ${code}.`;
+    }
+  }
+  return errorMessage(error);
+}
+
 function warningLabel(warning: CartWarning | undefined): string | null {
   if (warning?.type === 'OUT_OF_STOCK') return 'Sản phẩm hiện đã hết hàng.';
   if (warning?.type === 'INSUFFICIENT_STOCK') return 'Số lượng trong giỏ vượt tồn kho khả dụng.';
@@ -51,11 +61,12 @@ export default function CartPage() {
   const [pendingRemoval, setPendingRemoval] = useState<{ id: string; productName: string } | null>(null);
   const removeDialogRef = useRef<HTMLDialogElement>(null);
 
-  const refresh = useCallback(async (code = voucher) => {
+  const refresh = useCallback(async (code = savedVoucher()) => {
     try {
       const { nextCart, nextPreview, previewError } = await cartWithPreview(code);
       setCart(nextCart);
       setPreview(nextPreview);
+      if (code && (previewError || !nextPreview?.voucher?.valid)) saveVoucher('');
       setError(previewError ? errorMessage(previewError) : '');
     } catch (requestError) {
       setCart(null);
@@ -63,7 +74,7 @@ export default function CartPage() {
     } finally {
       setLoading(false);
     }
-  }, [voucher]);
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -74,6 +85,7 @@ export default function CartPage() {
         if (!active) return;
         setCart(nextCart);
         setPreview(nextPreview);
+        if (savedVoucher() && (previewError || !nextPreview?.voucher?.valid)) saveVoucher('');
         setError(previewError ? errorMessage(previewError) : '');
       })
       .catch((requestError: unknown) => {
@@ -96,7 +108,7 @@ export default function CartPage() {
     setError('');
     try {
       await updateCartItem(id, quantity);
-      await refresh(voucher);
+      await refresh();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -109,7 +121,7 @@ export default function CartPage() {
     setError('');
     try {
       await removeCartItem(id);
-      await refresh(voucher);
+      await refresh();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -137,13 +149,16 @@ export default function CartPage() {
     if (!cart) return;
     const code = voucher.trim().toUpperCase();
     setVoucher(code);
-    saveVoucher(code);
+    saveVoucher('');
+    setPreview(null);
     setBusy(true);
     setError('');
     try {
-      setPreview(await previewOrder(cart, code));
+      const nextPreview = await previewOrder(cart, code);
+      setPreview(nextPreview);
+      if (code && nextPreview.voucher?.valid) saveVoucher(code);
     } catch (requestError) {
-      setError(errorMessage(requestError));
+      setError(voucherError(requestError, code));
     } finally {
       setBusy(false);
     }
@@ -292,7 +307,9 @@ export default function CartPage() {
             <p className={preview.voucher.valid ? 'voucher-result voucher-result-valid' : 'voucher-result voucher-result-invalid'} role="status">
               {preview.voucher.valid
                 ? <><strong>Áp dụng thành công</strong><span>Mã {preview.voucher.code ?? voucher}{preview.voucher.percentOff != null ? ` giảm ${preview.voucher.percentOff}%` : ''} · Tiết kiệm {formatPrice(preview.voucher.discount ?? 0)}</span></>
-                : preview.voucher.reason}
+                : typeof preview.voucher.missing === 'number' && preview.voucher.missing > 0
+                  ? `Cần thêm ${formatPrice(preview.voucher.missing)} để dùng mã ${preview.voucher.code ?? voucher}.`
+                  : preview.voucher.reason}
             </p>
           )}
           <div className="cart-price-breakdown">

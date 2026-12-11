@@ -41,6 +41,7 @@ export interface PreviewVoucher {
   code?: string;
   percentOff?: number | null;
   reason?: string;
+  missing?: number;
   discount?: number;
 }
 
