@@ -361,6 +361,7 @@ function OrderDetails({ id }: { id: string }) {
           <div className="order-item-list">
             {order.items.map((item) => (
               <article className="order-item" key={item.id}>
+                <div className="order-item-image"><span aria-hidden="true">DAYORA</span><img src={`/products/${encodeURIComponent(item.skuCode)}.jpg`} alt={item.productName} onError={(event) => { event.currentTarget.hidden = true; }} /></div>
                 <div><h3>{item.productName}</h3><p>{[item.color, item.unitSnapshot, item.skuCode].filter(Boolean).join(' · ')}</p><small>{formatPrice(item.unitPrice)} × {item.quantity}</small></div>
                 <strong>{formatPrice(item.lineTotal)}</strong>
               </article>

@@ -50,6 +50,10 @@
 .order-sidebar, .order-item-list { display: grid; }
 .order-sidebar { gap: 24px; }
 .order-item { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid rgba(35, 65, 46, .12); }
+.order-item .order-item-image { position: relative; display: grid; place-items: center; width: 76px; height: 76px; flex: none; overflow: hidden; border-radius: 12px; background: #edf2e6; color: #31533d; font-size: .58rem; font-weight: 800; }
+.order-item-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.order-item-image img[hidden] { display: none; }
+.order-item-image + div { flex: 1; }
 .order-item:first-child { padding-top: 0; }
 .order-item:last-child { padding-bottom: 0; border-bottom: 0; }
 .order-item h3 { font-size: 1.08rem; }
@@ -81,8 +85,8 @@
   .order-timeline { grid-template-columns: 1fr; gap: 15px; }
   .order-timeline li { grid-template-columns: 36px 1fr; justify-items: start; align-items: center; text-align: left; }
   .order-timeline li:not(:last-child)::after { top: 39px; left: 17px; width: 3px; height: 15px; }
-  .order-item { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; }
-  .order-item > strong { justify-self: start; }
+  .order-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 10px; }
+  .order-item > strong { grid-column: 2; justify-self: start; }
   .order-state-actions { display: grid; }
 }
 .cart-page {
