@@ -343,8 +343,8 @@ function Dashboard() {
   return (
     <div className="space-y-6">
     <form onSubmit={applyRange} className="mt-4 flex flex-wrap items-end gap-3">
-      <label className="grid gap-2 font-semibold">Từ ngày<input className="admin-input" type="date" name="from" /></label>
-      <label className="grid gap-2 font-semibold">Đến ngày<input className="admin-input" type="date" name="to" /></label>
+      <label className="grid max-w-full gap-2 font-semibold">Từ ngày<input className="admin-input !w-44 max-w-full" type="date" name="from" /></label>
+      <label className="grid max-w-full gap-2 font-semibold">Đến ngày<input className="admin-input !w-44 max-w-full" type="date" name="to" /></label>
       <button className="admin-button" type="submit">Áp dụng</button>
       {dateError && <p role="alert" className="w-full text-berry">{dateError}</p>}
     </form>
@@ -732,6 +732,7 @@ type OrderDetail = Omit<AdminOrder, 'user'> & {
     id: string; field: string; fromValue: string; toValue: string;
     note: string | null; createdAt: string;
   }[];
+  payments: { id: string; createdAt: string; amount: number; status: string; referenceCode: string }[];
 };
 
 const historyFields: Record<string, { label: string; values: Record<string, string> }> = {
@@ -850,6 +851,10 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
           })}</ol>
         )}
       </section>
+      <section className="min-w-0 space-y-3 lg:col-span-3">
+        <h2 className="text-lg font-bold">Giao dịch thanh toán</h2>
+        {detail.payments.length === 0 ? <p>Chưa có giao dịch thanh toán.</p> : <div className="admin-table-wrap"><table className="admin-table admin-cards"><caption className="sr-only">Giao dịch thanh toán của đơn {detail.code}</caption><thead><tr><th scope="col">Thời điểm</th><th scope="col">Số tiền</th><th scope="col">Trạng thái</th><th scope="col">Mã tham chiếu</th></tr></thead><tbody>{detail.payments.map(payment => <tr key={payment.id}><td data-label="Thời điểm"><time dateTime={payment.createdAt}>{new Date(payment.createdAt).toLocaleString('vi-VN')}</time></td><td data-label="Số tiền">{formatPrice(payment.amount)}</td><td data-label="Trạng thái">{paymentLabel[payment.status] ?? payment.status}</td><td data-label="Mã tham chiếu" className="break-all">{payment.referenceCode}</td></tr>)}</tbody></table></div>}
+      </section>
     </div>
   );
 }
@@ -893,8 +898,12 @@ function Orders() {
   const [page, setPage] = useState(1);
   const [openedId, setOpenedId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
+  const [dates, setDates] = useState({ from: '', to: '' });
+  const [dateError, setDateError] = useState('');
   const query = new URLSearchParams(filter);
   if (q.trim()) query.set('q', q.trim());
+  if (dates.from) query.set('from', `${dates.from}T00:00:00+07:00`);
+  if (dates.to) query.set('to', `${dates.to}T23:59:59.999+07:00`);
   if (page > 1) query.set('page', String(page));
   const { data, loading, error, reload } = useLoad<{
     items: AdminOrder[]; total: number; page: number; pageSize: number; totalPages: number;
@@ -917,6 +926,22 @@ function Orders() {
         setPage(1);
         setOpenedId(null);
       }} />
+      <form className="flex flex-wrap items-end gap-3" onSubmit={event => {
+        event.preventDefault();
+        const values = new FormData(event.currentTarget);
+        const from = String(values.get('from') ?? '');
+        const to = String(values.get('to') ?? '');
+        if (from && to && from > to) { setDateError('Ngày bắt đầu không được sau ngày kết thúc.'); return; }
+        setDateError('');
+        setDates({ from, to });
+        setPage(1);
+        setOpenedId(null);
+      }}>
+        <label className="grid max-w-full gap-2 font-semibold">Từ ngày<input className="admin-input !w-44 max-w-full" type="date" name="from" /></label>
+        <label className="grid max-w-full gap-2 font-semibold">Đến ngày<input className="admin-input !w-44 max-w-full" type="date" name="to" /></label>
+        <button type="submit" className="admin-button">Lọc ngày</button>
+        {dateError && <p role="alert" className="w-full text-berry">{dateError}</p>}
+      </form>
       {loading && <p role="status">Đang tải đơn hàng…</p>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {message && <p role="status">{message}</p>}
