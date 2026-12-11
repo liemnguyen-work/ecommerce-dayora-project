@@ -88,6 +88,69 @@ const skuUseTypeLabels: Record<string, string> = {
   cleaning: 'Vệ sinh', cooler: 'Giữ lạnh', mat_accessory: 'Phụ kiện thảm', used_items: 'Đựng đồ đã dùng',
 };
 
+type AdminCategory = { id: string; name: string; code: string; sortOrder: number };
+
+function categorySlug(name: string): string {
+  return name.trim().toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+function Categories() {
+  const { data, loading, error, reload } = useLoad<AdminCategory[]>('/admin/categories');
+  const [name, setName] = useState('');
+  const [slug, setSlug] = useState('');
+  const [slugError, setSlugError] = useState('');
+  const [message, setMessage] = useState('');
+  const [actionError, setActionError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const locked = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>, id?: string) {
+    event.preventDefault();
+    if (locked.current) return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const categoryName = String(values.get('name') ?? '').trim();
+    const rawOrder = String(values.get('sortOrder') ?? '').trim();
+    const sortOrder = Number(rawOrder);
+    const code = String(values.get('code') ?? '').trim();
+    setSlugError(''); setActionError(''); setMessage('');
+    if (!categoryName || !rawOrder || !Number.isInteger(sortOrder) || sortOrder < 0 || sortOrder > 2147483647 || (!id && !code)) {
+      setActionError('Nhập tên, slug và thứ tự hợp lệ (số nguyên không âm).');
+      return;
+    }
+    locked.current = true; setSaving(true);
+    try {
+      await api(id ? `/admin/categories/${encodeURIComponent(id)}` : '/admin/categories', {
+        method: id ? 'PATCH' : 'POST', body: JSON.stringify({ name: categoryName, sortOrder, ...(!id ? { code } : {}) }),
+      });
+      if (!id) { form.reset(); setName(''); setSlug(''); }
+      setMessage(id ? 'Đã cập nhật nhóm hàng.' : 'Đã tạo nhóm hàng.');
+      await reload();
+    } catch (err: unknown) {
+      if (!id && (err as { status?: number })?.status === 409) setSlugError('Slug này đã tồn tại. Vui lòng chọn slug khác.');
+      else setActionError(errText(err));
+    } finally { locked.current = false; setSaving(false); }
+  }
+
+  return <section className="space-y-4 rounded-2xl border border-ink/15 bg-white/40 p-4 text-sm sm:p-5" aria-labelledby="categories-heading" aria-busy={loading || saving}>
+    <div><h2 id="categories-heading" className="text-base font-bold">Nhóm hàng</h2><p className="mt-1 text-ink/70">Tạo nhóm mới hoặc cập nhật tên và thứ tự hiển thị.</p></div>
+    <form onSubmit={event => { void submit(event); }} className="grid gap-3 rounded-xl bg-leaf/30 p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_auto] lg:items-end">
+      <label className="grid min-w-0 gap-1">Tên nhóm<input className="admin-input !w-full" name="name" required value={name} onChange={event => { setName(event.target.value); setSlug(categorySlug(event.target.value)); setSlugError(''); }} /></label>
+      <label className="grid min-w-0 gap-1">Slug (mã nhóm)<input className="admin-input !w-full" name="code" required value={slug} onChange={event => { setSlug(event.target.value); setSlugError(''); }} aria-invalid={Boolean(slugError)} aria-describedby={slugError ? 'category-slug-error' : undefined} />{slugError && <span id="category-slug-error" role="alert" className="text-sm text-berry">{slugError}</span>}</label>
+      <label className="grid min-w-0 gap-1">Thứ tự<input className="admin-input !w-full" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={0} required /></label>
+      <button className="admin-button whitespace-nowrap" type="submit" disabled={saving || loading}>Tạo nhóm</button>
+    </form>
+    {message && <p role="status">{message}</p>}{actionError && <p role="alert" className="text-berry">{actionError}</p>}{loading && <p role="status">Đang tải nhóm hàng…</p>}{error && <p role="alert" className="text-berry">{error}</p>}
+    {data && (data.length ? <div className="space-y-2">{[...data].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name, 'vi')).map(category => <form key={category.id} onSubmit={event => { void submit(event, category.id); }} className="grid gap-3 rounded-xl border border-ink/10 bg-paper p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_7rem_auto] lg:items-end">
+      <label className="grid min-w-0 gap-1">Tên nhóm<input className="admin-input !w-full" name="name" defaultValue={category.name} required /></label>
+      <p className="grid min-w-0 gap-1"><span className="text-ink/70">Slug (mã nhóm)</span><span className="min-h-10 break-all rounded-lg bg-leaf/30 px-3 py-2 font-semibold">{category.code}</span></p>
+      <label className="grid min-w-0 gap-1">Thứ tự<input className="admin-input !w-full" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={category.sortOrder} required /></label>
+      <button className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50" type="submit" disabled={saving || loading}>Lưu<span className="sr-only"> {category.name}</span></button>
+    </form>)}</div> : <p>Chưa có nhóm hàng.</p>)}
+    {error && <button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button>}
+  </section>;
+}
+
 function Products() {
   const { data, error, loading, reload } = useLoad<AdminProduct[]>('/admin/products');
   const [msg, setMsg] = useState('');
@@ -151,6 +214,7 @@ function Products() {
 
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
+      <Categories />
       {msg && <p role="status">{msg}</p>}
       {actionError && <p role="alert" className="text-berry">{actionError}</p>}
       {loading && <p role="status">Đang tải…</p>}
@@ -181,7 +245,7 @@ function Products() {
                     <td data-label="Giá giảm (đ)" className="p-3"><input form={formId} name="salePrice" type="number" min={0} max={2147483647} step={1} defaultValue={sku.salePrice ?? ''} disabled={saving} aria-label={`Giá giảm ${sku.code}`} className={inputClass} /></td>
                     <td data-label="Tồn kho" className="p-3"><div className="sku-stock"><input form={formId} name="stock" type="number" min={sku.reserved} max={2147483647} step={1} required defaultValue={sku.stock} disabled={saving} aria-label={`Tồn kho ${sku.code}`} aria-describedby={`reserved-${sku.id}`} className={inputClass} /><small id={`reserved-${sku.id}`}>Đang giữ: {sku.reserved}</small></div></td>
                     <td data-label="Đang giữ" className="p-3">{sku.reserved}</td>
-                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={buttonClass}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
+                    <td data-label="Hành động" className="p-3"><button form={formId} type="submit" disabled={saving || loading} className={`${buttonClass} !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50`}>Lưu<span className="sr-only"> {sku.code}</span></button></td>
                   </tr>;
                 })}
               </Fragment>)}
