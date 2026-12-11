@@ -826,11 +826,21 @@ async function seedRuleSet(adminId: string): Promise<void> {
 
   console.log('RuleSet v1 published: 21 rules');
 }
+
 async function main(): Promise<void> {
   // Kiểm tra dữ liệu trước khi ghi vào database
   validateCatalog();
   validateScenarioAssignments();
   validateProductContent();
+
+  // PRJ-P6-BD2-3.1 — Sản phẩm nổi bật mặc định
+  const featuredProductNames = new Set([
+    'Thảm picnic gấp gọn 2 người',
+    'Bình nước cá nhân 750 ml',
+    'Hộp đựng thực phẩm 1.000 ml',
+    'Túi giữ nhiệt xách tay 15 lít',
+  ]);
+
   // Task #150: Seed 6 Category
   const categoryIds = new Map<string, string>();
 
@@ -904,27 +914,33 @@ async function main(): Promise<void> {
       );
     }
 
+    const isFeatured = featuredProductNames.has(productName);
+
     const product = await prisma.product.upsert({
       where: { slug },
-      // Giữ nguyên scenarios do admin chỉnh sửa
+
+      // Giữ nguyên scenarios và lựa chọn nổi bật khác của Admin
       update: {
         ...productData,
+        ...(isFeatured ? { isFeatured: true } : {}),
       },
-      // Chỉ gán scenarios khi tạo sản phẩm mới
+
+      // Khởi tạo scenarios và trạng thái nổi bật cho Product mới
       create: {
         slug,
         ...productData,
         scenarios,
+        isFeatured,
       },
     });
 
     const code = `DAY-${item.code}`;
 
-    // Không đưa stock và reserved vào skuData
+    // Chỉ đồng bộ thông tin cơ bản của SKU.
+    // Không ghi đè giá, tồn kho và hình ảnh do Admin quản lý.
     const skuData = {
       productId: product.id,
       color: item.color,
-      price: item.price,
       unit: item.unit,
       unitQty: item.unitQty ?? 1,
       lengthCm: item.lengthCm ?? null,
@@ -933,30 +949,30 @@ async function main(): Promise<void> {
       volumeMl: item.volumeMl ?? null,
       capacityPeople: item.capacityPeople ?? null,
       useType: item.useType,
-      imageUrl: `/products/${code}.jpg`,
     };
 
     await prisma.sku.upsert({
       where: { code },
 
-      // Không thay đổi tồn kho khi SKU đã tồn tại
       update: skuData,
 
-      // Chỉ khởi tạo tồn kho ở lần tạo SKU đầu tiên
+      // Chỉ khởi tạo giá, tồn kho và ảnh khi tạo SKU mới.
       create: {
         code,
         ...skuData,
+        price: item.price,
         stock: 50,
         reserved: 0,
+        imageUrl: `/products/${code}.jpg`,
       },
     });
   }
+
   console.log('Product and Sku seed completed');
 
   // Kiểm tra số lượng và mã SKU thực tế trong database
   await verifyCatalogInDatabase();
 
-  // TODO: Bước 4 - Admin
   // Task #152: Seed Admin
   const adminId = await seedAdmin();
 
@@ -968,20 +984,31 @@ async function main(): Promise<void> {
       'Không có Admin từ biến môi trường; bỏ qua RuleSet v1'
     );
   }
-}
-await main().finally(() => prisma.$disconnect());
+
+  // PRJ-P6-BD2-3.1 — Seed voucher và khuyến mãi trong main()
+  const startsAt = new Date();
+
+  // Hết ngày 30/06/2027 theo giờ Việt Nam (UTC+7).
+  const endsAt = new Date('2027-06-30T16:59:59.999Z');
+
+  const dayora10Description =
+    'Giảm 10% cho đơn hàng từ 300.000đ, tối đa 50.000đ.';
+
+  const picnic50kDescription =
+    'Giảm 50.000đ cho đơn hàng từ 500.000đ.';
 
   // PRJ-P2-BD2-3.1 — Seed voucher DAYORA10
-  const startsAt = new Date();
-  const endsAt = new Date('2026-12-31T17:00:00.000Z');
-
   await prisma.voucher.upsert({
     where: {
       code: 'DAYORA10',
     },
-    update: {},
+    update: {
+      description: dayora10Description,
+      endsAt,
+    },
     create: {
       code: 'DAYORA10',
+      description: dayora10Description,
       percentOff: 10,
       amountOff: null,
       maxDiscount: 50000,
@@ -993,15 +1020,21 @@ await main().finally(() => prisma.$disconnect());
       isActive: true,
     },
   });
+
   console.log('Seed voucher DAYORA10 thành công');
+
   // PRJ-P2-BD2-3.2 — Voucher giảm tiền cố định PICNIC50K
   await prisma.voucher.upsert({
     where: {
       code: 'PICNIC50K',
     },
-    update: {},
+    update: {
+      description: picnic50kDescription,
+      endsAt,
+    },
     create: {
       code: 'PICNIC50K',
+      description: picnic50kDescription,
       percentOff: null,
       amountOff: 50000,
       maxDiscount: null,
@@ -1013,24 +1046,27 @@ await main().finally(() => prisma.$disconnect());
       isActive: true,
     },
   });
-// PRJ-P2-BD2-3.3 — Seed khuyến mãi mùa picnic
-await prisma.promotion.upsert({
-  where: {
-    id: '0d3797d7-c916-4e43-aead-0667f73ad032',
-  },
-  update: {},
-  create: {
-    id: '0d3797d7-c916-4e43-aead-0667f73ad032',
-    title: 'Ưu đãi mùa picnic',
-    imageUrl: '/home/trip-picnic.jpg',
-    linkUrl: '/san-pham',
-    startsAt,
-    endsAt,
-    isActive: true,
-  },
-});
-
-console.log('Seed khuyến mãi mùa picnic thành công');
 
   console.log('Seed voucher PICNIC50K thành công');
 
+  // PRJ-P2-BD2-3.3 — Seed khuyến mãi mùa picnic
+  await prisma.promotion.upsert({
+    where: {
+      id: '0d3797d7-c916-4e43-aead-0667f73ad032',
+    },
+    update: {},
+    create: {
+      id: '0d3797d7-c916-4e43-aead-0667f73ad032',
+      title: 'Ưu đãi mùa picnic',
+      imageUrl: '/home/trip-picnic.jpg',
+      linkUrl: '/san-pham',
+      startsAt,
+      endsAt: new Date('2026-12-31T17:00:00.000Z'),
+      isActive: true,
+    },
+  });
+
+  console.log('Seed khuyến mãi mùa picnic thành công');
+}
+
+await main().finally(() => prisma.$disconnect());

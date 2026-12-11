@@ -9575,3 +9575,46 @@ AI đối chiếu origin/main và nhánh nguồn, kiểm tra không có conflict
 ### Kiểm tra và minh chứng
 
 Git merge --no-commit --no-ff origin/main hoàn tất không conflict; giữ lịch sử hai bên. Mục ghi trước commit, kết quả CI sẽ nối thêm sau khi quan sát.
+
+
+---
+
+## P6 / LIEM-20261211-CHAUPR3-T9V-001
+
+* Thời gian ghi: 2026-12-11T20:17:56.551+07:00
+* Mã phiên nhật ký: LIEM-20261211-CHAUPR3-T9V
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD2-3; bốn commit gốc Châu tới 50da957419825eb3675435be68d9fde6827b1d42.
+
+### Công cụ
+
+Codex, Git, GitHub CLI, Node.js và contract checker trong repo.
+
+### Mục đích
+
+Cập nhật nhánh Châu theo main, review thay đổi seed/contract và mở PR kiểm tra CI cho Liêm merge.
+
+### Prompt
+
+Liêm yêu cầu triển khai bước tạo PR và kiểm tra sau thông báo nhánh mới của Châu.
+
+### Kết quả đề xuất
+
+Tạo worktree riêng theo origin/prj/p6-bd2-3; giữ bốn commit/tác giả Châu. Hợp nhất origin/main bc5ad021437cfe0522d102e63409bdd35005ecf2 không conflict. Review diff: đưa voucher/promotion vào main trước disconnect; SKU tồn tại không ghi price/stock/reserved/imageUrl; cập nhật contract, tài liệu SKU/rules. Contract checker sau merge exit0, 0 lỗi/0 ghi chú. Chưa chạy seed hoặc thay database; CI trên đầu nhánh mới sẽ kiểm tra lint/test/build.
+
+### Phản biện
+
+Full seed vẫn thay đổi nhiều phần: có thể đặt isFeatured=true cho bốn Product, cập nhật hạn/description hai voucher và metadata SKU; không diễn giải bảo toàn giá/tồn/ảnh thành không đổi mọi dữ liệu. Merge PR không là phê duyệt chạy seed demo. Contract checker tĩnh không thay test HTTP hoặc nghiệm thu DB. Không sửa phần kiến thức/log cá nhân của Châu.
+
+### Quyết định của nhóm
+
+Liêm cho phép cập nhật nhánh, tạo PR và xử lý kiểm tra liên quan; Liêm sẽ merge sau review. Không có quyền chạy full seed/migration hoặc đổi cấu hình triển khai trong lượt này.
+
+### Người kiểm tra
+
+AI đối chiếu seed diff, kiểm tra không conflict và chạy contract checker; chờ CI và reviewer xác nhận trên đúng PR SHA.
+
+### Kiểm tra và minh chứng
+
+node tools/contract-check.mjs apps/api: exit0, 0 lỗi/0 ghi chú. Merge main giữ code mới của hai PR #984/#985 đã merge; không xóa trường schema hoặc đổi service catalog trong task này. Mục ghi trước commit; kết quả CI sẽ bổ sung sau.
