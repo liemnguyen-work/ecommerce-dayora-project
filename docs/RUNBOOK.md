@@ -329,3 +329,17 @@ Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy
 - Deploy thủ công từ `main` ngày 11/12/2026. Render Events ghi nhận bắt đầu lúc 22:57 và Live lúc 22:58 (GMT+7), SHA `6dd41dc`.
 - Kiểm tra sau deploy: `POST /api/kits/ai-parse` qua Vercel với body `{}` trả HTTP `400 Bad Request` vì thiếu trường `text`.
 - Minh chứng: ảnh Render Events đính kèm trong issue nhóm #840.
+
+### Sau mỗi lần merge API
+
+1. Lấy SHA của commit sẽ triển khai trên `main`. Trong Render, chọn đúng service và mở **Deploys → Live → Source** để đối chiếu. Nếu commit chưa lên Live, xem **Events** và log deploy để xác định vướng ở bước nào.
+2. Mở `/api/health` trên cùng môi trường. Xác nhận HTTP `200`, `status: ok` và `sha` khớp 7 ký tự đầu của **Source**. Nếu chưa có `sha` hoặc SHA lệch, ghi tình trạng và kiểm tra lại deploy trước khi xác nhận kết quả.
+3. Từ thư mục gốc repo, chạy `npm run smoke:live` để kiểm tra Production qua web Vercel. Với QA, chạy `npm run smoke:live -- https://dayora-api-qa.onrender.com`. Script dùng body `{}` cho các request POST. Kết quả `404`, `5xx` hoặc lỗi kết nối là không đạt.
+4. Dán bảng kết quả và dòng SHA vào PR hoặc issue. Ghi thời gian theo GMT+7, môi trường, SHA Render và kết quả đối chiếu. Tách mã HTTP của smoke test khỏi kết quả kiểm thử nghiệp vụ với dữ liệu hợp lệ.
+
+#### Biên bản lần chạy đầu của PRJ-P6-DO-2.3
+
+- Ngày: 12/12/2026 (GMT+7).
+- Script: `scripts/smoke-live.mjs` tại commit `9a82457`.
+- QA và Production đều đạt 10/10 route. Mỗi môi trường có 3 phản hồi `200`, 5 phản hồi `400` và 2 phản hồi `401` theo tiêu chí smoke test.
+- `/api/health` ở cả hai môi trường trả `200` nhưng chưa có trường `sha`. Chờ triển khai bản có thay đổi 2.2 và chạy lại để đối chiếu với Source trên Render.

@@ -1385,3 +1385,46 @@ Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại tha
 - Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
 - Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
 - Chưa chạy lại checkout thủ công trên database demo dùng chung.
+
+---
+
+## P6 — Chuẩn bị quy trình smoke test sau merge / KIET-20261212-P6DO2-001
+
+* Thời gian ghi: 2026-12-12T00:52:03+07:00.
+* Thời gian thực hiện: Cùng phiên chuẩn bị PR. Kết quả smoke test được tổng hợp từ lần chạy ngày 12/12/2026 (GMT+7).
+* Mã phiên nhật ký: KIET-20261212-P6DO2.
+* Người prompt: Kiệt.
+* Loại mục: Kiểm tra và soạn tài liệu.
+* Liên quan: PRJ-P6-DO-2.4, issue nhóm #843 và commit smoke test `9a82457`.
+
+### Công cụ
+
+Codex, Git, GitHub và Render Dashboard.
+
+### Mục đích
+
+Chuẩn bị RUNBOOK và nội dung PR để nhóm có thể đối chiếu SHA và chạy smoke test sau mỗi lần merge API.
+
+### Prompt
+
+Tóm lược: Kiệt đồng ý chuẩn bị PR vào main trước và xác minh trên QA sau merge.
+
+### Kết quả đề xuất
+
+Thêm mục Sau mỗi lần merge API, gồm đối chiếu SHA, lệnh smoke test cho QA và Production, cách lưu minh chứng và biên bản lần chạy đầu.
+
+### Phản biện
+
+Hai môi trường đạt đủ 10 route theo tiêu chí smoke test. Health check chưa trả SHA nên chưa dùng kết quả này để xác nhận bản deploy chứa thay đổi 2.2.
+
+### Quyết định của nhóm
+
+Kiệt đồng ý chuẩn bị PR trước và kiểm tra trên QA sau merge. Chưa có quyết định merge hoặc duyệt của reviewer tại thời điểm ghi.
+
+### Người kiểm tra
+
+Codex đối chiếu kết quả smoke test và trạng thái Render. Kiệt rà nội dung trước khi đưa lên nhánh nhóm.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu đầu ra thực tế 10/10 route trên mỗi môi trường với commit `9a82457`. Cả hai endpoint health trả HTTP `200` và thiếu trường `sha`. Chuẩn bị RUNBOOK và mục nhật ký, giữ nguyên nội dung cũ.
