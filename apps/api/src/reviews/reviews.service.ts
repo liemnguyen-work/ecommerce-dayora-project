@@ -70,7 +70,7 @@ export class ReviewsService {
   async adminList() {
     return this.prisma.review.findMany({
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      select: { id: true, productId: true, orderId: true, rating: true, comment: true, createdAt: true },
+      select: { id: true, productId: true, orderId: true, rating: true, comment: true, createdAt: true, user: { select: { fullName: true } } },
     });
   }
 
