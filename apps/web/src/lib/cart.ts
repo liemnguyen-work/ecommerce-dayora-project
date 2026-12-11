@@ -61,10 +61,10 @@ export interface ShippingAddress {
 }
 
 export const expectedOf = (cart: Cart) =>
-  cart.items.map((item) => ({
+  Array.from(new Map(cart.items.map((item) => [item.sku.id, {
     skuId: item.sku.id,
     unitPrice: item.sku.effectivePrice,
-  }));
+  }])).values());
 
 export function previewOrder(cart: Cart, voucherCode?: string, address?: ShippingAddress): Promise<Preview> {
   return api<Preview>('/orders/preview', {

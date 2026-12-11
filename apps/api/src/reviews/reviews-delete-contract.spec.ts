@@ -8,9 +8,9 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { ReviewsController } from './reviews.controller.js';
 import { ReviewsService } from './reviews.service.js';
 
-describe('Xóa đánh giá của admin', () => {
+describe('Quản lý đánh giá của admin', () => {
   let app: INestApplication;
-  const prisma = { review: { deleteMany: vi.fn() } };
+  const prisma = { review: { deleteMany: vi.fn(), findMany: vi.fn() } };
   beforeAll(async () => {
     const module = await Test.createTestingModule({
       controllers: [ReviewsController],
@@ -25,6 +25,18 @@ describe('Xóa đánh giá của admin', () => {
     await app.init();
   });
   afterAll(async () => { await app.close(); });
+
+  it('chỉ admin xem danh sách có tên người viết và các trường đánh giá', async () => {
+    const row = { id: 'r1', productId: 'p1', orderId: 'o1', rating: 4, comment: 'Tốt', createdAt: new Date('2026-12-01T00:00:00.000Z'), user: { fullName: 'Nguyễn Văn A' } };
+    prisma.review.findMany.mockResolvedValueOnce([row]);
+    await request(app.getHttpServer()).get('/api/admin/reviews').expect(403);
+    expect(prisma.review.findMany).not.toHaveBeenCalled();
+    await request(app.getHttpServer()).get('/api/admin/reviews').set('x-test-role', 'ADMIN').expect(200).expect([{ ...row, createdAt: row.createdAt.toISOString() }]);
+    expect(prisma.review.findMany).toHaveBeenCalledWith({
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: { id: true, productId: true, orderId: true, rating: true, comment: true, createdAt: true, user: { select: { fullName: true } } },
+    });
+  });
 
   it('khách bị chặn, admin xóa hẳn, đánh giá không tồn tại trả 404', async () => {
     await request(app.getHttpServer()).delete('/api/admin/reviews/r1').expect(403);

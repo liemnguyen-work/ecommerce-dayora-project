@@ -8062,3 +8062,39 @@ Hoàn tự cung cấp câu trả lời về năm bước và những điểm cò
 * Scope: reject an explicitly empty or whitespace-only review comment.
 
 FR05 does not explicitly require a comment and the QA guidance and web form describe it as optional, while TC-P3-27 requires an empty provided comment to fail. Codex reproduced HTTP 201 before the fix, added validation for non-whitespace when a comment is present, and preserved star-only reviews when the comment is omitted. HTTP tests use a mocked service. The API suite passed 405/405; API lint and build passed. No existing QA review was changed; this fix has not been deployed.
+
+---
+
+## Phase 6 / hoan-20261211-admin-review-author
+
+* Thời gian ghi: 2026-12-11T22:56:28+07:00
+* Mã phiên và mã mục: hoan-20261211-admin-review-author
+* Loại mục: Hoạt động hỗ trợ tích hợp #745
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest, ESLint.
+
+### Mục đích
+
+Bổ sung tên người viết cho API danh sách đánh giá dành cho quản trị theo yêu cầu Phúc.
+
+### Prompt
+
+Hoàn chuyển yêu cầu của Phúc: GET /api/admin/reviews cần trả tên hiển thị người viết để tích hợp tab duyệt đánh giá.
+
+### Kết quả đề xuất
+
+Giữ các trường cũ, thêm user.fullName qua Prisma select và ghi nhận cấu trúc vào API contract. Bổ sung test HTTP có kiểm tra quyền, phản hồi và dữ liệu được chọn.
+
+### Phản biện
+
+Test dùng Prisma giả lập, chưa đối chiếu dữ liệu thật hay giao diện của Phúc. Danh sách đánh giá công khai có quy tắc rút gọn tên riêng và không thay đổi trong lần này. Chưa bổ sung tên sản phẩm; response vẫn có productId.
+
+### Quyết định của nhóm
+
+Phúc yêu cầu bổ sung tên người viết; cách đặt trường user.fullName là đề xuất để Phúc đối chiếu khi tích hợp, chưa ghi nhận xác nhận của Phúc.
+
+### Người kiểm tra
+
+Codex chạy test reviews: 8/8 pass, lint API và build API pass; chờ Hoàn và reviewer kiểm tra. Chưa commit, push hoặc triển khai.
