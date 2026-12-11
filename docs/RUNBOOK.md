@@ -312,6 +312,7 @@ Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review mode
 1. Mở project hiện tại của nhóm. Nếu thiết lập lần đầu, import repo, chọn framework Vite và để Root Directory ở gốc repo. `vercel.json` khai báo lệnh cài đặt, lệnh build với `VITE_API_URL=/api` và thư mục đầu ra `apps/web/dist`.
 2. Trước khi deploy, kiểm tra rewrite `/api/:path*` trong `vercel.json` trỏ đúng tên miền API Production trên Render. Đợi bản deploy của `main` báo Ready.
 3. Mở `https://ecommerce-dayora-project.vercel.app` và kiểm tra trang chủ. Dùng `curl -i https://ecommerce-dayora-project.vercel.app/api/health` để xác nhận API qua miền Vercel trả HTTP 200 và JSON.
+4. Với đăng nhập Google/Facebook, URL chuyển hướng `/dang-nhap/callback` của từng môi trường phải có trong danh sách **Authentication → URL Configuration → Redirect URLs** của dự án Supabase tương ứng. Khi kiểm tra, đối chiếu URL `redirect_to` thực tế, gồm tham số `next` do web gửi.
 
 Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy giao dịch SePay mô phỏng trên QA.
 
