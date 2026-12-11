@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -44,6 +44,7 @@ interface Reviews {
   }[];
   average: number;
   count: number;
+  page: number;
 }
 
 function useCatalogApi<T>(path: string) {
@@ -72,7 +73,38 @@ function ProductReviews({ slug }: { slug: string }) {
   const { data, loading, error } = useCatalogApi<Reviews>(
     `/products/${encodeURIComponent(slug)}/reviews`,
   );
+  const [additional, setAdditional] = useState<Reviews['items']>([]);
+  const [lastPage, setLastPage] = useState(1);
+  const [total, setTotal] = useState<number | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState(false);
+  const loadingLock = useRef(false);
+  const active = useRef(true);
+  useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
+
+  async function loadMore() {
+    if (loadingLock.current) return;
+    loadingLock.current = true;
+    setLoadingMore(true);
+    setMoreError(false);
+    try {
+      const next = await api<Reviews>(`/products/${encodeURIComponent(slug)}/reviews?page=${lastPage + 1}`);
+      if (!active.current) return;
+      setAdditional(existing => {
+        const seen = new Set([...(data?.items ?? []), ...existing].map(item => item.id));
+        return [...existing, ...next.items.filter(item => !seen.has(item.id))];
+      });
+      setLastPage(next.page);
+      setTotal(next.count);
+    } catch {
+      if (active.current) setMoreError(true);
+    } finally {
+      loadingLock.current = false;
+      if (active.current) setLoadingMore(false);
+    }
+  }
   const roundedAverage = data ? Math.round(data.average) : 0;
+  const items = [...(data?.items ?? []), ...additional];
 
   return (
     <section aria-labelledby="product-reviews" className="product-reviews">
@@ -104,7 +136,7 @@ function ProductReviews({ slug }: { slug: string }) {
       )}
       {data && data.count > 0 && (
         <ul className="review-list" aria-label="Danh sách đánh giá sản phẩm">
-          {data.items.map((review) => (
+          {items.map((review) => (
             <li key={review.id} className="review-card">
               <div className="review-card-heading">
                 <div>
@@ -124,6 +156,8 @@ function ProductReviews({ slug }: { slug: string }) {
           ))}
         </ul>
       )}
+      {moreError && <p role="alert" className="mt-4 text-berry">Chưa tải được đánh giá tiếp theo. Vui lòng thử lại.</p>}
+      {data && lastPage * 10 < (total ?? data.count) && <button type="button" className="catalog-button mt-4" disabled={loadingMore} onClick={() => { void loadMore(); }}>{loadingMore ? 'Đang tải…' : 'Xem thêm đánh giá'}</button>}
     </section>
   );
 }
