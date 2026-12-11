@@ -63,7 +63,7 @@ export class BuildKitDto {
 
   @IsOptional()
   @IsInt()
-  @Min(0)
+  @Min(1)
   budget?: number;
 
   @IsOptional()
@@ -126,7 +126,7 @@ export class KitAiChatNeedsDto {
   scenario!: string;
   @IsInt() @Min(1) @Max(8)
   people!: number;
-  @IsOptional() @IsInt() @Min(0)
+  @IsOptional() @IsInt() @Min(1)
   budget?: number;
   @IsArray() @ValidateNested({ each: true }) @Type(() => KitAiChatOwnedDto)
   owned!: KitAiChatOwnedDto[];

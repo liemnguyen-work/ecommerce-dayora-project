@@ -1,10 +1,13 @@
+import { randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import type { BuildKitDto } from '../kit/kit.dto.js';
 
 type AddCartDto = {
   items: Array<{ skuId: string; quantity: number }>;
   kitId?: string;
   ruleSetVersion?: number;
+  kitSnapshot?: BuildKitDto;
 };
 
 type CartWarning = {
@@ -114,7 +117,13 @@ async add(userId: string, dto: AddCartDto) {
     throw new BadRequestException('Danh sách sản phẩm trống');
   }
 
-  const kitGroupId = dto.kitId ?? 'SINGLE';
+  if (dto.kitId === 'SINGLE' && dto.ruleSetVersion !== undefined) {
+    throw new BadRequestException('A kit cannot use the single-item group');
+  }
+  if (dto.kitSnapshot && dto.ruleSetVersion === undefined) {
+    throw new BadRequestException('Kit snapshot requires a rule version');
+  }
+  const kitGroupId = dto.kitId ?? (dto.ruleSetVersion !== undefined ? randomUUID() : 'SINGLE');
 
   await this.prisma.$transaction(async (tx) => {
     const cart = await tx.cart.upsert({
@@ -132,6 +141,18 @@ async add(userId: string, dto: AddCartDto) {
         throw new BadRequestException(
           'Không tìm thấy phiên bản quy tắc',
         );
+      }
+    }
+
+    if (dto.kitId && dto.kitId !== 'SINGLE') {
+      const existingGroup = await tx.cartItem.findFirst({
+        where: { cartId: cart.id, kitGroupId },
+      });
+      if (existingGroup && JSON.stringify(existingGroup.kitSnapshot ?? null) !== JSON.stringify(dto.kitSnapshot ?? null)) {
+        throw new BadRequestException('Kit group snapshot does not match');
+      }
+      if (existingGroup && (existingGroup.ruleSetVersion ?? null) !== (dto.ruleSetVersion ?? null)) {
+        throw new BadRequestException('Kit group rule version does not match');
       }
     }
 
@@ -208,6 +229,8 @@ async add(userId: string, dto: AddCartDto) {
             cartId: cart.id,
             skuId: entry.skuId,
             kitGroupId,
+            ruleSetVersion: dto.ruleSetVersion ?? null,
+            ...(dto.kitSnapshot ? { kitSnapshot: JSON.parse(JSON.stringify(dto.kitSnapshot)) as object } : {}),
             quantity: entry.quantity,
           },
         });

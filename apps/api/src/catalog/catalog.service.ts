@@ -59,6 +59,19 @@ function matchesSku(sku: CatalogSku, query: CatalogQuery): boolean {
   return true;
 }
 
+function publicSku({ stock, reserved, ...sku }: CatalogSku) {
+  const availableStock = Math.max(0, stock - reserved);
+  return {
+    ...sku,
+    lengthCm: sku.lengthCm === null ? null : Number(sku.lengthCm),
+    widthCm: sku.widthCm === null ? null : Number(sku.widthCm),
+    heightCm: sku.heightCm === null ? null : Number(sku.heightCm),
+    effectivePrice: sku.salePrice ?? sku.price,
+    availableStock,
+    inStock: availableStock > 0,
+  };
+}
+
 @Injectable()
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
@@ -98,23 +111,11 @@ export class CatalogService {
       take: 4,
     });
 
-    const publicSkus = (skus: CatalogSku[]) => skus.map(({ stock, reserved, ...sku }) => {
-      const availableStock = Math.max(0, stock - reserved);
-      return {
-        ...sku,
-        lengthCm: sku.lengthCm === null ? null : Number(sku.lengthCm),
-        widthCm: sku.widthCm === null ? null : Number(sku.widthCm),
-        heightCm: sku.heightCm === null ? null : Number(sku.heightCm),
-        effectivePrice: sku.salePrice ?? sku.price,
-        availableStock,
-        inStock: availableStock > 0,
-      };
-    });
 
     return {
       ...product,
-      skus: publicSkus(product.skus),
-      related: related.map((item) => ({ ...item, skus: publicSkus(item.skus) })),
+      skus: product.skus.map(publicSku),
+      related: related.map((item) => ({ ...item, skus: item.skus.map(publicSku) })),
     };
   }
 
@@ -147,11 +148,7 @@ export class CatalogService {
         ...product,
         skus: product.skus
           .filter((sku) => matchesSku(sku, query))
-          .map(({ stock, reserved, ...sku }) => {
-            const availableStock = Math.max(0, stock - reserved);
-            const effectivePrice = sku.salePrice ?? sku.price;
-            return { ...sku, effectivePrice, availableStock, inStock: availableStock > 0 };
-          }),
+          .map(publicSku),
       }))
       .filter((product) => product.skus.length > 0)
       .map((product) => ({

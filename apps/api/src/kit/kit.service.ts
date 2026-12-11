@@ -128,6 +128,8 @@ export class KitService {
 
   async build(input: KitInput) {
     const data = await this.data();
+    const shippingRate = await this.prisma.shippingRate.findUnique({ where: { zone: 'HCM_OUTER' } });
+    if (!shippingRate) throw new ServiceUnavailableException('Shipping rate unavailable');
     const rules = this.normalizeRules(data.rules);
 
     try {
@@ -135,6 +137,7 @@ export class KitService {
         input,
         rules,
         data.skus,
+        shippingRate,
       );
 
       return {

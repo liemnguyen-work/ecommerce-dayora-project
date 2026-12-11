@@ -1689,3 +1689,26 @@ Codex kiểm tra cấu trúc bảng, đường dẫn và bản vá. Chờ Đạt
 ### Kiểm tra và minh chứng
 
 Đối chiếu 61 dòng với danh sách tệp Git, kiểm tra manifest và cách dùng ảnh trong hai trạng thái của trang chủ. Chưa kiểm tra trên bản chạy của dự án. Tệp bàn giao gồm `docs/SOURCE-INVENTORY.md`, `docs/ai-logs/dat.md`, `apps/web/src/pages/HomePage.tsx` và `apps/web/src/pages/home-hero.css`.
+
+## P6 — Tương phản giỏ hàng, bố cục 390 px và quy ước bàn phím
+
+### Mục đích
+
+Thực hiện PRJ-P6-PD-1 gồm tách CSS theo phạm vi giao diện, cải thiện tương phản trang giỏ, kiểm tra bố cục trên màn hình 390 px và thống nhất quy ước bàn phím trong Design System.
+
+### Cách dùng AI
+
+Đạt cung cấp yêu cầu từng bước, ảnh giao diện, kết quả DevTools, log API và Git diff. Codex hỗ trợ đối chiếu mã nguồn, khoanh vùng lỗi, đề xuất thay đổi, hướng dẫn kiểm tra và soạn nháp mô tả PR. Đạt thao tác trên repo local, sửa file, kiểm tra trên Firefox, chụp minh chứng, commit và push.
+
+### Kết quả và minh chứng
+
+| Bước | Việc thực hiện và kết quả | PR |
+|---|---|---|
+| 1.1 | Tách CSS giỏ, checkout, đơn hàng và SePay sang `cart.css`; quản trị sang `admin.css`; About sang `about.css`. Khi thấy dung lượng CSS build giảm từ 107,49 kB còn 79,07 kB, Đạt kiểm tra import và phát hiện thiếu `cart.css`. Sau khi bổ sung, build thành công và CSS trở lại 107,49 kB. Có ảnh đối chiếu trước/sau. | #802 |
+| 1.2 | Sửa màu chữ của Xem sản phẩm, Đăng nhập và Tạm tính. Tỷ lệ tính từ màu CSS lần lượt tăng từ 1,25:1 lên 11,06:1, từ 1,28:1 lên 8,82:1 và từ 1,16:1 lên 9,56:1. Có ảnh trước/sau cho giỏ chưa đăng nhập và giỏ có hàng. | #804 |
+| 1.3 | Kiểm tra ở 390 × 844. Trang admin có `scrollWidth = 390` và ô Định mức / người nằm gọn trong cột. Trên trang đơn hàng, khối SePay với dữ liệu mẫu có `scrollWidth = 390`, một cột và mã dài xuống 5 dòng. Luồng tạo QR qua API chưa được xác nhận vì môi trường local thiếu cấu hình SePay test. | #806 |
+| 1.4 | Dùng `design/DESIGN-SYSTEM.md` làm bản chính, giữ một dòng liên kết tại `docs/DESIGN-SYSTEM.md`. Bổ sung mục Hộp thoại cho FD1 và mục Biểu đồ cho FD2, kèm cách kiểm tra bằng bàn phím và trình đọc màn hình. | #807 |
+
+### Điều chỉnh sau khi kiểm tra
+
+Ở bước 1.3, thử đổi breakpoint SePay thành 390 px nhưng Firefox vẫn báo media query không khớp trong phiên kiểm tra. Đạt chuyển rule xếp một cột vào khối responsive 640 px đã có của QR và đo lại. Khi báo cáo kết quả, ghi rõ phần bố cục đã kiểm tra bằng dữ liệu mẫu và phần tạo QR qua API còn chờ xác nhận.

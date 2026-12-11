@@ -71,6 +71,19 @@ describe('CatalogQueryPipe', () => {
 });
 
 describe('CatalogService', () => {
+  it('returns numeric dimensions consistently for list and detail', async () => {
+    const { service, prisma } = setup();
+    const decimal = (n: string) => ({ toString: () => n, toJSON: () => n });
+    const item = product({ skus: [sku({ lengthCm: decimal('12.5'), widthCm: null, heightCm: decimal('3.5') })] });
+    prisma.product.findFirst.mockResolvedValue(item);
+    prisma.product.findMany.mockResolvedValue([item]);
+    const list = JSON.parse(JSON.stringify(await service.list({}))) as { items: Array<{ skus: Array<Record<string, unknown>> }> };
+    const detail = JSON.parse(JSON.stringify(await service.detail('leu-cam-trai'))) as { skus: Array<Record<string, unknown>>; related: Array<{ skus: Array<Record<string, unknown>> }> };
+    for (const result of [list.items[0].skus[0], detail.skus[0], detail.related[0].skus[0]]) {
+      expect(result).toMatchObject({ lengthCm: 12.5, widthCm: null, heightCm: 3.5 });
+    }
+  });
+
   it('filters size per SKU and excludes missing dimensions', async () => {
     const { service, prisma } = setup();
     prisma.product.findMany.mockResolvedValue([product({ skus: [sku({ id: 'ok', lengthCm: 220, widthCm: 160 }), sku({ id: 'small', lengthCm: 190 }), sku({ id: 'missing', widthCm: null })] })]);

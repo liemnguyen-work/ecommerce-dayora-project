@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { calculatePricing, PricingError } from '../pricing/pricing.js';
+import { shippingFee } from '../pricing/shipping.js';
 import { OrdersService } from './orders.service.js';
 import type { ExpectedDto, AddressDto } from './orders.dto.js';
 
@@ -75,12 +76,10 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
       }
     }
     await tx.voucherUsage.deleteMany({ where: { orderId: id } });
-    if (expired) {
-      await tx.payment.updateMany({
-        where: { orderId: id, status: 'UNPAID' },
-        data: { status: 'EXPIRED' },
-      });
-    }
+    await tx.payment.updateMany({
+      where: { orderId: id, status: 'UNPAID' },
+      data: { status: 'EXPIRED' },
+    });
     await tx.orderStatusLog.create({
       data: {
         orderId: id,
@@ -182,6 +181,27 @@ if (shippingZone === null) {
         throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
       }
 
+      const kitItems = cartItems.filter((item) => item.kitGroupId !== 'SINGLE');
+      if (kitItems.length) {
+        // Use the same advisory lock as RuleSet publication during checkout.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(704002)`;
+        const current = await tx.ruleSet.findFirst({
+          where: { status: 'PUBLISHED' }, orderBy: { version: 'desc' }, select: { version: true },
+        });
+        if (!current) throw new ConflictException({ code: 'RULESET_UNAVAILABLE' });
+        for (const item of kitItems) {
+          if (item.ruleSetVersion !== current.version) {
+            throw new ConflictException({ code: 'RULESET_CHANGED', oldVersion: item.ruleSetVersion, newVersion: current.version });
+          }
+          if (!item.kitSnapshot) throw new ConflictException({ code: 'KIT_SNAPSHOT_REQUIRED' });
+        }
+      }
+
+      const shippingRate = await tx.shippingRate.findUnique({ where: { zone: shippingZone } });
+      if (!shippingRate) throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
+      const currentShipping = shippingFee(shippingRate, preview.subtotal - (preview.voucher?.discount ?? 0));
+      if (currentShipping !== preview.shippingFee) throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
+
       let voucherId: string | undefined;
       let discount = 0;
       if (voucherCode) {
@@ -200,6 +220,7 @@ if (shippingZone === null) {
               quantity: line.quantity,
             })),
             voucher: { ...voucher, usedCount, userUsedCount },
+            shippingRate,
             now: new Date(),
           });
           if (
@@ -246,6 +267,8 @@ if (shippingZone === null) {
           recipientName: dto.recipient.name,
           recipientPhone: dto.recipient.phone,
           address: dto.recipient.address,
+          province: dto.recipient.province,
+          district: dto.recipient.district ?? null,
           shippingZone,
           voucherCode: voucherId ? voucherCode : null,
           subtotal: preview.subtotal,
@@ -264,6 +287,9 @@ if (shippingZone === null) {
               quantity: line.quantity,
               lineTotal: line.lineTotal,
               kitGroupId: line.kitGroupId,
+              ruleSetVersion: cartItems.find((item) => item.id === line.id)?.ruleSetVersion ?? null,
+              ...(cartItems.find((item) => item.id === line.id)?.kitSnapshot != null
+                ? { kitSnapshot: cartItems.find((item) => item.id === line.id)!.kitSnapshot as Prisma.InputJsonValue } : {}),
             })),
           },
         },
