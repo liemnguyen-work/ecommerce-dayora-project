@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth.tsx';
 import { api } from '../lib/api.ts';
 import '../catalog.css';
 
-type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan';
+type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan' | 'danh-gia';
 
 const sections: [Section, string][] = [
   ['tong-quan', 'Tổng quan'],
@@ -14,6 +14,7 @@ const sections: [Section, string][] = [
   ['khuyen-mai', 'Khuyến mãi'],
   ['quy-tac', 'Quy tắc Kit'],
   ['tai-khoan', 'Tài khoản'],
+  ['danh-gia', 'Đánh giá'],
 ];
 
 const errText = (error: unknown): string =>
@@ -1390,6 +1391,34 @@ function RuleSets() {
   );
 }
 
+type AdminReview = { id: string; productId: string; rating: number; comment: string | null; createdAt: string; user: { fullName: string } };
+
+function Reviews() {
+  const { data, error, loading, reload } = useLoad<AdminReview[]>('/admin/reviews');
+  const { data: products } = useLoad<AdminProduct[]>('/admin/products');
+  const [deleting, setDeleting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [actionError, setActionError] = useState('');
+  const locked = useRef(false);
+
+  async function remove(review: AdminReview) {
+    if (locked.current || !window.confirm('Xóa đánh giá này? Thao tác không thể hoàn tác.')) return;
+    locked.current = true; setDeleting(true); setMessage(''); setActionError('');
+    try {
+      await api(`/admin/reviews/${encodeURIComponent(review.id)}`, { method: 'DELETE' });
+      await reload();
+      setMessage('Đã xóa đánh giá.');
+    } catch (err: unknown) { setActionError(errText(err)); }
+    finally { locked.current = false; setDeleting(false); }
+  }
+
+  return <div className="mt-6 space-y-4" aria-busy={loading || deleting}>
+    {loading && <p role="status">Đang tải đánh giá…</p>}{error && <p role="alert" className="text-berry">{error}</p>}{actionError && <p role="alert" className="text-berry">{actionError}</p>}{message && <p role="status">{message}</p>}
+    {data && (data.length === 0 ? <p>Chưa có đánh giá.</p> : <div className="admin-table-wrap"><table className="admin-table admin-cards"><caption className="sr-only">Đánh giá mới nhất</caption><thead><tr>{['Sản phẩm', 'Số sao', 'Nội dung', 'Người viết', 'Ngày', 'Thao tác'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead><tbody>{data.map(review => <tr key={review.id}><th scope="row" data-label="Sản phẩm">{products?.find(product => product.id === review.productId)?.name ?? `Mã sản phẩm: ${review.productId}`}</th><td data-label="Số sao">{review.rating}/5</td><td data-label="Nội dung" className="whitespace-pre-wrap break-words">{review.comment || 'Không có nội dung'}</td><td data-label="Người viết">{review.user?.fullName || 'Chưa có thông tin'}</td><td data-label="Ngày"><time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('vi-VN')}</time></td><td data-label="Thao tác"><button className="admin-button" type="button" disabled={deleting} onClick={() => { void remove(review); }} aria-label={`Xóa đánh giá ${review.id}`}>Xóa</button></td></tr>)}</tbody></table></div>)}
+    <button type="button" className="admin-button" disabled={loading || deleting} onClick={() => { void reload(); }}>{error ? 'Thử lại' : 'Tải lại'}</button>
+  </div>;
+}
+
 export default function AdminPage() {
   const { user, loading } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -1445,6 +1474,8 @@ export default function AdminPage() {
                 ? <Vouchers />
                 : section === 'khuyen-mai'
                   ? <Promotions />
+                  : section === 'danh-gia'
+                    ? <Reviews />
                   : section === 'quy-tac'
                     ? <RuleSets />
                     : <Dashboard />}
