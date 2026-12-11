@@ -43,4 +43,4 @@ Rủi ro và biện pháp (rate limit, header, CORS, cookie, IDOR, lỗi không 
 Kết quả cụ thể (số module, số test, link deploy) · hạn chế · hướng phát triển.
 
 ## Tài liệu tham khảo + Phụ lục
-Tham khảo theo chuẩn UEH, chỉ nguồn có trích. Phụ lục: GitHub, website, database, setup guide, demo account, screenshots, test cases, nhật ký AI ([AI_USAGE_LOG](ai-logs/AI_USAGE_LOG.md)), bảng nguồn tài nguyên, bài tập trên lớp ([ASSIGNMENTS](ASSIGNMENTS.md)).
+Tham khảo theo chuẩn UEH, chỉ nguồn có trích. Phụ lục: GitHub, website, database, setup guide, demo account, screenshots, test cases, nhật ký AI ([AI_USAGE_LOG](ai-logs/AI_USAGE_LOG.md)), bảng nguồn tài nguyên; phần đồ án và các nguồn minh chứng đang sử dụng.

@@ -26,14 +26,16 @@ AI hỗ trợ phân tích, giải thích, viết mã, sửa lỗi, kiểm thử 
 
 ## 2. Scope
 
-### Giai đoạn hiện tại: Bài tập nhóm Buổi 2 (HTML5 & CSS3)
+### Giai đoạn hiện tại: P6 — kiểm thử tổng và Innovation
 
-Đang làm giao diện tĩnh trong thư mục `session2/`. Mọi việc trong thư mục này theo `session2/AGENTS.md`: chỉ HTML5 và CSS3, không JavaScript, không framework, không React/NestJS/database. Hướng dẫn từng bước và phân công: `docs/SESSION2-GUIDE.md`. Công nghệ ở mục 1 là kế hoạch các phase sau; không cài hay tạo cấu trúc React/NestJS khi chưa có Issue giao việc.
+Cập nhật ngày 11/12/2026: repo đã có hai ứng dụng `apps/web/` (React/Vite) và `apps/api/` (NestJS/Prisma), cùng workspace npm, mã nghiệp vụ và kiểm thử. Làm theo task/nhánh của phase đang được giao; xem `PROJECT.md`, `docs/PROGRESS.md`, `docs/ROADMAP.md` và hướng dẫn tương ứng trong `phases/`. Không coi mã đã có, issue đóng và nghiệm thu môi trường triển khai là cùng một trạng thái.
+
+Nhóm dùng Codex cho đồ án trong `apps/`. Bài tập và cấu hình công cụ cũ đã lưu riêng; xem [ghi nhận lưu trữ](docs/history/HOMEWORK-ARCHIVE.md). Không áp dụng giới hạn HTML/CSS của bài tập cũ lên ứng dụng React/NestJS.
 
 ### Điều hướng tài liệu
 
 * Mục lục: `HOME.md`. Lịch phase: `phases/PHASES.md`; việc từng người trong phase: `phases/P<số>-*/<VAI>-<Tên>/`.
-* Bảng task theo phase (bài tập `HW-*` làm trước, đồ án `PRJ-*` làm sau): `docs/ROADMAP.md`. Sổ bài tập trên lớp: `docs/ASSIGNMENTS.md`.
+* Bảng task đồ án theo phase: `docs/ROADMAP.md`; các dòng `HW-*` được giữ làm lịch sử, không phải công việc phát hành hiện hành.
 * Lộ trình học và bước chi tiết của từng task: `docs/learning/` (bắt đầu từ `LEARNING-PATH.md`).
 * Mẫu mô tả việc phát sinh: `tasks/TASK-TEMPLATE.md`; mẫu review: `reviews/REVIEW-TEMPLATE.md`.
 
@@ -139,11 +141,11 @@ Chỉ commit các tệp liên quan. Không tự force push, viết lại lịch 
 
 ### Cập nhật nhật ký sử dụng AI
 
-Các quy tắc dưới đây áp dụng cho mọi trợ lý AI chạy trong repo (Codex, Claude Code). Chỗ ghi "Codex" hiểu là trợ lý AI đang chạy.
+Nhóm sử dụng Codex. Các quy tắc dưới đây áp dụng cho quá trình Codex hỗ trợ công việc trong repo.
 
 Trước khi làm việc, đọc [quy tắc ghi log](docs/ai-logs/ai-logging-rules.md), [mẫu mục log](docs/ai-logs/TEMPLATE.md) và xác nhận tên thành viên đang yêu cầu. Không suy tên thành viên từ tài khoản Git. Nếu chưa có tên đã xác nhận, hỏi trước khi gán đóng góp cá nhân.
 
-Khi người yêu cầu đã xác nhận là Hoàn, ghi các hoạt động AI đáng kể của Hoàn vào `docs/ai-logs/hoan.md` theo quy tắc nối thêm; tiếp tục dùng danh tính đó trong cuộc trao đổi hiện tại, và xác nhận lại nếu người dùng thay đổi hoặc danh tính không rõ. Khi làm Buổi 2, đối chiếu thêm ngữ cảnh và phạm vi của Hoàn trong `session2/AGENTS.md` và bảng phân công hiện hành; không suy ra trạng thái hoàn thành từ phân công.
+Khi người yêu cầu đã xác nhận là Hoàn, ghi các hoạt động AI đáng kể của Hoàn vào `docs/ai-logs/hoan.md` theo quy tắc nối thêm; tiếp tục dùng danh tính đó trong cuộc trao đổi hiện tại, và xác nhận lại nếu người dùng thay đổi hoặc danh tính không rõ. Không suy ra trạng thái hoàn thành từ phân công.
 
 Sau mỗi công việc đáng kể có sử dụng AI, kể cả phân tích, brainstorm, sửa tài liệu, viết mã, sửa lỗi và kiểm thử, Codex phải chủ động nối thêm mục vào docs/ai-logs/<thanh-vien>.md trong cùng đợt thay đổi, trước khi báo hoàn tất. Không đợi nhắc lại. Tệp docs/ai-logs/AI_USAGE_LOG.md là trang tổng hợp và dẫn tới log từng người.
 
@@ -199,6 +201,6 @@ Không tự quyết định chính sách nghiệp vụ chưa được nhóm th�
 
 Không bịa kết quả khảo sát, kiểm thử, triển khai hoặc đóng góp.
 
-Đầu ra AI phải được thành viên phụ trách kiểm tra và ghi nhận trung thực trong log cá nhân được dẫn từ AI_USAGE_LOG.md.
+Đầu ra AI phải được thành viên phụ trách kiểm tra và ghi nhận trung thực trong log cá nhân được dẫn từ `docs/ai-logs/AI_USAGE_LOG.md`.
 
 Cập nhật tài liệu này khi nhóm thống nhất thay đổi công nghệ, kiến trúc hoặc quy trình.

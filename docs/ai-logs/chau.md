@@ -1926,3 +1926,310 @@ Nguồn là tin nhắn trực tiếp của Châu. Không chạy lại test/curl,
 - Test sử dụng Prisma mock.
 - Chưa kiểm tra tích hợp giao diện với Phúc.
 - Không thay đổi schema hoặc dữ liệu database.
+
+---
+
+## P6 / chau-20261211-r7k2-001
+
+* Thời gian ghi: 2026-12-11T19:20:53+07:00
+* Thời gian thực hiện: Trong phiên phản biện hiện tại; chưa ghi mốc bắt đầu.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu (đã xác nhận trong chat)
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.1; người dùng cung cấp #715, chưa xác minh nội dung Issue trực tuyến.
+
+### Công cụ
+
+Codex, công cụ đọc tệp và Git diff.
+
+### Mục đích
+
+Phản biện thay đổi seed voucher, promotion, giá/ảnh SKU và sản phẩm nổi bật; chưa sửa mã nguồn.
+
+### Prompt
+
+Tóm lược: Đọc code đã sửa trong apps/api/prisma/seed.ts, chỉ ra điểm chưa hợp lý, giải thích và gợi ý khắc phục; chưa sửa code.
+
+### Kết quả đề xuất
+
+Nêu nguy cơ bật lại featured sau khi Admin tắt; mô tả voucher lệch điều kiện đang lưu; hạn dùng bị ghi đè khi seed lại; bước kiểm tra tổng catalog chặn seed ưu đãi khi có sản phẩm bổ sung; promotion hết hạn sớm hơn voucher. Đề xuất phân biệt dữ liệu mặc định và cập nhật có chủ đích, kiểm tra chạy lại trên database thử nghiệm. Xác nhận cấu trúc main/finally và việc giữ giá/ảnh trong nhánh create phù hợp mục tiêu. Chỉ nối log, không sửa seed.
+
+### Phản biện
+
+Codex đối chiếu diff, schema, dịch vụ admin voucher và dịch vụ promotions. Chưa có phản hồi kiểm tra của thành viên về kết quả review.
+
+### Quyết định của nhóm
+
+Người dùng yêu cầu chỉ review; chưa có quyết định chung về phương án sửa.
+
+### Người kiểm tra
+
+Chờ Châu kiểm tra và lựa chọn phương án.
+
+### Kiểm tra và minh chứng
+
+Đọc git diff và các tệp liên quan; xác nhận route /san-pham và ảnh promotion có trong repo. Không chạy seed, không kết nối database, không chạy test. CLI gh không có nên chưa đọc được Issue; tài liệu sync cục bộ ánh xạ inputKey 715 sang Issue 928, cần đối chiếu trước nghiệm thu. Chưa xác minh dữ liệu triển khai thực tế.
+
+
+---
+
+## P6 / chau-20261211-r7k2-002
+
+* Thời gian ghi: 2026-12-11T19:23:25+07:00
+* Thời gian thực hiện: Ghi nhận phản hồi của Châu trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu (đã xác nhận trong chat)
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-001; PRJ-P6-BD2-3.1 (#715 theo thông tin Châu cung cấp, chưa xác minh Issue trực tuyến).
+
+### Công cụ
+
+Codex, công cụ đọc và nối thêm tệp nhật ký.
+
+### Mục đích
+
+Ghi nhận quyết định của Châu sau phản biện, giữ nguyên cách triển khai trong phạm vi task; không sửa mã nguồn hoặc mục log cũ.
+
+### Prompt
+
+Tóm lược: Giữ nguyên cách làm hiện tại vì task chỉ yêu cầu đưa voucher và promotion vào main(), bổ sung description, hạn voucher đến 30/06/2027, không ghi đè giá, tồn kho, ảnh SKU và có ít nhất 4 Product nổi bật. Ghi nhận các vấn đề còn lại nhưng chưa sửa vì ngoài phạm vi task. Nối thêm quyết định vào nhật ký đúng form, không sửa mục cũ và không sửa code.
+
+### Kết quả đề xuất
+
+Đã nối thêm mục quyết định này vào docs/ai-logs/chau.md, dẫn mục phản biện chau-20261211-r7k2-001. Giữ nguyên apps/api/prisma/seed.ts; không triển khai các hướng khắc phục đã đề xuất trong phản biện.
+
+### Phản biện
+
+Châu phản hồi về mục chau-20261211-r7k2-001: ghi nhận các vấn đề được nêu, nhưng chưa sửa vì ngoài phạm vi task theo xác nhận của Châu. Quyết định này không phủ nhận các giới hạn đã ghi nhận.
+
+### Quyết định của nhóm
+
+Châu xác nhận giữ nguyên cách làm hiện tại trong phạm vi công việc cá nhân PRJ-P6-BD2-3.1: voucher và promotion nằm trong main(); bổ sung description và hạn voucher đến 30/06/2027; không ghi đè giá, tồn kho, ảnh SKU; có ít nhất 4 Product nổi bật. Các vấn đề còn lại được ghi nhận và chưa xử lý trong task này. Nguồn: phản hồi trực tiếp của Châu trong chat. Chưa có minh chứng toàn nhóm duyệt hoặc nghiệm thu task.
+
+### Người kiểm tra
+
+Châu đã phản hồi và lựa chọn giữ nguyên phương án sau khi nhận phản biện. Chưa có kết quả kiểm thử hoặc xác nhận nghiệm thu mới được cung cấp trong lượt này.
+
+### Kiểm tra và minh chứng
+
+Codex đọc phần cuối log trước khi nối thêm và kiểm tra dữ liệu cũ được giữ nguyên, nội dung mới khớp phần nối thêm. Không sửa code, không chạy seed, không kết nối database, không chạy test; không cập nhật Issue, commit hoặc push. Nội dung phạm vi task được ghi theo xác nhận của Châu, chưa đối chiếu Issue trực tuyến.
+
+
+---
+
+## P6 / chau-20261211-r7k2-003
+
+* Thời gian ghi: 2026-12-11T19:41:54+07:00
+* Thời gian thực hiện: Review trong phiên hiện tại; chưa xác minh mốc bắt đầu.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.2 (#716 theo người dùng, chưa đối chiếu Issue trực tuyến).
+
+### Công cụ
+
+Codex, Git diff, công cụ đọc tệp và node tools/contract-check.mjs apps/api.
+
+### Mục đích
+
+Đối chiếu thay đổi docs/API-CONTRACT.md với Prisma schema, controller, DTO và service; chưa sửa tài liệu hoặc code.
+
+### Prompt
+
+Tóm lược: Phản biện phần đồng bộ model, route, contract-data và đặc tả đánh giá, admin catalog/SKU/voucher, lọc ngày, Promotion, PaymentWebhookEvent, đơn và Kit; giải thích điểm chưa khớp và gợi ý khắc phục; chưa sửa.
+
+### Kết quả đề xuất
+
+Đánh giá việc tách usedCount khỏi model phù hợp code. Ghi nhận giới hạn parser/checker chỉ kiểm tra cấu trúc, không xác minh nghiệp vụ hoặc quyết định thay hợp đồng. Đề xuất làm rõ model Prisma khác response API; bổ sung điều kiện và biên hiệu lực Promotion, giới hạn sortOrder và liên kết nội bộ; bổ sung response đánh giá, quy tắc page và các trường bắt buộc tạo SKU. Không kết luận có lỗi nghiệp vụ khi mới thiếu đặc tả.
+
+### Phản biện
+
+Codex đối chiếu code thực tế. Các mô tả đã đọc về voucher PATCH, usedCount/status, đánh giá và lọc ngày khớp triển khai. Những thay đổi nullable so với hợp đồng cũ cần có căn cứ quyết định nếu đây là thay đổi yêu cầu, không tự xem code hiện tại là bằng chứng PM đã duyệt. Chưa có phản hồi của Châu về review này.
+
+### Quyết định của nhóm
+
+Châu yêu cầu chỉ phản biện; chưa có quyết định sửa hoặc xác nhận PM duyệt thay đổi hợp đồng được cung cấp trong lượt này.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh và chạy contract-check; chờ Châu kiểm tra kết quả và xác nhận phạm vi.
+
+### Kiểm tra và minh chứng
+
+node tools/contract-check.mjs apps/api: exit 0, 0 lỗi, 0 ghi chú. Đọc tools/lib-contract.mjs, schema và controller/DTO/service liên quan. Không chạy HTTP test, không kết nối database, chưa xác minh Issue trực tuyến. Chỉ nối thêm log này; không sửa docs/API-CONTRACT.md hoặc code.
+
+
+---
+
+## P6 / chau-20261211-r7k2-004
+
+* Thời gian ghi: 2026-12-11T19:45:49+07:00
+* Thời gian thực hiện: Kiểm tra lại trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-003; PRJ-P6-BD2-3.2 (#716 theo Châu cung cấp).
+
+### Công cụ
+
+Codex, công cụ đọc tệp và node tools/contract-check.mjs apps/api.
+
+### Mục đích
+
+Kiểm tra các bổ sung tài liệu sau phản biện và ghi nhận lựa chọn bổ sung của Châu; giữ nguyên code và các mục log cũ.
+
+### Prompt
+
+Tóm lược: Kiểm tra lại phần vừa bổ sung vào docs/API-CONTRACT.md và nối thêm quyết định vào nhật ký theo form; không sửa mục cũ và không sửa code.
+
+### Kết quả đề xuất
+
+Đối chiếu phần phân biệt model Prisma với request/response, quy tắc và response đánh giá, trường bắt buộc tạo SKU, bảng PATCH SKU và ràng buộc Promotion với code hiện tại. Các nội dung bổ sung chính khớp phần code đã đọc. Lưu ý diễn đạt Promotion.link/linkUrl nên nói rõ khi có giá trị vì code chấp nhận null và cho bỏ qua; chuỗi chỉ chứa khoảng trắng ở color/unit/useType bị DTO PATCH từ chối. Gợi ý thêm dòng trống quanh heading và sau danh sách để dễ đọc. Chỉ nối log này, không sửa tài liệu hoặc code.
+
+### Phản biện
+
+Codex kiểm tra tĩnh các bổ sung của Châu. contract-check không xác minh hành vi HTTP; kết quả không thay thế nghiệm thu API. Chưa có xác nhận mới về việc PM duyệt các thay đổi nullable đã nêu ở mục 003.
+
+### Quyết định của nhóm
+
+Châu đã bổ sung tài liệu sau phản biện: phân biệt model lưu trữ với API; làm rõ đánh giá, request SKU và Promotion. Minh chứng là nội dung tệp hiện tại và yêu cầu kiểm tra lại trong chat. Châu yêu cầu chỉ kiểm tra và nối log ở lượt này, không sửa code hoặc mục cũ. Chưa có minh chứng toàn nhóm/PM duyệt hoặc nghiệm thu task; không suy ra quyết định về những vấn đề khác chưa được Châu xác nhận.
+
+### Người kiểm tra
+
+Codex đối chiếu tài liệu với ReviewsService, DTO SKU, DTO/service Promotion và chạy contract-check. Chờ Châu kiểm tra kết quả; chưa có xác nhận nghiệm thu mới.
+
+### Kiểm tra và minh chứng
+
+node tools/contract-check.mjs apps/api: exit 0, 0 lỗi, 0 ghi chú. Kiểm tra sau khi nối: toàn bộ nội dung log cũ giữ nguyên, chỉ thêm mục 004. Không chạy HTTP test, không kết nối database; không cập nhật Issue, commit hoặc push. Không sửa docs/API-CONTRACT.md hoặc mã nguồn.
+
+
+---
+
+## P6 / chau-20261211-r7k2-005
+
+* Thời gian ghi: 2026-12-11T19:49:06+07:00
+* Thời gian thực hiện: Kiểm tra phản hồi trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Kiểm tra
+* Liên quan: chau-20261211-r7k2-004; PRJ-P6-BD2-3.2.
+
+### Công cụ
+
+Codex, công cụ đọc tệp.
+
+### Mục đích
+
+Kiểm tra hai chi tiết diễn đạt sau khi Châu báo đã sửa.
+
+### Prompt
+
+Châu phản hồi: “tôi đã sửa phần đó rồi”.
+
+### Kết quả đề xuất
+
+Bản docs/API-CONTRACT.md đọc từ ổ đĩa vẫn ghi color/unit/useType là String không rỗng, chưa nêu loại chuỗi chỉ chứa khoảng trắng; link/linkUrl vẫn được mô tả phải là đường dẫn nội bộ, chưa nêu cho phép bỏ qua hoặc null. Đề nghị lưu tệp IDE để có thể đối chiếu bản sửa; chưa xác nhận hai thay đổi đã có trong tệp lưu.
+
+### Phản biện
+
+Phân biệt phản hồi Châu đã sửa với nội dung thực tế đọc được. Có thể bản sửa chưa được lưu, nhưng chưa xác minh nguyên nhân.
+
+### Quyết định của nhóm
+
+Châu báo đã sửa; chưa có quyết định chung hoặc nghiệm thu mới. Không sửa thay tài liệu hoặc code.
+
+### Người kiểm tra
+
+Codex đọc các đoạn liên quan trong tệp lưu; chờ đối chiếu bản sửa đã lưu của Châu.
+
+### Kiểm tra và minh chứng
+
+Đọc bằng rg và sed; không chạy lại contract-check vì chỉ kiểm tra diễn đạt. Chỉ nối mục log này và xác minh nội dung cũ giữ nguyên. Không sửa code hoặc hợp đồng, không commit/push.
+
+
+---
+
+## P6 / chau-20261211-r7k2-006
+
+* Thời gian ghi: 2026-12-11T20:05:52+07:00
+* Thời gian thực hiện: Phản biện trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.3.
+
+### Công cụ
+
+Codex, công cụ đọc tệp, Git diff và Python đối chiếu chỉ đọc.
+
+### Mục đích
+
+Đối chiếu SKU-INVENTORY.md và KIT-RULES-PROPOSAL.md với seed, RuleSet v1 và nguồn quyết định; chưa sửa tài liệu/code.
+
+### Prompt
+
+Tóm lược: Phản biện danh mục 30 SKU và 21 quy tắc PICNIC/DATE/BEACH; chỉ ra điểm chưa hợp lý hoặc lệch seed, giải thích và gợi ý hướng khắc phục; chưa sửa.
+
+### Kết quả đề xuất
+
+Các trường danh mục được script kiểm tra (mã, nhóm, tên, màu, giá, chất liệu, sức chứa, useType, đơn vị, đường dẫn ảnh) và 21 nhóm SKU theo tình huống khớp seed. Đọc đối chiếu 21 quy tắc: thiết yếu/tùy chọn, mode, định mức và đơn vị khớp; tổng 13 thiết yếu, 8 tùy chọn. Nêu mâu thuẫn câu nhóm duyệt D01 với trạng thái đề xuất trong DECISIONS; cần minh chứng hoặc diễn đạt theo trạng thái thực tế. Đề xuất làm rõ seed giữ RuleSet cũ, kiểm tra dữ liệu cũ chỉ ở mức status/array/length; diễn giải shared theo sức chứa, không mặc định một SKU cho cả nhóm; thêm ví dụ quy đổi đơn vị và chú thích tùy chọn không tự thêm vào kit. Không sửa quy tắc hoặc tự thêm SKU cho BEACH.
+
+### Phản biện
+
+Codex đối chiếu tĩnh. BEACH thiếu utensils/drink_cup đúng với mapping seed và đều là tùy chọn, không phải lỗi chép tài liệu. Có SKU khớp quy tắc không chứng minh đủ tồn, đủ ngân sách hoặc dữ liệu triển khai đã đúng. Chưa có phản hồi duyệt của Châu về review này.
+
+### Quyết định của nhóm
+
+Châu yêu cầu chỉ review; chưa có quyết định sửa hoặc minh chứng nhóm duyệt D01 mới được cung cấp. Không coi code PUBLISHED là bằng chứng duyệt nghiệp vụ của nhóm.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh và script đối chiếu; chờ Châu kiểm tra kết quả.
+
+### Kiểm tra và minh chứng
+
+Script Python chỉ đọc: 30 item seed, 30 dòng danh mục, 21 mapping tình huống/useType; PASS cho các trường được kiểm tra và mapping. Thông số kích thước/dung tích, unitQty, cặp Product và quy tắc được đọc đối chiếu thủ công. Đọc seedRuleSet, kit-rules-v1.ts, kit-engine.ts, DECISIONS.md và REQUIREMENTS.md. Không chạy seed/API/test nghiệp vụ, không kiểm tra database hoặc triển khai ảnh. Chỉ nối mục log này, xác minh nội dung cũ giữ nguyên; không sửa hai tài liệu/code, không commit/push.
+
+
+---
+
+## P6 / chau-20261211-r7k2-007
+
+* Thời gian ghi: 2026-12-11T20:09:44+07:00
+* Thời gian thực hiện: Kiểm tra lại và ghi nhận phản hồi trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-006; PRJ-P6-BD2-3.3.
+
+### Công cụ
+
+Codex, công cụ đọc tệp và Python kiểm tra chỉ đọc trước khi nối log.
+
+### Mục đích
+
+Kiểm tra lại diễn đạt trạng thái D01 và ghi chú phân biệt RuleSet khởi tạo với bản ghi database; ghi nhận quyết định giữ nguyên các phần còn lại của Châu.
+
+### Prompt
+
+Tóm lược: Châu đã sửa lại trạng thái D01 và bổ sung ghi chú phân biệt RuleSet khởi tạo từ seed với RuleSet đang lưu; giữ nguyên phần còn lại vì đã khớp dữ liệu seed và đúng yêu cầu task. Yêu cầu kiểm tra lại và nối quyết định theo form, không sửa code hoặc mục log cũ.
+
+### Kết quả đề xuất
+
+Đã xác minh KIT-RULES-PROPOSAL.md dùng câu “PM Liêm + BD2 Châu đề xuất theo D01”, phù hợp D01 vẫn ở trạng thái đề xuất trong DECISIONS.md. Ghi chú mới nêu dữ liệu tài liệu là dữ liệu khởi tạo từ kit-rules-v1.ts; RuleSet v1 đã tồn tại và thỏa kiểm tra seed được giữ nguyên; nội dung trong database cần kiểm tra riêng. Diễn đạt này khớp seedRuleSet(). Chỉ nối mục log này, không sửa tài liệu/code.
+
+### Phản biện
+
+Hai điểm cần làm rõ tại mục 006 đã được Châu xử lý trong tài liệu lưu trên ổ đĩa. Không diễn giải thay đổi câu dẫn D01 thành quyết định nhóm đã duyệt D01. Các gợi ý giải thích shared, ví dụ quy đổi và tùy chọn trong mục 006 được Châu quyết định chưa bổ sung.
+
+### Quyết định của nhóm
+
+Châu xác nhận phạm vi công việc cá nhân: sửa cách ghi trạng thái D01 và bổ sung ghi chú RuleSet seed/database; giữ nguyên các phần còn lại vì theo Châu đã khớp seed và đúng yêu cầu task. Nguồn: phản hồi trực tiếp trong chat và nội dung tài liệu hiện tại. Chưa có xác nhận toàn nhóm/PM duyệt hoặc nghiệm thu task.
+
+### Người kiểm tra
+
+Codex kiểm tra lại hai đoạn tài liệu với DECISIONS.md và seedRuleSet(). Châu đã phản hồi lựa chọn phương án sau mục 006; chưa có kết quả kiểm tra database hoặc nghiệm thu mới.
+
+### Kiểm tra và minh chứng
+
+Đọc KIT-RULES-PROPOSAL.md, dòng D01 và điều kiện giữ RuleSet cũ trong seed.ts; kiểm tra chuỗi bằng Python đều đạt. Không lặp lại kiểm tra toàn danh mục vì lượt này chỉ xác minh hai bổ sung diễn đạt; kết quả đối chiếu trước nằm ở mục 006. Không chạy seed/API/test nghiệp vụ, không kết nối database. Sau khi nối, xác minh toàn bộ nội dung log cũ giữ nguyên. Không sửa code/tài liệu, không cập nhật Issue, commit hoặc push.

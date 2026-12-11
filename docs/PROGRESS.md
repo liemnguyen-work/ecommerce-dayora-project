@@ -1,24 +1,69 @@
 ---
-tags: [progress, generated]
+tags: [progress, snapshot]
 ---
-# Tiến độ repo chung (sinh tự động)
+# Tiến độ repo chung — cập nhật tới P6
 
-> Sinh bởi `npm run roadmap:report` từ `liemnguyen-work/ecommerce-dayora-project` lúc 02:14:02 17/11/2026. Đừng sửa tay. Bảng task: [ROADMAP](ROADMAP.md).
+> Cập nhật ngày 11/12/2026 (UTC+07), theo GitHub của `liemnguyen-work/ecommerce-dayora-project` và nguồn đối chiếu [853917f](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb). [Bảng task](ROADMAP.md) · [Quyết định](DECISIONS.md) · [PR tài liệu P6 #805](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805).
+
+## Cách đọc trạng thái
+
+- **Issue đóng/mở:** lấy từ GitHub, không tự suy ra từ việc có file hoặc có PR đã merge.
+- **Code đã có:** có thể đối chiếu trong nguồn dưới đây; chưa có nghĩa cấu hình QA/Production, dữ liệu thật hoặc kiểm thử OAuth/AI đã đạt.
+- **Nghiệm thu:** cần đúng SHA, môi trường và kết quả kiểm thử có bằng chứng. Bản cập nhật này chỉ đọc GitHub/mã nguồn, không gọi AI, chạy giao dịch, seed/migration hoặc xác minh biến môi trường.
+- Bảng ROADMAP hiện có 88 task cha (10 bài tập, 78 đồ án); chưa bao gồm đầy đủ các task P6 bổ sung. PM/PD/BD2 có ô “—” ở cột P6 chỉ vì bảng chưa có task tương ứng, không phải kết luận họ không có việc P6.
+
+## P6 — trạng thái task cha trên GitHub
+
+Chín task P6 có trong ROADMAP hiện đều OPEN tại lần đọc này. Không chuyển sang hoàn thành chỉ vì có code. Các số issue dưới đây thuộc repo nhóm.
+
+| Mã task | Issue nhóm | Trạng thái GitHub |
+|---|---|---|
+| PRJ-P6-BD1-1 | [#103](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/103) | OPEN |
+| PRJ-P6-FD1-1 | [#104](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/104) | OPEN |
+| PRJ-P6-QA-1 | [#105](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/105) | OPEN |
+| PRJ-P6-DO-1 | [#106](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/106) | OPEN |
+| PRJ-P6-BD1-2 | [#107](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/107) | OPEN |
+| PRJ-P6-BD1-3 | [#108](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/108) | OPEN |
+| PRJ-P6-FD1-2 | [#109](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/109) | OPEN |
+| PRJ-P6-FD2-1 | [#110](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/110) | OPEN |
+| PRJ-P6-FD2-2 | [#111](https://github.com/liemnguyen-work/ecommerce-dayora-project/issues/111) | OPEN |
+
+## P6 — phần có thể đối chiếu trong repo
+
+| Phần việc | Bằng chứng mã/tài liệu | Giới hạn cần nghiệm thu |
+|---|---|---|
+| AI đọc mô tả và hội thoại Kit | [KitController](../apps/api/src/kit/kit.controller.ts), [KitAiService](../apps/api/src/kit/kit-ai.service.ts), [KitBuilderPage](../apps/web/src/pages/KitBuilderPage.tsx) | Có route `ai-parse` và `ai-chat`; chưa xác minh quota/key/model hoặc gọi thật trong lượt này. |
+| Đăng nhập Google/Facebook | [AuthController](../apps/api/src/auth/auth.controller.ts), [LoginPage](../apps/web/src/pages/LoginPage.tsx), [router](../apps/web/src/App.tsx) | Có OAuth và callback trong code; còn phải kiểm cấu hình provider/redirect của đúng môi trường và luồng đăng nhập thật. |
+| Quản trị | [AdminPage](../apps/web/src/pages/AdminPage.tsx), [admin.css](../apps/web/src/admin.css) | Có trang và style; không tự xác nhận responsive/tìm kiếm/phân trang đã đạt từ việc file tồn tại. |
+| Phạm vi cần đồng bộ | [D02, K13, D13–D16](DECISIONS.md) | Đã ghi vùng giao hàng, bán chạy, loại gợi ý giỏ, phân công CSS, điều hướng ADMIN và giữ hai API. Theo nguồn đối chiếu, header chưa có mục Quản trị và danh sách trang chủ chưa xếp theo lượng bán 30 ngày. |
+
+### PRJ-P6-PM-2 — tài liệu
+
+- Bước .1: D02 đã commit [a66acb2](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/a66acb200e880f459033d6cb9993377053489993); kiểm tra PR đã đạt.
+- Bước .2: năm quyết định phạm vi đã commit [853917f](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb); kiểm tra PR đã đạt.
+- Bước .3: tài liệu gốc, hướng dẫn mở phiên, hợp nhất bản nhật ký dư và tiến độ được cập nhật trong đợt này trên nhánh `prj/p6-pm-2`. Chờ reviewer của [PR805](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805); không ghi đã merge hoặc đóng task.
+- Bước .4: hướng dẫn phase và ROADMAP đồng bộ route/đường dẫn; ranh giới file P2/P6 ghi tại [ROUTES-AND-OWNERSHIP](../phases/ROUTES-AND-OWNERSHIP.md), trong cùng PR805, chờ review.
+- Bước .5: kịch bản demo ghi đúng PRJ-P6-BD1-5 đã merge qua [PR798](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/798); tách lưu phiên bản trên dòng đơn Kit khỏi dữ liệu mua lẻ và yêu cầu kiểm chứng đúng bản triển khai trước demo. Đợt tài liệu này nằm trong PR805, chờ review.
+- Bước .6 chưa được thực hiện trong đợt này.
+
+## Số liệu issue/PR theo ROADMAP
+
+Phần dưới lấy bằng script `npm run roadmap:report` lúc 02:38:27 ngày 11/12/2026 (UTC+07), không chỉnh tay số đếm. “Xong” trong bảng nghĩa là issue cha đã CLOSED. Số PR là theo tài khoản mở PR; số commit theo truy vấn tài khoản GitHub. Đây không phải bảng chấm đóng góp hoặc kết luận nghiệm thu, đặc biệt khi một người mở PR hộ người khác.
 
 ## Tổng quan
 
-Bài tập: 10/10 · Đồ án: 6/78
+Bài tập: 10/10 · Đồ án: 8/78
 
 | Vai | Thành viên | Bài tập xong | Đồ án xong | PR đã merge | Commit | Xong gần nhất |
 |---|---|---|---|---|---|---|
-| PM | Liêm (`liemnguyen-work`) | 2/2 | 1/6 | 53 | 119 | 2026-11-10 |
-| PD | Đạt (`Dattran-ueh`) | 2/2 | 1/7 | 4 | 25 | 2026-11-10 |
-| FD1 | Thành (`thanhnguyen31241022712-UEH`) | 1/1 | 0/14 | 8 | 41 | 2026-11-10 |
-| FD2 | Phúc (`hngphc61`) | 1/1 | 0/9 | 4 | 25 | 2026-11-10 |
-| BD1 | Hoàn (`Hoan1604`) | 1/1 | 0/15 | 8 | 67 | 2026-11-10 |
-| BD2 | Châu (`nbchau571`) | 1/1 | 1/12 | 8 | 31 | 2026-11-10 |
-| QA | Ngọc (`ngocnguyen31241024603`) | 1/1 | 1/7 | 7 | 23 | 2026-11-10 |
-| DO | Kiệt (`TuanKiet-coder1`) | 1/1 | 2/8 | 5 | 32 | 2026-11-10 |
+| PM | Liêm (`liemnguyen-work`) | 2/2 | 1/6 | 70 | 282 | 2026-11-10 |
+| PD | Đạt (`Dattran-ueh`) | 2/2 | 1/7 | 12 | 54 | 2026-11-10 |
+| FD1 | Thành (`thanhnguyen31241022712-UEH`) | 1/1 | 0/14 | 23 | 110 | 2026-11-10 |
+| FD2 | Phúc (`hngphc61`) | 1/1 | 0/9 | 14 | 58 | 2026-11-10 |
+| BD1 | Hoàn (`Hoan1604`) | 1/1 | 0/15 | 32 | 197 | 2026-11-10 |
+| BD2 | Châu (`nbchau571`) | 1/1 | 1/12 | 0 | 103 | 2026-11-10 |
+| QA | Ngọc (`ngocnguyen31241024603`) | 1/1 | 2/7 | 25 | 52 | 2026-11-21 |
+| DO | Kiệt (`TuanKiet-coder1`) | 1/1 | 3/8 | 10 | 49 | 2026-11-20 |
 
 ## Theo phase (xong/tổng, gồm bài tập)
 
@@ -30,40 +75,13 @@ Bài tập: 10/10 · Đồ án: 6/78
 | FD2 | 1/1 | 0/2 | 0/1 | 0/2 | 0/1 | 0/1 | 0/2 |
 | BD1 | 1/1 | 0/4 | 0/3 | 0/3 | 0/1 | 0/1 | 0/3 |
 | BD2 | 2/2 | 0/3 | 0/3 | 0/1 | 0/2 | 0/2 | — |
-| QA | 2/2 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
-| DO | 3/3 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| QA | 2/2 | 0/1 | 1/1 | 0/1 | 0/1 | 0/1 | 0/1 |
+| DO | 3/3 | 0/1 | 0/1 | 1/1 | 0/1 | 0/1 | 0/1 |
 
-## Làm được ngay (mọi phụ thuộc đã xong)
+## Cập nhật lần sau
 
-### Bài tập (ưu tiên)
+Xuất số liệu ra một file riêng để đối chiếu, rồi cập nhật bảng và ghi lại thời điểm/nguồn; giữ phần P6 có bằng chứng ở trên:
 
-- Không có
+`npm run roadmap:report -- --repo liemnguyen-work/ecommerce-dayora-project --out <file-so-lieu-rieng>`
 
-### Đồ án
-
-- PRJ-P1-DO-1 (DO) Supabase riêng cho nhóm + hướng dẫn cài máy mới · #40
-- PRJ-P1-BD2-1 (BD2) Seed catalog: 6 nhóm, 30 SKU, phí giao, admin, RuleSet v1 · #41
-- PRJ-P1-BD1-1 (BD1) Đăng ký, đăng nhập, guard · #44
-- PRJ-P1-BD1-2 (BD1) API catalog (lọc, sắp xếp, chi tiết) · #45
-- PRJ-P1-BD1-3 (BD1) API ưu đãi công khai · #46
-- PRJ-P1-FD1-1 (FD1) Router, layout, header, footer, gọi API · #48
-- PRJ-P1-QA-1 (QA) Ca kiểm thử P1 + chạy thật · #56
-- PRJ-P1-PM-1 (PM) Bảng truy vết yêu cầu + CHANGELOG · #57
-- PRJ-P2-BD1-1 (BD1) Tính tiền thuần (voucher, phí giao) · #62
-- PRJ-P2-QA-1 (QA) Ca kiểm thử P2 (gồm tranh tồn) · #70
-- PRJ-P2-PM-1 (PM) Chương checkout/voucher · #71
-- PRJ-P3-BD1-1 (BD1) Xác thực khóa webhook SePay · #74
-- PRJ-P3-QA-1 (QA) Ca kiểm thử P3 (thanh toán, trạng thái, đánh giá) · #82
-- PRJ-P3-PM-1 (PM) Chương thanh toán · #83
-- PRJ-P4-DO-1 (DO) Cấu hình deploy · #84
-- PRJ-P4-BD2-2 (BD2) RuleSet: tạo nháp, sửa, kiểm hợp lệ, phát hành · #86
-- PRJ-P4-BD1-1 (BD1) Kit engine R01–R05 · #87
-- PRJ-P4-QA-1 (QA) Ca kiểm thử Kit Builder ≥ 24 ca · #92
-- PRJ-P4-PM-1 (PM) Chương Kit Builder · #93
-- PRJ-P5-BD2-2 (BD2) Bảo mật chung: header, rate limit, lọc lỗi 500, ValidationPipe · #96
-- PRJ-P5-FD1-1 (FD1) Rà accessibility trang khách · #98
-- PRJ-P5-PD-1 (PD) Kiểm tương phản + nguồn ảnh · #100
-- PRJ-P5-QA-1 (QA) Ca kiểm thử bảo mật + chương kiểm thử · #101
-- PRJ-P5-PM-1 (PM) Chương bảo mật + bảng đóng góp từ git log · #102
-
-> Tên thanh toán đã được đồng bộ theo K12. Khi sinh lại báo cáo, cần đối chiếu tiêu đề issue nguồn để tránh khôi phục tên cổng cũ; số liệu tiến độ không được suy ra là đã triển khai SePay.
+Script đọc ROADMAP và issue của repo nhóm; không tự bổ sung task chưa có trong ROADMAP, kiểm chứng môi trường hoặc bảo toàn phần đối chiếu P6 nếu ghi thẳng đè file này. Không chạy tạo issue hay đóng task chỉ để làm số liệu khớp code.

@@ -58,7 +58,6 @@ export interface Preview {
 export interface ShippingAddress {
   province: string;
   district: string;
-  isInnerHcm?: boolean;
 }
 
 export const expectedOf = (cart: Cart) =>
@@ -101,20 +100,30 @@ export function getCart(): Promise<Cart> {
   return api<Cart>('/cart');
 }
 
-export function addToCart(skuId: string, quantity: number): Promise<Cart> {
-  return api<Cart>('/cart/items', {
+export function notifyCartChanged(): void {
+  window.dispatchEvent(new Event('cart:changed'));
+}
+
+export async function addToCart(skuId: string, quantity: number): Promise<Cart> {
+  const cart = await api<Cart>('/cart/items', {
     method: 'POST',
     body: JSON.stringify({ skuId, quantity }),
   });
+  notifyCartChanged();
+  return cart;
 }
 
-export function updateCartItem(id: string, quantity: number): Promise<Cart> {
-  return api<Cart>(`/cart/items/${id}`, {
+export async function updateCartItem(id: string, quantity: number): Promise<Cart> {
+  const cart = await api<Cart>(`/cart/items/${id}`, {
     method: 'PATCH',
     body: JSON.stringify({ quantity }),
   });
+  notifyCartChanged();
+  return cart;
 }
 
-export function removeCartItem(id: string): Promise<Cart> {
-  return api<Cart>(`/cart/items/${id}`, { method: 'DELETE' });
+export async function removeCartItem(id: string): Promise<Cart> {
+  const cart = await api<Cart>(`/cart/items/${id}`, { method: 'DELETE' });
+  notifyCartChanged();
+  return cart;
 }

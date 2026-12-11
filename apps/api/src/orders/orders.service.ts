@@ -1,8 +1,10 @@
 import {
   BadRequestException,
   Injectable,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 
+import { resolveShippingZone } from '../pricing/shipping.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CartService } from '../cart/cart.service.js';
 import type { PreviewDto } from './orders.dto.js';
@@ -85,33 +87,14 @@ const items = lines.map((item) => ({
   salePrice: item.sku.salePrice,
   quantity: item.quantity,
 }));
-const province = (dto.address?.province ?? '')
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/đ/g, 'd')
-  .trim()
-  .toLowerCase()
-  .replace(/[.\s-]+/g, ' ');
-
-const isHcm = [
-  'ho chi minh',
-  'tp ho chi minh',
-  'thanh pho ho chi minh',
-  'hcm',
-  'tphcm',
-].includes(province);
-
-const zone: PricingInput['zone'] = !dto.address
-  ? null
-  : isHcm
-    ? dto.address.isInnerHcm
-      ? 'HCM_INNER'
-      : 'HCM_OUTER'
-    : 'OTHER';
+const zone = resolveShippingZone(dto.address);
+const rate = await this.prisma.shippingRate.findUnique({ where: { zone: zone ?? 'HCM_OUTER' } });
+if (!rate) throw new ServiceUnavailableException('Shipping rate unavailable');
 
 const base: PricingInput = {
   items,
   zone,
+  shippingRate: rate,
   now: new Date(),
 };
 
@@ -122,6 +105,9 @@ let voucher: {
   code?: string;
   percentOff?: number | null;
   reason?: string;
+  minOrder?: number;
+  missing?: number;
+  error?: { code: string; minOrder: number; missing: number };
   discount?: number;
 } | null = null;
 
@@ -175,18 +161,27 @@ if (voucherCode) {
         throw error;
       }
 
+      const minimum = error.code === 'VOUCHER_MINIMUM' ? error.details : undefined;
       voucher = {
         valid: false,
         code: found.code,
         percentOff: found.percentOff,
-        reason: error.message,
+        reason: minimum ? `Cần thêm ${new Intl.NumberFormat('vi-VN').format(minimum.missing)} ₫ để dùng mã ${found.code}` : error.message,
+        ...(minimum ? { minOrder: minimum.minOrder, missing: minimum.missing, error: { code: error.code, ...minimum } } : {}),
       };
     }
   }
 }
 
 const subtotal = pricing.subtotal;
-const saleDiscount = 0;
+const saleDiscountValue = items.reduce(
+  (sum, item) => sum + BigInt(item.price - (item.salePrice ?? item.price)) * BigInt(item.quantity),
+  0n,
+);
+if (saleDiscountValue > BigInt(Number.MAX_SAFE_INTEGER)) {
+  throw new PricingError('INVALID_INPUT', 'Sale discount exceeds safe integer range');
+}
+const saleDiscount = Number(saleDiscountValue);
 const shippingFee = pricing.shippingFee;
 const shippingIsEstimate = pricing.shippingEstimated;
 const total = pricing.total;

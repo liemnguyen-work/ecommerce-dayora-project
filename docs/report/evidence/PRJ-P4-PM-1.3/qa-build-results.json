@@ -1,0 +1,63 @@
+{
+  "source": "DAYORA-QA live API; deployment SHA not independently confirmed",
+  "at": "2026-12-10T17:18:05.594Z",
+  "results": [
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 1,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1
+          }
+        ]
+      },
+      "began": "2026-12-10T17:18:05.029Z",
+      "status": 500,
+      "response": {
+        "statusCode": 500,
+        "message": "Lỗi máy chủ"
+      }
+    },
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1
+          }
+        ]
+      },
+      "began": "2026-12-10T17:18:05.067Z",
+      "status": 500,
+      "response": {
+        "statusCode": 500,
+        "message": "Lỗi máy chủ"
+      }
+    },
+    {
+      "input": {
+        "scenario": "PICNIC",
+        "people": 5,
+        "budget": 350000,
+        "owned": [
+          {
+            "useType": "cooler_bag",
+            "quantity": 1
+          }
+        ]
+      },
+      "began": "2026-12-10T17:18:05.067Z",
+      "status": 500,
+      "response": {
+        "statusCode": 500,
+        "message": "Lỗi máy chủ"
+      }
+    }
+  ]
+}

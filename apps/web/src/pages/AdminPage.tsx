@@ -337,7 +337,7 @@ function Dashboard() {
       {Object.keys(data.orders.byStatus).length === 0 ? <p>Chưa có đơn hàng trong khoảng thời gian này.</p> : (
         <div className="flex flex-wrap gap-2">
           {Object.entries(data.orders.byStatus).map(([status, count]) => (
-            <span key={status} className="rounded-full border border-ink/20 px-4 py-2">{orderStatusLabel[status] ?? status}: <strong>{count}</strong></span>
+            <span key={status} className="rounded-full border border-ink/20 px-4 py-2">{orderStatusLabel[status] ?? status}: <strong>{String(count)}</strong></span>
           ))}
         </div>
       )}

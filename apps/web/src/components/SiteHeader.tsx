@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
+import { getCart } from '../lib/cart';
 
 const navigation = [
   { label: 'Trang chủ', href: '/' },
   { label: 'Sản phẩm', href: '/san-pham' },
   { label: 'Tạo bộ', href: '/tao-bo' },
-  { label: 'Ba chuyến đi', href: '/#trips-title' },
   { label: 'Về chúng tôi', href: '/ve-chung-toi' },
 ];
 
@@ -15,7 +15,26 @@ export default function SiteHeader() {
   const accountHref = user ? '/tai-khoan' : '/dang-nhap';
   const accountLabel = loading ? 'Đang tải…' : user ? 'Tài khoản' : 'Đăng nhập';
   const [open, setOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const { pathname } = useLocation();
   const drawer = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    let request = 0;
+    function refreshCart() {
+      const current = ++request;
+      if (!user) return;
+      void getCart().then(cart => {
+        if (active && request === current) setCartCount(cart.items.reduce((sum, item) => sum + item.quantity, 0));
+      }).catch(() => {
+        if (active && request === current) setCartCount(0);
+      });
+    }
+    refreshCart();
+    window.addEventListener('cart:changed', refreshCart);
+    return () => { active = false; window.removeEventListener('cart:changed', refreshCart); };
+  }, [user, pathname]);
 
   useEffect(() => {
     const dialog = drawer.current;
@@ -35,9 +54,10 @@ export default function SiteHeader() {
           {navigation.map(item => <NavLink key={item.href} to={item.href} end={item.href === '/'} className={({ isActive }) => `whitespace-nowrap rounded-full px-2 py-2 text-xs font-semibold transition-colors hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm ${isActive && !item.href.includes('#') ? 'bg-leaf' : ''}`}>{item.label}</NavLink>)}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0 lg:gap-2">
-          <Link to="/gio-hang" aria-label="Giỏ hàng" className="flex min-h-11 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span className="hidden lg:inline">Giỏ hàng</span>
+          <Link to="/gio-hang" aria-label={user && cartCount > 0 ? `Giỏ hàng, ${cartCount} món` : 'Giỏ hàng'} className="flex min-h-11 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>{user && cartCount > 0 && <span aria-hidden="true" className="grid min-h-5 min-w-5 place-items-center rounded-full bg-berry px-1 text-xs text-white">{cartCount}</span>}<span className="hidden lg:inline">Giỏ hàng</span>
           </Link>
+          <Link to="/tao-bo" className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-berry px-3 text-xs font-semibold text-white hover:bg-[#A93A30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:flex lg:px-4 lg:text-sm">Tạo bộ ngay</Link>
           {loading ? (
             <span aria-busy="true" className="flex min-h-11 items-center rounded-full px-2 text-xs font-semibold lg:px-3 lg:text-sm">Đang tải…</span>
           ) : <Link to={accountHref} aria-label={accountLabel} className="flex min-h-11 items-center gap-1.5 rounded-full px-2 text-xs font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:px-3 lg:text-sm">
@@ -56,6 +76,7 @@ export default function SiteHeader() {
         </div>
         <nav aria-label="Điều hướng di động" className="mt-6 flex flex-col gap-1 border-t border-ink/10 pt-4">
           {navigation.map(item => <Link key={item.href} to={item.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{item.label}</Link>)}
+          <Link to="/tao-bo" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-berry px-4 py-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Tạo bộ ngay</Link>
           <Link to="/gio-hang" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Giỏ hàng</Link>
           {loading ? (
             <span aria-busy="true" className="rounded-xl px-3 py-3 font-semibold">Đang tải…</span>

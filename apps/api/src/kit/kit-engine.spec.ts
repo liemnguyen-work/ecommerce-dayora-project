@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 // TDD: the engine will be supplied in the next steps. Each case imports it
 // separately so Vitest reports which acceptance cases cannot run yet.
-const loadEngine = () => import('./kit-engine.js');
+const loadEngine = async () => {
+  const engine = await import('./kit-engine.js');
+  return { ...engine, buildKitSnapshot: (input: Parameters<typeof engine.buildKitSnapshot>[0], rules: Parameters<typeof engine.buildKitSnapshot>[1], skus: Parameters<typeof engine.buildKitSnapshot>[2]) => engine.buildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null }) };
+};
 
 const rules = [
   { id: 'PICNIC:drink', scenario: 'PICNIC', useType: 'drink', mode: 'personal', kind: 'ESSENTIAL', perPerson: 1 },
@@ -80,9 +83,9 @@ describe('Kit engine R01–R05 — PRJ-P4-BD1-1', () => {
 
   it('báo vượt ngân sách không bỏ thiết yếu', async () => {
     const { buildKitSnapshot } = await loadEngine();
-    const result = buildKitSnapshot(input(1, { budget: 0 }), rules, skus);
+    const result = buildKitSnapshot(input(1, { budget: 1 }), rules, skus);
     expect(result).toMatchObject({ overBudget: true, complete: true });
-    expect(result.overBy).toBe(result.total);
+    expect(result.overBy).toBe(result.total - 1);
     expect(line(result, 'drink')).toMatchObject({ quantity: 1 });
   });
 
@@ -291,5 +294,53 @@ describe('PRJ-P6-BD1-3 — số lượng đổi SKU theo P6', () => {
     const output = buildKitSnapshot({ ...previous, change: { ruleId: rule.id, skuId: 'small', quantity: 3 } }, [rule], options);
     expect(line(output, 'seating')).toMatchObject({ quantity: 3, sku: { id: 'small' } });
     expect(() => buildKitSnapshot({ ...previous, change: { ruleId: rule.id, skuId: 'small', quantity: 1 } }, [rule], options)).toThrow(KitAdjustmentError);
+  });
+});
+
+describe('PRJ-P6-BD1-4.1 — mặc định món tùy chọn', () => {
+  it('món OPTIONAL không có adjustment thì selected=false, quantity=0, lineTotal=0', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const beachRules = [
+      { id: 'BEACH:seating', scenario: 'BEACH', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 },
+      { id: 'BEACH:cup', scenario: 'BEACH', useType: 'cup', mode: 'personal', kind: 'OPTIONAL', perPerson: 1 },
+      { id: 'BEACH:food', scenario: 'BEACH', useType: 'food', mode: 'personal', kind: 'OPTIONAL', perPerson: 1 },
+    ];
+    const beachSkus = [
+      sku('mat', 'seating', 100000, { scenarios: ['BEACH'], capacityPeople: 4 }),
+      sku('cup', 'cup', 5000, { scenarios: ['BEACH'] }),
+      sku('food', 'food', 10000, { scenarios: ['BEACH'] }),
+    ];
+    const base = { scenario: 'BEACH', people: 5, budget: 900000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }] };
+    const result = buildKitSnapshot(base, beachRules, beachSkus);
+    expect(result.lines[0]).toMatchObject({ sku: { id: 'mat' }, selected: true, quantity: 1, lineTotal: 100000 });
+    for (const optional of result.lines.slice(1)) {
+      expect(optional).toMatchObject({ selected: false, sku: null, quantity: 0, lineTotal: 0, reason: 'Chưa chọn hạng mục này.' });
+    }
+    expect(result.total).toBe(130000);
+    expect(result.overBudget).toBe(false);
+    const adjusted = buildKitSnapshot({ ...base, lines: [{ ruleId: 'BEACH:cup', selected: true, skuId: 'cup' }] }, beachRules, beachSkus);
+    expect(adjusted.lines[1]).toMatchObject({ selected: true, sku: { id: 'cup' }, quantity: 5, lineTotal: 25000 });
+  });
+});
+
+describe('PRJ-P6-BD1-4.2 — nhãn công dụng', () => {
+  it('trả nhãn tiếng Việt cho 7 công dụng và reason không lộ mã nội bộ', async () => {
+    const { buildKitSnapshot } = await loadEngine();
+    const labels: Record<string, string> = {
+      seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình mang nước', food_container: 'Hộp đựng đồ ăn',
+      drink_cup: 'Ly uống tại chỗ', utensils: 'Dụng cụ ăn cá nhân', tissue: 'Khăn giấy', trash_bag: 'Túi thu gom rác',
+    };
+    const vietnameseRules = Object.keys(labels).map((useType) => ({ id: `PICNIC:${useType}`, scenario: 'PICNIC', useType, mode: useType === 'seating' ? 'shared' : 'personal', kind: 'ESSENTIAL', perPerson: 1, unit: 'người' }));
+    const items = Object.keys(labels).map((useType) => sku(useType, useType, 1000, { capacityPeople: useType === 'seating' ? 4 : null, unit: 'cái' }));
+    const result = buildKitSnapshot(input(4), vietnameseRules, items);
+    for (const item of result.lines) {
+      expect(item).toMatchObject({ label: labels[item.useType] });
+      expect(item.reason).not.toMatch(/[a-z]+_[a-z]+|seating|utensils|tissue/);
+    }
+    expect(result.lines[0].reason).toContain('người');
+    expect(result.lines[0].reason).toContain('cái');
+    const missing = buildKitSnapshot(input(4), vietnameseRules, []);
+    expect(missing.warnings.join(' ')).not.toMatch(/[a-z]+_[a-z]+|seating|utensils|tissue/);
+    expect(missing.warnings.join(' ')).toContain('Thảm / chỗ ngồi');
   });
 });

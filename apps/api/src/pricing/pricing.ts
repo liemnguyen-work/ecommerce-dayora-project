@@ -1,3 +1,4 @@
+import { shippingFee, type ShippingRate } from './shipping.js';
 export interface PricingItem {
   price: number;
   salePrice?: number | null;
@@ -21,11 +22,13 @@ export interface PricingInput {
   voucher?: PricingVoucher | null;
   zone?: 'HCM_INNER' | 'HCM_OUTER' | 'OTHER' | null;
   now: Date;
+  shippingRate: ShippingRate;
 }
 export class PricingError extends Error {
   constructor(
     public readonly code: 'INVALID_INPUT' | 'OVERFLOW' | 'VOUCHER_INACTIVE' | 'VOUCHER_TIME' | 'VOUCHER_MINIMUM' | 'VOUCHER_LIMIT',
     message: string,
+    public readonly details?: { minOrder: number; missing: number },
   ) {
     super(message);
     this.name = 'PricingError';
@@ -86,7 +89,7 @@ export function calculatePricing(input: PricingInput) {
       throw new PricingError('VOUCHER_TIME', 'Voucher ngoài hạn hiệu lực');
     }
     if (subtotal < (voucher.minOrderValue ?? 0)) {
-      throw new PricingError('VOUCHER_MINIMUM', 'Chưa đạt đơn tối thiểu');
+      throw new PricingError('VOUCHER_MINIMUM', 'Chưa đạt đơn tối thiểu', { minOrder: voucher.minOrderValue ?? 0, missing: (voucher.minOrderValue ?? 0) - subtotal });
     }
     if ((voucher.usageLimit != null && voucher.usedCount >= voucher.usageLimit) ||
         (voucher.perUserLimit != null && voucher.userUsedCount >= voucher.perUserLimit)) {
@@ -99,11 +102,8 @@ export function calculatePricing(input: PricingInput) {
   const discount = Math.min(raw, voucher?.maxDiscount ?? subtotal, subtotal);
   const merchandiseTotal = subtotal - discount;
   const shippingEstimated = input.zone == null;
-  let shippingFee = input.zone === 'HCM_INNER' ? 20_000 : input.zone === 'OTHER' ? 40_000 : 30_000;
-  if ((input.zone === 'HCM_INNER' || input.zone === 'HCM_OUTER') && merchandiseTotal >= 500_000) {
-    shippingFee = 0;
-  }
+  const deliveryFee = shippingFee(shippingEstimated ? { ...input.shippingRate, freeFromValue: null } : input.shippingRate, merchandiseTotal);
   const shippingLabel = shippingEstimated ? 'Phí giao hàng tạm tính' : 'Phí giao hàng';
-  const total = safeNumber(BigInt(merchandiseTotal) + BigInt(shippingFee));
-  return { subtotal, discount, merchandiseTotal, shippingFee, shippingEstimated, shippingLabel, total };
+  const total = safeNumber(BigInt(merchandiseTotal) + BigInt(deliveryFee));
+  return { subtotal, discount, merchandiseTotal, shippingFee: deliveryFee, shippingEstimated, shippingLabel, total };
 }

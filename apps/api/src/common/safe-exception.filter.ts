@@ -1,3 +1,4 @@
+
 import {
   Catch,
   HttpException,
@@ -19,25 +20,19 @@ export class SafeExceptionFilter implements ExceptionFilter {
       .switchToHttp()
       .getResponse<Response>();
 
-    if (error instanceof HttpException) {
-      const status = error.getStatus();
-
-      if (status < 500) {
-        const body = error.getResponse();
-
-        response.status(status).json(
-          typeof body === 'string'
-            ? { statusCode: status, message: body }
-            : body,
-        );
-
-        return;
-      }
-    }
-
     const parserError = error as {
       type?: string;
     } | null;
+
+    // Xử lý lỗi JSON trực tiếp từ body-parser.
+    if (parserError?.type === 'entity.parse.failed') {
+      response.status(400).json({
+        statusCode: 400,
+        message: 'JSON không hợp lệ',
+      });
+
+      return;
+    }
 
     if (parserError?.type === 'entity.too.large') {
       response.status(413).json({
@@ -48,8 +43,46 @@ export class SafeExceptionFilter implements ExceptionFilter {
       return;
     }
 
-    // TODO: Xử lý entity.parse.failed tương tự đoạn trên.
-    // Trả status 400, message 'JSON không hợp lệ'.
+    if (error instanceof HttpException) {
+      const status = error.getStatus();
+      const body = error.getResponse();
+
+      const message =
+        typeof body === 'string'
+          ? body
+          : (body as { message?: unknown }).message;
+
+      // NestJS có thể chuyển lỗi parser thành
+      // BadRequestException trước khi gọi filter.
+      if (
+        status === 400 &&
+        typeof message === 'string' &&
+        (
+          /JSON at position/i.test(message) ||
+          /Unexpected end of JSON input/i.test(message) ||
+          /is not valid JSON/i.test(message) ||
+          /Unexpected token.*JSON/i.test(message) ||
+          /Unexpected non-whitespace character after JSON/i.test(message)
+        )
+      ) {
+        response.status(400).json({
+          statusCode: 400,
+          message: 'JSON không hợp lệ',
+        });
+
+        return;
+      }
+
+      if (status < 500) {
+        response.status(status).json(
+          typeof body === 'string'
+            ? { statusCode: status, message: body }
+            : body,
+        );
+
+        return;
+      }
+    }
 
     this.logger.error(
       error instanceof Error

@@ -1,5 +1,7 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { buildKitSnapshot, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
+import { buildKitSnapshot as engineBuildKitSnapshot, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
+
+const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };
 const sku = (id: string, price: number, salePrice: number | null = null): KitSku => ({ id, code: id, useType: 'seating', scenarios: ['PICNIC'], price, salePrice, unitQty: 1, capacityPeople: 4, status: 'ACTIVE', stock: 10, reserved: 0 });
