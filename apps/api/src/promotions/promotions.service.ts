@@ -24,7 +24,11 @@ export class PromotionsService {
         startsAt: true,
         endsAt: true,
       },
-      orderBy: [{ startsAt: 'desc' }, { id: 'asc' }],
+      orderBy: [
+        { sortOrder: 'asc' },
+        { startsAt: 'desc' },
+        { id: 'asc' },
+      ],
     });
   }
 }

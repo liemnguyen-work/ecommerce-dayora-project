@@ -92,6 +92,7 @@ model Product {
   material    String?
   status      ProductStatus @default(ACTIVE)
   isFeatured  Boolean       @default(false)
+  createdAt   DateTime      @default(now())
 
   category       Category        @relation(fields: [categoryId], references: [id])
   skus           Sku[]
