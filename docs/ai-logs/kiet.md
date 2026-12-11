@@ -1428,3 +1428,45 @@ Codex kiểm tra cục bộ. Chờ Kiệt xác nhận kết quả QA sau deploy.
 - Build backend và lint ba tệp TypeScript đã sửa đều đạt.
 - `kit-ai.spec.ts` đạt 16/16 test. Ca log kiểm tra không có khóa hay payload trong thông báo.
 - Chưa có kết quả triển khai và retest tại thời điểm ghi mục này.
+
+## P6 — Thử timeout Gemini 20 giây trên QA / KIET-20261212-QAGM-002
+
+* Thời gian ghi: 2026-12-12T00:16:37+07:00
+* Thời gian thực hiện: Kiểm thử cục bộ lúc 00:16 ngày 12/12/2026 (UTC+07:00).
+* Mã phiên nhật ký: KIET-20261212-QAGM
+* Người prompt: Kiệt
+* Loại mục: Hoạt động
+* Liên quan: KIET-20261212-QAGM-001, bản QA `d67adf0`.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Đo lại thời gian chờ header từ Gemini sau khi tăng timeout trên QA.
+
+### Prompt
+
+Tóm lược: tăng timeout Gemini từ 10 lên 20 giây trên nhánh QA, deploy riêng `dayora-api-qa` rồi thử lại `ai-parse`.
+
+### Kết quả đề xuất
+
+Tăng giới hạn cho lần gọi Gemini trong `ai-parse` lên 20 giây. Giữ cơ chế log chẩn đoán hiện tại.
+
+### Phản biện
+
+Request `50cb0c20-9bb3-4b63` hết hạn trước khi nhận header, sau 10.004 ms. Tăng giới hạn cho phép kiểm tra mức độ trễ nhưng chưa xác định được nguyên nhân phía mạng hoặc Gemini.
+
+### Quyết định của nhóm
+
+Kiệt duyệt thay đổi trên nhánh QA và triển khai riêng `dayora-api-qa`.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ. Chờ Kiệt đối chiếu kết quả QA sau deploy.
+
+### Kiểm tra và minh chứng
+
+- Backend build thành công, `kit-ai.spec.ts` đạt 16/16 test và `git diff --check` đạt.
+- Chưa có kết quả retest trên bản timeout mới tại thời điểm ghi mục này.
