@@ -1428,3 +1428,125 @@ Codex đối chiếu kết quả smoke test và trạng thái Render. Kiệt rà
 ### Kiểm tra và minh chứng
 
 Đối chiếu đầu ra thực tế 10/10 route trên mỗi môi trường với commit `9a82457`. Cả hai endpoint health trả HTTP `200` và thiếu trường `sha`. Chuẩn bị RUNBOOK và mục nhật ký, giữ nguyên nội dung cũ.
+
+
+---
+
+## P6 — Đối chiếu biến Render và chạy migration / KIET-20261212-P6DO3-001
+
+* Thời gian ghi: 2026-12-12T01:28:35+07:00.
+* Thời gian thực hiện: Cùng phiên làm bước 3.1 ngày 12/12/2026, giờ Việt Nam.
+* Mã phiên nhật ký: KIET-20261212-P6DO3.
+* Người prompt: Kiệt.
+* Loại mục: Hoạt động triển khai và kiểm tra cục bộ.
+* Liên quan: PRJ-P6-DO-3.1, issue nhóm #860 và task cha #815.
+
+### Công cụ
+
+Codex, Git, GitHub, tài liệu Render, Node.js, Prisma CLI, PyYAML và PostgreSQL cục bộ.
+
+### Mục đích
+
+Bổ sung sáu biến SePay và Gemini mà Blueprint cần khai báo, sau đó kiểm tra lệnh chạy migration trước khi API khởi động.
+
+### Prompt
+
+Tóm lược: Kiệt yêu cầu tiếp tục bước PRJ-P6-DO-3.1 của DAYORA.
+
+### Kết quả đề xuất
+
+Bổ sung bốn tên biến SePay vào `render.yaml`, giữ `GEMINI_API_KEY` và đổi `GEMINI_MODEL` sang `sync: false` theo tiêu chí bước 3.1. Dùng `npm exec -w api -- prisma migrate deploy` trước lệnh khởi động API. Bước 3.1 đối chiếu sáu tên biến với mẫu API hiện có. Các chỉnh sửa mẫu môi trường thuộc bước 3.2.
+
+### Phản biện
+
+Blueprint dùng gói Free và tài liệu Render chỉ hỗ trợ `preDeployCommand` cho web service trả phí. Lệnh khởi động dùng `&&` để API chỉ khởi động khi migration thành công. Kiểm tra cục bộ dùng PostgreSQL riêng với dữ liệu trống.
+
+### Quyết định của nhóm
+
+Kiệt yêu cầu làm bước 3.1 theo issue được giao. Bản chuẩn bị trong nhánh làm việc cục bộ, chờ Kiệt kiểm tra và QA Ngọc review.
+
+### Người kiểm tra
+
+Codex kiểm tra YAML, tên biến và chạy lệnh khởi động cục bộ theo Blueprint.
+
+### Kiểm tra và minh chứng
+
+- YAML hợp lệ và cả 6/6 tên biến SePay/Gemini khớp `apps/api/.env.example`. Cả sáu khai `sync: false`.
+- Kiểm tra với lệnh mô phỏng xác nhận API khởi động sau migration thành công và dừng trước lệnh start nếu migration trả lỗi.
+- `npm run build -w api` đạt. Chạy lệnh khởi động trong Blueprint với PostgreSQL cục bộ trống đã áp dụng 10 migration. `GET /api/health` trả HTTP `200`, `sha: local`. Lần chạy migration kế tiếp báo không có migration đang chờ.
+- Tệp sửa gồm `render.yaml` và nhật ký này. Chưa triển khai hoặc chạy migration trên QA hay Production.
+
+---
+
+## P6 — Cấu hình Render, biến môi trường và kiểm tra CI / PRJ-P6-DO-3
+
+Mã phiên `KIET-20261212-P6DO3` · Mã mục `KIET-20261212-P6DO3-002` · Người thực hiện: Kiệt
+
+### Thời gian thực hiện — 12/12/2026 (GMT+7)
+
+| Giờ | Việc thực hiện | Minh chứng |
+| --- | --- | --- |
+| 01:31:09 | Commit bước 3.1 — bổ sung biến môi trường trên Render và chạy migration trước khi khởi động API | [`ec59eb2`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/ec59eb243d16cb15d3a5e41b4d335e4f7da4eb75) |
+| 01:43:00 | Commit bước 3.2 — cập nhật file mẫu biến môi trường và hướng dẫn OAuth | [`4a7033b`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4a7033be97aa0d846b826995a91791f950d33973) |
+| 02:12:11 | Commit bước 3.3 — thêm kiểm tra Prisma schema vào CI | [`71ba6ab`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/71ba6abf1ca3244bcbd42a9f36751b3ff80f79eb) |
+| 02:17:26 | PR thử #996 thất bại ở bước `Validate Prisma schema` | Prisma báo `P1012` tại `NoSuchPrismaType`. [Log CI](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48856391433/job/150235183363#step:5:1) |
+| 02:40:30 | Commit bước 3.4 — làm đỏ CI khi route lệch hợp đồng | [`4316443`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4316443717315f0641867ab665166646faa269a0) |
+| 02:53:56 | PR thử #997 thất bại ở bước `Compare schema and routes` | Checker báo `GET /orders/ci-contract-probe` thiếu trong hợp đồng và trả mã `1`. [Log CI](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48862993487/job/150258667010#step:4:1) |
+| 03:01:23 | Kiểm tra trạng thái bước 3.5 | File `docs/learning/DO-Kiet/kiem-tra/PRJ-P6-DO-3.md` đã có ở máy Kiệt và đang chờ commit. |
+
+### Công cụ
+
+Git Bash, VS Code, GitHub, GitHub Actions, Node.js, Prisma CLI và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cập nhật cấu hình triển khai và file mẫu biến môi trường cho DAYORA, sau đó bổ sung kiểm tra Prisma schema và hợp đồng API trong CI. Codex hỗ trợ đối chiếu yêu cầu, sửa cấu hình, đọc lỗi và xác minh kết quả trên các PR thử.
+
+### Prompt
+
+#### Bước 3.1 — Cấu hình Render và migration
+
+- Đối chiếu biến SePay và Gemini trong `render.yaml` với cấu hình của API.
+- Kiểm tra cách chạy `prisma migrate deploy` trước khi khởi động API và xác minh bằng PostgreSQL cục bộ.
+
+#### Bước 3.2 — Bổ sung file mẫu biến môi trường
+
+- Hướng dẫn cập nhật `.env.example` của API và web theo đúng ứng dụng sử dụng từng biến.
+- Rà diff và bổ sung hướng dẫn đưa URL `/dang-nhap/callback` vào danh sách redirect được phép của Supabase trong `docs/RUNBOOK.md`.
+
+#### Bước 3.3 — Kiểm tra Prisma schema trong CI
+
+- Thêm bước `npx prisma validate` cho `apps/api` và hướng dẫn chạy thử trên máy.
+- Xác định nguyên nhân `npx` tải Prisma 8 RC, rồi chạy lại bằng script của workspace API.
+- Hướng dẫn tạo PR thử với schema lỗi và xác minh đúng bước validate báo đỏ.
+
+#### Bước 3.4 — Làm đỏ PR khi route lệch hợp đồng
+
+- Đối chiếu workflow với mã checker để tìm lý do route ngoài hợp đồng vẫn cho kết quả xanh.
+- Bổ sung chế độ `--strict-routes`, rà diff ba file và kiểm tra mã thoát.
+- Thêm route thử trên nhánh riêng và xác minh log của job `Contract check`.
+
+### Kết quả đề xuất
+
+Khai báo các biến SePay và Gemini cần thiết trong `render.yaml`, chạy migration trước khi API khởi động, cập nhật file mẫu biến môi trường và hướng dẫn OAuth. Trong CI, thêm bước kiểm tra Prisma schema trước khi tạo Prisma Client. Với hợp đồng API, bật `--strict-routes` để checker trả mã `1` khi phát hiện route trong phạm vi kiểm tra bị thiếu trong tài liệu.
+
+### Phản biện và quyết định thực hiện
+
+- **3.1.** Blueprint dùng gói Free. Kiệt đặt `npm exec -w api -- prisma migrate deploy` trước lệnh khởi động API và nối bằng `&&` để API chỉ khởi động khi migration thành công.
+- **3.2.** Diff ban đầu có hai biến `VITE_SUPABASE_*` đặt nhầm trong file mẫu API. Kiệt chuyển chúng sang file mẫu web, giữ các biến phía server trong file mẫu API và bổ sung hướng dẫn callback Supabase.
+- **3.3.** Lần chạy đầu, `npx` tải Prisma 8 RC vì chưa tìm thấy CLI cục bộ. Kiệt chạy lại bằng `npm run prisma:validate -w api` với Prisma `6.19.3` và xác nhận schema hợp lệ.
+- **3.4.** Checker cũ chỉ ghi chú khi route có trong code nhưng thiếu trong hợp đồng. Kiệt bật `--strict-routes` cho CI và bỏ cơ chế bỏ qua mã thoát `1`. PR thử xác nhận route thiếu trong hợp đồng làm job đỏ.
+
+### Người kiểm tra
+
+Kiệt sửa cấu hình, chạy kiểm tra cục bộ, commit và tạo hai PR thử. Codex hỗ trợ rà diff, chạy lại checker và đối chiếu log GitHub Actions. QA Ngọc là reviewer theo phân công của task cha.
+
+### Kiểm tra và minh chứng
+
+- **3.1 — `ec59eb2`.** Kiểm tra cục bộ xác nhận 10 migration áp dụng thành công và `/api/health` trả HTTP 200. Phần triển khai QA và Production còn chờ minh chứng.
+- **3.2 — `4a7033b`.** Đã cập nhật hai file `.env.example` và hướng dẫn đưa `/dang-nhap/callback` vào danh sách redirect được phép của Supabase.
+- **3.3 — `71ba6ab`.** Schema hợp lệ ở máy Kiệt. [PR thử #996](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/996) báo `P1012` tại đúng bước `Validate Prisma schema` và đã được đóng sau khi lấy minh chứng.
+- **3.4 — `4316443`.** Checker cục bộ trả `0 lỗi, 0 ghi chú`. [PR thử #997](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/997) báo đúng một lỗi cho `GET /orders/ci-contract-probe` và đã được đóng. [CI trên `main`](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48844172992) vẫn xanh.
+- **3.5.** File bài tự đánh giá và phần bổ sung AI Usage đang ở máy Kiệt. Commit 3.5, PR của task cha và phần hỏi đáp với reviewer đang chờ thực hiện.
+
+---
