@@ -264,7 +264,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
       <div className="min-w-0 space-y-4 break-words">
         <p className="font-semibold text-berry">{product.category.name}</p>
         <h1 className="text-3xl font-bold">{product.name}</h1>
-        {sku && <p className="text-2xl font-bold text-berry">{formatPrice(sku.effectivePrice)}</p>}
+        {sku && <p className="flex flex-wrap items-baseline gap-3"><span className="text-2xl font-bold text-berry">{formatPrice(sku.effectivePrice)}</span>{sku.salePrice !== null && sku.salePrice < sku.price && <del className="text-base text-ink/70"><span className="sr-only">Giá gốc: </span>{formatPrice(sku.price)}</del>}</p>}
         {product.description?.trim() && <p>{product.description}</p>}
         {scenarios.length > 0 && <p><strong>Phù hợp:</strong> {scenarios.join(', ')}</p>}
         <p>Miễn phí giao trong TP.HCM cho đơn từ 500.000đ · <Link to="/tao-bo" className="font-semibold underline">Tạo bộ có món này</Link></p>
