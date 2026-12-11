@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { describe, expect, it, vi } from 'vitest';
+import { Prisma } from '../generated/prisma/client.js';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { CatalogQueryPipe } from './catalog-query.pipe.js';
 import { CatalogService } from './catalog.service.js';
@@ -30,19 +31,63 @@ function product(overrides: Record<string, unknown> = {}) {
     scenarios: ['PICNIC'], isFeatured: false,
     category: { id: 'category-1', code: 'LEU', name: 'Lều' },
     skus: [sku()],
+        createdAt: new Date('2026-11-01T00:00:00.000Z'),
     ...overrides,
   };
 }
-
 function setup() {
   const prisma = {
     product: { findMany: vi.fn(), findFirst: vi.fn() },
     category: { findMany: vi.fn() },
+    orderItem: { groupBy: vi.fn() },
+    sku: { findMany: vi.fn() },
   };
-  return { prisma, service: new CatalogService(prisma as unknown as PrismaService) };
-}
 
+  prisma.orderItem.groupBy.mockResolvedValue([]);
+  prisma.sku.findMany.mockResolvedValue([]);
+
+  return {
+    prisma,
+    service: new CatalogService(
+      prisma as unknown as PrismaService,
+    ),
+  };
+}
 describe('CatalogQueryPipe', () => {
+  it('accepts bestseller sort and product limit', () => {
+    const pipe = new CatalogQueryPipe();
+
+    expect(
+      pipe.transform({
+        sort: 'bestseller',
+        limit: '8',
+      }),
+    ).toEqual({
+      sort: 'bestseller',
+      limit: 8,
+    });
+  });
+
+  it('rejects invalid product limits', () => {
+    const pipe = new CatalogQueryPipe();
+
+    for (const limit of [
+      '0',
+      '-1',
+      '1.5',
+      'abc',
+      '101',
+      '',
+      ['8', '10'],
+    ]) {
+      expect(() =>
+        pipe.transform({
+          sort: 'bestseller',
+          limit,
+        }),
+      ).toThrow(BadRequestException);
+    }
+  });
   it('nhận query mặc định và chuyển query hợp lệ thành kiểu dữ liệu rõ ràng', () => {
     const pipe = new CatalogQueryPipe();
     expect(pipe.transform({})).toEqual({});
@@ -71,6 +116,78 @@ describe('CatalogQueryPipe', () => {
 });
 
 describe('CatalogService', () => {
+  it('serializes real Prisma Decimal dimensions as numbers in all public catalog responses', async () => {
+    const { service, prisma } = setup();
+
+    const item = product({
+      skus: [
+        sku({
+          lengthCm: new Prisma.Decimal('140'),
+          widthCm: new Prisma.Decimal('12.5'),
+          heightCm: new Prisma.Decimal('3.5'),
+        }),
+        sku({
+          id: 'sku-null',
+          lengthCm: null,
+          widthCm: null,
+          heightCm: null,
+        }),
+      ],
+    });
+
+    prisma.product.findFirst.mockResolvedValue(item);
+    prisma.product.findMany.mockResolvedValue([item]);
+
+    const list = JSON.parse(
+      JSON.stringify(await service.list({})),
+    );
+
+    const bestseller = JSON.parse(
+      JSON.stringify(
+        await service.list({
+          sort: 'bestseller',
+          limit: 8,
+        }),
+      ),
+    );
+
+    const detail = JSON.parse(
+      JSON.stringify(
+        await service.detail('leu-cam-trai'),
+      ),
+    );
+
+    const responses = [
+      list.items[0].skus,
+      bestseller.items[0].skus,
+      detail.skus,
+      detail.related[0].skus,
+    ];
+
+    for (const skus of responses) {
+      expect(skus[0]).toMatchObject({
+        lengthCm: 140,
+        widthCm: 12.5,
+        heightCm: 3.5,
+        effectivePrice: 100000,
+        availableStock: 7,
+        inStock: true,
+      });
+
+      expect(typeof skus[0].lengthCm).toBe('number');
+      expect(typeof skus[0].widthCm).toBe('number');
+      expect(typeof skus[0].heightCm).toBe('number');
+
+      expect(skus[0]).not.toHaveProperty('stock');
+      expect(skus[0]).not.toHaveProperty('reserved');
+
+      expect(skus[1]).toMatchObject({
+        lengthCm: null,
+        widthCm: null,
+        heightCm: null,
+      });
+    }
+  });
   it('returns numeric dimensions consistently for list and detail', async () => {
     const { service, prisma } = setup();
     const decimal = (n: string) => ({ toString: () => n, toJSON: () => n });
@@ -84,6 +201,539 @@ describe('CatalogService', () => {
     }
   });
 
+
+  it('falls back to featured, newest and id when no valid sales exist', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'normal-new',
+        name: 'A',
+        isFeatured: false,
+        createdAt: new Date('2026-12-10T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-old',
+        name: 'A',
+        isFeatured: true,
+        createdAt: new Date('2026-11-01T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-new-b',
+        name: 'A',
+        isFeatured: true,
+        createdAt: new Date('2026-12-01T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-new-a',
+        name: 'Z',
+        isFeatured: true,
+        createdAt: new Date('2026-12-01T00:00:00Z'),
+      }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+      limit: 8,
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'featured-new-a',
+      'featured-new-b',
+      'featured-old',
+      'normal-new',
+    ]);
+
+    expect(result.total).toBe(4);
+  });
+
+  it('uses id ASC for products sharing the migration timestamp', async () => {
+    const { service, prisma } = setup();
+
+    const migrationTime =
+      new Date('2026-12-11T01:00:00Z');
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'product-c',
+        name: 'A',
+        isFeatured: true,
+        createdAt: migrationTime,
+      }),
+      product({
+        id: 'product-a',
+        name: 'Z',
+        isFeatured: true,
+        createdAt: migrationTime,
+      }),
+      product({
+        id: 'product-b',
+        name: 'M',
+        isFeatured: true,
+        createdAt: migrationTime,
+      }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'product-a',
+      'product-b',
+      'product-c',
+    ]);
+  });
+
+  it('uses featured, createdAt and id when positive sales are equal', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'normal-new',
+        isFeatured: false,
+        createdAt: new Date('2026-12-10T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-old',
+        isFeatured: true,
+        createdAt: new Date('2026-11-01T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-new-b',
+        isFeatured: true,
+        createdAt: new Date('2026-12-01T00:00:00Z'),
+      }),
+      product({
+        id: 'featured-new-a',
+        isFeatured: true,
+        createdAt: new Date('2026-12-01T00:00:00Z'),
+      }),
+    ]);
+
+    const ids = [
+      'normal-new',
+      'featured-old',
+      'featured-new-b',
+      'featured-new-a',
+    ];
+
+    prisma.orderItem.groupBy.mockResolvedValue(
+      ids.map((id) => ({
+        skuId: `sku-${id}`,
+        _sum: { quantity: 10 },
+      })),
+    );
+
+    prisma.sku.findMany.mockResolvedValue(
+      ids.map((id) => ({
+        id: `sku-${id}`,
+        productId: id,
+      })),
+    );
+
+    const result = await service.list({
+      sort: 'bestseller',
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'featured-new-a',
+      'featured-new-b',
+      'featured-old',
+      'normal-new',
+    ]);
+  });
+
+  it('prioritizes actual sales over featured status and creation date', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'featured-new',
+        isFeatured: true,
+        createdAt: new Date('2026-12-10T00:00:00Z'),
+      }),
+      product({
+        id: 'normal-old',
+        isFeatured: false,
+        createdAt: new Date('2026-11-01T00:00:00Z'),
+      }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([
+      {
+        skuId: 'sku-featured-new',
+        _sum: { quantity: 5 },
+      },
+      {
+        skuId: 'sku-normal-old',
+        _sum: { quantity: 20 },
+      },
+    ]);
+
+    prisma.sku.findMany.mockResolvedValue([
+      {
+        id: 'sku-featured-new',
+        productId: 'featured-new',
+      },
+      {
+        id: 'sku-normal-old',
+        productId: 'normal-old',
+      },
+    ]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'normal-old',
+      'featured-new',
+    ]);
+  });
+
+  it('returns createdAt in public catalog items', async () => {
+    const { service, prisma } = setup();
+
+    const createdAt =
+      new Date('2026-12-05T08:30:00Z');
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'product-a',
+        createdAt,
+      }),
+    ]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+    });
+
+    expect(result.items[0].createdAt)
+      .toEqual(createdAt);
+
+    expect(
+      prisma.product.findMany,
+    ).toHaveBeenCalledWith(
+      expect.objectContaining({
+        select: expect.objectContaining({
+          createdAt: true,
+        }),
+      }),
+    );
+  });
+  it('ranks bestselling products by total quantity across SKUs', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({ id: 'b', name: 'B' }),
+      product({ id: 'a', name: 'A' }),
+      product({ id: 'c', name: 'C' }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([
+      { skuId: 'sku-a1', _sum: { quantity: 5 } },
+      { skuId: 'sku-a2', _sum: { quantity: 10 } },
+      { skuId: 'sku-b1', _sum: { quantity: 12 } },
+    ]);
+
+    prisma.sku.findMany.mockResolvedValue([
+      { id: 'sku-a1', productId: 'a' },
+      { id: 'sku-a2', productId: 'a' },
+      { id: 'sku-b1', productId: 'b' },
+    ]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+      limit: 8,
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual(['a', 'b', 'c']);
+
+    expect(result.total).toBe(3);
+
+    expect(result.items[0]).not.toHaveProperty(
+      'soldQuantity',
+    );
+  });
+
+  it('D10 counts only paid non-cancelled orders from the last 30 days', async () => {
+    const { service, prisma } = setup();
+
+    vi.useFakeTimers();
+
+    try {
+      const now = new Date('2026-12-10T10:00:00Z');
+      vi.setSystemTime(now);
+
+      prisma.product.findMany.mockResolvedValue([
+        product({ id: 'a' }),
+      ]);
+
+      await service.list({
+        sort: 'bestseller',
+        limit: 8,
+      });
+
+      expect(
+        prisma.orderItem.groupBy,
+      ).toHaveBeenCalledWith({
+        by: ['skuId'],
+        where: {
+          order: {
+            paymentStatus: 'PAID',
+            status: { not: 'CANCELLED' },
+            createdAt: {
+              gte: new Date('2026-11-10T10:00:00Z'),
+              lte: now,
+            },
+          },
+          sku: {
+            productId: { in: ['a'] },
+          },
+        },
+        _sum: {
+          quantity: true,
+        },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('uses featured products first when there are no qualifying sales', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'normal',
+        name: 'A',
+        isFeatured: false,
+      }),
+      product({
+        id: 'featured-b',
+        name: 'B',
+        isFeatured: true,
+      }),
+      product({
+        id: 'featured-a',
+        name: 'A',
+        isFeatured: true,
+      }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+      limit: 8,
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'featured-a',
+      'featured-b',
+      'normal',
+    ]);
+  });
+
+  it('applies limit after bestseller ranking', async () => {
+    const { service, prisma } = setup();
+
+    const products = Array.from(
+      { length: 10 },
+      (_, index) =>
+        product({
+          id: `p${index + 1}`,
+          name: `Product ${index + 1}`,
+        }),
+    );
+
+    prisma.product.findMany.mockResolvedValue(products);
+
+    prisma.orderItem.groupBy.mockResolvedValue(
+      products.map((item, index) => ({
+        skuId: `s${index + 1}`,
+        _sum: { quantity: index + 1 },
+      })),
+    );
+
+    prisma.sku.findMany.mockResolvedValue(
+      products.map((item, index) => ({
+        id: `s${index + 1}`,
+        productId: item.id,
+      })),
+    );
+
+    const result = await service.list({
+      sort: 'bestseller',
+      limit: 8,
+    });
+
+    expect(result.items).toHaveLength(8);
+    expect(result.total).toBe(10);
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual([
+      'p10',
+      'p9',
+      'p8',
+      'p7',
+      'p6',
+      'p5',
+      'p4',
+      'p3',
+    ]);
+  });
+
+  it('uses stable bestseller ordering for equal sales', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({ id: 'b', name: 'Same' }),
+      product({ id: 'a', name: 'Same' }),
+    ]);
+
+    prisma.orderItem.groupBy.mockResolvedValue([
+      { skuId: 'sku-b', _sum: { quantity: 10 } },
+      { skuId: 'sku-a', _sum: { quantity: 10 } },
+    ]);
+
+    prisma.sku.findMany.mockResolvedValue([
+      { id: 'sku-b', productId: 'b' },
+      { id: 'sku-a', productId: 'a' },
+    ]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual(['a', 'b']);
+  });
+
+  it('preserves catalog filters when ranking bestsellers', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'eligible',
+        skus: [sku({ price: 100000 })],
+      }),
+      product({
+        id: 'expensive',
+        skus: [sku({ price: 500000 })],
+      }),
+      product({
+        id: 'no-active-sku',
+        skus: [],
+      }),
+    ]);
+
+    const result = await service.list({
+      sort: 'bestseller',
+      category: 'LEU',
+      maxPrice: 200000,
+      limit: 8,
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual(['eligible']);
+
+    expect(
+      prisma.product.findMany,
+    ).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          status: 'ACTIVE',
+          category: { code: 'LEU' },
+          skus: {
+            some: { status: 'ACTIVE' },
+          },
+        }),
+      }),
+    );
+
+    expect(
+      prisma.orderItem.groupBy,
+    ).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          sku: {
+            productId: { in: ['eligible'] },
+          },
+        }),
+      }),
+    );
+  });
+
+  it('keeps existing price sorting without querying order items', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([
+      product({
+        id: 'a',
+        skus: [sku({ price: 100000 })],
+      }),
+      product({
+        id: 'b',
+        skus: [sku({ price: 200000 })],
+      }),
+    ]);
+
+    const result = await service.list({
+      sort: 'price_desc',
+      limit: 1,
+    });
+
+    expect(
+      result.items.map((item) => item.id),
+    ).toEqual(['b']);
+
+    expect(result.total).toBe(2);
+
+    expect(
+      prisma.orderItem.groupBy,
+    ).not.toHaveBeenCalled();
+  });
+
+  it('does not aggregate sales when no products match', async () => {
+    const { service, prisma } = setup();
+
+    prisma.product.findMany.mockResolvedValue([]);
+
+    await expect(
+      service.list({
+        sort: 'bestseller',
+        limit: 8,
+      }),
+    ).resolves.toEqual({
+      items: [],
+      total: 0,
+    });
+
+    expect(
+      prisma.orderItem.groupBy,
+    ).not.toHaveBeenCalled();
+  });
   it('filters size per SKU and excludes missing dimensions', async () => {
     const { service, prisma } = setup();
     prisma.product.findMany.mockResolvedValue([product({ skus: [sku({ id: 'ok', lengthCm: 220, widthCm: 160 }), sku({ id: 'small', lengthCm: 190 }), sku({ id: 'missing', widthCm: null })] })]);
@@ -228,6 +878,84 @@ describe('CatalogService', () => {
 });
 
 describe('CatalogModule', () => {
+
+  it('GET /api/products supports bestseller and limit over HTTP', async () => {
+    const { Test } = await import('@nestjs/testing');
+    const { PrismaService: Prisma } = await import(
+      '../prisma/prisma.service.js'
+    );
+    const { default: request } = await import('supertest');
+
+    const prisma = {
+      product: {
+        findMany: vi.fn().mockResolvedValue([
+          product({ id: 'a' }),
+          product({ id: 'b' }),
+        ]),
+        findFirst: vi.fn(),
+      },
+      category: {
+        findMany: vi.fn(),
+      },
+      orderItem: {
+        groupBy: vi.fn().mockResolvedValue([
+          {
+            skuId: 'sku-b',
+            _sum: { quantity: 20 },
+          },
+          {
+            skuId: 'sku-a',
+            _sum: { quantity: 10 },
+          },
+        ]),
+      },
+      sku: {
+        findMany: vi.fn().mockResolvedValue([
+          { id: 'sku-a', productId: 'a' },
+          { id: 'sku-b', productId: 'b' },
+        ]),
+      },
+    };
+
+    const module = await Test.createTestingModule({
+      imports: [CatalogModule],
+    })
+      .overrideProvider(Prisma)
+      .useValue(prisma)
+      .compile();
+
+    const app = module.createNestApplication();
+
+    app.setGlobalPrefix('api');
+
+    app.useGlobalPipes(
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        forbidNonWhitelisted: true,
+      }),
+    );
+
+    await app.init();
+
+    try {
+      const response = await request(
+        app.getHttpServer(),
+      )
+        .get('/api/products?sort=bestseller&limit=1')
+        .expect(200);
+
+      expect(response.body.total).toBe(2);
+      expect(response.body.items).toHaveLength(1);
+      expect(response.body.items[0].id).toBe('b');
+
+      await request(app.getHttpServer())
+        .get('/api/products?sort=bestseller&limit=0')
+        .expect(400);
+    } finally {
+      await app.close();
+    }
+  });
   it('validates catalog routes over HTTP with Prisma mocked', async () => {
     const { Test } = await import('@nestjs/testing');
     const { PrismaService: Prisma } = await import('../prisma/prisma.service.js');

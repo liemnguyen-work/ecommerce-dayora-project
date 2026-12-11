@@ -11,10 +11,11 @@ export interface CatalogQuery {
   maxPrice?: number;
   capacity?: number;
   size?: number[];
-  sort?: 'price_asc' | 'price_desc';
+  sort?: 'price_asc' | 'price_desc' | 'bestseller';
+  limit?: number;
 }
-
 const MAX_NUMBER = 2_147_483_647;
+const MAX_LIMIT = 100;
 
 @Injectable()
 export class CatalogQueryPipe implements PipeTransform<unknown, CatalogQuery> {
@@ -48,11 +49,37 @@ export class CatalogQueryPipe implements PipeTransform<unknown, CatalogQuery> {
           break;
 
         case 'sort':
-          if (text !== 'price_asc' && text !== 'price_desc') {
-            throw new BadRequestException('Thứ tự sắp xếp không hợp lệ');
+          if (
+            text !== 'price_asc' &&
+            text !== 'price_desc' &&
+            text !== 'bestseller'
+          ) {
+            throw new BadRequestException(
+              'Thứ tự sắp xếp không hợp lệ',
+            );
           }
+
           result.sort = text;
           break;
+
+        case 'limit': {
+          const limit = Number(text);
+
+          if (
+            !/^\d+$/.test(text) ||
+            !Number.isSafeInteger(limit) ||
+            limit < 1 ||
+            limit > MAX_LIMIT
+          ) {
+            throw new BadRequestException(
+              'Giới hạn sản phẩm không hợp lệ',
+            );
+          }
+
+          result.limit = limit;
+          break;
+        }
+
 
         case 'minPrice':
         case 'maxPrice':
