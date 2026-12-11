@@ -32,7 +32,8 @@ Nếu GV bảo "thêm ô nhập đơn tối thiểu" thì làm thế nào? Để
 
 ## 2. File/thư mục bạn phụ trách
 - `apps/web/src/pages/AdminPage.tsx` (mục Vouchers, Promotions)
-- `API: apps/api/src/admin-vouchers/, promotions/admin-promotions.*` (chỉ đọc)
+- `apps/web/src/admin.css` — FD2 sửa theo K13.
+- API chỉ đọc: `apps/api/src/admin-vouchers/` và `apps/api/src/promotions/admin-promotions.*.ts` (BD2 sở hữu).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
@@ -43,7 +44,7 @@ Nếu GV bảo "thêm ô nhập đơn tối thiểu" thì làm thế nào? Để
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

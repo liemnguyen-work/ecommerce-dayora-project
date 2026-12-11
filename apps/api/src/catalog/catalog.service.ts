@@ -12,6 +12,7 @@ const productSelect = {
   material: true,
   scenarios: true,
   isFeatured: true,
+  createdAt: true,
   category: { select: { id: true, code: true, name: true } },
   skus: {
     where: { status: 'ACTIVE' },
@@ -59,6 +60,19 @@ function matchesSku(sku: CatalogSku, query: CatalogQuery): boolean {
   return true;
 }
 
+function publicSku({ stock, reserved, ...sku }: CatalogSku) {
+  const availableStock = Math.max(0, stock - reserved);
+  return {
+    ...sku,
+    lengthCm: sku.lengthCm === null ? null : Number(sku.lengthCm),
+    widthCm: sku.widthCm === null ? null : Number(sku.widthCm),
+    heightCm: sku.heightCm === null ? null : Number(sku.heightCm),
+    effectivePrice: sku.salePrice ?? sku.price,
+    availableStock,
+    inStock: availableStock > 0,
+  };
+}
+
 @Injectable()
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
@@ -98,26 +112,94 @@ export class CatalogService {
       take: 4,
     });
 
-    const publicSkus = (skus: CatalogSku[]) => skus.map(({ stock, reserved, ...sku }) => {
-      const availableStock = Math.max(0, stock - reserved);
-      return {
-        ...sku,
-        lengthCm: sku.lengthCm === null ? null : Number(sku.lengthCm),
-        widthCm: sku.widthCm === null ? null : Number(sku.widthCm),
-        heightCm: sku.heightCm === null ? null : Number(sku.heightCm),
-        effectivePrice: sku.salePrice ?? sku.price,
-        availableStock,
-        inStock: availableStock > 0,
-      };
-    });
 
     return {
       ...product,
-      skus: publicSkus(product.skus),
-      related: related.map((item) => ({ ...item, skus: publicSkus(item.skus) })),
+      skus: product.skus.map(publicSku),
+      related: related.map((item) => ({ ...item, skus: item.skus.map(publicSku) })),
     };
   }
+  // D10: tổng số lượng bán của các đơn PAID,
+  // không có trạng thái CANCELLED.
+  // Cửa sổ 30 ngày liên tục (30 * 24 giờ),
+  // tính theo Order.createdAt trong [now - 30 ngày, now].
+  // Không sử dụng Payment.paidAt làm mốc lọc.
+  private async getBestsellerQuantities(
+    productIds: string[],
+  ): Promise<Map<string, number>> {
+    const quantities = new Map<string, number>();
 
+    if (productIds.length === 0) {
+      return quantities;
+    }
+
+    const now = new Date();
+
+    const from = new Date(
+      now.getTime() - 30 * 24 * 60 * 60 * 1000,
+    );
+
+    const sales = await this.prisma.orderItem.groupBy({
+      by: ['skuId'],
+      where: {
+        order: {
+          paymentStatus: 'PAID',
+          status: { not: 'CANCELLED' },
+          createdAt: {
+            gte: from,
+            lte: now,
+          },
+        },
+        sku: {
+          productId: {
+            in: productIds,
+          },
+        },
+      },
+      _sum: {
+        quantity: true,
+      },
+    });
+
+    if (sales.length === 0) {
+      return quantities;
+    }
+
+    const skus = await this.prisma.sku.findMany({
+      where: {
+        id: {
+          in: sales.map((item) => item.skuId),
+        },
+      },
+      select: {
+        id: true,
+        productId: true,
+      },
+    });
+
+    const productBySku = new Map(
+      skus.map((sku) => [sku.id, sku.productId]),
+    );
+
+    const eligibleIds = new Set(productIds);
+
+    for (const sale of sales) {
+      const productId = productBySku.get(sale.skuId);
+
+      if (!productId || !eligibleIds.has(productId)) {
+        continue;
+      }
+
+      const quantity = sale._sum.quantity ?? 0;
+
+      quantities.set(
+        productId,
+        (quantities.get(productId) ?? 0) + quantity,
+      );
+    }
+
+    return quantities;
+  }
   async list(query: CatalogQuery) {
     const where: Prisma.ProductWhereInput = {
       status: 'ACTIVE',
@@ -147,11 +229,7 @@ export class CatalogService {
         ...product,
         skus: product.skus
           .filter((sku) => matchesSku(sku, query))
-          .map(({ stock, reserved, ...sku }) => {
-            const availableStock = Math.max(0, stock - reserved);
-            const effectivePrice = sku.salePrice ?? sku.price;
-            return { ...sku, effectivePrice, availableStock, inStock: availableStock > 0 };
-          }),
+          .map(publicSku),
       }))
       .filter((product) => product.skus.length > 0)
       .map((product) => ({
@@ -159,13 +237,74 @@ export class CatalogService {
         minPrice: Math.min(...product.skus.map((sku) => sku.effectivePrice)),
       }));
 
-    if (query.sort) {
-      const direction = query.sort === 'price_asc' ? 1 : -1;
-      items.sort((a, b) =>
-        direction * (a.minPrice - b.minPrice) || a.id.localeCompare(b.id),
+    if (query.sort === 'bestseller') {
+      const quantities = await this.getBestsellerQuantities(
+        items.map((item) => item.id),
+      );
+
+      items.sort((a, b) => {
+        const soldA = quantities.get(a.id) ?? 0;
+        const soldB = quantities.get(b.id) ?? 0;
+
+        // Ưu tiên tổng số lượng bán giảm dần.
+        if (soldA !== soldB) {
+          return soldB - soldA;
+        }
+
+        // Khi chưa có doanh số hoặc doanh số bằng nhau,
+        // ưu tiên sản phẩm nổi bật.
+        const featuredOrder =
+          Number(b.isFeatured) - Number(a.isFeatured);
+
+        if (featuredOrder !== 0) {
+          return featuredOrder;
+        }
+
+        // Ưu tiên sản phẩm mới hơn khi doanh số
+        // và trạng thái nổi bật bằng nhau.
+        const createdAtOrder =
+          b.createdAt.getTime() -
+          a.createdAt.getTime();
+
+        if (createdAtOrder !== 0) {
+          return createdAtOrder;
+        }
+
+        // Sản phẩm cũ có thể cùng mốc backfill.
+        // Dùng id ASC để bảo đảm thứ tự ổn định.
+        if (a.id < b.id) {
+          return -1;
+        }
+
+        if (a.id > b.id) {
+          return 1;
+        }
+
+        return 0;
+      });
+    } else if (
+      query.sort === 'price_asc' ||
+      query.sort === 'price_desc'
+    ) {
+      const direction =
+        query.sort === 'price_asc' ? 1 : -1;
+
+      items.sort(
+        (a, b) =>
+          direction * (a.minPrice - b.minPrice) ||
+          a.id.localeCompare(b.id),
       );
     }
 
-    return { items, total: items.length };
+    const total = items.length;
+
+    return {
+      items:
+        query.limit === undefined
+          ? items
+          : items.slice(0, query.limit),
+      total,
+    };
+
   }
 }

@@ -6954,3 +6954,1207 @@ Thành cung cấp câu trả lời; Codex nhận xét.
 ### Kiểm tra và minh chứng
 
 Đã ghi lại câu trả lời và phần luyện tập; chưa xác minh phần trả lời ngẫu nhiên với reviewer.
+
+---
+
+## P6 / thanh-20261210-kit-adjust-prep-01
+
+* Thời gian ghi: 2026-12-10T09:10:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-adjust-prep
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.
+
+### Công cụ
+
+Codex, Git và Prisma.
+
+### Mục đích
+
+Chuẩn bị nhánh cho task chỉnh bộ và xử lý lỗi.
+
+### Prompt
+
+Thành yêu cầu cập nhật main và chuẩn bị trước khi gửi subtask đầu tiên.
+
+### Kết quả đề xuất
+
+Lưu bản nháp cũ vào Git stash, cập nhật nhánh từ main và kiểm tra các commit phụ thuộc.
+
+### Phản biện
+
+Seed đã thay đổi và có thể cập nhật giá cùng công dụng SKU trên cơ sở dữ liệu chung; chưa chạy seed để tránh ghi đè dữ liệu nhóm.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ nội dung subtask 1.
+
+### Người kiểm tra
+
+Codex kiểm tra Git và migration.
+
+### Kiểm tra và minh chứng
+
+Migration báo cơ sở dữ liệu đồng bộ; các commit hỗ trợ số lượng SKU và overBy có trong main. Chưa chạy seed và chưa kiểm thử chức năng.
+
+---
+
+## P6 / thanh-20261210-api-error-01
+
+* Thời gian ghi: 2026-12-10T09:13:22+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-api-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-FD1-2.1.
+
+### Công cụ
+
+Codex, Node.js và Vite.
+
+### Mục đích
+
+Kiểm tra hàm API giữ dữ liệu lỗi 422.
+
+### Prompt
+
+Thành gửi yêu cầu bước 1 về giữ body lỗi và trường overBy.
+
+### Kết quả đề xuất
+
+Hàm API hiện có gắn toàn bộ body vào Error; backend có trường overBy trong lỗi nghiệp vụ.
+
+### Phản biện
+
+Phản hồi giả không chứng minh luồng giao diện và API thực tế đã hoạt động đầy đủ.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu mới.
+
+### Người kiểm tra
+
+Codex kiểm tra mã và chạy thử phản hồi giả.
+
+### Kiểm tra và minh chứng
+
+Giả lập HTTP 422 giữ message, ruleId, overBy 45000; JSON không hợp lệ trả lỗi dự phòng. Chưa thử luồng 422 thật trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-kit-warning-01
+
+* Thời gian ghi: 2026-12-10T09:18:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-warning
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-FD1-2.1, thanh-20261210-api-error-01.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Làm nổi bật thông báo vượt ngân sách và lỗi tại món.
+
+### Prompt
+
+Thành gửi ảnh cảnh báo sau khi tăng số lượng và đề nghị màu nổi bật hơn.
+
+### Kết quả đề xuất
+
+Thêm kiểu cảnh báo tương phản tại món và tại bảng tổng chi phí.
+
+### Phản biện
+
+Ảnh cho thấy cảnh báo từ chối tăng giá; chưa có ảnh response 422 để xác nhận overBy thực tế.
+
+### Quyết định của nhóm
+
+Thành yêu cầu chỉnh giao diện; chờ xác nhận sau khi kiểm tra lại.
+
+### Người kiểm tra
+
+Codex chạy lint và build; Thành kiểm tra trước khi chỉnh màu.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass, build có cảnh báo bundle; chưa kiểm tra lại màu mới trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-api-error-02
+
+* Thời gian ghi: 2026-12-10T09:24:45+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-api-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: PRJ-P6-FD1-2.1, thanh-20261210-api-error-01.
+
+### Công cụ
+
+Codex, trình duyệt và API cục bộ.
+
+### Mục đích
+
+Kiểm tra phản hồi lỗi vượt ngân sách thật.
+
+### Prompt
+
+Thành kiểm tra request adjust trong Network và cung cấp ảnh response.
+
+### Kết quả đề xuất
+
+Response hiển thị HTTP 422, ruleId và overBy; hàm API đã giữ body khi kiểm tra giả lập.
+
+### Phản biện
+
+Ảnh response là của mục seating; cảnh báo nhìn thấy ở món khác có thể thuộc lần thao tác khác.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit kết quả kiểm tra bước 1.
+
+### Người kiểm tra
+
+Thành kiểm tra trình duyệt; Codex đối chiếu ảnh và kiểm tra giả lập.
+
+### Kiểm tra và minh chứng
+
+Ảnh response cho thấy overBy 960000; kiểm tra giả lập giữ body pass. Phần thay đổi màu cảnh báo vẫn chưa commit.
+
+---
+
+## P6 / thanh-20261210-kit-options-01
+
+* Thời gian ghi: 2026-12-10T09:28:05+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-options
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.2.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện danh sách SKU từ API cho từng món trong bộ.
+
+### Prompt
+
+Thành gửi yêu cầu subtask chọn SKU và tiếp tục kiểm tra trước khi commit.
+
+### Kết quả đề xuất
+
+Hiển thị trạng thái tải, trường hợp không có lựa chọn và thông tin SKU từ API; giữ luồng gửi thay đổi để server tính số lượng.
+
+### Phản biện
+
+API hiện tại không trả màu sắc; không tự tạo dữ liệu màu. Cần kiểm tra lựa chọn và số lượng thực tế trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu bước 2.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm tra luồng chọn SKU sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-kit-options-02
+
+* Thời gian ghi: 2026-12-10T09:31:16+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-options
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-kit-options-01.
+
+### Công cụ
+
+Codex, API cục bộ và ESLint.
+
+### Mục đích
+
+Kiểm tra phép tính khi đổi SKU khác giá và sửa bố cục thông tin lựa chọn.
+
+### Prompt
+
+Thành cung cấp ảnh hai SKU đồng giá và yêu cầu kiểm tra cách tính tiền.
+
+### Kết quả đề xuất
+
+Tách dòng mã SKU khỏi giá; API tính lại thành tiền và tổng bộ.
+
+### Phản biện
+
+Hai SKU trong ảnh có cùng đơn giá nên tổng giữ nguyên là hợp lý khi số lượng không đổi; kết quả thử chỉ xác minh một trường hợp khác giá.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu mới.
+
+### Người kiểm tra
+
+Codex kiểm tra API cục bộ và lint; Thành cung cấp ảnh giao diện.
+
+### Kiểm tra và minh chứng
+
+Đổi thảm từ 229000 sang bốn thảm giá 89000: thành tiền 356000, tổng từ 1731000 sang 1858000; phép cộng kiểm tra đúng. Lint web pass.
+
+---
+
+## P6 / thanh-20261210-kit-inline-error-01
+
+* Thời gian ghi: 2026-12-10T09:35:34+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-inline-error
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.3.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hiện và giữ lỗi theo từng món khi chỉnh bộ.
+
+### Prompt
+
+Thành cung cấp subtask hiện lỗi tại món để tiếp tục.
+
+### Kết quả đề xuất
+
+Lưu lỗi theo ruleId, xóa lỗi của món khi chỉnh thành công, giữ lỗi món khác và dùng kiểu cảnh báo đã chỉnh.
+
+### Phản biện
+
+API danh sách lọc SKU hết tồn, vì vậy cần phối hợp dữ liệu kiểm thử để tái hiện trường hợp hết hàng thật.
+
+### Quyết định của nhóm
+
+Chưa xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa kiểm thử UI-K01 với SKU hết tồn và UI-K02 sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-kit-inline-error-02
+
+* Thời gian ghi: 2026-12-10T09:39:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-inline-error
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-kit-inline-error-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Kiểm tra lỗi được giữ riêng theo món và xóa khi thay đổi hợp lệ.
+
+### Prompt
+
+Thành thực hiện theo hướng dẫn và gửi ảnh kết quả.
+
+### Kết quả đề xuất
+
+Lỗi bình nước biến mất sau khi chọn lại; lỗi thảm vẫn hiển thị.
+
+### Phản biện
+
+Trường hợp thử dùng lỗi vượt ngân sách, chưa chứng minh ca SKU hết tồn UI-K01.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả trên trình duyệt; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành kiểm tra và gửi ảnh; Codex đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Ảnh hiển thị lỗi ở thảm và không còn lỗi ở bình nước. Chưa kiểm thử SKU hết tồn.
+
+---
+
+## P6 / thanh-20261210-budget-raise-01
+
+* Thời gian ghi: 2026-12-10T09:42:17+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-budget-raise
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.4.
+
+### Công cụ
+
+Codex, API cục bộ, ESLint và Vite.
+
+### Mục đích
+
+Cho phép khách tự chọn nâng ngân sách và thử lại thay đổi bị từ chối.
+
+### Prompt
+
+Thành gửi yêu cầu bước 4 để thực hiện và kiểm tra.
+
+### Kết quả đề xuất
+
+Hiện nút làm tròn mức nâng lên bội số 10000; chỉ cập nhật ngân sách và bộ khi API thử lại thành công.
+
+### Phản biện
+
+Nếu thử lại thất bại, giữ nguyên bộ và ngân sách cũ; cần Thành kiểm tra cả hai kích thước trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint, build và thử API; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. API thử overBy 788000 làm tròn 790000, nâng ngân sách từ 300000 lên 1090000, thử lại thành công và số lượng từ 1 lên 2. Chưa kiểm thử giao diện 1366 và 390 px.
+
+---
+
+## P6 / thanh-20261210-budget-raise-02
+
+* Thời gian ghi: 2026-12-10T09:45:41+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-budget-raise
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-budget-raise-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Kiểm tra nút nâng ngân sách và kết quả thử lại trên giao diện.
+
+### Prompt
+
+Thành gửi ảnh giao diện và xác nhận kết quả.
+
+### Kết quả đề xuất
+
+Ảnh cho thấy nút nâng 790000 đồng và sau đó số lượng thảm tăng từ một lên hai.
+
+### Phản biện
+
+Ảnh không hiển thị giá trị ô ngân sách hoặc số đo viewport; chưa xác minh hai thông tin đó từ ảnh.
+
+### Quyết định của nhóm
+
+Thành xác nhận kết quả; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành thử trên trình duyệt; Codex đối chiếu ảnh.
+
+### Kiểm tra và minh chứng
+
+Ảnh cho thấy nút và kết quả tăng số lượng tại hai bố cục; phép tính và phản hồi API được kiểm tra tại mục trước.
+
+---
+
+## P6 / thanh-20261210-kit-knowledge-01
+
+* Thời gian ghi: 2026-12-10T09:48:38+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-kit-knowledge
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-2.5.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Ghi lại tự kiểm tra kiến thức và hai câu luyện tập về điều chỉnh bộ.
+
+### Prompt
+
+Thành tự trả lời, chỉnh câu 2, 4, 5 sau góp ý và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi các câu trả lời của Thành và góp ý về cách xác nhận SKU trong file kiểm tra.
+
+### Phản biện
+
+Đơn giá bằng nhau không chứng minh SKU đã đổi; cần kiểm tra dữ liệu API nếu giao diện không hiện mã.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chưa có xác nhận từ reviewer.
+
+### Người kiểm tra
+
+Thành tự trả lời; Codex nhận xét.
+
+### Kiểm tra và minh chứng
+
+Đã ghi câu trả lời và phần luyện tập; ca SKU hết tồn và phần reviewer hỏi ngẫu nhiên chưa được xác minh.
+
+---
+
+## P6 / thanh-20261210-home-layout-prep-01
+
+* Thời gian ghi: 2026-12-10T20:18:46+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-layout-prep
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Chuẩn bị thư mục riêng cho task bố cục trang chủ.
+
+### Prompt
+
+Thành yêu cầu tạo folder mới từ main mới nhất để làm từng subtask.
+
+### Kết quả đề xuất
+
+Tạo worktree và nhánh prj/p6-fd1-3 từ main tại 3472fa8.
+
+### Phản biện
+
+Chưa cài dependencies hoặc chạy ứng dụng; cần làm khi bắt đầu subtask.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ nội dung subtask đầu tiên.
+
+### Người kiểm tra
+
+Codex kiểm tra trạng thái Git.
+
+### Kiểm tra và minh chứng
+
+Nhánh tạo thành công từ origin/main; chưa chạy kiểm thử hoặc migration trong thư mục mới.
+
+---
+
+## P6 / thanh-20261210-category-strip-01
+
+* Thời gian ghi: 2026-12-10T20:23:02+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-category-strip
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.1.
+
+### Công cụ
+
+Codex, Git, Prisma, ESLint và Vite.
+
+### Mục đích
+
+Tạo dải nhóm hàng dưới hero và hỗ trợ người dùng bàn phím, giảm chuyển động.
+
+### Prompt
+
+Thành gửi yêu cầu bước 1 và yêu cầu triển khai.
+
+### Kết quả đề xuất
+
+Thay danh sách nhóm hàng bằng dải thẻ nối vòng, dừng khi hover hoặc focus, ẩn bản sao với trình đọc màn hình và ngừng chuyển động theo tùy chọn hệ thống.
+
+### Phản biện
+
+Cần Thành kiểm tra liên kết, phím Tab, 1366 px, 390 px và chế độ giảm chuyển động trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ Thành kiểm tra.
+
+### Người kiểm tra
+
+Codex chạy lint, build, migration và kiểm tra API nhóm hàng.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Migration báo đồng bộ; API trả sáu mã nhóm. Chưa kiểm thử trực quan hay bàn phím.
+
+---
+
+## P6 / thanh-20261210-category-strip-02
+
+* Thời gian ghi: 2026-12-10T20:24:48+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-category-strip
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-category-strip-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi kiểm tra dải nhóm hàng trước khi commit.
+
+### Prompt
+
+Thành xác nhận đã kiểm tra và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi nhận Thành đồng ý kết quả để commit bước 1.
+
+### Phản biện
+
+Thành không cung cấp chi tiết riêng cho từng thao tác; ảnh minh chứng chưa được cung cấp.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã kiểm tra; Codex đã chạy lint và build ở mục trước.
+
+### Kiểm tra và minh chứng
+
+Thành báo kết quả ổn; chưa có ảnh đính kèm PR.
+
+---
+
+## P6 / thanh-20261210-home-story-01
+
+* Thời gian ghi: 2026-12-10T20:27:55+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.2.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Tạo khối kể chuyện bốn bước theo cuộn và phiên bản thẻ ngang.
+
+### Prompt
+
+Thành cung cấp yêu cầu subtask 2 và đề nghị làm tiếp.
+
+### Kết quả đề xuất
+
+Thêm khối sticky bốn bước, ảnh và thanh tiến trình; màn hình nhỏ hoặc giảm chuyển động dùng danh sách thẻ cuộn ngang.
+
+### Phản biện
+
+Cần kiểm tra thực tế hiệu ứng ghim, thứ tự bước, ảnh và thao tác vuốt ở hai kích thước.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo kích thước bundle. Chưa xác minh chuyển bước trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-story-02
+
+* Thời gian ghi: 2026-12-10T20:31:37+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-01.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Tạo điểm nhấn cho khối hành trình bốn bước.
+
+### Prompt
+
+Thành gửi ảnh, nhận xét bố cục cơ bản ổn nhưng muốn nổi bật hơn.
+
+### Kết quả đề xuất
+
+Thêm số bước lớn, nhãn ảnh, nền chuyển sắc và chiều sâu cho khối desktop; giữ bố cục thẻ của mobile.
+
+### Phản biện
+
+Chờ Thành kiểm tra hình thức mới và hiệu ứng sau thay đổi.
+
+### Quyết định của nhóm
+
+Thành yêu cầu cải thiện giao diện; chưa xác nhận bản mới.
+
+### Người kiểm tra
+
+Codex chạy lint, build; Thành kiểm tra bản trước qua trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa kiểm tra trực quan phiên bản mới.
+
+---
+
+## P6 / thanh-20261210-home-story-03
+
+* Thời gian ghi: 2026-12-10T20:33:05+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-02.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Hiển thị toàn bộ ảnh hành trình mà không cắt khung.
+
+### Prompt
+
+Thành gửi ảnh và yêu cầu giữ đầy đủ hình ảnh.
+
+### Kết quả đề xuất
+
+Chuyển kiểu ảnh desktop và mobile sang contain, giữ tỉ lệ và thêm nền cho khoảng trống.
+
+### Phản biện
+
+Ảnh có thể có khoảng trống do tỉ lệ ảnh và khung khác nhau; chờ Thành kiểm tra lại.
+
+### Quyết định của nhóm
+
+Thành yêu cầu chỉnh ảnh; chưa xác nhận bản sau sửa.
+
+### Người kiểm tra
+
+Codex kiểm tra diff; chờ Thành xem trên trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Git diff --check pass; chưa kiểm tra trực quan sau thay đổi.
+
+---
+
+## P6 / thanh-20261210-home-story-04
+
+* Thời gian ghi: 2026-12-10T20:34:40+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Phản biện
+* Liên quan: thanh-20261210-home-story-03.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Điều chỉnh khung ảnh hành trình theo ảnh tham khảo của Thành.
+
+### Prompt
+
+Thành gửi ảnh tham khảo và góp ý cách hiển thị ảnh trước đó chưa đẹp.
+
+### Kết quả đề xuất
+
+Đổi khung theo tỉ lệ ảnh gốc 1130:636, để ảnh lấp đầy khung không bị kéo giãn; ẩn trang trí phủ ảnh.
+
+### Phản biện
+
+Cần kiểm tra lại thực tế bốn ảnh ở desktop và mobile sau điều chỉnh.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu bản mới.
+
+### Người kiểm tra
+
+Codex kiểm tra tỉ lệ ảnh gốc và diff; chờ Thành kiểm tra trình duyệt.
+
+### Kiểm tra và minh chứng
+
+Bốn ảnh đều 1130x636; git diff --check pass. Chưa kiểm tra trực quan sau điều chỉnh.
+
+---
+
+## P6 / thanh-20261210-home-story-05
+
+* Thời gian ghi: 2026-12-10T20:35:29+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-story
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-story-04.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi về khung ảnh trước khi commit bước 2.
+
+### Prompt
+
+Thành xác nhận giao diện ổn và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Giữ khung ảnh theo tỉ lệ gốc và các thay đổi của khối hành trình.
+
+### Phản biện
+
+Thành không cung cấp thêm ảnh hoặc kết quả chi tiết cho từng kích thước sau điều chỉnh.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã xem giao diện; Codex đã chạy lint và build trước điều chỉnh CSS cuối.
+
+### Kiểm tra và minh chứng
+
+Git diff --check pass sau điều chỉnh CSS; chưa có ảnh minh chứng bản cuối trong PR.
+
+---
+
+## P6 / thanh-20261210-home-kit-panel-01
+
+* Thời gian ghi: 2026-12-10T20:37:04+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-kit-panel
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.3.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Đưa khối xem trước bộ vào tấm nền riêng sau khối kể chuyện.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Bọc KitPreview bằng panel chuyển màu với tiêu đề và giới thiệu hai cột, chuyển vị trí lên trước kệ sản phẩm; giữ logic xem trước.
+
+### Phản biện
+
+Cần kiểm tra thứ tự và bố cục tại 1366 px, 390 px trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; chờ Thành kiểm tra.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa xác minh độ rộng trang trên mobile.
+
+---
+
+## P6 / thanh-20261210-home-kit-panel-02
+
+* Thời gian ghi: 2026-12-10T20:39:57+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-kit-panel
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-kit-panel-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận kiểm tra panel xem trước trước khi commit.
+
+### Prompt
+
+Thành xác nhận ổn và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Giữ bố cục panel và đưa thay đổi vào commit bước 3.
+
+### Phản biện
+
+Thành chưa cung cấp ảnh hoặc số đo chiều rộng sau kiểm tra.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận kết quả; Codex kiểm tra diff.
+
+### Kiểm tra và minh chứng
+
+Thành báo ổn; lint và build web đã pass ở mục trước.
+
+---
+
+## P6 / thanh-20261210-home-shelf-01
+
+* Thời gian ghi: 2026-12-10T20:43:01+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-shelf
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.4.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Thêm kệ sản phẩm với bộ lọc nhóm ngay trên trang chủ.
+
+### Prompt
+
+Thành cung cấp yêu cầu subtask 4 và đề nghị làm tiếp.
+
+### Kết quả đề xuất
+
+Lọc sản phẩm đã tải theo nhóm, giới hạn tám món, thêm trạng thái tải, lỗi và rỗng, liên kết danh mục theo nhóm và giá từ mức thấp nhất.
+
+### Phản biện
+
+Cần kiểm tra thực tế các chip, đường dẫn và trường hợp mất mạng trên trình duyệt.
+
+### Quyết định của nhóm
+
+Chưa có xác nhận nghiệm thu; Thành kiểm tra trước khi commit.
+
+### Người kiểm tra
+
+Codex chạy lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web pass; build cảnh báo bundle. Chưa kiểm tra trạng thái offline và retry trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-shelf-02
+
+* Thời gian ghi: 2026-12-10T20:45:29+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-shelf
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-shelf-01.
+
+### Công cụ
+
+Codex và trình duyệt.
+
+### Mục đích
+
+Ghi nhận phản hồi về kệ sản phẩm trước khi commit.
+
+### Prompt
+
+Thành báo ổn và yêu cầu commit sau khi được hướng dẫn thử chip và đường dẫn.
+
+### Kết quả đề xuất
+
+Giữ thay đổi kệ lọc sản phẩm và commit bước 4.
+
+### Phản biện
+
+Chưa có kết quả chi tiết hoặc ảnh cho từng trường hợp; ca offline và retry chưa được xác minh.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận ổn; Codex đã chạy lint và build tại mục trước.
+
+### Kiểm tra và minh chứng
+
+Thành báo ổn; chưa có ảnh minh chứng trong PR, chưa kiểm tra offline và retry.
+
+---
+
+## P6 / thanh-20261210-home-trips-01
+
+* Thời gian ghi: 2026-12-10T20:48:43+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-trips
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.5.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện khối ba chuyến đi, ưu đãi và phí giao hàng trên trang chủ.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3.5 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Cập nhật các thẻ chuyến đi và liên kết tạo bộ, bố trí khung ưu đãi cạnh thông tin phí giao hàng; giữ câu hỏi thường gặp ở trang giới thiệu.
+
+### Phản biện
+
+Cần kiểm tra giao diện và liên kết trên trình duyệt, bao gồm trạng thái lỗi và thử lại ưu đãi.
+
+### Quyết định của nhóm
+
+Chờ Thành kiểm tra; chưa ghi nhận quyết định duyệt.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra mã; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint và build web thành công; build cảnh báo kích thước bundle. Chưa kiểm tra các trạng thái giao diện trên trình duyệt.
+
+---
+
+## P6 / thanh-20261210-home-trips-02
+
+* Thời gian ghi: 2026-12-10T20:53:21+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-trips
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-trips-01.
+
+### Công cụ
+
+Codex và ESLint.
+
+### Mục đích
+
+Kiểm tra phản hồi giao diện trước khi commit bước 3.5.
+
+### Prompt
+
+Thành gửi ảnh giao diện và yêu cầu kiểm tra, commit nếu ổn.
+
+### Kết quả đề xuất
+
+Điều chỉnh màu tiêu đề trên nền tối để dễ đọc.
+
+### Phản biện
+
+Ảnh cho thấy tiêu đề bị chìm; chưa có minh chứng cho trạng thái lỗi, thử lại và màn hình 390 px.
+
+### Quyết định của nhóm
+
+Thành đề nghị commit sau khi kiểm tra; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành gửi ảnh giao diện; Codex rà ảnh và chạy lint.
+
+### Kiểm tra và minh chứng
+
+Lint web và git diff --check pass; build web đã pass ở mục trước. Chưa kiểm tra lại tiêu đề bằng ảnh sau khi đổi màu.
+
+---
+
+## P6 / thanh-20261210-home-footer-01
+
+* Thời gian ghi: 2026-12-10T20:55:50+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-footer
+* Người prompt: Thành
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-FD1-3.6.
+
+### Công cụ
+
+Codex, ESLint và Vite.
+
+### Mục đích
+
+Hoàn thiện dải CTA và footer chung của trang khách.
+
+### Prompt
+
+Thành cung cấp yêu cầu bước 3.6 và đề nghị tiếp tục.
+
+### Kết quả đề xuất
+
+Cập nhật dải CTA, footer thương hiệu và ba nhóm liên kết; giữ đường dẫn chính sách và xóa dữ liệu.
+
+### Phản biện
+
+Cần kiểm tra giao diện ở 1366 px và 390 px cùng các liên kết trên trình duyệt; ảnh trước và sau cần chuẩn bị cho PR.
+
+### Quyết định của nhóm
+
+Chờ Thành kiểm tra; chưa ghi nhận quyết định duyệt.
+
+### Người kiểm tra
+
+Codex kiểm tra mã, lint và build; chờ Thành kiểm tra giao diện.
+
+### Kiểm tra và minh chứng
+
+Lint, build web và git diff --check pass; build cảnh báo kích thước bundle. Đã đối chiếu route và sự tồn tại của hai trang pháp lý; chưa bấm kiểm tra từng liên kết.
+
+---
+
+## P6 / thanh-20261210-home-footer-02
+
+* Thời gian ghi: 2026-12-10T20:56:59+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-footer
+* Người prompt: Thành
+* Loại mục: Kiểm tra
+* Liên quan: thanh-20261210-home-footer-01.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi nhận phản hồi trước khi commit bước 3.6.
+
+### Prompt
+
+Thành báo đã kiểm tra và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Commit các thay đổi CTA, footer và nhật ký liên quan.
+
+### Phản biện
+
+Chưa có ảnh toàn trang trước và sau trong PR; chưa có minh chứng chi tiết từng liên kết.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ reviewer duyệt.
+
+### Người kiểm tra
+
+Thành xác nhận đã kiểm tra; Codex kiểm tra trạng thái Git.
+
+### Kiểm tra và minh chứng
+
+Thành xác nhận giao diện ổn; lint và build web đã pass ở mục trước.
+
+---
+
+## P6 / thanh-20261210-home-knowledge-01
+
+* Thời gian ghi: 2026-12-10T20:59:52+07:00
+* Thời gian thực hiện: trong phiên hiện tại.
+* Mã phiên nhật ký: thanh-20261210-home-knowledge
+* Người prompt: Thành
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-FD1-3.7.
+
+### Công cụ
+
+Codex và Git.
+
+### Mục đích
+
+Ghi câu trả lời tự đánh giá do Thành cung cấp.
+
+### Prompt
+
+Thành trả lời bảy câu và yêu cầu commit.
+
+### Kết quả đề xuất
+
+Ghi nguyên văn câu trả lời vào tệp kiểm tra kiến thức.
+
+### Phản biện
+
+Cần xem lại mô tả thẻ trên điện thoại và cách căn ảnh: CSS hiện dùng cuộn ngang và object-fit cover, khác với câu trả lời đã cung cấp.
+
+### Quyết định của nhóm
+
+Thành yêu cầu commit; chờ Thành xem lại các điểm góp ý và reviewer duyệt.
+
+### Người kiểm tra
+
+Thành viết câu trả lời; Codex đối chiếu hai chi tiết CSS.
+
+### Kiểm tra và minh chứng
+
+Đã đối chiếu quy tắc CSS cho khối 4 bước; chưa kiểm tra câu trả lời cùng reviewer.

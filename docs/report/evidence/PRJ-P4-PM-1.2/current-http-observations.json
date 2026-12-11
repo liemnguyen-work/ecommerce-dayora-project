@@ -1,0 +1,538 @@
+[
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 40000,
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "dear"
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "message": "Thay đổi làm tăng tổng tiền vượt ngân sách.",
+        "ruleId": "PICNIC:seating",
+        "overBy": 20000
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 60000,
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "dear"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "dear",
+              "code": "dear",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 30000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "dear",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 30000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 30000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 60000,
+        "overBy": 0,
+        "overBudget": false,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "build",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 39000
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "cheap",
+              "code": "cheap",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 10000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "cheap",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 10000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 10000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 40000,
+        "overBy": 1000,
+        "overBudget": true,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "dear"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "dear",
+              "code": "dear",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 30000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "dear",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 30000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 30000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 60000,
+        "overBy": 0,
+        "overBudget": false,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 35000,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear",
+          "quantity": 1,
+          "selected": true
+        }
+      ],
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "mid"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "mid",
+              "code": "mid",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 20000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "mid",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 20000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 50000,
+        "overBy": 15000,
+        "overBudget": true,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 40000,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "skuId": "cheap",
+          "quantity": 2,
+          "selected": true
+        }
+      ]
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 2 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "cheap",
+              "code": "cheap",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 10000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "cheap",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 2,
+            "lineTotal": 20000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 20000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 50000,
+        "overBy": 10000,
+        "overBudget": true,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "build",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 35000,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear",
+          "quantity": 1,
+          "selected": true
+        }
+      ]
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "dear",
+              "code": "dear",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 30000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "dear",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 30000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 30000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 60000,
+        "overBy": 25000,
+        "overBudget": true,
+        "ruleSetVersion": 1
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 35000,
+      "lines": [],
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "mid"
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "message": "Thay đổi làm tăng tổng tiền vượt ngân sách.",
+        "ruleId": "PICNIC:seating",
+        "overBy": 15000
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 40000,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "skuId": "cheap",
+          "quantity": 1,
+          "selected": true
+        }
+      ],
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "quantity": 2
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "message": "Thay đổi làm tăng tổng tiền vượt ngân sách.",
+        "ruleId": "PICNIC:seating",
+        "overBy": 10000
+      }
+    }
+  },
+  {
+    "route": "adjust",
+    "request": {
+      "scenario": "PICNIC",
+      "people": 4,
+      "budget": 35000,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear",
+          "quantity": 1,
+          "selected": true
+        }
+      ],
+      "change": {
+        "ruleId": "PICNIC:seating",
+        "skuId": "mid"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "useType": "seating",
+            "label": "Thảm / chỗ ngồi",
+            "required": 4,
+            "owned": 0,
+            "toBuy": 4,
+            "reason": "Cần 4 người, đã có 0; mua 1 tấm.",
+            "selected": true,
+            "sku": {
+              "id": "mid",
+              "code": "mid",
+              "useType": "seating",
+              "capacityPeople": 4,
+              "unitQty": 1,
+              "unit": "tấm",
+              "price": 20000,
+              "salePrice": null,
+              "stock": 10,
+              "reserved": 0,
+              "status": "ACTIVE",
+              "product": {
+                "name": "mid",
+                "status": "ACTIVE",
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "scenarios": [
+                "PICNIC"
+              ]
+            },
+            "quantity": 1,
+            "lineTotal": 20000,
+            "essential": true
+          }
+        ],
+        "complete": true,
+        "warnings": [],
+        "subtotal": 20000,
+        "shippingFee": 30000,
+        "shippingFeeEstimated": true,
+        "total": 50000,
+        "overBy": 15000,
+        "overBudget": true,
+        "ruleSetVersion": 1
+      }
+    }
+  }
+]

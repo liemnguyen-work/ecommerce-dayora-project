@@ -1,0 +1,560 @@
+
+import assert from 'node:assert/strict';
+
+import { PrismaPg } from '@prisma/adapter-pg';
+
+import {
+  PrismaClient,
+  Prisma,
+} from '../src/generated/prisma/client.js';
+
+import {
+  getProductContents,
+} from './product-content.js';
+
+import {
+  createContentPreview,
+  applyContentPreview,
+  type ProductContentDatabase,
+} from './update-product-content-core.js';
+
+const LOCAL_URL =
+  'postgresql://dayora:dayora_local_test@127.0.0.1:5546/dayora_p6_content_test';
+
+const TARGET =
+  'local:127.0.0.1:5546/dayora_p6_content_test';
+
+const contents = getProductContents();
+
+const slugs = contents.map(
+  (item) => item.slug,
+);
+
+function client() {
+  return new PrismaClient({
+    adapter: new PrismaPg({
+      connectionString: LOCAL_URL,
+    }),
+  });
+}
+
+type Row = Record<string, unknown>;
+
+type Snapshot = Record<string, Row[]>;
+
+type Reader = Pick<
+  PrismaClient,
+  '$queryRaw'
+>;
+
+async function snapshot(
+  database: Reader,
+): Promise<Snapshot> {
+  const tables = await database.$queryRaw<
+    { tablename: string }[]
+  >`
+    SELECT tablename::text AS tablename
+    FROM pg_tables
+    WHERE schemaname = 'public'
+    ORDER BY tablename
+  `;
+
+  const result: Snapshot = {};
+
+  for (const { tablename } of tables) {
+    const identifier = Prisma.raw(
+      `"public"."${tablename.replace(/"/g, '""')}"`,
+    );
+
+    const rows = await database.$queryRaw<
+      { rows: Row[] }[]
+    >`
+      SELECT COALESCE(
+        jsonb_agg(
+          to_jsonb(t)
+          ORDER BY to_jsonb(t)::text
+        ),
+        '[]'::jsonb
+      ) AS rows
+      FROM ${identifier} AS t
+    `;
+
+    result[tablename] = rows[0].rows;
+  }
+
+  return result;
+}
+
+async function freshSnapshot() {
+  const db = client();
+
+  try {
+    return await snapshot(db);
+  } finally {
+    await db.$disconnect();
+  }
+}
+
+function protectedSnapshot(
+  state: Snapshot,
+): Snapshot {
+  const result = structuredClone(state);
+
+  const targetSlugs = new Set(slugs);
+
+  result.Product = result.Product.map(
+    (product) => {
+      if (
+        !targetSlugs.has(
+          String(product.slug),
+        )
+      ) {
+        return product;
+      }
+
+      const copy = { ...product };
+
+      delete copy.description;
+      delete copy.guide;
+
+      return copy;
+    },
+  ).sort((a, b) =>
+    String(a.id).localeCompare(String(b.id)),
+  );
+
+  return result;
+}
+
+async function prepareFixture(
+  db: PrismaClient,
+) {
+  const initial = await createContentPreview(
+    db,
+    TARGET,
+  );
+
+  assert.equal(
+    initial.products.length,
+    26,
+  );
+
+  // Test fixture only. Never run on shared Supabase.
+  const reset = await db.product.updateMany({
+    where: {
+      slug: { in: slugs },
+    },
+    data: {
+      description: null,
+      guide: null,
+    },
+  });
+
+  assert.equal(reset.count, 26);
+
+  // An unrelated product must remain unchanged.
+  const extraSlug =
+    'p6-content-test-unrelated-product';
+
+  const existing = await db.product.findUnique({
+    where: { slug: extraSlug },
+  });
+
+  if (!existing) {
+    const source =
+      await db.product.findUniqueOrThrow({
+        where: { slug: slugs[0] },
+      });
+
+    await db.product.create({
+      data: {
+        slug: extraSlug,
+        name: 'Unrelated local test product',
+        description: 'DO NOT CHANGE',
+        guide: 'DO NOT CHANGE',
+        categoryId: source.categoryId,
+        scenarios: source.scenarios,
+        status: 'ACTIVE',
+      },
+    });
+  }
+}
+
+function injectFailure(
+  db: PrismaClient,
+  onFailure: (
+    tx: Prisma.TransactionClient,
+  ) => Promise<void>,
+) {
+  let successfulWrites = 0;
+
+  const database = {
+    product: db.product,
+
+    $transaction: async (
+      callback: (
+        tx: Prisma.TransactionClient,
+      ) => Promise<unknown>,
+      options: {
+        isolationLevel: 'Serializable';
+        maxWait: number;
+        timeout: number;
+      },
+    ) =>
+      db.$transaction(async (tx) => {
+        const wrapped = new Proxy(tx, {
+          get(target, key) {
+            if (key === 'product') {
+              return new Proxy(target.product, {
+                get(delegate, method) {
+                  if (method === 'updateMany') {
+                    return async (
+                      args: Prisma.ProductUpdateManyArgs,
+                    ) => {
+                      const result =
+                        await delegate.updateMany(args);
+
+                      assert.equal(
+                        result.count,
+                        1,
+                      );
+
+                      successfulWrites += 1;
+
+                      if (
+                        successfulWrites === 2
+                      ) {
+                        await onFailure(tx);
+
+                        throw new Error(
+                          'INJECTED_AFTER_TWO_WRITES',
+                        );
+                      }
+
+                      return result;
+                    };
+                  }
+
+                  const value = Reflect.get(
+                    delegate,
+                    method,
+                  );
+
+                  return typeof value === 'function'
+                    ? value.bind(delegate)
+                    : value;
+                },
+              });
+            }
+
+            const value = Reflect.get(
+              target,
+              key,
+            );
+
+            return typeof value === 'function'
+              ? value.bind(target)
+              : value;
+          },
+        });
+
+        return callback(wrapped);
+      }, options),
+  } as unknown as ProductContentDatabase;
+
+  return {
+    database,
+    getSuccessfulWrites:
+      () => successfulWrites,
+  };
+}
+
+async function main() {
+  assert.equal(
+    process.env.DATABASE_URL,
+    LOCAL_URL,
+    'DATABASE_URL must be the isolated content-test DB',
+  );
+
+  assert.equal(
+    process.env.DIRECT_URL,
+    LOCAL_URL,
+    'DIRECT_URL must be the isolated content-test DB',
+  );
+
+  const db = client();
+
+  try {
+    const identity = await db.$queryRaw<
+      {
+        database: string;
+        username: string;
+      }[]
+    >`
+      SELECT
+        current_database()::text AS database,
+        current_user::text AS username
+    `;
+
+    assert.equal(
+      identity[0].database,
+      'dayora_p6_content_test',
+    );
+
+    assert.equal(
+      identity[0].username,
+      'dayora',
+    );
+
+    console.log(
+      'ISOLATED LOCAL POSTGRES VERIFIED',
+    );
+
+    await prepareFixture(db);
+
+    // PG01: Preview must not change any table.
+    const before = await freshSnapshot();
+
+    const preview = await createContentPreview(
+      db,
+      TARGET,
+    );
+
+    assert.equal(
+      preview.products.length,
+      26,
+    );
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      before,
+    );
+
+    console.log(
+      'PG01 PASS: preview is read-only',
+    );
+
+    // PG02: Rollback after two real successful writes.
+    let insideTransaction = false;
+
+    const injected = injectFailure(
+      db,
+      async (tx) => {
+        const written =
+          await tx.product.count({
+            where: {
+              slug: { in: slugs },
+              description: { not: null },
+            },
+          });
+
+        assert.equal(written, 2);
+
+        insideTransaction = true;
+      },
+    );
+
+    await assert.rejects(
+      applyContentPreview(
+        injected.database,
+        preview,
+        TARGET,
+      ),
+      /INJECTED_AFTER_TWO_WRITES/,
+    );
+
+    assert.equal(
+      injected.getSuccessfulWrites(),
+      2,
+    );
+
+    assert.equal(
+      insideTransaction,
+      true,
+    );
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      before,
+      'Rollback did not restore the original state',
+    );
+
+    console.log(
+      'PG02 PASS: rollback after two actual writes',
+    );
+
+    // PG03: Reject stale preview after another edit.
+    const first = preview.products[0];
+
+    const writer = client();
+
+    try {
+      await writer.product.update({
+        where: { id: first.id },
+        data: {
+          description: 'CONCURRENT LOCAL EDIT',
+        },
+      });
+    } finally {
+      await writer.$disconnect();
+    }
+
+    const edited = await freshSnapshot();
+
+    await assert.rejects(
+      applyContentPreview(
+        db,
+        preview,
+        TARGET,
+      ),
+      /Product changed after preview/,
+    );
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      edited,
+      'Stale apply changed database content',
+    );
+
+    console.log(
+      'PG03 PASS: stale preview rejected; newer edit preserved',
+    );
+
+    await db.product.update({
+      where: { id: first.id },
+      data: {
+        description: first.before.description,
+        guide: first.before.guide,
+      },
+    });
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      before,
+    );
+
+    // PG04: Commit only the 26 reviewed products.
+    const applyPreview =
+      await createContentPreview(db, TARGET);
+
+    const applied =
+      await applyContentPreview(
+        db,
+        applyPreview,
+        TARGET,
+      );
+
+    assert.deepEqual(applied, {
+      updated: 26,
+      unchanged: 0,
+    });
+
+    const after = await freshSnapshot();
+
+    const expected = new Map(
+      contents.map(
+        (item) => [item.slug, item],
+      ),
+    );
+
+    const products =
+      await db.product.findMany({
+        where: {
+          slug: { in: slugs },
+        },
+      });
+
+    assert.equal(products.length, 26);
+
+    for (const product of products) {
+      const content = expected.get(
+        product.slug,
+      );
+
+      assert.ok(content);
+
+      assert.equal(
+        product.description,
+        content.description,
+      );
+
+      assert.equal(
+        product.guide,
+        content.guide,
+      );
+    }
+
+    assert.deepEqual(
+      protectedSnapshot(after),
+      protectedSnapshot(before),
+      'Protected database content changed',
+    );
+
+    console.log(
+      'PG04 PASS: exact content scope; protected data unchanged',
+    );
+
+    // PG05: Repeating with a fresh preview is a no-op.
+    const repeatPreview =
+      await createContentPreview(db, TARGET);
+
+    const repeated =
+      await applyContentPreview(
+        db,
+        repeatPreview,
+        TARGET,
+      );
+
+    assert.deepEqual(repeated, {
+      updated: 0,
+      unchanged: 26,
+    });
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      after,
+    );
+
+    console.log(
+      'PG05 PASS: idempotent; zero additional writes',
+    );
+
+    // PG06: An old preview cannot be replayed.
+    await assert.rejects(
+      applyContentPreview(
+        db,
+        applyPreview,
+        TARGET,
+      ),
+      /Product changed after preview/,
+    );
+
+    assert.deepEqual(
+      await freshSnapshot(),
+      after,
+    );
+
+    console.log(
+      'PG06 PASS: old preview replay rejected',
+    );
+
+    console.log(JSON.stringify({
+      summary: '6/6 PASS',
+      environment: 'ISOLATED_LOCAL_POSTGRES',
+      productsUpdated: applied.updated,
+      repeatedWrites: repeated.updated,
+      rollbackVerified: true,
+      protectedDataUnchanged: true,
+      sharedSupabaseUsed: false,
+      fullSeedUsed: false,
+      completedAt: new Date().toISOString(),
+    }, null, 2));
+  } finally {
+    await db.$disconnect();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exitCode = 1;
+});

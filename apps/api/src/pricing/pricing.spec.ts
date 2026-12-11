@@ -21,7 +21,8 @@ function voucher(overrides: Record<string, unknown> = {}) {
 
 describe('calculatePricing', () => {
   it('ví dụ charter: giá hàng và voucher đúng, phí theo chính sách hiện hành', async () => {
-    const { calculatePricing } = await import('./pricing.js');
+    const { calculatePricing: calculate } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const result = calculatePricing({
       items: [
         { price: 100_000, quantity: 2 },
@@ -39,7 +40,8 @@ describe('calculatePricing', () => {
   });
 
   it('dùng sale, nhân số lượng, voucher sau sale, phí ngoài voucher; không sửa input', async () => {
-    const { calculatePricing } = await import('./pricing.js');
+    const { calculatePricing: calculate } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 200_000, salePrice: 100_009, quantity: 3 }], voucher: voucher(), now };
     const original = structuredClone(input);
     expect(calculatePricing(input)).toMatchObject({ subtotal: 300_027, discount: 30_002, merchandiseTotal: 270_025, shippingFee: 30_000, shippingEstimated: true, total: 300_025 });
@@ -47,7 +49,8 @@ describe('calculatePricing', () => {
   });
 
   it('áp trần, giảm cố định không vượt tiền hàng, chấp nhận sale 0', async () => {
-    const { calculatePricing } = await import('./pricing.js');
+    const { calculatePricing: calculate } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 100_000, quantity: 1 }], now };
     expect(calculatePricing({ ...input, voucher: voucher({ percentOff: 50, maxDiscount: 20_000 }) }).discount).toBe(20_000);
     expect(calculatePricing({ ...input, voucher: voucher({ maxDiscount: 0 }) }).discount).toBe(0);
@@ -56,7 +59,8 @@ describe('calculatePricing', () => {
   });
 
   it('hiệu lực gồm thời điểm bắt đầu, loại thời điểm kết thúc; đơn tối thiểu gồm biên', async () => {
-    const { calculatePricing } = await import('./pricing.js');
+    const { calculatePricing: calculate } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 100_000, quantity: 1 }], voucher: voucher({ startsAt: now, minOrderValue: 100_000 }), now };
     expect(calculatePricing(input).discount).toBe(10_000);
     expect(() => calculatePricing({ ...input, now: new Date(now.getTime() - 1) })).toThrowError(expect.objectContaining({ code: 'VOUCHER_TIME' }));
@@ -68,7 +72,8 @@ describe('calculatePricing', () => {
   });
 
   it('phát hiện overflow từng dòng, cộng giỏ và tổng; phần trăm không mất chính xác', async () => {
-    const { calculatePricing } = await import('./pricing.js');
+    const { calculatePricing: calculate } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const max = Number.MAX_SAFE_INTEGER;
     expect(() => calculatePricing({ items: [{ price: max, quantity: 2 }], now })).toThrowError(expect.objectContaining({ code: 'OVERFLOW' }));
     expect(() => calculatePricing({ items: [{ price: max, quantity: 1 }, { price: 1, quantity: 1 }], now })).toThrowError(expect.objectContaining({ code: 'OVERFLOW' }));
@@ -76,5 +81,21 @@ describe('calculatePricing', () => {
     expect(() => calculatePricing({ items: [{ price: 1.5, quantity: 1 }], now })).toThrowError(expect.objectContaining({ code: 'INVALID_INPUT' }));
     const result = calculatePricing({ items: [{ price: max, quantity: 1 }], voucher: voucher({ percentOff: 99 }), zone: 'HCM_INNER', now });
     expect(result.discount).toBe(Number(BigInt(max) * 99n / 100n));
+  });
+});
+
+describe('PRJ-P6-BD1-4.3 — đơn tối thiểu voucher', () => {
+  it('báo ngưỡng và số tiền thiếu, chấp nhận đơn bằng ngưỡng', async () => {
+    const { calculatePricing: calculate, PricingError } = await import('./pricing.js');
+    const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: { fee: 30000, freeFromValue: null } });
+    const input = { items: [{ price: 298000, quantity: 1 }], voucher: voucher({ minOrderValue: 300000 }), now };
+    expect.assertions(4);
+    try { calculatePricing(input); } catch (error) {
+      expect(error).toBeInstanceOf(PricingError);
+      expect(error).toMatchObject({ code: 'VOUCHER_MINIMUM', details: { minOrder: 300000, missing: 2000 } });
+    }
+    const exact = calculatePricing({ ...input, items: [{ price: 300000, quantity: 1 }] });
+    expect(exact.subtotal).toBe(300000);
+    expect(exact.discount).toBe(30000);
   });
 });

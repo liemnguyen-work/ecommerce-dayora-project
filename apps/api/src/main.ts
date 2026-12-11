@@ -11,7 +11,7 @@ async function bootstrap() {
     AppModule,
     { bodyParser: false },
   );
-
+app.set('trust proxy', 1);
   app.setGlobalPrefix('api');
 
   configureSecurity(

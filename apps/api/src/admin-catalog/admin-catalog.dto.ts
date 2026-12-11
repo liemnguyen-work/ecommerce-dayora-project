@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import { Scenario } from '../generated/prisma/enums.js';
 import {
   IsArray,
@@ -13,6 +14,7 @@ import {
   Max,
   Min,
   Validate,
+  ValidateIf,
   ValidatorConstraint,
 } from 'class-validator';
 
@@ -66,13 +68,15 @@ export class SalePriceBelowPrice
 export class CreateCategoryDto {
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   code!: string;
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name!: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
@@ -84,17 +88,19 @@ export class CreateCategoryDto {
 // =====================================================
 
 export class UpdateCategoryDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   code?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
@@ -189,6 +195,27 @@ scenarios?: Scenario[];
 // 5. CREATE SKU
 // =====================================================
 
+export class SkuQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(1000000)
+  page?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit?: number;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  @Matches(/\S/)
+  productId?: string;
+}
 export class CreateSkuDto {
   @IsString()
   @Matches(SKU_CODE_PATTERN)
@@ -286,7 +313,7 @@ export class UpdateSkuDto {
   // KHÔNG khai báo productId.
   // KHÔNG cho client cập nhật reserved.
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
@@ -299,46 +326,52 @@ export class UpdateSkuDto {
   @Validate(SalePriceBelowPrice)
   salePrice?: number | null;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  color?: string | null;
+  @IsNotEmpty()
+  @Matches(/\S/)
+  color?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  unit?: string | null;
+  @IsNotEmpty()
+  @Matches(/\S/)
+  unit?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
-  useType?: string | null;
+  @IsNotEmpty()
+  @Matches(/\S/)
+  useType?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
   stock?: number;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   @Max(MAX_INT)
-  unitQty?: number | null;
+  unitQty?: number;
 
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 1 })
   @Min(0)
-  @Max(MAX_INT)
+  @Max(99999.9)
   lengthCm?: number | null;
 
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 1 })
   @Min(0)
-  @Max(MAX_INT)
+  @Max(99999.9)
   widthCm?: number | null;
 
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 1 })
   @Min(0)
-  @Max(MAX_INT)
+  @Max(99999.9)
   heightCm?: number | null;
 
   @IsOptional()
@@ -361,7 +394,7 @@ export class UpdateSkuDto {
   @IsString()
   imageSource?: string | null;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsIn(STATUSES)
   status?: 'ACTIVE' | 'INACTIVE';
 }

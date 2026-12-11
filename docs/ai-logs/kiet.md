@@ -1269,3 +1269,119 @@ Kiệt thao tác trên Render, kiểm thử web và thu thập ảnh DevTools. C
 Tệp đã được cập nhật trên nhánh P6: `render.yaml`, `apps/api/.env.example` và `docs/report/deploy/AI-KEY.md`. Mục nhật ký này được soạn để nối thêm vào `docs/ai-logs/kiet.md`.
 
 ---
+## P5 — Cấu hình proxy, quy trình deploy và biên bản kiểm tra / PRJ-P5-DO-1
+
+### Thời gian thực hiện — 09/12/2026 (GMT+7)
+
+| Giờ | Việc thực hiện | Minh chứng |
+| --- | --- | --- |
+| 22:58:20 | Commit bước 1.1 — cấu hình `trust proxy` cho API | `8096362` |
+| 23:07:18 | Commit bước 1.2 — bổ sung quy trình deploy Render và Vercel | `437ecc7` |
+| 23:08–23:09 | Kiểm tra Production qua Render và Vercel | Cả hai endpoint `/api/health` trả HTTP 200 |
+| 23:25:58–23:26:38 | Kiểm tra API trên Render QA | `/api/health` trả HTTP 200. Request ID: `56925784-5deb-41c5` |
+| 23:37:36 | Commit bước 1.3 — ghi biên bản kiểm tra Production và QA | `c766b5d` |
+| 23:41:42 | Commit bước 1.4 — bổ sung bài tự đánh giá kiến thức | `14de0b8` |
+| 23:46:41 | Mở PR nháp từ `prj/p5-do-1` vào `main` | [PR #789](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/789) |
+
+### Công cụ
+
+Git Bash, VS Code, GitHub, Render và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cấu hình proxy cho API, bổ sung quy trình triển khai và ghi biên bản kiểm tra Production và QA. Codex hỗ trợ đọc yêu cầu trên GitHub, đối chiếu cấu hình hiện có và giải thích kết quả kiểm tra.
+
+### Prompt
+
+#### Bước 1.1 — Cấu hình proxy
+
+- Kiểm tra task phụ thuộc của Châu và xác định có thể bắt đầu P5 từ `main` hay chưa.
+- Hướng dẫn tạo worktree `DAYORA-P5` riêng vì nhánh P3 còn thay đổi chưa commit.
+- Kiểm tra vị trí đặt `app.set('trust proxy', 1)` trong `bootstrap()` và hướng dẫn chạy build, test API trước khi commit.
+
+#### Bước 1.2 — Ghi quy trình deploy
+
+- Đối chiếu `render.yaml`, `vercel.json` và RUNBOOK để viết quy trình triển khai sát với cấu hình repo nhóm.
+- Kiểm tra lệnh migration trước khi khởi động API, các biến môi trường cần cấu hình và URL health check qua Render, Vercel.
+- Cập nhật phần thanh toán theo SePay đang dùng trong DAYORA.
+
+#### Bước 1.3 — Ghi biên bản kiểm tra
+
+- Đo `/api/health` trực tiếp qua Render Production và qua Vercel, ghi thời điểm, mã HTTP và kết quả trả về.
+- Đối chiếu SHA đang Live trên Render với commit chứa cấu hình proxy. Hướng dẫn triển khai bản P5 lên QA và kiểm tra `req.ip` trong log ứng dụng.
+- Tổng hợp kết quả Production và QA thành biên bản, ghi rõ phần CORS nào đã kiểm tra bằng `curl` và phần nào còn chờ kiểm tra trên trình duyệt.
+
+#### Bước 1.4 — Kiểm tra kiến thức
+
+- Đọc yêu cầu tự đánh giá và tạo khung cho bốn câu hỏi trong `PRJ-P5-DO-1.md`.
+- Gợi ý các ý ôn tập về proxy, quy trình deploy, biên bản kiểm tra và cách xử lý khi bản Live chưa chứa thay đổi trên GitHub.
+- Kiểm tra nhánh có đủ bốn commit và chuẩn bị mô tả PR dựa trên kết quả thực tế.
+
+### Kết quả đề xuất
+
+Tạo worktree riêng cho P5, đặt `trust proxy` sau khi tạo ứng dụng Express và trước khi gọi `configureSecurity()`. Bổ sung quy trình Render/Vercel vào RUNBOOK, kiểm tra health ở cả hai đường dẫn và đối chiếu SHA cùng `req.ip` trên môi trường chạy thật.
+
+### Phản biện và quyết định thực hiện
+
+- **1.1.** Kiệt thêm `trust proxy` bằng `1` vào `main.ts`, rồi chạy build và test API. Worktree riêng giúp giữ phần việc đang làm trên nhánh P3.
+- **1.2.** `render.yaml` hiện chạy `npm run start -w api` và lệnh này chưa gọi migration. Kiệt ghi bước `npm exec -w api -- prisma migrate deploy` trước khi khởi động bản mới. Phần thanh toán trong RUNBOOK dùng SePay theo repo hiện tại.
+- **1.3.** Production đang Live ở `60b7066`, trước thay đổi proxy của P5. Kiệt triển khai bản P5 lên QA để kiểm tra `req.ip` và ghi riêng kết quả theo môi trường. Phần CORS mới có kết quả HTTP và header từ `curl`.
+- **1.4.** Kiệt commit bài tự đánh giá. Codex hỗ trợ gợi ý ý ôn tập và chuẩn bị mô tả PR. Phần hỏi đáp với Châu chờ review.
+
+### Người kiểm tra
+
+Kiệt sửa cấu hình, chạy build và test API, triển khai bản QA và xem log ứng dụng. Codex hỗ trợ đối chiếu mã nguồn, đo health check Production và mở PR nháp. Châu là reviewer theo phân công.
+
+### Kiểm tra và minh chứng
+
+- **1.1 — `8096362`.** Kiệt xác nhận `npm.cmd run build -w api` và `npm.cmd test -w api` đạt.
+- **1.2 — `437ecc7`.** Bổ sung quy trình deploy Production trong `docs/RUNBOOK.md`.
+- **1.3 — `c766b5d`.** Production trả HTTP 200 qua Render và Vercel lúc 23:08–23:09 ngày 09/12/2026 (GMT+7). QA trả HTTP 200 lúc 23:26:38 GMT+7. Kiệt xác nhận `req.ip` trong log QA ghi nhận IP công khai. Request ID của health check QA: `56925784-5deb-41c5`.
+- **1.4 — `14de0b8`.** Bài tự đánh giá đã lên nhánh `prj/p5-do-1`.
+- **PR #789.** Đã mở Draft với đủ bốn commit. Chờ hoàn tất các check và phần review. Kiểm tra `req.ip` trên Production và CORS trên trình duyệt còn chờ minh chứng.
+
+---
+
+## P2 — Rà lại checklist dữ liệu demo / KIET-20261210-P2FIX-01
+
+* Thời gian ghi: 2026-12-10T22:43:14+07:00
+* Thời gian thực hiện: Cùng phiên ghi log.
+* Mã phiên nhật ký: KIET-20261210-P2FIX
+* Người prompt: Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: Issue #58, PR #703 và commit `1b62791` trên nhánh P2 cũ.
+
+### Công cụ
+
+Codex, GitHub, Git, npm, Prisma và PostgreSQL cục bộ.
+
+### Mục đích
+
+Rà lại PR P2 đã đóng, cập nhật checklist dữ liệu demo theo mã hiện tại và bổ sung bằng chứng chạy thử trước khi gửi BD2 review.
+
+### Prompt
+
+Tóm lược: Đọc lại PR #703 và sửa phần còn thiếu để có thể đóng issue #58.
+
+### Kết quả đề xuất
+
+Bổ sung checklist P2 vào RUNBOOK hiện tại với điều kiện SKU, voucher, ca lỗi, checkout và cách kiểm tra seed chạy lại. Giữ nội dung tự đánh giá đã sửa trong commit `1b62791` của Kiệt.
+
+### Phản biện
+
+PR #703 có nhận xét “PR này không đạt” và chưa ghi tiêu chí cụ thể. Codex đối chiếu issue #58 với mã seed, yêu cầu nghiệp vụ và tình huống B4. Việc có voucher trong dữ liệu seed cần được kiểm riêng với việc voucher áp đúng trên checkout.
+
+### Quyết định của nhóm
+
+Chờ BD2 Châu review theo issue #58.
+
+### Người kiểm tra
+
+Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại thay đổi và BD2 Châu xác nhận kết quả nghiệm thu.
+
+### Kiểm tra và minh chứng
+
+- `npm run lint` và `npm run build` đạt. `npm test -- --maxWorkers=2` đạt 374/374 trên 51 tệp.
+- Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
+- Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
+- Chưa chạy lại checkout thủ công trên database demo dùng chung.

@@ -1,0 +1,680 @@
+{
+  "task": "PRJ-P5-PM-1.1",
+  "recordedAt": "2026-12-11T01:39:17.156+07:00",
+  "sourceSha": "edc2cbd292374a2749501fd3cd569cc7a1efbbf7",
+  "testStartedAtUtc": "2026-12-10T18:36:14.312Z",
+  "command": "npm test -w api -- src/orders/checkout.service.spec.ts src/auth/auth.spec.ts src/auth/auth-active-cookie.http.spec.ts src/auth/auth-locked-cookie.http.spec.ts src/orders/orders-list.spec.ts src/cart/cart.service.spec.ts src/me/me.spec.ts src/admin-rulesets/admin-rulesets.http.spec.ts src/admin-catalog/admin-catalog.spec.ts src/reviews/reviews.http.spec.ts --reporter=json --outputFile=<external JSON file>",
+  "exitCode": 0,
+  "files": 10,
+  "total": 67,
+  "passed": 67,
+  "failed": 0,
+  "pending": 0,
+  "environment": {
+    "os": "Windows",
+    "node": "v26.13.1",
+    "vitest": "4.1.12",
+    "prismaGeneration": "Local client only, no connection; temporary dummy local URL in generator process",
+    "dependencies": "Existing root/API packages linked through junctions; no package or lockfile edits",
+    "database": "Prisma mocked in unit/local HTTP suites; no shared QA/Production database",
+    "secrets": "No real keys, session cookies, .env or connection strings read for this run"
+  },
+  "setupIssue": {
+    "initialExitCode": 1,
+    "cause": "Missing @nestjs/config resolution because API-scoped installed packages were not linked into the new worktree",
+    "initialFailedSuiteFiles": [
+      "src/admin-catalog/admin-catalog.spec.ts",
+      "src/admin-rulesets/admin-rulesets.http.spec.ts",
+      "src/auth/auth-active-cookie.http.spec.ts",
+      "src/auth/auth-locked-cookie.http.spec.ts",
+      "src/auth/auth.spec.ts",
+      "src/me/me.spec.ts",
+      "src/orders/orders-list.spec.ts",
+      "src/reviews/reviews.http.spec.ts"
+    ],
+    "fix": "Linked existing API @nestjs and dotenv-expand packages; reran identical command without source/test changes"
+  },
+  "suites": [
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "admin catalog HTTP returns products with SKU relations for the admin editor",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP requires authentication and admin role",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP rejects invalid prices and immutable SKU codes",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP validates updates against existing price and reservations",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP hides product and SKU by setting inactive",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP returns conflict for duplicate slug on create and update",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP creates product with scenarios",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP updates scenarios and preserves omitted field",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP rejects invalid scenarios before Prisma",
+          "status": "passed"
+        },
+        {
+          "name": "admin catalog HTTP returns 404 when hiding a missing product",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.http.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Admin RuleSet và Dashboard - PRJ-P5-BD2-1 khách bị từ chối cả RuleSet và dashboard",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/auth-active-cookie.http.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "active account cookie guard accepts a valid signed cookie among other cookies and loads the current user",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/auth-locked-cookie.http.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "locked account rejects an existing cookie token cũ của user bị khóa không còn truy cập được",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/auth.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Auth allows admin roles and rejects unauthenticated users",
+          "status": "passed"
+        },
+        {
+          "name": "Auth registers successfully without returning a password hash",
+          "status": "passed"
+        },
+        {
+          "name": "Auth rejects a token with an unsupported algorithm and malformed token",
+          "status": "passed"
+        },
+        {
+          "name": "Auth rejects inactive accounts when fetching the current user",
+          "status": "passed"
+        },
+        {
+          "name": "Auth rejects overly long login and registration fields with 400",
+          "status": "passed"
+        },
+        {
+          "name": "Auth verifies a dummy hash when the email does not exist",
+          "status": "passed"
+        },
+        {
+          "name": "Auth hashes with random salt and verifies passwords safely",
+          "status": "passed"
+        },
+        {
+          "name": "Auth requires a secret and rejects expired or incorrectly signed tokens",
+          "status": "passed"
+        },
+        {
+          "name": "Auth normalizes email and rejects duplicates including concurrent creates",
+          "status": "passed"
+        },
+        {
+          "name": "Auth validates DTO and lowercases email",
+          "status": "passed"
+        },
+        {
+          "name": "Auth rejects wrong credentials and locked users with the same message",
+          "status": "passed"
+        },
+        {
+          "name": "Auth authenticates cookie against active user and enforces admin roles",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance validates the token DTO",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance verifies the token and creates a public user with a random password",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance returns an existing user without creating one",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance reads the user after a concurrent creation",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance rejects missing or unverified email",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance rejects Supabase errors and network failures",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance rejects missing configuration and locked users",
+          "status": "passed"
+        },
+        {
+          "name": "OAuth acceptance sets the DAYORA session cookie after OAuth login",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/cart/cart.service.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CartService - PRJ-P2-BD2-1 cảnh báo hết hàng và thiếu tồn dựa trên tổng các dòng cùng SKU",
+          "status": "passed"
+        },
+        {
+          "name": "CartService - PRJ-P2-BD2-1 thêm cùng SKU và cùng kitGroupId thì cộng dồn số lượng thay vì tạo dòng mới",
+          "status": "passed"
+        },
+        {
+          "name": "CartService - PRJ-P2-BD2-1 không sửa hoặc xóa item của người khác",
+          "status": "passed"
+        },
+        {
+          "name": "CartService - PRJ-P2-BD2-1 stores version 3 on newly added kit cart items",
+          "status": "passed"
+        },
+        {
+          "name": "CartService - PRJ-P2-BD2-1 rejects mixing versions in an existing kit group",
+          "status": "passed"
+        },
+        {
+          "name": "CartService - PRJ-P2-BD2-1 persists the kit input snapshot when adding a kit",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/orders/checkout.service.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 tạo đơn với snapshot giá sale, giữ tồn và xóa dòng giỏ",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 hai yêu cầu tranh tồn cuối chỉ một cập nhật thành công",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 bắt xác nhận khi giá đổi hoặc tổng lệch",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 ghi lượt voucher trong transaction",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 chuẩn hóa mã voucher khi tạo đơn",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 hủy trả tồn và ghi log",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 hết hạn trả tồn và đánh dấu payment EXPIRED",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 hủy đơn có voucher rồi tạo lại đơn cùng voucher perUserLimit = 1",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 hết hạn đơn có voucher rồi tạo lại đơn cùng voucher perUserLimit = 1",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 không xem hoặc hủy đơn của người khác",
+          "status": "passed"
+        },
+        {
+          "name": "CheckoutService - PRJ-P2-BD1-2 returns an owned order with the frontend detail contract",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.1 — địa chỉ đơn hàng tạo đơn có tỉnh và phường thì đọc lại đơn thấy đủ",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.3 - kit checkout rejects changed rules before creating an order",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.3 - kit checkout writes version and kit input snapshot to order items",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.3 - kit checkout rejects a kit without the input snapshot",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.4 - cancel pending payments expires unpaid payment records when a customer cancels an unpaid order",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-5.4 - cancel pending payments does not update payments when the order cannot be cancelled",
+          "status": "passed"
+        },
+        {
+          "name": "shipping changes during checkout requires confirmation if the configured fee changed after preview",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/orders/orders-list.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "GET /api/orders requires authentication without querying orders",
+          "status": "passed"
+        },
+        {
+          "name": "GET /api/orders returns only the authenticated user orders and the requested fields",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/me/me.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Me kiểm tra quyền truy cập HTTP yêu cầu đăng nhập, khách không được vào admin",
+          "status": "passed"
+        },
+        {
+          "name": "Me xem và sửa hồ sơ, không chọn passwordHash",
+          "status": "passed"
+        },
+        {
+          "name": "Me đổi mật khẩu kiểm mật khẩu cũ và lưu hash",
+          "status": "passed"
+        },
+        {
+          "name": "Me không ghi đè khi mật khẩu đã thay đổi đồng thời",
+          "status": "passed"
+        },
+        {
+          "name": "Me upsert lượt xem, bỏ qua sản phẩm ẩn hoặc không tồn tại",
+          "status": "passed"
+        },
+        {
+          "name": "Me lấy tối đa 12 lượt xem hiển thị mới nhất dạng thẻ",
+          "status": "passed"
+        },
+        {
+          "name": "Giới hạn mật khẩu giữa đổi mật khẩu và đăng nhập đổi từ mật khẩu cũ dài sang mật khẩu 128 ký tự và đăng nhập lại; từ chối 129 trước khi ghi",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.http.spec.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "HTTP đánh giá sau mua rating ngoài khoảng trả 400 và khách gọi admin trả 403",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "sourceManifest": [
+    {
+      "file": "apps/api/src/auth/auth.guard.ts",
+      "gitBlob": "b8136216e445123850c1eb336e7532148f2d134c",
+      "gitSha256": "5928880e344160835116ed9aefc05a95f42c80d08b23672e1721e4251023e837",
+      "localSha256": "a436945af0eb1c9d360c1284d46e8d4f8cd975708cbc43f8daa5d0751b800be0",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.service.ts",
+      "gitBlob": "c3505cfb051c43f8f3a12daf29d86f2037e1cd6d",
+      "gitSha256": "8aea7a3ec9a5f34deea5204b246def0275f9bc1fb171d7cf4d2cd4515096f40f",
+      "localSha256": "9c16262c94cb0466b8095750a0a47635d0764372eff70fa316bec3bd0e1630b2",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.controller.ts",
+      "gitBlob": "0e88484d0b2a56cab80952e98f881a69caecf918",
+      "gitSha256": "7a0fb1cc4476276bbfa79101be9152b70005a91f8dc7e9f8c966ae43afee949a",
+      "localSha256": "c9f69982405503256a2546638182bb5129c3b1afd0d1171b8a2c488025e287d6",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.dto.ts",
+      "gitBlob": "4da3f739a684627d83ddca53aff6ee3071d1bc6f",
+      "gitSha256": "c20eb8552308d749d6f03810bd613138c74b6804c0f8c33ed38af2e95bb97a5b",
+      "localSha256": "e2e3cdd0bbacc3254e78cc0e058ea0f29c9b723cb738d70961083849df19cfec",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.module.ts",
+      "gitBlob": "a203572ef39d54a66ab32be213cd606f2be4481f",
+      "gitSha256": "60e054356d9a4058357eefc1a15963a5e287cbb1d4a2a2d84d5a8734b584356d",
+      "localSha256": "8d80453a93e2fa69df13c60da90dc3a8395d60f6329252f04604c8694a5e991d",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/orders/checkout.service.ts",
+      "gitBlob": "a48669ca96c10ddc9bb380cb9dc3cd3e7836f36a",
+      "gitSha256": "873109ddf1b4593276591f319e82382c3402b42ea2b783c8ea6fb041dff02ea4",
+      "localSha256": "be8954c9909c369746357be96ec10aebca9332a41b4d033449397a578e24c4ee",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/orders/orders.controller.ts",
+      "gitBlob": "e3942aeb63da3de2e752a8c44435347f792acd4a",
+      "gitSha256": "3011f4b1ab12847b41f986c2ca212f90ecf892bc6ba3a58760758804b577fcfa",
+      "localSha256": "25eea96219c5b27a4a14932721dea83c564f5900f92e748541c4ecd87242fd78",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/orders/orders.service.ts",
+      "gitBlob": "91ff7474a3f29f46d5454d6260476c44f29b5067",
+      "gitSha256": "78f05c4afe4ec6e2e168a65248a26acfa61f592e122e5f01e075d937be391b8f",
+      "localSha256": "bc9493ad3662bc94a262c43f33326677680ffca46a289c2dc218fee8f8c724f7",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/cart/cart.controller.ts",
+      "gitBlob": "9bc0840b37a5496d0824cb941bf8ec9e8d5c1029",
+      "gitSha256": "b8e7b4ce70ee56d1a4acd3759636f400f0fcdaddb9ff1da7b27033525513d9ad",
+      "localSha256": "5267b7f5d393974ba466d9e2b6a78c0573dd6f7970f97fc59b1956242390a506",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/cart/cart.service.ts",
+      "gitBlob": "1291709e7ce2696c85dde3f5ac875d703a5001bb",
+      "gitSha256": "7b1c2fb3732e8285fb115b6bcdf32cf6dba84094362d3cc5a2ccef144c08479c",
+      "localSha256": "d72c83bcfd407cf8e9e098fd0201b32214f7b700469684890120c48417c4be05",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/me/me.controller.ts",
+      "gitBlob": "a05d882f27ebe64eefa379028700f1d915c5c7ae",
+      "gitSha256": "030e3aef98cb7bdce3014fb7cc68e7683232c2d47608274c1ea4579c4a9dab9c",
+      "localSha256": "c71109184af2c1008bd8fd5d3d28688d012be8bda136d28168d5fa09b7749a86",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/me/me.service.ts",
+      "gitBlob": "aa210f46f1ac0bd3469ad0e8a4b75c80e1424719",
+      "gitSha256": "3722afde3c1abf3a1185b62a5617f46980eca98f62652191cd2a6da2990c9afc",
+      "localSha256": "f6a32241daee785b5d7a69691262c7d79650458f8eadae9d39f45bde24f25249",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "gitBlob": "dd1b82e53c858999f1673015ee28e50b7a257052",
+      "gitSha256": "098b5c764e9214fe0ecd0abc28317a20fd30a5856f118075fe082539b479ae5e",
+      "localSha256": "37fc7330990b9d19f8f8c0b3a28b455aebe1d5b3ba4fd98ce644bb91bf10f7af",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/common/security.ts",
+      "gitBlob": "c928c1750ef4fb31260a0d7734ec8806eea9cd7d",
+      "gitSha256": "c8bf9f1d32638a5034f06cbdd6e72a3cda6baf335549ab4993add943cd7306b7",
+      "localSha256": "7e0e9768f764a30a1b15e122608e64dad2cad80afc922ad8dbbd899a12aeda5f",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.service.ts",
+      "gitBlob": "85b5a515126556c935cdf0e24bc2ff18041373ff",
+      "gitSha256": "f1df867d565d141052eb78355a89d0f267f6fdfe5e076f8588fa528701e37a7a",
+      "localSha256": "6dcdb12fb899393c110db33c89b3437c84eaa47cb0b4516cc00e4b833a4cf0d6",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/prisma/schema.prisma",
+      "gitBlob": "e3824ce2286d7902b5dfdfae3324e014be5c7985",
+      "gitSha256": "faf3b98fcdd05b4a207937c30b985b6509cb7e2461921ac11f9db91d6b1824b6",
+      "localSha256": "dd67f6b0bbf38fbb1a0daeab66abc0ccc464a5ad76eec09b4040ccfe7257cc0c",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "REQUIREMENTS.md",
+      "gitBlob": "16ddb0c6dd83b4ec06eb79656215e072b8045e64",
+      "gitSha256": "2222f1dc437892fd7422b57f2f5fdca1e77e6476cd15f405bbb3047f1f609a6d",
+      "localSha256": "f9125b433a8436fc0f3319558cca25a79064170320ba30b87a21dc28d4c031bd",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "docs/DECISIONS.md",
+      "gitBlob": "53ff3ea9528d0b1a5df18736ec16bfc3e33345a8",
+      "gitSha256": "fc748cd36e6ec4eecd286640709ad11162b3c09b3611b5e71f06ed3065946e53",
+      "localSha256": "deeb3930de8fdd93a2934abf9173feeacc5258d770431b4d604003429d4172f7",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "docs/report/security/IDOR.md",
+      "gitBlob": "69cb3d1eb9baa9ec5e4a32b7b4a90bfe9089106f",
+      "gitSha256": "165a1db2a7fe1fd2659ee8b47577fda89316c6cf708f377cd69f8559d34a83c1",
+      "localSha256": "111d409cda2cc3d18cefeab013dafd7db5c7ece9e5f184e94996086183819bef",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "gitBlob": "0323109bb610d0e2c2a7fcfd933a151c615055b7",
+      "gitSha256": "330f0fad4eff428c0421bc11cdd82b1dd79509b5bdca64ea0f754c66b5c49350",
+      "localSha256": "139ba5218214b6a6a53ff07585f106fd3cf76f1cc92400ab54b5a2ca10dfbe6f",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-dashboard/admin-dashboard.controller.ts",
+      "gitBlob": "33caaf0646f6c2dd200324e7700826ef2ed484cb",
+      "gitSha256": "42be748867ab87895695e1a1dc256e29cc8625a5c7615555dc8ec608059ca95f",
+      "localSha256": "646e7ab3b3f6a74641b5db3150f3a872c4ff97eaa64de40798e8ceab365aee9b",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-orders/admin-orders.controller.ts",
+      "gitBlob": "a19292eb005f3faad8c39e3ca57dafb28dd8ec2e",
+      "gitSha256": "d56ebc55d47b50ae521abd91a36da9ba336be6f55a7d4c69882f5dc710285e14",
+      "localSha256": "0f4018adec44c30077c181a8d66ce34cd75e5db2f71c1d62b9c86e9c8f45a4d7",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "gitBlob": "c482dde5be69089779fe1dcee0ffdfc7f291816f",
+      "gitSha256": "4a07fd1fef69ee59f3b87a446e31f732e95fcfc6bd498f0229cb68facae0d48d",
+      "localSha256": "291c633f439728192389b7c61f84f71073c37a0ba4d9c3ead386d7dc3df3efeb",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-users/admin-users.controller.ts",
+      "gitBlob": "56a384cd9bbeb5e1365b50a4547a586429b2bdbe",
+      "gitSha256": "42d44055ccd6df8f734fd8b7b9f388a52a4e53812b4298495110db7a2ff3ad28",
+      "localSha256": "3ef3945184339efba6a5c090a46b5b88f73e9892e83910844dd1479ad60dfbae",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-vouchers/admin-vouchers.controller.ts",
+      "gitBlob": "4a061c7ec3b8b53c8f4b188f47df034be7bab048",
+      "gitSha256": "cbb59fdb9287426bbf688f050d3572baef958fa99f349d7c2c57e52870ba93f6",
+      "localSha256": "84683415ad9e6decc19ecf7c7bf912f6f9aea47b5074166bab212dd60452279b",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "gitBlob": "ab3dea7c814598914e324de92096d287b6345d77",
+      "gitSha256": "399fb0faa6d44ddf7bd5c744081dc6e848c35ab22b5ce0e953d9526a9af9b0b9",
+      "localSha256": "e13a35c31879dd4762f9d83780edb1071a2713584760ccaf259cf14dbb7b7f43",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.controller.ts",
+      "gitBlob": "c5b22d8c7dbb961ec9df79e8959e5703a8a8c1d7",
+      "gitSha256": "b1349765953a9b895066d6951fe266928515f437cafaf79b9bd28d798332fbc5",
+      "localSha256": "5eb8bb3af7884dff8b0b5d446bbba3d10703d7df481983de55012339dc516ece",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.spec.ts",
+      "gitBlob": "e9fdc8c1c54950921040884bf7b6aa20867869b0",
+      "gitSha256": "843874c507c79eeb0425ee4eecef13f0c7e9688e01221f71d86a7cc93096f96e",
+      "localSha256": "f550ebcc03c54dcf4226e41d924757e846d2bf12c33177882ae927dad8875386",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.http.spec.ts",
+      "gitBlob": "debfadb5b8f4da79a70abb8767d4556352db9834",
+      "gitSha256": "7d228c7ff1eef1ef25950e53e712c3367afd780acc550270676a946599d4e970",
+      "localSha256": "cdb321170ab275cce408bcce83864463b961a3d111adcee79d0cbedfbf1f9c1a",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth-active-cookie.http.spec.ts",
+      "gitBlob": "059a7a58e7c470078a26cf7073d9f39a28e0b9f6",
+      "gitSha256": "e9be960b7dc2e7b61c97f27a4cf1e182a57373cd35d32fa3bc18454b8ef6b776",
+      "localSha256": "f7ea137225a1b37e5d05042dc66dcac64768275d73dffdc658e5b0556b80c945",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth-locked-cookie.http.spec.ts",
+      "gitBlob": "de4144f65b7217767b8a05955b3c43267b1a34e0",
+      "gitSha256": "71dccfdf5c3a02367c06e7e705a939a4d00acd2503eec1e1daf5faa145bffd5f",
+      "localSha256": "aafebd4b2405ef20d56ee927fae16d586d37764b2c57daa4cfbedca2a3805e9a",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.spec.ts",
+      "gitBlob": "c57f29e7202f551c39eb7b4f156b309a2a47b95f",
+      "gitSha256": "851ad214708137a8aaa8c272853afef1c59db779de8c226d54e36294701dc444",
+      "localSha256": "b642cdc1000ca098573883ba0ee8e572ac33183ee5ff24f8208731ef9bad2e2c",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/cart/cart.service.spec.ts",
+      "gitBlob": "28ab0e79c95e0393b19605c4d87a80e5e3c64db3",
+      "gitSha256": "35cb76a6c55a0a21430909be673ca035cb0fc2929ebe2339192ba3adbb38f735",
+      "localSha256": "4de0268db85e558c15dd5d7edbd5a27e05638814ff09f1627732494d4d5fde40",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/orders/checkout.service.spec.ts",
+      "gitBlob": "0ff63d7d73378c93d47dad9330cc171706ca7a20",
+      "gitSha256": "9772cbb5ea10900c2669c002c711d7c663921e122ab4e56181c40b811bf6abe0",
+      "localSha256": "4cf1f80d0366bb270476c86011c8feedd7e95843909c3922b37ee9aaa3fc7d96",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/orders/orders-list.spec.ts",
+      "gitBlob": "b3a3edfdb41cf44f566beffc6699b2c015299e6a",
+      "gitSha256": "f363343cd3ed0dd7de9913b794e26e29cb297a7c0eb6d636ce1f5b894099ccac",
+      "localSha256": "1ec7cf7d51f14e6b2d2435ed67e9f34d724589b1c66bd6829b135c7cdc3074a2",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/me/me.spec.ts",
+      "gitBlob": "48017489cf14f2d64fd7d2f2b0f279a0c3521837",
+      "gitSha256": "661f63e2acd5112cb487b4f513791daddd62e6f31b382f20a4082aabcfab18f8",
+      "localSha256": "f68b242720956fabbfae1fe0ccda05b0eda79691b9dcd58faef52ed62671e513",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.http.spec.ts",
+      "gitBlob": "bffcb9af3daa8111676e598f9adddffe9de7896d",
+      "gitSha256": "647b01704d6d32a70f705fe614e74b6449c415a92c2bdb9719ea20e2c865d4da",
+      "localSha256": "cbc84646003217698c371c0ba46a02c0a21ebe5c49cddba5a69d1b2d50754593",
+      "exactBytes": false,
+      "contentMatchesAfterLfNormalization": true
+    }
+  ],
+  "routeAudit": {
+    "file": "admin-route-inventory.json",
+    "routes": 31,
+    "controllers": 8,
+    "allDeclaredWithJwtRolesAdmin": true,
+    "kind": "Static AST audit; not runtime HTTP coverage of all routes"
+  },
+  "limits": [
+    "Some HTTP tests replace JwtAuthGuard to isolate RolesGuard; active/locked cookie suites test actual AuthService with dummy secrets",
+    "Checkout IDOR test mocks a scoped query result, not real PostgreSQL A/B accounts",
+    "Existing QA IDOR report dated 2026-12-09 is cited as historical teammate evidence with unverified deployment SHA; not rerun by PM",
+    "67 tests include other cases within selected suites; not 67 IDOR cases or complete NFR04 acceptance",
+    "Four admin catalog methods remain NotImplementedException despite guarded routes",
+    "No deployment, seed, migration, shared DB update or role change performed"
+  ]
+}

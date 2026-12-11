@@ -126,6 +126,151 @@ describe('AdminOrdersService - PRJ-P3-BD2-1', () => {
     });
     tx.sku.updateMany.mockResolvedValue({ count: 1 });
   });
+
+  // PRJ-P6-BD2-2.5 (#713)
+  it('filters orders by date range and existing status', async () => {
+    const service = await getService();
+
+    await service.list({
+      from: '2026-12-01',
+      to: '2026-12-10',
+      status: 'CONFIRMED',
+      page: 2,
+    });
+
+    const where = {
+      status: 'CONFIRMED',
+      createdAt: {
+        gte: new Date('2026-11-30T17:00:00.000Z'),
+        lt: new Date('2026-12-10T17:00:00.000Z'),
+      },
+    };
+
+    expect(prisma.order.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where,
+        skip: 10,
+        take: 10,
+      }),
+    );
+
+    expect(prisma.order.count).toHaveBeenCalledWith({
+      where,
+    });
+  });
+
+  it('supports filtering orders with only from or to', async () => {
+    const service = await getService();
+
+    await service.list({
+      from: '2026-12-01',
+    });
+
+    expect(prisma.order.count).toHaveBeenLastCalledWith({
+      where: {
+        createdAt: {
+          gte: new Date('2026-11-30T17:00:00.000Z'),
+        },
+      },
+    });
+
+    await service.list({
+      to: '2026-12-10',
+    });
+
+    expect(prisma.order.count).toHaveBeenLastCalledWith({
+      where: {
+        createdAt: {
+          lt: new Date('2026-12-10T17:00:00.000Z'),
+        },
+      },
+    });
+  });
+
+  it('supports ISO timestamps for order date filters', async () => {
+    const service = await getService();
+
+    await service.list({
+      from: '2026-12-01T08:00:00+07:00',
+      to: '2026-12-10T12:00:00+07:00',
+    });
+
+    expect(prisma.order.count).toHaveBeenCalledWith({
+      where: {
+        createdAt: {
+          gte: new Date('2026-12-01T01:00:00.000Z'),
+          lte: new Date('2026-12-10T05:00:00.000Z'),
+        },
+      },
+    });
+  });
+
+  it('rejects invalid or reversed order date ranges', async () => {
+    const service = await getService();
+
+    for (const query of [
+      { from: 'invalid-date' },
+      { to: '2026-02-30' },
+      { from: '2026-13-01' },
+      { from: '2026-12-10', to: '2026-12-01' },
+      { from: '2026-12-11', to: '2026-12-10' },
+      { from: '2026-12-01T12:00:00' },
+      { from: '' },
+      { to: '' },
+    ]) {
+      await expect(
+        service.list(query),
+      ).rejects.toMatchObject({
+        status: 400,
+      });
+    }
+
+    expect(prisma.order.findMany).not.toHaveBeenCalled();
+    expect(prisma.order.count).not.toHaveBeenCalled();
+  });
+
+  it('validates order date query DTO', async () => {
+    const { ValidationPipe } = await import('@nestjs/common');
+    const { OrdersQueryDto } = await import('./admin-orders.dto.js');
+
+    const pipe = new ValidationPipe({
+      transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: true,
+    });
+
+    const metadata = {
+      type: 'query' as const,
+      metatype: OrdersQueryDto,
+    };
+
+    await expect(
+      pipe.transform(
+        {
+          from: '2026-12-01',
+          to: '2026-12-10',
+        },
+        metadata,
+      ),
+    ).resolves.toMatchObject({
+      from: '2026-12-01',
+      to: '2026-12-10',
+    });
+
+    for (const input of [
+      { from: 'invalid-date' },
+      { to: '2026-02-30' },
+      { from: '' },
+      { from: '2026-12-01T12:00:00' },
+      { to: ['2026-12-01', '2026-12-02'] },
+    ]) {
+      await expect(
+        pipe.transform(input, metadata),
+      ).rejects.toMatchObject({
+        status: 400,
+      });
+    }
+  });
   it('admin xem được danh sách đơn hàng', async () => {
     const order = mockOrder();
 

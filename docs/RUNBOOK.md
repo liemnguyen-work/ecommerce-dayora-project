@@ -1,3 +1,38 @@
+## Checklist dữ liệu demo P2
+
+Dùng database thử riêng đã thống nhất với BD2 Châu và QA. Ghi tên môi trường, SHA backend và thời điểm kiểm tra trước khi chuẩn bị dữ liệu. Tài khoản, địa chỉ và đơn mẫu dùng thông tin giả.
+
+### Dữ liệu cần có
+
+| Dữ liệu | Điều kiện trước demo |
+| --- | --- |
+| Sản phẩm và SKU | Seed mẫu có 26 sản phẩm và 30 SKU cho picnic, hẹn hò và đi biển. SKU dùng để trình diễn phải đang bán, có giá và ảnh, với ít nhất 10 đơn vị khả dụng (`stock - reserved`). Mức 50 đơn vị của seed chỉ áp dụng khi tạo SKU lần đầu. |
+| `DAYORA10` | Giảm 10%, tối đa 50.000 đồng, tiền hàng tối thiểu 300.000 đồng. |
+| `PICNIC50K` | Giảm cố định 50.000 đồng, tiền hàng tối thiểu 500.000 đồng. |
+| Voucher lỗi và khuyến mãi | Chuẩn bị một voucher QA đã hết hạn hoặc hết lượt. Kiểm tra khuyến mãi **Ưu đãi mùa picnic** còn hiệu lực và xuất hiện trên web nếu dùng trong demo. |
+| Tài khoản và đơn mẫu | Có một tài khoản khách thử đăng nhập được và một đơn mẫu tạo qua checkout bằng địa chỉ giả. Dùng tài khoản chưa dùng voucher tương ứng để chạy ca thành công. |
+
+Đối chiếu hiệu lực, trạng thái, lượt còn lại và giới hạn mỗi người của voucher trên DB demo. Seed giữ số lượt đã dùng và lịch hiệu lực của voucher đã có. Dùng [mã seed](../apps/api/prisma/seed.ts) để đối chiếu giá trị khi tạo mới.
+
+### Chuẩn bị và kiểm tra chạy lại seed
+
+1. Xác nhận `DATABASE_URL` và `DIRECT_URL` đều trỏ tới database thử riêng. Kiểm tra migration theo [SETUP](SETUP.md#4-kiểm-tra-schema-migration-và-seed), sau đó chạy `npm run db:seed -w api`.
+2. Kiểm tra log seed và dữ liệu của cả hai voucher, khuyến mãi và SKU. Nếu cần trình diễn Kit Builder, chuẩn bị thêm biến seed admin theo SETUP và kiểm tra có RuleSet `PUBLISHED`.
+3. Trên database thử riêng, thay đổi tồn kho của một SKU thử rồi ghi lại mã SKU, `stock`, `reserved` và số SKU. Chạy seed lần hai và đối chiếu các giá trị. Ca đạt khi tồn, số giữ và số SKU giữ nguyên. Nhánh cập nhật của seed giữ các trường tồn của SKU đã có. Xem [tình huống B4](learning/PITFALLS.md#b4).
+4. Tạo tài khoản và đơn mẫu qua luồng web. Thống nhất danh sách bản ghi thử cần dọn với Châu. Nếu cần cố định thời gian sống của đơn khi chạy kiểm thử cục bộ, dùng `DISABLE_ORDER_EXPIRY=1` trong phiên kiểm thử và bỏ biến sau khi chạy.
+
+### Xác nhận trước giờ demo
+
+| Ca | Thao tác và kết quả mong đợi |
+| --- | --- |
+| API và tồn | `GET /api/health` trả `status: ok`. Đăng nhập, mở sản phẩm mẫu, kiểm tra đủ tồn khả dụng rồi thêm vào giỏ. |
+| Giảm phần trăm | Áp `DAYORA10` với tiền hàng đủ ngưỡng. Ví dụ 300.000 đồng giảm 30.000 đồng và 600.000 đồng chỉ giảm 50.000 đồng. |
+| Giảm cố định | Dùng giỏ riêng hoặc bỏ voucher trước, áp `PICNIC50K` với tiền hàng từ 500.000 đồng và đối chiếu mức giảm 50.000 đồng. |
+| Từ chối voucher | Thử voucher QA đã hết hạn hoặc hết lượt. Web báo lỗi và tổng tiền giữ nguyên phần giảm trước lần thử. |
+| Checkout | Dùng dữ liệu giả. Đối chiếu tiền hàng, giảm giá, phí giao theo địa chỉ và tổng thực trả với chi tiết đơn. Ghi mã đơn mẫu và trạng thái thanh toán thực tế. |
+
+Khi xác nhận, ghi ngày giờ, URL hoặc tên môi trường, SHA, mã SKU hoặc mã đơn, giá trị mong đợi, giá trị quan sát và người kiểm tra. Đối chiếu luồng checkout và voucher với [yêu cầu nghiệp vụ](../REQUIREMENTS.md) và [quyết định nhóm](DECISIONS.md). Các mục chưa chạy giữ trạng thái **Chờ kiểm tra**.
+
 ## Cấu hình thanh toán SePay Test mode
 
 Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo PRJ-P3-DO-SEPAY.
@@ -262,3 +297,27 @@ Nguồn: Kiệt kiểm tra GitHub/Render và gửi cập nhật, Liêm chuyển 
 - Chưa có giao dịch SePay Test mode hoặc kết quả xử lý để nghiệm thu. Chưa xác nhận tùy chọn retry HTTP ngoài 2xx đã bật.
 
 Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review model/migration/hợp đồng; Ngọc có thể kiểm thử mock trên đúng SHA nhánh backend. Kiệt chuẩn bị cấu hình, áp dụng migration đã review và deploy bản backend sau merge; khai webhook Test mode và kiểm retry; phối hợp Ngọc thử giao dịch. Kiệt gửi lại SHA deploy, thời gian, mã đơn/mã giao dịch thử và kết quả đã che bí mật. Kết quả mock, DB và Test mode phải ghi riêng; chưa có bằng chứng thì giữ Chưa chạy.
+
+## Quy trình triển khai Production
+
+### API trên Render
+
+1. Mở dịch vụ `ecommerce-dayora-project` và chọn commit đã được duyệt trên `main`. Nếu thiết lập lần đầu, tạo Web Service từ repo nhóm, chọn Node và vùng Singapore. Lấy lệnh build, lệnh start và health check `/api/health` từ `render.yaml`.
+2. Trong Environment, kiểm tra `NODE_ENV=production`, `DATABASE_URL` và `DIRECT_URL` đều trỏ tới DB Production, `WEB_ORIGIN` là `https://ecommerce-dayora-project.vercel.app`, và `JWT_SECRET` đã được cấu hình. Nếu bản phát hành dùng Supabase hoặc SePay, kiểm tra các biến tương ứng theo `render.yaml` và mục SePay bên dưới. Lưu giá trị bí mật trong dashboard.
+3. Trước khi khởi động bản mới, đối chiếu `apps/api/prisma/migrations` với bảng `_prisma_migrations` trên đúng DB đích và chạy `npm exec -w api -- prisma migrate deploy` trong môi trường deploy. Tiếp tục khởi động khi migration thành công. Nếu migration lỗi hoặc báo drift, ghi lại lỗi và báo Liêm.
+4. Khi Render báo Live, ghi SHA đang chạy. Dùng `curl -i https://ecommerce-dayora-project.onrender.com/api/health` để xác nhận HTTP 200 và JSON `{"status":"ok","service":"dayora-api"}`.
+
+### Web trên Vercel
+
+1. Mở project hiện tại của nhóm. Nếu thiết lập lần đầu, import repo, chọn framework Vite và để Root Directory ở gốc repo. `vercel.json` khai báo lệnh cài đặt, lệnh build với `VITE_API_URL=/api` và thư mục đầu ra `apps/web/dist`.
+2. Trước khi deploy, kiểm tra rewrite `/api/:path*` trong `vercel.json` trỏ đúng tên miền API Production trên Render. Đợi bản deploy của `main` báo Ready.
+3. Mở `https://ecommerce-dayora-project.vercel.app` và kiểm tra trang chủ. Dùng `curl -i https://ecommerce-dayora-project.vercel.app/api/health` để xác nhận API qua miền Vercel trả HTTP 200 và JSON.
+
+Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy giao dịch SePay mô phỏng trên QA.
+
+### Biên bản kiểm tra sau deploy
+
+| Thời điểm (GMT+7) | Môi trường | URL web | URL API | Kết quả `/api/health` | IP qua proxy | CORS | Người kiểm tra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 09/12/2026, 23:08–23:09 | Production | https://ecommerce-dayora-project.vercel.app | https://ecommerce-dayora-project.onrender.com | Gọi trực tiếp Render và qua Vercel đều trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. | Render đang Live ở SHA `60b7066`. Chờ triển khai bản có `trust proxy` và đo lại `req.ip` trên Production. | Rewrite qua Vercel trả JSON khi kiểm tra bằng `curl`. Khi gọi trực tiếp Render với origin Vercel, phản hồi khai báo `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra Network và Console trên trình duyệt. | Codex đo HTTP, Kiệt đối chiếu SHA trên Render. Chờ Châu xác nhận. |
+| 09/12/2026, 23:25:58–23:26:38 | QA | Chưa có URL web QA riêng | https://dayora-api-qa.onrender.com | HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Request ID: `56925784-5deb-41c5`. | Kiệt kiểm tra log ứng dụng và xác nhận `req.ip` ghi nhận IP công khai. Commit chọn để deploy: `437ecc7`. | Phản hồi có `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra trên trình duyệt. | Kiệt kiểm tra health và log ứng dụng. Chờ Châu xác nhận. |

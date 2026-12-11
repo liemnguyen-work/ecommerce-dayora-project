@@ -1,5 +1,7 @@
-﻿import { describe, expect, it } from 'vitest';
-import { buildKitSnapshot, KitAdjustmentError, type KitInput, type KitRule, type KitSku } from './kit-engine.js';
+import { describe, expect, it } from 'vitest';
+import { buildKitSnapshot as engineBuildKitSnapshot, KitAdjustmentError, type KitInput, type KitRule, type KitSku } from './kit-engine.js';
+
+const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };
 const sku: KitSku = { id: 'seat', code: 'seat', useType: 'seating', scenarios: ['PICNIC'], price: 10000, unitQty: 1, capacityPeople: 4, status: 'ACTIVE', stock: 10, reserved: 0 };
@@ -24,12 +26,12 @@ describe('R05 quantity changes', () => {
   it('allows an over-budget initial kit without a change', () => {
     expect(buildKitSnapshot(previous(2), [rule], [sku])).toMatchObject({ total: 50000, overBudget: true });
   });
-  it('keeps previous quantity when replacing SKU, unless supplied explicitly', () => {
+  it('recalculates quantity when replacing SKU and honors an explicit quantity', () => {
     const other = { ...sku, id: 'other', code: 'other', price: 5000 };
     const first = buildKitSnapshot({ ...previous(2), change: { ruleId: rule.id, skuId: other.id } }, [rule], [sku, other]);
-    expect(first.lines[0]).toMatchObject({ sku: { id: 'other' }, quantity: 2 });
-    const second = buildKitSnapshot({ ...previous(2), change: { ruleId: rule.id, skuId: other.id, quantity: 1 } }, [rule], [sku, other]);
-    expect(second.lines[0]).toMatchObject({ sku: { id: 'other' }, quantity: 1 });
+    expect(first.lines[0]).toMatchObject({ sku: { id: 'other' }, quantity: 1 });
+    const second = buildKitSnapshot({ ...previous(2), change: { ruleId: rule.id, skuId: other.id, quantity: 2 } }, [rule], [sku, other]);
+    expect(second.lines[0]).toMatchObject({ sku: { id: 'other' }, quantity: 2 });
   });
   it('rejects missing changes and invalid quantities', () => {
     for (const change of [{ ruleId: rule.id }, { ruleId: rule.id, quantity: -1 }, { ruleId: rule.id, quantity: 0 }, { ruleId: rule.id, quantity: 1.5 }, { ruleId: rule.id, quantity: 11 }]) {
