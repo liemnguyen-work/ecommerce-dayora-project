@@ -49,6 +49,7 @@ export default function KitBuilderPage() {
   const buildController = useRef<AbortController | null>(null);
   const skipAutomaticBuild = useRef(false);
   const [kitStale, setKitStale] = useState(false);
+  const [aiErrorVersion, setAiErrorVersion] = useState(0);
   const [buildError, setBuildError] = useState('');
   const [building, setBuilding] = useState(false);
   const [adjusting, setAdjusting] = useState(false);
@@ -80,6 +81,7 @@ export default function KitBuilderPage() {
   const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
   const [pendingRaise, setPendingRaise] = useState<{ ruleId: string; change: { ruleId: string; skuId?: string; quantity?: number }; overBy: number; kit: Kit } | null>(null);
   function invalidateKit() {
+    setAiErrorVersion((version) => version + 1);
     inputRevision.current += 1;
     buildController.current?.abort();
     setKitStale(true);
@@ -257,7 +259,8 @@ export default function KitBuilderPage() {
       setKitInput(input);
       setKit(result);
       setKitStale(false);
-      } catch (error) {
+      setAiErrorVersion((version) => version + 1);
+    } catch (error) {
       if (revision === inputRevision.current) setBuildError(error instanceof Error ? error.message : 'Không thể tạo bộ. Vui lòng thử lại.');
     } finally {
       setBuilding(false);
@@ -286,7 +289,8 @@ export default function KitBuilderPage() {
         setKitInput(input);
         setKit(result);
         setKitStale(false);
-          }).catch((error: unknown) => {
+        setAiErrorVersion((version) => version + 1);
+      }).catch((error: unknown) => {
         if (active && revision === inputRevision.current) setBuildError(error instanceof Error ? error.message : 'Không thể tạo bộ. Vui lòng thử lại.');
       }).finally(() => { if (active) setBuilding(false); });
     }, 400);
@@ -296,7 +300,7 @@ export default function KitBuilderPage() {
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
     <div className="kit-builder-grid">
     <div className="kit-input-column">
-    <KitAiPrompt initialText={params.get('mo-ta') ?? ''} onParsed={handleAiParsed} />
+    <KitAiPrompt initialText={params.get('mo-ta') ?? ''} resetErrorVersion={aiErrorVersion} onParsed={handleAiParsed} />
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
     <form className="kit-form" onChange={invalidateKit} onSubmit={buildKit}>
       <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { if (value !== scenario) { invalidateKit(); setScenario(value); } }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
