@@ -40,6 +40,11 @@ export class OrdersController {
     return this.orders.list(req.user.id);
   }
 
+  @Get('ci-contract-probe')
+  ciContractProbe() {
+    return { ok: true };
+  }
+
   @Get(':id')
   detail(
     @Req() req: AuthRequest,
