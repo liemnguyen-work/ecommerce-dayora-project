@@ -41,6 +41,13 @@ export default function KitBuilderPage() {
   const [owned, setOwned] = useState<string[]>(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? ['Thảm picnic'] : []);
   const [seatingCapacity, setSeatingCapacity] = useState(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? String(initialSeatingCapacity) : '');
   const [kit, setKit] = useState<Kit | null>(null);
+  const inputRevision = useRef(0);
+  function invalidateKit() {
+    inputRevision.current += 1;
+    setKit(null);
+    setPendingRaise(null);
+    setBuildError('');
+  }
   const [buildError, setBuildError] = useState('');
   const [building, setBuilding] = useState(false);
   const [adjusting, setAdjusting] = useState(false);
@@ -174,6 +181,8 @@ export default function KitBuilderPage() {
     }
   }
   async function handleAiParsed(data: AiParse) {
+    invalidateKit();
+    const revision = inputRevision.current;
     setLineErrors({});
     setPendingRaise(null);
     const names: Record<string, string> = { seating: 'Thảm picnic', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly hoặc cốc', utensils: 'Dụng cụ ăn uống' };
@@ -200,6 +209,7 @@ export default function KitBuilderPage() {
     setBuilding(true);
     try {
       const result = await api<Kit>('/kits/build', { method: 'POST', body: JSON.stringify(input) });
+      if (revision !== inputRevision.current) return;
       setKitInput(input);
       setKit(result);
     } catch (error) {
@@ -208,6 +218,7 @@ export default function KitBuilderPage() {
   }
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const revision = ++inputRevision.current;
     setLineErrors({});
     setPendingRaise(null);
     setBuilding(true);
@@ -227,6 +238,7 @@ export default function KitBuilderPage() {
         method: 'POST',
         body: JSON.stringify(input),
       });
+      if (revision !== inputRevision.current) return;
       setKitInput(input);
       setKit(result);
     } catch (error) {
@@ -239,9 +251,9 @@ export default function KitBuilderPage() {
     <header className="kit-heading"><p>BẮT ĐẦU CHUYẾN ĐI</p><h1>Tạo bộ đồ của bạn</h1><span>Chia sẻ kế hoạch, DAYORA sẽ giúp bạn chuẩn bị thật nhẹ nhàng.</span></header>
     <KitAiPrompt initialText={params.get('mo-ta') ?? ''} onParsed={handleAiParsed} />
     {pendingMessage && <div role="alert"><p>{pendingMessage}</p><button type="button" onClick={() => { setPendingMessage(''); setPendingRetry((value) => value + 1); }}>Thử lại</button></div>}
-    <form className="kit-form" onChange={() => { setKit(null); setPendingRaise(null); setBuildError(""); }} onSubmit={buildKit}>
-      <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { setScenario(value); }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
-      <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn hoặc nhập từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => { setPeople(people - 1); setPeopleDraft(String(people - 1)); }}>−</button><input aria-label="Số người" type="number" min="1" max="8" step="1" inputMode="numeric" value={peopleDraft} onChange={(event) => { const value = event.target.value; setPeopleDraft(value); const number = Number(value); if (value && Number.isInteger(number) && number >= 1 && number <= 8) setPeople(number); }} onBlur={() => setPeopleDraft(String(people))} /><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => { setPeople(people + 1); setPeopleDraft(String(people + 1)); }}>+</button></div></section>
+    <form className="kit-form" onChange={invalidateKit} onSubmit={buildKit}>
+      <section><h2>1. Bạn muốn đi đâu?</h2><p>Chọn một chuyến đi phù hợp với bạn.</p><div className="kit-scenarios">{scenarios.map(([value, name, image]) => <button className={scenario === value ? 'kit-scenario selected' : 'kit-scenario'} type="button" key={value} aria-pressed={scenario === value} onClick={() => { if (value !== scenario) { invalidateKit(); setScenario(value); } }}><img src={image} alt="" /><strong>{name}</strong></button>)}</div></section>
+      <section><h2>2. Chuyến đi có bao nhiêu người?</h2><p>Chọn hoặc nhập từ 1 đến 8 người.</p><div className="kit-counter"><button type="button" aria-label="Giảm số người" disabled={people <= 1} onClick={() => { invalidateKit(); setPeople(people - 1); setPeopleDraft(String(people - 1)); }}>−</button><input aria-label="Số người" type="number" min="1" max="8" step="1" inputMode="numeric" value={peopleDraft} onChange={(event) => { const value = event.target.value; setPeopleDraft(value); const number = Number(value); if (value && Number.isInteger(number) && number >= 1 && number <= 8) setPeople(number); }} onBlur={() => setPeopleDraft(String(people))} /><button type="button" aria-label="Tăng số người" disabled={people >= 8} onClick={() => { invalidateKit(); setPeople(people + 1); setPeopleDraft(String(people + 1)); }}>+</button></div></section>
       <section><h2>3. Ngân sách dự kiến</h2><p>Để trống nếu bạn chưa giới hạn ngân sách.</p><label htmlFor="kit-budget">Ngân sách (đồng)</label><input id="kit-budget" type="number" min="0" step="1" inputMode="numeric" value={budget} onChange={(event) => setBudget(event.target.value)} placeholder="Ví dụ: 500000" /></section>
       <section><h2>4. Bạn đã có sẵn những gì?</h2><p>Chọn những món bạn dự định tự mang theo. Bạn có thể chọn nhiều món hoặc bỏ qua.</p><div className="kit-owned">{ownedOptions.map((item) => <label className="kit-owned-card" key={item.name}><input type="checkbox" checked={owned.includes(item.name)} onChange={(event) => setOwned(event.target.checked ? [...owned, item.name] : owned.filter((value) => value !== item.name))} /><span className="kit-owned-icon" aria-hidden="true">{item.icon}</span><span className="kit-owned-copy"><strong>{item.name}</strong><small>{item.detail}</small></span><span className="kit-owned-check" aria-hidden="true">✓</span></label>)}</div>{owned.includes("Thảm picnic") && <div className="kit-owned-capacity"><label htmlFor="kit-seating-capacity">Thảm đủ chỗ cho bao nhiêu người?</label><input id="kit-seating-capacity" type="number" min="1" max="99" step="1" required value={seatingCapacity} onChange={(event) => setSeatingCapacity(event.target.value)} /></div>}<p className="kit-owned-count" aria-live="polite">{owned.length ? `Đã chọn ${owned.length} món mang sẵn` : 'Chưa chọn món mang sẵn'}</p></section>
       <button className="kit-submit" type="submit" disabled={building}>{building ? "Đang tạo bộ…" : "Tạo bộ đồ dùng cho chuyến đi →"}</button>
