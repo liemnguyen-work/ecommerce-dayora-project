@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- issue yêu cầu export bảng nhãn trạng thái từ OrderPage */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -90,6 +90,15 @@ function OrderDetails({ id }: { id: string }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
+  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!cancelDialogOpen) return;
+    const trigger = cancelButtonRef.current;
+    dialogRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+    return () => trigger?.focus();
+  }, [cancelDialogOpen]);
   const [error, setError] = useState('');
   const [missingOrder, setMissingOrder] = useState(false);
 
@@ -272,7 +281,7 @@ function OrderDetails({ id }: { id: string }) {
             <button className="catalog-button order-pay-button" type="button" disabled={busy || (!!qr && remaining === 0)} onClick={() => void pay()}>
               {busy ? 'Đang xử lý…' : qr ? 'Tải lại mã QR' : 'Thanh toán bằng chuyển khoản QR'}
             </button>
-            <button className="catalog-button order-cancel-button" type="button" disabled={busy} onClick={() => setCancelDialogOpen(true)}>
+            <button ref={cancelButtonRef} className="catalog-button order-cancel-button" type="button" disabled={busy} onClick={() => setCancelDialogOpen(true)}>
               Hủy đơn
             </button>
           </div>
@@ -310,7 +319,16 @@ function OrderDetails({ id }: { id: string }) {
         <div className="order-dialog-backdrop" role="presentation" onMouseDown={(event) => {
           if (event.target === event.currentTarget && !busy) setCancelDialogOpen(false);
         }}>
-          <section className="order-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-description">
+          <section ref={dialogRef} className="order-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-description" onKeyDown={(event) => {
+            if (event.key === 'Escape' && !busy) { event.preventDefault(); setCancelDialogOpen(false); }
+            if (event.key !== 'Tab') return;
+            const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+            if (!buttons.length) { event.preventDefault(); return; }
+            const first = buttons[0];
+            const last = buttons[buttons.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+          }}>
             <span className="order-dialog-icon" aria-hidden="true">!</span>
             <p className="order-eyebrow">XÁC NHẬN HỦY ĐƠN</p>
             <h2 id="cancel-dialog-title">Bạn muốn hủy đơn này?</h2>
