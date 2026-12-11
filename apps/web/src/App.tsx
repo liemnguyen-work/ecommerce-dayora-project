@@ -1,7 +1,7 @@
 
 import { lazy, Suspense, useEffect } from 'react';
 const AccountPage = lazy(() => import('./pages/AccountPage'));
-import { matchPath, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, matchPath, Route, Routes, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
@@ -63,17 +63,17 @@ function ScrollOnNavigation() {
     }
 
     let frame = 0;
-    let attempts = 0;
+    const observer = new MutationObserver(() => findTarget());
     const findTarget = () => {
       const target = document.getElementById(id);
       if (target) {
         target.scrollIntoView();
-      } else if (++attempts < 30) {
-        frame = requestAnimationFrame(findTarget);
+        observer.disconnect();
       }
     };
+    observer.observe(document.body, { childList: true, subtree: true });
     frame = requestAnimationFrame(findTarget);
-    return () => cancelAnimationFrame(frame);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [pathname, hash]);
 
   return null;
@@ -103,7 +103,7 @@ export default function App() {
         <Route path="/don-hang/:id" element={<OrderPage />} />
         <Route path="/tai-khoan" element={<AccountPage />} />
         <Route path="/admin" element={<AdminPage />} />
-        <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1></main>} />
+        <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1><Link className="cart-button cart-button-primary" to="/">Về trang chủ</Link></main>} />
       </Routes>
       </Suspense>
       <SiteFooter />

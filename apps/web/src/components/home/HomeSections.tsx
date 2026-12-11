@@ -57,6 +57,7 @@ const categoryCodes = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
 
 export default function HomeSections() {
   const products = useHomeData<{ items: Product[] }>('/products');
+  const bestsellers = useHomeData<{ items: Product[] }>('/products?sort=bestseller&limit=8');
   const categories = useHomeData<Category[]>('/categories');
   const promotions = useHomeData<Promotion[]>('/promotions');
   const [filter, setFilter] = useState('');
@@ -82,6 +83,10 @@ export default function HomeSections() {
         {categories.error && <p role="alert">Chưa tải được nhóm hàng. <button type="button" onClick={categories.retry}>Thử lại</button></p>}
         {products.loading ? <div className="home-shelf-skeletons" role="status" aria-label="Đang tải sản phẩm">{Array.from({ length: 8 }, (_, index) => <span key={index} aria-hidden="true" />)}</div> : products.error ? <p role="alert">Chưa tải được sản phẩm. <button type="button" onClick={products.retry}>Thử lại</button></p> : !visibleProducts.length ? <p role="status">Nhóm này chưa có sản phẩm.</p> : <motion.ul layout={!reducedMotion} className="home-shelf-grid" aria-label="Danh sách sản phẩm"><AnimatePresence initial={false}>{visibleProducts.map((product) => <motion.li layout={!reducedMotion} key={product.id} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reducedMotion ? undefined : { opacity: 0 }}><ProductCard product={product} showFrom /></motion.li>)}</AnimatePresence></motion.ul>}
         <Link className="home-shelf-more" to={filter ? `/san-pham?${new URLSearchParams({ category: filter }).toString()}` : '/san-pham'}>Xem tất cả sản phẩm <span aria-hidden="true">→</span></Link>
+      </section>
+      <section className="home-section" aria-labelledby="bestseller-title">
+        <div className="home-section-head"><div><p className="home-kicker">ĐƯỢC YÊU THÍCH TẠI DAYORA</p><h2 id="bestseller-title">Bán chạy</h2><p className="home-shelf-intro">Những món đồ được chọn nhiều cho các chuyến đi.</p></div></div>
+        {bestsellers.loading ? <div className="home-shelf-skeletons" role="status" aria-label="Đang tải sản phẩm bán chạy">{Array.from({ length: 4 }, (_, index) => <span key={index} aria-hidden="true" />)}</div> : bestsellers.error ? <p role="alert">Chưa tải được sản phẩm bán chạy. <button type="button" onClick={bestsellers.retry}>Thử lại</button></p> : !bestsellers.data?.items.length ? <p role="status">Hiện chưa có sản phẩm bán chạy.</p> : <ul className="home-shelf-grid" aria-label="Sản phẩm bán chạy">{bestsellers.data.items.slice(0, 8).map((product) => <li key={product.id}><ProductCard product={product} showFrom /></li>)}</ul>}
       </section>
       <section className="home-section home-trips" id="trips-title">
         <p className="home-kicker">BA CHUYẾN ĐI · VÔ VÀN KỶ NIỆM</p><h2>Mỗi chuyến đi một bộ đồ</h2><p className="home-trips-intro">Chọn một cuộc vui, để DAYORA giúp bạn chuẩn bị phần còn lại.</p>
