@@ -5,7 +5,7 @@ import './kit-builder.css';
 import { api } from '../lib/api';
 import KitAiPrompt, { type AiParse } from '../components/KitAiPrompt';
 
-interface KitLine { essential: boolean; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
+interface KitLine { essential: boolean; kind?: 'ESSENTIAL' | 'OPTIONAL'; label?: string; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
 interface Kit { complete: boolean; ruleSetVersion: number; lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
 interface KitOption { id: string; code: string; name: string; price: number; capacityPeople: number | null; unit: string; unitQty: number; availableStock: number }
 
@@ -25,6 +25,11 @@ const ownedOptions = [
 ];
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 const PENDING_KIT = 'dayora:pending-kit';
+
+const useTypeLabels: Record<string, string> = { seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly uống nước', utensils: 'Dụng cụ ăn uống', tissue: 'Khăn giấy', trash_bag: 'Túi thu gom rác', bag: 'Túi đựng đồ' };
+const lineLabel = (line: KitLine) => line.label || useTypeLabels[line.useType] || 'Đồ dùng';
+const readableText = (text: string) => text.replace(/\b(seating|drink_personal|food_container|drink_cup|utensils|tissue|trash_bag)\b/g, (type) => useTypeLabels[type] ?? 'đồ dùng');
+const isEssential = (line: KitLine) => line.kind ? line.kind === 'ESSENTIAL' : line.essential;
 
 export default function KitBuilderPage() {
   const [params] = useSearchParams();
@@ -266,24 +271,24 @@ export default function KitBuilderPage() {
     {kit && <section className="kit-results" aria-labelledby="kit-results-title">
       <div className="kit-results-main">
       <h2 id="kit-results-title">Gợi ý cho chuyến đi</h2>
-      {kit.warnings.map((warning) => <p role="alert" key={warning}>{warning}</p>)}
-        <div className="kit-result-lines">{kit.lines.map((line) => <article className="kit-result-card" key={line.ruleId}>
-          {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={line.essential ? "kit-badge" : "kit-badge optional"}>{line.essential ? "Món thiết yếu" : "Tùy chọn"}</span><h3>{line.sku?.product?.name ?? line.useType}</h3><p>{line.reason}</p><p>Số lượng: {line.quantity}</p>
+      {kit.warnings.map((warning) => <p role="alert" key={warning}>{readableText(warning)}</p>)}
+        <fieldset className="kit-result-lines">{([true, false] as const).map((essential) => <section className="kit-result-group" key={String(essential)} aria-label={essential ? 'Thiết yếu' : 'Thêm nếu cần'}><h3>{essential ? 'Thiết yếu' : 'Thêm nếu cần'}</h3>{kit.lines.filter((line) => isEssential(line) === essential).map((line) => <article className="kit-result-card" key={line.ruleId}>
+          {line.sku && <img className="kit-result-image" src={`/products/${encodeURIComponent(line.sku.code)}.jpg`} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />}<div className="kit-result-info"><span className={isEssential(line) ? "kit-badge" : "kit-badge optional"}>{lineLabel(line)}</span><h3>{line.sku?.product?.name ?? 'Chưa thêm món'}</h3><p>{readableText(line.reason)}</p>{line.sku && <p>Số lượng: {line.quantity}</p>}
             {line.sku && <div className="kit-demo-quantity">
-              <button type="button" aria-label={"Giảm " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity <= 1} onClick={() => void adjustLine(line, true, line.quantity - 1)}>−</button>
-              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } event.currentTarget.value = String(line.quantity); if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
-              <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? line.useType)} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
+              <button type="button" aria-label={"Giảm " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting || line.quantity <= 1} onClick={() => void adjustLine(line, true, line.quantity - 1)}>−</button>
+              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } event.currentTarget.value = String(line.quantity); if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
+              <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
             </div>}
-            <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting || loadingOptions !== null} onClick={() => void loadOptions(line)}>{loadingOptions === line.ruleId ? 'Đang tải…' : 'Chọn món'}</button>
+            <div className="kit-line-actions"><button type="button" className="kit-line-choice" disabled={adjusting || loadingOptions !== null} onClick={() => void loadOptions(line)}>{loadingOptions === line.ruleId ? 'Đang tải…' : line.sku ? 'Đổi món khác' : 'Chọn món'}</button>
             {options[line.ruleId] && options[line.ruleId].length === 0 && <p role="status">Chưa có sản phẩm phù hợp cho mục này.</p>}
             {options[line.ruleId]?.map((option) => <button type="button" className="kit-line-option" key={option.id} disabled={adjusting} onClick={() => void chooseSku(line, option.id)}><strong>{option.name}</strong> · {money(option.price)}<small>Mã {option.code} · {option.capacityPeople ? `Đủ chỗ ${option.capacityPeople} người · ` : ''}Còn {option.availableStock} {option.unit}</small></button>)}
             {lineErrors[line.ruleId] && <p className="kit-item-warning" role="alert">{lineErrors[line.ruleId]}</p>}
             {pendingRaise?.ruleId === line.ruleId && <button type="button" className="kit-raise-budget" disabled={adjusting} onClick={() => void raiseBudget()}>Nâng ngân sách thêm {money(Math.ceil(pendingRaise.overBy / 10000) * 10000)} và giữ món này</button>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
-          <strong>{money(line.lineTotal)}</strong>
-        </article>)}</div>
-      </div>
+          {line.sku && <strong>{money(line.lineTotal)}</strong>}
+        </article>)}</section>)}</fieldset>
+        </div>
         <aside className="kit-summary"><h3>Bộ của bạn</h3>
           <p className="kit-summary-status">{kit.overBudget ? `Vượt ngân sách ${money(kit.overBy)}` : kit.complete ? 'Đủ món thiết yếu' : 'Chưa đủ món thiết yếu'}</p>
           <p><span>Tạm tính đồ dùng</span><strong>{money(kit.subtotal)}</strong></p>
