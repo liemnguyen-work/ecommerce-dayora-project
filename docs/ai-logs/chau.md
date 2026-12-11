@@ -2101,3 +2101,135 @@ Codex đối chiếu tài liệu với ReviewsService, DTO SKU, DTO/service Prom
 ### Kiểm tra và minh chứng
 
 node tools/contract-check.mjs apps/api: exit 0, 0 lỗi, 0 ghi chú. Kiểm tra sau khi nối: toàn bộ nội dung log cũ giữ nguyên, chỉ thêm mục 004. Không chạy HTTP test, không kết nối database; không cập nhật Issue, commit hoặc push. Không sửa docs/API-CONTRACT.md hoặc mã nguồn.
+
+
+---
+
+## P6 / chau-20261211-r7k2-005
+
+* Thời gian ghi: 2026-12-11T19:49:06+07:00
+* Thời gian thực hiện: Kiểm tra phản hồi trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Kiểm tra
+* Liên quan: chau-20261211-r7k2-004; PRJ-P6-BD2-3.2.
+
+### Công cụ
+
+Codex, công cụ đọc tệp.
+
+### Mục đích
+
+Kiểm tra hai chi tiết diễn đạt sau khi Châu báo đã sửa.
+
+### Prompt
+
+Châu phản hồi: “tôi đã sửa phần đó rồi”.
+
+### Kết quả đề xuất
+
+Bản docs/API-CONTRACT.md đọc từ ổ đĩa vẫn ghi color/unit/useType là String không rỗng, chưa nêu loại chuỗi chỉ chứa khoảng trắng; link/linkUrl vẫn được mô tả phải là đường dẫn nội bộ, chưa nêu cho phép bỏ qua hoặc null. Đề nghị lưu tệp IDE để có thể đối chiếu bản sửa; chưa xác nhận hai thay đổi đã có trong tệp lưu.
+
+### Phản biện
+
+Phân biệt phản hồi Châu đã sửa với nội dung thực tế đọc được. Có thể bản sửa chưa được lưu, nhưng chưa xác minh nguyên nhân.
+
+### Quyết định của nhóm
+
+Châu báo đã sửa; chưa có quyết định chung hoặc nghiệm thu mới. Không sửa thay tài liệu hoặc code.
+
+### Người kiểm tra
+
+Codex đọc các đoạn liên quan trong tệp lưu; chờ đối chiếu bản sửa đã lưu của Châu.
+
+### Kiểm tra và minh chứng
+
+Đọc bằng rg và sed; không chạy lại contract-check vì chỉ kiểm tra diễn đạt. Chỉ nối mục log này và xác minh nội dung cũ giữ nguyên. Không sửa code hoặc hợp đồng, không commit/push.
+
+
+---
+
+## P6 / chau-20261211-r7k2-006
+
+* Thời gian ghi: 2026-12-11T20:05:52+07:00
+* Thời gian thực hiện: Phản biện trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Phản biện
+* Liên quan: PRJ-P6-BD2-3.3.
+
+### Công cụ
+
+Codex, công cụ đọc tệp, Git diff và Python đối chiếu chỉ đọc.
+
+### Mục đích
+
+Đối chiếu SKU-INVENTORY.md và KIT-RULES-PROPOSAL.md với seed, RuleSet v1 và nguồn quyết định; chưa sửa tài liệu/code.
+
+### Prompt
+
+Tóm lược: Phản biện danh mục 30 SKU và 21 quy tắc PICNIC/DATE/BEACH; chỉ ra điểm chưa hợp lý hoặc lệch seed, giải thích và gợi ý hướng khắc phục; chưa sửa.
+
+### Kết quả đề xuất
+
+Các trường danh mục được script kiểm tra (mã, nhóm, tên, màu, giá, chất liệu, sức chứa, useType, đơn vị, đường dẫn ảnh) và 21 nhóm SKU theo tình huống khớp seed. Đọc đối chiếu 21 quy tắc: thiết yếu/tùy chọn, mode, định mức và đơn vị khớp; tổng 13 thiết yếu, 8 tùy chọn. Nêu mâu thuẫn câu nhóm duyệt D01 với trạng thái đề xuất trong DECISIONS; cần minh chứng hoặc diễn đạt theo trạng thái thực tế. Đề xuất làm rõ seed giữ RuleSet cũ, kiểm tra dữ liệu cũ chỉ ở mức status/array/length; diễn giải shared theo sức chứa, không mặc định một SKU cho cả nhóm; thêm ví dụ quy đổi đơn vị và chú thích tùy chọn không tự thêm vào kit. Không sửa quy tắc hoặc tự thêm SKU cho BEACH.
+
+### Phản biện
+
+Codex đối chiếu tĩnh. BEACH thiếu utensils/drink_cup đúng với mapping seed và đều là tùy chọn, không phải lỗi chép tài liệu. Có SKU khớp quy tắc không chứng minh đủ tồn, đủ ngân sách hoặc dữ liệu triển khai đã đúng. Chưa có phản hồi duyệt của Châu về review này.
+
+### Quyết định của nhóm
+
+Châu yêu cầu chỉ review; chưa có quyết định sửa hoặc minh chứng nhóm duyệt D01 mới được cung cấp. Không coi code PUBLISHED là bằng chứng duyệt nghiệp vụ của nhóm.
+
+### Người kiểm tra
+
+Codex kiểm tra tĩnh và script đối chiếu; chờ Châu kiểm tra kết quả.
+
+### Kiểm tra và minh chứng
+
+Script Python chỉ đọc: 30 item seed, 30 dòng danh mục, 21 mapping tình huống/useType; PASS cho các trường được kiểm tra và mapping. Thông số kích thước/dung tích, unitQty, cặp Product và quy tắc được đọc đối chiếu thủ công. Đọc seedRuleSet, kit-rules-v1.ts, kit-engine.ts, DECISIONS.md và REQUIREMENTS.md. Không chạy seed/API/test nghiệp vụ, không kiểm tra database hoặc triển khai ảnh. Chỉ nối mục log này, xác minh nội dung cũ giữ nguyên; không sửa hai tài liệu/code, không commit/push.
+
+
+---
+
+## P6 / chau-20261211-r7k2-007
+
+* Thời gian ghi: 2026-12-11T20:09:44+07:00
+* Thời gian thực hiện: Kiểm tra lại và ghi nhận phản hồi trong phiên hiện tại.
+* Mã phiên nhật ký: chau-20261211-r7k2
+* Người prompt: Châu
+* Loại mục: Quyết định
+* Liên quan: chau-20261211-r7k2-006; PRJ-P6-BD2-3.3.
+
+### Công cụ
+
+Codex, công cụ đọc tệp và Python kiểm tra chỉ đọc trước khi nối log.
+
+### Mục đích
+
+Kiểm tra lại diễn đạt trạng thái D01 và ghi chú phân biệt RuleSet khởi tạo với bản ghi database; ghi nhận quyết định giữ nguyên các phần còn lại của Châu.
+
+### Prompt
+
+Tóm lược: Châu đã sửa lại trạng thái D01 và bổ sung ghi chú phân biệt RuleSet khởi tạo từ seed với RuleSet đang lưu; giữ nguyên phần còn lại vì đã khớp dữ liệu seed và đúng yêu cầu task. Yêu cầu kiểm tra lại và nối quyết định theo form, không sửa code hoặc mục log cũ.
+
+### Kết quả đề xuất
+
+Đã xác minh KIT-RULES-PROPOSAL.md dùng câu “PM Liêm + BD2 Châu đề xuất theo D01”, phù hợp D01 vẫn ở trạng thái đề xuất trong DECISIONS.md. Ghi chú mới nêu dữ liệu tài liệu là dữ liệu khởi tạo từ kit-rules-v1.ts; RuleSet v1 đã tồn tại và thỏa kiểm tra seed được giữ nguyên; nội dung trong database cần kiểm tra riêng. Diễn đạt này khớp seedRuleSet(). Chỉ nối mục log này, không sửa tài liệu/code.
+
+### Phản biện
+
+Hai điểm cần làm rõ tại mục 006 đã được Châu xử lý trong tài liệu lưu trên ổ đĩa. Không diễn giải thay đổi câu dẫn D01 thành quyết định nhóm đã duyệt D01. Các gợi ý giải thích shared, ví dụ quy đổi và tùy chọn trong mục 006 được Châu quyết định chưa bổ sung.
+
+### Quyết định của nhóm
+
+Châu xác nhận phạm vi công việc cá nhân: sửa cách ghi trạng thái D01 và bổ sung ghi chú RuleSet seed/database; giữ nguyên các phần còn lại vì theo Châu đã khớp seed và đúng yêu cầu task. Nguồn: phản hồi trực tiếp trong chat và nội dung tài liệu hiện tại. Chưa có xác nhận toàn nhóm/PM duyệt hoặc nghiệm thu task.
+
+### Người kiểm tra
+
+Codex kiểm tra lại hai đoạn tài liệu với DECISIONS.md và seedRuleSet(). Châu đã phản hồi lựa chọn phương án sau mục 006; chưa có kết quả kiểm tra database hoặc nghiệm thu mới.
+
+### Kiểm tra và minh chứng
+
+Đọc KIT-RULES-PROPOSAL.md, dòng D01 và điều kiện giữ RuleSet cũ trong seed.ts; kiểm tra chuỗi bằng Python đều đạt. Không lặp lại kiểm tra toàn danh mục vì lượt này chỉ xác minh hai bổ sung diễn đạt; kết quả đối chiếu trước nằm ở mục 006. Không chạy seed/API/test nghiệp vụ, không kết nối database. Sau khi nối, xác minh toàn bộ nội dung log cũ giữ nguyên. Không sửa code/tài liệu, không cập nhật Issue, commit hoặc push.
