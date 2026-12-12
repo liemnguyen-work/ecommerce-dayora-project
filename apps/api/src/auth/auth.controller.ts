@@ -36,6 +36,7 @@ export class AuthController {
   response,
   dto.email,
   () => this.auth.login(dto),
+  'login',
 );
     response.cookie('access_token', this.auth.signToken(user.id), {
       ...this.cookieOptions(),

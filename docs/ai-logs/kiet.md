@@ -1470,3 +1470,45 @@ Codex kiểm tra cục bộ. Chờ Kiệt đối chiếu kết quả QA sau depl
 
 - Backend build thành công, `kit-ai.spec.ts` đạt 16/16 test và `git diff --check` đạt.
 - Chưa có kết quả retest trên bản timeout mới tại thời điểm ghi mục này.
+
+## P6 — Log chẩn đoán SEC-08 trên QA / KIET-20261212-SEC08-001
+
+* Thời gian ghi: 2026-12-12T08:20:52+07:00
+* Thời gian thực hiện: Vitest cục bộ lúc 08:20 ngày 12/12/2026 (UTC+07:00).
+* Mã phiên nhật ký: KIET-20261212-SEC08
+* Người prompt: Kiệt
+* Loại mục: Hoạt động
+* Liên quan: SEC-08 lượt A, bản QA `1427e5d`.
+
+### Công cụ
+
+Codex.
+
+### Mục đích
+
+Đối chiếu yêu cầu đăng nhập trên Render QA theo Request ID và xác nhận bộ đếm thay đổi qua từng lượt.
+
+### Prompt
+
+Tóm lược: ghi `Rndr-Id`, mã nhóm IP–email đã ẩn danh và số đếm trước/sau. Triển khai riêng QA và gửi SHA để Ngọc thử lại. Không ghi mật khẩu hoặc thông tin nhận dạng thô.
+
+### Kết quả đề xuất
+
+Log `auth.sec08` chỉ bật cho đăng nhập email trên `dayora-api-qa`. Mã nhóm dùng HMAC với khóa ngẫu nhiên trong tiến trình. Log ghi số đếm trước/sau và kết quả xử lý. Logic giới hạn và hợp đồng API giữ nguyên.
+
+### Phản biện
+
+Log cũ thiếu số đếm, nên chưa thể giải thích vì sao lượt A ghi sáu phản hồi 401. Khi deploy, tiến trình mới có bộ đếm RAM riêng, nên minh chứng mới áp dụng cho lượt thử sau khi bản này Live.
+
+### Quyết định của nhóm
+
+Kiệt xác nhận chấp nhận tác động của việc khởi động tiến trình mới và cho phép deploy riêng `dayora-api-qa`.
+
+### Người kiểm tra
+
+Codex kiểm tra cục bộ. Ngọc sẽ thử tay sau khi có SHA Live.
+
+### Kiểm tra và minh chứng
+
+- `auth-rate-limit.spec.ts` đạt 8/8 test, gồm ca xác minh log QA và không có email, IP hoặc mật khẩu thô.
+- ESLint ba tệp thay đổi, TypeScript `--noEmit` và `git diff --check` đạt. Lệnh build đầy đủ cục bộ dừng ở bước tải Prisma engine. Render sẽ chạy build khi deploy SHA QA.

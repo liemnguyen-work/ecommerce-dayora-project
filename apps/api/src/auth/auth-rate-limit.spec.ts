@@ -1,4 +1,4 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { Logger, UnauthorizedException } from '@nestjs/common';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthRateLimit, LoginRateLimitException } from './auth-rate-limit.js';
 import { AuthController } from './auth.controller.js';
@@ -76,6 +76,49 @@ describe('AuthRateLimit', () => {
       .rejects.toMatchObject({ status: 429 });
     expect(response.setHeader).toHaveBeenCalledWith('Retry-After', '900');
     expect(response.cookie).not.toHaveBeenCalled();
+  });
+
+  it('correlates SEC-08 counts with Rndr-Id and an opaque group only on QA', async () => {
+    vi.stubEnv('RENDER_SERVICE_NAME', 'dayora-api-qa');
+    vi.stubEnv('DISABLE_RATE_LIMIT', '0');
+    const logger = vi.spyOn(Logger.prototype, 'log').mockImplementation(() => {});
+    const auth = { login: vi.fn().mockRejectedValue(new UnauthorizedException()) };
+    const response = { setHeader: vi.fn(), cookie: vi.fn() } as unknown as Response;
+    const requestId = '1234abcd-5678-90ef';
+    const ip = '192.0.2.42';
+    const request = { ip, headers: { 'rndr-id': requestId } } as unknown as Request;
+    const dto = { email: 'qa@example.test', password: 'fixture-password' };
+    try {
+      const controller = new AuthController(auth as unknown as AuthService, {} as ConfigService, new AuthRateLimit());
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        await expect(controller.login(dto, response, request)).rejects.toBeInstanceOf(UnauthorizedException);
+      }
+      await expect(controller.login(dto, response, request)).rejects.toMatchObject({ status: 429 });
+
+      vi.stubEnv('RENDER_SERVICE_NAME', 'dayora-api-production');
+      const otherController = new AuthController(auth as unknown as AuthService, {} as ConfigService, new AuthRateLimit());
+      await expect(otherController.login(dto, response, request)).rejects.toBeInstanceOf(UnauthorizedException);
+
+      const lines = logger.mock.calls.map(([message]) => String(message));
+      expect(lines.join('\n')).not.toContain(ip);
+      expect(lines.join('\n')).not.toContain(dto.email);
+      expect(lines.join('\n')).not.toContain(dto.password);
+      const events = lines.map((line) => JSON.parse(line));
+      expect(events).toHaveLength(6);
+      expect(events[0]).toMatchObject({ event: 'auth.sec08', requestId, groupId: expect.stringMatching(/^[a-f0-9]{32}$/) });
+      expect(events.every((event) => event.groupId === events[0].groupId && event.requestId === requestId)).toBe(true);
+      expect(events.map(({ failuresBefore, failuresAfter, outcome }) => [failuresBefore, failuresAfter, outcome])).toEqual([
+        [0, 1, 'unauthorized'],
+        [1, 2, 'unauthorized'],
+        [2, 3, 'unauthorized'],
+        [3, 4, 'unauthorized'],
+        [4, 5, 'unauthorized'],
+        [5, 5, 'blocked'],
+      ]);
+    } finally {
+      logger.mockRestore();
+      vi.unstubAllEnvs();
+    }
   });
 
   it('allows a new key when the storage is full of unexpired entries', async () => {
