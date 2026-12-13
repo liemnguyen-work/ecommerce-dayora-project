@@ -8184,3 +8184,46 @@ Codex chạy test và lint; chờ Hoàn, Ngọc và reviewer đối chiếu.
 ### Kiểm tra và minh chứng
 
 `npm test -w api -- kit-ai`: 31/31 đạt; lint API đạt. Test Gemini và dữ liệu RuleSet giả lập; chưa thử web hoặc QA. Thay đổi test và log chưa commit hoặc push.
+
+---
+
+## Phase 6 / hoan-20261213-ai16-unknown-people
+
+* Thời gian ghi: 2026-12-13T11:05:44+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai16
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-16, hoan-20261213-ai13-owned
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Xử lý trường hợp AI không xác định số người và giữ các thông tin khách đã khai.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: số người chưa chốt nhưng API trả 1 và form tự build; yêu cầu sửa theo AI-16.
+
+### Kết quả đề xuất
+
+Trên nhánh riêng dựa trên bản sửa AI-13, backend đề xuất trả people null khi AI xác định chưa biết; giữ số lượng đã nêu, không tự tính đủ số đồ khi số người chưa biết, và tiếp tục từ chối build nếu people null. Bổ sung test HTTP giả lập và kiểm tra giới hạn.
+
+### Phản biện
+
+Thay đổi hợp đồng cần frontend hỗ trợ và Châu/Liêm đối chiếu; mã web hiện từ chối people null. Chưa xác nhận Gemini thật luôn nhận biết số người thiếu. Không sửa nội dung hợp đồng nhóm như một quyết định đã duyệt.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện theo phản hồi của Ngọc; phương án hợp đồng people null vẫn cần các thành viên liên quan xác nhận khi tích hợp.
+
+### Người kiểm tra
+
+Codex chạy test, lint, build; chờ Hoàn, Châu, Thành và Ngọc kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai kit-engine`: 81/81 đạt; lint và build API đạt. Gemini và RuleSet dùng mock. Chưa kiểm thử toàn luồng hoặc QA; chưa commit, push hoặc triển khai.
