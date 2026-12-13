@@ -8313,3 +8313,47 @@ Codex chạy test, lint, build; chờ Hoàn và Ngọc đối chiếu.
 ### Kiểm tra và minh chứng
 
 Ba test mới tái hiện CONFIRM_REQUIRED trước khi sửa. Sau sửa, 64/64 test checkout/orders/cart đạt; lint và build API đạt. Chưa commit, push, triển khai hoặc kiểm thử đồng thời trên QA.
+
+---
+
+## P6 / hoan-20261213-kit7-c4d8-01
+
+* Thời gian ghi: 2026-12-13T17:49:04+07:00
+* Mã phiên nhật ký: hoan-20261213-kit7-c4d8
+* Người prompt: Hoàn
+* Loại mục: Sửa lỗi và kiểm tra
+* Liên quan: AI-03, AI-09, AI-13, AI-15, AI-16, AI-17, AI-18 trong bảng tổng hợp của Ngọc.
+
+### Công cụ
+
+Codex, Git, Vitest, NestJS, PostgreSQL và các endpoint Kit trên DAYORA-QA.
+
+### Mục đích
+
+Kiểm tra bảy ca backend theo Expected của QA, xác định dữ liệu khăn giấy và bàn giao hợp đồng cho Thành.
+
+### Prompt
+
+Tóm lược yêu cầu của Hoàn: đối chiếu báo cáo của Ngọc, sửa phần backend trong một lượt và chuẩn bị nhánh cho Thành tích hợp web.
+
+### Kết quả đề xuất
+
+Đối chiếu số bình và số tờ được khai rõ trong danh sách đồ đã có với kết quả Gemini trước khi áp định mức. Khi mô tả kết thúc bằng xác nhận số người chưa chốt, trả people null. Bổ sung thông báo tiếng Việt cho text không hợp lệ và kiểm thử HTTP từ ai-parse đến build. Ghi ví dụ từng ca vào docs/API-CONTRACT.md.
+
+### Phản biện
+
+Lượt kiểm tra API QA tái hiện AI-03 trả 4 bình dù câu ghi 1, AI-09 trả thông báo tiếng Anh. Với AI-13, một lượt parse trả 500, khi thử lại trả 201 với 10 tờ. Chưa có log xác định nguyên nhân lượt 500. Dữ liệu SKU cũng ảnh hưởng độc lập đến build.
+
+### Quyết định của nhóm
+
+Hoàn xác nhận đổi riêng DAY-VS-002 trên DAYORA-QA từ cleaning sang tissue. Đã cập nhật đúng một dòng và gọi lại build. Thành phụ trách tích hợp giao diện, Ngọc kiểm tra lại sau triển khai.
+
+### Người kiểm tra
+
+Codex chạy kiểm thử backend. Chờ Thành xác nhận giao diện và Ngọc retest trên hai bản API/web đã triển khai.
+
+### Kiểm tra và minh chứng
+
+* Trên mã nền 8c16b3b, năm kiểm tra mới hoặc được bổ sung assertion tái hiện lỗi. Sau sửa, toàn bộ 547/547 test API đạt. Lint API, build API và kiểm tra hợp đồng đều đạt.
+* Backend local đã build, Gemini mock và DB QA thật (RuleSet v3): AI-03 mua 3 bình, AI-15 mua 2 bình; AI-13 và AI-16 giữ 10 tờ. Sau khi xác nhận lần lượt 6 và 4 người, còn thiếu 50 và 30 tờ. Cả hai dùng 1 gói DAY-VS-002 (100 tờ/gói).
+* build trên API QA với payload đã xác nhận cũng cho cùng các số lượng này. Đây là kết quả kiểm tra dữ liệu và engine. Bản sửa ai-parse chưa triển khai QA tại thời điểm ghi.
