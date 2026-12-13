@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
 import { api } from '../lib/api.ts';
 import '../catalog.css';
+import ProductEditor, { type EditableProduct } from '../components/admin/ProductEditor';
+import CategoryDeleteButton from '../components/admin/CategoryDeleteButton';
 
 type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan' | 'danh-gia';
 
@@ -63,7 +65,7 @@ function useLoad<T>(path: string) {
   return { data: state.data, error: state.error, loading: state.loading, reload };
 }
 
-type AdminProduct = {
+type AdminProduct = EditableProduct & {
   id: string;
   slug: string;
   name: string;
@@ -146,7 +148,7 @@ function Categories() {
       <label className="grid min-w-0 gap-1">Tên nhóm<input className="admin-input !w-full" name="name" defaultValue={category.name} required /></label>
       <p className="grid min-w-0 gap-1"><span className="text-ink/70">Slug (mã nhóm)</span><span className="min-h-10 break-all rounded-lg bg-leaf/30 px-3 py-2 font-semibold">{category.code}</span></p>
       <label className="grid min-w-0 gap-1">Thứ tự<input className="admin-input !w-full" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={category.sortOrder} required /></label>
-      <button className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50" type="submit" disabled={saving || loading}>Lưu<span className="sr-only"> {category.name}</span></button>
+      <div className="flex flex-wrap gap-2"><button className="admin-button !border-berry !bg-berry !text-white hover:!bg-[#a93a30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50" type="submit" disabled={saving || loading}>Lưu<span className="sr-only"> {category.name}</span></button><CategoryDeleteButton category={category} disabled={saving || loading} onDeleted={async () => { setMessage('Đã xóa nhóm hàng.'); await reload(); }} /></div>
     </form>)}</div> : <p>Chưa có nhóm hàng.</p>)}
     {error && <button type="button" className="admin-button" onClick={() => { void reload(); }}>Thử lại</button>}
   </section>;
@@ -154,6 +156,9 @@ function Categories() {
 
 function Products() {
   const { data, error, loading, reload } = useLoad<AdminProduct[]>('/admin/products');
+  const [editing, setEditing] = useState<AdminProduct | null>(null);
+  const [selectedProductId, setSelectedProductId] = useState('');
+  const skuProductSelect = useRef<HTMLSelectElement>(null);
   const [msg, setMsg] = useState('');
   const [actionError, setActionError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -251,10 +256,15 @@ function Products() {
   return (
     <div className="mt-4 space-y-4" aria-busy={loading || saving}>
       <Categories />
+      <ProductEditor key={editing?.id ?? 'create'} product={editing ?? undefined} onCancel={editing ? () => setEditing(null) : undefined} onSaved={async product => {
+        setSelectedProductId(product.id);
+        await reload();
+        if (!editing) { skuProductSelect.current?.focus(); skuProductSelect.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }} />
       <section className="space-y-3 rounded-2xl border border-ink/15 bg-white/40 p-4 text-sm sm:p-5" aria-labelledby="create-sku-heading">
         <h2 id="create-sku-heading" className="text-base font-bold">Tạo SKU cho sản phẩm</h2>
         <form onSubmit={event => { void createSku(event); }} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="grid gap-1">Sản phẩm<select name="productId" className="admin-input !w-full" required defaultValue=""><option value="" disabled>Chọn sản phẩm</option>{data?.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>
+          <label className="grid gap-1">Sản phẩm<select aria-label="Sản phẩm" ref={skuProductSelect} name="productId" className="admin-input !w-full" required value={selectedProductId} onChange={event => setSelectedProductId(event.target.value)}><option value="" disabled>Chọn sản phẩm</option>{data?.map(product => <option key={product.id} value={product.id}>{product.name}</option>)}</select></label>
           <label className="grid gap-1">Mã SKU<input name="code" className="admin-input !w-full" required pattern="DAY-[A-Za-z]{2}-[0-9]{3}" placeholder="DAY-XX-001" /></label>
           <label className="grid gap-1">Màu<input name="color" className="admin-input !w-full" required /></label>
           <label className="grid gap-1">Đơn vị<input name="unit" className="admin-input !w-full" required placeholder="Ví dụ: cái" /></label>
@@ -282,6 +292,7 @@ function Products() {
                   <th scope="rowgroup" colSpan={7} className="p-3">
                     <Link to={`/san-pham/${encodeURIComponent(product.slug)}`} className="underline underline-offset-4">{product.name}</Link>
                     <span className="ml-3 text-sm font-normal">{product.status === 'ACTIVE' ? 'Đang bán' : 'Đã ẩn'}</span>
+                    <button type="button" className="admin-button ml-3" disabled={saving || loading} onClick={() => { setEditing(product); window.setTimeout(() => document.querySelector<HTMLElement>('.product-editor input')?.focus(), 0); }}>Sửa thông tin<span className="sr-only"> {product.name}</span></button>
                   </th>
                   <td data-label="Hành động" className="p-3"><button type="button" disabled={saving || loading} onClick={() => { void toggle(product); }} className={buttonClass}>{product.status === 'ACTIVE' ? 'Ẩn' : 'Hiện lại'}<span className="sr-only"> {product.name}</span></button></td>
                 </tr>

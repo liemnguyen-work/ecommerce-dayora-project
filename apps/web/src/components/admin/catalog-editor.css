@@ -1,0 +1,18 @@
+.product-editor { min-width: 0; padding: 1.25rem; border: 1px solid #c7cfc0; border-radius: 1rem; background: #faf9f3; color: #203327; }
+.product-editor h2, .category-delete-dialog h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
+.product-editor > p { margin-bottom: 1rem; }
+.product-editor fieldset { min-width: 0; }
+.product-editor__fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.product-editor__fields label { display: grid; min-width: 0; gap: .35rem; }
+.product-editor input:not([type=checkbox]), .product-editor select, .product-editor textarea { width: 100%; min-width: 0; padding: .65rem; border: 1px solid #75856e; border-radius: .5rem; background: white; color: #203327; }
+.product-editor__fields .product-editor__check { display: flex; align-items: center; gap: .5rem; }
+.product-editor__scenarios { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+.product-editor__scenarios label { display: flex; gap: .35rem; align-items: center; }
+.product-editor__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.product-editor button, .category-delete-dialog button { padding: .65rem 1rem; border: 1px solid #36533a; border-radius: .5rem; background: #36533a; color: white; cursor: pointer; }
+.product-editor button:disabled, .category-delete-dialog button:disabled { opacity: .55; cursor: wait; }
+.product-editor :focus-visible, .category-delete-dialog :focus-visible { outline: 3px solid #8b302a; outline-offset: 3px; }
+.product-editor [role=alert], .category-delete-dialog [role=alert] { color: #8b2019; margin-top: .75rem; }
+.category-delete-dialog { max-width: min(32rem,calc(100% - 2rem)); padding: 1.5rem; border: 1px solid #75856e; border-radius: 1rem; color: #203327; }
+.category-delete-dialog::backdrop { background: #15271b99; }
+@media (max-width: 600px) { .product-editor__fields { grid-template-columns: minmax(0,1fr); } }

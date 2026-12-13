@@ -85,3 +85,15 @@ Xuất số liệu ra một file riêng để đối chiếu, rồi cập nhật
 `npm run roadmap:report -- --repo liemnguyen-work/ecommerce-dayora-project --out <file-so-lieu-rieng>`
 
 Script đọc ROADMAP và issue của repo nhóm; không tự bổ sung task chưa có trong ROADMAP, kiểm chứng môi trường hoặc bảo toàn phần đối chiếu P6 nếu ghi thẳng đè file này. Không chạy tạo issue hay đóng task chỉ để làm số liệu khớp code.
+
+## Bổ sung local ngày 13/12/2026 — catalog và giỏ
+
+PM Liêm giao thêm biểu mẫu Product, xóa Category rỗng có bảo vệ FK, gợi ý tối đa bốn sản phẩm trong giỏ và badge giảm giá dùng chung; D14 được điều chỉnh có giữ lịch sử ngày 11/12. Nhánh feat/catalog-cart-completion từ nguồn main đã xác minh 7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46, chưa commit/push/PR/deploy.
+
+Kiểm tra local: backend 522/522; nhóm liên quan sau thay đổi cuối 79/79; web unit 18/18; UI Chromium 36/36 ở 1366×900 và 390×844; lint/build đạt; strict contract 0 lỗi, 0 ghi chú. UI dùng API giả, backend test dùng Prisma mock; chưa nghiệm thu PostgreSQL/deployed QA thật. Không sửa dữ liệu QA/production hoặc TEST-CASES.md Ngọc đang cập nhật. Không tự đóng task hoặc ghi QA của thành viên khác hoàn tất.
+
+Chi tiết file, minh chứng và việc QA cần chạy tiếp: [biên bản bổ sung](testing/CATALOG-CART-COMPLETION-RESULTS.md), [ca/QA guide mới](testing/CATALOG-CART-COMPLETION.md). Nhật ký Liêm nối mục LIEM-20261213-CATALOG-CART-001.
+
+### PM duyệt demo và cho phép commit local — 13/12/2026
+
+Liêm đã xem demo nhánh feat/catalog-cart-completion và xác nhận giao diện ổn; cho phép tạo commit local. Đây là duyệt demo dữ liệu mẫu, chưa thay cho review kỹ thuật/QA với DB thật. Bước bàn giao dừng trước push/PR/merge/deploy. Các giới hạn kiểm thử của biên bản bổ sung vẫn giữ nguyên. Nhật ký nối mục LIEM-20261213-CATALOG-CART-004.

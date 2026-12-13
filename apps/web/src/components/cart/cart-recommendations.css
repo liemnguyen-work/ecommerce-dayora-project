@@ -1,0 +1,8 @@
+.cart-recommendations { margin-top: 2rem; padding: 1.25rem; border: 1px solid #c7cfc0; border-radius: 1rem; background: #f6f5ec; }
+.cart-recommendations h2 { font-size: 1.4rem; font-weight: 700; color: #203327; }
+.cart-recommendations > p { margin: .6rem 0 1rem; color: #3b503d; }
+.cart-recommendations__grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.cart-recommendations__grid > * { min-width: 0; }
+.cart-recommendations button:focus-visible { outline: 3px solid #8b302a; outline-offset: 3px; }
+@media (max-width: 900px) { .cart-recommendations__grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 450px) { .cart-recommendations__grid { grid-template-columns: minmax(0,1fr); } }

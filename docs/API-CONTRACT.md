@@ -367,8 +367,31 @@ không tự sắp xếp lại danh sách bestseller.
 | `createdAt` | `DateTime` | không |
 | `ruleSet` | `RuleSet` (quan hệ) | không |
 
+## Bổ sung catalog và giỏ ngày 13/12/2026
+
+Các route bên dưới dùng tiền tố công khai `/api`. Không cần biến môi trường hoặc migration mới.
+
+### Xóa nhóm hàng
+
+`DELETE /admin/categories/:id`: bắt buộc đăng nhập và role ADMIN. Trả 200 `{ "id": "<category-id>" }` khi xóa nhóm rỗng; 401 guest, 403 sai quyền, 404 nhóm không còn tồn tại, 409 còn Product (kể cả đã ẩn) hoặc khóa ngoại từ chối vì liên kết vừa phát sinh. Conditional DELETE kèm quan hệ `products.none`; không cascade/xóa Product, SKU hoặc lịch sử đơn. UI xác nhận trước khi gọi. Không dùng 204 vì helper API hiện đọc JSON.
+
+### Gợi ý giỏ
+
+`GET /cart/recommendations`: bắt buộc đăng nhập; chỉ đọc giỏ theo user đã xác thực, không nhận userId từ query. Trả `{ "items": [<CatalogProduct>, ...] }`, tối đa bốn Product, hoặc `{ "items": [] }`. Shape Product gồm id, slug, name, description, guide, material, scenarios, isFeatured, createdAt, category, skus và minPrice, dùng projection catalog hiện có. SKU không lộ stock/reserved thô; trả `availableStock = max(0, stock - reserved)`, inStock, effectivePrice và thông số/ảnh như catalog. Chỉ SKU ACTIVE còn availableStock > 0 thuộc Product ACTIVE. minPrice lấy từ effectivePrice của chính các SKU được trả.
+
+Loại toàn bộ Product đã có trong giỏ, kể cả biến thể khác hoặc dòng Kit. Ưu tiên số tiêu chí khớp: cùng category +1, giao scenario +1; bằng điểm giữ thứ tự `isFeatured DESC, createdAt DESC, id ASC`. Lọc tồn trước khi lấy bốn Product. Không có giỏ thì dùng fallback catalog ổn định. Không ghi cart từ route GET. Lỗi API gợi ý được UI xử lý riêng, không thay trạng thái checkout/voucher.
+
+`POST /cart/items` giữ `skuId`, `quantity` và bổ sung cờ boolean tùy chọn **onlyIfProductAbsent** (mặc định false). Giỏ dùng true khi thêm từ khối gợi ý, quantity=1, không gửi kitId/ruleSetVersion/kitSnapshot. Backend kiểm tra Product của SKU có ở giỏ hay chưa trong transaction Serializable; nếu có hoặc gặp tranh chấp serialization/unique, trả 409, không tự retry cộng số lượng. Giữ kiểm tra trạng thái và tồn kho tại thời điểm thêm; hết tồn trả 400. Thành công vẫn trả Cart và thêm dòng SINGLE. Không gửi cờ thì API giữ hành vi cộng số lượng hiện có. Cờ là hành vi top-level của add một SKU, không có tác dụng thay Kit hay thay snapshot.
+
+### Biểu mẫu Product và nhãn giá
+
+UI dùng `POST /admin/products`, `PATCH /admin/products/:id` đã có: categoryId, slug, name, description/guide/material (nullable), scenarios (PICNIC/DATE/BEACH), isFeatured boolean, status ACTIVE/INACTIVE. Tên/category không rỗng trắng; slug chữ thường/số, phân tách bằng dấu gạch nối; trường không nullable không nhận null. Trùng slug trả 409, category không hợp lệ bị từ chối theo validation/FK. Product mới không tự có SKU; dùng POST /admin/skus hiện có. Giữ PATCH hide/hiện lại, không thêm DELETE Product/SKU.
+
+Phần trăm giảm là thông tin UI suy từ cùng SKU được chọn hiển thị giá, không thêm trường phần trăm vào DB/API. Công thức và biên tại FR03; không dùng giá của SKU khác để tính.
+
 ## Route
 
+- `DELETE /admin/categories/:id`
 - `DELETE /admin/reviews/:id`
 - `DELETE /cart`
 - `DELETE /cart/items/:id`
@@ -386,6 +409,7 @@ không tự sắp xếp lại danh sách bestseller.
 - `GET /admin/vouchers`
 - `GET /auth/me`
 - `GET /cart`
+- `GET /cart/recommendations`
 - `GET /categories`
 - `GET /health`
 - `GET /kits/options`
@@ -1976,6 +2000,7 @@ theo DTO và ValidationPipe trả HTTP 400.
   }
  },
  "routes": [
+  "DELETE /admin/categories/:id",
   "DELETE /admin/reviews/:id",
   "DELETE /cart",
   "DELETE /cart/items/:id",
@@ -1993,6 +2018,7 @@ theo DTO và ValidationPipe trả HTTP 400.
   "GET /admin/vouchers",
   "GET /auth/me",
   "GET /cart",
+  "GET /cart/recommendations",
   "GET /categories",
   "GET /health",
   "GET /kits/options",

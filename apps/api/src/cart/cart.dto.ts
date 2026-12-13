@@ -1,6 +1,7 @@
 import {
   ArrayMinSize,
   IsArray,
+  IsBoolean,
   IsInt,
   IsOptional,
   IsString,
@@ -21,6 +22,10 @@ export class QuantityDto {
 export class AddItemDto extends QuantityDto {
   @IsString()
   skuId!: string;
+
+  @IsOptional()
+  @IsBoolean()
+  onlyIfProductAbsent?: boolean;
 }
 
 export class BulkDto {

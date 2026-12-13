@@ -109,14 +109,17 @@ export class UpdateCategoryDto {
 export class CreateProductDto {
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   categoryId!: string;
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'Slug chỉ gồm chữ thường, số và dấu gạch nối' })
   slug!: string;
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name!: string;
 
   @IsOptional()
@@ -131,16 +134,16 @@ export class CreateProductDto {
   @IsString()
   material?: string | null;
 
-@IsOptional()
+@ValidateIf((_, value) => value !== undefined)
 @IsArray()
 @IsEnum(Scenario, { each: true })
 scenarios?: Scenario[];
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   isFeatured?: boolean;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsIn(STATUSES)
   status?: 'ACTIVE' | 'INACTIVE';
 }
@@ -150,19 +153,22 @@ scenarios?: Scenario[];
 // =====================================================
 
 export class UpdateProductDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   categoryId?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'Slug chỉ gồm chữ thường, số và dấu gạch nối' })
   slug?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
+  @Matches(/\S/)
   name?: string;
 
   @IsOptional()
@@ -177,16 +183,16 @@ export class UpdateProductDto {
   @IsString()
   material?: string | null;
 
-@IsOptional()
+@ValidateIf((_, value) => value !== undefined)
 @IsArray()
 @IsEnum(Scenario, { each: true })
 scenarios?: Scenario[];
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   isFeatured?: boolean;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsIn(STATUSES)
   status?: 'ACTIVE' | 'INACTIVE';
 }

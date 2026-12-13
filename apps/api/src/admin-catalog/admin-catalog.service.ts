@@ -55,6 +55,26 @@ export class AdminCatalogService {
   }
   // CATEGORY
 
+  async deleteCategory(id: string) {
+    // Conditional DELETE is atomic; the existing FK also rejects a concurrent
+    // Product insert. Include hidden products: no status filter here.
+    try {
+      const result = await this.prisma.category.deleteMany({
+        where: { id, products: { none: {} } },
+      });
+      if (result.count === 1) return { id };
+    } catch (error: unknown) {
+      if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2003') {
+        throw new ConflictException('Nhóm hàng vừa có sản phẩm liên kết, không thể xóa.');
+      }
+      throw error;
+    }
+    if (await this.prisma.category.findUnique({ where: { id }, select: { id: true } })) {
+      throw new ConflictException('Nhóm hàng còn sản phẩm (kể cả sản phẩm đã ẩn), không thể xóa.');
+    }
+    throw new NotFoundException('Nhóm hàng không còn tồn tại.');
+  }
+
   async listCategories() {
     return this.prisma.category.findMany({});
   }
@@ -142,6 +162,9 @@ export class AdminCatalogService {
         },
       });
     } catch (error: unknown) {
+      if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2003') {
+        throw new BadRequestException('Nhóm hàng không tồn tại hoặc không còn hợp lệ.');
+      }
       this.handlePrismaError(error);
     }
   }
@@ -174,6 +197,10 @@ async updateProduct(
       },
     });
   } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      if (error.code === 'P2003') throw new BadRequestException('Nhóm hàng không tồn tại hoặc không còn hợp lệ.');
+      if (error.code === 'P2025') throw new NotFoundException('Không tìm thấy sản phẩm hoặc nhóm hàng cần cập nhật.');
+    }
     this.handlePrismaError(error);
   }
 }

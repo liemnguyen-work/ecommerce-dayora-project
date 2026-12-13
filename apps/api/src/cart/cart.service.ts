@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { BuildKitDto } from '../kit/kit.dto.js';
 
@@ -8,6 +8,7 @@ type AddCartDto = {
   kitId?: string;
   ruleSetVersion?: number;
   kitSnapshot?: BuildKitDto;
+  onlyIfProductAbsent?: boolean;
 };
 
 type CartWarning = {
@@ -125,6 +126,7 @@ async add(userId: string, dto: AddCartDto) {
   }
   const kitGroupId = dto.kitId ?? (dto.ruleSetVersion !== undefined ? randomUUID() : 'SINGLE');
 
+  try {
   await this.prisma.$transaction(async (tx) => {
     const cart = await tx.cart.upsert({
       where: { userId },
@@ -183,6 +185,12 @@ async add(userId: string, dto: AddCartDto) {
         );
       }
 
+      if (dto.onlyIfProductAbsent && await tx.cartItem.findFirst({
+        where: { cartId: cart.id, sku: { productId: sku.productId } },
+      })) {
+        throw new ConflictException('Sản phẩm đã có trong giỏ. Không tăng số lượng tự động.');
+      }
+
       const existingItems = await tx.cartItem.findMany({
         where: {
           cartId: cart.id,
@@ -236,7 +244,13 @@ async add(userId: string, dto: AddCartDto) {
         });
       }
     }
-  });
+  }, dto.onlyIfProductAbsent ? { isolationLevel: 'Serializable' } : undefined);
+  } catch (error: unknown) {
+    if (dto.onlyIfProductAbsent && typeof error === 'object' && error !== null && 'code' in error && (error.code === 'P2034' || error.code === 'P2002')) {
+      throw new ConflictException('Giỏ hàng vừa thay đổi. Vui lòng tải lại trước khi thêm món.');
+    }
+    throw error;
+  }
 
   return this.get(userId);
 }

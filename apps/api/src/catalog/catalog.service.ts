@@ -77,6 +77,34 @@ function publicSku({ stock, reserved, ...sku }: CatalogSku) {
 export class CatalogService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async recommendationsForCart(userId: string) {
+    const cart = await this.prisma.cart.findUnique({
+      where: { userId },
+      select: { items: { select: { sku: { select: {
+        productId: true, product: { select: { categoryId: true, scenarios: true } },
+      } } } } },
+    });
+    const items = cart?.items ?? [];
+    const excluded = [...new Set(items.map(item => item.sku.productId))];
+    const categories = new Set(items.map(item => item.sku.product.categoryId));
+    const scenarios = new Set(items.flatMap(item => item.sku.product.scenarios));
+    const products = await this.prisma.product.findMany({
+      where: { id: { notIn: excluded }, status: 'ACTIVE', skus: { some: { status: 'ACTIVE' } } },
+      select: productSelect,
+      orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
+    });
+    // Filter available SKUs before taking four Products. Never recommend a
+    // different variant of a Product already in the cart (including Kit lines).
+    const score = (product: Pick<CatalogProduct, 'category' | 'scenarios'>) =>
+      Number(categories.has(product.category.id)) + Number(product.scenarios.some(value => scenarios.has(value)));
+    return { items: products
+      .map(product => ({ ...product, skus: product.skus.filter(sku => sku.stock - sku.reserved > 0).map(publicSku) }))
+      .filter(product => product.skus.length > 0)
+      .sort((a, b) => score(b) - score(a))
+      .slice(0, 4)
+      .map(product => ({ ...product, minPrice: Math.min(...product.skus.map(sku => sku.effectivePrice)) })) };
+  }
+
   categories() {
     return this.prisma.category.findMany({
       where: {

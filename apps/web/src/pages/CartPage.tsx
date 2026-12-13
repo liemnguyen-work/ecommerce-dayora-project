@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   getCart,
+  addToCart,
   notifyCartChanged,
   previewOrder,
   removeCartItem,
@@ -16,6 +17,8 @@ import { useAuth } from '../lib/auth';
 import { api } from '../lib/api';
 import { formatPrice } from '../lib/catalog';
 import '../catalog.css';
+import CartRecommendations from '../components/cart/CartRecommendations';
+import type { Product } from '../lib/catalog';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Không thể cập nhật giỏ hàng.';
@@ -62,6 +65,22 @@ export default function CartPage() {
   const [preview, setPreview] = useState<Preview | null>(null);
   const [pendingRemoval, setPendingRemoval] = useState<{ id: string | null; productName: string } | null>(null);
   const removeDialogRef = useRef<HTMLDialogElement>(null);
+  const recommendationLock = useRef(false);
+
+  async function addRecommendation(product: Product) {
+    if (busy || recommendationLock.current) return;
+    recommendationLock.current = true;
+    setBusy(true);
+    try {
+      const latest = await getCart();
+      if (latest.items.some(item => item.sku.product.id === product.id)) {
+        throw new Error('Sản phẩm đã có trong giỏ. Không tăng số lượng tự động.');
+      }
+      if (product.skus.length !== 1) throw new Error('Vui lòng chọn biến thể tại trang sản phẩm.');
+      await addToCart(product.skus[0].id, 1, true);
+      await refresh();
+    } finally { recommendationLock.current = false; setBusy(false); }
+  }
 
   const refresh = useCallback(async (code = savedVoucher()) => {
     try {
@@ -346,6 +365,7 @@ export default function CartPage() {
           </button>
         </aside>
       </div>
+      <CartRecommendations productIds={cart.items.map(item => item.sku.product.id)} disabled={busy} onAdd={addRecommendation} />
       <dialog
         ref={removeDialogRef}
         className="cart-remove-dialog"

@@ -112,10 +112,10 @@ export function notifyCartChanged(): void {
   window.dispatchEvent(new Event('cart:changed'));
 }
 
-export async function addToCart(skuId: string, quantity: number): Promise<Cart> {
+export async function addToCart(skuId: string, quantity: number, onlyIfProductAbsent = false): Promise<Cart> {
   const cart = await api<Cart>('/cart/items', {
     method: 'POST',
-    body: JSON.stringify({ skuId, quantity }),
+    body: JSON.stringify({ skuId, quantity, ...(onlyIfProductAbsent ? { onlyIfProductAbsent: true } : {}) }),
   });
   notifyCartChanged();
   return cart;

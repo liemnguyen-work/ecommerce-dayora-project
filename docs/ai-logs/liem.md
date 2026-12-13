@@ -9618,3 +9618,177 @@ AI đối chiếu seed diff, kiểm tra không conflict và chạy contract chec
 ### Kiểm tra và minh chứng
 
 node tools/contract-check.mjs apps/api: exit0, 0 lỗi/0 ghi chú. Merge main giữ code mới của hai PR #984/#985 đã merge; không xóa trường schema hoặc đổi service catalog trong task này. Mục ghi trước commit; kết quả CI sẽ bổ sung sau.
+
+---
+
+## P6 / LIEM-20261213-CATALOG-CART-001
+
+* Thời gian ghi: 2026-12-13T11:42:04+07:00
+* Thời gian thực hiện: 13/12/2026, đợt triển khai local và kiểm thử được quan sát trong phiên này.
+* Mã phiên nhật ký: LIEM-20261213-CATALOG-CART
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra / Quyết định phạm vi theo yêu cầu PM
+* Liên quan: Bổ sung quản trị catalog, gợi ý giỏ, nhãn giảm giá; không gán mã issue chưa được giao.
+
+### Công cụ
+
+Codex, Git/GitHub CLI (đọc), Node.js/npm, NestJS/Vitest/Supertest, TypeScript/ESLint/Vite, Playwright/Chromium và công cụ xem ảnh.
+
+### Mục đích
+
+Hoàn thiện biểu mẫu Product, xóa Category rỗng an toàn, gợi ý giỏ theo dữ liệu thật từ API và nhãn phần trăm giảm; kiểm thử local, tài liệu và minh chứng để review. Không sửa Word/Figma, không commit/push/PR/deploy.
+
+### Prompt
+
+Tóm lược yêu cầu Liêm: triển khai ba phần đến trạng thái kiểm tra được; tách worktree từ main đã xác minh, bảo toàn công việc QA, kiểm thử quyền/biên/concurrency/giao diện 1366 và 390 px; điều chỉnh D14 có lịch sử, ghi đúng giới hạn DB thật.
+
+### Kết quả đề xuất
+
+Nguồn main 7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46 được xác minh trước khi tạo nhánh feat/catalog-cart-completion. Đã thêm ProductEditor và CategoryDeleteButton; backend DELETE có điều kiện + FK; GET /cart/recommendations tận dụng projection catalog; add giỏ với onlyIfProductAbsent và Serializable/409; helper chọn SKU/giảm giá dùng chung. Bổ sung test mới, yêu cầu, D14 giữ quyết định cũ, API contract, tiến độ và hai tài liệu bàn giao. Danh sách tệp trong docs/testing/CATALOG-CART-COMPLETION-RESULTS.md. Lưu 12 ảnh UI local/API giả và kết quả Playwright có SHA256.
+
+### Phản biện
+
+Ngọc cung cấp xác nhận đang sửa local docs/testing/TEST-CASES.md ở dayora-p6-qa-1.5, nhánh prj/p6-qa-1.5; chỉ kết quả/minh chứng QA. Không sửa tệp đó hoặc các test nghiệm thu có sẵn. Qua test UI phát hiện cần tên truy cập rõ cho select và thao tác bỏ qua video giới thiệu trước khi tìm card; đã sửa và chạy lại. Không lấy mock làm bằng chứng PostgreSQL/QA thật; không coi các ca mới đã được reviewer duyệt.
+
+### Quyết định của nhóm
+
+Liêm đã giao rõ phạm vi bổ sung, bao gồm điều chỉnh D14 từng ghi gợi ý giỏ ngoài phạm vi. Chỉ thực hiện local, giữ nguyên lịch sử cũ; chưa có xác nhận chung hoặc reviewer duyệt bản triển khai. Không gửi thông báo/bình luận cho thành viên khác.
+
+### Người kiểm tra
+
+Codex đã thực thi kiểm tra tự động và xem ảnh local. Liêm, reviewer và Ngọc còn cần review/nghiệm thu độc lập; không ghi họ đã duyệt.
+
+### Kiểm tra và minh chứng
+
+- Full backend: 522/522 PASS, 55 tệp, 11:35:03 UTC+7; sau sửa minPrice/thông báo Product, chạy lại nhóm liên quan 79/79 PASS lúc 11:38:24.
+- Unit web: 18/18 PASS. Playwright: 36/36 PASS (1366×900 và 390×844), 0 skip/flaky/unexpected; API giả local, không dùng dữ liệu Supabase.
+- Lint/build API và web: PASS; contract-check --strict-routes: 0 lỗi, 0 ghi chú; git diff --check sạch.
+- Biên bản, lệnh, ảnh, giới hạn và cách QA chạy tiếp: docs/testing/CATALOG-CART-COMPLETION-RESULTS.md và CATALOG-CART-COMPLETION.md.
+- Chưa kiểm concurrency trên PostgreSQL thật hoặc pricing/voucher với DB triển khai. Không có DB test riêng được bàn giao; docker/psql không có trong PATH. Không seed/migrate/ghi DB chung hay production.
+- Chỉ nối mục này; SHA256 phần log cũ: abefc62c9bca2ba315045686298b3e0f1d7589cf1269d474888c554cbf8c7f20; 575304 byte.
+
+---
+
+## P6 / LIEM-20261213-CATALOG-CART-002
+
+* Thời gian ghi: 2026-12-13T11:51:41+07:00
+* Mã phiên nhật ký: LIEM-20261213-CATALOG-CART
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: LIEM-20261213-CATALOG-CART-001
+
+### Công cụ
+
+Codex, Node.js HTTP, bản build React/Vite và Playwright Chromium local.
+
+### Mục đích
+
+Bật bản demo tương tác để Liêm xem ba phần bổ sung trên máy hiện tại.
+
+### Prompt
+
+Tóm lược: Liêm quay lại nhánh feat và hỏi xem demo ở đâu.
+
+### Kết quả đề xuất
+
+Bật http://127.0.0.1:4173/demo phục vụ bản build local của nhánh. API demo dùng dữ liệu mẫu trong bộ nhớ, ADMIN demo, có nhãn rõ và nút đặt lại; không đọc env, không gọi DB QA/production. Tệp chạy tạm ở output/catalog-cart-demo/server.cjs trong thư mục làm việc của phiên, không đưa vào mã runtime ứng dụng.
+
+### Phản biện
+
+Demo chỉ để xem và thử giao diện; không phải backend thật hoặc bằng chứng tích hợp database. Đường dẫn trang chủ được kiểm tra và sửa trước bàn giao.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu xem demo; không có yêu cầu commit/push/PR/deploy. Chỉ bật loopback local, không xuất bản online.
+
+### Người kiểm tra
+
+Codex kiểm bằng Chromium headless: trang demo/home/admin/cart/catalog trả OK, thêm một món mẫu thành công, badge 11% và dưới 1% hiển thị, không pageerror. Đặt lại dữ liệu mẫu sau smoke test; chờ Liêm xem.
+
+### Kiểm tra và bảo toàn
+
+Chỉ nối mục nhật ký. SHA256 prefix trước khi nối: 045dd588caaff60da41527270a88e4528e06076ab3bd7b95014c911f58ce9d06. Không sửa test QA hoặc dữ liệu thật.
+
+---
+
+## P6 / LIEM-20261213-CATALOG-CART-003
+
+* Thời gian ghi: 2026-12-13T12:02:08+07:00
+* Mã phiên nhật ký: LIEM-20261213-CATALOG-CART
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích
+* Liên quan: AI-21; trao đổi cấu hình kiểm thử
+
+### Công cụ
+
+Codex, đọc mã nguồn local bằng PowerShell/rg.
+
+### Mục đích
+
+Xác định có thể dùng DAYORA-QA chung cho ca AI-21 thay vì phải đợi DB riêng hay không.
+
+### Prompt
+
+Tóm lược: Liêm hỏi có dùng DB QA cho ca AI-21 được không.
+
+### Kết quả đề xuất
+
+Đối chiếu KitAiService.parse: key Gemini trống trả 503 trước khi truy vấn RuleSet. KitService.build chỉ đọc RuleSet PUBLISHED, SKU/Product và ShippingRate rồi tính kết quả, không ghi Kit vào DB. Tuy nhiên CheckoutService.onModuleInit bật lịch xử lý đơn hết hạn mỗi 60 giây trừ khi DISABLE_ORDER_EXPIRY=1. Đề xuất dùng DB QA cho phạm vi đọc AI-21, backend local cổng 3000, key trống, tắt job hết hạn cục bộ trước khởi động. Web dùng phiên sạch và trỏ API local; không thêm giỏ/checkout hoặc chạy seed/migration.
+
+### Phản biện
+
+DB riêng là lựa chọn cách ly đã đề xuất trước đó; đọc code cho thấy phạm vi AI-21 này có thể dùng QA nếu ngăn job nền và các thao tác ghi. Chưa xác minh lại dữ liệu QA hiện tại hoặc SHA của nhánh Ngọc; cần đối chiếu schema, RuleSet, ShippingRate, SKU/giá/tồn trước ca.
+
+### Quyết định của nhóm
+
+Đây là hướng dẫn trả lời câu hỏi của Liêm, chưa phải xác nhận bàn giao DATABASE_URL hoặc đã chạy test trên QA. Không truy cập/sửa Render, DB hoặc khóa; chưa commit/push/PR.
+
+### Người kiểm tra
+
+Codex đọc mã nguồn tại nguồn của nhánh local; chờ người chạy xác nhận cấu hình và kết quả AI-21.
+
+### Kiểm tra và bảo toàn
+
+Chỉ kiểm tra tĩnh; không chạy backend nối QA, không truy vấn DB. Tệp đối chiếu: kit-ai.service.ts, kit.service.ts, kit.controller.ts, checkout.service.ts, main.ts và KitBuilderPage.tsx. Nội dung log cũ được giữ nguyên.
+
+---
+
+## P6 / LIEM-20261213-CATALOG-CART-004
+
+* Thời gian ghi: 2026-12-13T12:05:00+07:00
+* Mã phiên nhật ký: LIEM-20261213-CATALOG-CART
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / Kiểm tra
+* Liên quan: LIEM-20261213-CATALOG-CART-001, LIEM-20261213-CATALOG-CART-002
+
+### Công cụ
+
+Codex, Git local, kiểm tra SHA256 của ảnh và diff.
+
+### Mục đích
+
+Ghi nhận PM đã xem demo, đồng ý giao diện và yêu cầu tạo commit local cho nhánh feat/catalog-cart-completion.
+
+### Prompt
+
+Tóm lược: Liêm xác nhận feat ổn sau khi xem demo và yêu cầu commit ngay.
+
+### Kết quả đề xuất
+
+Chuẩn bị commit các thay đổi triển khai/tài liệu/test/ảnh đã bàn giao trên nhánh riêng. Nguồn trước commit: 7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46. Biên bản và guide được cập nhật để phân biệt PM duyệt demo với nghiệm thu backend/database. Không push, mở PR, merge hoặc deploy ở bước này. Chỉ stage danh sách tệp đã kiểm tra, không thêm server demo tạm hoặc dữ liệu runtime.
+
+### Phản biện
+
+PM đã duyệt giao diện qua demo API giả; chưa có xác nhận reviewer/QA cho các ca DB thật. Giữ nguyên giới hạn tranh chấp PostgreSQL và dữ liệu triển khai; không chuyển trạng thái đó thành PASS.
+
+### Quyết định của nhóm
+
+Liêm cho phép tạo commit local. Không suy rộng thành quyền push/PR/deploy; không cập nhật issue hoặc gửi tin nhắn ra ngoài.
+
+### Người kiểm tra
+
+Liêm xác nhận feat ổn trong hội thoại. Codex kiểm tra nhánh, vùng stage ban đầu sạch, 12 ảnh khớp SHA256, không có diff ở TEST-CASES.md. Reviewer và QA vẫn chờ kiểm tra độc lập.
+
+### Kiểm tra và bảo toàn
+
+Dùng lại kết quả đã chạy: backend 522/522; sau sửa cuối nhóm liên quan 79/79; web unit 18/18; UI 36/36; lint/build và strict contract đạt. Không đổi code hoặc test từ các lượt kiểm tra đó. git diff --check đạt trước stage. Log cũ được nối thêm nguyên byte; SHA256 prefix: 6d00b04619c915d954e5e4009953d0dbdec48e6b8a0fe31a31b78fc435324860. Mã commit thực tế chỉ báo sau khi git commit thành công.
