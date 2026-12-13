@@ -2,7 +2,7 @@
 import { api } from '../lib/api';
 import './kit-ai-prompt.css';
 
-export type AiParse = { scenario: 'PICNIC' | 'DATE' | 'BEACH'; people: number; budget: number | null; owned: { useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }[]; note: string };
+export type AiParse = { scenario: 'PICNIC' | 'DATE' | 'BEACH'; people: number | null; budget: number | null; owned: { useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }[]; note: string };
 
 type Props = { initialText?: string; resetErrorVersion: number; onParsed: (result: AiParse) => Promise<void> };
 
@@ -30,7 +30,7 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, onPar
     pending.current = true; setBusy(true); setError(''); setNote('');
     try {
       const result = await api<AiParse>('/kits/ai-parse', { method: 'POST', body: JSON.stringify({ text: normalized }) });
-      if (!['PICNIC', 'DATE', 'BEACH'].includes(result.scenario) || !Number.isInteger(result.people) || result.people < 1 || result.people > 8 || (result.budget !== null && (!Number.isFinite(result.budget) || result.budget < 0)) || !Array.isArray(result.owned)) throw new Error('Invalid response');
+      if (!['PICNIC', 'DATE', 'BEACH'].includes(result.scenario) || (result.people !== null && (!Number.isInteger(result.people) || result.people < 1 || result.people > 8)) || (result.budget !== null && (!Number.isFinite(result.budget) || result.budget < 0)) || !Array.isArray(result.owned)) throw new Error('Invalid response');
       await onParsed(result);
       setNote(result.note || 'Đã điền thông tin gợi ý. Hãy kiểm tra và điều chỉnh trước khi tạo bộ.');
     } catch (failure: unknown) {
