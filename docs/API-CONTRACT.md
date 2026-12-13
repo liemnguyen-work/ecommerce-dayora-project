@@ -462,6 +462,21 @@ Phần trăm giảm là thông tin UI suy từ cùng SKU được chọn hiển 
 - `POST /payments/sepay/webhook`
 - `POST /reviews`
 
+## Kit Builder — bàn giao kết quả phân tích cho form
+
+`POST /api/kits/ai-parse` nhận `{ text }`. Khi thành công (HTTP 201), API trả `scenario`, `people`, `budget`, `owned` và `note`. Form dùng `people: null` để chờ khách chọn số người trước khi gọi `POST /api/kits/build`. Ngân sách chưa chốt cũng được biểu thị bằng `null`.
+
+Khi build, form chuyển từng món đã khai bằng `useType`, `quantity` và `capacityPeople` nếu có. Ví dụ, `{ "useType": "tissue", "quantity": 10 }` nghĩa là khách mang 10 **tờ**. Engine khấu trừ số tờ trước khi làm tròn số gói theo `sku.unitQty`. Với thảm, `quantity` là số thảm và `capacityPeople` là sức chứa của một thảm. Các trường `note` và `selfProvided` trong kết quả phân tích không thuộc payload build.
+
+| Ca QA | Phản hồi và thao tác để đối chiếu |
+| --- | --- |
+| AI-03 | PICNIC, 4 người, 800.000 đ, 1 thảm 4 chỗ và 1 `drink_personal`. Build đủ chỗ ngồi, còn mua 3 bình. |
+| AI-15 | PICNIC, 4 người, 2 bình, `budget: null`. Sau khi khách nhập 800.000 đ, build còn mua 2 bình. |
+| AI-13 | BEACH, 6 người, 1.200.000 đ, 10 tờ. Dòng `tissue` trả `required: 60, owned: 10, toBuy: 50`. Khi đủ tồn, số gói là `ceil(50 / sku.unitQty)`. |
+| AI-16 | BEACH, `people: null`, 800.000 đ, 10 tờ. Giữ dữ liệu đến khi khách chọn 4 người rồi build. Khi đó còn thiếu 30 tờ. |
+| AI-17, AI-18 | 12 hoặc 0 người trả HTTP 422, `code: "AI_PEOPLE_OUT_OF_RANGE"`, `message: "Số người phải từ 1 đến 8."`. Web hiển thị “Số người phải từ 1 đến 8. Vui lòng chỉnh lại.” và chờ khách sửa. |
+| AI-09 | Chuỗi rỗng, toàn khoảng trắng, quá ngắn hoặc quá dài trả HTTP 400 trước khi gọi Gemini. Mảng `message` có thông báo “Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.” |
+
 ## Cổng thanh toán SePay
 
 Từ 26/11/2026 nhóm dùng SePay theo DECISIONS K12. Các route thanh toán của nhánh này:

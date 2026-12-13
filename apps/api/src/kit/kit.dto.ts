@@ -11,9 +11,10 @@ import {
   Matches,
   Max,
   MaxLength,
-  MinLength,
+  length as hasLength,
   Min,
   ValidateIf,
+  ValidateBy,
   ValidateNested,
 } from 'class-validator';
 
@@ -108,10 +109,12 @@ export class AdjustKitDto extends BuildKitDto {
 }
 
 export class KitAiDto {
-  @IsString()
-  @MinLength(3)
-  @MaxLength(300)
-  @Matches(/\S/)
+  @ValidateBy({
+    name: 'tripDescription',
+    validator: {
+      validate: (value: unknown) => typeof value === 'string' && hasLength(value, 3, 300) && /\S/u.test(value),
+    },
+  }, { message: 'Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.' })
   text!: string;
 }
 

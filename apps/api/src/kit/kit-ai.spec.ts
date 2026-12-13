@@ -30,7 +30,10 @@ describe('POST /api/kits/ai-parse acceptance', () => {
   afterEach(async () => { await app.close(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
   it('kiểm tra text', async () => {
-    for (const text of ['', '  ', 'ab', 'x'.repeat(301)]) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text }).expect(400);
+    for (const text of ['', '  ', 'ab', 'x'.repeat(301), 123, null]) {
+      const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text }).expect(400);
+      expect(response.body.message).toEqual(['Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.']);
+    }
     expect(fetchMock).not.toHaveBeenCalled();
   });
   it('gửi schema, key và văn bản, trả kết quả 800k', async () => {

@@ -2,7 +2,7 @@
 import { api } from '../lib/api';
 import './kit-ai-prompt.css';
 
-export type AiParse = { scenario: 'PICNIC' | 'DATE' | 'BEACH'; people: number; budget: number | null; owned: { useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }[]; note: string };
+export type AiParse = { scenario: 'PICNIC' | 'DATE' | 'BEACH'; people: number | null; budget: number | null; owned: { useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean }[]; note: string };
 
 type Props = { initialText?: string; resetErrorVersion: number; onParsed: (result: AiParse) => Promise<void> };
 
@@ -30,12 +30,16 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, onPar
     pending.current = true; setBusy(true); setError(''); setNote('');
     try {
       const result = await api<AiParse>('/kits/ai-parse', { method: 'POST', body: JSON.stringify({ text: normalized }) });
-      if (!['PICNIC', 'DATE', 'BEACH'].includes(result.scenario) || !Number.isInteger(result.people) || result.people < 1 || result.people > 8 || (result.budget !== null && (!Number.isFinite(result.budget) || result.budget < 0)) || !Array.isArray(result.owned)) throw new Error('Invalid response');
+      if (!['PICNIC', 'DATE', 'BEACH'].includes(result.scenario) || (result.people !== null && (!Number.isInteger(result.people) || result.people < 1 || result.people > 8)) || (result.budget !== null && (!Number.isFinite(result.budget) || result.budget < 0)) || !Array.isArray(result.owned)) throw new Error('Invalid response');
       await onParsed(result);
       setNote(result.note || 'Đã điền thông tin gợi ý. Hãy kiểm tra và điều chỉnh trước khi tạo bộ.');
     } catch (failure: unknown) {
       const status = typeof failure === 'object' && failure !== null && 'status' in failure ? failure.status : undefined;
-      setError(status === 422 ? 'Chưa hiểu rõ mô tả. Bạn có thể tự chọn thông tin ở các ô bên dưới.' : 'Trợ lý AI tạm thời chưa dùng được, bạn điền form bên cạnh nhé.');
+      const body = typeof failure === 'object' && failure !== null && 'body' in failure ? failure.body : undefined;
+      const code = typeof body === 'object' && body !== null && 'code' in body ? body.code : undefined;
+      setError(status === 422 && code === 'AI_PEOPLE_OUT_OF_RANGE'
+        ? 'Số người phải từ 1 đến 8. Bạn hãy sửa lại số người trong mô tả hoặc chọn ở form bên dưới nhé.'
+        : status === 422 ? 'Chưa hiểu rõ mô tả. Bạn có thể tự chọn thông tin ở các ô bên dưới.' : 'Trợ lý AI tạm thời chưa dùng được, bạn điền form bên cạnh nhé.');
     } finally { pending.current = false; setBusy(false); }
   }
 
