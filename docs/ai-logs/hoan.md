@@ -8098,3 +8098,46 @@ Phúc yêu cầu bổ sung tên người viết; cách đặt trường user.ful
 ### Người kiểm tra
 
 Codex chạy test reviews: 8/8 pass, lint API và build API pass; chờ Hoàn và reviewer kiểm tra. Chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai13-owned
+
+* Thời gian ghi: 2026-12-13T10:30:43+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai13
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-13
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Kiểm tra và sửa lỗi số lượng khăn giấy tự lo bị ghi đè; đối chiếu dữ liệu từ form đến build.
+
+### Prompt
+
+Hoàn chuyển phản hồi Ngọc: BEACH 6 người, định mức 10 tờ/người, khách đã có 10 tờ; cần giữ 10 và build tính còn thiếu 50.
+
+### Kết quả đề xuất
+
+Backend yêu cầu AI đánh dấu số lượng được nêu rõ, giữ số đã khai và duy trì cách tính tự lo không nêu số. Test giả lập kết nối kết quả parse với engine, SKU 20 tờ/gói, xác nhận 60 cần, 10 có, thiếu 50 và mua 3 gói. Đối chiếu main thấy form đã hỗ trợ số lượng cho một số món nhưng thiếu ánh xạ khăn giấy; cần Thành tích hợp.
+
+### Phản biện
+
+Gemini có thể trích xuất hoặc đánh dấu sai; test mock chưa chứng minh AI thật hiểu câu hoặc form QA gửi đúng dữ liệu. Không xác nhận hoàn thành toàn luồng.
+
+### Quyết định của nhóm
+
+Theo thông tin Hoàn chuyển từ Ngọc, PM chốt định mức BEACH 10 tờ/người; quy tắc xử lý trường hợp nêu rõ số đang được triển khai để đáp ứng AI-13.
+
+### Người kiểm tra
+
+Codex chạy test; chờ Hoàn, Thành và Ngọc đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Test kit-ai và kit-engine: 74/74 đạt; lint và build API đạt. Sau khi điều chỉnh schema, chạy lại kit-ai: 29/29 đạt. Chưa gọi Gemini thật, chưa kiểm thử giao diện hoặc QA; chưa commit, push hoặc triển khai.
