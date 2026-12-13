@@ -8227,3 +8227,46 @@ Codex chạy test, lint, build; chờ Hoàn, Châu, Thành và Ngọc kiểm tra
 ### Kiểm tra và minh chứng
 
 `npm test -w api -- kit-ai kit-engine`: 81/81 đạt; lint và build API đạt. Gemini và RuleSet dùng mock. Chưa kiểm thử toàn luồng hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai17-people-error
+
+* Thời gian ghi: 2026-12-13T12:55:02+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai17
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-17, AI-18, AI-21, AI-22
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Phân biệt lỗi số người ngoài giới hạn để giao diện hiển thị rõ; kiểm tra khả năng cung cấp dữ liệu cho Ngọc chạy AI-21 và AI-22.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: API AI-17 trả 422 Invalid AI data với 12 người; cần mã lỗi riêng. Ngọc cũng cần xác nhận RuleSet và SKU trên database thử riêng khi database sẵn sàng.
+
+### Kết quả đề xuất
+
+Backend trả 422 với code AI_PEOPLE_OUT_OF_RANGE và thông báo tiếng Việt cho số nguyên ngoài 1–8. Test HTTP giả lập kiểm 0, 9, 12, kiểu sai và biên 1, 8. Phần giao diện cần Thành tích hợp mã lỗi.
+
+### Phản biện
+
+Gemini giả lập không chứng minh AI thật trích xuất chính xác số người; code lỗi cần nhóm đối chiếu hợp đồng. Chưa xác định được kết nối database thử riêng nên chưa xác nhận RuleSet hoặc SKU; không dùng QA để thay thế.
+
+### Quyết định của nhóm
+
+Ngọc yêu cầu mã lỗi riêng và Thành đối chiếu hiển thị; tên mã đề xuất là AI_PEOPLE_OUT_OF_RANGE, chưa ghi nhận nhóm xác nhận.
+
+### Người kiểm tra
+
+Codex chạy test và lint; chờ Hoàn, Thành và Ngọc kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai`: 42/42 đạt; lint API đạt. Test dùng Gemini và RuleSet giả lập. Chưa kiểm tra giao diện, Gemini thật hoặc QA; chưa commit, push hoặc triển khai.

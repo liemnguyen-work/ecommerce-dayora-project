@@ -72,6 +72,9 @@ export class KitAiService {
     }
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new UnprocessableEntityException('Invalid AI data');
     const value = data as Record<string, unknown>;
+    if (typeof value.people === 'number' && Number.isInteger(value.people) && (value.people < 1 || value.people > 8)) {
+      throw new UnprocessableEntityException({ statusCode: 422, code: 'AI_PEOPLE_OUT_OF_RANGE', message: 'Số người phải từ 1 đến 8.' });
+    }
     if (typeof value.scenario !== 'string' || !['PICNIC', 'DATE', 'BEACH'].includes(value.scenario) || (value.people !== null && (!Number.isInteger(value.people) || (value.people as number) < 1 || (value.people as number) > 8)) || (value.budget !== null && (!Number.isSafeInteger(value.budget) || (value.budget as number) < 0)) || !Array.isArray(value.owned) || typeof value.note !== 'string') {
       throw new UnprocessableEntityException('Invalid AI data');
     }
