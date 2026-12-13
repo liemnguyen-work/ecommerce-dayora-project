@@ -8141,3 +8141,46 @@ Codex chạy test; chờ Hoàn, Thành và Ngọc đối chiếu.
 ### Kiểm tra và minh chứng
 
 Test kit-ai và kit-engine: 74/74 đạt; lint và build API đạt. Sau khi điều chỉnh schema, chạy lại kit-ai: 29/29 đạt. Chưa gọi Gemini thật, chưa kiểm thử giao diện hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai15-owned
+
+* Thời gian ghi: 2026-12-13T10:39:10+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai15
+* Người prompt: Hoàn
+* Loại mục: Kiểm tra
+* Liên quan: AI-15, AI-03, hoan-20261213-ai13-owned; commit e98f5ef6d9236a357c188e90d8271cd48c8262b9.
+
+### Công cụ
+
+Codex, Vitest và ESLint.
+
+### Mục đích
+
+Đối chiếu số bình nước khách đã khai và khả năng bản sửa AI-13 xử lý AI-15, AI-03.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: mô tả bốn người đã có hai bình nhưng form điền bốn; kiểm response ai-parse và đối chiếu AI-03.
+
+### Kết quả đề xuất
+
+Đọc testcase và code; bổ sung hai ca Gemini giả lập với một và hai bình, kiểm parse, ngân sách và kết quả engine khi đã cung cấp ngân sách.
+
+### Phản biện
+
+Chưa có response ai-parse của lượt QA mà Ngọc chạy; không khẳng định nguyên nhân thực tế hay kết quả Gemini thật từ test mock. Ca AI-03 chính thức còn có thảm; test bổ sung mới kiểm phần bình nước.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mới; kiểm chứng theo Expected Ngọc báo và testcase hiện có.
+
+### Người kiểm tra
+
+Codex chạy test và lint; chờ Hoàn, Ngọc và reviewer đối chiếu.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai`: 31/31 đạt; lint API đạt. Test Gemini và dữ liệu RuleSet giả lập; chưa thử web hoặc QA. Thay đổi test và log chưa commit hoặc push.
