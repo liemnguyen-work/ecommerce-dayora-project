@@ -35,7 +35,11 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, onPar
       setNote(result.note || 'Đã điền thông tin gợi ý. Hãy kiểm tra và điều chỉnh trước khi tạo bộ.');
     } catch (failure: unknown) {
       const status = typeof failure === 'object' && failure !== null && 'status' in failure ? failure.status : undefined;
-      setError(status === 422 ? 'Chưa hiểu rõ mô tả. Bạn có thể tự chọn thông tin ở các ô bên dưới.' : 'Trợ lý AI tạm thời chưa dùng được, bạn điền form bên cạnh nhé.');
+      const body = typeof failure === 'object' && failure !== null && 'body' in failure ? failure.body : undefined;
+      const code = typeof body === 'object' && body !== null && 'code' in body ? body.code : undefined;
+      setError(status === 422 && code === 'AI_PEOPLE_OUT_OF_RANGE'
+        ? 'Số người phải từ 1 đến 8. Bạn hãy sửa lại số người trong mô tả hoặc chọn ở form bên dưới nhé.'
+        : status === 422 ? 'Chưa hiểu rõ mô tả. Bạn có thể tự chọn thông tin ở các ô bên dưới.' : 'Trợ lý AI tạm thời chưa dùng được, bạn điền form bên cạnh nhé.');
     } finally { pending.current = false; setBusy(false); }
   }
 
