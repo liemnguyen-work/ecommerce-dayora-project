@@ -147,6 +147,10 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
     });
     const shippingZone = preview.zone;
 
+    if (preview.warnings.some((warning) => warning.type === 'OUT_OF_STOCK' || warning.type === 'INSUFFICIENT_STOCK')) {
+      throw new ConflictException({ code: 'OUT_OF_STOCK' });
+    }
+
 if (shippingZone === null) {
   throw new BadRequestException('Thiếu thông tin vùng giao hàng');
 }
