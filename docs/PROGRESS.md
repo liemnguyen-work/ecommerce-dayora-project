@@ -97,3 +97,7 @@ Chi tiết file, minh chứng và việc QA cần chạy tiếp: [biên bản b�
 ### PM duyệt demo và cho phép commit local — 13/12/2026
 
 Liêm đã xem demo nhánh feat/catalog-cart-completion và xác nhận giao diện ổn; cho phép tạo commit local. Đây là duyệt demo dữ liệu mẫu, chưa thay cho review kỹ thuật/QA với DB thật. Bước bàn giao dừng trước push/PR/merge/deploy. Các giới hạn kiểm thử của biên bản bổ sung vẫn giữ nguyên. Nhật ký nối mục LIEM-20261213-CATALOG-CART-004.
+
+### Bàn giao PR theo yêu cầu PM — 13/12/2026
+
+Liêm yêu cầu push nhánh feat/catalog-cart-completion và mở PR sau khi đã commit b4a957d. Tích hợp main 9acdc5bac8de1daae8214b56ba8d32c770d8362e không conflict; backend 525/525, web unit 18/18, lint/build và strict contract đạt. Web không đổi so với bản UI 36/36; ảnh local được giữ. GitHub CI/reviewer/QA chỉ ghi đạt khi có kết quả thực tế; không tự merge/deploy. Nhật ký nối mục LIEM-20261213-CATALOG-CART-005.

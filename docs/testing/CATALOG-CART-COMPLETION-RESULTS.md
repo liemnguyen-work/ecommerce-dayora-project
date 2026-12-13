@@ -1,6 +1,6 @@
 # Kết quả local và bàn giao catalog/giỏ — 13/12/2026
 
-Trạng thái: **đã triển khai cục bộ và được PM Liêm duyệt demo giao diện; còn chờ review kỹ thuật/nghiệm thu với DB riêng**. PM cho phép tạo commit local sau khi xem demo. Chưa push, tạo PR, deploy, seed hoặc migration lên cơ sở dữ liệu dùng chung. Không sửa Word/Figma/mục lục báo cáo.
+Trạng thái: **đã triển khai cục bộ và được PM Liêm duyệt demo giao diện; còn chờ review kỹ thuật/nghiệm thu với DB riêng**. PM đã cho phép commit local, sau đó yêu cầu push nhánh và mở PR để review vào main. Không tự merge/deploy, seed hoặc migration lên cơ sở dữ liệu dùng chung. Không sửa Word/Figma/mục lục báo cáo.
 
 ## Nguồn và thay đổi
 
@@ -63,7 +63,11 @@ Lượt UI đầu phát hiện tên truy cập của select lẫn nội dung opt
 - Chưa kết nối DB PostgreSQL riêng và chưa dùng tài khoản/dữ liệu QA dùng chung. Các lỗi FK/serialization đã kiểm bằng mock nhánh lỗi, **chưa chứng minh cuộc đua thực trên PostgreSQL**. Máy không có lệnh docker/psql trong PATH tại lần kiểm tra; chưa có cấu hình DB thử riêng được bàn giao. Không tự dùng DATABASE_URL của môi trường thật để lấp phần này.
 - UI test kiểm thao tác và số hiển thị từ stub; chưa nghiệm thu pricing/voucher/ShippingRate hoặc dữ liệu deployed bằng DB thật. Cần QA đối chiếu theo [các bước chạy tiếp](CATALOG-CART-COMPLETION.md#qa-cần-kiểm-tra-tiếp-trên-môi-trường-riêng), ghi SHA, URL, RuleSet, dữ liệu và ảnh của lượt thật.
 - Cơ chế gợi ý tải các ứng viên active rồi lọc/xếp; cần tối ưu DB khi catalog lớn. Không thêm AI hoặc dịch vụ gợi ý mới.
-- Không có migration/biến môi trường runtime mới; API và web cần được review/phát hành cùng nhau vì web dùng route gợi ý mới và cờ add mới. PM đã duyệt demo và yêu cầu commit local; dừng trước push/PR/deploy đến khi có yêu cầu tiếp.
+- Không có migration/biến môi trường runtime mới; API và web cần được review/phát hành cùng nhau vì web dùng route gợi ý mới và cờ add mới. PM đã duyệt demo, yêu cầu commit rồi push nhánh/mở PR; CI và review tiếp tục trên GitHub. Chưa có yêu cầu tự merge hoặc triển khai production.
 - Reviewer và Ngọc chưa duyệt các ca mới; chưa đổi trạng thái issue, không ghi QA hoàn tất. Giữ các kết quả cũ của `TEST-CASES.md` khi tích hợp.
 
 Sau nghiệm thu, cập nhật nội dung báo cáo tại **3.2.1** (badge giảm giá), **3.2.4** (gợi ý giỏ), **3.4.1** (quản trị Product/Category) và **Chương 4** (ca/kết quả). Chưa sửa các mục đó trong Word ở lượt này.
+
+## Cập nhật trước PR sau khi tích hợp main
+
+Commit feat gốc b4a957d58508b83a9798772c8c09fb3539f93958 được giữ nguyên. Tích hợp main 9acdc5bac8de1daae8214b56ba8d32c770d8362e bằng merge, không conflict; main chỉ thêm bản sửa và test Kit AI cùng log của người thực hiện. Không sửa lại bản sửa đó. Kiểm lại sau tích hợp: backend **525/525 PASS**, 56 tệp; web unit **18/18 PASS**; lint/build đạt; strict contract **0 lỗi, 0 ghi chú**. Phần apps/web không đổi so với commit feat đã đạt 36/36 UI; dùng lại ảnh và kết quả UI gốc, không coi đó là lượt UI mới. Test nghiệm thu hiện có và TEST-CASES.md giữ đúng main. [Kết quả kiểm trước PR](evidence/catalog-cart-completion/pr-validation.json). PM yêu cầu push/mở PR; reviewer/QA và CI GitHub chưa được ghi đạt trước khi có kết quả.

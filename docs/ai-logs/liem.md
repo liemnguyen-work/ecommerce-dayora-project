@@ -9792,3 +9792,45 @@ Liêm xác nhận feat ổn trong hội thoại. Codex kiểm tra nhánh, vùng 
 ### Kiểm tra và bảo toàn
 
 Dùng lại kết quả đã chạy: backend 522/522; sau sửa cuối nhóm liên quan 79/79; web unit 18/18; UI 36/36; lint/build và strict contract đạt. Không đổi code hoặc test từ các lượt kiểm tra đó. git diff --check đạt trước stage. Log cũ được nối thêm nguyên byte; SHA256 prefix: 6d00b04619c915d954e5e4009953d0dbdec48e6b8a0fe31a31b78fc435324860. Mã commit thực tế chỉ báo sau khi git commit thành công.
+
+---
+
+## P6 / LIEM-20261213-CATALOG-CART-005
+
+* Thời gian ghi: 2026-12-13T12:11:43+07:00
+* Mã phiên nhật ký: LIEM-20261213-CATALOG-CART
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: LIEM-20261213-CATALOG-CART-004; commit b4a957d58508b83a9798772c8c09fb3539f93958
+
+### Công cụ
+
+Codex, Git/GitHub CLI và bộ test/build/lint hiện có.
+
+### Mục đích
+
+Cập nhật main, push nhánh feat và mở PR theo yêu cầu mới của Liêm.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu đẩy commit feat lên PR để review và đưa vào main.
+
+### Kết quả đề xuất
+
+Xác minh nhánh sạch tại commit b4a957d; chưa có PR cùng nhánh. Main mới 9acdc5bac8de1daae8214b56ba8d32c770d8362e thêm sửa/test Kit AI và log của người thực hiện; merge không conflict, giữ nguyên commit feat. Chuẩn bị merge commit kèm kết quả kiểm local, sau đó push nhánh và mở PR. Không tự merge PR, deploy hoặc thay dữ liệu QA/production.
+
+### Phản biện
+
+Backend test tăng từ 522 lên 525 do main có thêm ba ca Kit AI; không thay kỳ vọng test hiện có. Phần web không đổi nên giữ kết quả 36/36 UI trước đó và nêu rõ API giả local. Chưa có kiểm tranh chấp PostgreSQL thật hoặc nghiệm thu dữ liệu deployed; CI GitHub sẽ được kiểm sau push.
+
+### Quyết định của nhóm
+
+Liêm đã duyệt demo và yêu cầu commit, tiếp đó cho phép push nhánh/mở PR. Quyền này chưa bao gồm tự merge vào main hoặc cập nhật cấu hình/dữ liệu triển khai.
+
+### Người kiểm tra
+
+Codex thực thi test backend 525/525, web unit 18/18, lint/build PASS, strict contract 0 lỗi 0 ghi chú; xác nhận apps/web không đổi so với b4a957d. Liêm đã duyệt demo; reviewer và QA còn chờ kiểm tra độc lập.
+
+### Kiểm tra và bảo toàn
+
+Giữ nguyên TEST-CASES.md và test nghiệm thu có sẵn so với main tích hợp. Không sửa nội dung log cũ; SHA256 prefix trước khi nối: 60fbfca0091e2b959676f3a7cdff24b32b541934c24c23500e07333ace74a652. Chi tiết kiểm local nằm ở docs/testing/evidence/catalog-cart-completion/pr-validation.json. Chưa ghi push/PR/CI thành công khi chưa thực hiện xong.

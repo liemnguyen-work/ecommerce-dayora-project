@@ -1,6 +1,6 @@
 # Ca bổ sung: quản trị catalog, gợi ý giỏ và nhãn giảm giá
 
-Phạm vi PM giao ngày 13/12/2026, nhánh `feat/catalog-cart-completion`, nguồn `7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46` của repo nhóm đã được xác minh trực tiếp trước khi tạo worktree. PM đã duyệt demo giao diện và cho phép commit local; chưa push/PR/deploy. Các ca dưới đây là **bổ sung đang chờ QA review**, không thay test nghiệm thu đã chốt.
+Phạm vi PM giao ngày 13/12/2026, nhánh `feat/catalog-cart-completion`, nguồn `7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46` của repo nhóm đã được xác minh trực tiếp trước khi tạo worktree. PM đã duyệt demo giao diện, cho phép commit rồi push nhánh/mở PR; chưa tự merge/deploy. Các ca dưới đây là **bổ sung đang chờ QA review**, không thay test nghiệm thu đã chốt.
 
 ## Phối hợp QA
 
