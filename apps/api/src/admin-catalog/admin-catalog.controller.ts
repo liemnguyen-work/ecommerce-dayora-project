@@ -2,6 +2,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
    Patch,
@@ -37,6 +38,11 @@ export class AdminCatalogController {
   ) {}
 
   // CATEGORY
+
+  @Delete('categories/:id')
+  deleteCategory(@Param('id') id: string) {
+    return this.service.deleteCategory(id);
+  }
 
   @Get('categories')
   listCategories() {

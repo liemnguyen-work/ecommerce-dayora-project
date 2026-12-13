@@ -1,0 +1,3 @@
+.catalog-card__footer { flex-wrap: wrap; }
+.product-discount { flex: 0 0 auto; max-width: 100%; border-radius: .4rem; padding: .2rem .5rem; background: #8b302a; color: #fff; font-size: .8rem; font-weight: 700; line-height: 1.5; }
+.catalog-card__footer .product-discount { margin-right: auto; }

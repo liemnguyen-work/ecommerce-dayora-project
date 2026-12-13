@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-12-13T12:11:43+07:00",
+  "featureCommit": "b4a957d58508b83a9798772c8c09fb3539f93958",
+  "integratedMain": "9acdc5bac8de1daae8214b56ba8d32c770d8362e",
+  "branch": "feat/catalog-cart-completion",
+  "localResults": {
+    "backend": {
+      "passed": 525,
+      "files": 56,
+      "startedAt": "2026-12-13T12:08:51+07:00"
+    },
+    "frontendUnit": {
+      "passed": 18
+    },
+    "lint": "PASS",
+    "build": "PASS",
+    "strictContract": {
+      "errors": 0,
+      "notes": 0
+    }
+  },
+  "ui": {
+    "passed": 36,
+    "reusedFromFeatureCommit": true,
+    "reason": "apps/web unchanged by main integration; original local mock API evidence retained"
+  },
+  "pending": [
+    "GitHub CI after push",
+    "independent reviewer acceptance",
+    "isolated PostgreSQL concurrency and deployed pricing/voucher validation"
+  ],
+  "authorization": "Push feature branch and open PR; no automatic merge/deploy"
+}

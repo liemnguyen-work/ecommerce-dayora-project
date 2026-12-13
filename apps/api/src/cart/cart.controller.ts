@@ -36,6 +36,7 @@ export class CartController {
     @Body() dto: AddItemDto,
   ) {
     return this.cart.add(req.user.id, {
+      ...(dto.onlyIfProductAbsent ? { onlyIfProductAbsent: true } : {}),
       items: [
         {
           skuId: dto.skuId,
