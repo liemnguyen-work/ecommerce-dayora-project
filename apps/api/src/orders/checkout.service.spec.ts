@@ -137,6 +137,22 @@ describe('CheckoutService - PRJ-P2-BD1-2', () => {
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
+  it.each(['OUT_OF_STOCK', 'INSUFFICIENT_STOCK'])('ưu tiên báo hết tồn %s khi checkout', async (type) => {
+    const { service, prisma, orders } = await makeService();
+    orders.preview.mockResolvedValue({ ...preview(), warnings: [{ skuId, type }] });
+    await expect(service.create(userId, request())).rejects.toMatchObject({
+      status: 409, response: expect.objectContaining({ code: 'OUT_OF_STOCK' }),
+    });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('ưu tiên hết tồn kể cả khi giá cũng thay đổi', async () => {
+    const { service, prisma, orders } = await makeService();
+    orders.preview.mockResolvedValue({ ...preview(), total: 190_000, warnings: [{ skuId, type: 'OUT_OF_STOCK' }] });
+    await expect(service.create(userId, request())).rejects.toMatchObject({ status: 409, response: expect.objectContaining({ code: 'OUT_OF_STOCK' }) });
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
   it('ghi lượt voucher trong transaction', async () => {
     const { service, tx, orders, prisma } = await makeService();
     orders.preview.mockResolvedValue({ ...preview(), voucher: { valid: true, discount: 16_000 }, total: 164_000 });

@@ -8270,3 +8270,46 @@ Codex chạy test và lint; chờ Hoàn, Thành và Ngọc kiểm tra.
 ### Kiểm tra và minh chứng
 
 `npm test -w api -- kit-ai`: 42/42 đạt; lint API đạt. Test dùng Gemini và RuleSet giả lập. Chưa kiểm tra giao diện, Gemini thật hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-checkout-stock-conflict
+
+* Thời gian ghi: 2026-12-13T15:29:45+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-kb-r07-02
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: KB-R07-02, KB-R07-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và Nest build.
+
+### Mục đích
+
+Phân biệt checkout hết tồn khả dụng với yêu cầu xác nhận tổng tiền thay đổi.
+
+### Prompt
+
+Hoàn chuyển phản hồi QA: hai khách tranh SKU cuối, người bị chặn nhận CONFIRM_REQUIRED dù đã hết tồn; yêu cầu 409 báo hết hàng.
+
+### Kết quả đề xuất
+
+Checkout ưu tiên trả OUT_OF_STOCK khi preview có cảnh báo OUT_OF_STOCK hoặc INSUFFICIENT_STOCK; giữ kiểm tra giữ tồn trong transaction. Thêm test cho hai loại cảnh báo và trường hợp đồng thời đổi giá; test xác nhận khi giá đổi vẫn giữ nguyên. Web hiện có xử lý OUT_OF_STOCK trong CheckoutPage.
+
+### Phản biện
+
+Các test checkout dùng Prisma giả lập, không chứng minh giao dịch cạnh tranh trên PostgreSQL hay toàn luồng web–QA. Update giữ tồn trong transaction cũng kiểm giá và trạng thái; thay đổi này không điều chỉnh cách phân loại lỗi khi các điều kiện đó đổi trong transaction.
+
+### Quyết định của nhóm
+
+Ngọc đề nghị báo hết tồn và giữ HTTP 409; chưa có kết quả review hoặc retest QA.
+
+### Người kiểm tra
+
+Codex chạy test, lint, build; chờ Hoàn và Ngọc đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Ba test mới tái hiện CONFIRM_REQUIRED trước khi sửa. Sau sửa, 64/64 test checkout/orders/cart đạt; lint và build API đạt. Chưa commit, push, triển khai hoặc kiểm thử đồng thời trên QA.
