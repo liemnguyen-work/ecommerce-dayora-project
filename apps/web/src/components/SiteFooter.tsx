@@ -36,14 +36,14 @@ export default function SiteFooter() {
               <li><Link to="/dang-nhap">Đăng nhập</Link></li>
               <li><Link to="/dang-ky">Tạo tài khoản</Link></li>
               <li><Link to="/ve-chung-toi">Về chúng tôi</Link></li>
-              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Quyền riêng tư</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/index.html`}>Quyền riêng tư</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}data-deletion/index.html`}>Yêu cầu xóa dữ liệu</a></li>
             </ul>
           </nav>
         </div>
       </div>
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} DAYORA. Mọi quyền được bảo lưu.</span>
-        <div className="site-footer__legal"><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Quyền riêng tư</a><a href={`${import.meta.env.BASE_URL}data-deletion/`}>Yêu cầu xóa dữ liệu</a></div>
       </div>
     </footer>
   );

@@ -21,9 +21,9 @@ export default function PrivacyPage() {
         <section aria-labelledby="xoa-du-lieu">
           <h2 id="xoa-du-lieu" className="text-xl font-bold">Xóa dữ liệu của bạn</h2>
           <p>Dùng email gắn với tài khoản DAYORA gửi yêu cầu đến <a className="underline" href="mailto:liemnguyen.workspace@gmail.com?subject=DAYORA%20-%20Yeu%20cau%20xoa%20du%20lieu">liemnguyen.workspace@gmail.com</a>. Nhóm sẽ xác minh và phản hồi phạm vi xử lý; không gửi mật khẩu hoặc mã OTP.</p>
-          <p>Xem <a className="underline" href={`${import.meta.env.BASE_URL}data-deletion/`}>hướng dẫn yêu cầu xóa dữ liệu</a> để biết chi tiết. Gỡ liên kết Google/Facebook không tự xóa dữ liệu đã lưu tại DAYORA.</p>
+          <p>Xem <a className="underline" href={`${import.meta.env.BASE_URL}data-deletion/index.html`}>hướng dẫn yêu cầu xóa dữ liệu</a> để biết chi tiết. Gỡ liên kết Google/Facebook không tự xóa dữ liệu đã lưu tại DAYORA.</p>
         </section>
-        <p>Đọc <a className="underline" href={`${import.meta.env.BASE_URL}privacy-policy/`}>chính sách quyền riêng tư đầy đủ</a> của bản thử nghiệm.</p>
+        <p>Đọc <a className="underline" href={`${import.meta.env.BASE_URL}privacy-policy/index.html`}>chính sách quyền riêng tư đầy đủ</a> của bản thử nghiệm.</p>
       </article>
     </CatalogLayout>
   );
