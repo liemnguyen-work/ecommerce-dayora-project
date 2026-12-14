@@ -4,5 +4,5 @@ export class CreateReviewDto {
   @IsString() @IsNotEmpty() orderId!: string;
   @IsString() @IsNotEmpty() productId!: string;
   @IsInt() @Min(1) @Max(5) rating!: number;
-  @IsOptional() @IsString() @Matches(/\S/) @MaxLength(1000) comment?: string;
+  @IsOptional() @IsString() @Matches(/\S/) @Matches(/^(?![\s\S]*<\s*script(?=[\s/>]))[\s\S]*$/i) @MaxLength(1000) comment?: string;
 }

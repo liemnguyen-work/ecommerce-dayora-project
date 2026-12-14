@@ -8357,3 +8357,10 @@ Codex chạy kiểm thử backend. Chờ Thành xác nhận giao diện và Ng�
 * Trên mã nền 8c16b3b, năm kiểm tra mới hoặc được bổ sung assertion tái hiện lỗi. Sau sửa, toàn bộ 547/547 test API đạt. Lint API, build API và kiểm tra hợp đồng đều đạt.
 * Backend local đã build, Gemini mock và DB QA thật (RuleSet v3): AI-03 mua 3 bình, AI-15 mua 2 bình; AI-13 và AI-16 giữ 10 tờ. Sau khi xác nhận lần lượt 6 và 4 người, còn thiếu 50 và 30 tờ. Cả hai dùng 1 gói DAY-VS-002 (100 tờ/gói).
 * build trên API QA với payload đã xác nhận cũng cho cùng các số lượng này. Đây là kết quả kiểm tra dữ liệu và engine. Bản sửa ai-parse chưa triển khai QA tại thời điểm ghi.
+
+## 2026-12-14 — hoan-review-tc-p3-28
+
+- Công cụ: Codex. Mục đích: xử lý TC-P3-28 theo yêu cầu QA, giữ review minh chứng trên QA.
+- Yêu cầu: từ chối thẻ script trong nhận xét trước khi tạo review, kiểm thử payload và biến thể, giữ hành vi comment rỗng và bỏ comment.
+- Kết quả: bổ sung validation DTO và test HTTP. Reviews 8/8, lint và build API đạt trên môi trường local. QA và dữ liệu minh chứng không thay đổi.
+- Đánh giá: cần reviewer xem PR và QA retest trên bản đã triển khai. Người kiểm tra: Hoàn và Châu.
