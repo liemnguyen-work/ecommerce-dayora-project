@@ -1,6 +1,6 @@
 # Cài đặt DAYORA trên máy mới
 
-> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
+> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
 
 
 Hướng dẫn dành cho thành viên chạy web và API trên Windows bằng Git Bash. Thực hiện các lệnh tại thư mục gốc repo `ecommerce-dayora-project`, trừ khi có ghi khác.

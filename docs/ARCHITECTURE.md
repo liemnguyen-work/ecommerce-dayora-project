@@ -3,7 +3,7 @@ tags: [architecture]
 ---
 # Kiến trúc hệ thống DAYORA
 
-> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
+> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
 
 
 Tài liệu đối chiếu mã nguồn của nhánh đang xem, cập nhật ngày 16/12/2026. Cấu hình đang chạy trên mỗi môi trường được đối chiếu qua SHA tại `/api/health` theo [RUNBOOK](RUNBOOK.md). Các sơ đồ dưới đây mô tả tổ chức và xử lý trong mã nguồn, không thay cho biên bản kiểm thử môi trường triển khai.

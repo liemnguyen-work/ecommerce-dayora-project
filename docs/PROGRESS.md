@@ -160,3 +160,8 @@ PM yêu cầu chỉnh theo phần tạo bộ trên dayora-iota thay vì vùng AI
 ### Bàn giao nhánh Kit AI theo yêu cầu PM
 
 Liêm đã chấp nhận khung AI theo mẫu và cho phép commit/push. Phạm vi bàn giao gồm xử lý ngữ cảnh, hỏi bổ sung, tóm tắt, giải thích đồ đã mang đủ và bố cục theo mẫu. Kiểm tra cuối: UI 26/26, unit web 29/29, lint/build web đạt. Mốc backend 591/591 thuộc lượt xử lý trước, không ghi thành kiểm tra Gemini thật. Nhánh xuất phát từ main 8b28f06, đã đối chiếu lại origin/main trước commit. Giữ riêng các PR QA và phần tài liệu catalog đang mở. Nhật ký LIEM-20261215-AI-UX-7B31-006 ghi yêu cầu bàn giao, trạng thái thực tế của commit/push được xác nhận bằng kết quả Git.
+
+
+## PM chốt website và rà repo - 16/12/2026
+
+PM chốt bản website đã triển khai tại code0481114. Các PR1013/1015/1016/1017 đã merge, Vercel/Render và các kiểm tra đợt bổ sung cuối có minh chứng. Đã rà remote, fork, submodule, cấu hình build/deploy và tham chiếu nguồn. Các ghi chú bàn giao cũ ở trên là lịch sử. [Mốc final](FINAL-WEBSITE-BASELINE.md).

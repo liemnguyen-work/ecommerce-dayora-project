@@ -26,3 +26,12 @@ Chạy npm ci, npm run build -w api, node scripts/preview-kit-minimum.cjs. Mở 
 - Đã mở localhost qua trình duyệt, đọc giải thích và ảnh giao diện.
 
 Không sửa tệp QA cũ, đơn hàng, giỏ, thanh toán, quản trị hoặc giá production. Không dùng kiểm tra mock/fixture làm QA nghiệm thu lại. Backend tiếp tục xác thực khi request vượt UI. CI và phiên bản production được đối chiếu sau merge/deploy.
+
+
+## Triển khai và kiểm tra website thật
+
+PR #1017 đã merge vào048111438f66fa894066c8673d138f7e3cafa087, CI check/contract-check/Vercel preview thành công. Render dep-dcgrjrc9v7es73afqs0g báo Deploy succeeded/Live lúc05:09:25 GMT+7 ngày16/12/2026. Vercel production thành công. Health qua website và trực tiếp Render đều200, sha0481114.
+
+Năm ca API production đạt: bộ ba người trả minimumQuantity3 cho bình, tăng lên4 được, giảm về3 được và tổng tiền quay lại giá trị ban đầu, ép giảm2 vẫn422 đúng ruleId, mang sẵn1 tính lại minimumQuantity2. Trên UI Guest thật đã mở giải thích, kiểm tra nút khóa ở3, hoạt động ở4, khóa lại ở3, và mở form mang sẵn1 để thấy ngưỡng2. Không ghi giỏ/đơn/thanh toán/giá hoặc dữ liệu quản trị.
+
+[Minh chứng API và quan sát UI](evidence/kit-minimum-20261216/production-verification.json). Localhost4182 vẫn mở cho PM với fixture riêng. Ghi nhận này được nối thêm sau triển khai, giữ kết quả trước theo đúng thời điểm.
