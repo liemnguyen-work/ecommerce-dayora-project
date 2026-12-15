@@ -43,3 +43,4 @@ Thay vùng AI lớn bằng trợ lý nhỏ trong cột thông tin bên trái, th
 ### Căn khung AI theo ảnh PM cung cấp
 
 Giữ nhãn Kể chuyến đi của bạn, nội dung ví dụ và nút Điền giúp tôi sau khi gửi. Chuyển Làm mới vào tóm tắt mở rộng và đặt công cụ bổ sung ngoài khung xanh. Căn cỡ chữ trên cột hẹp và điện thoại. Không đổi nghiệp vụ hoặc bố cục các phần còn lại trong lượt này. UI 26/26, unit web 29/29 và lint/build web đạt, nguồn tại [biên bản](testing/KIT-AI-EXPERIENCE.md). Chưa triển khai hoặc nghiệm thu runtime.
+| 15/12/2026 | Ghi nhận [K14](DECISIONS.md#k14-catalog-cart-acceptance-20261215): PM Liêm đã tự kiểm tra và chấp nhận ba phần bổ sung catalog/giỏ | PM xác nhận đã tự kiểm tra và yêu cầu kết thúc trạng thái chờ review/QA của đợt bổ sung | Không cần thêm vòng review hoặc QA kiểm thử lại nhãn giảm giá, gợi ý giỏ và quản trị Product/Category của đợt này. Giữ kết quả cũ theo đúng nguồn, các phần khác và CI không thay đổi | PM Liêm |

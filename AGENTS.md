@@ -139,6 +139,10 @@ Không ghi công việc hoàn thành hoặc kiểm thử thành công khi chưa 
 
 Chỉ commit các tệp liên quan. Không tự force push, viết lại lịch sử hoặc đẩy thay đổi chưa được phép lên nhánh dùng chung.
 
+### Quyết định nghiệm thu riêng của PM ngày 15/12/2026
+
+Theo [K14](docs/DECISIONS.md#k14-catalog-cart-acceptance-20261215), PM Liêm đã tự kiểm tra và chấp nhận nhãn giảm giá, gợi ý giỏ và quản trị Product/Category của đợt bổ sung ngày 13/12/2026. Không yêu cầu thêm vòng review hoặc QA kiểm thử lại đúng đợt bổ sung này. Ghi người chấp nhận là PM Liêm, giữ kết quả kiểm tra đã có và không gán thành QA đã kiểm thử. Ngoại lệ không áp dụng cho các thay đổi mới/phần khác và không thay CI hiện hành.
+
 ### Cập nhật nhật ký sử dụng AI
 
 Nhóm sử dụng Codex. Các quy tắc dưới đây áp dụng cho quá trình Codex hỗ trợ công việc trong repo.

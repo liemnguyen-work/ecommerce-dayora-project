@@ -4,6 +4,12 @@
 
 Commit test nghiệm thu trước khi viết code để chốt từ đầu hành vi mà tính năng phải đáp ứng. Khi review PR, dù test đã pass, QA vẫn đối chiếu file test với phiên bản đã chốt trước khi triển khai để phát hiện những thay đổi đối với kết quả mong đợi.
 
+## Ngoại lệ đã được PM chấp nhận — phần bổ sung catalog/giỏ
+
+Theo [K14 ngày 15/12/2026](DECISIONS.md#k14-catalog-cart-acceptance-20261215), PM Liêm đã tự kiểm tra và chấp nhận nhãn phần trăm giảm giá, gợi ý sản phẩm trong giỏ và quản trị Product/Category của đợt bổ sung ngày 13/12/2026. Không cần thêm vòng review hoặc QA kiểm thử lại đúng đợt bổ sung này. Khi đối chiếu checklist, ghi mục review/QA bổ sung là **Không áp dụng theo K14**, giữ các kết quả đã có và ghi người chấp nhận là PM Liêm. Không sửa Expected/Actual cũ hoặc ghi thành QA đã chạy các ca mới.
+
+Các phần khác và các thay đổi mới tiếp tục áp dụng quy trình dưới đây. CI hiện hành không thay đổi.
+
 ## 1. Cách lấy file test nghiệm thu
 
 1. Mở issue của task để xác định mốc Git (`<ref>`) và đường dẫn file test (`<spec>`). Xác nhận rằng đó là phiên bản test dùng để nghiệm thu.
