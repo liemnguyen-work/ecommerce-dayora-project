@@ -22,3 +22,10 @@ Lệnh: npm test, npm run lint, npm run build, npm run test -w web, npm exec -w 
 ## Triển khai
 
 PM Liêm yêu cầu kiểm tra đầy đủ và cập nhật website. Kết quả main/CI/Render và yêu cầu Gemini thật sẽ được ghi bổ sung sau khi triển khai, không suy từ các kiểm thử mô phỏng trên.
+
+
+## Trạng thái bàn giao PR #1016
+
+Commit mã nguồn 8c2cf61 đã qua CI check và contract-check, Vercel preview thành công. PR: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1016. CI check: https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/49649196346.
+
+GitHub từ chối merge vì main yêu cầu một approval và require_last_push_approval, trạng thái REVIEW_REQUIRED. Repository không cho bật auto-merge. Không dùng admin bypass và không đổi bảo vệ nhánh. Backend production vẫn ở 740ab65, chưa triển khai bản sửa này và chưa kiểm tra Gemini thật của bản sửa. Cần thành viên khác approve lần đẩy cuối, sau đó merge và triển khai dịch vụ ecommerce-dayora-project trên Render. Khi Live, kiểm tra health qua Render/Vercel và thử lại các câu 3 người/600k, câu điều chỉnh tương đối và sức chứa thảm.
