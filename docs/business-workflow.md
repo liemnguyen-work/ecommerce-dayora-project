@@ -1,119 +1,109 @@
 # Quy trình nghiệp vụ DAYORA
 
-## 1. Tổng quan
+> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
 
-DAYORA có hai luồng chính: tạo bộ và mua bằng Kit Builder; mua từng sản phẩm. Hai luồng dùng chung giỏ hàng, checkout, thanh toán và xử lý đơn.
 
-Các bên tham gia: khách chưa đăng nhập hoặc khách hàng, hệ thống DAYORA, SePay Test mode và quản trị viên. Quyền truy cập theo [user-roles.md](user-roles.md); phạm vi và tiêu chí nghiệm thu theo [REQUIREMENTS.md](../REQUIREMENTS.md).
+Tài liệu mô tả luồng xử lý theo mã nguồn tại nhánh đang xem, cập nhật ngày 16/12/2026. Quyền của Guest, Customer và Admin được trình bày tại [user-roles](user-roles.md). Kết quả kiểm thử và các mốc triển khai được lưu riêng, không suy ra từ sơ đồ nghiệp vụ.
 
-Khách chưa đăng nhập được xem sản phẩm và dùng Builder, cần đăng nhập trước khi thêm giỏ và đặt hàng. Hệ thống giữ lựa chọn qua đăng nhập và kiểm tra lại dữ liệu trước thao tác tiếp theo.
+## 1. Hai luồng mua hàng
 
-Các quy trình dưới đây là đặc tả dự kiến, không phải minh chứng chức năng đã chạy thành công.
+DAYORA hỗ trợ mua lẻ và tạo bộ bằng Kit Builder. Hai luồng cùng sử dụng giỏ, preview, checkout, SePay và xử lý đơn. Guest được xem sản phẩm và tạo bộ, cần đăng nhập trước thao tác giỏ/đặt hàng. Frontend giữ lựa chọn qua bước đăng nhập và backend kiểm tra lại khi tiếp tục.
 
-## 2. Tạo bộ và mua hàng bằng Kit Builder
+```mermaid
+flowchart TD
+    A["Tra cứu và xem sản phẩm"] --> C["Đăng nhập khi cần thêm giỏ"]
+    B["Tạo và điều chỉnh bộ Kit"] --> C
+    C --> D["Giỏ hàng"]
+    D --> E["Preview giá, voucher và phí giao"]
+    E --> F["Xác nhận và tạo đơn"]
+    F --> G["QR SePay Test mode"]
+    G --> H["Backend xác minh webhook"]
+    H --> I["Quản trị xử lý và giao hàng"]
+    I --> J["Theo dõi và đánh giá đủ điều kiện"]
+```
 
-1. Khách chọn picnic ăn nhẹ, hẹn hò buổi chiều hoặc đi biển trong ngày.
-2. Khách nhập số người từ 1 đến 8, ngân sách và lượng hoặc sức chứa của đồ đã có.
-3. DAYORA kiểm tra đầu vào; nếu sai hoặc thiếu thì báo trường cần sửa.
-4. Builder xác định nhu cầu theo tình huống, tính phần còn thiếu theo công dụng và sức chứa. Phân biệt món theo người, dùng chung, thiết yếu và tùy chọn.
-5. Hệ thống lựa chọn sản phẩm còn bán và đủ tồn, hiển thị số lượng, lý do, thành phần chi phí và tình trạng phù hợp ngân sách. Phí chưa có địa chỉ được ghi tạm tính.
-6. Khách xem và thay món. Hệ thống tính lại số lượng, sức chứa, tồn và chi phí; cảnh báo vượt ngân sách hoặc thiếu món thiết yếu, không tự tăng ngân sách.
-7. Nếu chưa đăng nhập, khách đăng nhập hoặc đăng ký. Hệ thống khôi phục lựa chọn và kiểm tra lại trước khi thêm sản phẩm vào giỏ.
-8. Khách thêm bộ vào giỏ, điều chỉnh số lượng, xóa món hoặc dùng voucher. Bộ được hiển thị đúng tình trạng sau thay đổi, không tiếp tục gọi là đầy đủ khi đã bỏ món thiết yếu.
-9. Khách tiếp tục checkout và xử lý đơn theo mục 4.
+Sơ đồ thể hiện nhánh thành công chính. Nhánh hủy, hết hạn và đối soát nằm ở mục 5.
 
-Nếu không có bộ đáp ứng điều kiện, hệ thống giải thích nguyên nhân như thiếu hàng hoặc ngân sách chưa đủ; cho khách điều chỉnh đầu vào hoặc mua lẻ. Không tự bỏ món thiết yếu để tạo kết quả có vẻ phù hợp.
+## 2. Tạo bộ đồ dùng
 
-## 3. Mua lẻ
+1. Khách chọn tình huống `PICNIC`, `DATE` hoặc `BEACH`, nhập 1–8 người, ngân sách tùy chọn và đồ mang sẵn.
+2. Khách có thể nhập mô tả để AI hỗ trợ điền/cập nhật biểu mẫu. Backend kiểm tra dữ liệu AI, giao diện hỏi bổ sung khi thiếu thông tin. Khách vẫn chỉnh tay được.
+3. KitService lấy quy tắc `PUBLISHED` và SKU đang bán. Engine tính nhu cầu theo người, định lượng hoặc sức chứa, trừ phần đã có và phân biệt thiết yếu/tùy chọn.
+4. Hệ thống trả sản phẩm, số lượng, lý do, chi phí và cảnh báo. Món đã mang đủ không bị hiển thị như một yêu cầu phải mua thêm.
+5. Khách đổi món hoặc số lượng. Hệ thống tính lại và báo vượt ngân sách, không tự nâng ngân sách. Thao tác nâng ngân sách được thực hiện khi khách chủ động xác nhận.
+6. Khách đăng nhập nếu cần, sau đó thêm bộ bằng API giỏ bulk. Backend kiểm tra sản phẩm, tồn, phiên bản và dữ liệu Kit theo yêu cầu của luồng.
 
-1. Khách truy cập trang chủ, danh mục hoặc tìm kiếm, lọc, sắp xếp sản phẩm.
-2. Khách xem chi tiết, chọn biến thể và số lượng.
-3. Nếu cần, khách đăng nhập; lựa chọn liên quan được giữ và kiểm tra lại.
-4. Khách thêm sản phẩm vào giỏ, có thể quay lại mua thêm.
-5. Khách điều chỉnh giỏ, sử dụng voucher và xem tổng tiền.
-6. Khách tiếp tục checkout và xử lý đơn theo mục 4.
+AI diễn giải nhu cầu, không quyết định giá, tồn hay trạng thái đơn. Ví dụ minh họa: nhóm năm người đã có một thảm đủ bốn chỗ thì còn thiếu một chỗ ngồi. Số sản phẩm phải mua tiếp được tính theo sức chứa SKU được chọn, không mặc định năm người cần năm thảm.
 
-## 4. Checkout, thanh toán và xử lý đơn dùng chung
+Nguồn: [KitBuilderPage](../apps/web/src/pages/KitBuilderPage.tsx), [KitService](../apps/api/src/kit/kit.service.ts), [kit-engine](../apps/api/src/kit/kit-engine.ts), [KitAiService](../apps/api/src/kit/kit-ai.service.ts).
 
-### 4.1. Xác nhận thông tin
+## 3. Mua lẻ và quản lý giỏ
 
-Khách nhập người nhận, liên hệ và địa chỉ. Backend kiểm tra dữ liệu, tính phí theo bảng quy tắc và kiểm tra điều kiện voucher.
+Khách tra cứu, lọc/sắp xếp, xem chi tiết và chọn SKU/số lượng. Sau khi đăng nhập, API thêm hàng vào giỏ thuộc tài khoản. Khi thêm hoặc sửa, backend kiểm tra số lượng cộng dồn trên cùng SKU và tồn khả dụng `stock - reserved`.
 
-Backend tự xác định lại giá, tồn, ưu đãi và tổng, không tin tổng tiền do React gửi lên. Giỏ trống hoặc dữ liệu không hợp lệ không được tạo đơn.
+Khách có thể sửa số lượng, xóa dòng và xem gợi ý mua thêm. Khi sửa các dòng Kit, hệ thống kiểm tra lại thông tin bộ liên quan ở các bước tiếp theo. Không coi trạng thái “đủ” của kết quả cũ là xác nhận cho một giỏ đã thay đổi.
 
-Nếu có thay đổi, hệ thống hiển thị và yêu cầu khách xác nhận lại. Với bộ từ Builder, thông báo rõ nếu tổng sau phí vượt ngân sách hoặc thành phần không còn đủ.
+Nguồn: [CatalogService](../apps/api/src/catalog/catalog.service.ts), [CartService](../apps/api/src/cart/cart.service.ts), [CartPage](../apps/web/src/pages/CartPage.tsx).
 
-### 4.2. Tạo đơn
+## 4. Preview và tạo đơn
 
-Sau xác nhận, hệ thống tạo đơn và lưu dữ liệu đã chốt: sản phẩm, biến thể, số lượng, đơn giá, giảm giá, phí, tổng và thông tin Builder liên quan.
+### 4.1. Đối chiếu thông tin
 
-Kiểm tra và cập nhật tồn, voucher theo chính sách được thống nhất, có cơ chế ngăn hai đơn cùng sử dụng lượng hàng cuối hoặc vượt giới hạn voucher. Thao tác xác nhận lặp không tạo nhiều đơn ngoài ý muốn.
+Khách nhập người nhận, liên hệ và địa chỉ. `POST /api/orders/preview` đọc giỏ từ tài khoản, tính lại giá và điều kiện voucher. Phí giao lấy theo `ShippingRate` và vùng xác định bởi logic shipping. Khi chưa đủ địa chỉ, chi phí liên quan được ghi là tạm tính.
 
-Thời điểm giữ, trừ, hoàn tồn và thời hạn đơn chờ phải được chốt trước khi lập trình; tài liệu này không tự đặt giá trị thời hạn.
+**Tổng thực trả = Tiền hàng − Giảm giá + Phí giao hàng.**
 
-### 4.3. Thanh toán SePay Test mode
+Frontend gửi dữ liệu đã xác nhận khi tạo đơn. Backend tính lại và so sánh, trả `CONFIRM_REQUIRED` nếu cần xác nhận preview mới. Giá và tổng từ trình duyệt không được dùng làm căn cứ duy nhất.
 
-Backend tạo thông tin QR chuyển khoản cho đơn của khách, kèm số tiền và nội dung mã đơn. Khách thực hiện giao dịch mô phỏng trong SePay Test mode khi phát triển.
+### 4.2. Chốt dữ liệu và giữ hàng
 
-Khi nhận webhook, Backend xác thực khóa Apikey, giao dịch tiền vào, số tài khoản, mã đơn, số tiền và trạng thái trước khi cập nhật. Trình duyệt chỉ hỏi lại trạng thái đơn từ API; không tự ghi nhận đã trả tiền.
+Trong transaction, backend kiểm tra phiên bản/dữ liệu Kit, điều kiện voucher và tồn. Cập nhật giữ tồn có điều kiện, tạo Order/OrderItem, ghi lượt voucher, nhật ký và loại bỏ đúng dòng giỏ đã chốt. Lỗi trong transaction làm các thay đổi liên quan được rollback.
 
-Thông báo lặp phải được xử lý nhất quán, không ghi nhận tiền hoặc cập nhật tồn nhiều lần. Nếu khách không chuyển khoản thì không có webhook thành công; đơn hết hạn hoặc bị hủy theo trạng thái thực tế. Webhook đến muộn được xử lý theo D07.
+Đơn bắt đầu ở `PENDING_PAYMENT/UNPAID`, giữ hàng **15 phút** qua `reserveExpiresAt`. Dòng đơn lưu snapshot sản phẩm/giá. Dòng thuộc bộ có các trường phiên bản quy tắc và dữ liệu đầu vào Kit theo xử lý checkout.
 
-### 4.4. Xử lý và giao hàng
+Nguồn: [OrdersService](../apps/api/src/orders/orders.service.ts), [CheckoutService](../apps/api/src/orders/checkout.service.ts), [schema](../apps/api/prisma/schema.prisma).
 
-Quản trị viên xem và xử lý đơn theo trạng thái hợp lệ, cập nhật tiến độ giao hàng. Không tự bỏ qua các điều kiện nghiệp vụ hoặc ghi nhận đã thanh toán khi thiếu căn cứ.
+## 5. Thanh toán, hủy và hết hạn
 
-Trạng thái thanh toán được quản lý riêng với trạng thái giao hàng. Phí giao được lưu vào đơn; hiện chưa tích hợp API vận chuyển.
+### 5.1. SePay Test mode
 
-### 4.5. Theo dõi và đánh giá
+Khách lấy QR cho đơn của mình. Backend trả thông tin chuyển khoản theo số tiền, mã đơn và hạn hiện tại. SePay gửi webhook về backend, nơi kiểm tra Apikey, chiều tiền vào, tài khoản, mã đơn, số tiền và trạng thái.
 
-Khách xem chi tiết, lịch sử và trạng thái đơn của mình. Backend kiểm tra quyền sở hữu ở mỗi thao tác cần bảo vệ.
+Sự kiện được lưu trong `PaymentWebhookEvent`. Khi đủ điều kiện, backend cập nhật thanh toán, đơn, tồn và nhật ký trong transaction. Browser chỉ hỏi lại `GET /api/orders/:id` rồi hiển thị kết quả.
 
-Khách được đánh giá sản phẩm khi đủ điều kiện sau mua. Điều kiện trạng thái, số lần và quyền chỉnh sửa được xác định trong yêu cầu trước khi triển khai.
+### 5.2. Ngoại lệ
 
-## 5. Quy tắc số lượng và ngân sách
+| Tình huống | Hành vi theo service hiện tại |
+| --- | --- |
+| Khách tự hủy | Chỉ đơn thuộc mình còn `PENDING_PAYMENT/UNPAID`, giải phóng tồn giữ và lượt voucher, ghi log |
+| Hết 15 phút chưa trả tiền | Tiến trình hết hạn chuyển `CANCELLED/EXPIRED`, giải phóng tồn giữ và lượt voucher |
+| Webhook gửi lại cùng giao dịch | Dựa vào mã giao dịch duy nhất, không trừ tồn hoặc ghi nhận tiền lần hai |
+| Webhook không khớp một đơn | Lưu sự kiện `UNMATCHED`, không tạo đơn giả để gắn giao dịch |
+| Chuyển lệch tiền hoặc có giao dịch bổ sung cho đơn đã trả | Lưu thông tin và đánh dấu `RECONCILE` để đối soát |
+| Tiền đến sau khi đơn hết hạn | Kiểm tra khả năng thực hiện lại về tồn và lượt voucher, sau đó xác nhận hoặc ghi yêu cầu hoàn thủ công |
+| Tiền đến sau khi khách đã tự hủy | Ghi nhận tiền và yêu cầu hoàn thủ công, không tự phục hồi đơn để giao |
+| Lưu dữ liệu webhook lỗi | Trả lỗi, không báo thành công trước khi dữ liệu xử lý được lưu |
 
-Món theo người được tính từ định lượng còn thiếu. Món dùng chung được tính từ sức chứa còn thiếu và làm tròn lên theo sức chứa mỗi sản phẩm; không tạo số lượng mua âm.
+Nguồn: [CheckoutService](../apps/api/src/orders/checkout.service.ts), [SepayQrService](../apps/api/src/payments/sepay-qr.service.ts), [SepayWebhookService](../apps/api/src/payments/sepay-webhook.service.ts). Các yêu cầu hoàn thủ công không đồng nghĩa đã có API tự động chuyển tiền hoàn.
 
-Ví dụ dữ liệu giả định: nhóm 5 người, một thảm đủ cho 4 người thì cần 2 thảm khi chưa có. Nếu đã có một thảm cùng công dụng cho 4 người, cần thêm 1 thảm. Sức chứa phải có căn cứ hoặc nhãn giả định, không suy số người chỉ từ kích thước.
+## 6. Quản trị, giao hàng và đánh giá
 
-**Tổng thực trả = Tiền hàng - Giảm giá + Phí giao hàng.**
+Admin đọc và lọc đơn, cập nhật trạng thái theo điều kiện của service. Trạng thái tiền tách khỏi trạng thái giao hàng. Luồng giao hàng chính là `NOT_SHIPPED → PREPARING → SHIPPING → DELIVERED`, với nhánh `RETURNED` từ `SHIPPING`. Đơn cần `CONFIRMED` để cập nhật giao hàng theo bảng chuyển trạng thái.
 
-Ngân sách là mục tiêu tổng thực trả, không tự chuyển thành ngân sách chỉ tính tiền hàng. Chưa có địa chỉ thì phí và tổng liên quan là tạm tính; sau đó phải tính lại.
+Khi giao thành công, service đặt `shippingStatus = DELIVERED` và `status = COMPLETED`, ghi nhật ký. Hủy đơn quản trị có điều kiện riêng theo trạng thái hiện tại. Nếu hủy đơn đã trả tiền, tồn được xử lý và ghi chú yêu cầu hoàn thủ công.
 
-Quy tắc chọn SKU, ưu tiên món và hành vi khi khách chủ động vượt ngân sách phải được chốt. Không coi thuật toán tham lam không tìm thấy phương án là bằng chứng chắc chắn không tồn tại bộ phù hợp nếu chưa kiểm chứng khả năng tìm kiếm của thuật toán.
+Khách chỉ đánh giá sản phẩm nằm trong đơn thuộc mình khi `PAID` và `DELIVERED`. Điểm từ 1–5, nội dung có giới hạn và không chấp nhận thẻ script theo DTO. Ràng buộc `(userId, productId, orderId)` ngăn đánh giá trùng. Admin được xem/xóa đánh giá, khách hiện không có API sửa/xóa đánh giá.
 
-## 6. Ngoại lệ chính
+Nguồn: [AdminOrdersService](../apps/api/src/admin-orders/admin-orders.service.ts), [ReviewsService](../apps/api/src/reviews/reviews.service.ts), [ReviewsDto](../apps/api/src/reviews/reviews.dto.ts).
 
-| Tình huống | Cách xử lý |
-| :--- | :--- |
-| Đầu vào không hợp lệ | Báo rõ trường sai; chưa tính bộ hoặc tạo đơn từ dữ liệu không hợp lệ. |
-| Đồ đã có đủ nhu cầu | Thông báo phù hợp; không buộc khách mua thêm hoặc tạo số lượng âm. |
-| Không tìm được bộ | Nêu điều kiện chưa đáp ứng và giới hạn kết quả tìm; không tự tăng ngân sách hoặc bỏ món thiết yếu. |
-| Thiếu tồn | Báo món thiếu hoặc thay thế phù hợp; kiểm tra lại trước chốt đơn. |
-| Xóa món thiết yếu | Có thể mua các món riêng, nhưng không hiển thị bộ là đầy đủ. |
-| Giá, tồn, voucher hoặc phí đổi | Tính lại, thông báo và yêu cầu xác nhận trước hoàn tất. |
-| Voucher không hợp lệ | Không áp dụng; báo nguyên nhân và cập nhật tổng. |
-| Thanh toán lỗi, hủy hoặc không hợp lệ | Không tự ghi nhận đã thanh toán; xử lý đơn, tồn và voucher theo chính sách. |
-| Thông báo hoặc thao tác lặp | Không tạo đơn, ghi nhận tiền, trừ hoặc hoàn tồn nhiều lần. |
-| Kết quả thanh toán đến muộn | Xác minh với trạng thái đơn hiện tại và chính sách xử lý; không tự đổi về thành công chỉ từ màn hình khách. |
-| Truy cập dữ liệu người khác | Từ chối tại Backend, không thay đổi dữ liệu. |
+## 7. Quy tắc và vận hành
 
-## 7. Sơ đồ và minh chứng thiết kế
+Admin quản trị RuleSet theo bản nháp và thao tác phát hành. Builder đọc bản `PUBLISHED` mới nhất. Khi checkout, thông tin Kit được đối chiếu với phiên bản được phép, đồng thời đơn đã chốt giữ snapshot thay vì tính lại theo quy tắc tương lai.
 
-Tài liệu nhóm đã có hai sơ đồ BPMN cho mua bằng Builder và mua lẻ:
+Phí giao hiện do backend tính theo bảng dữ liệu và vùng, chưa phải luồng tạo vận đơn với đơn vị vận chuyển. Hướng dẫn vận hành, môi trường và biến cấu hình nằm trong [RUNBOOK](RUNBOOK.md) và [SETUP](SETUP.md).
 
-[Bản sơ đồ nhóm cung cấp](https://drive.google.com/file/d/1ZsrXA9Tg8GIWAY6LCSLZQuAWME2325tv/view?usp=sharing).
+## 8. Sơ đồ tham khảo và nguồn đối chiếu
 
-Cần đối chiếu bản sơ đồ với chính sách đăng nhập, giỏ hàng và thanh toán hiện tại trước dùng làm thiết kế cuối. Trong đợt này chưa xác minh lại quyền truy cập và chưa sao chép ảnh sơ đồ vào repository; mô tả bước ở trên là căn cứ đọc trực tiếp.
+Nhóm từng cung cấp [hai sơ đồ BPMN](https://drive.google.com/file/d/1ZsrXA9Tg8GIWAY6LCSLZQuAWME2325tv/view?usp=sharing). Liên kết được giữ làm nguồn thiết kế, không ghi rằng bản BPMN ngoài repo đã được cập nhật theo lượt sửa này.
 
-## 8. Chính sách còn cần chốt
-
-* Cách giữ bộ nháp và xử lý khi đăng nhập thất bại hoặc quy tắc thay phiên bản.
-* Cách nhóm các dòng giỏ từ Builder và cảnh báo sau khi sửa hoặc xóa.
-* Bảng định lượng, chọn SKU, ưu tiên món và giới hạn thuật toán.
-* Bảng phí, làm tròn, điều kiện và thứ tự áp dụng ưu đãi.
-* Trạng thái đơn, thời điểm giữ/trừ/hoàn tồn, hạn thanh toán, hủy và thanh toán đến muộn.
-* Điều kiện đánh giá sau mua và quyền hủy đơn của khách.
-
-Sau khi xác nhận, cập nhật đồng bộ REQUIREMENTS.md, tài liệu này, sơ đồ, API và ca kiểm thử. Không tự coi các chính sách còn mở là đã được nhóm phê duyệt.
+Mô tả hiện tại dựa trên các service đã dẫn trong từng mục, [API-CONTRACT](API-CONTRACT.md) và [kiến trúc hệ thống](ARCHITECTURE.md). Checklist/email nhắc và tích hợp vận chuyển bên ngoài chỉ được đưa vào quy trình khi có triển khai tương ứng, không mặc định thuộc luồng đang có.

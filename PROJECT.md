@@ -23,9 +23,13 @@ Chuẩn bị Node.js 24 và npm theo [SETUP](docs/SETUP.md) / cấu hình CI. Ha
 2. Sao chép `apps/api/.env.example` → `apps/api/.env` và `apps/web/.env.example` → `apps/web/.env`; nhận giá trị qua kho khóa/kênh riêng. Chỉ dùng khóa công khai cho VITE_*, không commit .env.
 3. `npm run prisma:generate -w api` — sinh Prisma Client trước khi chạy API trên máy mới.
 4. Chạy hai terminal: `npm run dev:api` và `npm run dev:web`. Cổng mặc định của mẫu cấu hình: API 3000, web 5173.
-5. `npm test` — test API; `npm run lint` và `npm run build` — chạy các workspace. Kiểm thử chọn file: `npm test -w api -- <file-test>`.
+5. `npm test` — test API. `npm run test -w web` — unit frontend. `npm run test:ui -w web` — kiểm tra Playwright. `npm run lint` và `npm run build` chạy các workspace. Kiểm thử chọn file API: `npm test -w api -- <file-test>`.
 
 Không tự chạy seed/migration trên database dùng chung. Dùng quy trình được duyệt trong [SETUP](docs/SETUP.md) và [RUNBOOK](docs/RUNBOOK.md).
+
+## Tài liệu hiện hành
+
+[README](README.md) là hướng dẫn tổng quan, [ARCHITECTURE](docs/ARCHITECTURE.md) mô tả kiến trúc/mô hình dữ liệu và các luồng trong mã nguồn. [business-workflow](docs/business-workflow.md) và [user-roles](docs/user-roles.md) mô tả nghiệp vụ, quyền hiện có. Phần cập nhật Kit AI được đối chiếu theo nhánh/commit và [biên bản](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/8ebd8787d303bdcbd10106b10aa97d0b7e01702a/docs/testing/KIT-AI-EXPERIENCE.md). Các mốc tiến độ ngày 11/12 ở trên là lịch sử tham chiếu, không kết luận trạng thái task hiện tại.
 
 ## Công cụ tài liệu đồ án
 - Codex đọc `AGENTS.md`; hướng dẫn mở phiên tại [AI-SETUP](docs/AI-SETUP.md).

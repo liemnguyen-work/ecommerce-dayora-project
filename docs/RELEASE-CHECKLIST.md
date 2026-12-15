@@ -6,8 +6,8 @@ tags: [release, p7]
 Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (báo cáo). Đánh dấu khi có bằng chứng, ghi commit hoặc link.
 
 ## Link (phải sống tới khi có điểm)
-- [ ] Website: <URL-web-cua-nhom>
-- [ ] API: <URL-API-cua-nhom>/api/health (gói free có thể ngủ; gọi trước khi demo)
+- [ ] Website: [DAYORA trên Vercel](https://ecommerce-dayora-project.vercel.app/)
+- [ ] API: [Render health](https://ecommerce-dayora-project.onrender.com/api/health) và [health qua Vercel](https://ecommerce-dayora-project.vercel.app/api/health). Ghi SHA đang chạy trước buổi demo
 - [ ] GitHub: https://github.com/liemnguyen-work/ecommerce-dayora-project
 - [ ] Google Drive phụ lục (báo cáo, video, ảnh): ______
 - [ ] Kiểm lại cả 4 link vào ngày nộp và ngày bảo vệ
@@ -20,7 +20,7 @@ Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (
 
 ## Chức năng (không còn lỗi chặn mua)
 - [ ] AC01 đi trọn: chọn hàng → giỏ → checkout → QR → giao dịch SePay Test mode → webhook → đơn "Đã thanh toán"
-- [ ] Kit Builder đưa bộ vào giỏ, kể cả khi chưa đăng nhập
+- [ ] Kit Builder giữ lựa chọn của Guest qua đăng nhập, kiểm tra lại rồi thêm vào giỏ. Không demo như guest checkout
 - [ ] Không còn lỗi Critical/High mở sau usability ([USABILITY](testing/USABILITY.md))
 - [ ] Tài khoản demo khách + admin ghi trong phụ lục, mật khẩu riêng cho buổi chấm
 - [ ] Biến môi trường trên nền tảng deploy đủ, không dán khóa vào chat hay commit
@@ -34,7 +34,7 @@ Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (
 ## Báo cáo và phụ lục
 - [ ] File Word đặt tên theo quy định
 - [ ] Bảng đánh giá mức độ tham gia chi tiết từng người
-- [ ] Chương 3 mỗi chức năng đủ 11 mục ([REPORT-OUTLINE](REPORT-OUTLINE.md))
+- [ ] Chương 3 đối chiếu đủ các khía cạnh yêu cầu, thiết kế, dữ liệu, xử lý, code/giải thích, trước/sau, kiểm tra và AI hỗ trợ theo [REPORT-OUTLINE](REPORT-OUTLINE.md)
 - [ ] Phụ lục đủ mục theo REPORT-OUTLINE
 - [ ] Đạo văn dưới ngưỡng của LMS
 - [ ] Nhật ký AI mỗi người tự ghi ([quy tắc ghi log](ai-logs/ai-logging-rules.md)), `AI_USAGE_LOG.md` dẫn đủ 8 log
@@ -44,3 +44,14 @@ Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (
 - [ ] Video dự phòng luồng AC01 và Kit Builder (≤ 3 phút)
 - [ ] Mỗi người tập một bài sửa đơn giản + một bài nâng cao trong module mình ([DEMO-SCRIPT](DEMO-SCRIPT.md))
 - [ ] Trình bày 10–15 phút, bấm giờ khi tập
+
+
+## Đối chiếu phiên bản và tài liệu trước bàn giao
+
+- [ ] README, kiến trúc, nghiệp vụ và quyền khớp với commit được nộp.
+- [ ] Backend đã hỗ trợ API mà frontend đang dùng, đối chiếu SHA nguồn và `/api/health`.
+- [ ] Bản sửa Kit AI được đối chiếu đúng nhánh/commit, không mặc định push nhánh là đã triển khai website chính thức.
+- [ ] Minh chứng phân biệt dữ liệu/API mô phỏng, tự kiểm kỹ thuật và kết quả QA.
+- [ ] Không đổi lịch sử log, kết quả QA hoặc đánh dấu đạt khi chưa có bằng chứng.
+
+Việc điền URL trong checklist không đánh dấu kiểm tra thành công. Link Drive/phụ lục, Figma và tài khoản trình bày lấy đúng bản nhóm dùng khi nộp, không tự tạo hoặc đoán giá trị.

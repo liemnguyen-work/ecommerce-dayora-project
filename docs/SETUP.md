@@ -1,5 +1,8 @@
 # Cài đặt DAYORA trên máy mới
 
+> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
+
+
 Hướng dẫn dành cho thành viên chạy web và API trên Windows bằng Git Bash. Thực hiện các lệnh tại thư mục gốc repo `ecommerce-dayora-project`, trừ khi có ghi khác.
 
 Chuẩn bị quyền truy cập repo và hai chuỗi kết nối tới DB thử riêng. Người phụ trách gửi thông tin kết nối qua kênh riêng.
@@ -234,10 +237,10 @@ curl -i http://localhost:3000/api/health
 Kết quả mong đợi là HTTP `200` và:
 
 ```json
-{"status":"ok","service":"dayora-api"}
+{"status":"ok","service":"dayora-api","sha":"local"}
 ```
 
-Ghi riêng kết quả khởi động API, phản hồi health và kết quả migration/seed đã thực hiện.
+Trên Render, trường `sha` lấy bảy ký tự đầu của `RENDER_GIT_COMMIT`. Ghi riêng kết quả khởi động API, phản hồi health và kết quả migration/seed đã thực hiện.
 
 ### Cửa sổ thứ hai — Web
 
@@ -286,8 +289,11 @@ Tại thư mục gốc repo, chạy:
 ```bash
 npm run lint &&
 npm test &&
+npm run test -w web &&
 npm run build
 ```
+
+Lệnh `npm test` tại gốc chỉ chạy backend. Khi cần kiểm tra UI, cài Chromium bằng `npm exec -w web -- playwright install chromium`, sau đó chạy `npm run test:ui -w web`. Riêng Kit AI dùng `npm run test:ui -w web -- --config playwright.kit-ai.config.ts`. Các lệnh này là hướng dẫn chạy, không ghi thành ca QA đã đạt.
 
 Sau đó kiểm tra:
 
@@ -322,3 +328,12 @@ Kết quả lint, test và build cần đi kèm bằng chứng thử hướng d�
 | Web gọi API lỗi | Kiểm tra API đang chạy, xem Network và đối chiếu `VITE_API_URL=http://localhost:3000/api`. Khởi động lại Vite sau khi sửa `.env`. |
 
 Khi nhờ hỗ trợ, gửi lệnh gây lỗi và thông báo đã che thông tin nhạy cảm. Minh chứng cần thể hiện đúng SHA, thao tác và kết quả thực tế.
+
+
+## 9. Dịch vụ AI và OAuth khi chạy local
+
+Kit Builder bằng biểu mẫu dùng quy tắc đã phát hành và dữ liệu SKU. Nhập nhu cầu bằng AI cần `GEMINI_API_KEY` ở backend, có thể cấu hình `GEMINI_MODEL` theo môi trường. Khi AI không khả dụng, tiếp tục bằng biểu mẫu. Không đặt khóa Gemini trong biến `VITE_*`.
+
+Đăng nhập OAuth cần `SUPABASE_URL`, `SUPABASE_ANON_KEY` ở API và các biến công khai `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` ở web. Cấu hình provider và URL `/dang-nhap/callback` theo [RUNBOOK](RUNBOOK.md). Không suy OAuth đã chạy chỉ vì có hai biến này.
+
+Nếu dùng bản preview với AI/API mô phỏng, ghi rõ chế độ này trong minh chứng và không coi là kết quả gọi Gemini thật. Xem [biên bản Kit AI](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/8ebd8787d303bdcbd10106b10aa97d0b7e01702a/docs/testing/KIT-AI-EXPERIENCE.md) và [README](../README.md).

@@ -1,79 +1,69 @@
 # Vai trò và quyền người dùng DAYORA
 
-## 1. Tổng quan
+> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
 
-DAYORA có ba nhóm truy cập: khách chưa đăng nhập, khách hàng có tài khoản và quản trị viên. Khách chưa đăng nhập là trạng thái truy cập công khai; quyền khách hàng và quản trị được kiểm tra theo tài khoản.
 
-Tài liệu này thống nhất với [REQUIREMENTS.md](../REQUIREMENTS.md). Vai trò người dùng website khác với vai trò thành viên phát triển trong [PROJECT_PLAN.md](../PROJECT_PLAN.md).
+Tài liệu đối chiếu controller, guard và service của nhánh đang xem, cập nhật ngày 16/12/2026. Phạm vi chức năng theo [REQUIREMENTS](../REQUIREMENTS.md). Đây là mô tả quyền trong ứng dụng, không phải phân công thành viên phát triển.
 
-## 2. Bảng vai trò
+## 1. Ba nhóm truy cập
 
-| Vai trò | Nhiệm vụ chính | Quyền dự kiến |
-| :--- | :--- | :--- |
-| Khách chưa đăng nhập | Tìm hiểu sản phẩm và chuẩn bị bộ đồ dùng. | Xem nội dung công khai, tìm kiếm, lọc, sắp xếp, xem chi tiết và sử dụng Kit Builder; đăng ký hoặc đăng nhập. |
-| Khách hàng | Mua hàng, quản lý thông tin và theo dõi đơn của mình. | Quản lý hồ sơ, giỏ, voucher, checkout, thanh toán, lịch sử, trạng thái đơn, sản phẩm đã xem và đánh giá đủ điều kiện. |
-| Quản trị viên | Quản lý dữ liệu và hoạt động cửa hàng. | Quản lý sản phẩm, danh mục, nhóm hàng, user, đơn, tồn, ưu đãi, voucher, quy tắc Builder và dashboard. |
+Schema có hai giá trị `Role`: `CUSTOMER` và `ADMIN`. **Guest** là trạng thái chưa đăng nhập, không phải giá trị Role thứ ba trong database.
 
-## 3. Khách chưa đăng nhập
+| Nhóm | Quyền chính | Giới hạn |
+| --- | --- | --- |
+| Guest | Xem nội dung công khai, catalog, đánh giá, tìm kiếm/lọc, dùng Kit Builder và trợ lý AI khi dịch vụ được cấu hình | Cần đăng nhập để dùng giỏ, tạo đơn và dữ liệu tài khoản |
+| Customer | Dữ liệu công khai, hồ sơ, giỏ, checkout, đơn, thanh toán, lịch sử xem và đánh giá đủ điều kiện | Chỉ truy cập tài nguyên thuộc mình, không gọi API quản trị |
+| Admin | Quản trị sản phẩm/nhóm hàng/tồn, người dùng, đơn, voucher, khuyến mãi, đánh giá, quy tắc và dashboard | Vẫn chịu kiểm tra dữ liệu, trạng thái và nghiệp vụ tại backend |
 
-Được xem trang chủ, danh mục, giá, biến thể, thông số, đánh giá công khai và sản phẩm liên quan; tìm kiếm, lọc, sắp xếp.
+## 2. Guest và lựa chọn đang làm
 
-Được nhập nhu cầu, xem và điều chỉnh bộ gợi ý từ Kit Builder. Không được truy cập dữ liệu riêng của khách hàng hoặc chức năng quản trị.
+Guest được xem và điều chỉnh bộ đồ dùng trước khi đăng nhập. Khi cần thêm bộ hoặc sản phẩm vào giỏ, frontend lưu lựa chọn tạm qua `sessionStorage`, chuyển tới đăng nhập rồi gửi lại yêu cầu. Backend kiểm tra lại đầu vào, giá trị Kit và tồn kho tại thời điểm thêm.
 
-Theo phạm vi hiện tại, phải đăng nhập trước khi dùng giỏ hàng và đặt hàng. Bộ đang tạo được giữ qua bước đăng nhập và được kiểm tra lại trước khi thêm vào giỏ. Chưa áp dụng guest checkout.
+Guest không có quyền đọc/sửa giỏ, đơn hoặc hồ sơ của khách hàng. DAYORA hiện không cung cấp guest checkout.
 
-## 4. Khách hàng có tài khoản
+Nguồn: [KitBuilderPage](../apps/web/src/pages/KitBuilderPage.tsx), [ProductPage](../apps/web/src/pages/ProductPage.tsx), [CartController](../apps/api/src/cart/cart.controller.ts).
 
-Được dùng chức năng công khai và:
+## 3. Customer
 
-* Đăng nhập, đăng xuất và cập nhật hồ sơ của mình.
-* Xem sản phẩm đã xem, lịch sử mua và trạng thái đơn của mình.
-* Thêm sản phẩm mua lẻ hoặc bộ từ Builder vào giỏ; sửa số lượng và xóa.
-* Áp dụng voucher đủ điều kiện, nhập địa chỉ, xem phí và tổng tiền.
-* Đặt hàng, thanh toán thử nghiệm và xem kết quả của đơn mình.
-* Đánh giá sản phẩm khi đáp ứng điều kiện sau mua đã được xác định.
+- Đăng nhập/đăng xuất, đọc và cập nhật hồ sơ theo API cho phép.
+- Quản lý giỏ của mình, thêm mua lẻ hoặc bộ Kit, sửa số lượng và xóa.
+- Xem preview, dùng voucher đủ điều kiện, nhập địa chỉ và tạo đơn.
+- Tạo thông tin QR và theo dõi trạng thái thanh toán của đơn thuộc tài khoản.
+- Xem lịch sử đơn, chi tiết đơn và sản phẩm đã xem.
+- Tự hủy đơn khi đơn của mình còn `PENDING_PAYMENT` và `UNPAID`.
+- Gửi đánh giá cho sản phẩm trong đơn thuộc mình đã `PAID` và `DELIVERED`. Điểm từ 1 đến 5, duy nhất theo `(userId, productId, orderId)`.
 
-Không được xem hoặc sửa hồ sơ, giỏ, đơn của người khác; không tự sửa giá, mức giảm, tồn kho, quyền hoặc trạng thái thanh toán/giao hàng.
+Customer không tự cập nhật giá, mức giảm, tồn kho, vai trò hoặc trạng thái thanh toán/giao hàng. API xem/sửa tài nguyên phải đối chiếu User của phiên, không tin `userId` do client tự khai. API đánh giá hiện không cung cấp quyền sửa/xóa đánh giá cho khách.
 
-Chưa mặc định có quyền hủy đơn ở mọi trạng thái. Chính sách hủy và đánh giá phải được chốt trong yêu cầu trước khi triển khai.
+Nguồn: [JwtAuthGuard](../apps/api/src/auth/auth.guard.ts), [CheckoutService](../apps/api/src/orders/checkout.service.ts), [ReviewsService](../apps/api/src/reviews/reviews.service.ts), [ReviewsController](../apps/api/src/reviews/reviews.controller.ts).
 
-FR18 về checklist và email nhắc chỉ khả dụng nếu được nhóm xác nhận triển khai; không được coi là đã có trong phiên bản đầu.
+## 4. Admin
 
-## 5. Quản trị viên
+- Quản lý danh mục/nhóm hàng, sản phẩm, SKU, giá, trạng thái bán và tồn kho.
+- Tìm kiếm tài khoản và cập nhật trạng thái kích hoạt. API quản lý người dùng hiện không nhận yêu cầu tùy ý thay Role qua `UserStatusDto`.
+- Xem, lọc, xử lý đơn và chuyển trạng thái theo điều kiện hợp lệ, có nhật ký.
+- Quản lý voucher, khuyến mãi và dashboard.
+- Xem, xóa đánh giá qua API quản trị đánh giá.
+- Tạo/sửa bản nháp, phát hành và xem lịch sử quy tắc Kit Builder.
 
-Được thực hiện các nghiệp vụ thuộc quyền:
+Quản trị đơn nhận trường `status` hoặc `shippingStatus`, không cung cấp quyền đánh dấu trực tiếp `paymentStatus = PAID`. Hủy đơn đã thanh toán được ghi kèm yêu cầu hoàn tiền thủ công. Dữ liệu snapshot trên đơn không thay đổi theo giá/quy tắc mới.
 
-* Quản lý sản phẩm, biến thể, danh mục, nhóm hàng và tồn kho.
-* Quản lý người dùng và quyền truy cập theo quy trình được phép.
-* Xem, xử lý đơn và cập nhật trạng thái hợp lệ.
-* Quản lý khuyến mãi, voucher và điều kiện áp dụng.
-* Cấu hình, kiểm tra, phát hành phiên bản quy tắc Builder và xem nhật ký.
-* Xem dashboard theo công thức, trạng thái và khoảng thời gian đã xác định.
+Nguồn: [AdminUsers DTO](../apps/api/src/admin-users/admin-users.dto.ts), [AdminOrdersService](../apps/api/src/admin-orders/admin-orders.service.ts), [AdminRuleSetsController](../apps/api/src/admin-rulesets/admin-rulesets.controller.ts), [ReviewsController](../apps/api/src/reviews/reviews.controller.ts).
 
-Quản trị viên không được bỏ qua kiểm tra nghiệp vụ, làm thay đổi dữ liệu đơn đã chốt theo giá/quy tắc mới hoặc tùy ý ghi nhận thanh toán khi thiếu căn cứ xác minh.
+## 5. Các tác nhân tích hợp
 
-Mật khẩu gốc không được hiển thị. Dữ liệu khách hàng chỉ được truy cập trong phạm vi cần cho nghiệp vụ được giao.
+| Tác nhân | Phạm vi |
+| --- | --- |
+| SePay | Gửi webhook có khóa Apikey, được kiểm tra trước khi cập nhật giao dịch |
+| Gemini | Trả dữ liệu phân tích nhu cầu, backend kiểm tra trước khi dùng |
+| Supabase Auth | Cung cấp danh tính OAuth để backend xác minh và tạo phiên DAYORA |
 
-## 6. Nguyên tắc thực hiện phân quyền
+Các tác nhân này không phải Role của User. Browser không được gán quyền thanh toán chỉ vì đang hiển thị QR hoặc trang kết quả.
 
-React có thể điều chỉnh menu theo quyền, nhưng việc ẩn nút hoặc bảo vệ route phía Frontend không thay thế kiểm tra tại NestJS.
+## 6. Nguyên tắc phân quyền và tài nguyên
 
-Backend xác minh danh tính, quyền và quyền sở hữu tài nguyên ở các API cần bảo vệ. Không tin user ID, vai trò, giá, tổng tiền hoặc trạng thái giao dịch do trình duyệt tự khai.
+`JwtAuthGuard` kiểm tra phiên và tài khoản. Các route quản trị kết hợp `RolesGuard` với `@Roles('ADMIN')`. React điều chỉnh menu theo quyền nhưng không thay thế kiểm tra ở API.
 
-Việc lưu trên PostgreSQL/Supabase không tự bảo đảm quyền ứng dụng. Cấu hình truy cập dữ liệu và Storage phải phù hợp cách sử dụng, không đưa khóa đặc quyền vào Frontend.
+Thông tin ảnh của SKU hiện được lưu bằng `imageUrl` và `imageSource` trong dữ liệu catalog. Tài liệu này không coi đó là bằng chứng đã có API tải tệp lên Storage. Nguồn và quyền sử dụng tài nguyên xem [SOURCE-INVENTORY](SOURCE-INVENTORY.md).
 
-Khách được xem ảnh sản phẩm công khai; quyền tải lên, thay hoặc xóa ảnh sản phẩm chỉ dành cho thao tác quản trị được cấp quyền, có kiểm tra loại và dung lượng tệp.
-
-Mọi thay đổi quyền phải cập nhật yêu cầu, API, giao diện và ca kiểm thử liên quan. Hiện chưa tách thêm vai trò nhân viên kho hoặc bán hàng khi chưa có nhu cầu được xác nhận.
-
-## 7. Tình huống kiểm tra dự kiến
-
-* Khách chưa đăng nhập xem được nội dung công khai nhưng không gọi được API quản trị.
-* Khách phải đăng nhập trước thao tác giỏ/đặt hàng; lựa chọn Builder được khôi phục và kiểm tra lại.
-* Khách A xem, sửa được dữ liệu của mình nhưng không truy cập dữ liệu khách B bằng cách đổi mã trên URL hoặc request.
-* Tài khoản khách không thực hiện được thao tác admin dù gửi yêu cầu trực tiếp.
-* Request tự sửa vai trò, giá hoặc trạng thái thanh toán không được tin cậy.
-* Quản trị viên thực hiện được tác vụ được phép; chuyển trạng thái trái quy trình bị từ chối.
-* Tải/xóa ảnh không đủ quyền bị từ chối và không làm thay đổi dữ liệu.
-
-Đây là tình huống dùng để thiết kế kiểm thử, chưa phải kết quả kiểm thử đã đạt.
+FR18 về checklist và email nhắc là phạm vi nâng cao có điều kiện, không ghi thành quyền đang có. Xem [quy trình nghiệp vụ](business-workflow.md) và [kiến trúc](ARCHITECTURE.md) để đối chiếu các luồng.

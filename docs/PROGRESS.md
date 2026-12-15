@@ -3,6 +3,8 @@ tags: [progress, snapshot]
 ---
 # Tiến độ repo chung — cập nhật tới P6
 
+> Các bảng task/số liệu ngày 11/12 bên dưới là snapshot lịch sử. Cập nhật tài liệu ngày 16/12 tại cuối tệp dẫn tới mô tả kiến trúc/nghiệp vụ hiện hành. Không dùng số liệu lịch sử để kết luận trạng thái QA hoặc môi trường hôm nay.
+
 > Cập nhật ngày 11/12/2026 (UTC+07), theo GitHub của `liemnguyen-work/ecommerce-dayora-project` và nguồn đối chiếu [853917f](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb). [Bảng task](ROADMAP.md) · [Quyết định](DECISIONS.md) · [PR tài liệu P6 #805](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805).
 
 ## Cách đọc trạng thái
@@ -101,3 +103,13 @@ Liêm đã xem demo nhánh feat/catalog-cart-completion và xác nhận giao di�
 ### Bàn giao PR theo yêu cầu PM — 13/12/2026
 
 Liêm yêu cầu push nhánh feat/catalog-cart-completion và mở PR sau khi đã commit b4a957d. Tích hợp main 9acdc5bac8de1daae8214b56ba8d32c770d8362e không conflict; backend 525/525, web unit 18/18, lint/build và strict contract đạt. Web không đổi so với bản UI 36/36; ảnh local được giữ. GitHub CI/reviewer/QA chỉ ghi đạt khi có kết quả thực tế; không tự merge/deploy. Nhật ký nối mục LIEM-20261213-CATALOG-CART-005.
+
+
+## Đồng bộ tài liệu sau README — 16/12/2026
+
+PM xác nhận README ổn và yêu cầu rà tài liệu còn lệch, giữ nguyên code/website. Đã hoàn thiện ARCHITECTURE với quan hệ dữ liệu và các luồng, cập nhật business-workflow/user-roles theo service, bổ sung mục lục, lệnh setup, URL và checklist bàn giao, căn dàn ý báo cáo theo nhóm chức năng DAYORA. Không đánh dấu checklist đã đạt, không sửa snapshot issue, lịch sử triển khai hoặc kết quả QA. Mô tả theo nhánh hiện hành, phần Kit AI đã push tại 8ebd878 chưa được tự ghi là đã merge/deploy. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-008.
+
+
+### Bàn giao tài liệu bằng PR riêng
+
+PM chấp nhận README/tài liệu và yêu cầu commit, push, tạo PR. Nhánh docs/readme-handoff-20261216 xuất phát từ main 6aef82c, giữ nguyên code và dữ liệu QA vừa tích hợp trên main. Phần Kit AI giữ tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013), các liên kết minh chứng của tính năng trỏ tới commit 8ebd878 để không tạo liên kết nội bộ hỏng trước khi merge. Không tự merge hoặc triển khai. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-010.

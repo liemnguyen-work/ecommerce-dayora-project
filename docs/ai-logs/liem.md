@@ -9834,3 +9834,175 @@ Codex thực thi test backend 525/525, web unit 18/18, lint/build PASS, strict c
 ### Kiểm tra và bảo toàn
 
 Giữ nguyên TEST-CASES.md và test nghiệm thu có sẵn so với main tích hợp. Không sửa nội dung log cũ; SHA256 prefix trước khi nối: 60fbfca0091e2b959676f3a7cdff24b32b541934c24c23500e07333ace74a652. Chi tiết kiểm local nằm ở docs/testing/evidence/catalog-cart-completion/pr-validation.json. Chưa ghi push/PR/CI thành công khi chưa thực hiện xong.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-007
+
+* Thời gian ghi: 2026-12-16T00:22:13.359+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Soạn tài liệu / Cập nhật README
+* Liên quan: LIEM-20261215-AI-UX-7B31-006
+
+### Công cụ
+
+Codex, đọc mã nguồn và cấu hình repo, kiểm tra liên kết và npm scripts bằng Node.js, Git diff.
+
+### Mục đích
+
+Viết lại README đầy đủ theo ứng dụng DAYORA hiện tại, thay nội dung dự kiến và bổ sung hướng dẫn sử dụng repo.
+
+### Prompt
+
+Nguyên văn: “giờ mình cần sửa file readme, bạn soạn lại cho đầy đủ cho mình nha”.
+
+### Kết quả đề xuất
+
+Soạn lại README với giới thiệu/phạm vi, chức năng Guest/Customer/Admin, Kit Builder và trợ lý AI, công nghệ, sơ đồ triển khai Mermaid, cấu trúc mã nguồn, cài đặt, biến môi trường, migration/seed trên DB thử riêng, chạy local, xử lý lỗi, lệnh kiểm tra, triển khai, route giao diện, thành viên và liên kết tài liệu. Đối chiếu package.json của ba workspace, file env.example, seed, App.tsx, cấu hình Node/CI, render.yaml, vercel.json, SETUP và RUNBOOK. Giữ nguyên mã ứng dụng và dữ liệu. Bản sao README lưu tại output/README-DAYORA.md trong workspace ChatGPT để PM đọc.
+
+### Phản biện
+
+README cũ vẫn dùng từ công nghệ dự kiến, chưa có hướng dẫn chạy và còn thiếu chức năng quản trị đánh giá. Nội dung mới mô tả mã nguồn tại nhánh đang xem, phân biệt bản demo đã triển khai với nhánh tính năng. Không công khai tài khoản hay khóa, không ghi Supabase Storage là luồng upload đã có khi chưa tìm thấy triển khai tương ứng, không suy kiểm thử API mô phỏng thành Gemini thật. Không đưa số kiểm thử tạm thời thành cam kết toàn bộ đồ án đã nghiệm thu.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu viết lại README đầy đủ. Chỉ sửa README và nối nhật ký của Liêm, không sửa chức năng, cấu hình triển khai hoặc tài liệu QA. Lượt này chưa có yêu cầu mới về commit/push README.
+
+### Người kiểm tra
+
+Codex kiểm tra 42 liên kết/ảnh nội bộ và các anchor mục lục, đối chiếu 18 tên biến trong file môi trường mẫu, các npm script và cấu hình Node/Vercel. Không chạy lệnh migration, seed hoặc giao dịch. Chỉ thay tài liệu nên không chạy lại kiểm thử ứng dụng. Chưa có phản hồi PM về bản README mới.
+
+### Kiểm tra và minh chứng
+
+README.md, package.json, apps/web/package.json, apps/api/package.json, hai file .env.example, apps/web/src/App.tsx, apps/api/src/app.controller.ts, apps/api/prisma/seed.ts, render.yaml, vercel.json, .github/workflows/ci.yml, docs/SETUP.md và docs/RUNBOOK.md. Kiểm tra liên kết bằng script tmp/update-dayora-readme.cjs ngoài repo. Không gọi dịch vụ ngoài, không ghi dữ liệu hoặc thay trạng thái QA. Nhật ký chỉ nối thêm, giữ nguyên các mục trước.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-008
+
+* Thời gian ghi: 2026-12-16T00:35:28.537+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Rà soát / Đồng bộ tài liệu
+* Liên quan: LIEM-20261215-AI-UX-7B31-007
+
+### Công cụ
+
+Codex, đọc mã/schema/cấu hình và tài liệu bằng Git/PowerShell, script kiểm tra link và hash tệp.
+
+### Mục đích
+
+Rà tài liệu còn lỗi thời sau README, cập nhật cho khớp mã nguồn DAYORA và giữ nguyên code/website.
+
+### Prompt
+
+Tóm lược: PM xác nhận README ổn, yêu cầu kiểm tra các tệp khác cần cập nhật, cho biết code và website đã ổn. Sau đó yêu cầu tiếp tục.
+
+### Kết quả đề xuất
+
+Đã hoàn thiện ARCHITECTURE với tổng thể, module, ERD, trạng thái, các luồng auth/catalog/cart/checkout/SePay/Kit/admin/review và nguồn code. Đồng bộ user-roles và business-workflow theo service, sửa nội dung còn ghi chính sách chưa chốt. Cập nhật HOME, PROJECT, SETUP, RELEASE-CHECKLIST, DEMO-SCRIPT, REPORT-OUTLINE và nối cập nhật PROGRESS. Điền URL đã có trong cấu hình, làm rõ Guest cần đăng nhập, health có SHA, lệnh unit/UI và dịch vụ AI/OAuth. Không sửa yêu cầu nghiệp vụ hoặc tạo chức năng mới.
+
+### Phản biện
+
+Tài liệu ARCHITECTURE cũ là khung trống. user-roles/business-workflow chưa cập nhật điều kiện hủy/đánh giá và còn mô tả quyền upload ảnh chưa có API tương ứng. Dàn ý repo cũ không khớp cách tổ chức các chương nhóm đang dùng. Các mục lịch sử của PROGRESS, log và bằng chứng QA không bị viết lại. Mô tả hoạt động code không đồng nghĩa chứng nhận đã chạy Gemini/SePay thật hoặc đã triển khai nhánh Kit AI.
+
+### Quyết định của nhóm
+
+PM yêu cầu kiểm tra/đồng bộ tài liệu, giữ nguyên code và website, sau đó cho tiếp tục. Không yêu cầu thêm QA cho đợt bổ sung, không tự thay đổi kết quả/task QA. Lượt này chưa có yêu cầu commit/push tài liệu mới. Link phụ lục nộp bài, tài khoản và kết quả nộp cuối chỉ điền khi có thông tin thực tế.
+
+### Người kiểm tra
+
+Codex đối chiếu schema, controller, service và các file cấu hình. Kiểm tra 266 liên kết nội bộ trong tài liệu cập nhật và README, tên model trong ERD, Git diff check và hash 794 tệp code/cấu hình/QA được giữ nguyên. Không chạy migration, seed, giao dịch, triển khai hoặc bộ test ứng dụng do chỉ thay tài liệu. Chưa có phản hồi PM về các tài liệu vừa sửa.
+
+### Kiểm tra và minh chứng
+
+Danh sách tài liệu: docs/ARCHITECTURE.md, docs/business-workflow.md, docs/user-roles.md, docs/REPORT-OUTLINE.md, HOME.md, PROJECT.md, docs/SETUP.md, docs/RELEASE-CHECKLIST.md, docs/DEMO-SCRIPT.md, docs/PROGRESS.md. Nguồn: apps/api/prisma/schema.prisma, auth, catalog, cart, orders/checkout.service.ts, payments/sepay-webhook.service.ts, admin-orders, reviews, kit, admin-rulesets, apps/web/src/App.tsx và hai cấu hình triển khai. Script kiểm tra tmp/sync-dayora-documentation.cjs và báo cáo output/dayora-docs/documentation-checks.json nằm ngoài repo ứng dụng. Giữ nguyên các mục nhật ký trước bằng đối chiếu byte. Snapshot GitHub và biên bản cũ được giữ là lịch sử, không tự đổi trạng thái thành đã nghiệm thu.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-009
+
+* Thời gian ghi: 2026-12-16T00:36:50.686+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bổ sung tài liệu frontend / Kiểm tra cuối
+* Liên quan: LIEM-20261215-AI-UX-7B31-008
+
+### Công cụ
+
+Codex, Git và script kiểm tra liên kết nội bộ.
+
+### Mục đích
+
+Hoàn tất lượt rà tài liệu của PM, thay README mẫu Vite còn sót trong workspace frontend.
+
+### Prompt
+
+Theo yêu cầu PM rà các tệp còn cần cập nhật, giữ nguyên code/website và tiếp tục công việc.
+
+### Kết quả đề xuất
+
+Trong lượt kiểm tra cuối phát hiện apps/web/README.md còn nguyên nội dung mẫu React/Vite và gợi ý cài thêm plugin không phải hướng dẫn DAYORA. Đã thay bằng mô tả workspace web, liên kết README/SETUP/kiến trúc, cách chạy hai tiến trình, biến môi trường công khai, cấu trúc, lệnh unit/build/UI và cấu hình Vercel. Không sửa mã ứng dụng hoặc cấu hình công cụ.
+
+### Phản biện
+
+README trong thư mục apps cũng là tài liệu, không coi đổi file này là sửa chức năng frontend. Không giữ hướng dẫn bật thêm thư viện ngoài phạm vi hiện tại. Không biến kết quả mô phỏng thành xác nhận dịch vụ thật. Các checklist chưa có bằng chứng vẫn chưa được đánh dấu.
+
+### Quyết định của nhóm
+
+Giữ phạm vi cập nhật tài liệu theo yêu cầu PM. Không đụng website/code hoặc tệp QA. Chưa có yêu cầu commit/push các thay đổi tài liệu sau commit 8ebd878.
+
+### Người kiểm tra
+
+Codex kiểm tra 279 liên kết nội bộ của README gốc và 11 tài liệu liên quan. Tất cả đích tồn tại, Git diff check đạt. Diff trong apps chỉ có apps/web/README.md, không có thay đổi ứng dụng, cấu hình triển khai, workflow, docs/testing hoặc log Ngọc. Số checkbox đã đánh dấu không thay đổi. Không chạy lại test ứng dụng vì chỉ sửa Markdown.
+
+### Kiểm tra và minh chứng
+
+Nguồn apps/web/package.json, playwright.config.ts, playwright.kit-ai.config.ts, .env.example và vercel.json đã đối chiếu ở lượt README/kiến trúc trước. Script tmp/finalize-dayora-doc-review.cjs và output/dayora-docs/documentation-final-checks.json ở workspace ChatGPT. Các mục 007 và 008 cùng toàn bộ log trước đó được giữ nguyên byte, chỉ nối mục này. Kết quả là cập nhật tài liệu local, chưa được tự ghi là đã commit/push hoặc triển khai.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-010
+
+* Thời gian ghi: 2026-12-16T00:41:20.140+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: PM chấp nhận / Chuẩn bị commit, push và PR tài liệu
+* Liên quan: LIEM-20261215-AI-UX-7B31-007, 008, 009
+
+### Công cụ
+
+Codex, Git, GitHub CLI và script đối chiếu liên kết/hash.
+
+### Mục đích
+
+Bàn giao README và các tài liệu đã được PM đồng ý bằng một PR chỉ sửa tài liệu, bảo toàn code và phần QA mới trên main.
+
+### Prompt
+
+Tóm lược: PM đồng ý, yêu cầu commit rồi push và tạo PR phần README/các tài liệu vừa cập nhật, giữ nguyên code và phần QA.
+
+### Kết quả đề xuất
+
+Đã fetch main tại 6aef82c29f741984fb9d9962db0996593faa4fac, xác định PR Kit AI #1013 vẫn mở. Tạo worktree/nhánh docs/readme-handoff-20261216 từ main mới nhất. Chuyển đúng 13 tệp Markdown của đợt README/tài liệu sang nhánh này. Chỉ nối các mục log tài liệu 007–009 vào log main, giữ toàn bộ nội dung cũ. Không đưa commit code 8ebd878 hoặc thay đổi QA vào PR tài liệu. Các tham chiếu Kit AI mới trỏ tới biên bản tại commit tính năng và có ghi rõ phụ thuộc PR #1013. Chuẩn bị commit/push/PR, mã và URL thực tế chỉ xác nhận sau khi Git/GitHub trả kết quả.
+
+### Phản biện
+
+Không mở PR main từ nhánh feature hiện tại vì sẽ kèm code Kit AI ngoài phạm vi yêu cầu lần này. Main vừa nhận tài liệu QA P3–P6 nên lấy đúng main mới để không ghi đè bản cũ. Không sao chép toàn bộ log hoặc PROGRESS từ nhánh feature đè lên main. Các nội dung lịch sử chưa push trong log cũ được giữ theo thời điểm ghi, mục này ghi ủy quyền mới. Không nhận thay kết quả QA hoặc tự đánh dấu checklist.
+
+### Quyết định của nhóm
+
+PM đồng ý README/tài liệu và cho phép commit, push, tạo PR. Giữ nguyên code, cấu hình và phần QA. Không tự merge, triển khai hoặc yêu cầu thêm vòng kiểm thử chức năng trong lượt sửa tài liệu này.
+
+### Người kiểm tra
+
+Codex kiểm tra 270 liên kết nội bộ còn lại, đối chiếu hash 1101 tệp code/cấu hình/QA không đổi so với main mới. Git diff chỉ gồm 13 tệp Markdown trong phạm vi. Không chạy lại test ứng dụng vì không đổi code. PM đã chấp thuận bản tài liệu trong hội thoại, không coi đó là kết quả QA của tính năng mới.
+
+### Kiểm tra và minh chứng
+
+Nhánh docs/readme-handoff-20261216, base 6aef82c29f741984fb9d9962db0996593faa4fac, PR code riêng https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013. Phạm vi: README.md, HOME.md, PROJECT.md, apps/web/README.md, docs/ARCHITECTURE.md, docs/business-workflow.md, docs/user-roles.md, docs/REPORT-OUTLINE.md, docs/SETUP.md, docs/RELEASE-CHECKLIST.md, docs/DEMO-SCRIPT.md, docs/PROGRESS.md, docs/ai-logs/liem.md. Script tmp/prepare-dayora-docs-pr.cjs ngoài repo. Kiểm tra prefix log main nguyên byte sau khi nối. Không sửa docs/testing, log Ngọc, apps/*/src, package/lockfile, migration, workflow hoặc cấu hình triển khai. Các log 007–009 là nguyên văn lịch sử được chuyển từ worktree tính năng, không viết lại thành kết quả trên main. Trạng thái commit/push/PR được báo sau thao tác thực tế.
