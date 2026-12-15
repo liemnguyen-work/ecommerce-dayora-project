@@ -24,17 +24,25 @@ test('home shelf filters real category data and keeps sale prices and catalog li
   await section.locator('.home-shelf-more').click(); await expect(page).toHaveURL(/san-pham\?category=BL$/);
 });
 
-test('kit demo preserves rule snapshots, missing items and budget warnings with deep links', async ({page},info) => {
+test('kit illustrations show essential products, accurate totals and live builder handoff', async ({page},info) => {
   await page.goto('/'); const demo=page.locator('.kit-preview');
+  await expect(demo.locator('.kit-route-total strong')).toContainText('782.000');
+  await expect(demo.locator('.kit-route-pick')).toHaveCount(4);
+  await expect(demo.locator('.kit-route-summary')).toContainText('812.000');
+  await expect(demo.locator('.kit-route-summary')).toContainText('trong ngân sách');
+  await expect(demo.getByText('Chưa có sản phẩm phù hợp')).toHaveCount(0);
+  await expect(demo.locator('.kit-ask small')).toContainText('giá và hàng được kiểm tra lại');
+  await expect(demo.locator('.kit-preview-open')).toHaveAttribute('href','/tao-bo?scenario=BEACH&people=5&budget=900000&ownedSeatingCapacity=4');
+  await demo.getByRole('button',{name:'Hẹn hò 2 người buổi chiều, khoảng 500 nghìn',exact:true}).click();
+  await expect(demo.locator('.kit-route-total strong')).toContainText('455.000');
+  await expect(demo.locator('.kit-route-summary')).toContainText('485.000');
+  await expect(demo.locator('.kit-route-summary')).toContainText('trong ngân sách');
   await demo.getByRole('button',{name:'Picnic cả nhà 4 người cuối tuần',exact:true}).click();
-  await expect(demo.locator('.kit-route-total strong')).toContainText('1.701.000');
-  await expect(demo.locator('.kit-route-pick')).toHaveCount(7);
-  await expect(demo.locator('.kit-preview-open')).toHaveAttribute('href',/scenario=PICNIC&people=4$/);
-  await demo.getByRole('button',{name:'5 người đi biển Chủ nhật, tầm 900k, đã có 1 thảm 4 người',exact:true}).click();
-  await expect(demo.getByText(/Bộ mẫu vượt ngân sách/)).toBeVisible();
-  await expect(demo.getByText(/Còn 2 mục chưa có sản phẩm phù hợp/)).toBeVisible();
-  await expect(demo.locator('.kit-preview-open')).toHaveAttribute('href',/ownedSeatingCapacity=4/);
-  await page.screenshot({path:info.outputPath('kit-reference-layout.png')});
+  await expect(demo.locator('.kit-route-total strong')).toContainText('1.149.000');
+  await expect(demo.locator('.kit-route-pick')).toHaveCount(5);
+  await expect(demo.locator('.kit-route-summary')).toContainText('1.179.000');
+  await expect(demo.locator('.kit-preview-open')).toHaveAttribute('href','/tao-bo?scenario=PICNIC&people=4');
+  await page.screenshot({path:info.outputPath('kit-essential-layout.png')});
 });
 
 test('reference FAQ has the four exact questions and accessible independent animated answers', async ({page},info) => {
@@ -55,7 +63,9 @@ test('scroll story changes chapter and its controls move between steps', async (
   const story=page.locator('#story');await story.locator('.story-tabs button').last().scrollIntoViewIfNeeded();
   await story.getByRole('button',{name:'Đổi món, đặt hàng',exact:true}).click();
   await expect(story.getByRole('button',{name:'Đổi món, đặt hàng',exact:true})).toHaveAttribute('aria-current','step');
-  await expect(story.getByRole('heading',{name:'Đổi theo ý bạn rồi đặt',exact:true})).toBeVisible();
+  await expect(story.getByRole('heading',{name:'Chỉnh theo ý bạn',exact:true})).toBeVisible();
+  await expect(story.locator('.story-step-label > strong')).toHaveText('04');
+  const image=await story.locator('.story-image').boundingBox();expect(image!.width/image!.height).toBeGreaterThan(1.7);
   await page.screenshot({path:info.outputPath('story-step-four.png')});
   await story.getByRole('button',{name:'Chọn chuyến đi',exact:true}).click();await expect(story.getByRole('heading',{name:'Hôm nay mình đi đâu?',exact:true})).toBeVisible();
 });

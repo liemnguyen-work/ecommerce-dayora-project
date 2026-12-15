@@ -1,0 +1,37 @@
+{
+  "recordedAt": "2026-12-16T02:51:53.084+07:00",
+  "baseCommit": "6fd42fb6d85457f879415dd2a28abd57e78ba3e5",
+  "environment": "127.0.0.1:4181 in-memory preview",
+  "checks": {
+    "webLint": "pass",
+    "webBuild": "pass",
+    "webUnit": {
+      "passed": 24
+    },
+    "storefrontUI": {
+      "passed": 26
+    },
+    "browserWidths": [
+      320,
+      390,
+      768,
+      1366,
+      1918
+    ],
+    "typingReplay": true
+  },
+  "notRerun": [
+    "backend",
+    "promotion suites",
+    "original QA regression suite"
+  ],
+  "sourceHashes": {
+    "apps/web/src/components/home/KitPreview.tsx": "4e990194dc46a3abde21645d8b78aac3d7b646e63573e5cf493200d528fb282a",
+    "apps/web/src/components/home/kit-demo-data.ts": "1f45196a666d161794bb3fd3a5780ff9528f772f8ec9146eaa8c3b3ba0dfdf86",
+    "apps/web/src/components/home/HomeStory.tsx": "eec2fb2679257e9b4ed0f411438cbfa229dfc6661803c82c7639c2f1be69b345",
+    "apps/web/src/components/home/kit-preview.css": "0395298dd44b4f7246ecf0c07011d0ec82a081084a70191bf4a0c7aa082f30d3",
+    "apps/web/src/components/home/home-sections.css": "37fac1c456eda6e589ef54092d3f02fc7298d6d1113a0f0744b9f7c0c9207e28",
+    "apps/web/tests/kit-demo-data.spec.ts": "472685e9f9d9ccfa9cbe2f15e340b6b39e2e5afe1a877ad6cd00825f0559e00f",
+    "apps/web/tests/ui/home-lower.preview.ts": "a2374f3db4ff1100ccb43dc01f5e132ecc4d9f88c794a4128a24a6a30d4a0362"
+  }
+}

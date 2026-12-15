@@ -4,7 +4,7 @@
 
 Liêm yêu cầu hoàn thiện toàn bộ phần dưới trang chủ theo [web mẫu](https://dayora-iota.vercel.app/), hỏi đáp tại [Về chúng tôi](https://dayora-iota.vercel.app/ve-chung-toi) đúng nội dung/hiệu ứng mẫu, cập nhật tài liệu trong quá trình làm và gom các chỉnh sửa của phiên này để commit/push/tạo một PR. Không có chỉ đạo merge, deploy hoặc ghi dữ liệu thật.
 
-Biên bản này là trạng thái bàn giao mới nhất. [Ưu đãi](PROMOTION-DETAIL.md), [ba chương trình/catalog](PROMOTION-CATALOG-REFINEMENT.md) và [banner/About/hover](STOREFRONT-EXPERIENCE.md) giữ kết quả các lượt trước. Các ghi chú chờ push hoặc công cụ preview ngoài repo trong biên bản cũ là lịch sử, công cụ chạy lại hiện nằm trong scripts/preview-storefront.cjs.
+Biên bản này tổng hợp phiên ưu đãi/storefront. Bổ sung mới nhất về Kit demo và story nằm tại [tinh chỉnh trang chủ](HOME-DEMO-REFINEMENT.md), tiếp tục trong PR #1015. [Ưu đãi](PROMOTION-DETAIL.md), [ba chương trình/catalog](PROMOTION-CATALOG-REFINEMENT.md) và [banner/About/hover](STOREFRONT-EXPERIENCE.md) giữ kết quả các lượt trước. Các ghi chú chờ push hoặc công cụ preview ngoài repo trong biên bản cũ là lịch sử, công cụ chạy lại hiện nằm trong scripts/preview-storefront.cjs.
 
 | Phần được gom | Nội dung |
 | --- | --- |
@@ -14,7 +14,7 @@ Biên bản này là trạng thái bàn giao mới nhất. [Ưu đãi](PROMOTION
 | Catalog | Thẻ không khung trắng, ảnh bo góc, giá gạch, nút rộng, hover/pressed/pending/success theo response. Select nhóm phản ánh đúng URL khi dữ liệu tải xong |
 | Banner | Kiểu chữ và nhấn vàng theo ảnh PM, số liệu từ API, ví dụ nhu cầu bốn người. Video intro và bỏ qua được giữ |
 | Phần dưới trang chủ | Dải nhóm có ảnh chạy ngang và dừng hover/focus, câu chuyện bốn bước theo cuộn, nút chuyển bước và fallback cuộn ngang |
-| Minh họa tạo bộ | Bố cục câu mẫu/lộ trình, gõ chữ và hiện các bước, ảnh sản phẩm, tổng mẫu, chọn lại câu để phát lại. Giữ snapshots và cảnh báo thiếu hàng/vượt ngân sách, không biến mẫu thành kết quả API thật |
+| Minh họa tạo bộ | Bố cục câu mẫu/lộ trình, gõ chữ và hiện các bước, ảnh sản phẩm, tổng mẫu, chọn lại câu để phát lại. Ba ví dụ món thiết yếu, tổng tiền tính từ số lượng × đơn giá, không có thẻ tùy chọn rỗng. Giá minh họa ghi rõ, mở Tạo bộ tính lại theo dữ liệu thật, xem HOME-DEMO-REFINEMENT.md |
 | Sản phẩm/chuyến đi | Lọc nhóm, giá gạch và liên kết catalog giữ dữ liệu thật. Giữ Bán chạy. Ba thẻ chuyến đi trên nền tối, hover ảnh và thẻ, link scenario |
 | Cuối trang | Ba ưu đãi giữ liên kết chi tiết. Phí giao giữ chính sách đang có. CTA, footer sáng theo mẫu, các link riêng tư/xóa dữ liệu giữ nguyên. Nút về đầu trang có vòng tiến độ |
 | Về chúng tôi | Bố cục theo mẫu, tám thành viên. Đúng bốn FAQ của mẫu, nút aria-expanded/aria-controls, vùng trả lời và animation height/opacity, dấu cộng xoay và phản hồi hover |
@@ -29,7 +29,7 @@ Từ gốc repo, cài dependencies theo README, tạo Prisma Client và build AP
 
 Chạy UI bản local bằng npm run test:ui -w web -- --config playwright.storefront-preview.config.ts và npm run test:ui -w web -- --config playwright.promotion-preview.config.ts sau khi preview đã mở. Các ca xác nhận health in-memory trước khi tương tác. UI ưu đãi dùng playwright.promotions.config.ts và stub theo từng page. Hồi quy giữ nguyên catalog-completion.spec.ts.
 
-## Kiểm tra bản gom
+## Kiểm tra bản gom đầu tiên tại 6fd42fb
 
 | Kiểm tra | Kết quả |
 | --- | --- |
@@ -64,3 +64,8 @@ Lượt này chỉ được phép commit/push/tạo PR. Không merge, deploy, ch
 - [Browser checks](evidence/home-lower-20261216/browser-checks.json), [kết quả UI](evidence/home-lower-20261216/storefront-experience-results.json), [verification và hashes](evidence/home-lower-20261216/verification.json).
 
 Nguồn thiết kế là web mẫu và ảnh PM. Ảnh/logo lấy tài nguyên sẵn trong repo. Minh chứng do Codex chụp và đọc localhost bằng Playwright, có banner phân biệt dữ liệu mẫu. Source: [HomeSections](../../apps/web/src/components/home/HomeSections.tsx), [HomeStory](../../apps/web/src/components/home/HomeStory.tsx), [KitPreview](../../apps/web/src/components/home/KitPreview.tsx), [FAQ](../../apps/web/src/components/home/AboutFaqItem.tsx), [preview portable](../../scripts/preview-storefront.cjs).
+
+
+## Bổ sung sau PR #1015 — 16/12/2026
+
+Đã tinh chỉnh Kit demo và story theo hai ảnh PM. Frontend unit 24/24, UI storefront 26/26, lint/build đạt. Năm độ rộng không lỗi trang/tài nguyên/tràn ngang. Các kết quả backend/ưu đãi/hồi quy phía trên thuộc bản gom đầu tiên. [Phạm vi, ảnh và kiểm tra mới nhất](HOME-DEMO-REFINEMENT.md). PM yêu cầu push tiếp cùng nhánh, không tạo PR mới.

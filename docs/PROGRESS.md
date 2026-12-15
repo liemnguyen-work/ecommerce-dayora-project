@@ -121,3 +121,8 @@ Bổ sung hai chương trình có voucher và nhóm hàng thực. Catalog theo m
 ## Bản gom theo yêu cầu PM — 16/12/2026
 
 Phần dưới trang chủ và FAQ hoàn tất trên local, các thay đổi trước về ưu đãi/catalog/hero/About vẫn được giữ. Tự kiểm toàn bộ: backend 578, web unit 20, UI 88 ca đều đạt, lint/build/schema/type check/contract đạt. Xem năm độ rộng, không lỗi tài nguyên/tràn ngang. PM đã yêu cầu commit/push/tạo một PR. Không merge/deploy hoặc ghi dữ liệu thật. [Bàn giao](testing/STOREFRONT-DELIVERY.md).
+
+
+## Tinh chỉnh cuối trang chủ trong PR #1015 — 16/12/2026
+
+Kit demo đã có ba ví dụ chỉ gồm món thiết yếu, tổng tiền tự tính và link Tạo bộ giữ đủ thông tin. Story kết hợp nền xanh nhạt/số lớn/ảnh ngang với cuộn/tab, mobile giữ vuốt ngang. Frontend lint/build, 24 unit và 26 UI đạt. Rà năm độ rộng và typing/replay/hover đạt. PM cho phép push tiếp nhánh hiện có, không tự merge/deploy hoặc thay phần QA. [Bàn giao mới nhất](testing/HOME-DEMO-REFINEMENT.md).

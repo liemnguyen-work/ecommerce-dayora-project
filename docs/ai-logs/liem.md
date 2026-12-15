@@ -10049,3 +10049,48 @@ Codex: chạy lại toàn bộ backend 578/578, web unit 20/20, UI 88/88 gồm 2
 ### Kiểm tra và minh chứng
 
 docs/testing/STOREFRONT-DELIVERY.md và evidence/home-lower-20261216 chứa kết quả/ảnh/hashes của working tree trước commit. Prefix log cũ giữ nguyên. Các kiểm tra tự động có log lỗi giả lập security/webhook theo test, test vẫn đạt. Mục này ghi sau kiểm tra, trước thao tác Git theo chỉ đạo PM, không bịa commit/URL PR chưa được tạo. Kết quả commit/push/PR sẽ đối chiếu Git và GitHub khi bàn giao. Không đưa secrets/.env hoặc dữ liệu QA thật vào repo.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-016
+
+* Thời gian ghi: 2026-12-16T02:51:53.084+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Tinh chỉnh trang chủ / Kiểm tra / Chuẩn bị push cùng nhánh
+* Liên quan: LIEM-20261215-AI-UX-7B31-015 và PR #1015, commit đã có 6fd42fb
+
+### Công cụ
+
+Codex, Git/GitHub CLI, React/Motion, Vitest và Playwright.
+
+### Mục đích
+
+Chốt hai khối trang chủ theo ảnh PM, không có thẻ sản phẩm trống trong minh họa Kit và lấy lại vẻ đẹp story cũ kết hợp tương tác mới.
+
+### Prompt
+
+Tóm lược: PM yêu cầu minh họa Kit giống ảnh cả nền/hover, không ghi chưa có sản phẩm phù hợp. Ảnh story cũ đẹp hơn nên kết hợp chọn bản đẹp nhất. Tiếp tục push nhánh vừa làm, không tạo nhánh mới.
+
+### Kết quả đề xuất
+
+Đã tách ba ví dụ thành dữ liệu món thiết yếu, ảnh/nhãn/lý do/số lượng, tính subtotal và phí từ từng dòng. Ví dụ biển 782.000 đ tiền hàng, 812.000 đ tổng minh họa. Giữ ghi chú giá minh họa và link mở Tạo bộ tính lại thật. Chỉnh nền xanh/vàng/đỏ nhẹ, hover và thẻ gọn. Story trả về số bước lớn, nền xanh nhạt, ảnh ngang, caption cùng cuộn/tab/tiến độ. Cập nhật tài liệu và ảnh riêng cho lượt này.
+
+### Phản biện
+
+Không lọc bỏ món thiết yếu từ một kết quả backend rồi báo bộ đủ. Chỉ soạn ví dụ frontend có đủ nhóm thiết yếu, bỏ các dòng tùy chọn rỗng của snapshot cũ. Giá bình 129.000 đ theo ảnh PM là giá minh họa, không thay DB/seed. Tổng tự tính, không nâng ngân sách. Backend/QA/checkout/giá quản trị giữ nguyên. Chuyển bước vẫn có keyboard và mobile/reduced-motion fallback. Lần gọi Python đầu không có runtime, chưa thay tệp, đã áp thay đổi bằng Node và kiểm tra lại.
+
+### Quyết định của nhóm
+
+Liêm cho phép làm và commit/push tiếp cùng nhánh PR #1015, không tạo nhánh mới. Đây là chỉ đạo công việc/công bố nhánh, không tự ghi đã nghiệm thu bản mới hoặc cho phép merge/deploy/áp DB. Không giao thêm việc QA.
+
+### Người kiểm tra
+
+Codex: lint và build web đạt, unit 24/24, UI storefront 26/26. Trình duyệt 320/390/768/1366/1918 px không lỗi trang/tài nguyên/tràn ngang. Kiểm tra thường có typing, hiện bốn món, phát lại và hover. Đã đọc ảnh desktop/mobile. Backend và các bộ ưu đãi/hồi quy đã chạy tại 6fd42fb, không ghi đã chạy lại trong lượt frontend này.
+
+### Kiểm tra và minh chứng
+
+docs/testing/HOME-DEMO-REFINEMENT.md và evidence/home-demo-refinement-20261216. Mục log ghi sau tự kiểm, trước commit/push. Prefix log cũ phải nguyên vẹn, không sửa log QA hoặc tệp nghiệm thu cũ. SHA commit mới sẽ đối chiếu sau khi Git tạo, không bịa trước.
+
+Minh chứng của mục 016 được lưu riêng, không ghi đè ảnh hoặc nhật ký trước.

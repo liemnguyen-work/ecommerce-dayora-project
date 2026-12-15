@@ -99,3 +99,8 @@ Liêm yêu cầu hover và nhấn thêm giỏ rõ như web mẫu, trang Về ch�
 ## PM yêu cầu gom thay đổi và tạo PR — 16/12/2026
 
 Liêm yêu cầu làm phần dưới trang chủ giống web mẫu, hỏi đáp About đúng nội dung/hiệu ứng mẫu và cập nhật tài liệu tới phần đã làm. Đồng thời cho phép commit/push/tạo PR một lần cho toàn bộ sửa đổi của phiên ưu đãi/catalog/storefront. Đây là chỉ đạo công bố nhánh và PR, không phải chỉ đạo merge, deploy hoặc áp DB. Giữ QA và các PR riêng đã có. [Phạm vi và minh chứng](testing/STOREFRONT-DELIVERY.md).
+
+
+## PM yêu cầu chốt hai khối trang chủ và push cùng nhánh — 16/12/2026
+
+Liêm yêu cầu bỏ thẻ “Chưa có sản phẩm phù hợp” khỏi minh họa trang chủ, làm nền/hover theo ảnh, phối hợp kiểu story cũ đẹp hơn với hiệu ứng hiện tại. Ba ví dụ được soạn đủ món thiết yếu thay các mục tùy chọn rỗng, không chỉnh Kit Engine hoặc dữ liệu thật. Giá minh họa và cơ chế tính lại được ghi rõ trên giao diện. Chỉ đạo mới cho phép commit/push tiếp vào feat/promotion-detail-preview-20261216 và cập nhật PR #1015, không tạo nhánh mới. Không có chỉ đạo merge/deploy/ghi DB. [Biên bản](testing/HOME-DEMO-REFINEMENT.md).

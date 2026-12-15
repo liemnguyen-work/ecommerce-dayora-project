@@ -48,3 +48,8 @@ Theo PM, chỉnh banner chữ/nhấn vàng/số liệu API/ví dụ bốn ngư�
 ## 16/12/2026 — Hoàn tất phần dưới trang chủ, FAQ và bản gom
 
 Đồng bộ marquee/story/kit demo/shelf/trips/offers/CTA/footer với mẫu, giữ Bán chạy và ba ưu đãi. Bốn FAQ đúng mẫu, accordion có aria và animation. Giữ dữ liệu Kit mẫu cùng cảnh báo, không thay engine. Thêm preview portable loopback-only. PM yêu cầu gom ưu đãi/catalog/hover/banner/About và tài liệu trong một đợt commit/push/PR. [Bàn giao mới nhất](testing/STOREFRONT-DELIVERY.md).
+
+
+## 16/12/2026 — Chốt Kit demo và kiểu câu chuyện trang chủ
+
+Theo ảnh PM, thay snapshots minh họa bằng ba bộ món thiết yếu không có thẻ tùy chọn rỗng, tính tiền theo từng món và ghi rõ giá minh họa. Khối story dùng nền xanh nhạt/số bước lớn/ảnh ngang của bản cũ cùng tương tác cuộn và tab hiện tại. Giữ backend và QA, push tiếp cùng nhánh PR #1015 theo chỉ đạo Liêm. [Phạm vi và kiểm tra](testing/HOME-DEMO-REFINEMENT.md).

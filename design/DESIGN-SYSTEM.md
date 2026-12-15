@@ -137,3 +137,8 @@ Kiểm tra ít nhất hai cột liên tiếp bằng bàn phím và trình đọc
 ## Cập nhật trải nghiệm cửa hàng theo PM — 16/12/2026
 
 Theo chỉ đạo Liêm, giao diện công khai hiện có hero chữ gọn/nhấn Butter, catalog và shelf không khung trắng, phản hồi hover/pressed/focus/pending/success, About hai cột, marquee pause, story bốn bước và FAQ height/opacity. Hiệu ứng dịch chuyển chỉ áp cho con trỏ chính xác và được giảm khi prefers-reduced-motion. Giữ các token màu hiện có, vùng chạm tối thiểu 44px và liên kết riêng tư. Đây là triển khai theo phạm vi PM giao, không ghi thay xác nhận review của Đạt hoặc Thành. [Biên bản bản gom](../docs/testing/STOREFRONT-DELIVERY.md).
+
+
+## Tinh chỉnh Kit demo và story theo ảnh PM — 16/12/2026
+
+Kit panel dùng nền xanh/vàng với sắc đỏ nhẹ, thẻ câu mẫu viền chuyển màu, lộ trình món compact, CTA đỏ và xanh có hover/focus rõ. Story dùng nền xanh nhạt, số 01–04 lớn, ảnh ngang 1130/636, caption pill và tab bốn bước toàn chiều ngang. Mobile/reduced-motion dùng thẻ vuốt ngang, không giữ sticky 400vh. Giữ token/font/tài nguyên hiện có. [Ảnh và kiểm tra](../docs/testing/HOME-DEMO-REFINEMENT.md).
