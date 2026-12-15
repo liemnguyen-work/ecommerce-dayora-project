@@ -1,0 +1,362 @@
+[
+  {
+    "width": 320,
+    "cover": {
+      "x": 0,
+      "y": 0,
+      "width": 305,
+      "height": 857.84375
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 305,
+      "height": 73
+    },
+    "titles": [
+      {
+        "route": "/san-pham",
+        "title": "Sản phẩm - DAYORA"
+      },
+      {
+        "route": "/ve-chung-toi",
+        "title": "Về chúng tôi - DAYORA"
+      },
+      {
+        "route": "/tao-bo",
+        "title": "Tạo bộ - DAYORA"
+      },
+      {
+        "route": "/dang-nhap",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/dang-ky",
+        "title": "Đăng ký - DAYORA"
+      },
+      {
+        "route": "/gio-hang",
+        "title": "Giỏ hàng - DAYORA"
+      },
+      {
+        "route": "/thanh-toan",
+        "title": "Thanh toán - DAYORA"
+      },
+      {
+        "route": "/thanh-toan/ket-qua",
+        "title": "Kết quả thanh toán - DAYORA"
+      },
+      {
+        "route": "/don-hang/local-example",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/tai-khoan",
+        "title": "Tài khoản - DAYORA"
+      },
+      {
+        "route": "/admin",
+        "title": "Quản trị - DAYORA"
+      },
+      {
+        "route": "/chinh-sach-bao-mat",
+        "title": "Chính sách bảo mật - DAYORA"
+      },
+      {
+        "route": "/not-a-page",
+        "title": "Không tìm thấy trang - DAYORA"
+      }
+    ],
+    "errors": [],
+    "assets": [],
+    "horizontalOverflow": false
+  },
+  {
+    "width": 390,
+    "cover": {
+      "x": 0,
+      "y": 0,
+      "width": 375,
+      "height": 831.453125
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 375,
+      "height": 73
+    },
+    "titles": [
+      {
+        "route": "/san-pham",
+        "title": "Sản phẩm - DAYORA"
+      },
+      {
+        "route": "/ve-chung-toi",
+        "title": "Về chúng tôi - DAYORA"
+      },
+      {
+        "route": "/tao-bo",
+        "title": "Tạo bộ - DAYORA"
+      },
+      {
+        "route": "/dang-nhap",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/dang-ky",
+        "title": "Đăng ký - DAYORA"
+      },
+      {
+        "route": "/gio-hang",
+        "title": "Giỏ hàng - DAYORA"
+      },
+      {
+        "route": "/thanh-toan",
+        "title": "Thanh toán - DAYORA"
+      },
+      {
+        "route": "/thanh-toan/ket-qua",
+        "title": "Kết quả thanh toán - DAYORA"
+      },
+      {
+        "route": "/don-hang/local-example",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/tai-khoan",
+        "title": "Tài khoản - DAYORA"
+      },
+      {
+        "route": "/admin",
+        "title": "Quản trị - DAYORA"
+      },
+      {
+        "route": "/chinh-sach-bao-mat",
+        "title": "Chính sách bảo mật - DAYORA"
+      },
+      {
+        "route": "/not-a-page",
+        "title": "Không tìm thấy trang - DAYORA"
+      }
+    ],
+    "errors": [],
+    "assets": [],
+    "horizontalOverflow": false
+  },
+  {
+    "width": 768,
+    "cover": {
+      "x": 0,
+      "y": 0,
+      "width": 753,
+      "height": 813.359375
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 753,
+      "height": 85
+    },
+    "titles": [
+      {
+        "route": "/san-pham",
+        "title": "Sản phẩm - DAYORA"
+      },
+      {
+        "route": "/ve-chung-toi",
+        "title": "Về chúng tôi - DAYORA"
+      },
+      {
+        "route": "/tao-bo",
+        "title": "Tạo bộ - DAYORA"
+      },
+      {
+        "route": "/dang-nhap",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/dang-ky",
+        "title": "Đăng ký - DAYORA"
+      },
+      {
+        "route": "/gio-hang",
+        "title": "Giỏ hàng - DAYORA"
+      },
+      {
+        "route": "/thanh-toan",
+        "title": "Thanh toán - DAYORA"
+      },
+      {
+        "route": "/thanh-toan/ket-qua",
+        "title": "Kết quả thanh toán - DAYORA"
+      },
+      {
+        "route": "/don-hang/local-example",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/tai-khoan",
+        "title": "Tài khoản - DAYORA"
+      },
+      {
+        "route": "/admin",
+        "title": "Quản trị - DAYORA"
+      },
+      {
+        "route": "/chinh-sach-bao-mat",
+        "title": "Chính sách bảo mật - DAYORA"
+      },
+      {
+        "route": "/not-a-page",
+        "title": "Không tìm thấy trang - DAYORA"
+      }
+    ],
+    "errors": [],
+    "assets": [],
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1366,
+    "cover": {
+      "x": 0,
+      "y": 0,
+      "width": 1351,
+      "height": 858
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1351,
+      "height": 97
+    },
+    "titles": [
+      {
+        "route": "/san-pham",
+        "title": "Sản phẩm - DAYORA"
+      },
+      {
+        "route": "/ve-chung-toi",
+        "title": "Về chúng tôi - DAYORA"
+      },
+      {
+        "route": "/tao-bo",
+        "title": "Tạo bộ - DAYORA"
+      },
+      {
+        "route": "/dang-nhap",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/dang-ky",
+        "title": "Đăng ký - DAYORA"
+      },
+      {
+        "route": "/gio-hang",
+        "title": "Giỏ hàng - DAYORA"
+      },
+      {
+        "route": "/thanh-toan",
+        "title": "Thanh toán - DAYORA"
+      },
+      {
+        "route": "/thanh-toan/ket-qua",
+        "title": "Kết quả thanh toán - DAYORA"
+      },
+      {
+        "route": "/don-hang/local-example",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/tai-khoan",
+        "title": "Tài khoản - DAYORA"
+      },
+      {
+        "route": "/admin",
+        "title": "Quản trị - DAYORA"
+      },
+      {
+        "route": "/chinh-sach-bao-mat",
+        "title": "Chính sách bảo mật - DAYORA"
+      },
+      {
+        "route": "/not-a-page",
+        "title": "Không tìm thấy trang - DAYORA"
+      }
+    ],
+    "errors": [],
+    "assets": [],
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1918,
+    "cover": {
+      "x": 0,
+      "y": 0,
+      "width": 1903,
+      "height": 858
+    },
+    "header": {
+      "x": 0,
+      "y": 0,
+      "width": 1903,
+      "height": 97
+    },
+    "titles": [
+      {
+        "route": "/san-pham",
+        "title": "Sản phẩm - DAYORA"
+      },
+      {
+        "route": "/ve-chung-toi",
+        "title": "Về chúng tôi - DAYORA"
+      },
+      {
+        "route": "/tao-bo",
+        "title": "Tạo bộ - DAYORA"
+      },
+      {
+        "route": "/dang-nhap",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/dang-ky",
+        "title": "Đăng ký - DAYORA"
+      },
+      {
+        "route": "/gio-hang",
+        "title": "Giỏ hàng - DAYORA"
+      },
+      {
+        "route": "/thanh-toan",
+        "title": "Thanh toán - DAYORA"
+      },
+      {
+        "route": "/thanh-toan/ket-qua",
+        "title": "Kết quả thanh toán - DAYORA"
+      },
+      {
+        "route": "/don-hang/local-example",
+        "title": "Đăng nhập - DAYORA"
+      },
+      {
+        "route": "/tai-khoan",
+        "title": "Tài khoản - DAYORA"
+      },
+      {
+        "route": "/admin",
+        "title": "Quản trị - DAYORA"
+      },
+      {
+        "route": "/chinh-sach-bao-mat",
+        "title": "Chính sách bảo mật - DAYORA"
+      },
+      {
+        "route": "/not-a-page",
+        "title": "Không tìm thấy trang - DAYORA"
+      }
+    ],
+    "errors": [],
+    "assets": [],
+    "horizontalOverflow": false
+  }
+]

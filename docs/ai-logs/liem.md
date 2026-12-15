@@ -10094,3 +10094,46 @@ Codex: lint và build web đạt, unit 24/24, UI storefront 26/26. Trình duyệ
 docs/testing/HOME-DEMO-REFINEMENT.md và evidence/home-demo-refinement-20261216. Mục log ghi sau tự kiểm, trước commit/push. Prefix log cũ phải nguyên vẹn, không sửa log QA hoặc tệp nghiệm thu cũ. SHA commit mới sẽ đối chiếu sau khi Git tạo, không bịa trước.
 
 Minh chứng của mục 016 được lưu riêng, không ghi đè ảnh hoặc nhật ký trước.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-017
+
+* Thời gian ghi: 2026-12-16T03:16:53.428+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Điều chỉnh UI dùng chung / Kiểm tra / Chuẩn bị push cùng nhánh
+* Liên quan: mục 016 và PR #1015, commit trước 986f4e7
+
+### Công cụ
+
+Codex, Git/GitHub CLI, React/Motion, Vitest và Playwright. Web open không đọc được mẫu, đã xem bằng trình duyệt Playwright.
+
+### Mục đích
+
+Đồng bộ nút về đầu trang trên các route, header/menu giống mẫu, bìa riêng trang chủ như ảnh và đổi dấu gạch tiêu đề tab.
+
+### Prompt
+
+Tóm lược: PM gửi sáu ảnh, yêu cầu rê chuột/nút như trang chủ ở các trang, thanh điều hướng và menu theo mẫu, bìa nằm trọn riêng trang chủ, dấu gạch dài dùng - và push liên tục cùng nhánh hiện có.
+
+### Kết quả đề xuất
+
+Đã dựng header/menu dùng chung, panel phải cuộn độc lập, trạng thái tài khoản/giỏ/ADMIN giữ nguyên. Riêng home header trong suốt tại đầu trang và chuyển sáng khi cuộn, bìa bắt đầu tại y=0. Back-to-top có một instance App, cập nhật tiến độ theo route/chiều cao, hover và reduced-motion. Đổi em dash trong pageTitles/index title. Sửa wrap email dài tại layout chung. Bổ sung 12 ca UI riêng, tài liệu và ảnh.
+
+### Phản biện
+
+Lần đầu có lỗi escape regex trong test mới, đã sửa. Kiểm tra phát hiện focus nút đóng và instance back-to-top trùng ở About, đã sửa nguyên nhân, không bỏ ca lỗi. Rà 320 px thấy email kéo ngang, chỉnh wrap không sửa nội dung chính sách. Menu khóa root để không xóa khóa body của video intro. Giữ role gate, cart:changed và đích anchor thật. Không sửa backend/giao dịch hoặc tệp QA cũ.
+
+### Quyết định của nhóm
+
+Liêm cho phép làm và push tiếp nhánh feat/promotion-detail-preview-20261216 của PR #1015, không tạo nhánh mới. Chỉ đạo không bao gồm merge/deploy/áp DB. Không tự ghi PM đã xem và nghiệm thu bản mới hoặc giao thêm việc QA.
+
+### Người kiểm tra
+
+Codex: frontend lint/build và 24 unit đạt. UI cuối 38 storefront/nav, 36 hồi quy cũ, 20 ưu đãi, 6 local đều đạt, tổng 100. Rà 14 route/view trên năm độ rộng 320/390/768/1366/1918, không page error/tài nguyên/tràn ngang. Đọc ảnh desktop/mobile. Bộ UI dùng fixture/mock/in-memory, không thay kiểm chứng giao dịch thực. Không chạy lại backend service tests cục bộ vì backend giữ nguyên.
+
+### Kiểm tra và minh chứng
+
+docs/testing/NAVIGATION-REFINEMENT.md và evidence/navigation-refinement-20261216. Mục ghi sau tự kiểm, trước commit/push. Prefix log cũ, log QA và các test nghiệm thu cũ giữ nguyên. Commit mới sẽ đối chiếu sau khi Git tạo. Bản xem thử tiếp tục mở tại 127.0.0.1:4181.

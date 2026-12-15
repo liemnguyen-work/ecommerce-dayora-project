@@ -15,14 +15,14 @@
   .catalog-page .catalog-card--open .catalog-card__link:hover .catalog-image { box-shadow: 0 12px 24px #23412e20; }
   .catalog-page .catalog-card--open .catalog-card__link:hover h3, .catalog-card__detail:hover { color: #b13b30; }
   .catalog-page .catalog-card--open button.catalog-quick-add:hover:not(:disabled) { background: #c8483c; transform: translateY(-2px); box-shadow: 0 8px 20px #c8483c35; }
-  .home-hero-actions a:first-child:hover, .about-action:hover, .promotion-page .promotion-primary:hover:not(:disabled), .catalog-page .catalog-ai-fields button:hover:not(:disabled), .catalog-page .catalog-filter-actions button:not(.catalog-clear-filters):hover:not(:disabled), .site-header a[href='/tao-bo']:hover, .home-cta__actions a:hover { background: #a93a30; color: #fffdf7; box-shadow: 0 0 0 5px #c8483c20, 0 12px 28px #c8483c35; transform: translateY(-2px); }
+  .home-hero-actions a:first-child:hover, .about-action:hover, .promotion-page .promotion-primary:hover:not(:disabled), .catalog-page .catalog-ai-fields button:hover:not(:disabled), .catalog-page .catalog-filter-actions button:not(.catalog-clear-filters):hover:not(:disabled), .site-header__kit:hover, .home-cta__actions a:hover { background: #a93a30; color: #fffdf7; box-shadow: 0 0 0 5px #c8483c20, 0 12px 28px #c8483c35; transform: translateY(-2px); }
   .home-hero-actions a:last-child:hover { color: #f2c14e; transform: translateX(3px); }
   .home-hero-kit a:hover, .about-faq summary:hover { color: #a93a30; }
   .about-page :is(.promise-card, .team-card):hover { transform: translateY(-4px); box-shadow: 0 12px 24px #23412e12; }
   .about-page .about-story-image:hover img { transform: scale(1.035); }
   .home-sections .home-shelf-filters button:hover { box-shadow: 0 0 0 3px #23412e15; transform: translateY(-2px); }
   .home-sections .home-shelf-more:hover, .catalog-page .catalog-clear-filters:hover:not(:disabled) { background: #dde8c9; box-shadow: 0 6px 16px #23412e15; transform: translateY(-2px); }
-  .site-header a:not([aria-label='DAYORA — Trang chủ']):hover, .site-header button:hover { box-shadow: 0 0 0 3px #23412e12; }
+  .site-header a:not(.site-header__brand):hover, .site-header button:hover { box-shadow: 0 0 0 3px #23412e12; }
 }
 .catalog-page .catalog-card--open button.catalog-quick-add[data-state='added'] { background: #315c3e; }
 .catalog-page .catalog-card--open button.catalog-quick-add[data-state='adding'] { cursor: wait; }
@@ -42,8 +42,8 @@
 .storefront-back-top span { font-size: 1.2rem; }.storefront-back-top:focus-visible { outline: 3px solid #a96a12; outline-offset: 4px; }
 @media (hover:hover) and (pointer:fine) { .storefront-back-top:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #23412e38; } }
 .storefront-back-top:active { transform: scale(.97); }
-.home-hero-actions a:first-child, .about-action, .kit-try, .kit-preview-open, .home-cta__actions a, .site-header a[href='/tao-bo'] { position: relative; overflow: hidden; }
-.home-hero-actions a:first-child::after, .about-action::after, .kit-try::after, .kit-preview-open::after, .home-cta__actions a::after, .site-header a[href='/tao-bo']::after { content: ''; position: absolute; inset: -30% auto -30% -60%; width: 35%; transform: skewX(-24deg); background: linear-gradient(90deg,transparent,#ffffff55,transparent); pointer-events:none; opacity:0; }
-@media (hover:hover) and (pointer:fine) { .home-hero-actions a:first-child:hover::after, .about-action:hover::after, .kit-try:hover::after, .kit-preview-open:hover::after, .home-cta__actions a:hover::after, .site-header a[href='/tao-bo']:hover::after { animation: storefront-shine 650ms ease; } }
+.home-hero-actions a:first-child, .about-action, .kit-try, .kit-preview-open, .home-cta__actions a, .site-header__kit { position: relative; overflow: hidden; }
+.home-hero-actions a:first-child::after, .about-action::after, .kit-try::after, .kit-preview-open::after, .home-cta__actions a::after, .site-header__kit::after { content: ''; position: absolute; inset: -30% auto -30% -60%; width: 35%; transform: skewX(-24deg); background: linear-gradient(90deg,transparent,#ffffff55,transparent); pointer-events:none; opacity:0; }
+@media (hover:hover) and (pointer:fine) { .home-hero-actions a:first-child:hover::after, .about-action:hover::after, .kit-try:hover::after, .kit-preview-open:hover::after, .home-cta__actions a:hover::after, .site-header__kit:hover::after { animation: storefront-shine 650ms ease; } }
 @keyframes storefront-shine { from { left:-60%;opacity:0; } 20% { opacity:1; } to { left:130%;opacity:0; } }
-@media (prefers-reduced-motion:reduce) { .storefront-back-top { transition:none; }.storefront-back-top:is(:hover,:active) { transform:none; } .home-hero-actions a:first-child::after,.about-action::after,.kit-try::after,.kit-preview-open::after,.home-cta__actions a::after,.site-header a[href='/tao-bo']::after { display:none; } }
+@media (prefers-reduced-motion:reduce) { .storefront-back-top { transition:none; }.storefront-back-top:is(:hover,:active) { transform:none; } .home-hero-actions a:first-child::after,.about-action::after,.kit-try::after,.kit-preview-open::after,.home-cta__actions a::after,.site-header__kit::after { display:none; } }

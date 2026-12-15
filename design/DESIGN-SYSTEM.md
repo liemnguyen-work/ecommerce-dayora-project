@@ -142,3 +142,8 @@ Theo chỉ đạo Liêm, giao diện công khai hiện có hero chữ gọn/nh�
 ## Tinh chỉnh Kit demo và story theo ảnh PM — 16/12/2026
 
 Kit panel dùng nền xanh/vàng với sắc đỏ nhẹ, thẻ câu mẫu viền chuyển màu, lộ trình món compact, CTA đỏ và xanh có hover/focus rõ. Story dùng nền xanh nhạt, số 01–04 lớn, ảnh ngang 1130/636, caption pill và tab bốn bước toàn chiều ngang. Mobile/reduced-motion dùng thẻ vuốt ngang, không giữ sticky 400vh. Giữ token/font/tài nguyên hiện có. [Ảnh và kiểm tra](../docs/testing/HOME-DEMO-REFINEMENT.md).
+
+
+## Header/menu và ảnh bìa theo PM — 16/12/2026
+
+Header dùng logo, nút tròn và menu bên phải trên desktop/mobile, chiều cao chung theo biến --site-header-height. Chỉ trang chủ dùng header trong suốt trên bìa khi ở đầu trang, cuộn đổi nền sáng. Menu bo góc, chữ lớn/mũi tên đỏ, scroll độc lập và reduced-motion, có focus trap/Escape/return focus. Back-to-top chỉ một instance cho các route, giữ vòng tiến độ/hover. [Ảnh và kiểm tra](../docs/testing/NAVIGATION-REFINEMENT.md).

@@ -16,8 +16,8 @@
 .strip-viewport:hover .strip-track { animation-play-state: paused; }
 .strip-viewport:focus-within .strip-track { animation: none; }
 @keyframes strip-scroll { to { transform: translateX(-50%); } }
-.home-story-section { position: relative; height: 400vh; background: radial-gradient(ellipse at 80% 30%, #f9f8e9, transparent 65%), #f2f7e9; scroll-margin-top: 72px; }
-.story-sticky { position: sticky; top: 72px; display: flex; flex-direction: column; width: min(90%, 1320px); height: calc(100svh - 72px); min-height: 580px; margin: auto; padding-block: clamp(24px, 3vw, 48px); }
+.home-story-section { position: relative; height: 400vh; background: radial-gradient(ellipse at 80% 30%, #f9f8e9, transparent 65%), #f2f7e9; scroll-margin-top: var(--site-header-height, 96px); }
+.story-sticky { position: sticky; top: var(--site-header-height, 96px); display: flex; flex-direction: column; width: min(90%, 1320px); height: calc(100svh - var(--site-header-height, 96px)); min-height: 580px; margin: auto; padding-block: clamp(24px, 3vw, 48px); }
 .story-kicker { flex: none; margin-bottom: 20px; color: #c8483c; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .story-content { flex: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(36px, 5vw, 80px); width: 100%; min-height: 0; padding-bottom: 24px; }
 .story-copy { min-width: 0; }

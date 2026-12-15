@@ -104,3 +104,8 @@ Liêm yêu cầu làm phần dưới trang chủ giống web mẫu, hỏi đáp 
 ## PM yêu cầu chốt hai khối trang chủ và push cùng nhánh — 16/12/2026
 
 Liêm yêu cầu bỏ thẻ “Chưa có sản phẩm phù hợp” khỏi minh họa trang chủ, làm nền/hover theo ảnh, phối hợp kiểu story cũ đẹp hơn với hiệu ứng hiện tại. Ba ví dụ được soạn đủ món thiết yếu thay các mục tùy chọn rỗng, không chỉnh Kit Engine hoặc dữ liệu thật. Giá minh họa và cơ chế tính lại được ghi rõ trên giao diện. Chỉ đạo mới cho phép commit/push tiếp vào feat/promotion-detail-preview-20261216 và cập nhật PR #1015, không tạo nhánh mới. Không có chỉ đạo merge/deploy/ghi DB. [Biên bản](testing/HOME-DEMO-REFINEMENT.md).
+
+
+## PM yêu cầu điều hướng giống mẫu và push cùng nhánh — 16/12/2026
+
+Liêm yêu cầu nút về đầu trang dùng trên các trang, header/menu theo ba ảnh, bìa riêng trang chủ nằm dưới header trong suốt và tiêu đề tab dùng -. Chỉ đạo tiếp tục push nhánh hiện có, không tạo nhánh mới. Giữ quyền ADMIN, tài khoản/giỏ/API và QA. Không có chỉ đạo merge/deploy hoặc ghi dữ liệu thật. [Chi tiết](testing/NAVIGATION-REFINEMENT.md).

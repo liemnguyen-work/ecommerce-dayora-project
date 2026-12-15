@@ -53,3 +53,8 @@ Theo PM, chỉnh banner chữ/nhấn vàng/số liệu API/ví dụ bốn ngư�
 ## 16/12/2026 — Chốt Kit demo và kiểu câu chuyện trang chủ
 
 Theo ảnh PM, thay snapshots minh họa bằng ba bộ món thiết yếu không có thẻ tùy chọn rỗng, tính tiền theo từng món và ghi rõ giá minh họa. Khối story dùng nền xanh nhạt/số bước lớn/ảnh ngang của bản cũ cùng tương tác cuộn và tab hiện tại. Giữ backend và QA, push tiếp cùng nhánh PR #1015 theo chỉ đạo Liêm. [Phạm vi và kiểm tra](testing/HOME-DEMO-REFINEMENT.md).
+
+
+## 16/12/2026 — Điều hướng/menu, bìa và nút về đầu trang
+
+Theo ảnh PM, header/menu chung dùng logo/nút tròn/panel phải, giữ tài khoản/giỏ/quyền ADMIN. Chỉ trang chủ có header trong suốt trên bìa, cuộn đổi nền sáng. Back-to-top đặt chung tại App, bỏ instance trùng. Tiêu đề tab dùng dấu -. Sửa wrap email ở màn hình 320 px, không đổi nội dung chính sách. Tiếp tục cùng PR #1015. [Minh chứng](testing/NAVIGATION-REFINEMENT.md).

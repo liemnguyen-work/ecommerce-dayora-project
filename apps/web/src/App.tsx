@@ -4,6 +4,7 @@ const AccountPage = lazy(() => import('./pages/AccountPage'));
 import { Link, matchPath, Route, Routes, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
+import BackToTop from './components/BackToTop';
 import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
 import PrivacyPage from './pages/PrivacyPage';
 import RegisterPage from './pages/RegisterPage';
@@ -22,29 +23,29 @@ import './motion.css';
 import './storefront-interactions.css';
 
 const pageTitles = [
-  { path: '/', title: 'DAYORA — Gói gọn đồ dùng, mở trọn cuộc vui' },
-  { path: '/uu-dai/:id', title: 'Chi tiết ưu đãi — DAYORA' },
-  { path: '/san-pham', title: 'Sản phẩm — DAYORA' },
-  { path: '/san-pham/:slug', title: 'Sản phẩm — DAYORA' },
-  { path: '/dang-nhap', title: 'Đăng nhập — DAYORA' },
-  { path: '/dang-nhap/callback', title: 'Đăng nhập — DAYORA' },
-  { path: '/dang-ky', title: 'Đăng ký — DAYORA' },
-  { path: '/chinh-sach-bao-mat', title: 'Chính sách bảo mật — DAYORA' },
-  { path: '/ve-chung-toi', title: 'Về chúng tôi — DAYORA' },
-  { path: '/about', title: 'Về chúng tôi — DAYORA' },
-  { path: '/tao-bo', title: 'Tạo bộ — DAYORA' },
-  { path: '/gio-hang', title: 'Giỏ hàng — DAYORA' },
-  { path: '/thanh-toan', title: 'Thanh toán — DAYORA' },
-  { path: '/thanh-toan/ket-qua', title: 'Kết quả thanh toán — DAYORA' },
-  { path: '/don-hang/:id', title: 'Đơn hàng — DAYORA' },
-  { path: '/tai-khoan', title: 'Tài khoản — DAYORA' },
-  { path: '/admin', title: 'Quản trị — DAYORA' },
+  { path: '/', title: 'DAYORA - Gói gọn đồ dùng, mở trọn cuộc vui' },
+  { path: '/uu-dai/:id', title: 'Chi tiết ưu đãi - DAYORA' },
+  { path: '/san-pham', title: 'Sản phẩm - DAYORA' },
+  { path: '/san-pham/:slug', title: 'Sản phẩm - DAYORA' },
+  { path: '/dang-nhap', title: 'Đăng nhập - DAYORA' },
+  { path: '/dang-nhap/callback', title: 'Đăng nhập - DAYORA' },
+  { path: '/dang-ky', title: 'Đăng ký - DAYORA' },
+  { path: '/chinh-sach-bao-mat', title: 'Chính sách bảo mật - DAYORA' },
+  { path: '/ve-chung-toi', title: 'Về chúng tôi - DAYORA' },
+  { path: '/about', title: 'Về chúng tôi - DAYORA' },
+  { path: '/tao-bo', title: 'Tạo bộ - DAYORA' },
+  { path: '/gio-hang', title: 'Giỏ hàng - DAYORA' },
+  { path: '/thanh-toan', title: 'Thanh toán - DAYORA' },
+  { path: '/thanh-toan/ket-qua', title: 'Kết quả thanh toán - DAYORA' },
+  { path: '/don-hang/:id', title: 'Đơn hàng - DAYORA' },
+  { path: '/tai-khoan', title: 'Tài khoản - DAYORA' },
+  { path: '/admin', title: 'Quản trị - DAYORA' },
 ];
 
 function PageTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = pageTitles.find(({ path }) => matchPath({ path, end: true }, pathname))?.title ?? 'Không tìm thấy trang — DAYORA';
+    document.title = pageTitles.find(({ path }) => matchPath({ path, end: true }, pathname))?.title ?? 'Không tìm thấy trang - DAYORA';
   }, [pathname]);
   return null;
 }
@@ -111,6 +112,7 @@ export default function App() {
       </Routes>
       </Suspense>
       <SiteFooter />
+      <BackToTop />
     </>
   );
 }

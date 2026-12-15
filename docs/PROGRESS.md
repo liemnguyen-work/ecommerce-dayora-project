@@ -126,3 +126,8 @@ Phần dưới trang chủ và FAQ hoàn tất trên local, các thay đổi tr�
 ## Tinh chỉnh cuối trang chủ trong PR #1015 — 16/12/2026
 
 Kit demo đã có ba ví dụ chỉ gồm món thiết yếu, tổng tiền tự tính và link Tạo bộ giữ đủ thông tin. Story kết hợp nền xanh nhạt/số lớn/ảnh ngang với cuộn/tab, mobile giữ vuốt ngang. Frontend lint/build, 24 unit và 26 UI đạt. Rà năm độ rộng và typing/replay/hover đạt. PM cho phép push tiếp nhánh hiện có, không tự merge/deploy hoặc thay phần QA. [Bàn giao mới nhất](testing/HOME-DEMO-REFINEMENT.md).
+
+
+## Điều hướng dùng chung trong PR #1015 — 16/12/2026
+
+Đã chỉnh header/menu và bìa theo ảnh PM, đưa back-to-top ra App và đổi dấu phân cách tiêu đề tab. Tự kiểm cuối: 24 unit, 38 storefront/nav + 36 hồi quy cũ + 20 ưu đãi + 6 local = 100 UI đạt. Lint/build đạt, 70 lượt route/viewport không page error/tài nguyên/tràn ngang. Tệp QA và backend giữ nguyên, tiếp tục push nhánh hiện có theo yêu cầu. [Bàn giao](testing/NAVIGATION-REFINEMENT.md).

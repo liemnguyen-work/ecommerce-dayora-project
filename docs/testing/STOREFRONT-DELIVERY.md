@@ -4,7 +4,7 @@
 
 Liêm yêu cầu hoàn thiện toàn bộ phần dưới trang chủ theo [web mẫu](https://dayora-iota.vercel.app/), hỏi đáp tại [Về chúng tôi](https://dayora-iota.vercel.app/ve-chung-toi) đúng nội dung/hiệu ứng mẫu, cập nhật tài liệu trong quá trình làm và gom các chỉnh sửa của phiên này để commit/push/tạo một PR. Không có chỉ đạo merge, deploy hoặc ghi dữ liệu thật.
 
-Biên bản này tổng hợp phiên ưu đãi/storefront. Bổ sung mới nhất về Kit demo và story nằm tại [tinh chỉnh trang chủ](HOME-DEMO-REFINEMENT.md), tiếp tục trong PR #1015. [Ưu đãi](PROMOTION-DETAIL.md), [ba chương trình/catalog](PROMOTION-CATALOG-REFINEMENT.md) và [banner/About/hover](STOREFRONT-EXPERIENCE.md) giữ kết quả các lượt trước. Các ghi chú chờ push hoặc công cụ preview ngoài repo trong biên bản cũ là lịch sử, công cụ chạy lại hiện nằm trong scripts/preview-storefront.cjs.
+Biên bản này tổng hợp phiên ưu đãi/storefront. Bổ sung mới nhất về header/menu, bìa và nút dùng chung nằm tại [tinh chỉnh điều hướng](NAVIGATION-REFINEMENT.md). [Kit demo/story](HOME-DEMO-REFINEMENT.md) được giữ, tiếp tục trong PR #1015. [Ưu đãi](PROMOTION-DETAIL.md), [ba chương trình/catalog](PROMOTION-CATALOG-REFINEMENT.md) và [banner/About/hover](STOREFRONT-EXPERIENCE.md) giữ kết quả các lượt trước. Các ghi chú chờ push hoặc công cụ preview ngoài repo trong biên bản cũ là lịch sử, công cụ chạy lại hiện nằm trong scripts/preview-storefront.cjs.
 
 | Phần được gom | Nội dung |
 | --- | --- |
@@ -69,3 +69,8 @@ Nguồn thiết kế là web mẫu và ảnh PM. Ảnh/logo lấy tài nguyên s
 ## Bổ sung sau PR #1015 — 16/12/2026
 
 Đã tinh chỉnh Kit demo và story theo hai ảnh PM. Frontend unit 24/24, UI storefront 26/26, lint/build đạt. Năm độ rộng không lỗi trang/tài nguyên/tràn ngang. Các kết quả backend/ưu đãi/hồi quy phía trên thuộc bản gom đầu tiên. [Phạm vi, ảnh và kiểm tra mới nhất](HOME-DEMO-REFINEMENT.md). PM yêu cầu push tiếp cùng nhánh, không tạo PR mới.
+
+
+## Bổ sung điều hướng cùng nhánh — 16/12/2026
+
+Header/menu theo ảnh PM, bìa riêng trang chủ dưới header trong suốt, back-to-top dùng chung và tiêu đề tab dùng dấu -. Lint/build, 24 unit và 100 UI đạt, rà 70 lượt route/viewport không lỗi tràn/tài nguyên. Backend và tệp QA giữ nguyên. [Phạm vi, ảnh và kết quả mới nhất](NAVIGATION-REFINEMENT.md).

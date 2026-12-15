@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import HomeStory from './HomeStory';
-import BackToTop from '../BackToTop';
 import { Link } from 'react-router-dom';
 import ProductCard from '../catalog/ProductCard';
 import { api } from '../../lib/api';
@@ -76,7 +75,6 @@ export default function HomeSections() {
           <div className="home-shipping-panel"><h2>Phí giao hàng</h2><dl><div><dt>Nội thành TP.HCM</dt><dd>20.000đ</dd></div><div><dt>Ngoại thành TP.HCM</dt><dd>30.000đ</dd></div><div><dt>Tỉnh khác</dt><dd>40.000đ</dd></div></dl><p className="home-shipping-note">Miễn phí giao trong TP.HCM cho đơn từ 500.000đ sau giảm giá.</p></div></div>
       </section>
       <section className="home-cta" id="cta" aria-labelledby="home-cta-title"><div className="home-cta__copy"><h2 id="home-cta-title">Cuối tuần này đi đâu?</h2><p>Soạn bộ đồ trong vài phút, phần còn lại để dành cho chuyến đi.</p></div><div className="home-cta__actions"><Link to="/tao-bo">Tạo bộ cho chuyến đi <span aria-hidden="true">→</span></Link><Link to="/san-pham">Xem sản phẩm</Link></div></section>
-      <BackToTop />
     </div>
   );
 }

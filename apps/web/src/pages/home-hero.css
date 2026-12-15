@@ -73,3 +73,10 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 600px) { .home-hero-copy { width: calc(100% - 36px); padding-block: 52px 40px; gap: 30px; } .home-hero-copy h1 { font-size: clamp(2rem, 7.7vw, 2.8rem); margin-bottom: 20px; } .home-hero-eyebrow { gap: 10px; font-size: .78rem; margin-bottom: 20px; } .home-hero-actions { gap: 12px; margin-top: 24px; } .home-hero-actions a:first-child { font-size: .9rem; padding-left: 20px; } .home-hero-actions a:last-child { font-size: .9rem; } .home-hero-numbers { gap: 22px; margin-top: 28px; } .home-hero-numbers span { font-size: .78rem; } .home-hero-numbers dd { font-size: 2rem; } }
 
 @media (max-width: 600px) { .home-opening::after { background: linear-gradient(180deg, rgb(18 38 25 / 72%), rgb(18 38 25 / 52%)); } }
+
+/* Home alone places navigation over a full-height cover. Other pages keep their header in flow. */
+.home-opening { min-height: calc(100svh - var(--preview-banner-space, 0px)); padding-top: var(--site-header-height, 96px); }
+.home-hero-copy { padding-block: clamp(32px, 5svh, 64px) 40px; }
+@media (min-width:901px) { .home-hero-kit { position: absolute; width: 320px; right: max(5%, calc((100% - 1720px) / 2)); bottom: 24px; } .home-hero-copy { position: static; } }
+@media (max-width:900px) { .home-hero-copy { padding-block: 36px 40px; } }
+@media (max-width:600px) { .home-hero-copy { padding-block: 36px 32px; } }

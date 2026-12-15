@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Rise } from '../components/home/HomeMotion';
 import AboutFaqItem from '../components/home/AboutFaqItem';
-import BackToTop from '../components/BackToTop';
 import { aboutFaqs } from '../components/home/about-faqs';
 import '../about.css';
 
@@ -37,6 +36,5 @@ export default function AboutPage() {
       <div className="team-grid">{team.map(([name, role]) => <Rise key={name}><article className="team-card"><div className="team-avatar" aria-hidden="true">{name.charAt(0)}</div><h3>{name}</h3><p>{role}</p></article></Rise>)}</div>
     </section>
     <section className="about-faq" aria-labelledby="about-faq-title"><div><p className="about-eyebrow">Hỏi đáp</p><h2 id="about-faq-title">Giải đáp nhanh</h2></div><div className="about-faq-list">{aboutFaqs.map(faq => <AboutFaqItem key={faq.question} {...faq} />)}</div></section>
-    <BackToTop />
   </main>;
 }
