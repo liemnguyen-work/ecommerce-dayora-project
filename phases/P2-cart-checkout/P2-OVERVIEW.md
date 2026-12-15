@@ -16,8 +16,8 @@ Giỏ hàng gắn tài khoản; voucher kiểm đủ 6 điều kiện; phí giao
 - [ ] Server bỏ qua giá client gửi lên (có test)
 - [ ] Admin CRUD voucher + khuyến mãi
 
-## 0. Bài tập trên lớp (làm trước)
-Chưa có. Khi GV giao bài tập có hạn trong phase này, PM thêm vào [ASSIGNMENTS](../../docs/ASSIGNMENTS.md), thêm task `HW-P2-*` vào [ROADMAP](../../docs/ROADMAP.md) và ghi lại mục này. Bài tập làm trước task đồ án của phase.
+## 0. Phạm vi hiện hành
+Làm các task đồ án bên dưới. Bài tập cũ đã [lưu riêng](../../docs/history/HOMEWORK-ARCHIVE.md); giữ phụ thuộc lịch sử trong ROADMAP.
 
 ## Gói việc đồ án và theo dõi
 Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P2 (mỗi task một issue). Trạng thái: todo · doing · review · done. Tiến độ tổng: [PROGRESS](../../docs/PROGRESS.md).
@@ -28,10 +28,14 @@ Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P2 (mỗi task
 | 2 | Thiết kế giỏ, checkout, hộp đối chiếu thay đổi | [Đạt (PD)](PD-Dat/P2-PD-Dat.md) | Thành (FD1) | NFR02 | PRJ-P2-PD-1 | todo |
 | 3 | Giỏ hàng, checkout, hộp xác nhận thay đổi | [Thành (FD1)](FD1-Thanh/P2-FD1-Thanh.md) | Đạt (PD) | FR09, FR10 | PRJ-P2-FD1-1, PRJ-P2-FD1-2, PRJ-P2-FD1-3 | todo |
 | 4 | Admin voucher + khuyến mãi | [Phúc (FD2)](FD2-Phuc/P2-FD2-Phuc.md) | Thành (FD1) | FR13 | PRJ-P2-FD2-1 | todo |
-| 5 | API giỏ, voucher apply, phí giao, orders/preview, orders | [Hoàn (BD1)](BD1-Hoan/P2-BD1-Hoan.md) | Châu (BD2) | FR09, FR10, FR12, FR13 | PRJ-P2-BD1-1, PRJ-P2-BD1-2, PRJ-P2-BD1-3 | todo |
+| 5 | API giỏ; voucher/phí giao trong orders/preview; orders gọi transaction BD2 | [Hoàn (BD1)](BD1-Hoan/P2-BD1-Hoan.md) | Châu (BD2) | FR09, FR10, FR12, FR13 | PRJ-P2-BD1-1, PRJ-P2-BD1-2, PRJ-P2-BD1-3 | todo |
 | 6 | API admin voucher/khuyến mãi; transaction giữ tồn khi tạo đơn | [Châu (BD2)](BD2-Chau/P2-BD2-Chau.md) | Hoàn (BD1) | FR13, FR15, D06 | PRJ-P2-BD2-1, PRJ-P2-BD2-2, PRJ-P2-BD2-3 | todo |
 | 7 | Test voucher/phí giao/giá client giả mạo | [Ngọc (QA)](QA-Ngoc/P2-QA-Ngoc.md) | Liêm (PM) | AC06, AC07 | PRJ-P2-QA-1 | todo |
 | 8 | Seed dữ liệu demo voucher; theo dõi log Render | [Kiệt (DO)](DO-Kiet/P2-DO-Kiet.md) | Châu (BD2) | NFR08 | PRJ-P2-DO-1 | todo |
+
+## Ranh giới sửa file
+
+Dùng [bảng route và quyền sửa](../ROUTES-AND-OWNERSHIP.md) và mục 2 trong guide từng vai. Mỗi file có một đầu mối sửa; reviewer chỉ đọc/góp ý. FD1 giữ cart.css, FD2 admin.css, PD màu/token index.css theo K13. Nếu cần đổi file của người khác thì phối hợp/bàn giao trước; bảng phân công không phải bằng chứng task đã xong.
 
 ## Thư mục thành viên
 | Vai | Thành viên | Hướng dẫn phase | Log cá nhân |

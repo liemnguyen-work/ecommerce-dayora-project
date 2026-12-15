@@ -1,0 +1,42 @@
+[
+  {
+    "case": "production-cookie-options",
+    "loginHttp": 201,
+    "logoutHttp": 201,
+    "cookieValue": "[OMITTED_FIXTURE_VALUE]",
+    "cookieAttributes": [
+      "Max-Age=604800",
+      "Path=/",
+      "Expires=Thu, 17 Dec 2026 18:53:41 GMT",
+      "HttpOnly",
+      "Secure",
+      "SameSite=Lax"
+    ],
+    "clearAttributes": [
+      "Path=/",
+      "Expires=Thu, 01 Jan 1970 00:00:00 GMT",
+      "HttpOnly",
+      "Secure",
+      "SameSite=Lax"
+    ],
+    "limit": "HTTP header serialization only; not browser HTTPS cookie acceptance or real user authentication"
+  },
+  {
+    "case": "cors-simple-post-not-a-firewall",
+    "http": 201,
+    "accessControlAllowOrigin": null,
+    "fixtureHandlerExecuted": true,
+    "limit": "Stateless unauthenticated fixture endpoint; no browser, customer data, database or CSRF exploit"
+  },
+  {
+    "case": "malformed-json-http-error",
+    "desiredHttp": 400,
+    "actualHttp": 400,
+    "response": {
+      "message": "Unexpected end of JSON input",
+      "error": "Bad Request",
+      "statusCode": 400
+    },
+    "interpretation": "Nest converts the parser error to an HTTP 400 before the filter preserves its public response"
+  }
+]

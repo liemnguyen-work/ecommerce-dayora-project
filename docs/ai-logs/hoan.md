@@ -7323,3 +7323,1044 @@ Theo quyết định Liêm, SKU đề xuất và thay thế phải thuộc scena
 ### Kiểm tra
 
 `npm test -w api -- kit-engine kit-dto kit-integration`: 52/52 pass bằng dữ liệu giả lập.
+
+---
+
+## Phase 4 / hoan-20261207-kit-r05-budget-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, R05
+
+### Mục đích và quyết định
+
+Liêm phản ánh việc đổi SKU làm tăng tổng vượt ngân sách vẫn được chấp nhận. Codex bổ sung so sánh tổng trước và sau `change`; nếu tổng mới tăng và vượt ngân sách thì trả KitAdjustmentError. Giữ cảnh báo cho bộ ban đầu vượt ngân sách và chấp nhận tổng bằng ngân sách hoặc thay đổi làm giảm tổng.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change`: 57/57 pass. `npm run lint -w api` và `npm run build -w api` pass. Kiểm thử engine dùng dữ liệu giả lập; chưa kiểm thử route KitService của Châu.
+
+---
+
+## Phase 4 / hoan-20261208-kit-r05-quantity-01
+
+* Người prompt: Hoàn
+* Liên quan: PRJ-P4-BD1-1, R05, phối hợp KitService
+
+### Mục đích và quyết định
+
+Châu thống nhất lines là bộ trước chỉnh, change chứa thay đổi. Codex bổ sung quantity cho KitInput.change; dùng bộ trước chỉnh tính tổng so sánh, giữ số lượng cũ khi đổi SKU nếu không gửi số lượng mới. DTO và HTTP test do Châu đảm nhận.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change kit-quantity-change`: 63/63 pass. `npm run lint -w api` và `npm run build -w api` pass; chưa kiểm thử HTTP với DTO của Châu. Engine nhận snapshot từ client và chưa xác minh snapshot là trạng thái thực trước chỉnh.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp task AI đọc mô tả chuyến đi và tài liệu P6. Kiểm tra dependency Kit Engine đã nằm trong main; tạo nhánh prj/p6-bd1-1 và test HTTP với Gemini fetch và RuleSet mock. Dùng giới hạn text 3–300 theo sub-issue; tài liệu phase ghi 1–500 nên cần reviewer đối chiếu. Test giả định HTTP 201 cho POST thành công.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 6/6 ca fail vì route chưa tồn tại, trả 404. Chưa xác nhận các assertion nằm sau lần kiểm tra HTTP đầu tiên. Chưa dùng Gemini key hoặc gọi dịch vụ Gemini thật. Test chờ QA review trước khi chốt.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA kiểm tra bộ test.
+
+### Bổ sung kiểm thử sau đối chiếu tài liệu QA
+
+QA AI-05 yêu cầu Gemini trả JSON hỏng thì API trả 502. Hoàn đồng ý bổ sung ca này. Chạy lại `npm test -w api -- kit-ai`: 7/7 ca fail vì route chưa tồn tại và trả 404; chưa kiểm chứng xử lý JSON hỏng sau khi route được triển khai. QA cũng ghi HTTP 201 khi thành công và giới hạn text 3–300 ký tự.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-text-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục kiểm tra text. Codex thêm KitAiDto kiểm tra chuỗi 3–300 ký tự và có ký tự không phải khoảng trắng; route kiểm tra DTO và tạm trả 503 cho yêu cầu hợp lệ cho đến khi dịch vụ Gemini được thực hiện ở bước sau. Test nghiệm thu trước chưa có xác nhận QA duyệt.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai.spec.ts -t "kiểm tra text"`: 1 pass, 6 skipped. `npm test -w api -- kit-ai-dto.spec.ts`: 2/2 pass với dữ liệu giả lập. `npm run build -w api`: pass; Prisma thông báo có phiên bản mới. Chưa gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test trước.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-gemini-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.3
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện gửi mô tả chuyến đi tới Gemini. Codex thêm service lấy useType từ RuleSet phát hành, gửi schema JSON, header key giả trong test và văn bản; trả kết quả giả lập 800000. Bổ sung provider giả trong fixture kit-http để controller mới khởi tạo; không đổi assertion của test cũ.
+
+### Kiểm tra
+
+Ca `gửi schema, key và văn bản, trả kết quả 800k`: 1 pass, 6 skipped; `kit-http.spec.ts`: 16/16 pass; lint và build API pass. `npm test -w api -- kit`: 147 pass, 2 fail ở lọc useType/note và giới hạn IP thuộc bước sau. Không gọi Gemini thật; bước lọc output và rate limit chưa hoàn thành.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-cleanup-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu thực hiện bước lọc output AI. Codex lọc owned theo useType trong RuleSet đang phát hành, kiểm tra các trường số, bỏ trường dư, xóa thẻ HTML và ký tự điều khiển rồi cắt note 200 ký tự.
+
+### Kiểm tra
+
+Ca nghiệm thu lọc useType và cắt note: 1 pass. Chạy kit-ai-cleanup.spec.ts và kit-ai.spec.ts: 9 pass, 1 fail ở giới hạn IP thuộc bước sau. Lint và build API pass. Gemini và RuleSet được giả lập; chưa thử Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-unavailable-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Gemini. Code đã có nhánh 503; Codex bổ sung thông báo tiếng Việt và xử lý hủy/timeout khi đọc body. Thêm test thiếu key, lỗi mạng, 429, 500 và tín hiệu timeout.
+
+### Kiểm tra
+
+Ca nghiệm thu 503: 1 pass, 6 skipped. `kit-ai-unavailable.spec.ts`: 6/6 pass; lint API pass. Test xác nhận timeout được cấu hình 10.000 ms và mô phỏng tín hiệu hủy, chưa đo chờ 10 giây thực hoặc gọi Gemini thật.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-rate-limit-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-1.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu giới hạn lượt gọi AI. Codex thêm guard trước xử lý đầu vào: tối đa 10 yêu cầu mỗi IP trong 10 phút, yêu cầu tiếp theo trả 429 và Retry-After; dọn trạng thái hết hạn và giới hạn số IP lưu trong bộ nhớ.
+
+### Kiểm tra
+
+`npm test -w api -- kit-ai`: 20/20 pass, gồm ca nghiệm thu và kiểm tra IP độc lập, hết hạn. `npm test -w api -- kit-http.spec.ts`: 16/16 pass; lint và build API pass. Gemini được giả lập. Bộ đếm nằm trong bộ nhớ từng tiến trình, cần kiểm tra cấu hình proxy khi triển khai.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn xem lại kết quả; QA cần review bộ test.
+
+---
+
+## Phase 6 / hoan-20261209-kit-ai-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-1.7
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời các ca test và giải thích năm bước; Codex đối chiếu và ghi nhận câu trả lời, điều chỉnh diễn đạt về proxy chưa được xác nhận theo trao đổi.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn phân biệt Gemini trả 429 với giới hạn IP của DAYORA, và giải thích vì sao phản hồi giả lập chưa chứng minh Gemini thật hiểu 800k. Chưa kiểm thử Gemini thật hoặc xác nhận IP qua proxy triển khai.
+
+---
+
+## Phase 5 / hoan-20261209-active-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.1
+
+### Công cụ và mục đích
+
+Codex, Git, Vitest và Supertest; kiểm tra xác thực cookie của tài khoản hoạt động.
+
+### Prompt và kết quả đề xuất
+
+Hoàn cung cấp nội dung task P5. Kiểm tra origin/main thấy JwtAuthGuard đã xác thực token và gọi AuthService.getUser; hàm getUser đã từ chối tài khoản không hoạt động. Thêm test HTTP dùng token ký thật, nhiều cookie và Prisma mock; không sửa logic guard đã có.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+Test auth-active-cookie.http.spec.ts: 1/1 pass; ca auth.spec.ts tên yêu cầu: 1 pass. Lệnh security.spec.ts -t guard bỏ qua cả 5 ca, không có ca được chạy. Lint API pass. Chưa kiểm tra database thật hoặc đăng nhập trên ứng dụng deploy.
+
+### Kiểm tra bổ sung trên API QA
+
+Sau lần đăng nhập hết thời gian chờ, thử lại với tài khoản khách thử: POST /api/auth/login trả HTTP 201; dùng cookie nhận được gọi GET /api/auth/me trả HTTP 200, có id, role CUSTOMER, isActive true, không trả passwordHash. Kiểm tra qua API QA dùng database QA; chưa xác minh SHA đang triển khai tại thời điểm thử có trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-locked-cookie-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.2
+
+### Công cụ và mục đích
+
+Codex, Vitest, Supertest và API QA; kiểm tra cookie cũ sau khi tài khoản bị khóa.
+
+### Prompt và kết quả đề xuất
+
+Hoàn yêu cầu tiếp tục bước 2. Code getUser trên main đã từ chối tài khoản bị khóa; bổ sung test HTTP đăng nhập, giữ cookie, chuyển isActive thành false trong Prisma mock, xác nhận 401 và kiểm tra trường hợp user không tồn tại.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem kết quả.
+
+### Kiểm tra
+
+`npm test -w api -- auth-locked-cookie.http.spec.ts auth-active-cookie.http.spec.ts`: 2/2 pass; lint API pass. Trên DAYORA-QA dùng tài khoản thử riêng: đăng ký 201, đăng nhập 201, cookie gọi auth/me nhận 200; sau khi khóa user, cùng cookie nhận 401 với thông báo yêu cầu. Đã mở lại tài khoản thử. SHA hiện chạy trên API QA chưa được xác minh trùng nhánh P5.
+
+---
+
+## Phase 5 / hoan-20261209-idor-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.3
+
+### Công cụ và mục đích
+
+Codex, API QA và PostgreSQL QA; kiểm tra truy cập chéo tài nguyên giữa hai tài khoản khách thử.
+
+### Kết quả và kiểm tra
+
+Tạo hai tài khoản thử, đơn và dòng giỏ của B; B xem đơn nhận 200. A thử xem đơn, hủy đơn, tạo thanh toán SePay và xóa dòng giỏ của B: bốn phản hồi 404. Database ghi nhận sau kiểm tra đơn vẫn chờ thanh toán và dòng giỏ còn tồn tại. Đã ghi môi trường và giới hạn vào docs/report/security/IDOR.md; chưa xác minh SHA API QA trùng nhánh P5.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi xem; reviewer và QA cần kiểm tra độc lập.
+
+---
+
+## Phase 5 / hoan-20261209-knowledge-check-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P5-BD1-1.4
+
+### Mục đích và kết quả
+
+Hoàn cung cấp nội dung bước tự kiểm tra kiến thức. Codex tạo khung câu hỏi với checklist chưa đánh dấu để Hoàn tự trả lời theo yêu cầu của task.
+
+### Phản biện, quyết định và người kiểm tra
+
+Hoàn tự điền sau khi hoàn thành bài tự kiểm tra.
+
+### Kiểm tra
+
+Đã tạo khung; chưa nhận câu trả lời, chưa commit hoặc push bước này.
+
+### Bổ sung sau tự đánh giá
+
+Hoàn cung cấp câu trả lời cho bốn mục và hai câu luyện thêm. Codex nhận xét nội dung phù hợp; kết quả IDOR chỉ phản ánh các route và môi trường QA đã kiểm tra. Đã ghi câu trả lời của Hoàn và đánh dấu checklist trong file tự kiểm tra; chưa xác nhận reviewer đã hỏi hoặc PR đã merge.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.1
+
+### Mục đích và kết quả
+
+Hoàn cung cấp các bước OAuth và yêu cầu làm test trước. Codex tạo tám ca HTTP cho xác thực đầu vào, xác minh token, tạo hoặc dùng lại tài khoản, tạo đồng thời, email chưa xác minh, lỗi Supabase, tài khoản khóa, cấu hình và cookie; Supabase và database đều giả lập.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 21 pass, 8 ca OAuth fail do route chưa tồn tại trả 404; các assertion sau bước kiểm tra HTTP chưa được thực thi. `npm run lint -w api`: pass. Chưa kiểm thử đăng nhập Google/Facebook thật; QA cần review bộ test.
+
+### Phản biện và quyết định
+
+Giả định POST OAuth thành công trả 201 theo mặc định NestJS; cần đối chiếu và xác nhận khi review hợp đồng. Hoàn xem lại kết quả trước khi commit.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-dto-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.2
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu tiếp tục xác thực token OAuth. Codex thêm DTO cắt khoảng trắng, yêu cầu chuỗi không rỗng tối đa 4096 ký tự và route tạm trả 503 khi dữ liệu hợp lệ, chờ bước xác minh Supabase.
+
+### Kiểm tra
+
+Ca nghiệm thu DTO: pass; bộ auth có 22 pass và 7 fail thuộc các bước OAuth chưa triển khai. Lint API pass; build API pass trước thay đổi nhỏ sửa lint. Chưa gọi Supabase thật; test dùng mock.
+
+### Phản biện và quyết định
+
+Không cấp cookie hay xác thực khi chức năng chưa hoàn thiện. QA cần duyệt test.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-verify-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.3
+
+### Mục đích và kết quả
+
+Codex triển khai gọi Supabase xác minh token, chuẩn hóa email, tạo tài khoản với mật khẩu ngẫu nhiên đã băm và cấp cookie DAYORA. Đồng thời kiểm tra email đã xác minh và trạng thái tài khoản để tránh cấp phiên không an toàn.
+
+### Kiểm tra
+
+Ca nghiệm thu tạo tài khoản pass; test auth 28 pass, một ca tạo đồng thời P2002 fail thuộc bước tiếp theo. Lint và build API pass. Supabase và database được giả lập; chưa kiểm thử provider thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-existing-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.4
+
+### Mục đích và kết quả
+
+Codex bổ sung đọc lại tài khoản theo email khi tạo đồng thời gặp P2002; lỗi khác được chuyển tiếp và tài khoản đọc lại vẫn được kiểm tra trạng thái hoạt động.
+
+### Kiểm tra
+
+`npm test -w api -- auth`: 29/29 pass; lint và build API pass. Supabase và database được giả lập, chưa kiểm tra tình huống giao dịch đồng thời với database thật.
+
+### Kiểm tra bổ sung trên database QA
+
+Theo yêu cầu của Hoàn, chạy hai lời gọi OAuth đồng thời với Supabase giả lập và PostgreSQL DAYORA-QA thật qua TLS. Hai lời gọi trả cùng id, database có đúng một tài khoản thử; test pass và đã xóa tài khoản thử. Không xác nhận lần chạy này có thực sự kích hoạt P2002; nhánh P2002 vẫn được kiểm tra bằng mock.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-email-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.5
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra bước từ chối email chưa xác minh. Phần kiểm tra đã được thêm trong bước 2.3 để tránh tạo hoặc liên kết tài khoản không an toàn; code từ chối trước khi truy vấn user nếu email thiếu, rỗng hoặc chưa được xác minh.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing or unverified email"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-errors-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.6
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra xử lý lỗi Supabase và mạng. Codex đối chiếu xử lý đã có, chỉnh điều kiện chỉ chấp nhận HTTP 200 theo yêu cầu; lỗi mạng, timeout, phản hồi khác 200 hoặc JSON hỏng trả 401.
+
+### Kiểm tra
+
+Ca nghiệm thu lỗi Supabase pass; test auth 29/29 pass và lint API pass. Supabase được giả lập; timeout được mô phỏng, chưa đo thời gian chờ thật.
+
+### Kiểm tra bổ sung timeout
+
+Đã cho fetch giả lập treo và chờ tín hiệu hủy thực: OAuth trả 401 sau 10.004 ms, ca test pass. File kiểm thử tạm đã xóa. Đây chưa phải kết nối Supabase thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-config-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-2.7
+
+### Mục đích và kết quả
+
+Hoàn yêu cầu kiểm tra tài khoản bị khóa và thiếu cấu hình. Phần bảo vệ đã được thêm sớm ở bước 2.3; Codex bổ sung tên biến mẫu không chứa khóa vào .env.example.
+
+### Kiểm tra
+
+`npm test -w api -- auth.spec.ts -t "rejects missing configuration and locked users"`: 1 pass, 19 skipped. Supabase và database được giả lập; chưa kiểm thử OAuth thật.
+
+---
+
+## Phase 6 / hoan-20261209-oauth-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-2.8
+
+### Mục đích và kết quả
+
+Hoàn tự trả lời về các test và sáu bước OAuth. Codex đối chiếu, ghi nhận câu trả lời, làm rõ giới hạn test passwordHash và ca database QA thật với Supabase giả lập.
+
+### Phản biện và quyết định
+
+Hoàn giải thích tài khoản bị khóa không được cấp cookie và cách xử lý P2002. Ca P2002 với tài khoản đọc lại bị khóa chưa có test riêng; OAuth với provider thật chưa kiểm thử.
+
+---
+
+## Phase 6 / hoan-20261209-kit-adjust-tests-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn tự tạo nhánh và thêm test engine; Codex hỗ trợ sửa vị trí test AI và bổ sung ca tự lo đồ dùng chung. Các ca kiểm tra overBy, tự tính số lượng khi đổi hoặc bật món, và chuẩn hóa owned khi parse.
+
+### Kiểm tra
+
+`npm test -w api -- kit-engine kit-ai`: 59 pass, 4 fail tại overBy, đổi thảm, chuẩn hóa đồ cá nhân và đồ dùng chung. Test bật tùy chọn đã pass. Chat chưa có triển khai hoặc hợp đồng request/response đủ chi tiết trong repo; chưa viết test chat và mua lại. QA cần duyệt test trước.
+
+### Phản biện
+
+Test P4 cũ kỳ vọng giữ số lượng khi đổi SKU; task P6 yêu cầu tự tính khi không truyền quantity. Cần nhóm thống nhất cách xử lý thay đổi yêu cầu và test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-contract-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.1
+
+### Mục đích và kết quả
+
+Hoàn chuyển xác nhận của Liêm: đổi SKU không gửi quantity thì tính lại theo nhu cầu còn thiếu; quantity gửi rõ được kiểm tra sức chứa và tồn, tiếp tục áp dụng ngân sách. Codex bổ sung test liên quan, test HTTP overBy và hai test chat theo hợp đồng tạm do Hoàn chọn: request text, needs, lines; response needs, changes, note. Chưa thay đổi code chức năng hoặc test P4 cũ.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-engine kit-ai kit-http`: 77 pass, 7 fail. Hai ca chat dừng ở HTTP 404 nên assertion phía sau chưa chạy; các ca còn lại đỏ do thiếu overBy hoặc chưa tự tính/chuẩn hóa. `npm run lint -w api`: pass. Hợp đồng chat cần Châu, Thành và QA đối chiếu; Ngọc cập nhật expected test P4 theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-overby-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.2
+
+### Mục đích và kết quả
+
+Codex thêm overBy vào KitAdjustmentError khi điều chỉnh làm tăng tổng vượt ngân sách, đồng thời đưa số tiền vượt vào phản hồi 422 của service; các loại lỗi khác không thêm trường này.
+
+### Kiểm tra
+
+Ca KB-26 pass; kit-http 17/17 pass; các test ngân sách và số lượng hiện tại 11/11 pass. Lint và build API pass. Chưa triển khai bước tự tính lại số lượng theo quyết định P6; test P4 cũ cần Ngọc phối hợp cập nhật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-auto-quantity-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.3
+
+### Mục đích và kết quả
+
+Theo xác nhận của Liêm, khi đổi SKU không gửi quantity engine tự tính theo nhu cầu còn thiếu và quy cách SKU mới; số lượng gửi rõ vẫn được kiểm tra. Thay đổi chỉ liên quan engine; Châu và Thành rà tích hợp, Ngọc cập nhật expected P4.
+
+### Kiểm tra
+
+Hai ca tự tính số lượng pass; hai ca nhu cầu sau khấu trừ và số lượng gửi rõ pass. Bộ kit-quantity-change, kit-http, kit-budget-change: 26 pass, 2 fail do test P4 cũ vẫn yêu cầu giữ số lượng. Lint và build API pass; test cũ chưa sửa.
+
+---
+
+## Phase 6 / hoan-20261210-kit-chat-repurchase-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.4
+
+### Mục đích và kết quả
+
+Codex thêm route chat theo hợp đồng tạm text, needs, lines; dùng giới hạn IP, xác thực đầu vào và kiểm tra thay đổi từ AI theo RuleSet và dòng hiện tại. Khi chọn mua lại món đã tự lo, loại đúng useType khỏi owned và ghi chú; giữ các món còn lại.
+
+### Kiểm tra và phản biện
+
+Ca mua lại pass; ca không mua giữ owned và ca rule lạ bị từ chối pass. `kit-ai.spec.ts`: 10 pass, 3 fail tại chuẩn hóa owned thuộc bước sau. Lint và build API pass; Gemini giả lập. Hợp đồng chat tạm cần Châu, Thành và Ngọc rà; chưa thử Gemini thật.
+
+---
+
+## Phase 6 / hoan-20261210-kit-owned-normalize-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3.5
+
+### Mục đích và kết quả
+
+Codex chuẩn hóa selfProvided theo RuleSet và số người cho parse và chat: đồ dùng chung một món đủ sức chứa, đồ cá nhân theo định mức; đồ đã có không đánh dấu tự lo giữ số lượng. Không có quy tắc phù hợp hoặc định mức sai thì từ chối.
+
+### Kiểm tra và phản biện
+
+`npm test -w api -- kit-ai`: 28/28 pass, gồm đồ cá nhân, đồ dùng chung và sai kịch bản; lint API pass, build API pass trước khi thêm test. Gemini và RuleSet giả lập; chat dùng trạng thái needs đầu vào, hợp đồng tạm cần nhóm đối chiếu. Hai test P4 cũ về giữ quantity vẫn chờ cập nhật theo quyết định của Liêm.
+
+---
+
+## Phase 6 / hoan-20261210-kit-adjust-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-3.6
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích test engine, test AI, bốn bước và khó khăn. Codex đối chiếu, ghi lại câu trả lời và làm rõ chat không tự chạy lại Kit Engine; hợp đồng chat còn cần nhóm xác nhận.
+
+### Phản biện và kiểm tra
+
+Hoàn giải thích đúng cách tính thảm sau khi trừ đồ tự lo và lý do giữ owned khi không mua lại. Hai test P4 cũ còn cần cập nhật theo quyết định P6; test AI dùng Gemini giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-kit-p4-expected-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-3, PR #790
+
+### Mục đích và kết quả
+
+Theo quyết định P6 của Liêm và yêu cầu của Hoàn, Codex cập nhật hai test P4: đổi SKU không gửi quantity tự tính lại, đồng thời giữ kiểm tra quantity được gửi rõ. Các ca sức chứa, tồn kho và ngân sách không bị bỏ. Ngọc cần đối chiếu thay đổi expected khi review.
+
+### Kiểm tra
+
+`npm test`: 367/367 pass; `npm run lint`: pass. Cần push thay đổi rồi kiểm tra lại CI trên GitHub; chưa xác nhận CI hoặc reviewer đã duyệt.
+
+---
+
+## Phase 6 / hoan-20261210-kit-optional-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.1
+
+### Mục đích và kết quả
+
+Sau khi xác nhận PR #790 đã merge, Codex thêm test trước cho BEACH 5 người, rồi sửa engine chỉ tự chọn món thiết yếu; món tùy chọn không chọn có selected=false, quantity=0, lineTotal=0 và reason phù hợp. Khách vẫn bật được tùy chọn; bổ sung test HTTP với RuleSet và SKU giả lập.
+
+### Kiểm tra và phản biện
+
+Ca test đầu đỏ vì output chưa có selected; các assertion phía sau chưa chạy ở lần đỏ. Sau sửa, `npm test -w api` 369/369 pass, lint API và build API pass. Kịch bản HTTP dùng Prisma giả lập, chưa kiểm tra database thật hoặc giao diện. Không sửa expected test cũ.
+
+---
+
+## Phase 6 / hoan-20261210-kit-labels-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.2
+
+### Mục đích và kết quả
+
+Codex viết test trước, sau đó thêm nhãn tiếng Việt cho bảy công dụng, thay mã nội bộ trong reason và cảnh báo bằng nội dung dễ đọc; service truyền đơn vị quy tắc để engine kết hợp với đơn vị SKU. Công dụng chưa có nhãn dùng 'Hạng mục'.
+
+### Kiểm tra
+
+Test mới ban đầu fail do thiếu label. Sau sửa, `npm test -w api`: 370/370 pass; test HTTP nhãn và đơn vị: 19/19 pass sau khi bổ sung; lint và build API pass trước test HTTP cuối. Dữ liệu HTTP được giả lập.
+
+---
+
+## Phase 6 / hoan-20261210-voucher-minimum-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-4.3
+
+### Mục đích và kết quả
+
+Codex viết test đỏ trước và bổ sung details gồm minOrder, missing cho PricingError khi đơn chưa đạt ngưỡng; đơn bằng ngưỡng vẫn được chấp nhận.
+
+### Kiểm tra và phối hợp
+
+Test pricing 6/6 pass; lint và build API pass. Preview thuộc OrdersService của Châu hiện trả mã voucher tại voucher.code; chưa sửa phản hồi preview, cần báo Châu trước theo task và thống nhất cách truyền mã lỗi, số tiền thiếu. Chưa kiểm thử HTTP và chưa hoàn thành bước.
+
+### Hoàn tất preview voucher
+
+Hoàn xác nhận đã báo Châu trước khi sửa OrdersService. Codex giữ voucher.code là mã voucher, bổ sung voucher.minOrder, voucher.missing và voucher.error chứa code VOUCHER_MINIMUM cùng chi tiết; reason ghi số tiền thiếu. Preview vẫn HTTP 201 với voucher.valid=false theo cấu trúc hiện có.
+
+Test service và HTTP giả lập kiểm trường hợp 298.000/300.000 pass; `npm test -w api` 374/374 pass, lint và build API pass. Chưa kiểm thử bằng curl với database thật; Châu và Thành cần đối chiếu cấu trúc phản hồi khi review.
+
+---
+
+## Phase 6 / hoan-20261210-kit-voucher-knowledge-01
+
+* Người prompt: Hoàn
+* Loại mục: Học tập
+* Liên quan: PRJ-P6-BD1-4.4
+
+### Mục đích và kết quả
+
+Hoàn tự giải thích ba bước và việc phối hợp với thành viên liên quan. Codex ghi câu trả lời, đồng thời làm rõ ví dụ nhãn đúng theo bảng hiện tại và test số tiền voucher còn thiếu.
+
+### Phản biện
+
+Hai câu luyện thêm đã được đưa ra nhưng Hoàn chưa trả lời; không ghi nhận là đã hoàn thành phần luyện. Cấu trúc phản hồi voucher vẫn cần Châu và Thành đối chiếu khi tích hợp.
+
+---
+
+## Phase 6 / hoan-20261210-order-location-01
+
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: PRJ-P6-BD1-5.1
+
+### Mục đích và kết quả
+
+Sau khi kiểm tra PR #795 đã merge, Codex viết test đỏ rồi thêm cột nullable province và district cho Order, lưu từ recipient khi checkout. Migration 20261210222000_order_location đã chạy trên Supabase DAYORA; kiểm tra information_schema thấy cả hai cột nullable.
+
+### Kiểm tra và phản biện
+
+Test checkout 12/12 pass; lint và build API pass. SQL migration đã thử với dòng cũ trong bảng tạm QA rồi rollback. Lần chạy migrate đầu báo lỗi BOM tại shadow database; sửa mã hóa migration mới chưa merge rồi chạy lại thành công, không reset database. Test checkout dùng Prisma mock; chưa kiểm thử tạo đơn thật. PR cần ghi tên migration và nhắc npm run db:migrate -w api.
+
+---
+
+## Phase 6 / hoan-20261210-cart-version-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.2
+
+Codex added a cart test before implementation, stored the supplied rule version and separated versioned kit groups from single items. Existing kit groups reject a different rule version. The nullable migration `20261210223000_cart_rule_version` was applied to shared Supabase DAYORA; information_schema confirmed the column is nullable.
+
+The cart test uses Prisma mocks; it does not prove a real cart write. The full API suite initially had an unrelated admin test timeout under load, then passed 377/377 when rerun. Step 5.3 still needs checkout version validation and kit input snapshot handling.
+
+---
+
+## Phase 6 / hoan-20261210-kit-checkout-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.3
+
+Codex implemented checkout rule-version comparison, snapshot storage and the publication advisory lock. Migration `20261210224500_cart_kit_snapshot` was applied to shared Supabase DAYORA and the nullable column was verified. Missing snapshots block kit checkout; current frontend does not yet send them and needs coordination. Tests use mocks and do not establish real end-to-end checkout.
+
+API tests passed 381/381; API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-cancel-payment-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-5.4
+
+Codex added a failing cancellation test, then changed pending payment records to EXPIRED on customer cancellation in the existing transaction. Order paymentStatus remains UNPAID so late SePay transfers keep the manually cancelled order cancelled and require a manual refund. A mock webhook regression test checks that path and the full API suite passed 384/384. No schema migration was added; these tests do not exercise a real SePay transaction.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-5
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-5.5
+
+Hoàn tự cung cấp câu trả lời cho bốn bước và nêu vướng mắc về phối hợp tích hợp với Thành. Codex ghi lại các câu trả lời; việc đối chiếu frontend và kiểm tra luồng tích hợp vẫn chưa hoàn tất. Chưa ghi nhận phần luyện thêm hai câu hỏi hay xác nhận checklist kiến thức.
+
+---
+
+## Phase 6 / hoan-20261210-sale-discount-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.1
+
+After confirming PRs #795 and #798 were merged, Codex added a failing preview test and calculated saleDiscount from regular and sale prices without changing the total. The test covers multiple items, a regular price and a zero sale price. Preview and pricing tests use mock data; the full API suite passed 385/385.
+
+---
+
+## Phase 6 / hoan-20261210-shipping-wip-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.2
+
+Codex inspected checkout, pricing and Kit Engine and added preliminary pure helpers and six tests for address classification and configured shipping rates. These helpers are not yet wired into checkout, pricing or Kit Engine; the existing checkbox is still present. The subtask is not complete.
+
+### Follow-up
+
+Codex integrated the shared rate calculation with order preview, checkout and Kit Engine; removed the client-selected inner-city flag and updated checkout to require a ward selection. Missing ward in HCM remains an estimate and cannot complete checkout. Checkout rechecks the configured rate. Verified DAYORA ShippingRate rows read-only: HCM inner 20000, outer 30000 (both free from 500000), other 40000 with no free threshold. API suite passed 400/400; repository lint and build succeeded, with a Vite large-chunk warning. Tests use mocks; real browser-to-database checkout was not run. Frontend/API deployments must be coordinated since older clients send isInnerHcm.
+
+### Follow-up: web bundle warning
+
+At Hoan's request, Codex split large web routes into lazy-loaded chunks. The main JavaScript output fell from approximately 653 kB to 465 kB before gzip; web build and lint passed without the previous chunk-size warning. Browser navigation and production network performance have not yet been verified. Checkout compatibility still requires coordinated frontend/API rollout; the previous isInnerHcm field is rejected by the new API.
+
+---
+
+## Phase 6 / hoan-20261210-kit-vietnamese-budget-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.3
+
+Codex reproduced the malformed message and zero-budget acceptance in HTTP tests, replaced customer-facing English and malformed messages in the Kit engine, and required a positive budget in build and AI chat DTOs. The existing over-budget engine test now uses 1 instead of 0 because zero no longer meets the API rule. Full API suite passed 406/406; after a lint-only test adjustment, the DTO suite passed 22/22, and API lint and build passed.
+
+---
+
+## Phase 6 / hoan-20261210-phone-rule-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.4
+
+Codex added an HTTP validation test using mocked profile and checkout services; it reproduced rejection of +84 in profile, then aligned ProfileDto with RecipientDto. The test checks local and +84 examples and invalid values. The full API suite passed 407/407 and API lint passed. Existing frontend profile validation differs and is assigned to FD1; the mock test does not verify persistence in a real database.
+
+---
+
+## Phase 6 / hoan-20261210-catalog-dimensions-01
+
+* Requester: Hoan
+* Task: PRJ-P6-BD1-6.5
+
+Codex reproduced string dimensions in list JSON using Decimal-like mocked values and added one shared mapper for list, detail and related products. The unused SepayUnmatchedService and its spec were removed because the actual webhook already creates unmatched events inside its own transaction and retains webhook tests for unmatched, duplicates and failures. API suite passed 405/405, API lint and build passed. Tests use mocks, not a live SePay transfer.
+
+---
+
+## Phase 6 / hoan-20261210-knowledge-check-bd1-6
+
+* Người prompt: Hoàn
+* Task: PRJ-P6-BD1-6.6
+
+Hoàn tự cung cấp câu trả lời về năm bước và những điểm còn cần các thành viên đối chiếu khi tích hợp. Codex ghi nhận nội dung theo lời của Hoàn; chưa ghi nhận phần luyện thêm hai câu hỏi hoặc xác nhận checklist kiến thức.
+
+---
+
+## Phase 3 / hoan-20261211-review-empty-comment
+
+* Requester: Hoan, following QA finding TC-P3-27.
+* Scope: reject an explicitly empty or whitespace-only review comment.
+
+FR05 does not explicitly require a comment and the QA guidance and web form describe it as optional, while TC-P3-27 requires an empty provided comment to fail. Codex reproduced HTTP 201 before the fix, added validation for non-whitespace when a comment is present, and preserved star-only reviews when the comment is omitted. HTTP tests use a mocked service. The API suite passed 405/405; API lint and build passed. No existing QA review was changed; this fix has not been deployed.
+
+---
+
+## Phase 6 / hoan-20261211-admin-review-author
+
+* Thời gian ghi: 2026-12-11T22:56:28+07:00
+* Mã phiên và mã mục: hoan-20261211-admin-review-author
+* Loại mục: Hoạt động hỗ trợ tích hợp #745
+
+### Công cụ
+
+Codex, NestJS, Prisma, Vitest, ESLint.
+
+### Mục đích
+
+Bổ sung tên người viết cho API danh sách đánh giá dành cho quản trị theo yêu cầu Phúc.
+
+### Prompt
+
+Hoàn chuyển yêu cầu của Phúc: GET /api/admin/reviews cần trả tên hiển thị người viết để tích hợp tab duyệt đánh giá.
+
+### Kết quả đề xuất
+
+Giữ các trường cũ, thêm user.fullName qua Prisma select và ghi nhận cấu trúc vào API contract. Bổ sung test HTTP có kiểm tra quyền, phản hồi và dữ liệu được chọn.
+
+### Phản biện
+
+Test dùng Prisma giả lập, chưa đối chiếu dữ liệu thật hay giao diện của Phúc. Danh sách đánh giá công khai có quy tắc rút gọn tên riêng và không thay đổi trong lần này. Chưa bổ sung tên sản phẩm; response vẫn có productId.
+
+### Quyết định của nhóm
+
+Phúc yêu cầu bổ sung tên người viết; cách đặt trường user.fullName là đề xuất để Phúc đối chiếu khi tích hợp, chưa ghi nhận xác nhận của Phúc.
+
+### Người kiểm tra
+
+Codex chạy test reviews: 8/8 pass, lint API và build API pass; chờ Hoàn và reviewer kiểm tra. Chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai13-owned
+
+* Thời gian ghi: 2026-12-13T10:30:43+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai13
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-13
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Kiểm tra và sửa lỗi số lượng khăn giấy tự lo bị ghi đè; đối chiếu dữ liệu từ form đến build.
+
+### Prompt
+
+Hoàn chuyển phản hồi Ngọc: BEACH 6 người, định mức 10 tờ/người, khách đã có 10 tờ; cần giữ 10 và build tính còn thiếu 50.
+
+### Kết quả đề xuất
+
+Backend yêu cầu AI đánh dấu số lượng được nêu rõ, giữ số đã khai và duy trì cách tính tự lo không nêu số. Test giả lập kết nối kết quả parse với engine, SKU 20 tờ/gói, xác nhận 60 cần, 10 có, thiếu 50 và mua 3 gói. Đối chiếu main thấy form đã hỗ trợ số lượng cho một số món nhưng thiếu ánh xạ khăn giấy; cần Thành tích hợp.
+
+### Phản biện
+
+Gemini có thể trích xuất hoặc đánh dấu sai; test mock chưa chứng minh AI thật hiểu câu hoặc form QA gửi đúng dữ liệu. Không xác nhận hoàn thành toàn luồng.
+
+### Quyết định của nhóm
+
+Theo thông tin Hoàn chuyển từ Ngọc, PM chốt định mức BEACH 10 tờ/người; quy tắc xử lý trường hợp nêu rõ số đang được triển khai để đáp ứng AI-13.
+
+### Người kiểm tra
+
+Codex chạy test; chờ Hoàn, Thành và Ngọc đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Test kit-ai và kit-engine: 74/74 đạt; lint và build API đạt. Sau khi điều chỉnh schema, chạy lại kit-ai: 29/29 đạt. Chưa gọi Gemini thật, chưa kiểm thử giao diện hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai15-owned
+
+* Thời gian ghi: 2026-12-13T10:39:10+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai15
+* Người prompt: Hoàn
+* Loại mục: Kiểm tra
+* Liên quan: AI-15, AI-03, hoan-20261213-ai13-owned; commit e98f5ef6d9236a357c188e90d8271cd48c8262b9.
+
+### Công cụ
+
+Codex, Vitest và ESLint.
+
+### Mục đích
+
+Đối chiếu số bình nước khách đã khai và khả năng bản sửa AI-13 xử lý AI-15, AI-03.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: mô tả bốn người đã có hai bình nhưng form điền bốn; kiểm response ai-parse và đối chiếu AI-03.
+
+### Kết quả đề xuất
+
+Đọc testcase và code; bổ sung hai ca Gemini giả lập với một và hai bình, kiểm parse, ngân sách và kết quả engine khi đã cung cấp ngân sách.
+
+### Phản biện
+
+Chưa có response ai-parse của lượt QA mà Ngọc chạy; không khẳng định nguyên nhân thực tế hay kết quả Gemini thật từ test mock. Ca AI-03 chính thức còn có thảm; test bổ sung mới kiểm phần bình nước.
+
+### Quyết định của nhóm
+
+Chưa có quyết định mới; kiểm chứng theo Expected Ngọc báo và testcase hiện có.
+
+### Người kiểm tra
+
+Codex chạy test và lint; chờ Hoàn, Ngọc và reviewer đối chiếu.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai`: 31/31 đạt; lint API đạt. Test Gemini và dữ liệu RuleSet giả lập; chưa thử web hoặc QA. Thay đổi test và log chưa commit hoặc push.
+
+---
+
+## Phase 6 / hoan-20261213-ai16-unknown-people
+
+* Thời gian ghi: 2026-12-13T11:05:44+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai16
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-16, hoan-20261213-ai13-owned
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Xử lý trường hợp AI không xác định số người và giữ các thông tin khách đã khai.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: số người chưa chốt nhưng API trả 1 và form tự build; yêu cầu sửa theo AI-16.
+
+### Kết quả đề xuất
+
+Trên nhánh riêng dựa trên bản sửa AI-13, backend đề xuất trả people null khi AI xác định chưa biết; giữ số lượng đã nêu, không tự tính đủ số đồ khi số người chưa biết, và tiếp tục từ chối build nếu people null. Bổ sung test HTTP giả lập và kiểm tra giới hạn.
+
+### Phản biện
+
+Thay đổi hợp đồng cần frontend hỗ trợ và Châu/Liêm đối chiếu; mã web hiện từ chối people null. Chưa xác nhận Gemini thật luôn nhận biết số người thiếu. Không sửa nội dung hợp đồng nhóm như một quyết định đã duyệt.
+
+### Quyết định của nhóm
+
+Hoàn yêu cầu thực hiện theo phản hồi của Ngọc; phương án hợp đồng people null vẫn cần các thành viên liên quan xác nhận khi tích hợp.
+
+### Người kiểm tra
+
+Codex chạy test, lint, build; chờ Hoàn, Châu, Thành và Ngọc kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai kit-engine`: 81/81 đạt; lint và build API đạt. Gemini và RuleSet dùng mock. Chưa kiểm thử toàn luồng hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-ai17-people-error
+
+* Thời gian ghi: 2026-12-13T12:55:02+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-ai17
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: AI-17, AI-18, AI-21, AI-22
+
+### Công cụ
+
+Codex, Vitest, ESLint, Nest build.
+
+### Mục đích
+
+Phân biệt lỗi số người ngoài giới hạn để giao diện hiển thị rõ; kiểm tra khả năng cung cấp dữ liệu cho Ngọc chạy AI-21 và AI-22.
+
+### Prompt
+
+Hoàn chuyển kết quả Ngọc: API AI-17 trả 422 Invalid AI data với 12 người; cần mã lỗi riêng. Ngọc cũng cần xác nhận RuleSet và SKU trên database thử riêng khi database sẵn sàng.
+
+### Kết quả đề xuất
+
+Backend trả 422 với code AI_PEOPLE_OUT_OF_RANGE và thông báo tiếng Việt cho số nguyên ngoài 1–8. Test HTTP giả lập kiểm 0, 9, 12, kiểu sai và biên 1, 8. Phần giao diện cần Thành tích hợp mã lỗi.
+
+### Phản biện
+
+Gemini giả lập không chứng minh AI thật trích xuất chính xác số người; code lỗi cần nhóm đối chiếu hợp đồng. Chưa xác định được kết nối database thử riêng nên chưa xác nhận RuleSet hoặc SKU; không dùng QA để thay thế.
+
+### Quyết định của nhóm
+
+Ngọc yêu cầu mã lỗi riêng và Thành đối chiếu hiển thị; tên mã đề xuất là AI_PEOPLE_OUT_OF_RANGE, chưa ghi nhận nhóm xác nhận.
+
+### Người kiểm tra
+
+Codex chạy test và lint; chờ Hoàn, Thành và Ngọc kiểm tra.
+
+### Kiểm tra và minh chứng
+
+`npm test -w api -- kit-ai`: 42/42 đạt; lint API đạt. Test dùng Gemini và RuleSet giả lập. Chưa kiểm tra giao diện, Gemini thật hoặc QA; chưa commit, push hoặc triển khai.
+
+---
+
+## Phase 6 / hoan-20261213-checkout-stock-conflict
+
+* Thời gian ghi: 2026-12-13T15:29:45+07:00
+* Thời gian thực hiện: 2026-12-13; thời điểm bắt đầu chưa xác minh.
+* Mã phiên nhật ký: hoan-20261213-kb-r07-02
+* Người prompt: Hoàn
+* Loại mục: Hoạt động
+* Liên quan: KB-R07-02, KB-R07-01
+
+### Công cụ
+
+Codex, Vitest, ESLint và Nest build.
+
+### Mục đích
+
+Phân biệt checkout hết tồn khả dụng với yêu cầu xác nhận tổng tiền thay đổi.
+
+### Prompt
+
+Hoàn chuyển phản hồi QA: hai khách tranh SKU cuối, người bị chặn nhận CONFIRM_REQUIRED dù đã hết tồn; yêu cầu 409 báo hết hàng.
+
+### Kết quả đề xuất
+
+Checkout ưu tiên trả OUT_OF_STOCK khi preview có cảnh báo OUT_OF_STOCK hoặc INSUFFICIENT_STOCK; giữ kiểm tra giữ tồn trong transaction. Thêm test cho hai loại cảnh báo và trường hợp đồng thời đổi giá; test xác nhận khi giá đổi vẫn giữ nguyên. Web hiện có xử lý OUT_OF_STOCK trong CheckoutPage.
+
+### Phản biện
+
+Các test checkout dùng Prisma giả lập, không chứng minh giao dịch cạnh tranh trên PostgreSQL hay toàn luồng web–QA. Update giữ tồn trong transaction cũng kiểm giá và trạng thái; thay đổi này không điều chỉnh cách phân loại lỗi khi các điều kiện đó đổi trong transaction.
+
+### Quyết định của nhóm
+
+Ngọc đề nghị báo hết tồn và giữ HTTP 409; chưa có kết quả review hoặc retest QA.
+
+### Người kiểm tra
+
+Codex chạy test, lint, build; chờ Hoàn và Ngọc đối chiếu.
+
+### Kiểm tra và minh chứng
+
+Ba test mới tái hiện CONFIRM_REQUIRED trước khi sửa. Sau sửa, 64/64 test checkout/orders/cart đạt; lint và build API đạt. Chưa commit, push, triển khai hoặc kiểm thử đồng thời trên QA.
+
+---
+
+## P6 / hoan-20261213-kit7-c4d8-01
+
+* Thời gian ghi: 2026-12-13T17:49:04+07:00
+* Mã phiên nhật ký: hoan-20261213-kit7-c4d8
+* Người prompt: Hoàn
+* Loại mục: Sửa lỗi và kiểm tra
+* Liên quan: AI-03, AI-09, AI-13, AI-15, AI-16, AI-17, AI-18 trong bảng tổng hợp của Ngọc.
+
+### Công cụ
+
+Codex, Git, Vitest, NestJS, PostgreSQL và các endpoint Kit trên DAYORA-QA.
+
+### Mục đích
+
+Kiểm tra bảy ca backend theo Expected của QA, xác định dữ liệu khăn giấy và bàn giao hợp đồng cho Thành.
+
+### Prompt
+
+Tóm lược yêu cầu của Hoàn: đối chiếu báo cáo của Ngọc, sửa phần backend trong một lượt và chuẩn bị nhánh cho Thành tích hợp web.
+
+### Kết quả đề xuất
+
+Đối chiếu số bình và số tờ được khai rõ trong danh sách đồ đã có với kết quả Gemini trước khi áp định mức. Khi mô tả kết thúc bằng xác nhận số người chưa chốt, trả people null. Bổ sung thông báo tiếng Việt cho text không hợp lệ và kiểm thử HTTP từ ai-parse đến build. Ghi ví dụ từng ca vào docs/API-CONTRACT.md.
+
+### Phản biện
+
+Lượt kiểm tra API QA tái hiện AI-03 trả 4 bình dù câu ghi 1, AI-09 trả thông báo tiếng Anh. Với AI-13, một lượt parse trả 500, khi thử lại trả 201 với 10 tờ. Chưa có log xác định nguyên nhân lượt 500. Dữ liệu SKU cũng ảnh hưởng độc lập đến build.
+
+### Quyết định của nhóm
+
+Hoàn xác nhận đổi riêng DAY-VS-002 trên DAYORA-QA từ cleaning sang tissue. Đã cập nhật đúng một dòng và gọi lại build. Thành phụ trách tích hợp giao diện, Ngọc kiểm tra lại sau triển khai.
+
+### Người kiểm tra
+
+Codex chạy kiểm thử backend. Chờ Thành xác nhận giao diện và Ngọc retest trên hai bản API/web đã triển khai.
+
+### Kiểm tra và minh chứng
+
+* Trên mã nền 8c16b3b, năm kiểm tra mới hoặc được bổ sung assertion tái hiện lỗi. Sau sửa, toàn bộ 547/547 test API đạt. Lint API, build API và kiểm tra hợp đồng đều đạt.
+* Backend local đã build, Gemini mock và DB QA thật (RuleSet v3): AI-03 mua 3 bình, AI-15 mua 2 bình; AI-13 và AI-16 giữ 10 tờ. Sau khi xác nhận lần lượt 6 và 4 người, còn thiếu 50 và 30 tờ. Cả hai dùng 1 gói DAY-VS-002 (100 tờ/gói).
+* build trên API QA với payload đã xác nhận cũng cho cùng các số lượng này. Đây là kết quả kiểm tra dữ liệu và engine. Bản sửa ai-parse chưa triển khai QA tại thời điểm ghi.
+
+## 2026-12-14 — hoan-review-tc-p3-28
+
+- Công cụ: Codex. Mục đích: xử lý TC-P3-28 theo yêu cầu QA, giữ review minh chứng trên QA.
+- Yêu cầu: từ chối thẻ script trong nhận xét trước khi tạo review, kiểm thử payload và biến thể, giữ hành vi comment rỗng và bỏ comment.
+- Kết quả: bổ sung validation DTO và test HTTP. Reviews 8/8, lint và build API đạt trên môi trường local. QA và dữ liệu minh chứng không thay đổi.
+- Đánh giá: cần reviewer xem PR và QA retest trên bản đã triển khai. Người kiểm tra: Hoàn và Châu.

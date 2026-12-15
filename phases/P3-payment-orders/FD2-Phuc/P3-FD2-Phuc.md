@@ -6,13 +6,13 @@ phase: P3
 dates: "18/11 – 24/11/2026"
 ---
 
-> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+> **Cập nhật 11/12/2026 — K12:** Hướng dẫn dùng SePay Test mode, xác thực Apikey và webhook. Xem [route hiện hành](../../ROUTES-AND-OWNERSHIP.md) và ARCHITECTURE mục 4.4. Đã đổi cổng; kết quả kiểm thử luồng trước đây không chứng minh SePay đã đạt.
 
 # P3 · FD2 Phúc — Frontend 2 — quản trị
 
 > [!NOTE] Phase: [P3-OVERVIEW](../P3-OVERVIEW.md) (18/11 – 24/11/2026) · Vai trò: [ROLES](../../../docs/ROLES.md) · **Log AI của bạn:** [log cá nhân](../../../docs/ai-logs/phuc.md) · Mẫu: [mẫu log](../../../docs/ai-logs/TEMPLATE.md)
 
-**Mục tiêu chung của phase:** Thanh toán VNPay Sandbox đủ ca thành công/thất bại/hủy/sai chữ ký/sai tiền/lặp; trạng thái đơn 3 trục; admin xử lý đơn; khách theo dõi đơn và đánh giá sau mua.
+**Mục tiêu chung của phase:** SePay Test mode: QR chuyển khoản, webhook đúng/sai khóa, sai số tiền, gửi lặp và đến muộn; trạng thái đơn 3 trục; quản trị đơn, theo dõi và đánh giá sau mua.
 
 ## 1. Việc của bạn trong phase này
 - [ ] Tự làm + commit: admin danh sách đơn (lọc theo 3 trạng thái, tìm mã đơn, khoảng ngày)
@@ -45,14 +45,14 @@ Giải thích vì sao nút "Xác nhận" chỉ hiện khi đơn đã PAID. Nếu
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Phúc, vai trò Frontend 2 — quản trị trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
-Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán VNPay, đơn hàng, tồn kho, đánh giá.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
+Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán SePay, đơn hàng, tồn kho, đánh giá.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
 không viết code thay tôi khi tôi chưa yêu cầu; nếu không chắc thì nói không chắc.

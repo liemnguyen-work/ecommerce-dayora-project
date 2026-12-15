@@ -16,8 +16,8 @@ Khách xem trang chủ (hero motionsites), danh mục, tìm kiếm + ≥5 bộ l
 - [ ] Admin thêm/sửa/ẩn sản phẩm; khách thường gọi API admin bị 403
 - [ ] Ảnh 1366/390 px của Home, Catalog, Chi tiết
 
-## 0. Bài tập trên lớp (làm trước)
-Chưa có. Khi GV giao bài tập có hạn trong phase này, PM thêm vào [ASSIGNMENTS](../../docs/ASSIGNMENTS.md), thêm task `HW-P1-*` vào [ROADMAP](../../docs/ROADMAP.md) và ghi lại mục này. Bài tập làm trước task đồ án của phase.
+## 0. Phạm vi hiện hành
+Làm các task đồ án bên dưới. Bài tập cũ đã [lưu riêng](../../docs/history/HOMEWORK-ARCHIVE.md); giữ phụ thuộc lịch sử trong ROADMAP.
 
 ## Gói việc đồ án và theo dõi
 Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P1 (mỗi task một issue). Trạng thái: todo · doing · review · done. Tiến độ tổng: [PROGRESS](../../docs/PROGRESS.md).

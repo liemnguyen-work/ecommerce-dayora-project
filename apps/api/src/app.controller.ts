@@ -7,6 +7,7 @@ export class AppController {
     return {
       status: 'ok',
       service: 'dayora-api',
+      sha: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? 'local',
     };
   }
 }

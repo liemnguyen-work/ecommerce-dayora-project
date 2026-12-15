@@ -8,9 +8,9 @@ Nhóm tự xây DAYORA từ đầu trong repo này, theo lịch P0 → P7 ở [P
 2. **Hiểu phần code đó** đủ để tự giải thích và tự sửa khi GV yêu cầu.
 3. **Ghi nhật ký AI thật** trong log cá nhân, có bằng chứng kiểm chứng.
 
-**Bài tập trên lớp làm trước.** Phase nào có bài tập ([ASSIGNMENTS](../ASSIGNMENTS.md)) thì làm xong bài tập (task `HW-*`) rồi mới nhận task đồ án của phase đó.
+Bản hiện hành tập trung vào task đồ án. Bài tập cũ đã [lưu riêng](../history/HOMEWORK-ARCHIVE.md); các mã và phụ thuộc lịch sử trong ROADMAP được giữ.
 
-Thứ tự trong mỗi phase: bài tập trên lớp (nếu có) → học khái niệm → viết test/ca kiểm thử → **tự xây task PRJ** (mục 6) → luyện bảo vệ, ghi log → bài tập mở rộng nếu còn thời gian. Chi tiết ở đầu mỗi file phase.
+Thứ tự trong mỗi phase: học khái niệm → viết test/ca kiểm thử → **tự xây task PRJ** (mục 6) → luyện bảo vệ, ghi log → bài tập mở rộng nếu còn thời gian. Chi tiết ở đầu mỗi file phase.
 
 ## Thư mục học của từng người
 Mỗi người một thư mục. Chỉ cần đọc thư mục của mình, cộng file này và [PITFALLS](PITFALLS.md).
@@ -30,7 +30,6 @@ Cấu trúc thư mục:
 ```
 docs/
 ├─ ROADMAP.md              ← bảng task theo phase (bài tập + đồ án), quy trình một task, theo dõi tiến độ
-├─ ASSIGNMENTS.md              ← sổ bài tập trên lớp: buổi, phase, hạn nộp, hướng dẫn
 └─ learning/
    ├─ LEARNING-PATH.md     ← file này: cách học chung, quy trình commit, nhật ký AI
    ├─ PITFALLS.md    ← lỗi hay gặp: dấu hiệu, nguyên nhân, cách tránh, cách kiểm
@@ -45,8 +44,8 @@ Hướng dẫn trong `phases/P<số>-*/<VAI>-<Tên>/` dùng song song: ở đó 
 1. **Buổi 0 (ai cũng làm):**
    - Đọc `README.md`, `REQUIREMENTS.md`, `PROJECT_PLAN.md`.
    - Đọc [PITFALLS](PITFALLS.md) phần mục lục và 3 mục có ghi vai của bạn.
-2. **P0 (28/10–03/11):** Bài tập Buổi 2 trước (hạn 04/11, [hướng dẫn](../SESSION2-GUIDE.md)), sau đó việc P0 trong `LP-<VAI>-<Tên>.md` (DO dựng bộ khung + CI, BD2 schema, PD token, QA quy trình gác cổng, PM bảng việc).
-3. **P1 → P6 theo lịch phase.** Mỗi phase: xem mục "0. Bài tập trên lớp" trong `P<n>-OVERVIEW.md` trước, rồi mở `LP-<VAI>-<Tên>-P<số>.md` và làm theo "Thứ tự làm" ở đầu file:
+2. **P0 (28/10–03/11):** Xem việc P0 trong `LP-<VAI>-<Tên>.md` (DO dựng bộ khung + CI, BD2 schema, PD token, QA quy trình gác cổng, PM bảng việc).
+3. **P1 → P6 theo lịch phase.** Mỗi phase: xem gói việc đồ án trong `P<n>-OVERVIEW.md`, rồi mở `LP-<VAI>-<Tên>-P<số>.md` và làm theo "Thứ tự làm" ở đầu file:
    1. Khái niệm (mục 2, bước 1).
    2. Viết test hoặc ca kiểm thử, rồi tự xây task PRJ (mục 6, bước 5).
    3. Đọc lại code của chính mình, giải thích được từng file (mục 1, bước 2).

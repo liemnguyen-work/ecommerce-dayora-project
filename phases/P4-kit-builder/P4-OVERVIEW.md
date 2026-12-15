@@ -16,8 +16,8 @@ Kit Builder nhận 4 nhóm đầu vào, áp R01–R05, giải thích kết quả
 - [ ] Ví dụ charter (5 người, 350.000đ → tổng 335.500đ) cho đúng kết quả (test với phí giao giả định 25.000đ của charter; bảng phí thật HCM nội thành 20.000đ cho 330.500đ, xem [AC02-KIT-CASES](../../docs/testing/AC02-KIT-CASES.md))
 - [ ] Ba tương tác UX bắt buộc hoạt động
 
-## 0. Bài tập trên lớp (làm trước)
-Chưa có. Khi GV giao bài tập có hạn trong phase này, PM thêm vào [ASSIGNMENTS](../../docs/ASSIGNMENTS.md), thêm task `HW-P4-*` vào [ROADMAP](../../docs/ROADMAP.md) và ghi lại mục này. Bài tập làm trước task đồ án của phase.
+## 0. Phạm vi hiện hành
+Làm các task đồ án bên dưới. Bài tập cũ đã [lưu riêng](../../docs/history/HOMEWORK-ARCHIVE.md); giữ phụ thuộc lịch sử trong ROADMAP.
 
 ## Gói việc đồ án và theo dõi
 Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P4 (mỗi task một issue). Trạng thái: todo · doing · review · done. Tiến độ tổng: [PROGRESS](../../docs/PROGRESS.md).

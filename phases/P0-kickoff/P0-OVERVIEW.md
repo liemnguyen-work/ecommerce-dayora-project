@@ -16,12 +16,12 @@ Repo chạy được trên máy mọi người, CSDL Supabase có schema + 30 SK
 - [ ] DECISIONS D01–D10 chuyển sang "chốt" (hoặc ghi rõ còn mở)
 - [ ] URL demo Vercel + Render mở được qua HTTPS
 - [ ] Mỗi thành viên có GitHub được mời vào repo và đã commit ít nhất 1 lần
-- [ ] Bài tập Buổi 2 nộp trước 04/11 (`python tools/check-session2.py session2` báo 0 lỗi)
+- Bài tập Buổi 2 là dữ liệu lịch sử, không phải điều kiện phát hành hiện hành; xem ghi nhận lưu trữ.
 
-## 0. Bài tập trên lớp (làm trước)
-**Buổi 2 — HTML5 + CSS3 thuần, 4 trang. Hạn nộp 04/11/2026.** Hướng dẫn, phân công, thứ tự làm: [SESSION2-GUIDE](../../docs/SESSION2-GUIDE.md) · Sổ bài tập: [ASSIGNMENTS](../../docs/ASSIGNMENTS.md).
+## 0. Bài tập lịch sử (đã lưu riêng)
+**Buổi 2 — HTML5 + CSS3 thuần, 4 trang. Hạn nộp 04/11/2026.** Hướng dẫn, phân công, thứ tự làm: [SESSION2-GUIDE](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/SESSION2-GUIDE.md) · Sổ bài tập: [ASSIGNMENTS](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/ASSIGNMENTS.md).
 
-Bài tập làm trước. Task đồ án đầu tiên của mỗi người chỉ mở khi task bài tập của chính người đó đã merge.
+Giữ bảng dưới làm ghi nhận lịch sử; không đổi trạng thái hoặc phụ thuộc chỉ vì lưu riêng tệp. Xem [ghi nhận lưu trữ](../../docs/history/HOMEWORK-ARCHIVE.md).
 
 | Thứ tự | Task | Người | Việc | Trạng thái |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Bài tập làm trước. Task đồ án đầu tiên của mỗi người chỉ
 | 8 | HW-P0-PM-2 | Liêm (PM) | B9C README, gom bài, nộp; cả nhóm làm B10 | todo |
 
 
-Kiểm: `python tools/check-session2.py session2` báo 0 lỗi trước khi nộp.
+Bộ kiểm tra và hướng dẫn cũ được dẫn theo commit nguồn; không chạy cho bản phát hành đồ án hiện hành.
 
 ## Gói việc đồ án và theo dõi
 Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P0 (mỗi task một issue). Trạng thái: todo · doing · review · done. Tiến độ tổng: [PROGRESS](../../docs/PROGRESS.md).

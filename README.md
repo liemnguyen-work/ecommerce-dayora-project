@@ -234,7 +234,7 @@ Môi trường triển khai cần hỗ trợ Frontend React, Backend Node.js, k�
 
 ## 6. Kế hoạch thực hiện
 
-Lộ trình 8 phase (28/10 – 22/12/2026): [PHASES](phases/PHASES.md). Bảng task từng người: [ROADMAP](docs/ROADMAP.md). Bài tập trên lớp làm trước trong phase có bài tập: [ASSIGNMENTS](docs/ASSIGNMENTS.md). Mục lục toàn bộ tài liệu: [HOME](HOME.md).
+Lộ trình 8 phase (28/10 – 22/12/2026): [PHASES](phases/PHASES.md). Bảng task từng người: [ROADMAP](docs/ROADMAP.md). Bài tập cũ đã [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md). Mục lục toàn bộ tài liệu: [HOME](HOME.md).
 
 ## 7. Liên kết
 
@@ -242,7 +242,6 @@ Lộ trình 8 phase (28/10 – 22/12/2026): [PHASES](phases/PHASES.md). Bảng t
 * [Kế hoạch thực hiện](PROJECT_PLAN.md)
 * [Mục lục tài liệu](HOME.md)
 * [Lộ trình và bảng task](docs/ROADMAP.md)
-* [Sổ bài tập trên lớp](docs/ASSIGNMENTS.md)
 * [Nguyên tắc hỗ trợ AI](AGENTS.md)
 * [Nhật ký sử dụng AI và log từng thành viên](docs/ai-logs/AI_USAGE_LOG.md)
 * [Phân tích ba website tham khảo](docs/competitor-analysis.md)

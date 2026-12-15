@@ -2,10 +2,12 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
-  Patch,
+   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 
@@ -21,6 +23,7 @@ import {
   CreateCategoryDto,
   CreateProductDto,
   CreateSkuDto,
+  SkuQueryDto,
   UpdateCategoryDto,
   UpdateProductDto,
   UpdateSkuDto,
@@ -35,6 +38,11 @@ export class AdminCatalogController {
   ) {}
 
   // CATEGORY
+
+  @Delete('categories/:id')
+  deleteCategory(@Param('id') id: string) {
+    return this.service.deleteCategory(id);
+  }
 
   @Get('categories')
   listCategories() {
@@ -80,12 +88,10 @@ export class AdminCatalogController {
   }
 
   // SKU
-
   @Get('skus')
-  listSkus() {
-    return this.service.listSkus();
+  listSkus(@Query() query: SkuQueryDto) {
+    return this.service.listSkus(query);
   }
-
   @Post('skus')
   createSku(@Body() dto: CreateSkuDto) {
     return this.service.createSku(dto);

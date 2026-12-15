@@ -48,3 +48,7 @@ dist/
 coverage/
 # Generated Prisma client
 apps/api/src/generated/
+
+# Reproducible local browser output; curated evidence lives under docs/testing/evidence.
+apps/web/test-results/
+apps/web/playwright-report/

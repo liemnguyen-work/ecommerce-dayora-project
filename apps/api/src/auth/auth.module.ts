@@ -4,7 +4,7 @@ import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthController } from './auth.controller.js';
 import { JwtAuthGuard, RolesGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
-import { AuthRateLimit } from './auth-rate-limit.js';
+import { AuthRateLimit } from '../common/auth-rate-limit.js';
 
 @Module({
   imports: [ConfigModule, PrismaModule],

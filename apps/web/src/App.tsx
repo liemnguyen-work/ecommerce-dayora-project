@@ -1,22 +1,50 @@
 
-import { useEffect } from 'react';
-import AccountPage from './pages/AccountPage';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+const AccountPage = lazy(() => import('./pages/AccountPage'));
+import { Link, matchPath, Route, Routes, useLocation } from 'react-router-dom';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import LoginPage from './pages/LoginPage';
+import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
+import PrivacyPage from './pages/PrivacyPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
-import CatalogPage from './pages/CatalogPage';
-import AdminPage from './pages/AdminPage';
-import ProductPage from './pages/ProductPage';
+const CatalogPage = lazy(() => import('./pages/CatalogPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ProductPage = lazy(() => import('./pages/ProductPage'));
 import AboutPage from './pages/AboutPage';
-import CartPage from './pages/CartPage';
-import CheckoutPage from './pages/CheckoutPage';
-import OrderPage from './pages/OrderPage';
+const CartPage = lazy(() => import('./pages/CartPage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const OrderPage = lazy(() => import('./pages/OrderPage'));
 import PaymentResultPage from './pages/PaymentResultPage';
-import KitBuilderPage from './pages/KitBuilderPage';
+const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 import './motion.css';
+
+const pageTitles = [
+  { path: '/', title: 'DAYORA — Gói gọn đồ dùng, mở trọn cuộc vui' },
+  { path: '/san-pham', title: 'Sản phẩm — DAYORA' },
+  { path: '/san-pham/:slug', title: 'Sản phẩm — DAYORA' },
+  { path: '/dang-nhap', title: 'Đăng nhập — DAYORA' },
+  { path: '/dang-nhap/callback', title: 'Đăng nhập — DAYORA' },
+  { path: '/dang-ky', title: 'Đăng ký — DAYORA' },
+  { path: '/chinh-sach-bao-mat', title: 'Chính sách bảo mật — DAYORA' },
+  { path: '/ve-chung-toi', title: 'Về chúng tôi — DAYORA' },
+  { path: '/about', title: 'Về chúng tôi — DAYORA' },
+  { path: '/tao-bo', title: 'Tạo bộ — DAYORA' },
+  { path: '/gio-hang', title: 'Giỏ hàng — DAYORA' },
+  { path: '/thanh-toan', title: 'Thanh toán — DAYORA' },
+  { path: '/thanh-toan/ket-qua', title: 'Kết quả thanh toán — DAYORA' },
+  { path: '/don-hang/:id', title: 'Đơn hàng — DAYORA' },
+  { path: '/tai-khoan', title: 'Tài khoản — DAYORA' },
+  { path: '/admin', title: 'Quản trị — DAYORA' },
+];
+
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = pageTitles.find(({ path }) => matchPath({ path, end: true }, pathname))?.title ?? 'Không tìm thấy trang — DAYORA';
+  }, [pathname]);
+  return null;
+}
 
 function ScrollOnNavigation() {
   const { pathname, hash } = useLocation();
@@ -35,17 +63,17 @@ function ScrollOnNavigation() {
     }
 
     let frame = 0;
-    let attempts = 0;
+    const observer = new MutationObserver(() => findTarget());
     const findTarget = () => {
       const target = document.getElementById(id);
       if (target) {
         target.scrollIntoView();
-      } else if (++attempts < 30) {
-        frame = requestAnimationFrame(findTarget);
+        observer.disconnect();
       }
     };
+    observer.observe(document.body, { childList: true, subtree: true });
     frame = requestAnimationFrame(findTarget);
-    return () => cancelAnimationFrame(frame);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [pathname, hash]);
 
   return null;
@@ -55,12 +83,16 @@ export default function App() {
   return (
     <>
       <ScrollOnNavigation />
+      <PageTitle />
       <SiteHeader />
+      <Suspense fallback={<main role="status">{'\u0110ang t\u1ea3i...'}</main>}>
       <Routes>
 <Route path="/" element={<HomePage />} />
         <Route path="/san-pham" element={<CatalogPage />} />
         <Route path="/san-pham/:slug" element={<ProductPage />} />
         <Route path="/dang-nhap" element={<LoginPage />} />
+        <Route path="/dang-nhap/callback" element={<OAuthCallbackPage />} />
+        <Route path="/chinh-sach-bao-mat" element={<PrivacyPage />} />
         <Route path="/dang-ky" element={<RegisterPage />} />
         <Route path="/ve-chung-toi" element={<AboutPage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -71,8 +103,9 @@ export default function App() {
         <Route path="/don-hang/:id" element={<OrderPage />} />
         <Route path="/tai-khoan" element={<AccountPage />} />
         <Route path="/admin" element={<AdminPage />} />
-        <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1></main>} />
+        <Route path="*" element={<main className="p-8"><h1>404 - Không tìm thấy trang</h1><Link className="cart-button cart-button-primary" to="/">Về trang chủ</Link></main>} />
       </Routes>
+      </Suspense>
       <SiteFooter />
     </>
   );

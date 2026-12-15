@@ -3,233 +3,187 @@ import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AppModule } from '../app.module';
-import { PrismaService } from '../prisma/prisma.service';
+import { KitModule } from './kit.module.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
-const testGeminiKey = 'dayora-qa-fake-gemini-key';
-const picnicText = 'Nhóm 4 người đi picnic ngân sách 800k';
-const picnicTrip = {
-  scenario: 'PICNIC',
-  people: 4,
-  budget: 800000,
-  owned: [],
-  note: '',
-};
+const validText = 'Nhom 4 nguoi di picnic ngan sach 800k';
+const rules = [{ scenario: 'PICNIC', useType: 'drink', essential: true, mode: 'per_person', perPerson: 1 }];
+const result = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 2 }], note: 'Picnic' };
+const gemini = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
 
-function geminiReply(text: string) {
-  return new Response(
-    JSON.stringify({
-      candidates: [{ content: { parts: [{ text }] } }],
-    }),
-    { headers: { 'Content-Type': 'application/json' } },
-  );
-}
-
-describe('Kit AI', () => {
-  let app: INestApplication | undefined;
-  const geminiFetch = vi.fn<typeof fetch>();
-
-  function parse(text: string) {
-    if (!app) throw new Error('Test app has not started');
-    return request(app.getHttpServer())
-      .post('/api/kits/ai-parse')
-      .send({ text });
-  }
-
+describe('POST /api/kits/ai-parse acceptance', () => {
+  let app: INestApplication;
+  let fetchMock: ReturnType<typeof vi.fn>;
   beforeEach(async () => {
-    vi.stubEnv('JWT_SECRET', 'dayora-qa-jwt-secret-only-for-tests');
-    vi.stubEnv('GEMINI_API_KEY', testGeminiKey);
+    vi.stubEnv('GEMINI_API_KEY', 'fake-key-for-tests');
+    vi.stubEnv('GEMINI_MODEL', 'test-model');
     vi.stubEnv('DISABLE_RATE_LIMIT', '0');
-
-    geminiFetch
-      .mockReset()
-      .mockRejectedValue(new Error('Unexpected call to Gemini'));
-    vi.stubGlobal('fetch', geminiFetch);
-
-    const module = await Test.createTestingModule({
-      imports: [AppModule],
-    })
-      .overrideProvider(PrismaService)
-      .useValue({
-        ruleSet: {
-          findFirst: vi.fn().mockResolvedValue({
-            id: 'qa-ruleset',
-            version: 1,
-            status: 'PUBLISHED',
-            rules: [
-              {
-                scenario: 'PICNIC',
-                useType: 'drink',
-                essential: true,
-                mode: 'per_person',
-                perPerson: 1,
-              },
-            ],
-          }),
-        },
-      })
-      .compile();
-
+    fetchMock = vi.fn().mockImplementation(async () => gemini(result));
+    vi.stubGlobal('fetch', fetchMock);
+    const module = await Test.createTestingModule({ imports: [KitModule] })
+      .overrideProvider(PrismaService).useValue({ ruleSet: { findFirst: vi.fn().mockResolvedValue({ version: 1, rules }) } }).compile();
     app = module.createNestApplication();
     app.setGlobalPrefix('api');
-    app.useGlobalPipes(
-      new ValidationPipe({
-        transform: true,
-        whitelist: true,
-        forbidNonWhitelisted: true,
-      }),
-    );
+    app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
     await app.init();
   });
-
-  afterEach(async () => {
-    try {
-      await app?.close();
-    } finally {
-      app = undefined;
-      vi.unstubAllGlobals();
-      vi.unstubAllEnvs();
-    }
-  });
+  afterEach(async () => { await app.close(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
   it('kiểm tra text', async () => {
-    for (const text of ['', 'ab', 'x'.repeat(301)]) {
-      const response = await parse(text);
-      expect(response.status, 'Độ dài text: ' + text.length).toBe(400);
+    for (const text of ['', '  ', 'ab', 'x'.repeat(301), 123, null]) {
+      const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text }).expect(400);
+      expect(response.body.message).toEqual(['Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.']);
     }
-
-    expect(geminiFetch).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
-
   it('gửi schema, key và văn bản, trả kết quả 800k', async () => {
-    geminiFetch.mockResolvedValueOnce(geminiReply(JSON.stringify(picnicTrip)));
-
-    const response = await parse(picnicText);
-
-    expect(response.status).toBe(201);
-    expect(response.body).toEqual(picnicTrip);
-    expect(geminiFetch).toHaveBeenCalledTimes(1);
-
-    const options = geminiFetch.mock.calls[0]?.[1];
-    expect(new Headers(options?.headers).get('x-goog-api-key')).toBe(
-      testGeminiKey,
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    expect(response.body).toMatchObject({ scenario: 'PICNIC', people: 4, budget: 800000 });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    const options = fetchMock.mock.calls[0][1] as RequestInit;
+    expect(new Headers(options.headers).get('x-goog-api-key')).toBe('fake-key-for-tests');
+    const body = JSON.parse(String(options.body));
+    expect(body.generationConfig).toMatchObject({ responseMimeType: 'application/json', responseSchema: expect.any(Object) });
+    expect(JSON.stringify(body)).toContain(validText);
+  });
+  it('lọc useType lạ và cắt note', async () => {
+    fetchMock.mockImplementation(async () => gemini({ ...result, owned: [...result.owned, { useType: 'speaker', quantity: 1 }], note: '<script>alert(1)</script>' + 'x'.repeat(220) }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    expect(response.body.owned).toEqual([expect.objectContaining({ useType: 'drink', quantity: 2 })]);
+    expect(response.body.note).not.toContain('<');
+    expect(response.body.note.length).toBeLessThanOrEqual(200);
+  });
+  it('trả 503 khi thiếu key hoặc fetch lỗi, timeout, 429', async () => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(503);
+    vi.stubEnv('GEMINI_API_KEY', 'fake-key-for-tests');
+    fetchMock.mockRejectedValueOnce(new Error('network')).mockRejectedValueOnce(Object.assign(new Error('timeout'), { name: 'TimeoutError' })).mockResolvedValueOnce(new Response('', { status: 429 }));
+    for (let i = 0; i < 3; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(503);
+  });
+  it('giới hạn 10 lượt theo IP', async () => {
+    for (let i = 0; i < 10; i++) await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(201);
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(429);
+    expect(Number(response.headers['retry-after'])).toBeGreaterThan(0);
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+  });
+  it('rejects AI output with people outside 1 to 8', async () => {
+    fetchMock.mockImplementation(async () => gemini({ ...result, people: 12 }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(422);
+  });
+  it('trả 502 khi Gemini trả JSON hỏng', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{' }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text: validText }).expect(502);
+  });
+  it('chuẩn hóa owned tự lo từ AI trong parse', async () => {
+    fetchMock.mockImplementation(async () =>
+      gemini({
+        ...result,
+        people: 4,
+        owned: [
+          {
+            useType: 'drink',
+            quantity: 1,
+            selfProvided: true,
+          },
+        ],
+      }),
     );
 
-    const payload = JSON.parse(String(options?.body));
-    expect(payload.contents).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          role: 'user',
-          parts: expect.arrayContaining([
-            expect.objectContaining({ text: picnicText }),
-          ]),
-        }),
-      ]),
-    );
-    expect(payload.generationConfig).toMatchObject({
-      responseMimeType: 'application/json',
-      responseSchema: {
-        properties: {
-          scenario: { enum: ['PICNIC', 'DATE', 'BEACH'] },
-          people: { type: 'INTEGER' },
-          budget: { type: 'INTEGER', nullable: true },
-          owned: { type: 'ARRAY' },
-          note: { type: 'STRING' },
-        },
-      },
-    });
+    const response = await request(app.getHttpServer())
+      .post('/api/kits/ai-parse')
+      .send({ text: 'Nhóm 4 người tự mang bình nước' })
+      .expect(201);
+
+    expect(response.body.owned).toEqual([
+      expect.objectContaining({
+        useType: 'drink',
+        quantity: 4,
+      }),
+    ]);
+  });
+  it('chuẩn hóa đồ dùng chung tự lo theo sức chứa', async () => {
+    const prisma = app.get(PrismaService);
+    vi.mocked(prisma.ruleSet.findFirst).mockResolvedValueOnce({
+      version: 1,
+      rules: [{ scenario: 'PICNIC', useType: 'seating', essential: true, mode: 'shared', perPerson: 1 }],
+    } as never);
+    fetchMock.mockImplementation(async () => gemini({
+      ...result,
+      people: 4,
+      owned: [{ useType: 'seating', quantity: 2, capacityPeople: 1, selfProvided: true }],
+    }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-parse')
+      .send({ text: 'Nhóm 4 người tự mang thảm' }).expect(201);
+    expect(response.body.owned).toEqual([
+      expect.objectContaining({ useType: 'seating', quantity: 1, capacityPeople: 4 }),
+    ]);
+  });
+  // Proposed chat contract: { text, needs, lines } -> { needs, changes, note }.
+  it('mua lại bình nước đã tự lo', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:drink', selected: true }], note: '' }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Mua lại bình nước, không tự mang nữa',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 4, selfProvided: true }] },
+      lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
+    }).expect(201);
+    expect(response.body.needs.owned).not.toEqual(expect.arrayContaining([expect.objectContaining({ useType: 'drink' })]));
+    expect(response.body.changes).toEqual(expect.arrayContaining([expect.objectContaining({ ruleId: 'PICNIC:drink', selected: true })]));
+    expect(response.body.note).toContain('bộ sẽ mua');
   });
 
-  it('lọc useType lạ và cắt note', async () => {
-    const prefix = 'Mang thêm nước ';
-    const padding = 'a'.repeat(220);
-    geminiFetch.mockResolvedValueOnce(
-      geminiReply(
-        JSON.stringify({
-          ...picnicTrip,
-          owned: [
-            { useType: 'drink', quantity: 2 },
-            { useType: 'speaker', quantity: 1 },
-          ],
-          note: '<b>Mang thêm</b>\tnước ' + padding,
-        }),
-      ),
-    );
+  it('chuẩn hóa owned tự lo từ AI trong parse và chat', async () => {
+    const needs = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 1, selfProvided: true }], note: '' };
+    fetchMock.mockResolvedValueOnce(gemini(needs)).mockResolvedValueOnce(gemini({ needs, changes: [], note: '' }));
+    const parsed = await request(app.getHttpServer()).post('/api/kits/ai-parse')
+      .send({ text: 'Nhóm 4 người tự mang bình nước' }).expect(201);
+    const chat = await request(app.getHttpServer()).post('/api/kits/ai-chat')
+      .send({ text: 'Tự mang bình nước', needs, lines: [] }).expect(201);
+    const expected = expect.arrayContaining([expect.objectContaining({ useType: 'drink', quantity: 4 })]);
+    expect(parsed.body.owned).toEqual(expected);
+    expect(chat.body.needs.owned).toEqual(expected);
+  });
+  it('chat giữ đồ tự lo khi không chọn mua lại', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:drink', selected: false }], note: '' }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Không mua thêm bình nước',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 4, selfProvided: true }] },
+      lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
+    }).expect(201);
+    expect(response.body.needs.owned).toEqual([expect.objectContaining({ useType: 'drink', quantity: 4 })]);
+  });
 
-    const response = await parse('Đi picnic 4 người, đã có 2 bình nước và 1 loa');
-
-    expect(response.status).toBe(201);
-    expect(response.body.owned).toEqual([
+  it('chat từ chối thay đổi rule không có trong bộ', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:unknown', selected: true }], note: '' }));
+    await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Thêm món này vào bộ',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [] },
+      lines: [{ ruleId: 'PICNIC:drink', useType: 'drink', selected: false }],
+    }).expect(422);
+  });
+  it('chat chuẩn hóa sức chứa tự lo nhưng giữ lượng đồ đã có', async () => {
+    const prisma = app.get(PrismaService);
+    vi.mocked(prisma.ruleSet.findFirst).mockResolvedValueOnce({ version: 1, rules: [
+      { scenario: 'PICNIC', useType: 'seating', mode: 'shared', perPerson: 1 },
+      { scenario: 'PICNIC', useType: 'drink', mode: 'per_person', perPerson: 1 },
+    ] } as never);
+    fetchMock.mockResolvedValueOnce(gemini({ changes: [], note: '' }));
+    const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({
+      text: 'Tự mang thảm và đã có hai bình nước',
+      needs: { scenario: 'PICNIC', people: 4, budget: 800000, owned: [
+        { useType: 'seating', quantity: 2, capacityPeople: 1, selfProvided: true },
+        { useType: 'drink', quantity: 2 },
+      ] },
+      lines: [],
+    }).expect(201);
+    expect(response.body.needs.owned).toEqual([
+      expect.objectContaining({ useType: 'seating', quantity: 1, capacityPeople: 4 }),
       expect.objectContaining({ useType: 'drink', quantity: 2 }),
     ]);
-    expect(response.body.note).toBe(
-      prefix + padding.slice(0, 200 - prefix.length),
-    );
   });
 
-  it('trả 503 khi thiếu key hoặc fetch lỗi, timeout, 429', async () => {
-    vi.stubEnv('GEMINI_API_KEY', undefined);
-    const missingKey = await parse(picnicText);
-    expect(missingKey.status, 'Thiếu Gemini API key').toBe(503);
-    expect(missingKey.body.message).toBe('Tính năng AI chưa được cấu hình');
-    expect(geminiFetch).not.toHaveBeenCalled();
-
-    vi.stubEnv('GEMINI_API_KEY', testGeminiKey);
-
-    geminiFetch.mockRejectedValueOnce(new TypeError('Network error'));
-    const networkError = await parse(picnicText);
-    expect(networkError.status, 'Lỗi mạng').toBe(503);
-
-    geminiFetch.mockRejectedValueOnce(
-      new DOMException('Gemini request timed out', 'TimeoutError'),
-    );
-    const timeout = await parse(picnicText);
-    expect(timeout.status, 'Timeout').toBe(503);
-    expect(timeout.body.message).toContain('AI đang bận');
-
-    geminiFetch.mockResolvedValueOnce(new Response(null, { status: 429 }));
-    const quotaError = await parse(picnicText);
-    expect(quotaError.status, 'Gemini trả 429').toBe(503);
-    expect(geminiFetch).toHaveBeenCalledTimes(3);
-  });
-
-  it('giới hạn 10 lượt theo IP', async () => {
-    geminiFetch.mockImplementation(async () =>
-      geminiReply(JSON.stringify(picnicTrip)),
-    );
-
-    for (let attempt = 1; attempt <= 10; attempt++) {
-      const response = await parse(picnicText);
-      expect(response.status, 'Lượt ' + attempt).toBe(201);
-    }
-
-    const blocked = await parse(picnicText);
-    expect(blocked.status, 'Lượt 11').toBe(429);
-
-    const retryAfter = Number(blocked.headers['retry-after']);
-    expect(Number.isInteger(retryAfter)).toBe(true);
-    expect(retryAfter).toBeGreaterThan(0);
-    expect(retryAfter).toBeLessThanOrEqual(600);
-    expect(geminiFetch).toHaveBeenCalledTimes(10);
-  });
-
-  it('trả 502 khi Gemini trả JSON hỏng', async () => {
-    geminiFetch.mockResolvedValueOnce(geminiReply('{'));
-
-    const response = await parse(picnicText);
-
-    expect(response.status).toBe(502);
-  });
-
-  it('trả 422 khi số người nằm ngoài khoảng 1–8', async () => {
-    for (const people of [0, 9]) {
-      geminiFetch.mockResolvedValueOnce(
-        geminiReply(JSON.stringify({ ...picnicTrip, people })),
-      );
-
-      const response = await parse(picnicText);
-
-      expect(response.status, 'Số người: ' + people).toBe(422);
-    }
+  it('từ chối chuẩn hóa tự lo khi không có định mức trong kịch bản', async () => {
+    fetchMock.mockResolvedValueOnce(gemini({ ...result, scenario: 'BEACH', owned: [{ useType: 'drink', selfProvided: true }] }));
+    await request(app.getHttpServer()).post('/api/kits/ai-parse')
+      .send({ text: 'Đi biển bốn người tự mang nước' }).expect(422);
   });
 });

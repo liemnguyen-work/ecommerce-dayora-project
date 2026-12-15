@@ -1,0 +1,277 @@
+{
+  "sourceSha": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+  "scope": "Local HTTP controller/DTO/service/engine; Prisma mocked; no Supabase writes or Gemini calls",
+  "runAt": "2026-12-10T17:21:46.562Z",
+  "node": "v26.13.1",
+  "vitest": "4.1.12",
+  "totalTests": 51,
+  "passed": 51,
+  "failed": 0,
+  "pending": 0,
+  "suites": [
+    {
+      "path": "apps/api/src/kit/kit-engine.spec.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ cá nhân đúng công dụng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ dư không âm",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 làm tròn đóng gói sau khấu trừ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ sức chứa đồ dùng chung",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 chọn SKU khác khi tồn bị giữ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 chọn SKU theo tổng tiền dòng thay vì đơn giá",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thiếu thiết yếu đánh dấu chưa đầy đủ",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách bằng tổng không vượt",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 báo vượt ngân sách không bỏ thiết yếu",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay thiếu sức chứa bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 0, còn 1",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 1, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 1 người, đã có 2, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 0, còn 4",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 1, còn 3",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 4 người, đã có 4, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 8 người, đã có 3, còn 5",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 khấu trừ bình cho 8 người, đã có 9, còn 0",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 1 người, có 0, thiếu 5, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 7, thiếu 13, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 19, thiếu 1, mua 1 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 20, thiếu 0, mua 0 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 đóng gói khăn: 4 người, có 21, thiếu 0, mua 0 gói",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 4, reserved 0, đủ hàng true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 5, reserved 1, đủ hàng true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 4, reserved 1, đủ hàng false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tồn drink: stock 20, reserved 20, đủ hàng false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng -100: vượt true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng -1: vượt true",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng 0: vượt false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 ngân sách chênh tổng 1: vượt false",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay sai công dụng bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay vượt tồn bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 thay thiếu số lượng cá nhân bị từ chối",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 cộng các vật dụng đã có cùng công dụng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 tổng tiền gồm phí giao hàng tạm tính",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 dùng giá sale khi so tổng tiền dòng",
+          "status": "passed"
+        },
+        {
+          "name": "Kit engine R01–R05 — PRJ-P4-BD1-1 không chọn SKU đã ngừng kinh doanh",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — báo số vượt ngân sách KB-26 thay món làm tăng tổng vượt ngân sách bị từ chối đúng ruleId",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — tự tính số lượng đổi thảm và bật tùy chọn với SKU tự tính số lượng",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — tự tính số lượng bật món tùy chọn và tự tính số lượng theo quy cách",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — số lượng đổi SKU theo P6 tự tính theo nhu cầu còn thiếu sau khi trừ đồ tự lo",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-3 — số lượng đổi SKU theo P6 tôn trọng số lượng khách chọn và từ chối khi không đủ sức chứa",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-4.1 — mặc định món tùy chọn món OPTIONAL không có adjustment thì selected=false, quantity=0, lineTotal=0",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P6-BD1-4.2 — nhãn công dụng trả nhãn tiếng Việt cho 7 công dụng và reason không lộ mã nội bộ",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "path": "apps/api/src/kit/kit-report-cross-check.spec.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check 1 people: every quantity, line and total match the hand table",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check 4 people: every quantity, line and total match the hand table",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check 5 people: every quantity, line and total match the hand table",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check 335500 is the charter subtotal, not a shipping-inclusive total",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check the raw charter request cannot infer owned capacity or select the optional game",
+          "status": "passed"
+        },
+        {
+          "name": "PRJ-P4-PM-1.3 local hand-to-machine cross-check the optional item stays unselected without explicit customer selection",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/api/src/kit/kit-engine.ts",
+      "gitBlob": "05e7efc422fd21d58205866649f923def045ce46",
+      "isolatedCopyBlob": "05e7efc422fd21d58205866649f923def045ce46",
+      "unchanged": true
+    },
+    {
+      "path": "apps/api/src/kit/kit-engine.spec.ts",
+      "gitBlob": "8d556ccb201824ef7814e38ce7fd45111f52b55a",
+      "isolatedCopyBlob": "8d556ccb201824ef7814e38ce7fd45111f52b55a",
+      "unchanged": true
+    },
+    {
+      "path": "apps/api/src/kit/kit.service.ts",
+      "gitBlob": "0e3edfcaf7a0ab53f058a4b6ae80cdce78a03805",
+      "isolatedCopyBlob": "0e3edfcaf7a0ab53f058a4b6ae80cdce78a03805",
+      "unchanged": true
+    },
+    {
+      "path": "apps/api/src/kit/kit.controller.ts",
+      "gitBlob": "27e4336d6b25a623c394fa0674dc0f18ab8d4fdc",
+      "isolatedCopyBlob": "27e4336d6b25a623c394fa0674dc0f18ab8d4fdc",
+      "unchanged": true
+    },
+    {
+      "path": "apps/api/src/kit/kit.dto.ts",
+      "gitBlob": "4f70298b80d6426e3c9effed929e2bcbafdc34cf",
+      "isolatedCopyBlob": "4f70298b80d6426e3c9effed929e2bcbafdc34cf",
+      "unchanged": true
+    },
+    {
+      "path": "apps/api/src/pricing/shipping.ts",
+      "gitBlob": "bb721058f57e0622076f15fc1e8903bf9996d70b",
+      "isolatedCopyBlob": "bb721058f57e0622076f15fc1e8903bf9996d70b",
+      "unchanged": true
+    }
+  ],
+  "pmDecision": {
+    "date": "2026-12-11",
+    "decision": "Keep engine-inclusive total 365500 and budget350000; charter subtotal335500; overBy15500",
+    "source": "Liêm explicitly selected the recommended option in this chat"
+  },
+  "limits": [
+    "Prisma fixtures are mocked.",
+    "No shared DB writes; no deployed SHA independently verified.",
+    "QA requests returned500; no successful QA kit output."
+  ]
+}

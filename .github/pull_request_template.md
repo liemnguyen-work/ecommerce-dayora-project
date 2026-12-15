@@ -1,9 +1,9 @@
 ## Mã Task / Sub-issue
 
-- Task: PRJ-... / HW-...
+- Task: PRJ-...
 - Link sub-issue: <!-- Dán link sub-issue tương ứng. -->
 - Người thực hiện: `@username`
-- Link nhật ký AI: <!-- Dán link đến đúng mục trong docs/ai-logs/ hoặc nhật ký của bài tập tương ứng. -->
+- Link nhật ký AI: <!-- Dán link đến đúng mục trong docs/ai-logs/ theo quy tắc của repo. -->
 
 ## Tóm tắt thay đổi
 
@@ -28,12 +28,6 @@
 - [ ] Đã điền mã task, cập nhật và dẫn link đến đúng mục nhật ký AI. Nhật ký ghi rõ đề xuất nào được dùng, sửa hoặc bỏ.
 - [ ] Với `PRJ-P0-QA-1`, mỗi sub-issue có một commit riêng kèm dòng `Task: PRJ-...`.
 
-### BTVN 3 – nếu áp dụng
-
-- [ ] Không thay đổi `session2/`.
-- [ ] Đã kiểm tra các trang liên quan trong `session3/`.
-- [ ] Không dùng thư viện hoặc `onclick` trong HTML.
-- [ ] Đã cập nhật `session3/docs/ai-usage.md`.
 
 ## Ảnh chụp màn hình minh chứng
 

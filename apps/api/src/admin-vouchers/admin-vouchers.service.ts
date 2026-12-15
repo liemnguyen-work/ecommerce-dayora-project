@@ -1,7 +1,19 @@
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { VoucherQueryDto } from './admin-vouchers.dto.js';
+import type {
+  UpdateVoucherDto,
+  VoucherQueryDto,
+} from './admin-vouchers.dto.js';
+
+const MAX_INT = 2147483647;
 
 export type CreateVoucherInput = {
   code: string;
@@ -17,10 +29,16 @@ export type CreateVoucherInput = {
   isActive?: boolean;
 };
 
+export type UpdateVoucherInput = UpdateVoucherDto & {
+  isActive?: boolean;
+};
+
 @Injectable()
 export class AdminVouchersService {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
-
+  constructor(
+    @Inject(PrismaService)
+    private readonly prisma: PrismaService,
+  ) {}
   async list(query: VoucherQueryDto) {
     const now = new Date();
     const page = query.page ?? 1;
@@ -49,25 +67,147 @@ export class AdminVouchersService {
     };
   }
 
-  async update(id: string, dto: { usageLimit?: number | null; isActive?: boolean }) {
+  async update(id: string, dto: UpdateVoucherInput) {
     const limit = dto.usageLimit;
-    if (limit != null && (!Number.isSafeInteger(limit) || limit < 0)) {
-      throw new BadRequestException('Giới hạn không hợp lệ');
+
+    for (const value of [
+      dto.usageLimit,
+      dto.perUserLimit,
+      dto.minOrderValue,
+      dto.maxDiscount,
+    ]) {
+      if (
+        value != null &&
+        (
+          !Number.isSafeInteger(value) ||
+          value < 0 ||
+          value > MAX_INT
+        )
+      ) {
+        throw new BadRequestException(
+          'Giá trị voucher không hợp lệ',
+        );
+      }
     }
+
+    const data: Prisma.VoucherUpdateInput = {};
+
+    if (dto.description !== undefined) {
+      if (
+        typeof dto.description !== 'string' ||
+        !dto.description.trim()
+      ) {
+        throw new BadRequestException(
+          'Mô tả voucher không được để trống',
+        );
+      }
+
+      data.description = dto.description.trim();
+    }
+
+    if (dto.usageLimit !== undefined) {
+      data.usageLimit = dto.usageLimit;
+    }
+
+    if (dto.perUserLimit !== undefined) {
+      data.perUserLimit = dto.perUserLimit;
+    }
+
+    if (dto.minOrderValue !== undefined) {
+      data.minOrderValue = dto.minOrderValue;
+    }
+
+    if (dto.maxDiscount !== undefined) {
+      data.maxDiscount = dto.maxDiscount;
+    }
+
+    if (dto.isActive !== undefined) {
+      if (typeof dto.isActive !== 'boolean') {
+        throw new BadRequestException(
+          'Trạng thái voucher không hợp lệ',
+        );
+      }
+
+      data.isActive = dto.isActive;
+    }
+
     return this.prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT "id" FROM "Voucher" WHERE "id" = ${id} FOR UPDATE`;
-      const voucher = await tx.voucher.findUnique({ where: { id } });
-      if (!voucher) throw new NotFoundException('Không tìm thấy voucher');
-      if (limit != null) {
-        const usedCount = await tx.voucherUsage.count({ where: { voucherId: id } });
-        if (limit < usedCount) {
-          throw new BadRequestException('Giới hạn thấp hơn số lượt đã dùng');
+      // Khóa voucher để bảo vệ giới hạn sử dụng.
+      await tx.$queryRaw`
+        SELECT "id"
+        FROM "Voucher"
+        WHERE "id" = ${id}
+        FOR UPDATE
+      `;
+
+      const voucher = await tx.voucher.findUnique({
+        where: { id },
+      });
+
+      if (!voucher) {
+        throw new NotFoundException(
+          'Không tìm thấy voucher',
+        );
+      }
+
+      // Kiểm tra thời gian sau khi áp dụng PATCH.
+      if (
+        dto.startsAt !== undefined ||
+        dto.endsAt !== undefined
+      ) {
+        if (
+          (dto.startsAt !== undefined &&
+            typeof dto.startsAt !== 'string') ||
+          (dto.endsAt !== undefined &&
+            typeof dto.endsAt !== 'string')
+        ) {
+          throw new BadRequestException(
+            'Thời gian voucher không hợp lệ',
+          );
+        }
+
+        const startsAt = dto.startsAt !== undefined
+          ? new Date(dto.startsAt)
+          : voucher.startsAt;
+
+        const endsAt = dto.endsAt !== undefined
+          ? new Date(dto.endsAt)
+          : voucher.endsAt;
+
+        if (
+          !Number.isFinite(startsAt.getTime()) ||
+          !Number.isFinite(endsAt.getTime()) ||
+          startsAt >= endsAt
+        ) {
+          throw new BadRequestException(
+            'Thời gian voucher không hợp lệ',
+          );
+        }
+        if (dto.startsAt !== undefined) {
+          data.startsAt = startsAt;
+        }
+        if (dto.endsAt !== undefined) {
+          data.endsAt = endsAt;
         }
       }
-      return tx.voucher.update({ where: { id }, data: { usageLimit: limit, isActive: dto.isActive } });
+      // Không giảm giới hạn dưới số lượt đã sử dụng.
+      if (limit != null) {
+        const usedCount = await tx.voucherUsage.count({
+          where: { voucherId: id },
+        });
+        if (limit < usedCount) {
+          throw new BadRequestException(
+            'Giới hạn thấp hơn số lượt đã dùng',
+          );
+        }
+      }
+      // Chỉ cập nhật các trường được gửi.
+      return tx.voucher.update({
+        where: { id },
+        data,
+      });
     });
   }
-
   async create(dto: CreateVoucherInput) {
     const code = typeof dto.code === 'string' ? dto.code.trim().toUpperCase() : '';
     const description = typeof dto.description === 'string' ? dto.description.trim() : '';

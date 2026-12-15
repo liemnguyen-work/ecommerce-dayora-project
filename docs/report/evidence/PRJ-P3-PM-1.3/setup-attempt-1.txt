@@ -1,0 +1,106 @@
+
+> api@0.0.0 test
+> vitest run sepay payments --reporter=verbose --reporter=json --outputFile=C:\Users\MYPC\AppData\Local\Temp\dayora-p3-tests-dVqHig\vitest-results.json --maxWorkers=1
+
+
+ RUN  v4.1.12 C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api
+
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > từ chối sai hoặc thiếu khóa trước khi ghi 3ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > tiền vào hợp lệ xác nhận và trừ tồn 3ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > sai tiền ghi đối soát, không xác nhận 2ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > không tìm thấy đơn ghi UNMATCHED; lỗi lưu không báo thành công 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > webhook lặp không trừ tồn lần hai 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > bỏ qua tiền ra và sai tài khoản 0ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn hủy tay giữ CANCELLED và ghi nhận PAID 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED còn hàng và voucher còn lượt được xác nhận 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED hết lượt voucher giữ hủy và cần hoàn tiền 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > thiếu mã đơn lưu UNMATCHED 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > nhận mã UUID bị loại dấu gạch trong nội dung 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > đơn EXPIRED hết hàng giữ hủy và ghi nhận PAID 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > webhook đến sau hạn trước job hết hạn trả giữ tồn rồi xử lý thanh toán muộn 1ms
+ ✓ src/payments/sepay-webhook.spec.ts > SePay webhook > không trả thành công nếu không thể giải phóng tồn quá hạn 1ms
+ ✓ src/payments/sepay-webhook-http.spec.ts > SePay webhook HTTP > sai hoặc thiếu khóa trả 401 trước khi ghi 80ms
+ ✓ src/payments/sepay-webhook-http.spec.ts > SePay webhook HTTP > không có đơn trả 200 sau lưu; DB lỗi trả 500 8ms
+ ✓ src/payments/sepay-qr.spec.ts > SePay QR > tạo QR cho chủ đơn, tái sử dụng payment, chặn người khác và đơn hết hạn 5ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > lưu sự kiện trước khi xác nhận 3ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > chấp nhận gửi lại sau khi xác nhận sự kiện đã tồn tại 0ms
+ ✓ src/payments/sepay-unmatched.spec.ts > SePay: lưu giao dịch chưa khớp đơn > không báo thành công khi lưu lỗi hoặc không tìm thấy sự kiện trùng 1ms
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  20 passed (20)
+   Start at  02:13:17
+   Duration  9.67s (transform 321ms, setup 0ms, import 2.92s, tests 1.66s, environment 0ms)
+
+JSON report written to C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/vitest-results.json
+(node:14324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 23928  - 12/07/2026, 2:13:24 AM   ERROR [ExceptionsHandler] Error: database unavailable
+    at C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api/src/payments/sepay-webhook-http.spec.ts:31:57
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/MYPC/Desktop/dayora-vercel-deploy/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20
+(node:27244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/payments/payments-contract.spec.ts [ src/payments/payments-contract.spec.ts ]
+Error: Cannot find package '@nestjs/config' imported from C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api/src/auth/auth.service.ts
+ ❯ src/auth/auth.service.ts:2:1
+      1| import { ConflictException, Injectable, UnauthorizedException } from '…
+      2| import { ConfigService } from '@nestjs/config';
+       | ^
+      3| import { createHmac, timingSafeEqual } from 'node:crypto';
+      4| import { PrismaService } from '../prisma/prisma.service.js';
+ ❯ src/auth/auth.guard.ts:9:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/payments/payments.spec.ts [ src/payments/payments.spec.ts ]
+Error: Cannot find package '@nestjs/config' imported from C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api/src/auth/auth.service.ts
+ ❯ src/auth/auth.service.ts:2:1
+      1| import { ConflictException, Injectable, UnauthorizedException } from '…
+      2| import { ConfigService } from '@nestjs/config';
+       | ^
+      3| import { createHmac, timingSafeEqual } from 'node:crypto';
+      4| import { PrismaService } from '../prisma/prisma.service.js';
+ ❯ src/payments/payments.spec.ts:7:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/payments/sepay-qr-http.spec.ts [ src/payments/sepay-qr-http.spec.ts ]
+Error: Cannot find package '@nestjs/config' imported from C:/Users/MYPC/AppData/Local/Temp/dayora-p3-tests-dVqHig/apps/api/src/auth/auth.service.ts
+ ❯ src/auth/auth.service.ts:2:1
+      1| import { ConflictException, Injectable, UnauthorizedException } from '…
+      2| import { ConfigService } from '@nestjs/config';
+       | ^
+      3| import { createHmac, timingSafeEqual } from 'node:crypto';
+      4| import { PrismaService } from '../prisma/prisma.service.js';
+ ❯ src/payments/sepay-qr-http.spec.ts:6:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path C:\Users\MYPC\AppData\Local\Temp\dayora-p3-tests-dVqHig\apps\api
+npm error workspace api@0.0.0
+npm error location C:\Users\MYPC\AppData\Local\Temp\dayora-p3-tests-dVqHig\apps\api
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c vitest run sepay payments --reporter=verbose --reporter=json --outputFile=C:\Users\MYPC\AppData\Local\Temp\dayora-p3-tests-dVqHig\vitest-results.json --maxWorkers=1

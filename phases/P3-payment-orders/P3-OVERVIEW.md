@@ -16,8 +16,8 @@ Thanh toán SePay Test mode với các ca thành công, không chuyển khoản 
 - [ ] Hai đơn tranh 1 tồn cuối: chỉ 1 thành công (test)
 - [ ] AC01 chạy trọn từ chọn hàng tới theo dõi đơn
 
-## 0. Bài tập trên lớp (làm trước)
-Chưa có. Khi GV giao bài tập có hạn trong phase này, PM thêm vào [ASSIGNMENTS](../../docs/ASSIGNMENTS.md), thêm task `HW-P3-*` vào [ROADMAP](../../docs/ROADMAP.md) và ghi lại mục này. Bài tập làm trước task đồ án của phase.
+## 0. Phạm vi hiện hành
+Làm các task đồ án bên dưới. Bài tập cũ đã [lưu riêng](../../docs/history/HOMEWORK-ARCHIVE.md); giữ phụ thuộc lịch sử trong ROADMAP.
 
 ## Gói việc đồ án và theo dõi
 Cột Task: mã task trong [ROADMAP](../../docs/ROADMAP.md) mục P3 (mỗi task một issue). Trạng thái: todo · doing · review · done. Tiến độ tổng: [PROGRESS](../../docs/PROGRESS.md).

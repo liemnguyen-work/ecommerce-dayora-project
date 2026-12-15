@@ -14,7 +14,7 @@ describe('POST /api/orders validates body', () => {
   const create = vi.fn().mockResolvedValue({ id: 'order-1' });
   const cancel = vi.fn().mockResolvedValue({ id: 'order-1', status: 'CANCELLED' });
   const valid = {
-    recipient: { name: 'Hoàn', phone: '0901234567', address: '123 Đường A', province: 'Hồ Chí Minh', district: 'Quận 1', isInnerHcm: true },
+    recipient: { name: 'Hoàn', phone: '0901234567', address: '123 Đường A', province: 'Hồ Chí Minh', district: 'Quận 1' },
     expected: [{ skuId: 'sku-1', unitPrice: 100000 }],
     expectedTotal: 100000,
     voucherCode: 'DAYORA10',
@@ -55,6 +55,7 @@ describe('POST /api/orders validates body', () => {
       { ...valid, recipient: { ...valid.recipient, phone: '123' } },
       { ...valid, unexpected: true },
       { ...valid, recipient: { ...valid.recipient, unexpected: true } },
+      { ...valid, recipient: { ...valid.recipient, isInnerHcm: true } },
       { ...valid, expected: [{ ...valid.expected[0], unexpected: true }] },
     ]) await request(app.getHttpServer()).post('/api/orders').send(body).expect(400);
     expect(create).not.toHaveBeenCalled();

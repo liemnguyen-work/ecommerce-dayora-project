@@ -30,7 +30,7 @@ Liệt kê các ca biên đã có. Đề xuất 8 ca kiểm thử tay cho giỏ 
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/TEST-CASES.md`
+- `docs/testing/TEST-CASES.md`
 - `apps/api/src/pricing/pricing.spec.ts` (đọc)
 - `apps/api/src/orders/checkout.service.spec.ts` (đọc)
 
@@ -43,7 +43,7 @@ Liệt kê các ca biên đã có. Đề xuất 8 ca kiểm thử tay cho giỏ 
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

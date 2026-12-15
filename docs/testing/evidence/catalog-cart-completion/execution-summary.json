@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-12-13T11:42:04+07:00",
+  "sourceCommit": "7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46",
+  "branch": "feat/catalog-cart-completion",
+  "results": [
+    {
+      "command": "npm test -w api",
+      "passed": 522,
+      "files": 55,
+      "startedAt": "2026-12-13T11:35:03+07:00",
+      "environment": "local; test doubles; not deployed DB verification"
+    },
+    {
+      "command": "npm test -w api -- catalog-completion cart-recommendations admin-catalog",
+      "passed": 79,
+      "files": 3,
+      "startedAt": "2026-12-13T11:38:24+07:00",
+      "environment": "real Nest HTTP guards/validation/services, mocked Prisma"
+    },
+    {
+      "command": "npm test -w web",
+      "passed": 18,
+      "environment": "local unit tests"
+    },
+    {
+      "command": "npm run test:ui -w web",
+      "passed": 36,
+      "skipped": 0,
+      "failed": 0,
+      "environment": "React/Vite and Chromium, per-test mock API; not deployed QA"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "node tools/contract-check.mjs apps/api --strict-routes",
+      "errors": 0,
+      "notes": 0
+    }
+  ],
+  "notRun": [
+    "isolated PostgreSQL FK/concurrent insert integration",
+    "isolated PostgreSQL Serializable add conflict integration",
+    "deployed API/Web with real QA pricing/voucher/ShippingRate data"
+  ],
+  "qaFileUntouched": "docs/testing/TEST-CASES.md",
+  "aiLog": {
+    "file": "docs/ai-logs/liem.md",
+    "entry": "LIEM-20261213-CATALOG-CART-001",
+    "preservedPrefixBytes": 575304,
+    "sha256": "abefc62c9bca2ba315045686298b3e0f1d7589cf1269d474888c554cbf8c7f20"
+  }
+}

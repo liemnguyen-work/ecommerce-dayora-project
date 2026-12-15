@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   getCart,
+  addToCart,
+  notifyCartChanged,
   previewOrder,
   removeCartItem,
   savedVoucher,
@@ -12,11 +14,24 @@ import {
   type Preview,
 } from '../lib/cart';
 import { useAuth } from '../lib/auth';
+import { api } from '../lib/api';
 import { formatPrice } from '../lib/catalog';
 import '../catalog.css';
+import CartRecommendations from '../components/cart/CartRecommendations';
+import type { Product } from '../lib/catalog';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Không thể cập nhật giỏ hàng.';
+}
+
+function voucherError(error: unknown, code: string): string {
+  if (typeof error === 'object' && error !== null && 'body' in error) {
+    const body = error.body;
+    if (typeof body === 'object' && body !== null && 'missing' in body && typeof body.missing === 'number' && body.missing > 0) {
+      return `Cần thêm ${formatPrice(body.missing)} để dùng mã ${code}.`;
+    }
+  }
+  return errorMessage(error);
 }
 
 function warningLabel(warning: CartWarning | undefined): string | null {
@@ -48,14 +63,31 @@ export default function CartPage() {
   const [error, setError] = useState('');
   const [voucher, setVoucher] = useState(savedVoucher);
   const [preview, setPreview] = useState<Preview | null>(null);
-  const [pendingRemoval, setPendingRemoval] = useState<{ id: string; productName: string } | null>(null);
+  const [pendingRemoval, setPendingRemoval] = useState<{ id: string | null; productName: string } | null>(null);
   const removeDialogRef = useRef<HTMLDialogElement>(null);
+  const recommendationLock = useRef(false);
 
-  const refresh = useCallback(async (code = voucher) => {
+  async function addRecommendation(product: Product) {
+    if (busy || recommendationLock.current) return;
+    recommendationLock.current = true;
+    setBusy(true);
+    try {
+      const latest = await getCart();
+      if (latest.items.some(item => item.sku.product.id === product.id)) {
+        throw new Error('Sản phẩm đã có trong giỏ. Không tăng số lượng tự động.');
+      }
+      if (product.skus.length !== 1) throw new Error('Vui lòng chọn biến thể tại trang sản phẩm.');
+      await addToCart(product.skus[0].id, 1, true);
+      await refresh();
+    } finally { recommendationLock.current = false; setBusy(false); }
+  }
+
+  const refresh = useCallback(async (code = savedVoucher()) => {
     try {
       const { nextCart, nextPreview, previewError } = await cartWithPreview(code);
       setCart(nextCart);
       setPreview(nextPreview);
+      if (code && (previewError || !nextPreview?.voucher?.valid)) saveVoucher('');
       setError(previewError ? errorMessage(previewError) : '');
     } catch (requestError) {
       setCart(null);
@@ -63,7 +95,7 @@ export default function CartPage() {
     } finally {
       setLoading(false);
     }
-  }, [voucher]);
+  }, []);
 
   useEffect(() => {
     if (!user) return;
@@ -74,6 +106,7 @@ export default function CartPage() {
         if (!active) return;
         setCart(nextCart);
         setPreview(nextPreview);
+        if (savedVoucher() && (previewError || !nextPreview?.voucher?.valid)) saveVoucher('');
         setError(previewError ? errorMessage(previewError) : '');
       })
       .catch((requestError: unknown) => {
@@ -96,7 +129,7 @@ export default function CartPage() {
     setError('');
     try {
       await updateCartItem(id, quantity);
-      await refresh(voucher);
+      await refresh();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -109,7 +142,7 @@ export default function CartPage() {
     setError('');
     try {
       await removeCartItem(id);
-      await refresh(voucher);
+      await refresh();
     } catch (requestError) {
       setError(errorMessage(requestError));
     } finally {
@@ -130,20 +163,34 @@ export default function CartPage() {
     if (!pendingRemoval) return;
     const id = pendingRemoval.id;
     closeRemoveDialog();
-    await remove(id);
+    if (id) { await remove(id); return; }
+    setBusy(true);
+    setError('');
+    try {
+      await api('/cart', { method: 'DELETE' });
+      notifyCartChanged();
+      await refresh(voucher);
+    } catch (requestError) {
+      setError(errorMessage(requestError));
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function applyVoucher() {
     if (!cart) return;
     const code = voucher.trim().toUpperCase();
     setVoucher(code);
-    saveVoucher(code);
+    saveVoucher('');
+    setPreview(null);
     setBusy(true);
     setError('');
     try {
-      setPreview(await previewOrder(cart, code));
+      const nextPreview = await previewOrder(cart, code);
+      setPreview(nextPreview);
+      if (code && nextPreview.voucher?.valid) saveVoucher(code);
     } catch (requestError) {
-      setError(errorMessage(requestError));
+      setError(voucherError(requestError, code));
     } finally {
       setBusy(false);
     }
@@ -197,7 +244,7 @@ export default function CartPage() {
     );
   }
 
-  const hasOutOfStock = cart.warnings.some((warning) => warning.type === 'OUT_OF_STOCK');
+  const hasOutOfStock = cart.warnings.some((warning) => warning.type === 'OUT_OF_STOCK' || warning.type === 'INSUFFICIENT_STOCK');
 
   return (
     <main className="cart-page">
@@ -205,18 +252,21 @@ export default function CartPage() {
         <p className="cart-eyebrow">DAYORA · CHUYẾN ĐI TRONG NGÀY</p>
         <h1>Giỏ hàng</h1>
         <p>Kiểm tra lại sản phẩm và số lượng trước khi tiếp tục.</p>
+        <button className="cart-remove" type="button" disabled={busy} onClick={() => { setPendingRemoval({ id: null, productName: '' }); removeDialogRef.current?.showModal(); }}>Xóa giỏ</button>
       </header>
       {error && <p className="cart-error" role="alert">{error}</p>}
       {hasOutOfStock && (
-        <p className="cart-stock-alert" role="alert">
-          Giỏ hàng có sản phẩm đã hết hàng. Vui lòng xóa hoặc điều chỉnh sản phẩm trước khi thanh toán.
-        </p>
+        <div className="cart-stock-alert" role="alert">
+          <span className="cart-stock-alert-icon" aria-hidden="true">!</span>
+          <div><strong>Cần điều chỉnh giỏ hàng</strong><p>Một số sản phẩm đã hết hàng hoặc vượt số lượng còn lại. Hãy điều chỉnh trước khi thanh toán nhé.</p></div>
+        </div>
       )}
       <div className="cart-layout">
         <ul className="cart-lines" aria-busy={busy}>
           {cart.items.map((item) => {
             const warning = warningLabel(cart.warnings.find((entry) => entry.skuId === item.sku.id));
             const productName = item.sku.product.name;
+            const totalForSku = cart.items.filter((entry) => entry.sku.id === item.sku.id).reduce((sum, entry) => sum + entry.quantity, 0);
             const productUrl = `/san-pham/${encodeURIComponent(item.sku.product.slug)}`;
             return (
               <li className="cart-line" key={item.id}>
@@ -227,7 +277,7 @@ export default function CartPage() {
                   <Link className="cart-line-name" to={productUrl}>{productName}</Link>
                   <p>Màu: {item.sku.color}</p>
                   <p>Đơn giá: {formatPrice(item.sku.effectivePrice)}</p>
-                  {warning && <p className="cart-warning" role="status">{warning}</p>}
+                  {warning && <p className="cart-item-stock-warning" role="status"><span aria-hidden="true">!</span>{warning}</p>}
                 </div>
                 <div className="cart-line-actions">
                   <div className="product-qty" aria-label={`Số lượng ${productName}`}>
@@ -239,10 +289,40 @@ export default function CartPage() {
                         : void change(item.id, item.quantity - 1)}
                       aria-label={`Giảm số lượng ${productName}`}
                     >−</button>
-                    <span aria-live="polite">{item.quantity}</span>
-                    <button type="button" disabled={busy || !item.sku.inStock} onClick={() => void change(item.id, item.quantity + 1)} aria-label={`Tăng số lượng ${productName}`}>+</button>
+                    <input
+                      key={item.quantity}
+                      className="cart-quantity-input"
+                      type="number"
+                      inputMode="numeric"
+                      min="1"
+                      max="99"
+                      step="1"
+                      defaultValue={item.quantity}
+                      disabled={busy}
+                      aria-label={`Số lượng ${productName}`}
+                      onBlur={(event) => {
+                        const value = event.currentTarget.valueAsNumber;
+                        event.currentTarget.value = String(item.quantity);
+                        if (!Number.isInteger(value) || value < 1 || value > 99) {
+                          setError('Vui lòng nhập số lượng từ 1 đến 99.');
+                          return;
+                        }
+                        if (value !== item.quantity) void change(item.id, value);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault();
+                          event.currentTarget.blur();
+                        }
+                        if (event.key === 'Escape') {
+                          event.currentTarget.value = String(item.quantity);
+                          event.currentTarget.blur();
+                        }
+                      }}
+                    />
+                    <button type="button" disabled={busy || !item.sku.inStock || totalForSku >= item.sku.availableStock || item.quantity >= 99} onClick={() => void change(item.id, item.quantity + 1)} aria-label={`Tăng số lượng ${productName}`}>+</button>
                   </div>
-                  <button className="cart-remove" type="button" disabled={busy} onClick={() => void remove(item.id)}>Xóa</button>
+                  <button className="cart-remove" type="button" disabled={busy} onClick={() => askBeforeRemoving(item.id, productName)}>Xóa</button>
                 </div>
                 <strong className="cart-line-total">{formatPrice(item.lineTotal)}</strong>
               </li>
@@ -262,7 +342,9 @@ export default function CartPage() {
             <p className={preview.voucher.valid ? 'voucher-result voucher-result-valid' : 'voucher-result voucher-result-invalid'} role="status">
               {preview.voucher.valid
                 ? <><strong>Áp dụng thành công</strong><span>Mã {preview.voucher.code ?? voucher}{preview.voucher.percentOff != null ? ` giảm ${preview.voucher.percentOff}%` : ''} · Tiết kiệm {formatPrice(preview.voucher.discount ?? 0)}</span></>
-                : preview.voucher.reason}
+                : typeof preview.voucher.missing === 'number' && preview.voucher.missing > 0
+                  ? `Cần thêm ${formatPrice(preview.voucher.missing)} để dùng mã ${preview.voucher.code ?? voucher}.`
+                  : preview.voucher.reason}
             </p>
           )}
           <div className="cart-price-breakdown">
@@ -271,7 +353,8 @@ export default function CartPage() {
             {preview && <p><span>Phí giao {preview.shippingIsEstimate ? 'tạm tính' : ''}</span><strong>+{formatPrice(preview.shippingFee)}</strong></p>}
           </div>
           <p className="cart-summary-total"><span>Tổng dự kiến</span><strong>{formatPrice(preview?.total ?? cart.subtotal)}</strong></p>
-          <small>Đã gồm phí giao tạm tính. Giá trị được server kiểm tra và tính toán.</small>
+          <small>Đã gồm phí giao tạm tính. Tổng tiền sẽ được xác nhận khi bạn đặt hàng.</small>
+          {hasOutOfStock && <p className="cart-summary-stock-warning" role="status"><span aria-hidden="true">!</span><span>Điều chỉnh hoặc xóa sản phẩm chưa đủ hàng để tiếp tục thanh toán.</span></p>}
           <button
             type="button"
             className="catalog-button cta-glow cart-checkout"
@@ -282,18 +365,18 @@ export default function CartPage() {
           </button>
         </aside>
       </div>
+      <CartRecommendations productIds={cart.items.map(item => item.sku.product.id)} disabled={busy} onAdd={addRecommendation} />
       <dialog
         ref={removeDialogRef}
         className="cart-remove-dialog"
-        aria-label="Xoá sản phẩm khỏi giỏ?"
+        aria-labelledby="cart-remove-title"
         onClose={() => setPendingRemoval(null)}
       >
         <div className="cart-remove-dialog-content">
           <p className="cart-eyebrow">DAYORA · GIỎ HÀNG</p>
-          <h2>Xoá sản phẩm khỏi giỏ?</h2>
+          <h2 id="cart-remove-title">{pendingRemoval?.id === null ? 'Xóa toàn bộ giỏ hàng?' : 'Xoá sản phẩm khỏi giỏ?'}</h2>
           <p>
-            Bạn đang giảm số lượng <strong>{pendingRemoval?.productName ?? 'sản phẩm'}</strong> về 0.
-            Bạn có chắc muốn xoá món này không?
+            {pendingRemoval?.id === null ? 'Bạn có chắc muốn xóa tất cả sản phẩm trong giỏ?' : <>Bạn có chắc muốn xoá <strong>{pendingRemoval?.productName ?? 'sản phẩm'}</strong> khỏi giỏ?</>}
           </p>
           <div className="cart-remove-dialog-actions">
             <button className="cart-button cart-button-keep" type="button" autoFocus onClick={closeRemoveDialog}>Giữ lại</button>

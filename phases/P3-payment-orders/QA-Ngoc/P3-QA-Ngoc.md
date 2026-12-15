@@ -6,16 +6,16 @@ phase: P3
 dates: "18/11 – 24/11/2026"
 ---
 
-> **Cập nhật 26/11/2026 — K12:** Đọc luồng thanh toán theo SePay Test mode tại tài liệu ARCHITECTURE mục 4.4. Phần VNPay/IPN bên dưới là hướng dẫn cũ đang chờ người phụ trách thay nội dung: dùng QR, khóa Apikey và webhook SePay, không dùng HMAC hoặc mã phản hồi của cổng cũ. Các kết quả kiểm thử cũ không chứng minh SePay đã đạt.
+> **Cập nhật 11/12/2026 — K12:** Hướng dẫn dùng SePay Test mode, xác thực Apikey và webhook. Xem [route hiện hành](../../ROUTES-AND-OWNERSHIP.md) và ARCHITECTURE mục 4.4. Đã đổi cổng; kết quả kiểm thử luồng trước đây không chứng minh SePay đã đạt.
 
 # P3 · QA Ngọc — QA/Tester
 
 > [!NOTE] Phase: [P3-OVERVIEW](../P3-OVERVIEW.md) (18/11 – 24/11/2026) · Vai trò: [ROLES](../../../docs/ROLES.md) · **Log AI của bạn:** [log cá nhân](../../../docs/ai-logs/ngoc.md) · Mẫu: [mẫu log](../../../docs/ai-logs/TEMPLATE.md)
 
-**Mục tiêu chung của phase:** Thanh toán VNPay Sandbox đủ ca thành công/thất bại/hủy/sai chữ ký/sai tiền/lặp; trạng thái đơn 3 trục; admin xử lý đơn; khách theo dõi đơn và đánh giá sau mua.
+**Mục tiêu chung của phase:** SePay Test mode: QR chuyển khoản, webhook đúng/sai khóa, sai số tiền, gửi lặp và đến muộn; trạng thái đơn 3 trục; quản trị đơn, theo dõi và đánh giá sau mua.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Chạy 6 ca VNPay trên sandbox (thẻ test), chụp minh chứng
+- [ ] Chạy ca SePay Test mode trên đơn QA mới: đúng tiền, sai khóa, sai tiền, lặp, quá hạn/đến muộn; ghi SHA/môi trường/Expected/Actual và chụp bằng chứng đã che bí mật.
 - [ ] Test 2 đơn tranh tồn cuối (2 trình duyệt cùng đặt)
 - [ ] Test IDOR: khách A mở `/orders/<mã đơn của B>`
 - [ ] Test điều kiện đánh giá (chưa giao không được đánh giá)
@@ -29,30 +29,30 @@ dates: "18/11 – 24/11/2026"
 ```text
 Đây là payments.spec.ts của DAYORA:
 <dán code>
-Giải thích từng mã phản hồi IPN và test nào kiểm nó. Viết 6 ca kiểm thử tay cho thanh toán Sandbox (thành công, hủy, quá hạn 15 phút, đánh giá trước khi nhận hàng). Tôi tự chạy.
+Giải thích HTTP/phản hồi webhook và test nào kiểm nó. Soạn ca SePay Test mode: thành công, sai khóa, sai tiền, lặp, hết hạn/đến muộn và đánh giá trước nhận hàng. Tôi tự chạy; HTTP 200 phải đối chiếu DB trước khi kết luận PAID.
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `docs/TEST-CASES.md`
-- `apps/api/src/payments/vnpay.spec.ts` (đọc)
+- `docs/testing/TEST-CASES.md`
+- `apps/api/src/payments/sepay-webhook.spec.ts` (đọc)
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
 |---|---|---|---|---|
-| 1 | Thẻ test VNPay Sandbox | Chạy ca thật | [Tài liệu](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) | Thanh toán thành công 1 đơn |
+| 1 | Mô phỏng tiền vào SePay Test mode | Gửi đúng đơn QA còn hạn | [RUNBOOK](../../../docs/RUNBOOK.md) | Đối chiếu webhook và trạng thái Order/Payment/tồn, không chỉ ảnh HTTP 200 |
 | 2 | IDOR là gì | Quy định yêu cầu xử lý IDOR | [Tài liệu](https://owasp.org/www-community/attacks/Insecure_Direct_Object_References) | Thử đổi mã đơn trên URL |
 
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text
 Bạn là trợ giảng lập trình kiên nhẫn. Tôi là Ngọc, vai trò QA/Tester trong dự án DAYORA
 (website bán đồ picnic trong ngày, đồ án môn Phát triển ứng dụng TMĐT - UEH).
-Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), VNPay Sandbox.
-Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán VNPay, đơn hàng, tồn kho, đánh giá.
+Stack: React + TypeScript + Tailwind (frontend), NestJS + Prisma + PostgreSQL Supabase (backend), SePay Test mode.
+Tôi chưa có nền tảng lập trình. Phase hiện tại: P3 - Thanh toán SePay, đơn hàng, tồn kho, đánh giá.
 Việc của tôi: <dán mục 1 ở trên>.
 Quy tắc: giải thích đơn giản, có ví dụ đời thường; mỗi lần chỉ dạy một ý; hỏi lại để kiểm tra tôi hiểu;
 không viết code thay tôi khi tôi chưa yêu cầu; nếu không chắc thì nói không chắc.
@@ -71,7 +71,7 @@ Bắt đầu bằng việc hỏi tôi đã biết gì về <chủ đề đầu t
 
 ### 3. Kịch bản test thanh toán
 ```text
-Viết ca kiểm thử VNPay cho DAYORA: thành công, thất bại, khách hủy, sai chữ ký (sửa tham số), sai số tiền, IPN lặp, IPN đến muộn sau hết hạn. Mỗi ca: cách tạo tình huống trên sandbox hoặc bằng request tay, kết quả mong đợi ở DB và giao diện.
+Viết ca kiểm thử SePay cho DAYORA: đúng dữ liệu, sai khóa Apikey, sai số tiền, webhook lặp và đến muộn sau hết hạn, đơn hủy tay. Mỗi ca ghi cách mô phỏng trên Test mode hoặc request QA đã được phép, HTTP, thay đổi DB và giao diện; tách mock với giao dịch Test mode.
 ```
 
 ### 4. Test đồng thời thủ công
@@ -96,7 +96,7 @@ Chỉ dùng thông tin có trong cuộc trò chuyện. Không tự điền Phả
 Sau đó **tự viết** các phần còn trống bằng lời của bạn và **nối thêm vào cuối** log cá nhân theo [quy tắc ghi log](../../../docs/ai-logs/ai-logging-rules.md). Không sửa mục cũ.
 
 ## 5. Minh chứng cần có trước khi kết thúc phase
-- [ ] Ảnh/ghi hình 6 ca VNPay
+- [ ] Ảnh/ghi hình các ca SePay đã chạy; tách rõ ca chưa chạy hoặc chỉ có mock
 - [ ] Minh chứng test tồn cuối
 - [ ] Minh chứng IDOR bị chặn
 - [ ] Ít nhất 1 mục AI-LOG thật trong [log cá nhân](../../../docs/ai-logs/ngoc.md)

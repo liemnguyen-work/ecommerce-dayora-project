@@ -1,0 +1,505 @@
+{
+  "sourceSha": "edc2cbd292374a2749501fd3cd569cc7a1efbbf7",
+  "recordedAt": "2026-12-11T01:35:02.157+07:00",
+  "method": "TypeScript AST inventory of declared controller decorators; static inspection, not HTTP coverage",
+  "total": 31,
+  "controllers": 8,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/admin/categories",
+      "controller": "AdminCatalogController",
+      "handler": "listCategories",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 39,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/categories",
+      "controller": "AdminCatalogController",
+      "handler": "createCategory",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 44,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/categories/:id",
+      "controller": "AdminCatalogController",
+      "handler": "updateCategory",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 49,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/products",
+      "controller": "AdminCatalogController",
+      "handler": "listProducts",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 59,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/products",
+      "controller": "AdminCatalogController",
+      "handler": "createProduct",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 64,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/products/:id",
+      "controller": "AdminCatalogController",
+      "handler": "updateProduct",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 69,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/products/:id/hide",
+      "controller": "AdminCatalogController",
+      "handler": "hideProduct",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 77,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/skus",
+      "controller": "AdminCatalogController",
+      "handler": "listSkus",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 84,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/skus",
+      "controller": "AdminCatalogController",
+      "handler": "createSku",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 89,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/skus/:id",
+      "controller": "AdminCatalogController",
+      "handler": "updateSku",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 94,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/skus/:id/hide",
+      "controller": "AdminCatalogController",
+      "handler": "hideSku",
+      "source": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "line": 102,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/dashboard",
+      "controller": "AdminDashboardController",
+      "handler": "dashboard",
+      "source": "apps/api/src/admin-dashboard/admin-dashboard.controller.ts",
+      "line": 14,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "controller": "AdminOrdersController",
+      "handler": "list",
+      "source": "apps/api/src/admin-orders/admin-orders.controller.ts",
+      "line": 35,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/orders/:id",
+      "controller": "AdminOrdersController",
+      "handler": "detail",
+      "source": "apps/api/src/admin-orders/admin-orders.controller.ts",
+      "line": 40,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/orders/:id/status",
+      "controller": "AdminOrdersController",
+      "handler": "update",
+      "source": "apps/api/src/admin-orders/admin-orders.controller.ts",
+      "line": 45,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/rulesets",
+      "controller": "AdminRuleSetsController",
+      "handler": "list",
+      "source": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "line": 39,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/rulesets/:id",
+      "controller": "AdminRuleSetsController",
+      "handler": "detail",
+      "source": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "line": 44,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/rulesets",
+      "controller": "AdminRuleSetsController",
+      "handler": "create",
+      "source": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "line": 49,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/rulesets/:id",
+      "controller": "AdminRuleSetsController",
+      "handler": "update",
+      "source": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "line": 60,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/rulesets/:id/publish",
+      "controller": "AdminRuleSetsController",
+      "handler": "publish",
+      "source": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "line": 73,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "controller": "AdminUsersController",
+      "handler": "list",
+      "source": "apps/api/src/admin-users/admin-users.controller.ts",
+      "line": 10,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/users/:id",
+      "controller": "AdminUsersController",
+      "handler": "update",
+      "source": "apps/api/src/admin-users/admin-users.controller.ts",
+      "line": 11,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/vouchers",
+      "controller": "AdminVouchersController",
+      "handler": "list",
+      "source": "apps/api/src/admin-vouchers/admin-vouchers.controller.ts",
+      "line": 12,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/vouchers",
+      "controller": "AdminVouchersController",
+      "handler": "create",
+      "source": "apps/api/src/admin-vouchers/admin-vouchers.controller.ts",
+      "line": 17,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/vouchers/:id/active",
+      "controller": "AdminVouchersController",
+      "handler": "active",
+      "source": "apps/api/src/admin-vouchers/admin-vouchers.controller.ts",
+      "line": 21,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/promotions",
+      "controller": "AdminPromotionsController",
+      "handler": "list",
+      "source": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "line": 11,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/promotions",
+      "controller": "AdminPromotionsController",
+      "handler": "create",
+      "source": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "line": 12,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/promotions/:id/active",
+      "controller": "AdminPromotionsController",
+      "handler": "setActive",
+      "source": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "line": 13,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/admin/promotions/:id",
+      "controller": "AdminPromotionsController",
+      "handler": "update",
+      "source": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "line": 14,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/reviews",
+      "controller": "ReviewsController",
+      "handler": "adminList",
+      "source": "apps/api/src/reviews/reviews.controller.ts",
+      "line": 25,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/reviews/:id",
+      "controller": "ReviewsController",
+      "handler": "deleteReview",
+      "source": "apps/api/src/reviews/reviews.controller.ts",
+      "line": 30,
+      "guards": [
+        "JwtAuthGuard",
+        "RolesGuard"
+      ],
+      "roles": [
+        "ADMIN"
+      ],
+      "protected": true
+    }
+  ]
+}

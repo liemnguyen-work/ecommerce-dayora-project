@@ -1,10 +1,14 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
+import type { BuildKitDto } from '../kit/kit.dto.js';
 
 type AddCartDto = {
   items: Array<{ skuId: string; quantity: number }>;
   kitId?: string;
   ruleSetVersion?: number;
+  kitSnapshot?: BuildKitDto;
+  onlyIfProductAbsent?: boolean;
 };
 
 type CartWarning = {
@@ -114,8 +118,15 @@ async add(userId: string, dto: AddCartDto) {
     throw new BadRequestException('Danh sách sản phẩm trống');
   }
 
-  const kitGroupId = dto.kitId ?? 'SINGLE';
+  if (dto.kitId === 'SINGLE' && dto.ruleSetVersion !== undefined) {
+    throw new BadRequestException('A kit cannot use the single-item group');
+  }
+  if (dto.kitSnapshot && dto.ruleSetVersion === undefined) {
+    throw new BadRequestException('Kit snapshot requires a rule version');
+  }
+  const kitGroupId = dto.kitId ?? (dto.ruleSetVersion !== undefined ? randomUUID() : 'SINGLE');
 
+  try {
   await this.prisma.$transaction(async (tx) => {
     const cart = await tx.cart.upsert({
       where: { userId },
@@ -132,6 +143,18 @@ async add(userId: string, dto: AddCartDto) {
         throw new BadRequestException(
           'Không tìm thấy phiên bản quy tắc',
         );
+      }
+    }
+
+    if (dto.kitId && dto.kitId !== 'SINGLE') {
+      const existingGroup = await tx.cartItem.findFirst({
+        where: { cartId: cart.id, kitGroupId },
+      });
+      if (existingGroup && JSON.stringify(existingGroup.kitSnapshot ?? null) !== JSON.stringify(dto.kitSnapshot ?? null)) {
+        throw new BadRequestException('Kit group snapshot does not match');
+      }
+      if (existingGroup && (existingGroup.ruleSetVersion ?? null) !== (dto.ruleSetVersion ?? null)) {
+        throw new BadRequestException('Kit group rule version does not match');
       }
     }
 
@@ -160,6 +183,12 @@ async add(userId: string, dto: AddCartDto) {
         throw new BadRequestException(
           'Sản phẩm không còn được bán',
         );
+      }
+
+      if (dto.onlyIfProductAbsent && await tx.cartItem.findFirst({
+        where: { cartId: cart.id, sku: { productId: sku.productId } },
+      })) {
+        throw new ConflictException('Sản phẩm đã có trong giỏ. Không tăng số lượng tự động.');
       }
 
       const existingItems = await tx.cartItem.findMany({
@@ -208,12 +237,20 @@ async add(userId: string, dto: AddCartDto) {
             cartId: cart.id,
             skuId: entry.skuId,
             kitGroupId,
+            ruleSetVersion: dto.ruleSetVersion ?? null,
+            ...(dto.kitSnapshot ? { kitSnapshot: JSON.parse(JSON.stringify(dto.kitSnapshot)) as object } : {}),
             quantity: entry.quantity,
           },
         });
       }
     }
-  });
+  }, dto.onlyIfProductAbsent ? { isolationLevel: 'Serializable' } : undefined);
+  } catch (error: unknown) {
+    if (dto.onlyIfProductAbsent && typeof error === 'object' && error !== null && 'code' in error && (error.code === 'P2034' || error.code === 'P2002')) {
+      throw new ConflictException('Giỏ hàng vừa thay đổi. Vui lòng tải lại trước khi thêm món.');
+    }
+    throw error;
+  }
 
   return this.get(userId);
 }

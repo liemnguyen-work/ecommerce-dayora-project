@@ -41,6 +41,361 @@ async function voucherService() {
 }
 
 describe('Admin vouchers và promotions - PRJ-P2-BD1-3', () => {
+  it('updates voucher fields through PATCH endpoint', async () => {
+    const { AdminVouchersController } = await import(
+      './admin-vouchers.controller.js'
+    );
+
+    const { AdminVouchersService } = await import(
+      './admin-vouchers.service.js'
+    );
+
+    const input = {
+      description: 'Ưu đãi picnic mới',
+      usageLimit: 100,
+      perUserLimit: 2,
+      startsAt: '2026-12-01T00:00:00Z',
+      endsAt: '2027-06-30T17:00:00Z',
+      minOrderValue: 300000,
+      maxDiscount: 50000,
+    };
+
+    const update = vi.fn().mockResolvedValue({
+      ...base,
+      ...input,
+    });
+
+    const moduleRef = await Test.createTestingModule({
+      controllers: [AdminVouchersController],
+      providers: [
+        RolesGuard,
+        {
+          provide: AdminVouchersService,
+          useValue: { update },
+        },
+      ],
+    })
+      .overrideGuard(JwtAuthGuard)
+      .useValue({
+        canActivate: (ctx: {
+          switchToHttp: () => {
+            getRequest: () => {
+              user: { role: string };
+            };
+          };
+        }) => {
+          ctx.switchToHttp().getRequest().user = {
+            role: 'ADMIN',
+          };
+
+          return true;
+        },
+      })
+      .compile();
+
+    const app = moduleRef.createNestApplication();
+
+    app.setGlobalPrefix('api');
+    await app.init();
+
+    try {
+      const response = await request(app.getHttpServer())
+        .patch('/api/admin/vouchers/voucher-a')
+        .send(input)
+        .expect(200);
+
+      expect(response.body.description).toBe(
+        input.description,
+      );
+
+      expect(update).toHaveBeenCalledWith(
+        'voucher-a',
+        expect.objectContaining(input),
+      );
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('rejects invalid and forbidden voucher update fields', async () => {
+    const { AdminVouchersController } = await import(
+      './admin-vouchers.controller.js'
+    );
+
+    const { AdminVouchersService } = await import(
+      './admin-vouchers.service.js'
+    );
+
+    const update = vi.fn();
+
+    const moduleRef = await Test.createTestingModule({
+      controllers: [AdminVouchersController],
+      providers: [
+        RolesGuard,
+        {
+          provide: AdminVouchersService,
+          useValue: { update },
+        },
+      ],
+    })
+      .overrideGuard(JwtAuthGuard)
+      .useValue({
+        canActivate: (ctx: {
+          switchToHttp: () => {
+            getRequest: () => {
+              user: { role: string };
+            };
+          };
+        }) => {
+          ctx.switchToHttp().getRequest().user = {
+            role: 'ADMIN',
+          };
+
+          return true;
+        },
+      })
+      .compile();
+
+    const app = moduleRef.createNestApplication();
+
+    app.setGlobalPrefix('api');
+    await app.init();
+
+    try {
+      for (const input of [
+        { code: 'NEWCODE' },
+        { usedCount: 0 },
+        { percentOff: 50 },
+        { amountOff: 100000 },
+        { isActive: false },
+        { usageLimit: -1 },
+        { usageLimit: 2147483648 },
+        { perUserLimit: 1.5 },
+        { minOrderValue: -100 },
+        { maxDiscount: -1 },
+        { description: '' },
+        { description: '   ' },
+        { description: null },
+        { startsAt: null },
+        { endsAt: null },
+        { endsAt: 'invalid-date' },
+      ]) {
+        await request(app.getHttpServer())
+          .patch('/api/admin/vouchers/voucher-a')
+          .send(input)
+          .expect(400);
+      }
+
+      expect(update).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('requires admin role for voucher updates', async () => {
+    const { AdminVouchersController } = await import(
+      './admin-vouchers.controller.js'
+    );
+
+    const { AdminVouchersService } = await import(
+      './admin-vouchers.service.js'
+    );
+
+    const update = vi.fn();
+
+    const moduleRef = await Test.createTestingModule({
+      controllers: [AdminVouchersController],
+      providers: [
+        RolesGuard,
+        {
+          provide: AdminVouchersService,
+          useValue: { update },
+        },
+      ],
+    })
+      .overrideGuard(JwtAuthGuard)
+      .useValue({
+        canActivate: (ctx: {
+          switchToHttp: () => {
+            getRequest: () => {
+              user: { role: string };
+            };
+          };
+        }) => {
+          ctx.switchToHttp().getRequest().user = {
+            role: 'CUSTOMER',
+          };
+
+          return true;
+        },
+      })
+      .compile();
+
+    const app = moduleRef.createNestApplication();
+
+    app.setGlobalPrefix('api');
+    await app.init();
+
+    try {
+      await request(app.getHttpServer())
+        .patch('/api/admin/vouchers/voucher-a')
+        .send({ description: 'Mô tả mới' })
+        .expect(403);
+
+      expect(update).not.toHaveBeenCalled();
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('updates voucher limits, description, dates and thresholds', async () => {
+    const { prisma, service } = await voucherService();
+
+    await service.update('voucher-a', {
+      description: '  Ưu đãi mới  ',
+      usageLimit: 100,
+      perUserLimit: 2,
+      startsAt: '2026-12-01T00:00:00Z',
+      endsAt: '2027-06-30T17:00:00Z',
+      minOrderValue: 300000,
+      maxDiscount: 50000,
+    });
+
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+
+    expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+
+    expect(prisma.voucher.update).toHaveBeenCalledWith({
+      where: { id: 'voucher-a' },
+      data: expect.objectContaining({
+        description: 'Ưu đãi mới',
+        usageLimit: 100,
+        perUserLimit: 2,
+        startsAt: new Date('2026-12-01T00:00:00Z'),
+        endsAt: new Date('2027-06-30T17:00:00Z'),
+        minOrderValue: 300000,
+        maxDiscount: 50000,
+      }),
+    });
+  });
+
+  it('preserves omitted voucher fields', async () => {
+    const { prisma, service } = await voucherService();
+
+    await service.update('voucher-a', {
+      description: 'Mô tả mới',
+    });
+
+    expect(prisma.voucher.update).toHaveBeenCalledWith({
+      where: { id: 'voucher-a' },
+      data: {
+        description: 'Mô tả mới',
+      },
+    });
+  });
+
+  it('allows clearing nullable voucher limits and thresholds', async () => {
+    const { prisma, service } = await voucherService();
+
+    const input = {
+      usageLimit: null,
+      perUserLimit: null,
+      minOrderValue: null,
+      maxDiscount: null,
+    };
+
+    await service.update('voucher-a', input);
+
+    expect(prisma.voucher.update).toHaveBeenCalledWith({
+      where: { id: 'voucher-a' },
+      data: input,
+    });
+  });
+
+  it('rejects invalid voucher date ranges', async () => {
+    const { prisma, service } = await voucherService();
+
+    for (const input of [
+      { endsAt: '2025-12-31T00:00:00Z' },
+      { startsAt: '2027-02-01T00:00:00Z' },
+      { endsAt: '2026-01-01T00:00:00Z' },
+      { endsAt: 'invalid-date' },
+    ]) {
+      await expect(
+        service.update('voucher-a', input),
+      ).rejects.toMatchObject({
+        status: 400,
+      });
+    }
+
+    expect(prisma.voucher.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects empty voucher descriptions', async () => {
+    const { prisma, service } = await voucherService();
+
+    for (const description of ['', '   ']) {
+      await expect(
+        service.update('voucher-a', { description }),
+      ).rejects.toMatchObject({
+        status: 400,
+      });
+    }
+
+    expect(prisma.voucher.update).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 when updating a missing voucher', async () => {
+    const { prisma, service } = await voucherService();
+
+    prisma.voucher.findUnique.mockResolvedValueOnce(null);
+
+    await expect(
+      service.update('missing', {
+        description: 'Mô tả mới',
+      }),
+    ).rejects.toMatchObject({
+      status: 404,
+    });
+
+    expect(prisma.voucher.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects invalid voucher limits and thresholds', async () => {
+    const { prisma, service } = await voucherService();
+
+    for (const input of [
+      { usageLimit: -1 },
+      { usageLimit: 2147483648 },
+      { perUserLimit: -1 },
+      { perUserLimit: 1.5 },
+      { minOrderValue: -1 },
+      { maxDiscount: -1 },
+    ]) {
+      await expect(
+        service.update('voucher-a', input),
+      ).rejects.toMatchObject({
+        status: 400,
+      });
+    }
+
+    expect(prisma.voucher.update).not.toHaveBeenCalled();
+  });
+
+  it('preserves voucher activation updates', async () => {
+    const { prisma, service } = await voucherService();
+
+    await service.update('voucher-a', {
+      isActive: false,
+    });
+
+    expect(prisma.voucher.update).toHaveBeenCalledWith({
+      where: { id: 'voucher-a' },
+      data: {
+        isActive: false,
+      },
+    });
+  });
   it('khách bị chặn cả hai route', async () => {
     const { AdminVouchersController } = await import('./admin-vouchers.controller.js');
     const { AdminVouchersService } = await import('./admin-vouchers.service.js');

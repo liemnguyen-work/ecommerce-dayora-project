@@ -1,0 +1,1190 @@
+{
+  "task": "PRJ-P5-PM-1.3",
+  "sourceSha": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+  "scope": "Cumulative history reachable from the frozen report-branch commit; not --all or newest main; excludes this matrix commit",
+  "noMergeCount": 674,
+  "excludedMergeCount": 267,
+  "uniqueCommitShas": 674,
+  "unmappedCommitCount": 0,
+  "shortlogCrossCheck": true,
+  "recordedUsingGitVersion": "git version 2.56.0.windows.2",
+  "sourceManifest": [
+    {
+      "file": "docs/ROLES.md",
+      "sha256": "4e4cbef4e627c5a4873495b9ab756886299200da2441d22024bf1e99a422686b"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "sha256": "19ab63f5443bc6d6313d2ecdfed8871caebca6bdf1ce1eb107366a8fc745631a"
+    }
+  ],
+  "members": [
+    {
+      "id": "liem",
+      "name": "Liêm",
+      "role": "PM",
+      "github": "liemnguyen-work",
+      "nonMergeCommits": 78,
+      "commitSharePercent": 11.57,
+      "aliases": [
+        {
+          "author": "liemnguyen-work",
+          "commits": 53
+        },
+        {
+          "author": "liemnguyen31241023460-cell",
+          "commits": 25
+        }
+      ],
+      "commitShas": [
+        "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+        "3bed36aa256ab95f4489a4027bfc9e3648b5df98",
+        "f0da54675d209df368b9e49d3f336661b0d6f275",
+        "dab0538cfed34f3425619faf57410b90dac34fbe",
+        "01f95df9d879f169e964700a3ebf111c818c3d10",
+        "c909d35355f11426d381d21054721e862d9e365c",
+        "3993409d6913db978c999340a5795e7f4f5656a0",
+        "503958956df7681143fdda4d4e2217056a4e39cb",
+        "6b507279a57057ad46393d1dfbe87b801a04211d",
+        "a4a740e562b7dc75eaf0a31095064dd6c8756b43",
+        "213db06e8f9fad7ee202428e97566d7f65458887",
+        "fd4cdb5a5ed129dead60c65abd59cb53b4709624",
+        "e36cf93c295d40db9337176e5cde0193e38413a4",
+        "67729385350b4d42dac10418f7b043832a423720",
+        "cd0b52214020dc7418a2306728b0e15ed37dfec9",
+        "2fb66917263ae71fe2ddcf7d68fb0b32e12d4f1c",
+        "b7878b8228ed2506c5259e1eac71e7a8b98245eb",
+        "30e93a790926ac2cd47cfe95501cf68dd30a9564",
+        "8ecd0b2d6798b47fa6a2a4912489a8fcfaf46bac",
+        "9ab91c2ab67718d2af7446e6f3600454db89a678",
+        "43b2819a235088a4de528469976ed8091ea675f2",
+        "9ab38ebe8b97091769359469d10ecaa1fa39d44b",
+        "3a758cd1642ee3eb112fcce00a0633f699da576c",
+        "005ed36b564a8b1ef011dbfaff97057d78239d2c",
+        "dd81a8577118bffdf13bef2f8388250e9a09b62b",
+        "e65dcd5ff17f2449622a68974c53be6ae5b7daa9",
+        "9b4a93df8421105a2dbbdde4119bab4c7fa0e620",
+        "5c0c12103e876bdae63e2aab8fd8aae0eb06f9d7",
+        "f38d622814ad3ba52ec471d89fbbaf3400cc181b",
+        "3bd2c33415310cf0030d7bfbc90fe8f52b9626e7",
+        "5a1d505162518c60fad899e2b9ab0d82daf7d194",
+        "c0d67fb9a045771b2fc0b5fa22136d38f6cf64b9",
+        "8887ae97df4477598309c28e59108fe1d227edb3",
+        "9c29961f5f6180d0515415748fa825f5d19a321a",
+        "76ca1489746fc829fa714b6584cc53b41dedbb29",
+        "7cc8d6aea37020018373f4106eadf6a0d3daa59d",
+        "a736074ea6842c86a0994af214ef9c65455d5195",
+        "97228f0327f32342d7237140557a5c21c308ef3a",
+        "e9d16b70deaffee9899babdd6944f2e1bfdcbc99",
+        "f2359711aa9f8656fbfddd334e953dbf8308b90c",
+        "e467573c3bfc766323f3695afa4b17f3783f697e",
+        "9026d64f1779143f53ae4bfba7e10afbdc6cbec0",
+        "66a21ad4c9eace802d6d4c5ffd00e41c863a03a0",
+        "1d30c5cc9df54f40391c7d9954b0ffb892c8077d",
+        "1a5bd932084c202e6a42f2d85a9afcf7746fb9a7",
+        "6be8be011215de328e6c692a32f7d58b4d2fd54d",
+        "3b9173698492ba6da8b367a0adb4adfec8a16531",
+        "2db62f0f23c335899544aaed197774a9773e6926",
+        "570859d06cd3b2b6d35c7000c2935d07a566bf69",
+        "98b45031f6f950bcc324661e95f16aed6a8c88c9",
+        "158dac55ab8ee5d8a0935d83cb581fca38d9f33c",
+        "dd4d278e70e480e1309f4ca27b5bd43261bf3ab1",
+        "bc3d26d81b9fe787831618f52a32120758d473dd",
+        "14ed12442a3ea97179ad68c97453fa97d4573cfd",
+        "5f7fc683ea8afc726c0475e2ee003408986b7732",
+        "9050a92dc2305463b9ef7e211264446a1d3a34ec",
+        "0d08e7e00b0fb7ca5167d9b07fc2b050a9978df5",
+        "9b9287e74ac94dec8fbd6347b2e7b65781650049",
+        "b48d8c243118c91062747bc92563d7b30784a15d",
+        "5e550edae2118b396fbb6dc9c5b5afa69c54975e",
+        "418bbf90cc4e2bb0c247e8631c60b846e3b6ad08",
+        "d0b1a2c421d7349abaa4c7e6f63b754b1f7a10dc",
+        "8b0c2362d4adb9230816007659cd786b9c77afa3",
+        "0f7d2c8211997b614503bbd39073172408a3b464",
+        "5cd8100e6f36e2169acba947852c4ef2d5b20463",
+        "ac13b4704cf36c46584ff93c55bf21fe4cd8f8c7",
+        "f0618e6f57f6e740c9fb8c02ea9283ed4208b498",
+        "341b55042c595e3771ec2499883573834a5bf7dd",
+        "1192cae726107fd508e4db0c99427a5596bbaf54",
+        "642e91f0f76e5fa69ace59296003ad3cf7161958",
+        "13983aa6ca4811fc8743d20c20361a08e77002c9",
+        "44ea161fe32e2fa4d7aad56faba31e8629dce1fe",
+        "0b9d68649889088915ccea78ce1166961fd68963",
+        "757654be26abcc0336fb7bd07a207c416e338f17",
+        "8884f7343244f4b52f24b93ed80432cd6a2b850e",
+        "291ea74471f6ac357c1fcf98fc4cd5582cf5f12d",
+        "e8a50c93c365d793b16c102b1ad47114a5616440",
+        "96884b31eadcba36f6da580867bce4d66b60f89f"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P3-PM-1",
+          "assignedTo": "PM Liêm",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P4-PM-1",
+          "assignedTo": "PM Liêm",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-PM-1",
+          "assignedTo": "PM Liêm",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/liem.md",
+        "sourceSha256": "7b7bc54f5badb930081936b6fa4eb6648069d64363e603d68a40c0eaff0552b1",
+        "examples": [
+          {
+            "code": "LIEM-20261211-P5ACCESS-N7Q-001",
+            "line": 8309
+          },
+          {
+            "code": "LIEM-20261211-P5PROTECT-J4S-001",
+            "line": 8417
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+        "author": "liemnguyen-work",
+        "subject": "docs(report): add web attack protections section",
+        "changedFiles": [
+          "docs/ai-logs/liem.md",
+          "docs/report/CH4-bao-mat.md",
+          "docs/report/evidence/PRJ-P5-PM-1.2/README.md",
+          "docs/report/evidence/PRJ-P5-PM-1.2/pm-web-protection-probe.spec.ts",
+          "docs/report/evidence/PRJ-P5-PM-1.2/probe-observations.json",
+          "docs/report/evidence/PRJ-P5-PM-1.2/web-protections-verification.json",
+          "results/T34.md"
+        ]
+      }
+    },
+    {
+      "id": "dat",
+      "name": "Đạt",
+      "role": "PD",
+      "github": "Dattran-ueh",
+      "nonMergeCommits": 48,
+      "commitSharePercent": 7.12,
+      "aliases": [
+        {
+          "author": "Dattran-ueh",
+          "commits": 48
+        }
+      ],
+      "commitShas": [
+        "b597a85d44b083d1b1fd2b33184ca1ccb19f1bbf",
+        "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+        "97f5f4a832c3e20a86eb18b238a7ef200ee06730",
+        "8eddb214fcc0e072df4233c2e0f541394a198045",
+        "9ae991d6867d259f52da9cdbae66efe24bde857d",
+        "6fdae1f7f1fafd42b7155e5c0ce1192ac606b4d3",
+        "f1b692bccd69086d4bfa4e73ab54a8fedd781ec5",
+        "abfb975c485177f3d5c3ba3e74e6e2435b9c4f57",
+        "9efc59c6df0e661e242102f78c5aaf1666593a56",
+        "978dd0363998b2e36c4a2b891d83eac894deed8d",
+        "0f0cf172c1282c36a87ffee2e00430f689b7f147",
+        "9060972840aee6793455bab72e68f81ca7ae3bc1",
+        "ebe2322fb603e73cfccc58364a0f1c814976b99c",
+        "8a08893ebaf403cb94a166d5dd8b32f4c56ccb41",
+        "55fe90bb193e6fb0001234b72459b9d02276e846",
+        "d7c1f82dc4fcc51b05a68a480ab906adab14b3d5",
+        "31221db6ef5823b7ba65b42cffbd6ed3f386a2cd",
+        "3276077aa03c357d8983937c55e34c088dbe6b77",
+        "eedc9d6d18911fcd44b18f313327c257bf5355c2",
+        "9721465d1184627ccfa0837ac458533e5abc350f",
+        "72ddfc97b880ec04c9688423858d47533def9fb4",
+        "063cdcff45a077d1f2d2a08e55fd47c59e83f11b",
+        "a3066eaad0abe9927317a82ce274fe941846d09a",
+        "455b4c781842d25491836e040d876f6dde33a896",
+        "31b0451f8117568ab57cf496916a04e1b9e0a848",
+        "4345365da1055ee6e59a502fcb6aa3ed63e6e144",
+        "416277eaf153d83e3254dc23688be1ab854e9e0d",
+        "81bbd01d31e0728d1c220fb17f607dbe241c832e",
+        "f47d494ea8410500b04862968c93854f5c0e39f6",
+        "0868f5cc6b8496e3e3a28d12857e4b942e7ad643",
+        "032eca2766f907d79e8300744124b377b8911777",
+        "44ff2f7ab4dc3ea27889465d78a8e974e7d84430",
+        "dc89db97c779c63dc64049cb78065e3a2f458c06",
+        "bbf1d100957e19282971b2eee9c9e0150a1957c9",
+        "ff3d9fe4c9b9695d303a1c8d2df285113209907f",
+        "cdf7691612b571b2c195754290b279ebe9b8b9e3",
+        "daa2a47104bea1ab022044b0056f18e8bd40ddff",
+        "4de610f8ffb186ec442e10b49ac76c564e58268a",
+        "53ee5342d68b831a9b7f422d37f807e310978ec3",
+        "8c2c837865ad2fb8d8729ad4aa61530c25266efd",
+        "5de843050fb2807c31cf3f61426ff7f8f116f7ca",
+        "51ceb3e2aed19ef0be8b84e8f6476c7b6cd7285b",
+        "09d448c48b82d8b247e61d73c15b5b21eae473cc",
+        "7e4ca181b60bfdb9f4924917c886ee6c149ba190",
+        "ae961268d0bc3b531b89e8aef7448c73dc42a1c8",
+        "5ba0d0443ed65d19045d494bd328167bee43b669",
+        "aec0688af039dbe346a426c2f03d5fb2824d7ad3",
+        "690c84bfc75336562ad4ffe7bd2d069af06e51d5"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P4-PD-1",
+          "assignedTo": "PD Đạt",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-PD-1",
+          "assignedTo": "PD Đạt",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/dat.md",
+        "sourceSha256": "9fc7d4b5414f91553b95a137a67c042cd47361c972a1da2cfdd6b1ebcfb9e153",
+        "examples": [
+          {
+            "code": "DAT-20261122-P3-001",
+            "line": 1613
+          },
+          {
+            "code": "DAT-20261206-7C41D9B3-001",
+            "line": 1652
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+        "author": "Dattran-ueh",
+        "subject": "docs(report): document Kit Builder usability sessions",
+        "changedFiles": [
+          "docs/report/ux/P4-kit.md"
+        ]
+      }
+    },
+    {
+      "id": "thanh",
+      "name": "Thành",
+      "role": "FD1",
+      "github": "thanhnguyen31241022712-UEH",
+      "nonMergeCommits": 99,
+      "commitSharePercent": 14.69,
+      "aliases": [
+        {
+          "author": "thanhnguyen31241022712-UEH",
+          "commits": 99
+        }
+      ],
+      "commitShas": [
+        "2a1af5fb1a094a2deb28070f73f6be9158662906",
+        "a618f65f6b1f69a6d63f98c1e8bed492c4f0138f",
+        "f4ca1187d1005c098978e6afb851bedd4e5d138e",
+        "0d8662046532548db68d377d162aa7ba4ccd7310",
+        "9e8a8aa6d409dea5104baf26207b6cfe6ba211de",
+        "094f331a050e51c66ec0acbda612c4a094375baf",
+        "f3b84685580915a4a3266e8085c899b69f43aca7",
+        "c802308c25807aaebc50b24f9453b8d94d8b520a",
+        "2de00929863c9bfbe85154f7c67ed7c3ceddd9dd",
+        "49b744d45c803d5c860a7993749ad48dbaf9d2f3",
+        "3a331a7129bbc875876efe7c43ad9f8f6613dbc8",
+        "2f0f2245630f11ed75c1188c1776857c73e66e75",
+        "aa078eb468c7b1f49d93f37441d0207270c6601a",
+        "a54fb54f3ac19d9a67adc81b1db9fbadc23408d8",
+        "be774362e45bcc6e644f5fde5c866fcf4ff69b40",
+        "77879f9431b60ba87061be756ef1c6499147a2f7",
+        "534357d01115cc38f76404677f7c4316832c594d",
+        "c64c22839dddcad5672f187b411f7c82ac2ad518",
+        "6a8da748009f9d77e253ca34a49fd620f3a5a6f1",
+        "b3a7de530bddb17dd0e36688e473b6f17141f0e6",
+        "dd3a3108ea10017b9ec695349bd3684854f681ac",
+        "0cbb66da875a66adb281c094b980165dc4f74e92",
+        "550fd3c005b5bfbd15ecd59cc4ae2bccbfabfe7c",
+        "f4c5b6ac4bfb08c7005ad74da597195820226059",
+        "5ba21144767b818fe46f962d9e8397e962831047",
+        "44b8d2f316e1468efb7e42c89357c80268f83436",
+        "e3af8cf40347c4418ee97777705b9582ed5eba6f",
+        "6f5b5fef9fdf0b114698cefe750de680861299de",
+        "7d33eab62c1d269fcfa06bcc175a6c347c2e1a83",
+        "e2ce802bddbce9dd98779ac1ffdfa4bdba50b013",
+        "69942812b1dc09ca0ae34eab3bb264399f24265f",
+        "39894e8b90094cfd0d2a20c22c924ed07b66c64f",
+        "235d85a23c81770c34a0ae9731e7dbc80d3297e0",
+        "6c8588760f24fc6a0311728141a0a5ca8bd7375a",
+        "9565376ca2d9bd0f0f30685ed02bccf97c4d051b",
+        "393baf8626c71438e12746cc945b3e197d39291a",
+        "2663ed15231e48b44633d5dc1bdfb3dbe325cbf5",
+        "3263e7c4296ca0c0e53d00f2752244e2ff3609cb",
+        "645d1f68335f815f54ff42fe0324fcc3c79d060f",
+        "9b33aebc019cfb4cec7716b688ab403559b4d16b",
+        "5b1bf66f11fa17a7702a760d4b2581922fb1d9cd",
+        "b126efcffc3076129f115fc5f59470fce01e151e",
+        "2ad520bf0bbd70cd105441783eab4896ec6674f2",
+        "dd343ecd23f88c1d12f381a04e426f6f42aaff9f",
+        "093fb01a35c0455632f474b99663aa3b6857d56c",
+        "129aff614a20d8c70655df813fc4371a396baac7",
+        "093c9d03f4a025e8c29adc825d6f4504d36dda63",
+        "2e0d9ca72f5dbd4a80d1f384cf6e2e8273bd549d",
+        "a4ea8b2bbc307df45d4e002ae0ea273c3ec455a0",
+        "deed54a517d061f8566cbc1641ed998eb2c37d00",
+        "1733738afe5a0dea19af01f426b7a190eaf8654f",
+        "49d1ed236ece836923e505865340e17717861579",
+        "f5ea670670676cfa893076972d4e42095d1f69dd",
+        "b00693b84bb5ecd89ae92ebf6c8e873395ca264d",
+        "df764b101853fd92e0232c6499b3b28c4f4c25dd",
+        "b912a0ec7a225eeb6df4d65fccba547ddcadcf82",
+        "26a25193a423aa8201e5f1448ae14916f37f675e",
+        "be71b522ec90350ba2985906922fc780beda57d2",
+        "a65608518a3c6b39e83a85009d86ef7300954a02",
+        "20416bc35826eedb7f7c71f0ce1759dc4835d298",
+        "26fae8612c0b5f0c21ef4d01e4715339b5e0aeda",
+        "37a39a0018074981b2b436c03db7aacf59adcb3a",
+        "cab35e7855dcb5d2532b5e3d554e5a8465cf86e4",
+        "e959b45e117f161148ded5da1cf2306011a3c84b",
+        "a4bcfefe8d88f7d8caa27a9301eb35877e5cb49c",
+        "4835f249beae3ce80835a2536f4b7756abdc22a7",
+        "5429f802420b13bd741b8df1dd657051d08c9b47",
+        "c85622faa60f0d36768eef93a1b1e4d4da5c0bbd",
+        "ce1f4a87d62eafa402425823f050e53d53c9693d",
+        "7eedb62d6823bbbc6d59244c6a974e43e779d113",
+        "a07b14a159d330850668ccab895ff6bf568aeeaa",
+        "879d4c9187767bf134343bd62100744497eedb56",
+        "d57b12820bceb1018a146c8a46c9c22f5d6b6993",
+        "b8c72ba152351fb7a47d906ca2b0cb28ce62d4b5",
+        "0f089557072a2e4956ea8162f1c7a70b8bd79291",
+        "2a3b450d91be7501e50f755b99c3b5930d33874c",
+        "d4e6fb8d94618c88ca17fcf1b43e07c7a381b5df",
+        "ca2ad56a9a9b1b558aecc254e0af717cf5919d75",
+        "8f05676878e480fb35584e713bbc11a21446b6e4",
+        "5e40185178f4c47b7107ac07b15b7c1ecf19a911",
+        "b36baf6a4df613e77ebb9ee6eff0f58eb7b6259c",
+        "9406317223d8ec740275b2df690cbbd5cf8c366a",
+        "71c6375921491c3c5c90eb786348fda560d1bf88",
+        "ac3504bcfe5d3d17d9380ba4a599d194f1e8d702",
+        "aecfec4db786e04bc9c0a77980caa4ed14fa0f74",
+        "1a7ec21b548c6a965532edd0aa50ed36088238b0",
+        "c94d465636dbbdeae13eb52d2021ff99f6a7fc9a",
+        "53feb6b7f03731ecd4ab0c3fc7dd1574bbf72fa8",
+        "beb9ff4bc8dc20f935e45d7cfec48593676148e0",
+        "74776330cf24f3fac7d532e9970ef5b14b773971",
+        "a96cee218968f37942dcd906dd11fe41473db9bd",
+        "3bff012b8b1edb13f7846606a75c52e00e00b5b2",
+        "600d575c265681da0f0ee503ced8fe9b98263b06",
+        "169eb5a915ab7cac222bda2ff77e52eafc8f5820",
+        "9f7b8a31413c8ad653e5917715e5eaecb31ab96e",
+        "80980139ff231ba4e9d7d804f4ce31bb5f5eab99",
+        "de5bfb189c328f4b9d2d0236de9001eb4c5f9f42",
+        "29d718a62eb5941059d1d66c3eb1d6974fcec07a",
+        "fbdefec9aff88279788bf0e578abcec84177c1cf"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P4-FD1-1",
+          "assignedTo": "FD1 Thành",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-FD1-1",
+          "assignedTo": "FD1 Thành",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P6-FD1-2",
+          "assignedTo": "FD1 Thành",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/thanh.md",
+        "sourceSha256": "f7e65e67c8a0e0729cd0e9e000bbf5114bb465356b51bef45e66dc9762c2399d",
+        "examples": [
+          {
+            "code": "thanh-20261210-home-footer-01",
+            "line": 8035
+          },
+          {
+            "code": "thanh-20261210-home-knowledge-01",
+            "line": 8121
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "a618f65f6b1f69a6d63f98c1e8bed492c4f0138f",
+        "author": "thanhnguyen31241022712-UEH",
+        "subject": "feat(web): update home call to action and footer",
+        "changedFiles": [
+          "apps/web/src/components/SiteFooter.css",
+          "apps/web/src/components/SiteFooter.tsx",
+          "apps/web/src/components/home/HomeSections.tsx",
+          "apps/web/src/components/home/home-sections.css",
+          "docs/ai-logs/thanh.md"
+        ]
+      }
+    },
+    {
+      "id": "phuc",
+      "name": "Phúc",
+      "role": "FD2",
+      "github": "hngphc61",
+      "nonMergeCommits": 52,
+      "commitSharePercent": 7.72,
+      "aliases": [
+        {
+          "author": "hngphc61",
+          "commits": 52
+        }
+      ],
+      "commitShas": [
+        "8b6edd67253d65b926f92bbdd5d233e046fbe259",
+        "eaa67a914a9f48f20fa6c9bf60159bc370389279",
+        "893ce0a3d39a9e47fb48c603d2bb0941cbc21d06",
+        "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+        "630f637b0e1748544e607c02f34c6e7e688eab39",
+        "06f10a0d8fb226da1a5939d4cd0b10374b93b273",
+        "42035c6d5cef42b11e6f1d46efdaec0966bddf58",
+        "023ba055c66b00e993cd15f3ec4f30895e055eb8",
+        "7bebbc55e5712ff9d7a6c3ebaa3c6d5dce51517c",
+        "15655713c803af25f9ea852c1d10d430f61e7970",
+        "99f283719423b3124c64909587462e69e15571ae",
+        "0a2bc2a35b843d81b5ff10f4cbf3499552a87c5c",
+        "2cc95615d4ea21fa0e850571c987cfbf24db8f35",
+        "54ca2d79d216631dfa8c9428cace46ca682902d8",
+        "3df0de330ef553931a8145192586892d255800ea",
+        "0387df68c0115014346a97ee8a49cb2e2dab981f",
+        "d50b3fcef9f3efbcfbcd9b1ba22bf4d1c01a231f",
+        "dd9b2b2f5e28086224816bd92f10e1a2f9679ca5",
+        "74cf327d9e69946e7039cddf68ca358b294952f4",
+        "0f677603efdb3a519c84cd496070717fe35d9ec9",
+        "fd8bb76d73791ccb160cb451558a459d9dfabb84",
+        "6b0ec7a543156eb7e21bfe278cea79ca2bedfc64",
+        "b42896dffba78bf4ba911d329d25bcdbdbf71830",
+        "0d836a65cc54224cc9ed7b8bb2dcdce18b05dedd",
+        "c8bf4a3ce8c6cc7cb7e392de2c3c70ef633eb7df",
+        "8708c1a6917e97e31d1dad65e005128539010955",
+        "5777ad10eca3c3a681095d1c2df6a028bc50f440",
+        "959d8bce7ffd41ef07a0a59ee42cf067c119e858",
+        "6cbb1868870760d4e88275353d6901c9a70d3135",
+        "25b6fe27a46be53aa789704bf91b900071064bcd",
+        "7d6827d1c020aeaf9fd87ce4afe3358445ce0158",
+        "6687380635e18edd54c84248c125c2afd18ba75e",
+        "8a78f994cfb780f1d2eb741b8b13af051e70fe40",
+        "bbb8db111780e872d974e986ff1dbffbda737db9",
+        "5bef869edfa93b79c39661bdffce6a7c659f8c28",
+        "19ec09977beb0fb60acc2c5ad60e0e0b1ef50418",
+        "7728eec438ac67adf6370d8e770326a65660cd6f",
+        "b61d3e90b9c83aa0768934df54cc4b2c4f8e50c4",
+        "4570143b7c853074b2a92857fdf5627b5c7f0a49",
+        "e994e15ab66daa01d7b3390bdbc98d9a41db3387",
+        "a35d1b32a3568b0afc910fc1e6fd2b65046e8f6d",
+        "9e0db7bfa23fb5185900c8b20f4583fe1a51cf37",
+        "90307c4ed8edafbd422f22c158eb09cdd1f51269",
+        "25d7167ca7d92e6fd8d5090a181661178e402628",
+        "ea0f2c217b3be7698dd1258e1073d97653a103aa",
+        "caecab4e1af902b5f44812d786f5531f30892154",
+        "7c9e8835e67afe1877abffd7b87db8c019c39771",
+        "764760ed61958fe827b7c6cebb5635cb9e31375b",
+        "1290a83684ba8a7203b42d43966edea89ab53956",
+        "85048f4f1486266de0757f3dd6abe173ee93fa43",
+        "295b86866092e2265344261ff8c3f6d981dac8f2",
+        "ebc9a2348d84edba5663f0e7eda6033aab2b326d"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P4-FD2-1",
+          "assignedTo": "FD2 Phúc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-FD2-1",
+          "assignedTo": "FD2 Phúc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P6-FD2-1",
+          "assignedTo": "FD2 Phúc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/phuc.md",
+        "sourceSha256": "ff6abd4cf9e0f2e555179a54442acd222d3d5eb094fe2223093336f20e8a2cfc",
+        "examples": [
+          {
+            "code": "P4-FD2-1-LOG-01",
+            "line": 1667
+          },
+          {
+            "code": "P4-FD2-1-LOG-02",
+            "line": 1724
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+        "author": "hngphc61",
+        "subject": "feat(admin): add shared Pager for orders and users",
+        "changedFiles": [
+          "apps/web/src/pages/AdminPage.tsx"
+        ]
+      }
+    },
+    {
+      "id": "hoan",
+      "name": "Hoàn",
+      "role": "BD1",
+      "github": "Hoan1604",
+      "nonMergeCommits": 193,
+      "commitSharePercent": 28.64,
+      "aliases": [
+        {
+          "author": "Vũ Văn Hoàn",
+          "commits": 193
+        }
+      ],
+      "commitShas": [
+        "b84e8313092959643c529d17d962bc03163c044a",
+        "6fe3a83f2298baffb00679d9106d7f8c73b9defd",
+        "246654c78432e2d8edd9d19371432c76cac4e772",
+        "ce73f88df983b00fddadf953246c8a9e467d6203",
+        "44b1e3eaa3e35624d6a73e857a71095ebb4129f0",
+        "fd2b471482e13a7e47926323c396db9f3d3788fb",
+        "f512e873e267260eb780c7b18b4746f66b50d11c",
+        "b54a2d6389fddafeb8792da90010391762c76358",
+        "d5be9947b7e83acb944fe52577c22d1552e1fef1",
+        "9723024e249b1a688b896bd4247554b45c083a3b",
+        "3263e65e5b5ebfbc76edf595c3fd33185e7902a7",
+        "5569fdd5d6d9c2a5f99ef6ad2aee78e286be08bd",
+        "0058e7d92a18a10ac9182672e612a699c2d0306e",
+        "76caf3b64323b87f59049edbcef8ea7f08c57d56",
+        "a101452a624ac554c65ef1f4180ea3997ba34419",
+        "97b9bbf1b63227f96b164df241359ba6e7363da7",
+        "6352d054e85627182fea2020d289f355ab918197",
+        "f65266358a5a4c2c475e29de405d69ca62b995e2",
+        "4ebd972061855d62126c6921818c43118525c904",
+        "0de304adf263bf6a0cc2339acd25d708b23a9ff9",
+        "397e1745e7c803b2282100887c0b8671a667ec99",
+        "63489884f194ee988996a2d4d923ea499eb1837e",
+        "8f325788b69728ce27e5568d37e81093251df7f8",
+        "0ceafcd6ea476a98888027271fda88428b522fc7",
+        "fc5e4aac0f916d0ea601294cb1d3d4261cbba6e3",
+        "a0f0b3091b9288a6999f510371be62215ee3109e",
+        "2f8ccdd7ed644a737cb8390d6e8e0615b9e340d2",
+        "66bdcbb3484e9b4bfd6097512459905b8ca39c03",
+        "44d7a891e92389ce469f41c8ace8c44bd0aa60c9",
+        "55f169640661f61777b9bb5bbb03a45fc2bfd438",
+        "cf9652661fd4c9cd5fe00d25ea68dfe79aa3e3d5",
+        "e70ee374eaeb3d6bd0f221f1455a86f55fa6a07c",
+        "4548b874897cdaf2158c9d7ce58db57d1d49a68d",
+        "5064379379ce5fb17ab1a858ec382966394090f6",
+        "07c50223fc0ae085b45d5741882625eecb469362",
+        "7bc81ad93996d0789eeba6f840135044513abdc4",
+        "4b513cd397dae2da7213838b43a7025fbea20766",
+        "57ce6e6f3af8d7b0a540bae385dc426f67b0ae49",
+        "0322e7681bbb2e6359c3b99c04840b2faead59ae",
+        "e3fa44f77d5b9507b86c8a56d42a26867946b5ac",
+        "0703e205f40a8be397fd05551bd92535ba13aadd",
+        "91645a2a2397a787b5c941b8102d7ffa608ba786",
+        "53c622838711cc927e51dc3ffa7b903af514cf18",
+        "fc0a0b1c30487ee19a44019d45c63e06ff40bd4d",
+        "5886d4ca08a2d2d17b48b07c1bbc89ff24d5d17e",
+        "6c197e736135c4e5aa203599fc9a1fda58619d4e",
+        "aec44d62d403c310be0023b97a102f38b8ecdad2",
+        "984542a2ac38593c151911ebd5e0c6a270d5175a",
+        "754f62cd9a18a9b8213ee8b24cf2543d6507d4ab",
+        "71ca7a112342add5e2f6e1ab4c2339f8c97cf69f",
+        "98d86b26f33567139e26ec34a326b9fafaa5ac2f",
+        "962192dbc3d17749371592b0f2fada6d889ed25b",
+        "4ada007cac0035faf731d9cd19a724ae867ccb38",
+        "cdca2960c0940e15794196357c6827c39eff8ced",
+        "6c7eb63ca485625f2e5e6ed8b20abbb811a3acc6",
+        "bb1fd805b54c1af1d6f80adeabd619fb4fe0147f",
+        "324f609e3fb378b21060c2ff8b448ea585ce60a2",
+        "f4fb5f719288b52a6e889deee61a846bc321bacb",
+        "d7bf6e2b7ac24fd1e6755845864f5981579114cc",
+        "4c7abbcb291d96ea5f0933d12a56123ba88092b5",
+        "99635ddb0b6a864fb19273ec8662ea52e9c7a14d",
+        "38468b03fa9d157bb5ad1708c1c6093d2eb22c9b",
+        "cc0e14fa9a0ccccad9c53864e149efea54a4ce95",
+        "5b06031d864660c8c020d961e161c31097e56960",
+        "c5bb3699645bb32ace22e98e1ae6dcab17ec2069",
+        "edc529b3fc28e27c952789023cc6341afb5e7ee8",
+        "eb2b6829901262be3a209baae85861d0154d66ff",
+        "6e5903db0abc194bd97f4771b7250d9c92f90327",
+        "ff5be0103723f822f5d942ca3c8a74f9220931af",
+        "bb6a06d5c2b7fa8ed3db7701afa43694359ec347",
+        "801207762ada7eb4ce93ee8f6ab876feaeed6c0e",
+        "82eaa4e0429a7fd0b06ef60ea4bcd0ab18485c90",
+        "b224c74be991872b5844d17f3c9b5e62ae7a11f8",
+        "c7d255d9140f800e6aa73bb2b5a0916f9c1a2a07",
+        "6a90812f044fb9f4df4706324790bb443718d9fe",
+        "e4d6d6ae1e982cf552b3b36f2bfa6d21c9b5fadb",
+        "2e72da2fa3ae6c741fae9e14b23d00983ecfcbc0",
+        "56c6876fa1eac1f174c4b859e039b950307516cd",
+        "959bab2efe6d795cfad6590b4a8edc619422b527",
+        "7854655def2ba5a9c1ce7eaa3298335b02d83b94",
+        "776854ac19334a940ae56f00e9af28a35b456a0d",
+        "5be3314416aa084e015e55dcb7b28e91cff6b095",
+        "27d6a9ed7890b9e2ff89cd3019d6b5874a323bf6",
+        "19e1e798535d7d3a47e17940a95ce5f0c0be981f",
+        "33ef068a44463b2957d1f62f6ae8f95817596a49",
+        "2ffb2ae0539c9a5ddd5f1302facad19f192e3969",
+        "f68ed5ec400e07ec0dc373c1efd708788ffa713e",
+        "5dc312fc946f9c577cc0e469df49d4a79dbbb0bd",
+        "5ed6c36f0209b29569fefbe25ae351205aea9ebe",
+        "1f8d504a4e02626a365afec86c081081e23b3651",
+        "23bd6434b7d3d23d45b353244b8ce500bf8272ed",
+        "2e9d7f0383685db91c7757bf52991b37488798c0",
+        "b466fb7271ec9c21a19883193657368278c6fd3a",
+        "81d700a7257c009ec0c9f8d980eaf174c3777602",
+        "c85be07ff5ff8af97c489d24942a2c2987040240",
+        "9576544dd828f0aa9b6f202adf58c135cf387346",
+        "611eec773de4f1fb62de74b4e0629c1ea8d4971d",
+        "afd64eac6fe228e8fcec0c74744b4a3523e279d4",
+        "b71d2345add4bb58e4be1dc329db789fde922523",
+        "ff5e94ddb8393f9511d53e10b003ccc140e7a83d",
+        "5ef94ce3cff0515d452566f7cee9c6dc5bf98e51",
+        "ff4e45f7a80245d669680a3999656072c5e1db6d",
+        "c7a72899ac2bccc7f875ac06de0c6bf0e3e1cb42",
+        "16655fbf5fd7d9f4cb23275a5080e6fec83484ab",
+        "c54ca7331751a9aa4ba45f2b1bb3a5397af05bc6",
+        "ed19075ba9447744bfcd8883d1c3f0a6945c4839",
+        "f0fb98634c095b3a8d4d4202a7408bdc0d925531",
+        "e4bc95b69f74d4b903990f319a983718eeef1186",
+        "2914ea75838f67d82f980a74f209542f6fab8dac",
+        "081aca9f5880b52f95dc747c71d27f12592960f9",
+        "ccd592d63d103ca4bd70d16148db1bf1ae68960d",
+        "88aa649caefae2c9f25e2ba9b8de84cc5393ff89",
+        "93ab74b937b1ea1d47207974ec8dfc4c7cc4ae43",
+        "17a7afa877d2c442d8774f40d65dcb2073ae5f5c",
+        "eca9111749582465305b7c92a470cd246411236c",
+        "b33f2663f2a89152ef4cee1afb17382bb9515408",
+        "21cd3e6e3c791680572955224c1b784f864c7980",
+        "f66e85ce97665aa877bdd0fcb76b75481ce195f2",
+        "d192e1f53362eaaf97787ee6bc2b0691d1f439cd",
+        "aa4b995b8d444513216a5d846204920de36b9af9",
+        "a32157f6a1cc079a72b0f8d75e24840b10ec5bd0",
+        "7b9c772ad9b21c2c76571f6f739ae22877dee760",
+        "f4b7995cfe0d07c79f3a3414e92c45fec3354551",
+        "9c0cc06940243feed99201b290959b263d357a50",
+        "d1b6a77ddb40a47fb9adeb0fefaa1217d4fbf4ea",
+        "c0c046564aa1565e15e9b65e5ebe67220b69c147",
+        "93eae0babbf5b717340abcfdea28d4cc80fd98f1",
+        "21d96bbc6c9ec963c1455e35ca2cae022c81ded7",
+        "836c64b6a8751c5133be0644c079778e4ce08d9a",
+        "8883d15e57d393977461f200750a00424f077b81",
+        "65ef30c7e1703e43750e21ed76bcaaeffc0293fe",
+        "790401f5874c411150d7103f45e354eea3a38ffa",
+        "6d56f84d803428615b0465e49928db9d897b0c5d",
+        "56e205a4929c76815a6307873f028715b5a8d57c",
+        "b98d69cf084bd97abac34039c7948f1b879b0d82",
+        "0c4ceba37477362e1b35bf895509a51b5e3c30c2",
+        "5bfa66e9a39101c66cc91ef5bb63be8c5a559dee",
+        "1050bb3000d3b126e5b985e9b5e1d185b107932f",
+        "53117792eb2ad7e659c6acac126a44c9b1a1664d",
+        "dde9159282fff875215da8021e4e7691d3ce87ec",
+        "2168f7078944203b625beba29fab92000ad96add",
+        "224d5a896a9d9b71170572e34d8c638de4ee8ff5",
+        "d4f135d4238c90deea6a2e5609ee01e9ff195967",
+        "250b07772941aed575af18f7fb5e5d95afe70c63",
+        "ffcee2c85595e1dae3fad347bc60a1db99fbe70a",
+        "561dd3f71dcc09820593de8896cccee7113ffbf9",
+        "1dbbcdc9ecd7335b1118eb12fd3add811ba576ec",
+        "3644d2e64e1c92ac0b2b239fb4467d40c3c1b6dd",
+        "af91a20d0d177f9313485b5c4d0cecc675276f1a",
+        "6ed07617a0b1bb41b7c4ef829903b08023ea9e1e",
+        "f9cb4cee9f92290de143742117a6d3310889af87",
+        "c38634e4f05cc38de5e6a472afb12b77feef8f21",
+        "a8221c5e6999fd3215092945d44c89a6217fa1d2",
+        "b494822595e8c1d5299fe61daf443ad54a7793d4",
+        "a5eb1b900fb705a591376ec911d691750882f2ac",
+        "1ce924527636c234f34b2e153674aa7d3d04af16",
+        "e53aca48432e914926686ad28a87bfde37ca0a7a",
+        "fbfb76f00d332b74173ff21c750d9c136d227939",
+        "92418a2d57d8869b9d7230cb9a864a5db80cc821",
+        "d2992761a9299da6d901cee49cf193ed64c64386",
+        "603a6fac03069b55714929fe13760bb4a1481577",
+        "bfb5220e583f023c2e067ac4295037594a9cdf5a",
+        "6aecd05f947586581c2122dfa2493d7e20931e7e",
+        "683f949b12101236ac7a5c66f1806a362afb2eb7",
+        "4fb68f7ede0a3fdc8cafb3cfaf7558917f3c0efa",
+        "73a6023c448006857874e6dd40fdcf595bd20941",
+        "f8d27b77e42ad2e111e5ee20caa727670d96ac99",
+        "04ec8b112dd2b8eb556072b2b83fc473d05c405b",
+        "4d4519d9e312038c10e0d6758f339d0dfada5a22",
+        "547084ec37ef2104069706a866bf9cae4747ad6d",
+        "0441e75c02c3c4d60a9b6a4782bc10b8c11e5900",
+        "d8d03546a52d39d0a2addf14a0897c88bc122e39",
+        "5b99cfcecbef3d32f4b02d711e68e5b6b442e7db",
+        "cff1f6a8363c69e0ee3311f332f499c0a38228dc",
+        "83f866b1249d47b6c2efe90e45d38f8fa9f99fa3",
+        "7358b179d9b8a9e5859a978dc7cdcd17b06cc10f",
+        "c988167e6bdc9ac7dfa278da43192a37828781ba",
+        "b2b97a9e1cb7ac5a51784212de3afead71731926",
+        "a385fbd969ef89b8552a6653ebd4594c7f35afe3",
+        "06e4580756f9be47af8309a6425e5bcf0041e514",
+        "57c6dda3b41fe27fc05d9fd2bf72924906711843",
+        "b40a59db0facd6c7f3298e746efa983b980c8345",
+        "3216e55616a2518f70c32fe77933479cb028267c",
+        "564740838111d644a81a659cee1839e09bbcdd2f",
+        "559615929457de78eea7969b6243064b8c7240f7",
+        "b408f6621e00bb09dad352a310a05bf71c627bc5",
+        "7681f971e8b902613f874bbed7fa191133504caf",
+        "d7781d3e11d851be283291de4da8be57990f3384",
+        "6483a150ad27f28e3e743c855fdca9aae83a99dc",
+        "45bde61e75a717f86f03dec73ba8ac55c80a628d",
+        "eb81e27d6392ebd01c07298c0a7a0aaa8156b717",
+        "cbe6e89efffdb224ddbc28a225a718a85a37645e",
+        "3333fd368e2d6a7639f4f2c24f1fbf43f2a67c03"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P2-BD1-2",
+          "assignedTo": "BD1 Hoàn",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P4-BD1-1",
+          "assignedTo": "BD1 Hoàn",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-BD1-1",
+          "assignedTo": "BD1 Hoàn",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P6-BD1-3",
+          "assignedTo": "BD1 Hoàn",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/hoan.md",
+        "sourceSha256": "aaf7fc9b9356ce795495d4564e49362f1bfc7a055deb99b59870925374ac6994",
+        "examples": [
+          {
+            "code": "hoan-20261209-locked-cookie-01",
+            "line": 7527
+          },
+          {
+            "code": "hoan-20261209-idor-01",
+            "line": 7551
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "44b1e3eaa3e35624d6a73e857a71095ebb4129f0",
+        "author": "Vũ Văn Hoàn",
+        "subject": "feat(shipping): calculate delivery from configured rates",
+        "changedFiles": [
+          "apps/api/src/kit/kit-budget-change.spec.ts",
+          "apps/api/src/kit/kit-engine.spec.ts",
+          "apps/api/src/kit/kit-engine.ts",
+          "apps/api/src/kit/kit-http.spec.ts",
+          "apps/api/src/kit/kit-integration.spec.ts",
+          "apps/api/src/kit/kit-quantity-change.spec.ts",
+          "apps/api/src/kit/kit.service.spec.ts",
+          "apps/api/src/kit/kit.service.ts",
+          "apps/api/src/orders/checkout.service.spec.ts",
+          "apps/api/src/orders/checkout.service.ts",
+          "apps/api/src/orders/orders-validation.spec.ts",
+          "apps/api/src/orders/orders.dto.ts",
+          "apps/api/src/orders/orders.service.spec.ts",
+          "apps/api/src/orders/orders.service.ts",
+          "apps/api/src/orders/voucher-minimum.http.spec.ts",
+          "apps/api/src/pricing/pricing.spec.ts",
+          "apps/api/src/pricing/pricing.ts",
+          "apps/api/src/pricing/shipping.spec.ts",
+          "apps/api/src/pricing/shipping.ts",
+          "apps/web/src/App.tsx",
+          "apps/web/src/lib/cart.ts",
+          "apps/web/src/pages/CheckoutPage.tsx",
+          "docs/ai-logs/hoan.md"
+        ]
+      }
+    },
+    {
+      "id": "chau",
+      "name": "Châu",
+      "role": "BD2",
+      "github": "nbchau571",
+      "nonMergeCommits": 106,
+      "commitSharePercent": 15.73,
+      "aliases": [
+        {
+          "author": "nbchau571",
+          "commits": 92
+        },
+        {
+          "author": "Nguyễn Châu",
+          "commits": 14
+        }
+      ],
+      "commitShas": [
+        "2c243342fcd8724e678d9ff762bee2409203e072",
+        "6b5867a4cf038287becd1313931da53ae3ef230a",
+        "50c69b0cbd6f68fcec046fb31db31ec3f536b7b8",
+        "c31417c7e8fca54b14daf7b0164509e87deff834",
+        "ffd7b02dedeed515762a65f35a150dc42f3297bd",
+        "43a3f09e2fdda23007563b0504d8083edd5a0aac",
+        "59a96371f38ec7cf76c35d665f1a314be95e9f52",
+        "dcb7434cc0293cdd6ab9275a94ce302617cafd8e",
+        "85db6955a28a43f7528d8427eec4601cff556a2d",
+        "6fdd7b98e08bbd09f5e06ebc9acff38054f9a486",
+        "27eb4cfea2e529f8aa79e32e0d4ce3849a86fb51",
+        "e4450e9f56dd8bc07dc14ff613e7988354b8c6ed",
+        "d63286d625c0fde3c6c3b8a78ad0ff3c973f7a46",
+        "63cf291dcc83ac17240b6ee6d9d3ec9229168416",
+        "286bd4808ba901e6da6b416bfe6d334ee47afc55",
+        "fcbe61dbcbe874d421375b457d490937932017a4",
+        "d3f62d002a90e17f366aa4ba2d4a831355a98740",
+        "225e441a5bda34bb34e90bd47b77bc25ab402a20",
+        "90bed95e184d7876b9ccdcb3314a0715f1fe9601",
+        "28676b11449e9b48290a0788cf2163b61f6f3448",
+        "026f62dd336012ac6e79c4baff55714984f6d6ab",
+        "d110867b372eaa456a6c21bfb0d2c925b4848977",
+        "3a1cec0d9cced175d12b1ccb13e2d81cce26a4fe",
+        "db3f707176648d62129959a63ea054cb4b04ee21",
+        "ebe48c3348c5b19650faace7ffae0043485a9a09",
+        "e1be6ac5fa09f596ed1efa4a7663bd6b49ae33dd",
+        "1d5e427b72373e4815a4d4a29cfa3399cf846c85",
+        "0c411b3deb5734114ae44a60aa8c86caf7ad7e01",
+        "70f53ad53b16d48c1f31df70306737991c5299a9",
+        "36166a2c51c87ab0704cf6579eb73e6ff54a348c",
+        "ca71c3a3d2a1561a1fbe82fdae9d5c5d13b37c03",
+        "bed1554921d47a355ba66f32ffe209c5f16d6bcb",
+        "c06390a7a610eba20af707d21488fff7d68e854c",
+        "fe12c9614e3c79b6575c14edd1f0ce8ed73fa05e",
+        "fc5ead5d1702f585246c9e6e99b83fa958bfe04f",
+        "fc631da8a8f79bf8b9f42d78eafee62a555c8078",
+        "5de5fcd75b22dd754abc698cf2d9b3aae48502d6",
+        "16032f2ca610f79e89a2929422c869a817c4440b",
+        "bf4cd50d04604fcf2ece3056a92f6775262bfa68",
+        "27ac7d4609139ccc3d6bfcab7943b7dcc6daecf5",
+        "309e111628dfeabcabc69e4dead090320ac32b93",
+        "c000a2c60405b7a8117e9459cc64595fad25bf5d",
+        "40e52734d07f6d76b30349009f090827f46b6559",
+        "37ec00e6ad27dd405e900460563f6405ea2da28f",
+        "7f4935958fd96a54d4c7a11fbf7a10de1c3dc162",
+        "433585f22e793db997a4e98222aeca18c8f945cd",
+        "6dc75021634a43150d968be5abffd2d5c28af5f0",
+        "b568abd5b3f656cc256f576e60576d953babbca0",
+        "38dfaa2e0701014c6c7e8772ddc0849c2a800596",
+        "2c60e3bd5913f440a12ab97bf11e0d70be027581",
+        "ec3207d528f0d5f36139900049d3df4568cc514d",
+        "f7262abf0a012f8a66c73394205d1d61f3c81424",
+        "998b2073b79e898883a31e9bc27d8e9292e5fbc8",
+        "cdb8e8913d73c432725108954ef8fe3ae87923db",
+        "01ef8889d0499ac6cfdd33d2be83337cd1aa9867",
+        "5e3453dc5b526d0a6a4dd37678334fc56bbe084a",
+        "9c05057ebb2971465f9c772e8468a5dc7da24afd",
+        "b6921e1ba4c934d96f94fe66143b344bf88eb943",
+        "a094991deaa2795b0cfa93c58e40fd5abb7568e1",
+        "eb48d5011b6d2763b9ed6fee4bd0c884fcb2566f",
+        "9ac2ee6a9dc3f1a2235b32065fefc1e2574369f3",
+        "26428b030a18a7e7bff5c9bfc90846c5ed0f8998",
+        "dff25f81a1c6338602779b335b9c54af9fb9f91a",
+        "a9948d8544f5ea87e59e1c0a8a58a5a1a6e592e2",
+        "572874e140afcef007760802e6a8382b37d40607",
+        "97304b2aa1c7b545196777ef395e31c254fddafb",
+        "014611a390dde4ea387033a6729ee15362c9ee0b",
+        "6085f18d6b63ddd6662f7820fcfcfe13180165c4",
+        "28f839bca7301667fdbdd6281ae0bedef921c011",
+        "6b2a4cf6ec929d4f35c374239a4789a1ae33741e",
+        "f0b52eb163625e0d35c53c0196283ce373468b31",
+        "b44fc7fb15fffd96e2fa5a35d992ad844d95d5bb",
+        "409ae28054e8457924c34b4af77eb794408a12a5",
+        "ae90d24f20c96246a03c710455b3b95f5d3cc36e",
+        "2ecaac58842fd2e6e1abb7f4688ec7b262e9ee2e",
+        "6dc0fe678f3dc4350528518c6ab49d3205e855fe",
+        "406fc9010a0081de41d468185bbe7609dfd22b30",
+        "89779c0ec56232463d99e0891815c54d8188b3f0",
+        "698662db691afa42fc82be5e821f193450eaff9f",
+        "0cf2ff51e322a320456ce75824d6892b0756b929",
+        "f6ee0dc6f1c7aadd0d88d635029b8a37441a5d7a",
+        "86d6de222ac4a92f91a47ce4e280e34c356f90f4",
+        "83cf738287c1c1ef04e26dd7b2a524df2081bc33",
+        "c6bd456c81dada0416de7913c0839161f7ce4307",
+        "86c5dd27c931ed7cdf5e1eb9a3bded8d112a1e03",
+        "879500c640949b183d8731e74e78d9d284ccb003",
+        "74de56c52d59839c252a71b0c792168a96423b6b",
+        "9b34b062e74f58871aed5cb64a167cec582a8c24",
+        "bbceadb36bc26198ea4d780ac3caf653e1682284",
+        "818b0c78fa2a9d49b442e3397ea4d3acb99ff5bf",
+        "68fae57185c3f94991fa31e8d7e7b453eb0aba8e",
+        "23c284f216c508df12c8987a138269f4b25baa40",
+        "e14a3836baedd1d49519055d9a0977e5ede0ebd8",
+        "6ad2b2ed55df260d76c5ec8343ab3774daf2c8c2",
+        "9df03ed9cff1a6168879ccf34bd6dcf77f4e15e8",
+        "5aac12ef404639e04b9a4971e4e02fb5e5d6e4bb",
+        "01dca9dbefecad01881b09fe1f757c93f4e0b635",
+        "67f601b261af35b019fd438cef9e63acca0ce52c",
+        "f41b5513f089809739fda4e8935998b80bf2d19d",
+        "1b23e2f1d12783c3f5fc7cb43afe4809b477cf50",
+        "eec9f2d967f126a6033c5dfd4c9c5c2883824ba1",
+        "7fa12762e61eecc8036997184b9de76afe70c97e",
+        "0073788fe109a1470de6c0a8a93db6212d16e4ae",
+        "88dcea22989f62a50195366162c19a904ffe6d39",
+        "c7d8fd51d3b93e0793e5552ec30d1729f874e0fd",
+        "06d8f1c9f96d0b51d0b81bf3cee74de2f773a045"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P4-BD2-1",
+          "assignedTo": "BD2 Châu",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-BD2-1",
+          "assignedTo": "BD2 Châu",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-BD2-2",
+          "assignedTo": "BD2 Châu",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/chau.md",
+        "sourceSha256": "6c79dc235735546fd8fc5fd4e51fd19d14713d8854c9789b0481b2dc7ad96a5e",
+        "examples": [
+          {
+            "code": "chau-20261205-h3p8-02",
+            "line": 1829
+          },
+          {
+            "code": "chau-20261209-customer-only-01",
+            "line": 1901
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "c31417c7e8fca54b14daf7b0164509e87deff834",
+        "author": "nbchau571",
+        "subject": "fix(api): unify login rate limit implementation",
+        "changedFiles": [
+          "apps/api/src/auth/auth-rate-limit.ts",
+          "apps/api/src/common/auth-rate-limit.ts"
+        ]
+      }
+    },
+    {
+      "id": "ngoc",
+      "name": "Ngọc",
+      "role": "QA",
+      "github": "ngocnguyen31241024603",
+      "nonMergeCommits": 50,
+      "commitSharePercent": 7.42,
+      "aliases": [
+        {
+          "author": "Nguyen Thi Khanh Ngoc",
+          "commits": 50
+        }
+      ],
+      "commitShas": [
+        "0c4ef0a7bb84fd0b1d3a212927154021421757d0",
+        "90f1e372112304964e8e2721607f9208f33659a1",
+        "ce188181a70c1b0ce37f82a439c77c19ffa0ed92",
+        "6a7f0976994bb1ead2b651891056c6c1301d8c82",
+        "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+        "a4d3f3984e43a6541fd261aa36580c98a2e06795",
+        "bf6efa17c7423769dec659baef0aae1cb9acce68",
+        "2825c791b982785136740821b33e2b61e3c7b3ac",
+        "7da571e8b15b0448644bc41bde58d911aa9f918a",
+        "678a3b2e264719e725f30a1943e0ef758a28fece",
+        "c4ac53db064c445ebea6af476b0da629f3e4283a",
+        "daddbb60a37d46827be4b21846a72d75c35e6d5e",
+        "65c5446d2063e9026a42deef258153a8d064cc15",
+        "dccdca32d9f3c6147f9a07662255d7e95c8d3c44",
+        "d6fc6a9f7dc01ef2b22e817b19e761ca0a0d37de",
+        "1b0ec4c548dc6a5f4ba3824ec7e36b89275734b1",
+        "445d385371b996b31d218431ca8cc873711f0e87",
+        "3608783a2e03e2dd4489f0580ed09e6f27efad7f",
+        "d8bb3e9bfa434477f6cbb9905fb7d35dd4013152",
+        "18c1f0136b476b812c6348de0a52bdb5bda2e48c",
+        "aafaf18a2fee066d9eaa161afa57fd52b4cd0c5f",
+        "120fd530648e0b2c1ffa2ed78d07ebac5b1ad86c",
+        "518dfc93a85f6a3d34a939b7e1215674d033eff4",
+        "add5cea02a1e8a4497955353fed387ffb3fc3e2a",
+        "868a6bad3257c2b0656f991a06005c53279d04e1",
+        "3a9be58f88987ec84b82f8af0512c76e9ebb9a84",
+        "9e2863f888c4f44b8a081c9826cc6028fd0e48b3",
+        "d15726303e99017266fda974e42e4287e37c811d",
+        "6e3d41ef4437354dcb0cb33ca2d679a5a8579447",
+        "00db7fe01ed5900052c7a25e0103625fbb94bd8c",
+        "c7e3d447c0dba52f9e46110123cda471094c5d3b",
+        "d94737e70cb5e56875209a5f5b89cb627ca35271",
+        "76e528e405ebdc7f9c7a00720ac17eda4774a0a7",
+        "814188a73f447a1a545fcc0b8da5220393f4aabc",
+        "a40dfc26921de9403de413d171b9ecfc9e5bf3e6",
+        "a63631328a2da951f2dde6427feaca24ace6ef2c",
+        "0eb3a6a67904c8b310cfc6fea4342f6f750661c3",
+        "91953cd91a0ea32e91f3a232aa7b305bdbcbb133",
+        "f7f60004149efed49c82220e6714dac180a0a470",
+        "37622dd0f689ccea01832f666951cc030b1ae483",
+        "11c81b3dd971e138cf9db150cc30bf05549ea275",
+        "8e84e3ecae04d52d51c30886b5e238efa742e269",
+        "88d5c165c57ea834fe3fd2baca7c7722c08eeac7",
+        "a425f5d0e5507c958c4b96a21f918d512fd0ac52",
+        "c9648bb5bfa1ecef16ff42a155560c4a939b7c18",
+        "1bccf60ffa6e8932e202b7fa73e31bab0afd1047",
+        "043b433fe1b395986c2a5c114904bee0960e84e1",
+        "281c14323e77855b3b23f942616c82d93b41396c",
+        "596843ce24214d406897ec486183dc6a3548deef",
+        "da1cca461d203449985f0eac75c48628d2b103e3"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P3-QA-1",
+          "assignedTo": "QA Ngọc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P4-QA-1",
+          "assignedTo": "QA Ngọc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-QA-1",
+          "assignedTo": "QA Ngọc",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/ngoc.md",
+        "sourceSha256": "684d90a91089d6785b47896dfd091e09813d2b4303ddc500a4441f7bf30d31ae",
+        "examples": [
+          {
+            "code": "ngoc-20261207-b27e-01",
+            "line": 1628
+          },
+          {
+            "code": "ngoc-20261207-d3c8-01",
+            "line": 1673
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+        "author": "Nguyen Thi Khanh Ngoc",
+        "subject": "docs(report): write testing chapter",
+        "changedFiles": [
+          "docs/ai-logs/ngoc.md",
+          "docs/report/CH4-kiem-thu.md"
+        ]
+      }
+    },
+    {
+      "id": "kiet",
+      "name": "Kiệt",
+      "role": "DO",
+      "github": "TuanKiet-coder1",
+      "nonMergeCommits": 48,
+      "commitSharePercent": 7.12,
+      "aliases": [
+        {
+          "author": "TuanKiet-coder1",
+          "commits": 42
+        },
+        {
+          "author": "Mã Tuấn Kiệt",
+          "commits": 6
+        }
+      ],
+      "commitShas": [
+        "a7bac3db8ae6cbeb62b79eeea8c3215c46483183",
+        "14de0b8cd10b04be1a5622dd4b92201f10d0cdd5",
+        "c766b5d6dd379dac2102f80eb47b1847903bd03a",
+        "437ecc742f6c7c2fc17aa99bb678d2bb00cbe3a0",
+        "80963628f84a68b34f4afd31ada80c3b36f8027f",
+        "05a76ad0a272bda8c916b491bea6226c27cf281b",
+        "dd5ce845e25db7590c9c0c773eb7119a9eb6b398",
+        "66df9fe3b5bf2f5dc9bacb43d6017f0c531380a5",
+        "aba7b5b0ab264fbba20bbf488bfa3b150bc60e54",
+        "6adb2aeb4a100a32774cf41bd67c23c33884c580",
+        "4ca19dc96619627a63e8f61a3185bfc2a56e90ce",
+        "d22a94c50e9530721ed65a07a8dd1af5131c8c84",
+        "88a6125ad45536eda2f0a8abec3151fa6d783357",
+        "9d49b83ecfe0ee57005c7acafd06d446dbe7e864",
+        "1c629377bd4de4f3b357924cb1e6fb1561de29a4",
+        "4110ec6621d3e9fb2a47821d08491f403fb09d0e",
+        "3f47f14cd670a17a225114f21e5cc7acc3185dd5",
+        "240d6bc8b83da1f80bc1acc244665550286f02fd",
+        "6cfcacec3b2c5c5fd2f1a723d0ab1b49b7865193",
+        "462c3d481b3b5f34999047e16e3fad6a8e5d661f",
+        "133f8ff8345e049f9dfe67c574c6c81bd176273f",
+        "719705ce3113e63e3fd4679c5ab477dfbce87723",
+        "fbc8a8e5e60673b0d1ff3ef9fbba55e15802b04f",
+        "5943ee36bbb1cde14cbf72e0849134bd46116f77",
+        "86d58e828fff98313370f07f2bd7e7fd79a5bcf9",
+        "cde6727d274e4c0e8618f94c758aff596ae3bf39",
+        "d5607080eacfe4b7ffe9536b8ce2eed401200beb",
+        "e81392245afc57126626089b36edb4ceb1283b7d",
+        "24da76e5ff433675f60ff45bc8892c0cb2f0a2a8",
+        "ecc6aa99728f1029f0294bc00e808d2c86235416",
+        "6e19201acf308ed294a5ffb641f88249cb1ad0ca",
+        "36a50bf9978f94fd79363b5c126ee135e8fba154",
+        "92a3d859b9343f80459ee17497d5c997c7d27d83",
+        "d2824be05adcc440ce8bc3fceda010888c833842",
+        "c950e99008647a193d0888a93e31e9a7660e27e2",
+        "b06f0ae86a758e20cfe8fdabf47c5ca381566aa6",
+        "bf496c5817b349fcfe6d96dfa0b89ad9a997eea0",
+        "e48cd4924a9f26417811b60f66b262789b3a25fa",
+        "31f92720de564c4ea92fbf5b06988319f2f35d86",
+        "e918097a3859b656a8d93bcecc2b325bf8ce934d",
+        "3c33af3f871ee825ec115f54984b78e9e9b8235b",
+        "0cd5d18f0cb4d729f4eb8e54c4eac636e7e989c6",
+        "28ab795fb97d902ab777b55bf212bc20f2e79882",
+        "c6e712f234ab6602a8806e5467ac04b12dbd4926",
+        "b6cfa48f863a449d340de48b5666c986ed34080e",
+        "f1a653ec2c355ae51708d86c6e8703705f4608e0",
+        "68918c43410ca65d7e33e2f6f9e401e7075bef6f",
+        "d9b5c1c7d84ef0bbc2c85ab8d7ac867cd4d44703"
+      ],
+      "assignedTaskExamples": [
+        {
+          "task": "PRJ-P3-DO-1",
+          "assignedTo": "DO Kiệt",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P4-DO-1",
+          "assignedTo": "DO Kiệt",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        },
+        {
+          "task": "PRJ-P5-DO-1",
+          "assignedTo": "DO Kiệt",
+          "status": "Assignment from ROADMAP, not completion acceptance"
+        }
+      ],
+      "log": {
+        "path": "docs/ai-logs/kiet.md",
+        "sourceSha256": "6be99ecfb8dc1c7930ed1407be348bc6d0022896ce10e67c0b3f354ca203d9c0",
+        "examples": [
+          {
+            "code": "KIET-20261201-C7D2-001",
+            "line": 1056
+          },
+          {
+            "code": "PRJ-P5-DO-1",
+            "line": 1216
+          }
+        ]
+      },
+      "exampleCommit": {
+        "sha": "80963628f84a68b34f4afd31ada80c3b36f8027f",
+        "author": "TuanKiet-coder1",
+        "subject": "fix(api): configure Express trust proxy",
+        "changedFiles": [
+          "apps/api/src/main.ts"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Author metadata and selected GitHub mappings identify commit attribution; not proof of sole manual authorship or understanding.",
+    "Commit share is not effort share, completion percentage, academic grade or quality score.",
+    "Distinct commit SHAs are counted, not deduplicated by patch content; cherry-picks/rebases may produce multiple SHAs.",
+    "Unmerged personal branches, uncommitted logs, offline design/review/deployment work are not fully covered.",
+    "Log codes are copied from actual committed files; their existence does not independently validate every claim in the log."
+  ]
+}

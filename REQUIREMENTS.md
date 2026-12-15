@@ -180,6 +180,8 @@ Backend phải kiểm tra quyền cho từng thao tác cần bảo vệ.
 
 **Tiêu chí nghiệm thu:** Giá, SKU và tồn khớp biến thể; thông số có đơn vị; hiển thị giá giảm khi có; sức chứa sử dụng cho Builder có dữ liệu xác định.
 
+**Bổ sung PM ngày 13/12/2026:** Card dùng chung ở trang chủ, danh mục, sản phẩm liên quan và giỏ hiển thị mức giảm từ chính SKU đang dùng để hiển thị giá. Chỉ nhận giá gốc hữu hạn > 0 và giá giảm hữu hạn, không âm, thấp hơn giá gốc; làm tròn phần trăm xuống, mức dương dưới 1% ghi “Giảm dưới 1%”. Giữ giá gốc gạch ngang và giá bán; không sửa giá lưu trữ.
+
 
 
 ### FR04. Tài khoản và hồ sơ
@@ -300,6 +302,8 @@ Backend phải kiểm tra quyền cho từng thao tác cần bảo vệ.
 
 **Tiêu chí nghiệm thu:** Thêm đúng sản phẩm, biến thể, số lượng; cho sửa hoặc xóa; cập nhật tiền hàng; không tự thêm sản phẩm gợi ý; chỉ truy cập giỏ của mình.
 
+**Bổ sung PM ngày 13/12/2026 (điều chỉnh D14):** Giỏ có tối đa bốn sản phẩm bổ sung khác nhau từ API, ưu tiên cùng nhóm hàng/tình huống, rồi sắp xếp ổn định. Loại toàn bộ sản phẩm đã có trong giỏ (kể cả biến thể khác và dòng Kit), sản phẩm/SKU ngừng bán, SKU có `stock - reserved <= 0`. Một SKU khả dụng thì thêm nhanh sau khi khách bấm; nhiều SKU thì khách chọn ở trang chi tiết. Món bổ sung là dòng mua lẻ, không ghi đè phiên bản/snapshot của Kit, không tự tăng món đã có. Tính lại preview/voucher/phí sau thêm; lỗi tải gợi ý độc lập, không chặn checkout hoặc xóa voucher. Không dùng AI cho khối này.
+
 
 
 ### FR10. Checkout và tạo đơn
@@ -399,6 +403,8 @@ Backend phải kiểm tra quyền cho từng thao tác cần bảo vệ.
 
 
 **Tiêu chí nghiệm thu:** Thêm, xem, sửa, ngừng sử dụng theo quyền; kiểm tra dữ liệu bắt buộc, mã trùng, giá và tồn âm; không làm mất lịch sử đơn khi thay đổi sản phẩm.
+
+**Bổ sung PM ngày 13/12/2026:** ADMIN có biểu mẫu tạo/sửa Product và tiếp tục tạo SKU cho sản phẩm mới chưa có SKU; lỗi giữ nội dung nhập, không gửi lặp khi đang lưu. Category là nhóm hàng hiện có, không tạo thực thể trùng. Xóa nhóm phải xác nhận, chỉ được phép khi không liên kết Product nào, kể cả Product ẩn; backend bảo vệ khóa ngoại và trả lỗi rõ khi dữ liệu thay đổi đồng thời. Product/SKU tiếp tục dùng ẩn/hiện thay xóa lịch sử. Mọi API ghi vẫn kiểm tra ADMIN tại máy chủ.
 
 
 
@@ -648,4 +654,4 @@ Các điểm dễ mất điểm:
 - Phụ lục: GitHub, website, database, setup guide, demo account, screenshots, test cases, nhật ký AI ([docs/ai-logs](docs/ai-logs/AI_USAGE_LOG.md)), nguồn tài nguyên ([SOURCE-INVENTORY](docs/SOURCE-INVENTORY.md)).
 - Link phải truy cập được lúc chấm. Commit dồn cuối kỳ không hợp lệ.
 - Bảo vệ: GV yêu cầu sửa code trực tiếp (1 chức năng đơn giản + 1 nâng cao).
-- Bài tập trên lớp có hạn riêng, làm trước task đồ án ([ASSIGNMENTS](docs/ASSIGNMENTS.md)).
+- Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md), không thuộc bản phát hành đồ án; lịch sử phân công vẫn được giữ.

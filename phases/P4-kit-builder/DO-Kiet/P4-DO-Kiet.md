@@ -12,7 +12,7 @@ dates: "25/11 – 01/12/2026"
 **Mục tiêu chung của phase:** Kit Builder nhận 4 nhóm đầu vào, áp R01–R05, giải thích kết quả, cho thay món và kiểm soát ngân sách, đưa bộ vào giỏ có ruleSetVersion.
 
 ## 1. Việc của bạn trong phase này
-- [ ] Theo dõi thời gian phản hồi `/kit/build` trên Render
+- [ ] Theo dõi thời gian phản hồi `/kits/build` trên Render
 - [ ] Đảm bảo seed RuleSet chạy trên DB demo
 - [ ] Thêm bước test Kit vào CI
 - [ ] Cập nhật SETUP.md cách reset dữ liệu demo
@@ -42,7 +42,7 @@ Hướng dẫn tôi viết file GitHub Actions chạy lint, test, build khi push
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

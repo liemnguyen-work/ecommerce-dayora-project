@@ -1,6 +1,7 @@
 import {
   ArrayMinSize,
   IsArray,
+  IsBoolean,
   IsInt,
   IsOptional,
   IsString,
@@ -9,6 +10,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
+import { BuildKitDto } from '../kit/kit.dto.js';
 
 export class QuantityDto {
   @IsInt()
@@ -20,6 +22,10 @@ export class QuantityDto {
 export class AddItemDto extends QuantityDto {
   @IsString()
   skuId!: string;
+
+  @IsOptional()
+  @IsBoolean()
+  onlyIfProductAbsent?: boolean;
 }
 
 export class BulkDto {
@@ -37,4 +43,9 @@ export class BulkDto {
   @IsInt()
   @Min(1)
   ruleSetVersion?: number;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => BuildKitDto)
+  kitSnapshot?: BuildKitDto;
 }

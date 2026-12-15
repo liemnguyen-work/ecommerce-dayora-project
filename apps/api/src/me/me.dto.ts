@@ -8,7 +8,7 @@ export class ProfileDto {
 
   @ValidateIf((_, value: unknown) => value !== undefined)
   @IsString()
-  @Matches(/^\d{9,11}$/)
+  @Matches(/^(0|\+84)\d{9}$/)
   phone?: string;
 }
 

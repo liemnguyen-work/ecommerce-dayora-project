@@ -1,6 +1,6 @@
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { LoginDto, RegisterDto } from './auth.dto.js';
 import { hashPassword, verifyPassword } from './password.js';
@@ -34,6 +34,40 @@ export class AuthService {
     this.secret = secret;
   }
 
+  async oauthLogin(accessToken: string) {
+    const url = this.config.get<string>('SUPABASE_URL')?.trim();
+    const key = this.config.get<string>('SUPABASE_ANON_KEY')?.trim();
+    if (!url || !key) throw new ServiceUnavailableException('OAuth configuration unavailable');
+    let identity: { email?: unknown; email_confirmed_at?: unknown; user_metadata?: { full_name?: string; name?: string } };
+    try {
+      const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
+        headers: { Authorization: `Bearer ${accessToken}`, apikey: key },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (response.status !== 200) throw new Error('Invalid identity');
+      identity = await response.json();
+    } catch {
+      throw new UnauthorizedException('Invalid OAuth login');
+    }
+    if (!identity || typeof identity.email !== 'string' || !identity.email.trim() || !identity.email_confirmed_at) {
+      throw new UnauthorizedException('Invalid OAuth login');
+    }
+    const email = identity.email.trim().toLowerCase();
+    let user = await this.prisma.user.findUnique({ where: { email }, select: publicUser });
+    if (!user) {
+      const passwordHash = await hashPassword(randomBytes(32).toString('hex'));
+      const fullName = identity.user_metadata?.full_name || identity.user_metadata?.name || email.split('@')[0];
+      try {
+        user = await this.prisma.user.create({ data: { email, fullName, passwordHash }, select: publicUser });
+      } catch (error: unknown) {
+        if (typeof error !== 'object' || error === null || !('code' in error) || error.code !== 'P2002') throw error;
+        user = await this.prisma.user.findUnique({ where: { email }, select: publicUser });
+        if (!user) throw error;
+      }
+    }
+    if (!user.isActive) throw new UnauthorizedException('Invalid OAuth login');
+    return user;
+  }
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
     const existingUser = await this.prisma.user.findUnique({ where: { email } });

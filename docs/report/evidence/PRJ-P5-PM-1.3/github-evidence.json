@@ -1,0 +1,351 @@
+{
+  "task": "PRJ-P5-PM-1.3",
+  "recordedAt": "2026-12-11T02:11:51.240+07:00",
+  "gitSnapshot": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+  "source": "GitHub REST API via authenticated gh; only public account/commit/PR metadata fields retained",
+  "primaryCommitAuthorChecks": [
+    {
+      "member": "Liêm",
+      "id": "liem",
+      "sha": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+      "commitAuthor": "liemnguyen-work",
+      "githubLogin": "liemnguyen-work",
+      "prs": [
+        {
+          "number": 803,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/803",
+          "state": "open",
+          "mergedAt": null,
+          "author": "liemnguyen-work",
+          "head": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+          "base": "main",
+          "title": "[P5 · PM Liêm] PRJ-P5-PM-1 — Phân quyền và bảo vệ ứng dụng"
+        }
+      ]
+    },
+    {
+      "member": "Đạt",
+      "id": "dat",
+      "sha": "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+      "commitAuthor": "Dattran-ueh",
+      "githubLogin": "Dattran-ueh",
+      "prs": [
+        {
+          "number": 761,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/761",
+          "state": "closed",
+          "mergedAt": "2026-12-08T16:39:00Z",
+          "author": "Dattran-ueh",
+          "head": "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+          "base": "main",
+          "title": "docs(report): add Kit Builder UX findings"
+        }
+      ]
+    },
+    {
+      "member": "Thành",
+      "id": "thanh",
+      "sha": "a618f65f6b1f69a6d63f98c1e8bed492c4f0138f",
+      "commitAuthor": "thanhnguyen31241022712-UEH",
+      "githubLogin": "thanhnguyen31241022712-UEH",
+      "prs": [
+        {
+          "number": 794,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/794",
+          "state": "closed",
+          "mergedAt": "2026-12-10T14:18:24Z",
+          "author": "thanhnguyen31241022712-UEH",
+          "head": "2a1af5fb1a094a2deb28070f73f6be9158662906",
+          "base": "main",
+          "title": "PRJ-P6-FD1-3"
+        }
+      ]
+    },
+    {
+      "member": "Phúc",
+      "id": "phuc",
+      "sha": "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+      "commitAuthor": "hngphc61",
+      "githubLogin": "hngphc61",
+      "prs": [
+        {
+          "number": 792,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/792",
+          "state": "closed",
+          "mergedAt": "2026-12-10T10:26:14Z",
+          "author": "hngphc61",
+          "head": "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+          "base": "main",
+          "title": "style(admin): make admin menu and tables usable on mobile"
+        }
+      ]
+    },
+    {
+      "member": "Hoàn",
+      "id": "hoan",
+      "sha": "44b1e3eaa3e35624d6a73e857a71095ebb4129f0",
+      "commitAuthor": "Vũ Văn Hoàn",
+      "githubLogin": "Hoan1604",
+      "prs": [
+        {
+          "number": 800,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/800",
+          "state": "closed",
+          "mergedAt": "2026-12-10T16:59:14Z",
+          "author": "Hoan1604",
+          "head": "b84e8313092959643c529d17d962bc03163c044a",
+          "base": "main",
+          "title": "Prj/p6 bd1 6"
+        }
+      ]
+    },
+    {
+      "member": "Châu",
+      "id": "chau",
+      "sha": "c31417c7e8fca54b14daf7b0164509e87deff834",
+      "commitAuthor": "nbchau571",
+      "githubLogin": "nbchau571",
+      "prs": [
+        {
+          "number": 777,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/777",
+          "state": "closed",
+          "mergedAt": "2026-12-08T17:53:46Z",
+          "author": "liemnguyen-work",
+          "head": "50c69b0cbd6f68fcec046fb31db31ec3f536b7b8",
+          "base": "main",
+          "title": "[P5 · Châu] Header bảo mật, giới hạn đăng nhập và xử lý lỗi API"
+        }
+      ]
+    },
+    {
+      "member": "Ngọc",
+      "id": "ngoc",
+      "sha": "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+      "commitAuthor": "Nguyen Thi Khanh Ngoc",
+      "githubLogin": "ngocnguyen31241024603",
+      "prs": [
+        {
+          "number": 765,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/765",
+          "state": "closed",
+          "mergedAt": "2026-12-06T19:05:21Z",
+          "author": "ngocnguyen31241024603",
+          "head": "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+          "base": "main",
+          "title": "docs(report): write testing chapter"
+        }
+      ]
+    },
+    {
+      "member": "Kiệt",
+      "id": "kiet",
+      "sha": "80963628f84a68b34f4afd31ada80c3b36f8027f",
+      "commitAuthor": "TuanKiet-coder1",
+      "githubLogin": "TuanKiet-coder1",
+      "prs": [
+        {
+          "number": 789,
+          "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/789",
+          "state": "closed",
+          "mergedAt": "2026-12-09T18:17:33Z",
+          "author": "TuanKiet-coder1",
+          "head": "a7bac3db8ae6cbeb62b79eeea8c3215c46483183",
+          "base": "main",
+          "title": "fix(deploy): configure trust proxy and document P5 deployment"
+        }
+      ]
+    }
+  ],
+  "oldAliasChecks": [
+    {
+      "authorName": "liemnguyen31241023460-cell",
+      "sha": "158dac55ab8ee5d8a0935d83cb581fca38d9f33c",
+      "githubLogin": "liemnguyen31241023460-cell"
+    },
+    {
+      "authorName": "Nguyễn Châu",
+      "sha": "23c284f216c508df12c8987a138269f4b25baa40",
+      "githubLogin": "bchau571"
+    },
+    {
+      "authorName": "Mã Tuấn Kiệt",
+      "sha": "05a76ad0a272bda8c916b491bea6226c27cf281b",
+      "githubLogin": "TuanKiet-coder1"
+    }
+  ],
+  "representativePrReviews": [
+    {
+      "member": "Liêm",
+      "id": "liem",
+      "number": 803,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/803",
+      "prAuthor": "liemnguyen-work",
+      "headSha": "4f574a2de8270bc7c752f45889d9a59fb9dc5eca",
+      "mergedAt": null,
+      "isDraft": true,
+      "mergeSha": null,
+      "mergeParentCount": null,
+      "reviews": []
+    },
+    {
+      "member": "Đạt",
+      "id": "dat",
+      "number": 761,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/761",
+      "prAuthor": "Dattran-ueh",
+      "headSha": "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+      "mergedAt": "2026-12-08T16:39:00Z",
+      "isDraft": false,
+      "mergeSha": "af8ed0da5d407e6229e6d88e32baff1b196db7a4",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-08T16:38:52Z",
+          "commitSha": "ad78dd6a12944095fe4a7597c23eb1574088f2c9",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Thành",
+      "id": "thanh",
+      "number": 794,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/794",
+      "prAuthor": "thanhnguyen31241022712-UEH",
+      "headSha": "2a1af5fb1a094a2deb28070f73f6be9158662906",
+      "mergedAt": "2026-12-10T14:18:24Z",
+      "isDraft": false,
+      "mergeSha": "25e224d90b633903e9b28182daf9303cdc49d8c8",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-10T14:18:16Z",
+          "commitSha": "2a1af5fb1a094a2deb28070f73f6be9158662906",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Phúc",
+      "id": "phuc",
+      "number": 792,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/792",
+      "prAuthor": "hngphc61",
+      "headSha": "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+      "mergedAt": "2026-12-10T10:26:14Z",
+      "isDraft": false,
+      "mergeSha": "bded9eea7f2692c91da828d1110e11d73e7bc001",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-10T10:26:07Z",
+          "commitSha": "896d8958e4ad07fe610a5f23fea4742fc83fe221",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Hoàn",
+      "id": "hoan",
+      "number": 800,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/800",
+      "prAuthor": "Hoan1604",
+      "headSha": "b84e8313092959643c529d17d962bc03163c044a",
+      "mergedAt": "2026-12-10T16:59:14Z",
+      "isDraft": false,
+      "mergeSha": "b0a5151ded32f533eb31a788e10e5b710ea5e5f8",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-10T16:59:04Z",
+          "commitSha": "b84e8313092959643c529d17d962bc03163c044a",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Châu",
+      "id": "chau",
+      "number": 777,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/777",
+      "prAuthor": "liemnguyen-work",
+      "headSha": "50c69b0cbd6f68fcec046fb31db31ec3f536b7b8",
+      "mergedAt": "2026-12-08T17:53:46Z",
+      "isDraft": false,
+      "mergeSha": "3b07bc0a97baf945f11c09e50c6c9613c4963ffc",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "ngocnguyen31241024603",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-08T17:52:52Z",
+          "commitSha": "50c69b0cbd6f68fcec046fb31db31ec3f536b7b8",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Ngọc",
+      "id": "ngoc",
+      "number": 765,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/765",
+      "prAuthor": "ngocnguyen31241024603",
+      "headSha": "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+      "mergedAt": "2026-12-06T19:05:21Z",
+      "isDraft": false,
+      "mergeSha": "00865f64ab9e9bd55c78f8d055e550ec978c55c6",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-06T19:04:07Z",
+          "commitSha": "4cee73ebab33eb1a23f26bc80e839c8257f12730",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    },
+    {
+      "member": "Kiệt",
+      "id": "kiet",
+      "number": 789,
+      "url": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/789",
+      "prAuthor": "TuanKiet-coder1",
+      "headSha": "a7bac3db8ae6cbeb62b79eeea8c3215c46483183",
+      "mergedAt": "2026-12-09T18:17:33Z",
+      "isDraft": false,
+      "mergeSha": "7eceadb958ace0b2a3124c9b17b6f97c7b3c4622",
+      "mergeParentCount": 2,
+      "reviews": [
+        {
+          "reviewer": "liemnguyen-work",
+          "state": "APPROVED",
+          "submittedAt": "2026-12-09T18:17:24Z",
+          "commitSha": "a7bac3db8ae6cbeb62b79eeea8c3215c46483183",
+          "headMatches": true,
+          "beforeMerge": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Representative sample, not all project PRs",
+    "PR metadata was read during this task and may change later; Git snapshot remains frozen",
+    "Author attribution and review metadata do not independently certify understanding, hours, sole manual authorship or academic contribution percentages"
+  ]
+}

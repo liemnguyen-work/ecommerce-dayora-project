@@ -30,6 +30,14 @@ export interface CartWarning {
   type: 'OUT_OF_STOCK' | 'INSUFFICIENT_STOCK';
 }
 
+export type PreviewWarning = CartWarning | {
+  skuId: string;
+  type: 'PRICE_CHANGED';
+  oldPrice: number;
+  newPrice: number;
+  message?: string;
+};
+
 export interface Cart {
   items: CartItem[];
   subtotal: number;
@@ -41,6 +49,7 @@ export interface PreviewVoucher {
   code?: string;
   percentOff?: number | null;
   reason?: string;
+  missing?: number;
   discount?: number;
 }
 
@@ -51,20 +60,19 @@ export interface Preview {
   shippingFee: number;
   shippingIsEstimate: boolean;
   total: number;
-  warnings: CartWarning[];
+  warnings: PreviewWarning[];
 }
 
 export interface ShippingAddress {
   province: string;
   district: string;
-  isInnerHcm?: boolean;
 }
 
 export const expectedOf = (cart: Cart) =>
-  cart.items.map((item) => ({
+  Array.from(new Map(cart.items.map((item) => [item.sku.id, {
     skuId: item.sku.id,
     unitPrice: item.sku.effectivePrice,
-  }));
+  }])).values());
 
 export function previewOrder(cart: Cart, voucherCode?: string, address?: ShippingAddress): Promise<Preview> {
   return api<Preview>('/orders/preview', {
@@ -100,20 +108,30 @@ export function getCart(): Promise<Cart> {
   return api<Cart>('/cart');
 }
 
-export function addToCart(skuId: string, quantity: number): Promise<Cart> {
-  return api<Cart>('/cart/items', {
-    method: 'POST',
-    body: JSON.stringify({ skuId, quantity }),
-  });
+export function notifyCartChanged(): void {
+  window.dispatchEvent(new Event('cart:changed'));
 }
 
-export function updateCartItem(id: string, quantity: number): Promise<Cart> {
-  return api<Cart>(`/cart/items/${id}`, {
+export async function addToCart(skuId: string, quantity: number, onlyIfProductAbsent = false): Promise<Cart> {
+  const cart = await api<Cart>('/cart/items', {
+    method: 'POST',
+    body: JSON.stringify({ skuId, quantity, ...(onlyIfProductAbsent ? { onlyIfProductAbsent: true } : {}) }),
+  });
+  notifyCartChanged();
+  return cart;
+}
+
+export async function updateCartItem(id: string, quantity: number): Promise<Cart> {
+  const cart = await api<Cart>(`/cart/items/${id}`, {
     method: 'PATCH',
     body: JSON.stringify({ quantity }),
   });
+  notifyCartChanged();
+  return cart;
 }
 
-export function removeCartItem(id: string): Promise<Cart> {
-  return api<Cart>(`/cart/items/${id}`, { method: 'DELETE' });
+export async function removeCartItem(id: string): Promise<Cart> {
+  const cart = await api<Cart>(`/cart/items/${id}`, { method: 'DELETE' });
+  notifyCartChanged();
+  return cart;
 }

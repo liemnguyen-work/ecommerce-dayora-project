@@ -1,0 +1,984 @@
+{
+  "recordedAt": "2026-12-07T14:50:53.805Z",
+  "task": "PRJ-P4-PM-1.2",
+  "reviewType": "Composite integration candidate, not a merged/deployed commit",
+  "sources": {
+    "engine": "53c622838711cc927e51dc3ffa7b903af514cf18",
+    "service": "225e441a5bda34bb34e90bd47b77bc25ab402a20",
+    "frontendPayload": "68f52367ad0a55e9cd2fe090696fff7b5a25f597"
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "database": "mocked Prisma only",
+    "http": "real Nest controller and KitService on localhost",
+    "dependencies": "Reused installed dependencies; no npm ci or database connection"
+  },
+  "hoanSuite": {
+    "command": "npm test -w api -- kit-engine kit-dto kit-integration kit-budget-change",
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "cases": [
+      {
+        "file": "kit-budget-change.spec.ts",
+        "name": "rejects an increase above budget",
+        "status": "passed"
+      },
+      {
+        "file": "kit-budget-change.spec.ts",
+        "name": "allows an increase exactly to budget",
+        "status": "passed"
+      },
+      {
+        "file": "kit-budget-change.spec.ts",
+        "name": "keeps the essential item and warns when the initial kit exceeds budget",
+        "status": "passed"
+      },
+      {
+        "file": "kit-budget-change.spec.ts",
+        "name": "allows reducing the total even if still over budget",
+        "status": "passed"
+      },
+      {
+        "file": "kit-budget-change.spec.ts",
+        "name": "allows replacement without a budget",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "chấp nhận 1 người",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "chấp nhận 8 người",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "từ chối số người không hợp lệ 0",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "từ chối số người không hợp lệ 9",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "từ chối số người không hợp lệ 1.5",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "từ chối số người không hợp lệ 4",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "từ chối tình huống, ngân sách và trường lạ không hợp lệ",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "kiểm tra vật dụng đã có và điều chỉnh lồng nhau",
+        "status": "passed"
+      },
+      {
+        "file": "kit-dto.spec.ts",
+        "name": "chấp nhận điều chỉnh hợp lệ",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ cá nhân đúng công dụng",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ dư không âm",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "làm tròn đóng gói sau khấu trừ",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ sức chứa đồ dùng chung",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "chọn SKU khác khi tồn bị giữ",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "chọn SKU theo tổng tiền dòng thay vì đơn giá",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "thiếu thiết yếu đánh dấu chưa đầy đủ",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "ngân sách bằng tổng không vượt",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "báo vượt ngân sách không bỏ thiết yếu",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "thay thiếu sức chứa bị từ chối",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 1 người, đã có 0, còn 1",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 1 người, đã có 1, còn 0",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 1 người, đã có 2, còn 0",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 4 người, đã có 0, còn 4",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 4 người, đã có 1, còn 3",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 4 người, đã có 4, còn 0",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 8 người, đã có 3, còn 5",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "khấu trừ bình cho 8 người, đã có 9, còn 0",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "đóng gói khăn: 1 người, có 0, thiếu 5, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "đóng gói khăn: 4 người, có 7, thiếu 13, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "đóng gói khăn: 4 người, có 19, thiếu 1, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "đóng gói khăn: 4 người, có 20, thiếu 0, mua 0 gói",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "đóng gói khăn: 4 người, có 21, thiếu 0, mua 0 gói",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "tồn drink: stock 4, reserved 0, đủ hàng true",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "tồn drink: stock 5, reserved 1, đủ hàng true",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "tồn drink: stock 4, reserved 1, đủ hàng false",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "tồn drink: stock 20, reserved 20, đủ hàng false",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "ngân sách chênh tổng -100: vượt true",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "ngân sách chênh tổng -1: vượt true",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "ngân sách chênh tổng 0: vượt false",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "ngân sách chênh tổng 1: vượt false",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "thay sai công dụng bị từ chối",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "thay vượt tồn bị từ chối",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "thay thiếu số lượng cá nhân bị từ chối",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "cộng các vật dụng đã có cùng công dụng",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "tổng tiền gồm phí giao hàng tạm tính",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "dùng giá sale khi so tổng tiền dòng",
+        "status": "passed"
+      },
+      {
+        "file": "kit-engine.spec.ts",
+        "name": "không chọn SKU đã ngừng kinh doanh",
+        "status": "passed"
+      },
+      {
+        "file": "kit-integration.spec.ts",
+        "name": "filters SKUs by use, status, capacity and available stock",
+        "status": "passed"
+      },
+      {
+        "file": "kit-integration.spec.ts",
+        "name": "applies change to an existing line and rejects an invalid SKU",
+        "status": "passed"
+      },
+      {
+        "file": "kit-integration.spec.ts",
+        "name": "rejects a SKU outside the scenario for options, build and change",
+        "status": "passed"
+      },
+      {
+        "file": "kit-integration.spec.ts",
+        "name": "keeps cloth away from tissue and rounds rolls after owned items",
+        "status": "passed"
+      },
+      {
+        "file": "kit-integration.spec.ts",
+        "name": "validates the nested change payload",
+        "status": "passed"
+      }
+    ]
+  },
+  "existingServiceAndHttp": {
+    "total": 35,
+    "passed": 35,
+    "failed": 0,
+    "cases": [
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/build returns 201 without authentication",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/adjust accepts a valid replacement",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/adjust returns 422 for an invalid SKU",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "GET /api/kits/options returns sorted options without authentication",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "GET /api/kits/options returns 404 for an unknown rule",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/build rejects an invalid scenario",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/build rejects an invalid people count",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "GET /api/kits/options rejects a missing ruleId",
+        "status": "passed"
+      },
+      {
+        "file": "kit-http.spec.ts",
+        "name": "POST /api/kits/adjust rejects a replacement outside the scenario",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns 503 when no published RuleSet exists",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns 503 when rules is not an array",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "queries the latest published RuleSet",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "queries only active SKUs and active products",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns rules, skus and the published version",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns the published RuleSet version",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "builds kit quantities using the shared engine",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns the essential flag for each kit line",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns 422 with ruleId for an invalid adjustment",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns 503 when a published rule has invalid data",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns options sorted by effective price",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "sorts options by code when prices are equal",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "uses salePrice instead of regular price when present",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "excludes SKUs with no available stock",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "excludes SKUs that do not match the rule",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns the required SKU option fields",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "returns 404 when the requested rule does not exist",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "excludes products outside the requested scenario in build",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "rejects an adjustment to a product outside the scenario",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "excludes products outside the requested scenario in options",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "still deducts customer-owned items by use type and capacity",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "maps DB mode shared to engine mode shared",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "maps DB mode per_person to engine mode personal",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "rejects invalid persisted mode personal",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "rejects invalid persisted mode unknown",
+        "status": "passed"
+      },
+      {
+        "file": "kit.service.spec.ts",
+        "name": "rejects invalid persisted mode undefined",
+        "status": "passed"
+      }
+    ]
+  },
+  "additionalHttpReview": {
+    "command": "npm test -w api -- r05-review-http",
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "cases": [
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "maps over-budget SKU replacement to HTTP 422 with ruleId",
+        "status": "passed"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "accepts replacement exactly at the budget and returns version",
+        "status": "passed"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "keeps an initially over-budget essential kit and warns",
+        "status": "passed"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "accepts replacement without a budget",
+        "status": "passed"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "accepts a reduction still over budget when the old target line is supplied",
+        "status": "passed"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "must reject a lines-only quantity increase from 40000 to 50000 at budget 40000",
+        "status": "failed",
+        "failure": "AssertionError: expected 201 to be 422 // Object.is equality"
+      },
+      {
+        "file": "r05-review-http.spec.ts",
+        "name": "must retain the reduction decision when the frontend omits the old target line",
+        "status": "failed",
+        "failure": "AssertionError: expected 422 to be 201 // Object.is equality"
+      }
+    ]
+  },
+  "apiLint": {
+    "command": "npm run lint -w api",
+    "exitCode": 0
+  },
+  "apiBuild": {
+    "command": "npm run build -w api",
+    "exitCode": 0
+  },
+  "observations": [
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 40000,
+        "change": {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "message": "Thay đổi làm tăng tổng tiền vượt ngân sách.",
+          "ruleId": "PICNIC:seating"
+        }
+      }
+    },
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 60000,
+        "change": {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "dear",
+                "code": "dear",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 30000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "dear",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 1,
+              "lineTotal": 30000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 30000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 60000,
+          "overBy": 0,
+          "overBudget": false,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "build",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 39000
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "cheap",
+                "code": "cheap",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 10000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "cheap",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 1,
+              "lineTotal": 10000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 10000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 40000,
+          "overBy": 1000,
+          "overBudget": true,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "change": {
+          "ruleId": "PICNIC:seating",
+          "skuId": "dear"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "dear",
+                "code": "dear",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 30000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "dear",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 1,
+              "lineTotal": 30000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 30000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 60000,
+          "overBy": 0,
+          "overBudget": false,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 35000,
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "skuId": "dear",
+            "quantity": 1,
+            "selected": true
+          }
+        ],
+        "change": {
+          "ruleId": "PICNIC:seating",
+          "skuId": "mid"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "mid",
+                "code": "mid",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 20000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "mid",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 1,
+              "lineTotal": 20000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 20000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 50000,
+          "overBy": 15000,
+          "overBudget": true,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 40000,
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "skuId": "cheap",
+            "quantity": 2,
+            "selected": true
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "cheap",
+                "code": "cheap",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 10000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "cheap",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 2,
+              "lineTotal": 20000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 20000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 50000,
+          "overBy": 10000,
+          "overBudget": true,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "build",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 35000,
+        "lines": [
+          {
+            "ruleId": "PICNIC:seating",
+            "skuId": "dear",
+            "quantity": 1,
+            "selected": true
+          }
+        ]
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "lines": [
+            {
+              "ruleId": "PICNIC:seating",
+              "useType": "seating",
+              "required": 4,
+              "owned": 0,
+              "toBuy": 4,
+              "reason": "Công dụng seating: cần 4, đã có 0; còn thiếu 4.",
+              "sku": {
+                "id": "dear",
+                "code": "dear",
+                "useType": "seating",
+                "capacityPeople": 4,
+                "unitQty": 1,
+                "unit": "tấm",
+                "price": 30000,
+                "salePrice": null,
+                "stock": 10,
+                "reserved": 0,
+                "status": "ACTIVE",
+                "product": {
+                  "name": "dear",
+                  "status": "ACTIVE",
+                  "scenarios": [
+                    "PICNIC"
+                  ]
+                },
+                "scenarios": [
+                  "PICNIC"
+                ]
+              },
+              "quantity": 1,
+              "lineTotal": 30000,
+              "essential": true
+            }
+          ],
+          "complete": true,
+          "warnings": [],
+          "subtotal": 30000,
+          "shippingFee": 30000,
+          "shippingFeeEstimated": true,
+          "total": 60000,
+          "overBy": 25000,
+          "overBudget": true,
+          "ruleSetVersion": 1
+        }
+      }
+    },
+    {
+      "route": "adjust",
+      "request": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 35000,
+        "lines": [],
+        "change": {
+          "ruleId": "PICNIC:seating",
+          "skuId": "mid"
+        }
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "message": "Thay đổi làm tăng tổng tiền vượt ngân sách.",
+          "ruleId": "PICNIC:seating"
+        }
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "id": "R05-LINES-QUANTITY",
+      "expected": "Reject quantity adjustment increasing total from 40000 to 50000 with budget 40000",
+      "actual": "HTTP 201, total 50000, overBudget true, overBy 10000",
+      "cause": "Guard requires input.change; quantity adjustment payload has only lines"
+    },
+    {
+      "id": "R05-PREVIOUS-TARGET-LINE",
+      "expected": "Consistent decision for reducing an existing kit from 60000 to 50000 while already over budget 35000",
+      "actual": "With old target line HTTP 201; frontend-shaped payload omitting old target line HTTP 422",
+      "cause": "Engine rebuilds a cheaper default kit as the baseline because the old target line is omitted",
+      "scopeNote": "Synthetic prior state created through build with lines; protocol comparison, not a browser E2E claim"
+    }
+  ],
+  "acceptance": "PENDING_INTEGRATION_FIX_AND_QA_REVIEW"
+}

@@ -4,7 +4,7 @@ Tài liệu hướng dẫn cho PRJ-P0-PD-1.5, thuộc task #25. Bản đề xu�
 
 ## 1. Phạm vi và nguồn đối chiếu
 
-Nguồn hiện trạng: [index.css](../apps/web/src/index.css), [main.tsx](../apps/web/src/main.tsx), [App.tsx](../apps/web/src/App.tsx). [Bản khung trong docs](../docs/DESIGN-SYSTEM.md) được giữ nguyên. Tài liệu này hướng dẫn giao diện React/Tailwind của `apps/web`, không tự áp dụng token Tailwind cho các bài HTML/CSS thuần ở `session2` hoặc `session3`.
+Nguồn hiện trạng: [index.css](../apps/web/src/index.css), [main.tsx](../apps/web/src/main.tsx), [App.tsx](../apps/web/src/App.tsx). [Bản khung trong docs](../docs/DESIGN-SYSTEM.md) được giữ nguyên. Tài liệu này hướng dẫn giao diện React/Tailwind của `apps/web`, các phiên bản bài tập HTML/CSS cũ đã [lưu riêng](../docs/history/HOMEWORK-ARCHIVE.md).
 
 - **Đã triển khai:** quan sát trực tiếp trong các file nguồn nêu trên; chưa đồng nghĩa đã kiểm thử trình duyệt.
 - **Quy chuẩn đề xuất:** hướng dẫn cho các thành phần tiếp theo; cần review trước khi áp dụng rộng. Việc viết tài liệu không tự sửa code hoặc xác nhận nghiệm thu.
@@ -112,3 +112,24 @@ Các ô dưới đây là việc cần thực hiện, chưa phải kết quả �
 | Sở thích dark mode không tự làm lệch màu DAYORA; kiểm tra reduced motion nếu có chuyển động | [ ] | [ ] |
 
 Ghi chiều rộng **viewport** và chiều cao thực tế cùng ảnh; thử zoom 200%, nội dung dài và thao tác cảm ứng ở mobile. Các kết quả trình duyệt trước đây trong AI log không tự xác nhận các checklist này đã hoàn tất. Tài nguyên ảnh/font phải ghi nguồn trong [SOURCE-INVENTORY](../docs/SOURCE-INVENTORY.md).
+
+## 10. Hộp thoại
+
+Áp dụng cho PRJ-P6-FD1-7 bước 1.
+
+- Khi mở, đưa focus vào bên trong hộp thoại. Với hộp xác nhận thao tác khó hoàn tác, ưu tiên đặt focus vào nút Hủy.
+- Khi hộp thoại đang mở, giữ focus bên trong. Tab từ phần tử cuối quay về phần tử đầu. Shift+Tab từ phần tử đầu quay về phần tử cuối.
+- Escape đóng hộp thoại. Sau khi đóng, trả focus về nút đã mở hộp thoại. Nếu nút đó đã bị xoá, đưa focus đến phần tử phù hợp tiếp theo.
+- Đặt tên truy cập cho hộp thoại và giữ chỉ báo focus rõ ràng.
+
+Kiểm tra bằng bàn phím theo thứ tự mở → Tab → Shift+Tab → Escape. Xác nhận focus quay về nút mở.
+
+## 11. Biểu đồ
+
+Áp dụng cho PRJ-P6-FD2-4 bước 2.
+
+- Người dùng có thể dùng bàn phím để đến từng cột theo thứ tự ngày.
+- Khi một cột có focus, hiển thị ngày, doanh thu và số đơn. Cung cấp đủ ba giá trị này cho trình đọc màn hình, ví dụ “Ngày 10/12/2026, doanh thu 1.250.000 đồng, 8 đơn”.
+- Giữ chỉ báo focus rõ ràng trên cột. Thông tin phải đọc được khi dùng bàn phím, kể cả khi con trỏ chuột nằm ngoài biểu đồ.
+
+Kiểm tra ít nhất hai cột liên tiếp bằng bàn phím và trình đọc màn hình. Đối chiếu đủ ngày, doanh thu và số đơn với dữ liệu của từng cột.

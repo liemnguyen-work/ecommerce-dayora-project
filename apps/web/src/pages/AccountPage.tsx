@@ -160,8 +160,8 @@ function ProfileForms({ profile }: { profile: AccountProfile }) {
     setSaveError('');
     const name = fullName.trim();
     const number = phone.trim();
-    if (name.length < 2 || name.length > 100 || (number && !/^\d{9,11}$/.test(number))) {
-      setSaveError('Họ tên cần từ 2–100 ký tự; số điện thoại cần 9–11 chữ số.');
+    if (name.length < 2 || name.length > 100 || (number && !/^(0|\+84)\d{9}$/.test(number))) {
+      setSaveError('Họ tên cần từ 2–100 ký tự; số điện thoại bắt đầu bằng 0 hoặc +84, theo sau là 9 chữ số.');
       return;
     }
     saveLocked.current = true;
@@ -216,7 +216,7 @@ function ProfileForms({ profile }: { profile: AccountProfile }) {
       <fieldset disabled={saving} className="space-y-4">
         <legend className="sr-only">Thông tin có thể chỉnh sửa</legend>
         <label className="block font-semibold">Họ và tên<input name="fullName" autoComplete="name" required minLength={2} maxLength={100} value={fullName} onChange={event => setFullName(event.target.value)} className={inputClass} /></label>
-        <label className="block font-semibold">Số điện thoại<input type="tel" name="phone" autoComplete="tel" inputMode="numeric" pattern="[0-9]{9,11}" maxLength={11} value={phone} onChange={event => setPhone(event.target.value)} aria-describedby="profile-phone-hint" className={inputClass} /></label>
+        <label className="block font-semibold">Số điện thoại<input type="tel" name="phone" autoComplete="tel" inputMode="tel" pattern="(0|\+84)[0-9]{9}" maxLength={12} value={phone} onChange={event => setPhone(event.target.value)} aria-describedby="profile-phone-hint" className={inputClass} /></label>
         <p id="profile-phone-hint" className="text-sm">Bỏ trống để giữ nguyên số điện thoại hiện tại.</p>
         <button type="submit" className={buttonClass}>{saving ? 'Đang lưu…' : 'Lưu hồ sơ'}</button>
       </fieldset>

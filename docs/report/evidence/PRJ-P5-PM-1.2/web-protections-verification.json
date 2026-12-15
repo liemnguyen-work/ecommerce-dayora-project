@@ -1,0 +1,411 @@
+{
+  "task": "PRJ-P5-PM-1.2",
+  "recordedAt": "2026-12-11T01:57:47.628+07:00",
+  "sourceSha": "3bed36aa256ab95f4489a4027bfc9e3648b5df98",
+  "environment": {
+    "os": "Windows",
+    "node": "v26.13.1",
+    "vitest": "4.1.12",
+    "kind": "Local HTTP/unit tests; mocked accounts/Prisma/AuthService where noted; no real keys or customer data",
+    "sharedSystemsTouched": false
+  },
+  "totalFinalTests": 35,
+  "existingTests": 32,
+  "newDocumentationProbes": 3,
+  "runs": [
+    {
+      "startedAtUtc": "2026-12-10T18:52:09.191Z",
+      "command": "npm test -w api -- security --reporter=json --outputFile=<external JSON>",
+      "exitCode": 0,
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "suites": [
+        {
+          "file": "src/common/security.spec.ts",
+          "status": "passed",
+          "assertions": [
+            {
+              "name": "Security - PRJ-P5-BD2-2 header bảo mật, CORS chỉ origin cho phép",
+              "status": "passed"
+            },
+            {
+              "name": "Security - PRJ-P5-BD2-2 5 lần sai, lần thứ 6 trả 429 và Retry-After",
+              "status": "passed"
+            },
+            {
+              "name": "Security - PRJ-P5-BD2-2 đăng nhập đúng xóa bộ đếm sai",
+              "status": "passed"
+            },
+            {
+              "name": "Security - PRJ-P5-BD2-2 từ chối trường thừa và body lớn",
+              "status": "passed"
+            },
+            {
+              "name": "Security - PRJ-P5-BD2-2 lỗi 500 không tiết lộ chi tiết và stack",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "startedAtUtc": "2026-12-10T18:53:39.864Z",
+      "command": "npm test -w api -- src/auth/auth-rate-limit.spec.ts src/auth/auth.spec.ts src/common/pm-web-protection-probe.spec.ts --reporter=json --outputFile=<external JSON>",
+      "exitCode": 0,
+      "total": 30,
+      "passed": 30,
+      "failed": 0,
+      "pending": 0,
+      "suites": [
+        {
+          "file": "src/common/pm-web-protection-probe.spec.ts",
+          "status": "passed",
+          "assertions": [
+            {
+              "name": "PM web-protection documentation probes production login serializes HttpOnly Secure SameSite=Lax and logout clears with matching flags",
+              "status": "passed"
+            },
+            {
+              "name": "PM web-protection documentation probes CORS omits allowed-origin for an untrusted simple POST but does not stop fixture handler execution",
+              "status": "passed"
+            },
+            {
+              "name": "PM web-protection documentation probes malformed JSON is translated to HTTP 400 without exposing a stack",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "file": "src/auth/auth-rate-limit.spec.ts",
+          "status": "passed",
+          "assertions": [
+            {
+              "name": "AuthRateLimit blocks after five failures, normalizes email and releases after 15 minutes",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit clears failures after a successful login and expires the observation window",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit serializes concurrent attempts so only five can reach login",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit does not count other errors as failed credentials",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit sets Retry-After when the controller rejects a blocked login",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit allows a new key when the storage is full of unexpired entries",
+              "status": "passed"
+            },
+            {
+              "name": "AuthRateLimit keeps the same email separate for different IP addresses",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "file": "src/auth/auth.spec.ts",
+          "status": "passed",
+          "assertions": [
+            {
+              "name": "Auth allows admin roles and rejects unauthenticated users",
+              "status": "passed"
+            },
+            {
+              "name": "Auth registers successfully without returning a password hash",
+              "status": "passed"
+            },
+            {
+              "name": "Auth rejects a token with an unsupported algorithm and malformed token",
+              "status": "passed"
+            },
+            {
+              "name": "Auth rejects inactive accounts when fetching the current user",
+              "status": "passed"
+            },
+            {
+              "name": "Auth rejects overly long login and registration fields with 400",
+              "status": "passed"
+            },
+            {
+              "name": "Auth verifies a dummy hash when the email does not exist",
+              "status": "passed"
+            },
+            {
+              "name": "Auth hashes with random salt and verifies passwords safely",
+              "status": "passed"
+            },
+            {
+              "name": "Auth requires a secret and rejects expired or incorrectly signed tokens",
+              "status": "passed"
+            },
+            {
+              "name": "Auth normalizes email and rejects duplicates including concurrent creates",
+              "status": "passed"
+            },
+            {
+              "name": "Auth validates DTO and lowercases email",
+              "status": "passed"
+            },
+            {
+              "name": "Auth rejects wrong credentials and locked users with the same message",
+              "status": "passed"
+            },
+            {
+              "name": "Auth authenticates cookie against active user and enforces admin roles",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance validates the token DTO",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance verifies the token and creates a public user with a random password",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance returns an existing user without creating one",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance reads the user after a concurrent creation",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance rejects missing or unverified email",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance rejects Supabase errors and network failures",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance rejects missing configuration and locked users",
+              "status": "passed"
+            },
+            {
+              "name": "OAuth acceptance sets the DAYORA session cookie after OAuth login",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "initialProbeAttempt": {
+    "exitCode": 1,
+    "total": 30,
+    "passed": 29,
+    "failed": 1,
+    "failures": [
+      {
+        "name": "PM web-protection documentation probes malformed JSON currently returns sanitized 500, recording a gap rather than claiming 400",
+        "message": "Error: expected 500 \"Internal Server Error\", got 400 \"Bad Request\""
+      }
+    ],
+    "initialProbeSha256": "610cdef0c400b62c5868d30d8c3204868556fdb043c4a8b4ae5f901f64727716",
+    "explanation": "New documentation probe predicted malformed JSON 500 based on a TODO; actual was 400 via Nest translation. Updated only the new probe to require 400/no stack, not application code or existing tests."
+  },
+  "sourceManifest": [
+    {
+      "file": "apps/api/src/common/security.ts",
+      "gitBlob": "c928c1750ef4fb31260a0d7734ec8806eea9cd7d",
+      "gitSha256": "c8bf9f1d32638a5034f06cbdd6e72a3cda6baf335549ab4993add943cd7306b7",
+      "localSha256": "7e0e9768f764a30a1b15e122608e64dad2cad80afc922ad8dbbd899a12aeda5f",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/common/security.spec.ts",
+      "gitBlob": "8d1f2dcdabf998bc5534b7768056507252944da6",
+      "gitSha256": "868d78b5cf86760a7289c0d6916eb8f6ca2dc1eb96592ccdf8066af9e5145560",
+      "localSha256": "aeefe94f1cc35624bbd6ce4c05dc1c376991b38f3ac832f4ec5803a2c85c9e4b",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/common/safe-exception.filter.ts",
+      "gitBlob": "85392619aae0c808ac753fd484f428f5777f97be",
+      "gitSha256": "d9adf81c0505aff44c35e37d0ba9acfdb55b01fc720d41c3d35e777c6beb209e",
+      "localSha256": "2850bcd4b548c2f75f2f9a5d75db1dda2dbbdb6e2c291957a7e8fa73b23f2fed",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/common/auth-rate-limit.ts",
+      "gitBlob": "49bd55980172f340c36dbbb21186e401ce6a9d25",
+      "gitSha256": "623d2b3420baef3ead08870a34762bc2444b9565d18d3752a9b277a365acfd64",
+      "localSha256": "52618758d6cab0f08c423013b47ee25c0dc628659879bddd5f007f03bd9f85e1",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/auth/auth-rate-limit.ts",
+      "gitBlob": "3fd6b72f7cf40d5e3e9f306a18fe6ff357ac82d3",
+      "gitSha256": "8603e2cfa869f853936086a117eec41f0be4d046b45902fdebe2e92436334112",
+      "localSha256": "600b9e795cfc742a7869461451adcd9fb4779a6eb86aa8f946037ea2b6055797",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/auth/auth-rate-limit.spec.ts",
+      "gitBlob": "7d14f43fb9e17f479862c0569c337bb095d03202",
+      "gitSha256": "77eff139cae6fd0126a7bdae9854df4ac1ad09f81ecfc0ead1f7c84779fc917f",
+      "localSha256": "d3bcb6a8f2b8a3602ca88db4f37f671d5c3b547589621512f32bb5f6706d4fd0",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.controller.ts",
+      "gitBlob": "0e88484d0b2a56cab80952e98f881a69caecf918",
+      "gitSha256": "7a0fb1cc4476276bbfa79101be9152b70005a91f8dc7e9f8c966ae43afee949a",
+      "localSha256": "c9f69982405503256a2546638182bb5129c3b1afd0d1171b8a2c488025e287d6",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.service.ts",
+      "gitBlob": "c3505cfb051c43f8f3a12daf29d86f2037e1cd6d",
+      "gitSha256": "8aea7a3ec9a5f34deea5204b246def0275f9bc1fb171d7cf4d2cd4515096f40f",
+      "localSha256": "9c16262c94cb0466b8095750a0a47635d0764372eff70fa316bec3bd0e1630b2",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/auth/auth.spec.ts",
+      "gitBlob": "c57f29e7202f551c39eb7b4f156b309a2a47b95f",
+      "gitSha256": "851ad214708137a8aaa8c272853afef1c59db779de8c226d54e36294701dc444",
+      "localSha256": "b642cdc1000ca098573883ba0ee8e572ac33183ee5ff24f8208731ef9bad2e2c",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "gitBlob": "dd1b82e53c858999f1673015ee28e50b7a257052",
+      "gitSha256": "098b5c764e9214fe0ecd0abc28317a20fd30a5856f118075fe082539b479ae5e",
+      "localSha256": "37fc7330990b9d19f8f8c0b3a28b455aebe1d5b3ba4fd98ce644bb91bf10f7af",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/api/src/orders/checkout.service.ts",
+      "gitBlob": "a48669ca96c10ddc9bb380cb9dc3cd3e7836f36a",
+      "gitSha256": "873109ddf1b4593276591f319e82382c3402b42ea2b783c8ea6fb041dff02ea4",
+      "localSha256": "be8954c9909c369746357be96ec10aebca9332a41b4d033449397a578e24c4ee",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/web/src/lib/auth.tsx",
+      "gitBlob": "eaa3a57ffc4d6bdc4af09a104f4205aa99990e0e",
+      "gitSha256": "14e8408eb54e05e7317bf2f33089ca150b17c9d1d96579dc97a3c316f860844f",
+      "localSha256": "9325dbec2bdd01d28bdb85e50364c94d0213e143794bc1bb2f341d4340eb7816",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/web/src/lib/api.ts",
+      "gitBlob": "e21f9b9ba0b2d252a459a17efb6791d8123ddcb6",
+      "gitSha256": "2c708ee89da15c88b63ab2e42ab1756f931daa0857fd5b5182d63863ccfb9a26",
+      "localSha256": "efbc099a38335a2b31e7060915687dc1ae7c93c208b64454fae28fcbc4c74a02",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/web/src/pages/LoginPage.tsx",
+      "gitBlob": "5a17d1243988468648aaf1c6258960c713ef962c",
+      "gitSha256": "c020b1eb6bf991a24968546a184f5cee775ce9137383fec71a07dee4f4e367a4",
+      "localSha256": "512e0928cbfdbcbd9d89493a7afa5ee0bd070bdd2db363c86520ece14a1eb9ed",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "apps/web/src/pages/ProductPage.tsx",
+      "gitBlob": "617bcc2b76ac1a1aec116263713e306cf9ebe922",
+      "gitSha256": "ae6102a13ac020165c0607370fcfe4bfc685af7c369c76fab2885d01b2521bb7",
+      "localSha256": "bce8f0ddd49020614d25510f5086e5dfb00b287fe8a1ed1fd7f2bba9a75813dd",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "docs/testing/TEST-CASES.md",
+      "gitBlob": "a2bf7aa1432c09f6621a8ae3795d4173f47bcb36",
+      "gitSha256": "de7734813fa5417f7f97a64fe3f3dd320b9c48b92c02405880b7ea79f9a0b0b6",
+      "localSha256": "9e83bcdd53607bed43b238190065352730ad58aa2a323565d80cb69396ef07c8",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    },
+    {
+      "file": "vercel.json",
+      "gitBlob": "0a151ed9d1a790b1a7b7dc05b70fcbd0876d96d2",
+      "gitSha256": "6bc0686edcf91c88e9256852988670d7cf81037bad6b35142a0ae133a113fc9f",
+      "localSha256": "fcc8317c95a9a27ccf0638b79499f44bfb867b07793bce03f93bad19f9d01c66",
+      "exactBytes": false,
+      "matchesAfterLfNormalization": true,
+      "identicalToMainEdc2cbd": true
+    }
+  ],
+  "staticScans": {
+    "dangerouslySetInnerHTML": {
+      "scope": "apps/web/src TypeScript/TSX",
+      "filesChecked": 33,
+      "matches": []
+    },
+    "unsafePrismaCalls": {
+      "scope": "apps/api/src runtime TypeScript excluding generated and specs",
+      "filesChecked": 82,
+      "matches": []
+    },
+    "csrfNamedCode": {
+      "scope": "apps/api/src runtime TypeScript excluding generated and specs",
+      "matches": [],
+      "limit": "Text search is supporting evidence, not proof that no unnamed/custom protection can exist"
+    }
+  },
+  "probe": {
+    "file": "pm-web-protection-probe.spec.ts",
+    "sha256": "206f2603388098af39c91adb0b320abf14f09a8498287e08f8529a46c2db60a0",
+    "runtimeCopyPath": "apps/api/src/common/pm-web-protection-probe.spec.ts",
+    "productionCodeChanged": false,
+    "auth": "Mock AuthService for cookie serialization; not actual login",
+    "cors": "Stateless unauthenticated echo fixture, not an exploit"
+  },
+  "t34": {
+    "existedAtSource": false,
+    "createdForThisLocalRun": true,
+    "qaReview": "Not yet reviewed"
+  },
+  "limits": [
+    "Cookie response headers do not demonstrate HTTPS browser cookie acceptance",
+    "CORS headers do not stop every request or prove CSRF protection",
+    "Registration route does not invoke AuthRateLimit; counters are process-local",
+    "Static frontend/SQL review is not browser XSS or database SQLi acceptance",
+    "SEC-11 plan still says SAMEORIGIN; source/test actual is DENY",
+    "No real QA/Production attack, deployment, environment change, DB seed or migration",
+    "No SEC-12 secret scan performed in this task"
+  ]
+}

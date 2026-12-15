@@ -1,13 +1,28 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppController } from './app.controller';
 
 describe('AppController', () => {
-  it('returns the expected health response', () => {
-    const controller = new AppController();
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
 
-    expect(controller.health()).toEqual({
+  it('returns the first seven characters of the deployed commit', () => {
+    vi.stubEnv('RENDER_GIT_COMMIT', '6dd41dc688c223dedcf752c0f81a6b076a5ffb01');
+
+    expect(new AppController().health()).toEqual({
       status: 'ok',
       service: 'dayora-api',
+      sha: '6dd41dc',
+    });
+  });
+
+  it('returns local when the deploy commit is unavailable', () => {
+    vi.stubEnv('RENDER_GIT_COMMIT', undefined);
+
+    expect(new AppController().health()).toEqual({
+      status: 'ok',
+      service: 'dayora-api',
+      sha: 'local',
     });
   });
 });

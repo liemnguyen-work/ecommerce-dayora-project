@@ -1,5 +1,19 @@
 import { Type } from 'class-transformer';
-import { IsBoolean, IsDateString, IsIn, IsInt, IsOptional, IsString, Max, Min, MinLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsDateString,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  Min,
+  MinLength,
+  ValidateIf,
+} from 'class-validator';
+
+const MAX_INT = 2147483647;
 
 export class ActiveDto {
   @IsBoolean()
@@ -34,4 +48,44 @@ export class CreateVoucherDto {
   @IsOptional() @IsInt() @Min(0) usageLimit?: number | null;
   @IsOptional() @IsInt() @Min(0) perUserLimit?: number | null;
   @IsOptional() @IsBoolean() isActive?: boolean;
+}
+
+export class UpdateVoucherDto {
+  @ValidateIf((_, value) => value !== undefined)
+  @IsString()
+  @MinLength(1)
+  @Matches(/\S/)
+  description?: string;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsDateString({ strict: true })
+  startsAt?: string;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsDateString({ strict: true })
+  endsAt?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(MAX_INT)
+  usageLimit?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(MAX_INT)
+  perUserLimit?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(MAX_INT)
+  minOrderValue?: number | null;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(MAX_INT)
+  maxDiscount?: number | null;
 }

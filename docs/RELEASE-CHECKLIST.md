@@ -13,7 +13,7 @@ Người chịu trách nhiệm: DO Kiệt (deploy), QA Ngọc (test), PM Liêm (
 - [ ] Kiểm lại cả 4 link vào ngày nộp và ngày bảo vệ
 
 ## Source và lịch sử
-- [ ] CI GitHub Actions xanh trên `main` (lint, test, build; `check-session2`)
+- [ ] CI GitHub Actions xanh trên `main` (lint, test, build và kiểm tra hợp đồng theo workflow hiện hành)
 - [ ] Lịch sử commit theo task trong [ROADMAP](ROADMAP.md), không dồn cuối kỳ
 - [ ] Mỗi thành viên có commit thật trong repo nhóm ([PROGRESS](PROGRESS.md))
 - [ ] Không có `.env`, khóa, mật khẩu trong git (`git ls-files | grep -i env` chỉ ra `.env.example`)

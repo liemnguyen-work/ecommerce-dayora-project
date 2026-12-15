@@ -3,7 +3,6 @@ import {
   IsArray,
   ArrayMinSize,
   ArrayMaxSize,
-  IsBoolean,
   IsInt,
   IsObject,
   IsOptional,
@@ -23,9 +22,6 @@ export class AddressDto {
   @IsString()
   district?: string;
 
-  @IsOptional()
-  @IsBoolean()
-  isInnerHcm?: boolean;
 }
 
 export class ExpectedDto {

@@ -8,5 +8,6 @@ import { CatalogService } from './catalog.service.js';
   imports: [PrismaModule],
   controllers: [CatalogController],
   providers: [CatalogService, CatalogQueryPipe],
+  exports: [CatalogService],
 })
 export class CatalogModule {}

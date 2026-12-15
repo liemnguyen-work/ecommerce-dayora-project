@@ -13,8 +13,8 @@ dates: "11/11 – 17/11/2026"
 
 ## 1. Việc của bạn trong phase này
 - [ ] Tự làm + commit: `/cart/items` (thêm/sửa/xoá, kiểm tồn khả dụng = stock − reserved)
-- [ ] Tự làm + commit: `POST /vouchers/apply` kiểm 6 điều kiện, tính giảm theo D03
-- [ ] Tự làm + commit: `GET /shipping/quote` theo D02
+- [ ] Kiểm voucher trong `POST /orders/preview` qua `voucherCode`, kiểm các điều kiện và tính giảm theo D03; không có endpoint áp voucher riêng.
+- [ ] Tính phí giao trong `POST /orders/preview` từ địa chỉ theo D02; server tính lại khi `POST /orders`.
 - [ ] Tự làm + commit: `POST /orders/preview` trả tổng + danh sách thay đổi; `POST /orders` gọi transaction của BD2
 
 > [!TIP] Bạn tự viết phần của mình; AI chỉ giải thích, gợi ý và review. **Việc của bạn là tự làm, tự kiểm tra và tự commit** bằng tài khoản GitHub của bạn. Trước buổi bảo vệ, bạn phải tự giải thích và tự sửa được phần này (GV gọi bất kỳ ai).
@@ -24,18 +24,18 @@ dates: "11/11 – 17/11/2026"
 
 **Prompt riêng cho phần code này** (dùng sau prompt khởi động ở mục 4):
 ```text
-Đây là checkout.service.ts (hàm create) của DAYORA:
+Đây là orders.service.ts (preview) và pricing.ts của DAYORA:
 <dán code>
-Giải thích từng bước trong transaction: đọc giỏ → tính lại giá → kiểm tồn → tăng reserved → tạo đơn.
-Vì sao 2 người đặt cùng lúc món còn 1 cái thì chỉ 1 người thành công? Job hết hạn 15 phút trả tồn ở đâu? Hỏi tôi 3 câu.
+Giải thích cách server kiểm voucher, tính lại giá/phí giao và báo thay đổi. Vì sao client không tự quyết tổng tiền? Phần tạo đơn trong checkout.service.ts do BD2 phụ trách, tôi chỉ đọc để kiểm hợp đồng. Hỏi tôi 3 câu.
 ```
 
 ## 2. File/thư mục bạn phụ trách
-- `apps/api/src/orders/checkout.service.ts`
-- `apps/api/src/orders/create-order.dto.ts`
-- `apps/api/src/pricing/pricing.ts`
-- `apps/api/src/admin-vouchers/`
-- `apps/api/src/promotions/admin-promotions.*.ts`
+- `apps/api/src/cart/` — giỏ của khách.
+- `apps/api/src/orders/orders.service.ts` — preview.
+- `apps/api/src/orders/orders.controller.ts` và `apps/api/src/orders/orders.dto.ts` — đầu mối route/DTO; BD2 đọc và gửi thay đổi cần phối hợp.
+- `apps/api/src/pricing/` — tính tiền/voucher/phí giao.
+
+Chỉ đọc checkout.service.ts, module admin voucher/khuyến mãi và seed do BD2 phụ trách. Xem [bảng route và quyền sửa](../../ROUTES-AND-OWNERSHIP.md#phân-công-p2).
 
 ## 3. Kiến thức cần học (theo thứ tự)
 | # | Chủ đề | Vì sao bạn cần | Học ở đâu | Tự kiểm tra: làm được thì đạt |
@@ -47,7 +47,7 @@ Vì sao 2 người đặt cùng lúc món còn 1 cái thì chỉ 1 người thà
 Cách học nhanh: đọc tài liệu 20 phút → hỏi AI bằng prompt số 1 bên dưới → tự làm bài tự kiểm tra → ghi AI-LOG.
 
 ## 4. Làm việc với AI của bạn
-Dùng AI nào cũng được (ChatGPT, Claude, Gemini...). Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
+Nhóm dùng Codex. Copy prompt, thay phần `<...>`. **Không dán file `.env`, mật khẩu, key vào AI.**
 
 ### 1. Khởi động phiên (dùng đầu mỗi buổi)
 ```text

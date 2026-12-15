@@ -1,0 +1,61 @@
+{
+  "recordedAt": "2026-12-07T15:05:22.992Z",
+  "source": "Read-only project board supplied by the user; only relevant task states retained",
+  "tasks": [
+    {
+      "code": "PRJ-P4-BD2-1",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-04T18:45:57Z"
+    },
+    {
+      "code": "PRJ-P4-BD2-1.2",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-04T17:22:48Z"
+    },
+    {
+      "code": "PRJ-P4-BD1-1",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-02T14:45:55Z"
+    },
+    {
+      "code": "PRJ-P4-BD1-1.5",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-02T14:32:37Z"
+    },
+    {
+      "code": "PRJ-P4-FD1-1",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-05T17:36:05Z"
+    },
+    {
+      "code": "PRJ-P4-FD2-1",
+      "phase": "P4",
+      "state": "CLOSED",
+      "status": "Done",
+      "closedAt": "2026-12-05T18:20:00Z"
+    },
+    {
+      "code": "PRJ-P4-PM-1.2",
+      "phase": "P4",
+      "state": "OPEN",
+      "status": "Todo"
+    }
+  ],
+  "interpretation": {
+    "originalDependencies": "Already completed; previous OPEN group mirrors were insufficient evidence of blocking",
+    "newR05Findings": "Additional P4 Kit Builder integration findings; not reclassified as P5",
+    "documentation": "Ready for documentation review; do not add a requirement to finish all P5 tasks",
+    "runtimeAcceptance": "Two review findings remain unresolved; no claim of full runtime acceptance"
+  },
+  "mutations": "No project or issue changes"
+}

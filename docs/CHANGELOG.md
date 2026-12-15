@@ -3,7 +3,7 @@ tags: [changelog]
 ---
 # CHANGELOG — Thay đổi phạm vi và quyết định
 
-Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi ở đây và giải thích tác động. Gồm cả việc dời task đồ án vì bài tập trên lớp ([ASSIGNMENTS](ASSIGNMENTS.md)). Về [HOME](../HOME.md).
+Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi ở đây và giải thích tác động. Bài tập cũ đã [lưu riêng](history/HOMEWORK-ARCHIVE.md); các bản ghi thay đổi trước đây được giữ. Về [HOME](../HOME.md).
 
 | Ngày | Thay đổi | Lý do | Tác động (chức năng, test, tiến độ) | Người duyệt |
 |---|---|---|---|---|
@@ -19,3 +19,12 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 | 02/12/2026 | Thêm migration `20261201123000_add_payment_webhook_event` cho giao dịch webhook chưa khớp đơn theo D12 | Lưu đối soát và chống xử lý trùng | Đã áp dụng lên Supabase DAYORA; schema đã được đối chiếu; chưa kiểm thử giao dịch SePay thật | Liêm chốt phương án; Hoàn báo Châu đã review model/migration |
 
 | 02/12/2026 | Thêm migration `20261202150000_payment_contract_fields` cho hai trường hợp đồng Payment | Hoàn yêu cầu bổ sung `responseCode` và `rawPayload` theo contract | `responseCode` có thể rỗng; bản ghi cũ có `rawPayload` mặc định `{}`; đã áp dụng lên Supabase DAYORA | Hoàn yêu cầu; chờ review triển khai |
+
+| 10/12/2026 | Thêm migration `20261210222000_order_location` cho `Order.province` và `Order.district` nullable | Lưu đầy đủ tỉnh/thành và xã/phường khi checkout | Đã áp dụng trên Supabase DAYORA; đơn cũ giữ null; cần đồng bộ migration khi triển khai | Chờ Châu review |
+
+| 10/12/2026 | Add nullable `CartItem.ruleSetVersion` (migration `20261210223000_cart_rule_version`) | Preserve kit rule version in cart | Applied to shared Supabase DAYORA; old cart items remain nullable; frontend must run `npm run db:migrate -w api` after merge | Pending review |
+
+| 10/12/2026 | Add nullable `CartItem.kitSnapshot` (migration `20261210224500_cart_kit_snapshot`) | Preserve kit inputs for checkout | Applied to Supabase DAYORA; frontend must send snapshot and run `npm run db:migrate -w api` after merge | Pending review |
+
+
+| 11/12/2026 | Lưu riêng bài tập và cấu hình công cụ cũ; cập nhật tài liệu theo Codex | Liêm yêu cầu repo tập trung vào đồ án DAYORA | ZIP 155 tệp đã kiểm; giữ apps, lịch sử Git, log cũ và 88 task; bỏ kiểm Buổi 2; link GitHub Pages bài tập có thể ngừng khi merge. Xem [ghi nhận lưu trữ](history/HOMEWORK-ARCHIVE.md). Chưa commit/push hoặc nghiệm thu web | Liêm đồng ý phạm vi; kết quả chờ Liêm review |

@@ -1,0 +1,412 @@
+{
+  "recordedAt": "2026-12-07T13:46:49.841Z",
+  "task": "PRJ-P4-PM-1.2",
+  "scope": "Offline code review; no database, HTTP service or deployment acceptance",
+  "sources": {
+    "engine": "fc0a0b1c30487ee19a44019d45c63e06ff40bd4d",
+    "serviceAndRules": "225e441a5bda34bb34e90bd47b77bc25ab402a20",
+    "mainAtReview": "68f52367ad0a55e9cd2fe090696fff7b5a25f597"
+  },
+  "existingTests": {
+    "command": "npm test -w api -- src/kit/kit-engine.spec.ts src/kit/kit-integration.spec.ts",
+    "files": 2,
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "khấu trừ cá nhân đúng công dụng",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ dư không âm",
+        "status": "passed"
+      },
+      {
+        "name": "làm tròn đóng gói sau khấu trừ",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ sức chứa đồ dùng chung",
+        "status": "passed"
+      },
+      {
+        "name": "chọn SKU khác khi tồn bị giữ",
+        "status": "passed"
+      },
+      {
+        "name": "chọn SKU theo tổng tiền dòng thay vì đơn giá",
+        "status": "passed"
+      },
+      {
+        "name": "thiếu thiết yếu đánh dấu chưa đầy đủ",
+        "status": "passed"
+      },
+      {
+        "name": "ngân sách bằng tổng không vượt",
+        "status": "passed"
+      },
+      {
+        "name": "báo vượt ngân sách không bỏ thiết yếu",
+        "status": "passed"
+      },
+      {
+        "name": "thay thiếu sức chứa bị từ chối",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 1 người, đã có 0, còn 1",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 1 người, đã có 1, còn 0",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 1 người, đã có 2, còn 0",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 4 người, đã có 0, còn 4",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 4 người, đã có 1, còn 3",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 4 người, đã có 4, còn 0",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 8 người, đã có 3, còn 5",
+        "status": "passed"
+      },
+      {
+        "name": "khấu trừ bình cho 8 người, đã có 9, còn 0",
+        "status": "passed"
+      },
+      {
+        "name": "đóng gói khăn: 1 người, có 0, thiếu 5, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "name": "đóng gói khăn: 4 người, có 7, thiếu 13, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "name": "đóng gói khăn: 4 người, có 19, thiếu 1, mua 1 gói",
+        "status": "passed"
+      },
+      {
+        "name": "đóng gói khăn: 4 người, có 20, thiếu 0, mua 0 gói",
+        "status": "passed"
+      },
+      {
+        "name": "đóng gói khăn: 4 người, có 21, thiếu 0, mua 0 gói",
+        "status": "passed"
+      },
+      {
+        "name": "tồn drink: stock 4, reserved 0, đủ hàng true",
+        "status": "passed"
+      },
+      {
+        "name": "tồn drink: stock 5, reserved 1, đủ hàng true",
+        "status": "passed"
+      },
+      {
+        "name": "tồn drink: stock 4, reserved 1, đủ hàng false",
+        "status": "passed"
+      },
+      {
+        "name": "tồn drink: stock 20, reserved 20, đủ hàng false",
+        "status": "passed"
+      },
+      {
+        "name": "ngân sách chênh tổng -100: vượt true",
+        "status": "passed"
+      },
+      {
+        "name": "ngân sách chênh tổng -1: vượt true",
+        "status": "passed"
+      },
+      {
+        "name": "ngân sách chênh tổng 0: vượt false",
+        "status": "passed"
+      },
+      {
+        "name": "ngân sách chênh tổng 1: vượt false",
+        "status": "passed"
+      },
+      {
+        "name": "thay sai công dụng bị từ chối",
+        "status": "passed"
+      },
+      {
+        "name": "thay vượt tồn bị từ chối",
+        "status": "passed"
+      },
+      {
+        "name": "thay thiếu số lượng cá nhân bị từ chối",
+        "status": "passed"
+      },
+      {
+        "name": "cộng các vật dụng đã có cùng công dụng",
+        "status": "passed"
+      },
+      {
+        "name": "tổng tiền gồm phí giao hàng tạm tính",
+        "status": "passed"
+      },
+      {
+        "name": "dùng giá sale khi so tổng tiền dòng",
+        "status": "passed"
+      },
+      {
+        "name": "không chọn SKU đã ngừng kinh doanh",
+        "status": "passed"
+      },
+      {
+        "name": "filters SKUs by use, status, capacity and available stock",
+        "status": "passed"
+      },
+      {
+        "name": "applies change to an existing line and rejects an invalid SKU",
+        "status": "passed"
+      },
+      {
+        "name": "rejects a SKU outside the scenario for options, build and change",
+        "status": "passed"
+      },
+      {
+        "name": "keeps cloth away from tissue and rounds rolls after owned items",
+        "status": "passed"
+      },
+      {
+        "name": "validates the nested change payload",
+        "status": "passed"
+      }
+    ]
+  },
+  "probes": {
+    "sourceEngine": "225e441a5bda34bb34e90bd47b77bc25ab402a20",
+    "engineSameAsMain": true,
+    "rulesCount": 21,
+    "rulesByScenario": {
+      "PICNIC": 7,
+      "DATE": 7,
+      "BEACH": 7
+    },
+    "ruleMatrix": [
+      {
+        "scenario": "PICNIC",
+        "useType": "seating",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "người được đáp ứng"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "drink_personal",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "bình"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "food_container",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "hộp"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "utensils",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "bộ"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "drink_cup",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "ly"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "tissue",
+        "mode": "per_person",
+        "perPerson": 5,
+        "essential": true,
+        "unit": "tờ"
+      },
+      {
+        "scenario": "PICNIC",
+        "useType": "trash_bag",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "túi rời"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "seating",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "người được đáp ứng"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "drink_personal",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "bình"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "food_container",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "hộp"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "utensils",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "bộ"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "drink_cup",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "ly"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "tissue",
+        "mode": "per_person",
+        "perPerson": 5,
+        "essential": true,
+        "unit": "tờ"
+      },
+      {
+        "scenario": "DATE",
+        "useType": "trash_bag",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "túi rời"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "seating",
+        "mode": "shared",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "người được đáp ứng"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "drink_personal",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "bình"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "food_container",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "hộp"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "utensils",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "bộ"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "drink_cup",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": false,
+        "unit": "ly"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "tissue",
+        "mode": "per_person",
+        "perPerson": 10,
+        "essential": true,
+        "unit": "tờ"
+      },
+      {
+        "scenario": "BEACH",
+        "useType": "trash_bag",
+        "mode": "per_person",
+        "perPerson": 1,
+        "essential": true,
+        "unit": "túi rời"
+      }
+    ],
+    "sharedExamples": {
+      "people": 5,
+      "capacity": 4,
+      "withoutOwned": 2,
+      "withOwnedTwoSeats": 1
+    },
+    "equalBudget": {
+      "total": 40000,
+      "overBudget": false,
+      "overBy": 0
+    },
+    "expensiveAdjustment": {
+      "threw": false,
+      "total": 50000,
+      "overBudget": true,
+      "overBy": 10000
+    }
+  },
+  "gaps": [
+    {
+      "rule": "R05",
+      "expected": "Reject an adjustment raising total from 40000 to 50000 with budget 40000",
+      "actual": {
+        "threw": false,
+        "total": 50000,
+        "overBudget": true,
+        "overBy": 10000
+      },
+      "result": "MISMATCH_WITH_TASK_REQUIREMENT"
+    }
+  ],
+  "dependencyTracking": [
+    {
+      "issue": 460,
+      "state": "OPEN"
+    },
+    {
+      "issue": 510,
+      "state": "OPEN"
+    }
+  ],
+  "acceptance": "PENDING_DEPENDENCY_CONFIRMATION_AND_R05_REVIEW"
+}

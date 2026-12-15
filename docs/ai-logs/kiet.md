@@ -283,7 +283,7 @@ hai thư mục giống nhau chưa tự chứng minh ảnh hiển thị đúng.
 
 ### Quyết định của nhóm
 
-Kiệt yêu cầu tạm dừng đồ án ở bước 1.7 để chờ Minh gửi public,
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 chuyển sang bài tập Buổi 3.
 
 Theo thứ tự Kiệt cung cấp: làm bước 1 và 2 trước,
@@ -603,7 +603,7 @@ ChatGPT hướng dẫn:
 ### Kết quả đề xuất
 Tạo apps/api/.env.example với DATABASE_URL, WEB_ORIGIN, PORT;
 apps/web/.env.example với VITE_API_URL, các giá trị đều để trống.
-Chép nguyên tài sản public từ repo Minh.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 Chuyển icons.svg thừa sang thư mục dự phòng ngoài repo.
 
 ### Phản biện
@@ -627,7 +627,7 @@ ChatGPT đối chiếu đầu ra.
 - git status không liệt kê hai .env thật.
 - Hai .env.example chỉ có tên biến, không có giá trị thật.
 - npm run build -w web: thành công.
-- Không chỉnh sửa repo Minh; chưa xác nhận commit/push bước 1.7.
+Nội dung đã được lược bỏ theo yêu cầu của Liêm.
 ## P0 — CI / KIET-20261108-CI7F2A-001
 
 - Thời gian ghi: 2026-11-08T14:00:06+07:00
@@ -1060,7 +1060,7 @@ Chưa có kết quả review P3 của Châu trong phiên này.
 * Mã phiên nhật ký: KIET-20261201-C7D2
 * Người prompt: Mã Tuấn Kiệt
 * Loại mục: Hoạt động
-* Liên quan: [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611), [#609](https://github.com/NguyenTienMinh2510/dayora/issues/609)
+* Liên quan: PRJ-P3-DO-SEPAY, PRJ-P3-BD1-SEPAY
 
 ### Công cụ
 
@@ -1127,7 +1127,7 @@ npm.cmd run prisma:generate -w api &&
 npm.cmd test -w api -- sepay --maxWorkers=1 &&
 git diff --cached --check &&
 git commit -m "docs(deploy): document SePay test environment" \
-  -m "Task: PRJ-P3-DO-SEPAY (NguyenTienMinh2510/dayora#611)" &&
+  -m "Task: PRJ-P3-DO-SEPAY" &&
 git push -u origin prj/p3-do-sepay &&
 git log -1 --oneline
 
@@ -1212,3 +1212,341 @@ Kiệt trực tiếp sửa file, chạy kiểm tra local và đẩy commit lên 
 - **1.2.** Quy tắc SPA fallback đã cập nhật trên nhánh `prj/p4-do-1`. Nhật ký này chưa ghi nhận kết quả kiểm tra rewrite trên bản deploy Vercel.
 - **1.3.** API local khởi động thành công. `/api/health` trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Commit Blueprint: `66df9fe`. Chưa xác minh bản deploy bằng Blueprint trên Render trong phiên này.
 - **1.4.** File `docs/learning/DO-Kiet/kiem-tra/PRJ-P4-DO-1.md` đã lên nhánh P4 tại commit `dd5ce84`. Phần hỏi đáp với reviewer được ghi nhận trong PR khi thực hiện.
+
+## P6 — Cấu hình Gemini trên Render và ghi biên bản / KIET-20261211-P6DO1-001
+
+* Thời gian ghi: 2026-12-11T00:51:30+07:00.
+* Thời gian thực hiện: Tổng hợp hồi cứu. Ca có khóa trên Production được xác minh lúc 23:44:06 ngày 10/12/2026 (GMT+7). Thời điểm bắt đầu các bước trước chưa được xác minh đầy đủ.
+* Mã phiên nhật ký: KIET-20261211-P6DO1.
+* Người prompt: Kiệt.
+* Loại mục: Hoạt động cấu hình, xử lý lỗi, kiểm thử và soạn tài liệu.
+* Liên quan: PRJ-P6-DO-1, issue nhóm #106 và các bước #286–#289.
+
+### Công cụ
+
+Codex, Git Bash, VS Code, GitHub, Render Dashboard, Proton Pass, Supabase SQL Editor và DevTools.
+
+### Mục đích
+
+Khai báo biến Gemini cho backend DAYORA, ghi cách cấu hình trên Render, kiểm thử luồng gợi ý chuyến đi và lưu minh chứng để QA đối chiếu.
+
+### Prompt
+
+Tóm lược theo từng bước:
+
+- 1.1 — Kiểm tra `render.yaml` và `apps/api/.env.example`, chỉ ra cách khai báo `GEMINI_API_KEY` và `GEMINI_MODEL`.
+- 1.2 — Hướng dẫn ghi cách lấy khóa từ kho được cấp quyền, đặt biến trên service Render phù hợp và kiểm tra bản đang Live.
+- 1.3 — Đọc lỗi `42P05` của Prisma, đối chiếu dữ liệu `RuleSet` trên QA, kiểm tra SHA backend khi web chính trả `404` và ghi kết quả thử lại Gemini trên Production.
+- 1.4 — Lấy đúng bốn câu hỏi tự đánh giá, chuẩn bị khung Markdown và gợi ý cách giải thích lỗi thực tế đã gặp.
+
+### Kết quả đề xuất
+
+- 1.1 — Kiệt khai báo `GEMINI_API_KEY` với `sync: false` trong `render.yaml`, để trống giá trị trong `.env.example` và đặt model mẫu `gemini-flash-lite-latest`.
+- 1.2 — Kiệt ghi quy trình cấu hình ở `docs/report/deploy/AI-KEY.md`, gồm cách chọn service, áp dụng biến và đọc SHA Live.
+- 1.3 — Kiệt thử câu picnic trên web chính, ghi mã HTTP, phản hồi điền form và kết quả tạo bộ vào biên bản. Ca thiếu khóa được giữ ở trạng thái chưa xác minh.
+
+### Phản biện
+
+- Khi QA trả HTTP `500`, Kiệt đối chiếu Render Logs. Lỗi đầu tiên quan sát được là PostgreSQL `42P05` tại `prisma.ruleSet.findFirst()`. Sau khi chuyển sang Session pooler, log chuyển sang `Published rules unavailable`. Truy vấn Supabase chạy thành công nhưng chưa tìm thấy RuleSet `PUBLISHED` trên QA.
+- Khi web chính trả `404` cho `POST /api/kits/ai-parse`, Kiệt đối chiếu SHA trên Render. Commit `7fd2228` có route này và lần thử sau khi deploy trả `201`.
+
+### Quyết định của nhóm
+
+Liêm yêu cầu Kiệt kiểm tra cấu hình Gemini trên cả QA và Production, báo tình trạng có khóa, tên model và SHA Live, đồng thời giữ kín giá trị khóa. Kiệt đã ghi kết quả ca có khóa trên Production vào biên bản. Chưa có xác nhận của QA Ngọc hoặc quyết định thay đổi tiêu chí ca thiếu khóa.
+
+### Người kiểm tra
+
+Kiệt thao tác trên Render, kiểm thử web và thu thập ảnh DevTools. Codex hỗ trợ đối chiếu mã nguồn, đọc log và soạn biên bản. QA Ngọc chưa xác nhận nghiệm thu trong đợt ghi này.
+
+### Kiểm tra và minh chứng
+
+- 1.1 — Commit `87e905f` khai báo biến Gemini.
+- 1.2 — Commit `46e64f6` ghi hướng dẫn cấu hình trên Render.
+- 1.3 — Commit `b82c068` ghi biên bản. Lúc 23:44:06 ngày 10/12/2026 (GMT+7), web Vercel gọi API Render Production tại SHA `7fd2228`. `POST /api/kits/ai-parse` trả HTTP `201 Created` và tự điền **Picnic, 4 người, ngân sách 500.000 đồng**. Tạo bộ thành công, tổng ước tính **1.179.000 đồng**, cảnh báo vượt ngân sách **679.000 đồng**.
+- Ca thiếu khóa — Chưa xác minh HTTP `503` và khả năng tạo bộ thủ công trong điều kiện thiếu khóa. Issue #288 vẫn mở tại thời điểm đối chiếu.
+- 1.4 — Đã chuẩn bị nội dung tham khảo. Chưa thấy file `docs/learning/DO-Kiet/kiem-tra/PRJ-P6-DO-1.md` trên nhánh GitHub tại thời điểm ghi và chưa có hỏi đáp với reviewer.
+
+Tệp đã được cập nhật trên nhánh P6: `render.yaml`, `apps/api/.env.example` và `docs/report/deploy/AI-KEY.md`. Mục nhật ký này được soạn để nối thêm vào `docs/ai-logs/kiet.md`.
+
+---
+## P5 — Cấu hình proxy, quy trình deploy và biên bản kiểm tra / PRJ-P5-DO-1
+
+### Thời gian thực hiện — 09/12/2026 (GMT+7)
+
+| Giờ | Việc thực hiện | Minh chứng |
+| --- | --- | --- |
+| 22:58:20 | Commit bước 1.1 — cấu hình `trust proxy` cho API | `8096362` |
+| 23:07:18 | Commit bước 1.2 — bổ sung quy trình deploy Render và Vercel | `437ecc7` |
+| 23:08–23:09 | Kiểm tra Production qua Render và Vercel | Cả hai endpoint `/api/health` trả HTTP 200 |
+| 23:25:58–23:26:38 | Kiểm tra API trên Render QA | `/api/health` trả HTTP 200. Request ID: `56925784-5deb-41c5` |
+| 23:37:36 | Commit bước 1.3 — ghi biên bản kiểm tra Production và QA | `c766b5d` |
+| 23:41:42 | Commit bước 1.4 — bổ sung bài tự đánh giá kiến thức | `14de0b8` |
+| 23:46:41 | Mở PR nháp từ `prj/p5-do-1` vào `main` | [PR #789](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/789) |
+
+### Công cụ
+
+Git Bash, VS Code, GitHub, Render và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cấu hình proxy cho API, bổ sung quy trình triển khai và ghi biên bản kiểm tra Production và QA. Codex hỗ trợ đọc yêu cầu trên GitHub, đối chiếu cấu hình hiện có và giải thích kết quả kiểm tra.
+
+### Prompt
+
+#### Bước 1.1 — Cấu hình proxy
+
+- Kiểm tra task phụ thuộc của Châu và xác định có thể bắt đầu P5 từ `main` hay chưa.
+- Hướng dẫn tạo worktree `DAYORA-P5` riêng vì nhánh P3 còn thay đổi chưa commit.
+- Kiểm tra vị trí đặt `app.set('trust proxy', 1)` trong `bootstrap()` và hướng dẫn chạy build, test API trước khi commit.
+
+#### Bước 1.2 — Ghi quy trình deploy
+
+- Đối chiếu `render.yaml`, `vercel.json` và RUNBOOK để viết quy trình triển khai sát với cấu hình repo nhóm.
+- Kiểm tra lệnh migration trước khi khởi động API, các biến môi trường cần cấu hình và URL health check qua Render, Vercel.
+- Cập nhật phần thanh toán theo SePay đang dùng trong DAYORA.
+
+#### Bước 1.3 — Ghi biên bản kiểm tra
+
+- Đo `/api/health` trực tiếp qua Render Production và qua Vercel, ghi thời điểm, mã HTTP và kết quả trả về.
+- Đối chiếu SHA đang Live trên Render với commit chứa cấu hình proxy. Hướng dẫn triển khai bản P5 lên QA và kiểm tra `req.ip` trong log ứng dụng.
+- Tổng hợp kết quả Production và QA thành biên bản, ghi rõ phần CORS nào đã kiểm tra bằng `curl` và phần nào còn chờ kiểm tra trên trình duyệt.
+
+#### Bước 1.4 — Kiểm tra kiến thức
+
+- Đọc yêu cầu tự đánh giá và tạo khung cho bốn câu hỏi trong `PRJ-P5-DO-1.md`.
+- Gợi ý các ý ôn tập về proxy, quy trình deploy, biên bản kiểm tra và cách xử lý khi bản Live chưa chứa thay đổi trên GitHub.
+- Kiểm tra nhánh có đủ bốn commit và chuẩn bị mô tả PR dựa trên kết quả thực tế.
+
+### Kết quả đề xuất
+
+Tạo worktree riêng cho P5, đặt `trust proxy` sau khi tạo ứng dụng Express và trước khi gọi `configureSecurity()`. Bổ sung quy trình Render/Vercel vào RUNBOOK, kiểm tra health ở cả hai đường dẫn và đối chiếu SHA cùng `req.ip` trên môi trường chạy thật.
+
+### Phản biện và quyết định thực hiện
+
+- **1.1.** Kiệt thêm `trust proxy` bằng `1` vào `main.ts`, rồi chạy build và test API. Worktree riêng giúp giữ phần việc đang làm trên nhánh P3.
+- **1.2.** `render.yaml` hiện chạy `npm run start -w api` và lệnh này chưa gọi migration. Kiệt ghi bước `npm exec -w api -- prisma migrate deploy` trước khi khởi động bản mới. Phần thanh toán trong RUNBOOK dùng SePay theo repo hiện tại.
+- **1.3.** Production đang Live ở `60b7066`, trước thay đổi proxy của P5. Kiệt triển khai bản P5 lên QA để kiểm tra `req.ip` và ghi riêng kết quả theo môi trường. Phần CORS mới có kết quả HTTP và header từ `curl`.
+- **1.4.** Kiệt commit bài tự đánh giá. Codex hỗ trợ gợi ý ý ôn tập và chuẩn bị mô tả PR. Phần hỏi đáp với Châu chờ review.
+
+### Người kiểm tra
+
+Kiệt sửa cấu hình, chạy build và test API, triển khai bản QA và xem log ứng dụng. Codex hỗ trợ đối chiếu mã nguồn, đo health check Production và mở PR nháp. Châu là reviewer theo phân công.
+
+### Kiểm tra và minh chứng
+
+- **1.1 — `8096362`.** Kiệt xác nhận `npm.cmd run build -w api` và `npm.cmd test -w api` đạt.
+- **1.2 — `437ecc7`.** Bổ sung quy trình deploy Production trong `docs/RUNBOOK.md`.
+- **1.3 — `c766b5d`.** Production trả HTTP 200 qua Render và Vercel lúc 23:08–23:09 ngày 09/12/2026 (GMT+7). QA trả HTTP 200 lúc 23:26:38 GMT+7. Kiệt xác nhận `req.ip` trong log QA ghi nhận IP công khai. Request ID của health check QA: `56925784-5deb-41c5`.
+- **1.4 — `14de0b8`.** Bài tự đánh giá đã lên nhánh `prj/p5-do-1`.
+- **PR #789.** Đã mở Draft với đủ bốn commit. Chờ hoàn tất các check và phần review. Kiểm tra `req.ip` trên Production và CORS trên trình duyệt còn chờ minh chứng.
+
+---
+
+## P2 — Rà lại checklist dữ liệu demo / KIET-20261210-P2FIX-01
+
+* Thời gian ghi: 2026-12-10T22:43:14+07:00
+* Thời gian thực hiện: Cùng phiên ghi log.
+* Mã phiên nhật ký: KIET-20261210-P2FIX
+* Người prompt: Kiệt
+* Loại mục: Kiểm tra
+* Liên quan: Issue #58, PR #703 và commit `1b62791` trên nhánh P2 cũ.
+
+### Công cụ
+
+Codex, GitHub, Git, npm, Prisma và PostgreSQL cục bộ.
+
+### Mục đích
+
+Rà lại PR P2 đã đóng, cập nhật checklist dữ liệu demo theo mã hiện tại và bổ sung bằng chứng chạy thử trước khi gửi BD2 review.
+
+### Prompt
+
+Tóm lược: Đọc lại PR #703 và sửa phần còn thiếu để có thể đóng issue #58.
+
+### Kết quả đề xuất
+
+Bổ sung checklist P2 vào RUNBOOK hiện tại với điều kiện SKU, voucher, ca lỗi, checkout và cách kiểm tra seed chạy lại. Giữ nội dung tự đánh giá đã sửa trong commit `1b62791` của Kiệt.
+
+### Phản biện
+
+PR #703 có nhận xét “PR này không đạt” và chưa ghi tiêu chí cụ thể. Codex đối chiếu issue #58 với mã seed, yêu cầu nghiệp vụ và tình huống B4. Việc có voucher trong dữ liệu seed cần được kiểm riêng với việc voucher áp đúng trên checkout.
+
+### Quyết định của nhóm
+
+Chờ BD2 Châu review theo issue #58.
+
+### Người kiểm tra
+
+Codex chạy các kiểm tra cục bộ bên dưới. Chờ Kiệt rà lại thay đổi và BD2 Châu xác nhận kết quả nghiệm thu.
+
+### Kiểm tra và minh chứng
+
+- `npm run lint` và `npm run build` đạt. `npm test -- --maxWorkers=2` đạt 374/374 trên 51 tệp.
+- Sáu migration áp dụng thành công trên PostgreSQL cục bộ. Seed hai lượt bằng `node --import tsx prisma/seed.ts` trong `apps/api`, vì CLI `tsx` cần socket IPC mà môi trường chạy lệnh không cho mở.
+- Lượt hai giữ 30 SKU, với `DAY-BL-001` vẫn có `stock=37` và `reserved=3`. Đối chiếu được cấu hình hai voucher, khuyến mãi mùa picnic và RuleSet v1 có 21 quy tắc.
+- Chưa chạy lại checkout thủ công trên database demo dùng chung.
+
+---
+
+## P6 — Chuẩn bị quy trình smoke test sau merge / KIET-20261212-P6DO2-001
+
+* Thời gian ghi: 2026-12-12T00:52:03+07:00.
+* Thời gian thực hiện: Cùng phiên chuẩn bị PR. Kết quả smoke test được tổng hợp từ lần chạy ngày 12/12/2026 (GMT+7).
+* Mã phiên nhật ký: KIET-20261212-P6DO2.
+* Người prompt: Kiệt.
+* Loại mục: Kiểm tra và soạn tài liệu.
+* Liên quan: PRJ-P6-DO-2.4, issue nhóm #843 và commit smoke test `9a82457`.
+
+### Công cụ
+
+Codex, Git, GitHub và Render Dashboard.
+
+### Mục đích
+
+Chuẩn bị RUNBOOK và nội dung PR để nhóm có thể đối chiếu SHA và chạy smoke test sau mỗi lần merge API.
+
+### Prompt
+
+Tóm lược: Kiệt đồng ý chuẩn bị PR vào main trước và xác minh trên QA sau merge.
+
+### Kết quả đề xuất
+
+Thêm mục Sau mỗi lần merge API, gồm đối chiếu SHA, lệnh smoke test cho QA và Production, cách lưu minh chứng và biên bản lần chạy đầu.
+
+### Phản biện
+
+Hai môi trường đạt đủ 10 route theo tiêu chí smoke test. Health check chưa trả SHA nên chưa dùng kết quả này để xác nhận bản deploy chứa thay đổi 2.2.
+
+### Quyết định của nhóm
+
+Kiệt đồng ý chuẩn bị PR trước và kiểm tra trên QA sau merge. Chưa có quyết định merge hoặc duyệt của reviewer tại thời điểm ghi.
+
+### Người kiểm tra
+
+Codex đối chiếu kết quả smoke test và trạng thái Render. Kiệt rà nội dung trước khi đưa lên nhánh nhóm.
+
+### Kiểm tra và minh chứng
+
+Đối chiếu đầu ra thực tế 10/10 route trên mỗi môi trường với commit `9a82457`. Cả hai endpoint health trả HTTP `200` và thiếu trường `sha`. Chuẩn bị RUNBOOK và mục nhật ký, giữ nguyên nội dung cũ.
+
+
+---
+
+## P6 — Đối chiếu biến Render và chạy migration / KIET-20261212-P6DO3-001
+
+* Thời gian ghi: 2026-12-12T01:28:35+07:00.
+* Thời gian thực hiện: Cùng phiên làm bước 3.1 ngày 12/12/2026, giờ Việt Nam.
+* Mã phiên nhật ký: KIET-20261212-P6DO3.
+* Người prompt: Kiệt.
+* Loại mục: Hoạt động triển khai và kiểm tra cục bộ.
+* Liên quan: PRJ-P6-DO-3.1, issue nhóm #860 và task cha #815.
+
+### Công cụ
+
+Codex, Git, GitHub, tài liệu Render, Node.js, Prisma CLI, PyYAML và PostgreSQL cục bộ.
+
+### Mục đích
+
+Bổ sung sáu biến SePay và Gemini mà Blueprint cần khai báo, sau đó kiểm tra lệnh chạy migration trước khi API khởi động.
+
+### Prompt
+
+Tóm lược: Kiệt yêu cầu tiếp tục bước PRJ-P6-DO-3.1 của DAYORA.
+
+### Kết quả đề xuất
+
+Bổ sung bốn tên biến SePay vào `render.yaml`, giữ `GEMINI_API_KEY` và đổi `GEMINI_MODEL` sang `sync: false` theo tiêu chí bước 3.1. Dùng `npm exec -w api -- prisma migrate deploy` trước lệnh khởi động API. Bước 3.1 đối chiếu sáu tên biến với mẫu API hiện có. Các chỉnh sửa mẫu môi trường thuộc bước 3.2.
+
+### Phản biện
+
+Blueprint dùng gói Free và tài liệu Render chỉ hỗ trợ `preDeployCommand` cho web service trả phí. Lệnh khởi động dùng `&&` để API chỉ khởi động khi migration thành công. Kiểm tra cục bộ dùng PostgreSQL riêng với dữ liệu trống.
+
+### Quyết định của nhóm
+
+Kiệt yêu cầu làm bước 3.1 theo issue được giao. Bản chuẩn bị trong nhánh làm việc cục bộ, chờ Kiệt kiểm tra và QA Ngọc review.
+
+### Người kiểm tra
+
+Codex kiểm tra YAML, tên biến và chạy lệnh khởi động cục bộ theo Blueprint.
+
+### Kiểm tra và minh chứng
+
+- YAML hợp lệ và cả 6/6 tên biến SePay/Gemini khớp `apps/api/.env.example`. Cả sáu khai `sync: false`.
+- Kiểm tra với lệnh mô phỏng xác nhận API khởi động sau migration thành công và dừng trước lệnh start nếu migration trả lỗi.
+- `npm run build -w api` đạt. Chạy lệnh khởi động trong Blueprint với PostgreSQL cục bộ trống đã áp dụng 10 migration. `GET /api/health` trả HTTP `200`, `sha: local`. Lần chạy migration kế tiếp báo không có migration đang chờ.
+- Tệp sửa gồm `render.yaml` và nhật ký này. Chưa triển khai hoặc chạy migration trên QA hay Production.
+
+---
+
+## P6 — Cấu hình Render, biến môi trường và kiểm tra CI / PRJ-P6-DO-3
+
+Mã phiên `KIET-20261212-P6DO3` · Mã mục `KIET-20261212-P6DO3-002` · Người thực hiện: Kiệt
+
+### Thời gian thực hiện — 12/12/2026 (GMT+7)
+
+| Giờ | Việc thực hiện | Minh chứng |
+| --- | --- | --- |
+| 01:31:09 | Commit bước 3.1 — bổ sung biến môi trường trên Render và chạy migration trước khi khởi động API | [`ec59eb2`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/ec59eb243d16cb15d3a5e41b4d335e4f7da4eb75) |
+| 01:43:00 | Commit bước 3.2 — cập nhật file mẫu biến môi trường và hướng dẫn OAuth | [`4a7033b`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4a7033be97aa0d846b826995a91791f950d33973) |
+| 02:12:11 | Commit bước 3.3 — thêm kiểm tra Prisma schema vào CI | [`71ba6ab`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/71ba6abf1ca3244bcbd42a9f36751b3ff80f79eb) |
+| 02:17:26 | PR thử #996 thất bại ở bước `Validate Prisma schema` | Prisma báo `P1012` tại `NoSuchPrismaType`. [Log CI](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48856391433/job/150235183363#step:5:1) |
+| 02:40:30 | Commit bước 3.4 — làm đỏ CI khi route lệch hợp đồng | [`4316443`](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/4316443717315f0641867ab665166646faa269a0) |
+| 02:53:56 | PR thử #997 thất bại ở bước `Compare schema and routes` | Checker báo `GET /orders/ci-contract-probe` thiếu trong hợp đồng và trả mã `1`. [Log CI](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48862993487/job/150258667010#step:4:1) |
+| 03:01:23 | Kiểm tra trạng thái bước 3.5 | File `docs/learning/DO-Kiet/kiem-tra/PRJ-P6-DO-3.md` đã có ở máy Kiệt và đang chờ commit. |
+
+### Công cụ
+
+Git Bash, VS Code, GitHub, GitHub Actions, Node.js, Prisma CLI và ChatGPT Codex.
+
+### Mục đích
+
+Kiệt cập nhật cấu hình triển khai và file mẫu biến môi trường cho DAYORA, sau đó bổ sung kiểm tra Prisma schema và hợp đồng API trong CI. Codex hỗ trợ đối chiếu yêu cầu, sửa cấu hình, đọc lỗi và xác minh kết quả trên các PR thử.
+
+### Prompt
+
+#### Bước 3.1 — Cấu hình Render và migration
+
+- Đối chiếu biến SePay và Gemini trong `render.yaml` với cấu hình của API.
+- Kiểm tra cách chạy `prisma migrate deploy` trước khi khởi động API và xác minh bằng PostgreSQL cục bộ.
+
+#### Bước 3.2 — Bổ sung file mẫu biến môi trường
+
+- Hướng dẫn cập nhật `.env.example` của API và web theo đúng ứng dụng sử dụng từng biến.
+- Rà diff và bổ sung hướng dẫn đưa URL `/dang-nhap/callback` vào danh sách redirect được phép của Supabase trong `docs/RUNBOOK.md`.
+
+#### Bước 3.3 — Kiểm tra Prisma schema trong CI
+
+- Thêm bước `npx prisma validate` cho `apps/api` và hướng dẫn chạy thử trên máy.
+- Xác định nguyên nhân `npx` tải Prisma 8 RC, rồi chạy lại bằng script của workspace API.
+- Hướng dẫn tạo PR thử với schema lỗi và xác minh đúng bước validate báo đỏ.
+
+#### Bước 3.4 — Làm đỏ PR khi route lệch hợp đồng
+
+- Đối chiếu workflow với mã checker để tìm lý do route ngoài hợp đồng vẫn cho kết quả xanh.
+- Bổ sung chế độ `--strict-routes`, rà diff ba file và kiểm tra mã thoát.
+- Thêm route thử trên nhánh riêng và xác minh log của job `Contract check`.
+
+### Kết quả đề xuất
+
+Khai báo các biến SePay và Gemini cần thiết trong `render.yaml`, chạy migration trước khi API khởi động, cập nhật file mẫu biến môi trường và hướng dẫn OAuth. Trong CI, thêm bước kiểm tra Prisma schema trước khi tạo Prisma Client. Với hợp đồng API, bật `--strict-routes` để checker trả mã `1` khi phát hiện route trong phạm vi kiểm tra bị thiếu trong tài liệu.
+
+### Phản biện và quyết định thực hiện
+
+- **3.1.** Blueprint dùng gói Free. Kiệt đặt `npm exec -w api -- prisma migrate deploy` trước lệnh khởi động API và nối bằng `&&` để API chỉ khởi động khi migration thành công.
+- **3.2.** Diff ban đầu có hai biến `VITE_SUPABASE_*` đặt nhầm trong file mẫu API. Kiệt chuyển chúng sang file mẫu web, giữ các biến phía server trong file mẫu API và bổ sung hướng dẫn callback Supabase.
+- **3.3.** Lần chạy đầu, `npx` tải Prisma 8 RC vì chưa tìm thấy CLI cục bộ. Kiệt chạy lại bằng `npm run prisma:validate -w api` với Prisma `6.19.3` và xác nhận schema hợp lệ.
+- **3.4.** Checker cũ chỉ ghi chú khi route có trong code nhưng thiếu trong hợp đồng. Kiệt bật `--strict-routes` cho CI và bỏ cơ chế bỏ qua mã thoát `1`. PR thử xác nhận route thiếu trong hợp đồng làm job đỏ.
+
+### Người kiểm tra
+
+Kiệt sửa cấu hình, chạy kiểm tra cục bộ, commit và tạo hai PR thử. Codex hỗ trợ rà diff, chạy lại checker và đối chiếu log GitHub Actions. QA Ngọc là reviewer theo phân công của task cha.
+
+### Kiểm tra và minh chứng
+
+- **3.1 — `ec59eb2`.** Kiểm tra cục bộ xác nhận 10 migration áp dụng thành công và `/api/health` trả HTTP 200. Phần triển khai QA và Production còn chờ minh chứng.
+- **3.2 — `4a7033b`.** Đã cập nhật hai file `.env.example` và hướng dẫn đưa `/dang-nhap/callback` vào danh sách redirect được phép của Supabase.
+- **3.3 — `71ba6ab`.** Schema hợp lệ ở máy Kiệt. [PR thử #996](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/996) báo `P1012` tại đúng bước `Validate Prisma schema` và đã được đóng sau khi lấy minh chứng.
+- **3.4 — `4316443`.** Checker cục bộ trả `0 lỗi, 0 ghi chú`. [PR thử #997](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/997) báo đúng một lỗi cho `GET /orders/ci-contract-probe` và đã được đóng. [CI trên `main`](https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/48844172992) vẫn xanh.
+- **3.5.** File bài tự đánh giá và phần bổ sung AI Usage đang ở máy Kiệt. Commit 3.5, PR của task cha và phần hỏi đáp với reviewer đang chờ thực hiện.
+
+---

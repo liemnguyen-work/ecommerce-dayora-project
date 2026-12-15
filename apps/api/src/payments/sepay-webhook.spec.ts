@@ -22,6 +22,15 @@ const payload = { id: 123, accountNumber: '123456', transferType: 'in', transfer
 describe('SePay webhook', () => {
   afterEach(() => { vi.unstubAllEnvs(); });
   function config() { vi.stubEnv('SEPAY_WEBHOOK_KEY', 'test-secret'); vi.stubEnv('SEPAY_ACCOUNT_NUMBER', '123456'); }
+  it('keeps manually cancelled orders cancelled when an expired payment receives a late transfer', async () => {
+    config(); const { service, tx, order } = fixture(); order.status = 'CANCELLED';
+    await expect(service.process('Apikey test-secret', payload)).resolves.toEqual({ success: true });
+    expect(tx.payment.findFirst).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ status: { in: ['UNPAID', 'EXPIRED'] }, txnNo: null }) }));
+    expect(tx.payment.update).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'p1' }, data: expect.objectContaining({ status: 'PAID', txnNo: '123' }) }));
+    expect(tx.order.update).toHaveBeenCalledWith(expect.objectContaining({ data: { status: 'CANCELLED', paymentStatus: 'PAID' } }));
+    expect(tx.sku.updateMany).not.toHaveBeenCalled();
+    expect(tx.paymentWebhookEvent.update).toHaveBeenCalledWith(expect.objectContaining({ data: { result: 'REFUND_REQUIRED' } }));
+  });
   it('từ chối sai hoặc thiếu khóa trước khi ghi', async () => {
     config(); const { service, prisma } = fixture();
     await expect(service.process(undefined, payload)).rejects.toMatchObject({ status: 401 });

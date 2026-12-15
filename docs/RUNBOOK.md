@@ -1,6 +1,41 @@
+## Checklist dữ liệu demo P2
+
+Dùng database thử riêng đã thống nhất với BD2 Châu và QA. Ghi tên môi trường, SHA backend và thời điểm kiểm tra trước khi chuẩn bị dữ liệu. Tài khoản, địa chỉ và đơn mẫu dùng thông tin giả.
+
+### Dữ liệu cần có
+
+| Dữ liệu | Điều kiện trước demo |
+| --- | --- |
+| Sản phẩm và SKU | Seed mẫu có 26 sản phẩm và 30 SKU cho picnic, hẹn hò và đi biển. SKU dùng để trình diễn phải đang bán, có giá và ảnh, với ít nhất 10 đơn vị khả dụng (`stock - reserved`). Mức 50 đơn vị của seed chỉ áp dụng khi tạo SKU lần đầu. |
+| `DAYORA10` | Giảm 10%, tối đa 50.000 đồng, tiền hàng tối thiểu 300.000 đồng. |
+| `PICNIC50K` | Giảm cố định 50.000 đồng, tiền hàng tối thiểu 500.000 đồng. |
+| Voucher lỗi và khuyến mãi | Chuẩn bị một voucher QA đã hết hạn hoặc hết lượt. Kiểm tra khuyến mãi **Ưu đãi mùa picnic** còn hiệu lực và xuất hiện trên web nếu dùng trong demo. |
+| Tài khoản và đơn mẫu | Có một tài khoản khách thử đăng nhập được và một đơn mẫu tạo qua checkout bằng địa chỉ giả. Dùng tài khoản chưa dùng voucher tương ứng để chạy ca thành công. |
+
+Đối chiếu hiệu lực, trạng thái, lượt còn lại và giới hạn mỗi người của voucher trên DB demo. Seed giữ số lượt đã dùng và lịch hiệu lực của voucher đã có. Dùng [mã seed](../apps/api/prisma/seed.ts) để đối chiếu giá trị khi tạo mới.
+
+### Chuẩn bị và kiểm tra chạy lại seed
+
+1. Xác nhận `DATABASE_URL` và `DIRECT_URL` đều trỏ tới database thử riêng. Kiểm tra migration theo [SETUP](SETUP.md#4-kiểm-tra-schema-migration-và-seed), sau đó chạy `npm run db:seed -w api`.
+2. Kiểm tra log seed và dữ liệu của cả hai voucher, khuyến mãi và SKU. Nếu cần trình diễn Kit Builder, chuẩn bị thêm biến seed admin theo SETUP và kiểm tra có RuleSet `PUBLISHED`.
+3. Trên database thử riêng, thay đổi tồn kho của một SKU thử rồi ghi lại mã SKU, `stock`, `reserved` và số SKU. Chạy seed lần hai và đối chiếu các giá trị. Ca đạt khi tồn, số giữ và số SKU giữ nguyên. Nhánh cập nhật của seed giữ các trường tồn của SKU đã có. Xem [tình huống B4](learning/PITFALLS.md#b4).
+4. Tạo tài khoản và đơn mẫu qua luồng web. Thống nhất danh sách bản ghi thử cần dọn với Châu. Nếu cần cố định thời gian sống của đơn khi chạy kiểm thử cục bộ, dùng `DISABLE_ORDER_EXPIRY=1` trong phiên kiểm thử và bỏ biến sau khi chạy.
+
+### Xác nhận trước giờ demo
+
+| Ca | Thao tác và kết quả mong đợi |
+| --- | --- |
+| API và tồn | `GET /api/health` trả `status: ok`. Đăng nhập, mở sản phẩm mẫu, kiểm tra đủ tồn khả dụng rồi thêm vào giỏ. |
+| Giảm phần trăm | Áp `DAYORA10` với tiền hàng đủ ngưỡng. Ví dụ 300.000 đồng giảm 30.000 đồng và 600.000 đồng chỉ giảm 50.000 đồng. |
+| Giảm cố định | Dùng giỏ riêng hoặc bỏ voucher trước, áp `PICNIC50K` với tiền hàng từ 500.000 đồng và đối chiếu mức giảm 50.000 đồng. |
+| Từ chối voucher | Thử voucher QA đã hết hạn hoặc hết lượt. Web báo lỗi và tổng tiền giữ nguyên phần giảm trước lần thử. |
+| Checkout | Dùng dữ liệu giả. Đối chiếu tiền hàng, giảm giá, phí giao theo địa chỉ và tổng thực trả với chi tiết đơn. Ghi mã đơn mẫu và trạng thái thanh toán thực tế. |
+
+Khi xác nhận, ghi ngày giờ, URL hoặc tên môi trường, SHA, mã SKU hoặc mã đơn, giá trị mong đợi, giá trị quan sát và người kiểm tra. Đối chiếu luồng checkout và voucher với [yêu cầu nghiệp vụ](../REQUIREMENTS.md) và [quyết định nhóm](DECISIONS.md). Các mục chưa chạy giữ trạng thái **Chờ kiểm tra**.
+
 ## Cấu hình thanh toán SePay Test mode
 
-Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo [#611](https://github.com/NguyenTienMinh2510/dayora/issues/611).
+Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/747), tại commit `b731e61`. Đối chiếu SHA đang Live trên Render trước khi cấu hình webhook công khai theo PRJ-P3-DO-SEPAY.
 
 ### Chuẩn bị API trên Render
 
@@ -16,7 +51,7 @@ Backend SePay đã vào `main` qua [PR #747](https://github.com/liemnguyen-work/
 
 ### Chạy thử cùng QA
 
-Phối hợp với Ngọc theo [#613](https://github.com/NguyenTienMinh2510/dayora/issues/613). Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
+Phối hợp với Ngọc theo PRJ-P3-QA-SEPAY. Sau bước **Gửi thử**, tạo một đơn còn hạn và một giao dịch mô phỏng **tiền vào** có đúng mã đơn, tài khoản và số tiền.
 
 | Ca | Kết quả mong đợi |
 | --- | --- |
@@ -46,19 +81,19 @@ SePay Test mode là môi trường thanh toán thử nghiệm theo quyết đị
 
 OAuth từ DAYORA chưa kiểm thử ở thời điểm đối chiếu này. Allowlist hiện chỉ có URL gốc nêu trên; chưa thêm /login/callback hoặc wildcard. Khi tích hợp P6, Hoàn/Phúc phải chốt route callback frontend thật rồi phối hợp bổ sung và kiểm thử redirect trước khi nghiệm thu OAuth; không coi hai URL gốc là bằng chứng mọi route đăng nhập đã đủ.
 
-Facebook app DAYORA đã có logo/URL/hạng mục và kết nối hồ sơ Dayora, nhưng vẫn Chưa đăng, hồ sơ Chưa xác minh. Liêm xác nhận chỉ là đồ án sinh viên, chưa có doanh nghiệp/hộ kinh doanh đăng ký thật; chưa gửi hồ sơ xác minh. Ngày 01/12/2026, Liêm báo Minh đã đồng ý phạm vi demo nội bộ bằng tài khoản có vai trò Tester ở P6 theo đề xuất Ngọc. Xác nhận này được ghi theo phản hồi Liêm, chưa đối chiếu comment trực tiếp của Minh. Chưa cấp vai trò Tester mới hoặc chạy OAuth; không bảo đảm người ngoài nhóm tự đăng nhập được.
+Facebook app DAYORA đã có logo/URL/hạng mục và kết nối hồ sơ Dayora, nhưng vẫn Chưa đăng, hồ sơ Chưa xác minh. Liêm xác nhận chỉ là đồ án sinh viên, chưa có doanh nghiệp/hộ kinh doanh đăng ký thật; chưa gửi hồ sơ xác minh. Theo cập nhật Liêm ngày 01/12/2026, phạm vi demo nội bộ dùng tài khoản có vai trò Tester ở P6 theo đề xuất Ngọc. Chưa cấp vai trò Tester mới hoặc chạy OAuth; không bảo đảm người ngoài nhóm tự đăng nhập được.
 
-Ngọc đã đồng ý phần thiết lập theo xác nhận Liêm; URL đã đối chiếu và tài liệu đã lên main qua PR 742. Liêm báo Minh đã xác nhận chấp nhận phạm vi demo nội bộ nêu trên. Đã có căn cứ để Ngọc chốt nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM theo phạm vi này; trạng thái issue vẫn OPEN tại lần kiểm tra, AI chưa đóng thay. OAuth triển khai/kiểm thử ở P6, Facebook Live và đăng nhập người ngoài không được ghi là đã đạt. Nếu tiêu chí chấm yêu cầu người ngoài tự đăng nhập, nhóm hỏi thầy trước khi nghiệm thu theo phạm vi mở rộng.
+Ngọc đã đồng ý phần thiết lập theo xác nhận Liêm; URL đã đối chiếu và tài liệu đã lên main qua PR 742. Đã có căn cứ để Ngọc chốt nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM theo phạm vi này; trạng thái issue vẫn OPEN tại lần kiểm tra, AI chưa đóng thay. OAuth triển khai/kiểm thử ở P6, Facebook Live và đăng nhập người ngoài không được ghi là đã đạt. Nếu tiêu chí chấm yêu cầu người ngoài tự đăng nhập, nhóm hỏi thầy trước khi nghiệm thu theo phạm vi mở rộng.
 
 | Dịch vụ / tài khoản | Người đứng tên | Người phối hợp | Nơi lưu thông tin truy cập / khóa chung | Tình trạng xác nhận |
 |---|---|---|---|---|
 | Google Cloud — OAuth client | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 29/11/2026: đã tạo dự án DAYORA (dayora-516215) trong tài khoản đứng tên. Đã lưu cấu hình Google Auth sau khi Liêm xác nhận; web client DAYORA Web - Supabase đã được Liêm tạo; Google hiển thị OAuth client created và client Enabled. Liêm xác nhận đã nhập thông tin và lưu Google provider; AI kiểm tra Google ENABLED, hai tùy chọn bảo mật tắt. Chưa thử đăng nhập thực tế |
-| Facebook Developers — ứng dụng đăng nhập | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: DAYORA đã tạo, logo nền trong suốt 1024x1024, hạng mục Mua sắm; hai URL chính sách đúng bảng trên đã lưu. Callback Supabase, email/public_profile và Facebook provider đã cấu hình. App kết nối hồ sơ Dayora, vẫn Chưa đăng/Chưa xác minh; OAuth DAYORA chưa kiểm thử. Kiệt/Ngọc xác nhận vào kho chung; Hoàn/Phúc xác nhận nhận thông tin theo ghi chú bàn giao. Minh đã đồng ý phạm vi demo Tester nội bộ ở P6 theo xác nhận Liêm ngày 01/12/2026; chưa có kết quả OAuth hoặc Facebook Live. |
+| Facebook Developers — ứng dụng đăng nhập | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn, Phúc phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: DAYORA đã tạo, logo nền trong suốt 1024x1024, hạng mục Mua sắm; hai URL chính sách đúng bảng trên đã lưu. Callback Supabase, email/public_profile và Facebook provider đã cấu hình. App kết nối hồ sơ Dayora, vẫn Chưa đăng/Chưa xác minh; OAuth DAYORA chưa kiểm thử. Kiệt/Ngọc xác nhận vào kho chung; Hoàn/Phúc xác nhận nhận thông tin theo ghi chú bàn giao. Phạm vi demo Tester nội bộ ở P6 theo cập nhật Liêm ngày 01/12/2026; chưa có kết quả OAuth hoặc Facebook Live. |
 | Supabase — dự án và provider Google/Facebook | Liêm và Kiệt (Owner, theo xác nhận Kiệt) | Kiệt, Ngọc quản lý cùng; Hoàn phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | 01/12/2026: dự án DAYORA, Google/Facebook đã bật theo các lần xác minh trước. Tải lại URL Configuration: Site URL là https://ecommerce-dayora-project.vercel.app; allowlist có đúng URL gốc này và http://localhost:5173. Chưa có /login/callback, chưa kiểm thử OAuth. Quyền Owner Liêm/Kiệt theo phản hồi Kiệt; phiên kiểm tra URL hiện TuanKiet-coder1. |
 | Google AI Studio — Gemini | Liêm (PM) | Kiệt, Ngọc quản lý cùng; Hoàn phối hợp tích hợp (quyền chưa xác nhận) | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Đã tạo khóa DAYORA Gemini API, lưu trong kho chung. Kiệt/Ngọc xác nhận truy cập; Hoàn đã tham gia kho DAYORA - Backend và nhận khóa theo xác nhận Liêm. Model chưa chốt; cấu hình Render/gọi Gemini chờ task P6, không coi bàn giao khóa là đã tích hợp. |
-| Render — API | Kiệt (DO), tài khoản riêng theo phương án Hobby/Free | Liêm (PM) theo dõi bàn giao | Biến môi trường trên Render do Kiệt quản lý; bí mật bàn giao qua kênh riêng/kho đã chốt, không ghi trong repo | 30/11/2026: Kiệt xác nhận quản lý Render; API https://ecommerce-dayora-project.onrender.com đã Live. AI kiểm tra lại GET /api/health nhận HTTP 200, status ok, service dayora-api. Webhook SePay chờ backend merge/deploy; không coi health là nghiệm thu thanh toán |
+| Render — API | Kiệt (DO), tài khoản riêng theo phương án Hobby/Free | Liêm (PM) theo dõi bàn giao | Biến môi trường trên Render do Kiệt quản lý; bí mật bàn giao qua kênh riêng/kho đã chốt, không ghi trong repo | 01/12/2026, theo Kiệt qua Liêm: Render Live ở commit 60b7066; GET /api/health trả 200. Backend SePay chưa deploy, bốn biến SEPAY_* chưa có trong service. AI chưa đối chiếu trực tiếp dashboard Render trong lượt này; health không chứng minh thanh toán. Chờ backend/migration được review, cấu hình và deploy để kiểm thử |
 | Vercel — web | Liêm (PM) | Kiệt, Ngọc phối hợp; chưa cấp quyền Vercel | Tài khoản riêng Liêm kết nối GitHub repo nhóm; không chia sẻ mật khẩu tài khoản cá nhân | 01/12/2026: Liêm quản lý workspace DAYORA (dayora4), Hobby, project ecommerce-dayora-project. Production https://ecommerce-dayora-project.vercel.app từ main sau PR 740; tự triển khai khi push main. Hai URL chính sách đã kiểm tra công khai; chưa cấp quyền quản lý Vercel cho Kiệt/Ngọc. |
-| SePay — Test mode | Liêm (PM) | Kiệt triển khai, Ngọc quản lý cùng và thử; Hoàn phối hợp tích hợp | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Tài khoản Liêm, Free/Test mode và ngân hàng giả lập DAYORA TEST đã tạo. API Render công khai đã có; chưa xác minh endpoint/khóa/webhook SePay. Phần này theo task DO/backend/QA riêng; không dùng trạng thái cũ chưa có API làm tình trạng hiện hành. |
+| SePay — Test mode | Liêm (PM) | Kiệt triển khai, Ngọc quản lý cùng và thử; Hoàn phối hợp tích hợp | Proton Pass Free / DAYORA - Kho chung (đã tạo; Kiệt và Ngọc đã xác nhận truy cập; quyền kho chung Editor theo phạm vi Liêm đã duyệt. Hoàn nhận riêng Gemini trong kho DAYORA - Backend quyền Viewer) | Tài khoản Liêm, Free/Test mode và ngân hàng giả lập DAYORA TEST đã tạo. Theo Kiệt ngày 01/12/2026 qua Liêm: chưa khai webhook Test mode, service Render chưa có bốn biến SEPAY_*, chưa có giao dịch thử. URL POST dự kiến /api/payments/sepay/webhook chưa được xác nhận hoạt động; bí mật bàn giao riêng, không ghi giá trị trong repo. |
 
 Ưu tiên mời từng thành viên bằng tài khoản riêng và cấp quyền theo nhiệm vụ khi dịch vụ hỗ trợ. Chưa xác nhận đã cấp quyền thực tế; không công khai thông tin truy cập trong repo.
 
@@ -244,8 +279,68 @@ Theo xác nhận Liêm, Hoàn đã join kho DAYORA - Backend thành công và nh
 - Kết quả web/API/URL chính sách đã kiểm tra ở các mục trước vẫn giữ. Chưa có kết quả chạy OAuth DAYORA, không gộp việc lập trình P6 vào tiêu chí tạo tài khoản.
 
 
-## Minh xác nhận phạm vi demo nội bộ — 01/12/2026
+## Phạm vi demo nội bộ — 01/12/2026
 
-Nguồn: Liêm báo Minh đã đồng ý với đề nghị nghiệm thu phần thiết lập SETUP-ACCOUNTS-PM trong phạm vi demo Facebook Login bằng tài khoản có vai trò Tester khi làm P6; chấp nhận giới hạn Facebook chưa Live và OAuth hiện chưa kiểm thử. Liêm trước đó cũng báo Ngọc đã đồng ý phần thiết lập/URL sau khi PR 741 và 742 merge. Đây là xác nhận do Liêm chuyển, không ghi như một bình luận GitHub hoặc phê duyệt trực tiếp mà AI đã đọc.
+Theo cập nhật Liêm, phạm vi thiết lập SETUP-ACCOUNTS-PM phục vụ demo Facebook Login bằng tài khoản có vai trò Tester khi làm P6; Facebook chưa Live và OAuth hiện chưa kiểm thử. Liêm trước đó cũng báo Ngọc đã đồng ý phần thiết lập/URL sau khi PR 741 và 742 merge. Đây là xác nhận do Liêm chuyển, không ghi như một bình luận GitHub hoặc phê duyệt trực tiếp mà AI đã đọc.
 
-Phần thiếu xác nhận Minh ở các ghi chú cũ đã được thay thế bởi cập nhật này. Không tự chuyển trạng thái Meta, cấp vai trò Tester, thêm callback frontend, chạy OAuth hoặc đánh dấu các việc đó hoàn thành. Chỉ đề nghị chốt nghiệm thu phần tạo/cấu hình/bàn giao tài khoản; việc đóng issue được thực hiện khi người phụ trách ghi minh chứng và chốt nghiệm thu theo quy trình. Tại thời điểm cập nhật, issue vẫn OPEN.
+Cập nhật này ghi nhận phạm vi demo và các giới hạn hiện có. Không tự chuyển trạng thái Meta, cấp vai trò Tester, thêm callback frontend, chạy OAuth hoặc đánh dấu các việc đó hoàn thành. Chỉ đề nghị chốt nghiệm thu phần tạo/cấu hình/bàn giao tài khoản; việc đóng issue được thực hiện khi người phụ trách ghi minh chứng và chốt nghiệm thu theo quy trình. Tại thời điểm cập nhật, issue vẫn OPEN.
+
+
+## SePay — cập nhật môi trường ngày 01/12/2026
+
+Nguồn: Kiệt kiểm tra GitHub/Render và gửi cập nhật, Liêm chuyển lại trong hội thoại. Đây là thông tin được bàn giao; AI chưa đăng nhập Render hoặc xem giá trị biến môi trường trong lượt này.
+
+- Theo Kiệt, API Render đang Live tại commit `60b7066`; `GET /api/health` trả HTTP 200 ngày 01/12. Kết quả chỉ xác nhận API hoạt động.
+- Backend SePay chưa có trên main/chưa deploy theo Kiệt. Đối chiếu GitHub trong lượt này: main `9a0c51ca3648110a4d348311d153c2069a44976a`, PR mở gồm 744 (PM) và 745 (QA), chưa thấy PR backend SePay mở. Không suy ra Hoàn chưa làm cục bộ.
+- URL webhook **dự kiến**, chưa khai trong SePay Test mode và chưa xác nhận hoạt động: `POST https://ecommerce-dayora-project.onrender.com/api/payments/sepay/webhook`. Không dùng URL này làm bằng chứng nhận webhook thành công.
+- Kiệt báo cả bốn biến `SEPAY_*` chưa có trong cấu hình service. Hoàn/Kiệt thống nhất tên biến theo code và tệp mẫu khi bàn giao; không suy tên hoặc giá trị từ thông tin hiện tại. Khóa chuyển qua kho/kênh riêng đã cấp quyền.
+- Chưa có giao dịch SePay Test mode hoặc kết quả xử lý để nghiệm thu. Chưa xác nhận tùy chọn retry HTTP ngoài 2xx đã bật.
+
+Trình tự phối hợp: Hoàn triển khai backend theo D12, Châu review model/migration/hợp đồng; Ngọc có thể kiểm thử mock trên đúng SHA nhánh backend. Kiệt chuẩn bị cấu hình, áp dụng migration đã review và deploy bản backend sau merge; khai webhook Test mode và kiểm retry; phối hợp Ngọc thử giao dịch. Kiệt gửi lại SHA deploy, thời gian, mã đơn/mã giao dịch thử và kết quả đã che bí mật. Kết quả mock, DB và Test mode phải ghi riêng; chưa có bằng chứng thì giữ Chưa chạy.
+
+## Quy trình triển khai Production
+
+### API trên Render
+
+1. Mở dịch vụ `ecommerce-dayora-project` và chọn commit đã được duyệt trên `main`. Nếu thiết lập lần đầu, tạo Web Service từ repo nhóm, chọn Node và vùng Singapore. Lấy lệnh build, lệnh start và health check `/api/health` từ `render.yaml`.
+2. Trong Environment, kiểm tra `NODE_ENV=production`, `DATABASE_URL` và `DIRECT_URL` đều trỏ tới DB Production, `WEB_ORIGIN` là `https://ecommerce-dayora-project.vercel.app`, và `JWT_SECRET` đã được cấu hình. Nếu bản phát hành dùng Supabase hoặc SePay, kiểm tra các biến tương ứng theo `render.yaml` và mục SePay bên dưới. Lưu giá trị bí mật trong dashboard.
+3. Trước khi khởi động bản mới, đối chiếu `apps/api/prisma/migrations` với bảng `_prisma_migrations` trên đúng DB đích và chạy `npm exec -w api -- prisma migrate deploy` trong môi trường deploy. Tiếp tục khởi động khi migration thành công. Nếu migration lỗi hoặc báo drift, ghi lại lỗi và báo Liêm.
+4. Khi Render báo Live, ghi SHA đang chạy. Dùng `curl -i https://ecommerce-dayora-project.onrender.com/api/health` để xác nhận HTTP 200 và JSON `{"status":"ok","service":"dayora-api"}`.
+
+### Web trên Vercel
+
+1. Mở project hiện tại của nhóm. Nếu thiết lập lần đầu, import repo, chọn framework Vite và để Root Directory ở gốc repo. `vercel.json` khai báo lệnh cài đặt, lệnh build với `VITE_API_URL=/api` và thư mục đầu ra `apps/web/dist`.
+2. Trước khi deploy, kiểm tra rewrite `/api/:path*` trong `vercel.json` trỏ đúng tên miền API Production trên Render. Đợi bản deploy của `main` báo Ready.
+3. Mở `https://ecommerce-dayora-project.vercel.app` và kiểm tra trang chủ. Dùng `curl -i https://ecommerce-dayora-project.vercel.app/api/health` để xác nhận API qua miền Vercel trả HTTP 200 và JSON.
+4. Với đăng nhập Google/Facebook, URL chuyển hướng `/dang-nhap/callback` của từng môi trường phải có trong danh sách **Authentication → URL Configuration → Redirect URLs** của dự án Supabase tương ứng. Khi kiểm tra, đối chiếu URL `redirect_to` thực tế, gồm tham số `next` do web gửi.
+
+Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy giao dịch SePay mô phỏng trên QA.
+
+### Biên bản kiểm tra sau deploy
+
+| Thời điểm (GMT+7) | Môi trường | URL web | URL API | Kết quả `/api/health` | IP qua proxy | CORS | Người kiểm tra |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 09/12/2026, 23:08–23:09 | Production | https://ecommerce-dayora-project.vercel.app | https://ecommerce-dayora-project.onrender.com | Gọi trực tiếp Render và qua Vercel đều trả HTTP 200 với `{"status":"ok","service":"dayora-api"}`. | Render đang Live ở SHA `60b7066`. Chờ triển khai bản có `trust proxy` và đo lại `req.ip` trên Production. | Rewrite qua Vercel trả JSON khi kiểm tra bằng `curl`. Khi gọi trực tiếp Render với origin Vercel, phản hồi khai báo `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra Network và Console trên trình duyệt. | Codex đo HTTP, Kiệt đối chiếu SHA trên Render. Chờ Châu xác nhận. |
+| 09/12/2026, 23:25:58–23:26:38 | QA | Chưa có URL web QA riêng | https://dayora-api-qa.onrender.com | HTTP 200 với `{"status":"ok","service":"dayora-api"}`. Request ID: `56925784-5deb-41c5`. | Kiệt kiểm tra log ứng dụng và xác nhận `req.ip` ghi nhận IP công khai. Commit chọn để deploy: `437ecc7`. | Phản hồi có `Access-Control-Allow-Origin: http://localhost:5173`. Chưa kiểm tra trên trình duyệt. | Kiệt kiểm tra health và log ứng dụng. Chờ Châu xác nhận. |
+
+### PRJ-P6-DO-2.1 — Kiểm tra và deploy lại main trên Render Production
+
+- Cấu hình tại thời điểm kiểm tra: Branch `main`, Auto-Deploy đã bật.
+- Nguyên nhân trực tiếp của HTTP `404`: Production đang chạy `437ecc7`, bản chưa có route `POST /api/kits/ai-parse`. Render Events cho thấy bản kế tiếp `7fd2228` đã Live lúc 23:19 ngày 10/12/2026 (GMT+7) và có route này.
+- Deploy thủ công từ `main` ngày 11/12/2026. Render Events ghi nhận bắt đầu lúc 22:57 và Live lúc 22:58 (GMT+7), SHA `6dd41dc`.
+- Kiểm tra sau deploy: `POST /api/kits/ai-parse` qua Vercel với body `{}` trả HTTP `400 Bad Request` vì thiếu trường `text`.
+- Minh chứng: ảnh Render Events đính kèm trong issue nhóm #840.
+
+### Sau mỗi lần merge API
+
+1. Lấy SHA của commit sẽ triển khai trên `main`. Trong Render, chọn đúng service và mở **Deploys → Live → Source** để đối chiếu. Nếu commit chưa lên Live, xem **Events** và log deploy để xác định vướng ở bước nào.
+2. Mở `/api/health` trên cùng môi trường. Xác nhận HTTP `200`, `status: ok` và `sha` khớp 7 ký tự đầu của **Source**. Nếu chưa có `sha` hoặc SHA lệch, ghi tình trạng và kiểm tra lại deploy trước khi xác nhận kết quả.
+3. Từ thư mục gốc repo, chạy `npm run smoke:live` để kiểm tra Production qua web Vercel. Với QA, chạy `npm run smoke:live -- https://dayora-api-qa.onrender.com`. Script dùng body `{}` cho các request POST. Kết quả `404`, `5xx` hoặc lỗi kết nối là không đạt.
+4. Dán bảng kết quả và dòng SHA vào PR hoặc issue. Ghi thời gian theo GMT+7, môi trường, SHA Render và kết quả đối chiếu. Tách mã HTTP của smoke test khỏi kết quả kiểm thử nghiệp vụ với dữ liệu hợp lệ.
+
+#### Biên bản lần chạy đầu của PRJ-P6-DO-2.3
+
+- Ngày: 12/12/2026 (GMT+7).
+- Script: `scripts/smoke-live.mjs` tại commit `9a82457`.
+- QA và Production đều đạt 10/10 route. Mỗi môi trường có 3 phản hồi `200`, 5 phản hồi `400` và 2 phản hồi `401` theo tiêu chí smoke test.
+- `/api/health` ở cả hai môi trường trả `200` nhưng chưa có trường `sha`. Chờ triển khai bản có thay đổi 2.2 và chạy lại để đối chiếu với Source trên Render.

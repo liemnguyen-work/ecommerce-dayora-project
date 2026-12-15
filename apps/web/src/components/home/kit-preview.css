@@ -24,3 +24,4 @@
   .kit-preview .kit-simulation li { animation: none; }
   .kit-preview .kit-preview-choices button:hover { transform: none; }
 }
+.kit-preview-warning { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff3dc; color: #6d3d16; font-size: .875rem; font-weight: 700; line-height: 1.5; }

@@ -25,7 +25,15 @@ describe('HTTP đánh giá sau mua', () => {
       for (const rating of [0, 6]) {
         await request(app.getHttpServer()).post('/api/reviews').send({ orderId: 'order-1', productId: 'product-1', rating }).expect(400);
       }
+      for (const comment of ['', '   ']) {
+        await request(app.getHttpServer()).post('/api/reviews').send({ orderId: 'order-1', productId: 'product-1', rating: 5, comment }).expect(400);
+      }
+      for (const comment of ["<script type='application/json'>{}</script>", '<SCRIPT>alert(1)</SCRIPT>', '<  ScRiPt  type="text/javascript">x</script>', 'text\n<script >x</script>']) {
+        await request(app.getHttpServer()).post('/api/reviews').send({ orderId: 'order-1', productId: 'product-1', rating: 5, comment }).expect(400);
+      }
       expect(service.create).not.toHaveBeenCalled();
+      await request(app.getHttpServer()).post('/api/reviews').send({ orderId: 'order-1', productId: 'product-1', rating: 5 }).expect(201);
+      await request(app.getHttpServer()).post('/api/reviews').send({ orderId: 'order-1', productId: 'product-1', rating: 5, comment: 'Good' }).expect(201);
       await request(app.getHttpServer()).get('/api/admin/reviews').expect(403);
     } finally {
       await app.close();

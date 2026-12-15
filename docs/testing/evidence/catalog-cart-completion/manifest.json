@@ -1,0 +1,86 @@
+{
+  "sourceCommit": "7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46",
+  "branch": "feat/catalog-cart-completion",
+  "uiStats": {
+    "startTime": "2026-12-13T04:34:58.470Z",
+    "duration": 42681.574,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "images": [
+    {
+      "file": "admin-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "f408a88e5ba2b739fc333b74ec876b2b69212c1c595be3ef02ee391fea005f7a"
+    },
+    {
+      "file": "admin-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "e4bfc38829db26ab85d9246e6ceb90e9a3164ab0c5dfdd10d5c7508c0c914cab"
+    },
+    {
+      "file": "admin-error-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "bc5e2e31bbe0189cc9e969973ef2083a1dbce35bd8949bd62ca182d0e776ae02"
+    },
+    {
+      "file": "admin-error-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "f0083ae34cc123b9755e7fb34cfdd94ca60a2707d9afbeceb10028e2cdc8a7d5"
+    },
+    {
+      "file": "category-dialog-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "6088781d3a0d57658660d91b95874eaa917288e1c6ec33546167eba8120bace7"
+    },
+    {
+      "file": "category-dialog-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "812a6fc76995c22e36a99ffe37c1dc76d39d4c93fa737a4f30187b91196a1d62"
+    },
+    {
+      "file": "cart-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "e662be67839f6374754c9b9711eeee9b6eea33593fae28c2642cc09a8ab04002"
+    },
+    {
+      "file": "cart-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "f2cce2e4551c3a4758716c05956967014b62b91167c5440ef676b5c943f3c66a"
+    },
+    {
+      "file": "cart-error-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "ef142e7ab975f2fbdcce9cca6577b06e9479fd9b52cf8f84920ac6d6263a8084"
+    },
+    {
+      "file": "cart-error-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "50d37244ce853d10bfb7cd24124a58ddfa13fbb0e16932b96ae5a68728419f51"
+    },
+    {
+      "file": "catalog-card-desktop-1366-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "desktop-1366",
+      "sha256": "e178983686667128b94eaf460eddcbece75afd83f8e6c82a222b9c920ca3e8e0"
+    },
+    {
+      "file": "catalog-card-mobile-390-local-mock.png",
+      "environment": "React/Vite local with per-test mocked API; not deployed QA",
+      "viewport": "mobile-390",
+      "sha256": "2914e989cbcf4e1c9565cdd9e14ddd3d02240d709f4c31fc712d665cc397ff10"
+    }
+  ]
+}

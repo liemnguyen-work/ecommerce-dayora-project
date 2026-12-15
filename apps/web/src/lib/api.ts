@@ -6,16 +6,18 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(API_BASE + path, {
-    ...init,
-    headers,
-    credentials: 'include',
-  });
+  let response: Response;
+  try {
+    response = await fetch(API_BASE + path, { ...init, headers, credentials: 'include' });
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') throw error;
+    throw Object.assign(new Error('Không thể kết nối. Vui lòng thử lại.'), { status: 0 });
+  }
 
   if (!response.ok) {
     const body: { message?: string | string[] } = await response.json().catch(() => ({}));
     const message = Array.isArray(body.message) ? body.message.join('. ') : body.message;
-    throw Object.assign(new Error(message ?? `Lỗi ${response.status}`), { body });
+    throw Object.assign(new Error(message ?? `Lỗi ${response.status}`), { body, status: response.status });
   }
 
   return response.json() as Promise<T>;
