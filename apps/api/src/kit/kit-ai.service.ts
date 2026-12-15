@@ -1,6 +1,7 @@
 import { BadGatewayException, Inject, Injectable, ServiceUnavailableException, UnprocessableEntityException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import type { KitAiChatDto } from './kit.dto';
+import { mergeTripPatch, tripPatchInstruction, tripPatchSchema } from './kit-ai-context';
+import type { KitAiChatDto, KitAiContextDto } from './kit.dto';
 import { declaredOwnedQuantities, explicitlyUndecidedPeople } from './kit-ai-declarations';
 
 @Injectable()
@@ -25,7 +26,7 @@ export class KitAiService {
       return { useType: item.useType, quantity: amount, selfProvided: true };
     });
   }
-  async parse(text: string) {
+  async parse(text: string, context?: KitAiContextDto) {
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) throw new ServiceUnavailableException('T\u00ednh n\u0103ng AI ch\u01b0a \u0111\u01b0\u1ee3c c\u1ea5u h\u00ecnh');
     const ruleSet = await this.prisma.ruleSet.findFirst({ where: { status: 'PUBLISHED' }, orderBy: { version: 'desc' }, select: { rules: true } });
@@ -60,7 +61,7 @@ export class KitAiService {
       response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         signal,
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: instruction }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0.1 } }),
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: context ? tripPatchInstruction : instruction }] }, contents: [{ role: 'user', parts: [{ text: context ? JSON.stringify({ current: context, text, allowedOwnedTypes: types }) : text }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: context ? tripPatchSchema : schema, temperature: 0.1 } }),
       });
       if (!response.ok) throw new Error('Gemini unavailable');
     } catch {
@@ -77,6 +78,14 @@ export class KitAiService {
         throw new ServiceUnavailableException('AI \u0111ang b\u1eadn, h\u00e3y th\u1eed l\u1ea1i ho\u1eb7c d\u00f9ng form b\u00ean d\u01b0\u1edbi');
       }
       throw new BadGatewayException('Invalid AI response');
+    }
+    if (context) {
+      const merged = mergeTripPatch(data, context, types);
+      // Keep the existing literal-count and undecided-people safeguards in
+      // conversational mode as well. Counts are declarations, not purchases.
+      const declared = [...declaredOwnedQuantities(text)].filter(([useType]) => types.includes(useType));
+      const corrected = declared.length ? mergeTripPatch({ ownedUpdates: declared.map(([useType, quantity]) => ({ useType, quantity })), note: merged.note }, merged, types) : merged;
+      return explicitlyUndecidedPeople(text) ? { ...corrected, people: null } : corrected;
     }
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new UnprocessableEntityException('Invalid AI data');
     const value = data as Record<string, unknown>;

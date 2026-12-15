@@ -10006,6 +10006,257 @@ Codex kiểm tra 270 liên kết nội bộ còn lại, đối chiếu hash 1101
 ### Kiểm tra và minh chứng
 
 Nhánh docs/readme-handoff-20261216, base 6aef82c29f741984fb9d9962db0996593faa4fac, PR code riêng https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013. Phạm vi: README.md, HOME.md, PROJECT.md, apps/web/README.md, docs/ARCHITECTURE.md, docs/business-workflow.md, docs/user-roles.md, docs/REPORT-OUTLINE.md, docs/SETUP.md, docs/RELEASE-CHECKLIST.md, docs/DEMO-SCRIPT.md, docs/PROGRESS.md, docs/ai-logs/liem.md. Script tmp/prepare-dayora-docs-pr.cjs ngoài repo. Kiểm tra prefix log main nguyên byte sau khi nối. Không sửa docs/testing, log Ngọc, apps/*/src, package/lockfile, migration, workflow hoặc cấu hình triển khai. Các log 007–009 là nguyên văn lịch sử được chuyển từ worktree tính năng, không viết lại thành kết quả trên main. Trạng thái commit/push/PR được báo sau thao tác thực tế.
+## P6 / LIEM-20261215-AI-UX-7B31-001
+
+* Thời gian ghi: 2026-12-15T17:02:28+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích / Trải nghiệm giao diện
+* Liên quan: Đề xuất cải thiện tạo bộ bằng AI, chưa giao sửa mã nguồn.
+
+### Công cụ
+
+Codex, Chrome qua công cụ điều khiển giao diện và đọc mã nguồn local.
+
+### Mục đích
+
+Trải nghiệm tạo bộ AI trên website hiện tại và xác định cải thiện cụ thể trước khi chọn phạm vi sửa.
+
+### Prompt
+
+Tóm lược: Liêm thấy tạo bộ bằng AI cần cải thiện và yêu cầu Codex tự trải nghiệm thử.
+
+### Kết quả đề xuất
+
+Đã thử trên /tao-bo của website production. Câu 4 người đi biển, 800k, có một thảm đủ 4 người và hai bình được điền đúng các giá trị. Kết quả mua thêm hai bình, nhưng dòng thảm hiện Chưa thêm món dù đã có đủ chỗ. Câu picnic 500k chưa chốt số người giữ ngân sách và yêu cầu nhập số người. Câu tiếp theo đổi thành 6 người, giữ chuyến đi và ngân sách vừa nhập làm số người thành 6 nhưng ô ngân sách trống. Đề xuất giữ ngữ cảnh khi điều chỉnh, hỏi lại dữ liệu thiếu, tóm tắt thông tin đã hiểu và phân biệt đã mang đủ với chưa chọn món. Chưa sửa mã ứng dụng.
+
+### Phản biện
+
+Đọc KitAiPrompt.tsx xác nhận giao diện gửi text độc lập tới ai-parse. KitBuilderPage.tsx ghi đè ngân sách null thành ô trống và thay danh sách đồ mang sẵn. Backend có hàm chat nhưng giao diện tạo bộ đang dùng ai-parse, không được coi đã có hội thoại nhiều lượt. Không suy từ ba tình huống thành kết quả QA toàn bộ hoặc lỗi mô hình trong mọi trường hợp.
+
+### Quyết định của nhóm
+
+PM cho phép trải nghiệm và phân tích. Chưa có quyết định triển khai phương án cải thiện, chưa cho phép commit, push hoặc triển khai tính năng mới.
+
+### Người kiểm tra
+
+Codex trực tiếp thao tác giao diện và đọc các giá trị phản hồi. Chờ PM chọn phạm vi cải thiện, chưa có QA nghiệm thu mới.
+
+### Kiểm tra và minh chứng
+
+Nguồn giao diện https://ecommerce-dayora-project.vercel.app/tao-bo. Mã đối chiếu trong checkout catalog-acceptance-20261215 dựa trên main 8b28f06, tệp apps/web/src/components/KitAiPrompt.tsx, apps/web/src/pages/KitBuilderPage.tsx và apps/api/src/kit/kit-ai.service.ts. Đã gửi thêm câu 4 người picnic tối đa 200k, nhưng chưa thu được kết quả cuối do người dùng chuyển cửa sổ, không kết luận trường hợp này. Không thêm giỏ, tạo đơn, thanh toán hoặc thay dữ liệu quản trị. Nhật ký chỉ nối thêm và giữ nguyên thay đổi hiện có.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-002
+
+* Thời gian ghi: 2026-12-15T17:28:31.440+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phát triển / Tự kiểm kỹ thuật / Tài liệu
+* Liên quan: LIEM-20261215-AI-UX-7B31-001
+
+### Công cụ
+
+Codex, Git/GitHub CLI chỉ đọc, Node.js, Vitest, Playwright local và kiểm tra lint/build của repo.
+
+### Mục đích
+
+Triển khai bốn cải thiện trải nghiệm tạo bộ bằng AI đã được PM chấp thuận, giữ phần khác và tệp QA.
+
+### Prompt
+
+Tóm lược yêu cầu Liêm: cải thiện cả bốn mục, giữ các chức năng khác, tránh phần QA đang sửa, cập nhật tài liệu và kiểm tra đầy đủ. PM xác nhận đã review và không cần thêm vòng QA cho phần bổ sung.
+
+### Kết quả đề xuất
+
+Tạo checkout và nhánh feat/kit-ai-experience-20261215 từ main 8b28f06, gắn vào chat. Giữ context và hợp nhất patch tại backend, hỏi dữ liệu thiếu bằng nút/số, tóm tắt có thể chuyển focus để chỉnh, phân biệt đã mang đủ bằng số liệu backend. Có xóa chuyến đi, hủy request, chống phản hồi cũ và fallback form. Giữ safeguards số người chưa chốt và đếm tờ khăn giấy. Cập nhật API-CONTRACT, REQUIREMENTS, DECISIONS, CHANGELOG, PROGRESS, TEST-PROCESS, biên bản và nội dung báo cáo. Không thay engine, KitService hoặc phần giao dịch. Chưa commit/push/merge/deploy.
+
+### Phản biện
+
+PM đã chọn cả bốn đề xuất trước khi triển khai. Lượt tự kiểm tìm lỗi ref trong render và tự gửi URL trong StrictMode, đã sửa rồi kiểm lại. Giữ schema text-only và ai-chat, không dùng AI quyết định giá/tồn. Không tạo kết quả QA hoặc ghi PM đã chạy bản mới sau triển khai.
+
+### Quyết định của nhóm
+
+Theo yêu cầu trực tiếp trong chat, Liêm đã review hướng cải thiện và không yêu cầu QA test thêm đúng đợt này. Codex tự kiểm đầy đủ trong phạm vi local, không thay CI hoặc bảo vệ nhánh. Không mở thêm task hoặc nhắn người khác. Chưa có quyền commit/push/deploy mới trong yêu cầu này.
+
+### Người kiểm tra
+
+Codex chạy 591/591 backend, 29/29 web unit, 18/18 AI UI và 36/36 UI hồi quy. Lint/build cả hai ứng dụng đạt, strict contract 0 lỗi và 0 ghi chú. PM là người chấp thuận phương án và phạm vi không thêm QA, không phải người được gán kết quả chạy tự động.
+
+### Kiểm tra và minh chứng
+
+Kết quả tại docs/testing/KIT-AI-EXPERIENCE.md và evidence/kit-ai-experience-20261215. Đã đọc PR #766 để tránh apps/api/src/kit/kit-ai.spec.ts và docs/ai-logs/ngoc.md, giữ TEST-CASES.md. Đối chiếu Git xác nhận các tệp đó và kit-engine/kit.service không đổi. UI dùng API giả, backend dùng Gemini/Prisma mock. Chỉ đọc cấu hình AI local trong bộ nhớ, không in hoặc sao chép khóa, không dùng thông tin DB. Không có Gemini key local, nên không gọi mô hình thật, externalCalls=0. Không ghi kiểm thử Gemini/DB/deployed mới đã đạt. Các checkout trước và thay đổi khác giữ nguyên.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-003
+
+* Thời gian ghi: 2026-12-15T21:03:46+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bật bản xem thử localhost
+* Liên quan: LIEM-20261215-AI-UX-7B31-002
+
+### Công cụ
+
+Codex, Node.js, Vite và kiểm tra HTTP localhost.
+
+### Mục đích
+
+Cho PM mở bản cải thiện Kit AI để thử trực tiếp trên máy.
+
+### Prompt
+
+Liêm yêu cầu: cho mình localhost mình test thử.
+
+### Kết quả đề xuất
+
+Bật http://127.0.0.1:4180/tao-bo bằng script preview ở workspace ngoài repo. Dùng giao diện mới, KitAiService và KitService đã build, dữ liệu seed đọc tĩnh và Prisma giả trong bộ nhớ. Provider AI là bộ mô phỏng cú pháp đơn giản, không phải Gemini thật. Có nhãn rõ trên giao diện. Không nạp khóa hoặc thông tin kết nối DB, không mở đăng nhập hay tạo đơn thật. Chưa commit/push/deploy.
+
+### Phản biện
+
+Local không có Gemini key nên không thể dùng bản này đánh giá chất lượng mô hình AI thật. Bản preview dùng để thử bố cục, câu hỏi, giữ ngữ cảnh và tính bộ trên dữ liệu mẫu. Tách API local để không tác động QA/production.
+
+### Quyết định của nhóm
+
+PM yêu cầu mở localhost để thử. Không có xác nhận PM đã thử hoặc chấp nhận bản runtime mới ở thời điểm ghi log. Không giao thêm vòng QA.
+
+### Người kiểm tra
+
+Codex xác nhận trang trả HTTP 200, nhãn mô phỏng xuất hiện và endpoint health báo realAi false. Câu 4 người đi biển, 800k, một thảm đủ 4 người và hai bình được điền đúng. Tính bộ mẫu trả complete true, bảy dòng hạng mục.
+
+### Kiểm tra và minh chứng
+
+Script tmp/kit-ai-local-preview.cjs trong workspace ChatGPT, ngoài repo ứng dụng. Bản preview lắng nghe 127.0.0.1:4180, dùng dữ liệu trong bộ nhớ và chặn thao tác ngoài phạm vi Kit Builder. Phiên Node giữ chạy để PM truy cập. Không thay các tệp code/test QA và không ghi nhận QA hoặc Gemini thật đã kiểm thử.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-004
+
+* Thời gian ghi: 2026-12-15T23:13:53.436+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện / Điều chỉnh giao diện / Tự kiểm
+* Liên quan: LIEM-20261215-AI-UX-7B31-002, LIEM-20261215-AI-UX-7B31-003
+
+### Công cụ
+
+Codex, Chrome qua Computer Use, Vite local, Playwright, Vitest và lệnh lint/build web.
+
+### Mục đích
+
+Chỉnh phần tạo bộ theo mẫu của nhóm sau khi PM không hài lòng với bản local đã làm.
+
+### Prompt
+
+Tóm lược: PM cho biết phần tạo bộ chưa ổn, yêu cầu xem website mẫu của nhóm rồi làm theo. Lượt xem đầu bị dừng do phím Escape, Codex đã dừng. PM yêu cầu tiếp tục và lượt sau được thực hiện theo đúng mẫu https://dayora-iota.vercel.app/tao-bo.
+
+### Kết quả đề xuất
+
+Đã quan sát mẫu ở desktop, form trái/AI gọn, danh sách món giữa và tổng tiền phải. Mở danh sách đổi món của mẫu thấy ảnh, giá và đánh dấu lựa chọn hiện tại. Lần gọi AI trên mẫu trả bận, không coi là phản hồi AI thành công. Đã sửa KitAiPrompt, CSS riêng và bố cục KitBuilderPage để theo cấu trúc mẫu. Tóm tắt mở khi cần, đồ mang sẵn thu gọn, hỏi bổ sung lần lượt, nhập tiếp bằng Enter, Shift+Enter xuống dòng. Dòng sản phẩm gọn, số lượng/giá bên phải, lựa chọn đổi món có ảnh và giá. Giữ context, fallback, tính đủ đồ mang sẵn và các nghiệp vụ khác. Backend không thay đổi trong lượt chỉnh này. Cập nhật tài liệu và giữ bộ ảnh cũ như lịch sử.
+
+### Phản biện
+
+Liêm đã bác bố cục vùng AI rộng ở đầu trang. Chỉ đạo mới được áp dụng thay hướng trình bày đó, không tự ghi bản cũ hay bản mới được PM nghiệm thu. Không bỏ chức năng đồ mang sẵn chỉ vì mẫu không có form tương ứng. Không gán chất lượng bộ mô phỏng local thành chất lượng Gemini thật.
+
+### Quyết định của nhóm
+
+PM cho phép làm theo phần tạo bộ của mẫu và tiếp tục sau thao tác dừng. Quyết định không yêu cầu thêm vòng QA của đợt cải thiện vẫn được giữ, không sửa ca hay nhật ký QA. Không tự commit/push/merge/deploy. Chưa có xác nhận PM đã thử và chấp nhận bản local lần này.
+
+### Người kiểm tra
+
+Codex: 24/24 UI desktop/mobile, 29/29 unit web, lint/build web và strict contract đều đạt. Đọc ảnh kiểm tra bố cục và mở localhost trực tiếp: form nhận 4 người/800k/đồ có sẵn, câu tiếp đổi 6 người vẫn giữ ngân sách 800000. Backend không đổi từ lần 591/591 đã ghi ở mục 002, không chạy lại các test không liên quan.
+
+### Kiểm tra và minh chứng
+
+Nguồn mẫu https://dayora-iota.vercel.app/tao-bo, bản local http://127.0.0.1:4180/tao-bo. Bằng chứng phiên bản mới tại docs/testing/evidence/kit-ai-reference-20261215. Nhánh feat/kit-ai-experience-20261215, chưa commit. Giữ nguyên kit-ai.spec.ts của QA, TEST-CASES.md, log Ngọc, kit-engine và KitService bằng đối chiếu Git. Chỉ kiểm thử UI/API mẫu và mô phỏng, chưa gọi Gemini thật do thiếu key local. Không chạm dữ liệu QA/production.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-005
+
+* Thời gian ghi: 2026-12-15T23:41:12.011+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phản biện / Điều chỉnh giao diện / Tự kiểm
+* Liên quan: LIEM-20261215-AI-UX-7B31-004
+
+### Công cụ
+
+Codex, Vite local, Playwright, Vitest và lệnh lint/build web.
+
+### Mục đích
+
+Chỉnh riêng khung AI của Kit Builder cho giống ảnh mẫu do PM cung cấp. Giữ các khu vực khác mà PM cho biết đã ổn.
+
+### Prompt
+
+Tóm lược: PM gửi ảnh mẫu có tiêu đề Kể chuyến đi của bạn và nút Điền giúp tôi, đối chiếu với bản hiện tại có Trao đổi tiếp với AI, Cập nhật bộ, Làm mới và thông tin bổ sung trong khung. Yêu cầu sửa khung theo mẫu, các phần còn lại đã ổn.
+
+### Kết quả đề xuất
+
+Đã sửa KitAiPrompt.tsx và kit-ai-prompt.css để giữ tiêu đề, placeholder, hướng dẫn và nhãn nút theo mẫu trước/sau khi gửi. Chuyển câu hỏi và tóm tắt ra ngoài khung xanh, Làm mới vào phần tóm tắt mở rộng. Giữ thông báo thành công cho công cụ đọc màn hình. Căn tiêu đề một dòng ở cột hẹp và cỡ chữ trên điện thoại. Cập nhật kiểm tra UI riêng, biên bản kỹ thuật, nội dung gợi ý báo cáo và changelog. Bộ ảnh và JSON mới tại docs/testing/evidence/kit-ai-card-20261215.
+
+### Phản biện
+
+Liêm cho biết bản trước còn khác mẫu ở khung AI và các phần khác đã ổn. Không tiếp tục sửa bố cục KitBuilderPage hoặc nghiệp vụ trong lượt này. Không chỉ sửa chữ rồi bỏ kiểm tra nhập tiếp, làm mới và ngữ cảnh. Thông tin mở rộng vẫn có thể mở khi cần, không bị xóa chức năng.
+
+### Quyết định của nhóm
+
+PM yêu cầu chỉnh đúng khung theo hai ảnh cung cấp. Giữ quyết định không giao thêm QA cho phần bổ sung này. Chưa có xác nhận PM đã kiểm tra hoặc chấp nhận runtime phiên bản vừa chỉnh. Không tự commit, push hoặc triển khai.
+
+### Người kiểm tra
+
+Codex: 26/26 UI ở desktop/mobile, 29/29 unit web, lint/build web và diff check đạt. Đã xem ảnh khung trước/sau khi gửi, xác minh tiêu đề một dòng, nút giữ nhãn và Làm mới chỉ xuất hiện trong tóm tắt mở rộng. Backend và các tệp được bảo vệ không thay đổi ở lượt này. Kết quả backend trước đó không được coi là lượt chạy mới.
+
+### Kiểm tra và minh chứng
+
+Nhánh feat/kit-ai-experience-20261215, base 8b28f068ab95528745fb81561bdda509d3db4d86. Minh chứng mới tại docs/testing/evidence/kit-ai-card-20261215/verification.json và ui-results.json. Localhost http://127.0.0.1:4180/tao-bo dùng AI và dữ liệu mẫu, không gọi Gemini thật hoặc ghi dữ liệu ngoài. Giữ nguyên kit-ai.spec.ts, TEST-CASES.md, log Ngọc, kit-engine và KitService bằng Git diff. Giữ nguyên lịch sử log và bộ ảnh phiên bản trước.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-006
+
+* Thời gian ghi: 2026-12-16T00:02:53.845+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / Rà soát bàn giao / Chuẩn bị commit và push
+* Liên quan: LIEM-20261215-AI-UX-7B31-005
+
+### Công cụ
+
+Codex, Git và GitHub CLI.
+
+### Mục đích
+
+Đóng gói và đẩy nhánh cải thiện trải nghiệm Kit Builder đã trình bày theo yêu cầu của PM, giữ nguyên thay đổi của thành viên khác.
+
+### Prompt
+
+Nguyên văn: “oke á, giờ commit r push lên nha”.
+
+### Kết quả đề xuất
+
+Đã rà phạm vi thay đổi, tài liệu, ảnh local và kết quả kiểm tra. Đối chiếu lại origin/main thành công tại 8b28f06, không có commit mới cần tích hợp. Kiểm tra các PR QA đang mở và giữ riêng phạm vi của các PR đó. Cập nhật xác nhận PM vào DECISIONS, PROGRESS và biên bản Kit AI. Chuẩn bị stage đúng danh sách mã nguồn, kiểm tra mới, tài liệu và ba bộ ảnh trong đợt Kit AI. Commit/push sẽ được xác nhận bằng kết quả Git thực tế, không ghi trước mã commit chưa tồn tại.
+
+### Phản biện
+
+Lần fetch đầu bị ngắt kết nối, đã thử lại thành công bằng HTTP/1.1. Không đổi cấu hình Git toàn cục. Không sửa tệp QA hoặc gộp PR tài liệu của người khác. Kết quả mô phỏng vẫn được ghi là mô phỏng, không gọi là kiểm thử Gemini thật. Chỉ đạo commit/push không đồng nghĩa cho phép tự triển khai hoặc merge main.
+
+### Quyết định của nhóm
+
+Liêm đồng ý giao diện được trình bày ở mục 005 và cho phép commit/push phần Kit AI. Giữ nguyên quyết định không cần vòng QA bổ sung cho đợt này. Không sửa hay đóng các task/PR QA và không tắt CI.
+
+### Người kiểm tra
+
+Codex rà Git diff và xác nhận các tệp được bảo vệ không thay đổi. Mốc kiểm tra gần nhất: UI 26/26, unit web 29/29, lint/build web đạt. Backend 591/591 và contract strict đạt thuộc lượt đã ghi trước, không chạy lại chỉ vì bàn giao Git. PM đã chấp nhận giao diện và chỉ đạo commit/push, không suy PM đã kiểm tra mô hình AI thật.
+
+### Kiểm tra và minh chứng
+
+Nhánh feat/kit-ai-experience-20261215, base 8b28f068ab95528745fb81561bdda509d3db4d86. Minh chứng hiện tại tại docs/testing/evidence/kit-ai-card-20261215. Bảo vệ kit-ai.spec.ts, log Ngọc, TEST-CASES.md, kit-engine và KitService bằng Git diff. Không stage .env, script preview ngoài repo, node_modules hoặc kết quả build. Giữ nguyên mọi mục log cũ và thay đổi ở checkout Desktop. Trạng thái push được báo theo đầu nhánh GitHub sau thao tác, không ghi trước kết quả.
 ## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-001
 
 * Thời gian ghi: 2026-12-15T16:27:59+07:00

@@ -119,3 +119,16 @@ PM xác nhận README ổn và yêu cầu rà tài liệu còn lệch, giữ ngu
 ### Bàn giao tài liệu bằng PR riêng
 
 PM chấp nhận README/tài liệu và yêu cầu commit, push, tạo PR. Nhánh docs/readme-handoff-20261216 xuất phát từ main 6aef82c, giữ nguyên code và dữ liệu QA vừa tích hợp trên main. Phần Kit AI giữ tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013), các liên kết minh chứng của tính năng trỏ tới commit 8ebd878 để không tạo liên kết nội bộ hỏng trước khi merge. Không tự merge hoặc triển khai. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-010.
+## Cải thiện trải nghiệm Kit AI — 15/12/2026
+
+Phạm vi PM đã chấp thuận gồm giữ nhu cầu qua câu tiếp nối, hỏi lại thông tin thiếu, tóm tắt có thể chỉnh và thể hiện đồ mang sẵn đã đáp ứng đủ. Triển khai trong checkout/nhánh riêng feat/kit-ai-experience-20261215 từ main 8b28f06. Kết quả tự kiểm được ghi trong [biên bản kỹ thuật](testing/KIT-AI-EXPERIENCE.md), không cộng vào kết quả QA của Ngọc. Theo yêu cầu trực tiếp của PM, không giao thêm vòng QA cho đúng đợt này. Trạng thái commit/push/triển khai chỉ ghi khi đã thực hiện, không suy từ việc code và test local đã có.
+
+
+### Phản hồi PM về bản local Kit AI
+
+PM yêu cầu chỉnh theo phần tạo bộ trên dayora-iota thay vì vùng AI rộng đã đề xuất. Bản local đã đổi thành form/AI gọn bên trái, danh sách món và tổng tiền cạnh nhau, tóm tắt mở theo nhu cầu. Có 24/24 ca UI cho phiên bản này, giữ unit web 29/29 và backend từ mốc 591/591. Tài liệu và minh chứng phiên bản mới dẫn tại [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). PM chưa xác nhận đã thử và chấp nhận bản sửa sau phản hồi. Không push, merge hoặc triển khai.
+
+
+### Bàn giao nhánh Kit AI theo yêu cầu PM
+
+Liêm đã chấp nhận khung AI theo mẫu và cho phép commit/push. Phạm vi bàn giao gồm xử lý ngữ cảnh, hỏi bổ sung, tóm tắt, giải thích đồ đã mang đủ và bố cục theo mẫu. Kiểm tra cuối: UI 26/26, unit web 29/29, lint/build web đạt. Mốc backend 591/591 thuộc lượt xử lý trước, không ghi thành kiểm tra Gemini thật. Nhánh xuất phát từ main 8b28f06, đã đối chiếu lại origin/main trước commit. Giữ riêng các PR QA và phần tài liệu catalog đang mở. Nhật ký LIEM-20261215-AI-UX-7B31-006 ghi yêu cầu bàn giao, trạng thái thực tế của commit/push được xác nhận bằng kết quả Git.
