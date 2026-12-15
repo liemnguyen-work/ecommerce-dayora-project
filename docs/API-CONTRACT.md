@@ -195,6 +195,7 @@ không tự sắp xếp lại danh sách bestseller.
 | `endsAt` | `DateTime` | không |
 | `isActive` | `Boolean` | không |
 | `usages` | `VoucherUsage[]` (quan hệ) | không |
+| `promotions` | `Promotion[]` (quan hệ) | không |
 
 ### VoucherUsage
 
@@ -216,6 +217,10 @@ không tự sắp xếp lại danh sách bestseller.
 | `id` | `String` | không |
 | `title` | `String` | không |
 | `subtitle` | `String` | có |
+| `description` | `String` | có |
+| `terms` | `String` | có |
+| `voucherId` | `String` | có |
+| `voucher` | `Voucher` (quan hệ) | có |
 | `imageUrl` | `String` | có |
 | `linkUrl` | `String` | có |
 | `sortOrder` | `Int` | không |
@@ -420,6 +425,7 @@ Phần trăm giảm là thông tin UI suy từ cùng SKU được chọn hiển 
 - `GET /products`
 - `GET /products/:slug`
 - `GET /products/:slug/reviews`
+- `GET /promotions/:id`
 - `GET /promotions`
 - `GET /reviews/reviewable`
 - `PATCH /admin/categories/:id`
@@ -707,6 +713,16 @@ sắp xếp `startsAt` DESC, `id` ASC và có alias `link`.
 
 Request JSON sai cú pháp hoặc dữ liệu không hợp lệ
 theo DTO và ValidationPipe trả HTTP 400.
+## Chi tiết ưu đãi và liên kết voucher — 16/12/2026
+
+`GET /promotions/:id` công khai, chỉ trả chương trình isActive, đã bắt đầu và chưa hết hạn. Chương trình tắt/chưa bắt đầu/hết hạn/không tồn tại trả 404. Trả id/title/subtitle/description/terms/imageUrl/linkUrl/startsAt/endsAt và voucher tùy chọn. Không thay response của GET /promotions đang phục vụ trang chủ.
+
+Voucher trả code, description, percentOff, amountOff, maxDiscount, minOrderValue, perUserLimit, startsAt, endsAt và available. available chỉ xét bật/tắt, thời gian và tổng lượt dùng, không kết luận khách cụ thể đủ điều kiện. Không trả User, VoucherUsage hoặc dữ liệu tài khoản. Điều kiện theo khách/giỏ vẫn kiểm tra ở checkout hiện có.
+
+POST/PATCH quản trị nhận thêm description tối đa 6000 ký tự, terms tối đa 4000 và voucherId tùy chọn. Các trường nhận null để xóa. Không gửi trường mới thì giữ dữ liệu cũ khi PATCH. voucherId khác null phải tồn tại, nếu không trả 400. Khóa ngoại tới Voucher dùng onDelete SetNull. Trang chi tiết render nội dung như text, không chạy HTML. link/linkUrl vẫn là liên kết nội bộ của chương trình, không phải route chi tiết do client tự tạo.
+
+Phải áp dụng migration bổ sung trước khi triển khai API sử dụng trường mới. Không tự chạy migration/seed lên QA hoặc production trong đợt xem thử. Giá giảm SKU vẫn dùng salePrice hiện có, không đổi công thức giá/voucher/checkout.
+
 ## Dữ liệu cho công cụ kiểm tra (không sửa tay)
 
 ```json contract-data
@@ -1293,6 +1309,12 @@ theo DTO và ValidationPipe trả HTTP 400.
     "list": true,
     "optional": false,
     "relation": true
+   },
+   "promotions": {
+    "type": "Promotion",
+    "list": true,
+    "optional": false,
+    "relation": true
    }
   },
   "VoucherUsage": {
@@ -1346,6 +1368,30 @@ theo DTO và ValidationPipe trả HTTP 400.
    }
   },
   "Promotion": {
+   "description": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "terms": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "voucherId": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "voucher": {
+    "type": "Voucher",
+    "list": false,
+    "optional": true,
+    "relation": true
+   },
    "id": {
     "type": "String",
     "list": false,
@@ -2045,6 +2091,7 @@ theo DTO và ValidationPipe trả HTTP 400.
   "GET /products/:slug",
   "GET /products/:slug/reviews",
   "GET /promotions",
+  "GET /promotions/:id",
   "GET /reviews/reviewable",
   "PATCH /admin/categories/:id",
   "PATCH /admin/orders/:id/status",

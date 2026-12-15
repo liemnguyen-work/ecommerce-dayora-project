@@ -1,0 +1,49 @@
+/* Visual feedback on the public storefront only. No admin/checkout selectors. */
+.site-header :is(a, button), .home-hero-actions a, .home-hero-skip, .home-hero-kit a,
+.catalog-page :is(button, .catalog-card__detail), .about-action, .about-faq summary,
+.promotion-page :is(button, .promotion-primary), .home-sections :is(button, .home-shelf-more, .home-cta__actions a) {
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.catalog-page .catalog-card--open .catalog-image img { transition: transform 280ms ease; }
+.catalog-page .catalog-card--open .catalog-image { transition: box-shadow 220ms ease; }
+.catalog-page .catalog-card--open .catalog-card__link h3 { transition: color 180ms ease; }
+.about-page :is(.promise-card, .team-card) { transition: transform 220ms ease, box-shadow 220ms ease; }
+.about-page .about-story-image img { transition: transform 350ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .catalog-page .catalog-card--open .catalog-card__link:hover img { transform: scale(1.045); }
+  .catalog-page .catalog-card--open .catalog-card__link:hover .catalog-image { box-shadow: 0 12px 24px #23412e20; }
+  .catalog-page .catalog-card--open .catalog-card__link:hover h3, .catalog-card__detail:hover { color: #b13b30; }
+  .catalog-page .catalog-card--open button.catalog-quick-add:hover:not(:disabled) { background: #c8483c; transform: translateY(-2px); box-shadow: 0 8px 20px #c8483c35; }
+  .home-hero-actions a:first-child:hover, .about-action:hover, .promotion-page .promotion-primary:hover:not(:disabled), .catalog-page .catalog-ai-fields button:hover:not(:disabled), .catalog-page .catalog-filter-actions button:not(.catalog-clear-filters):hover:not(:disabled), .site-header__kit:hover, .home-cta__actions a:hover { background: #a93a30; color: #fffdf7; box-shadow: 0 0 0 5px #c8483c20, 0 12px 28px #c8483c35; transform: translateY(-2px); }
+  .home-hero-actions a:last-child:hover { color: #f2c14e; transform: translateX(3px); }
+  .home-hero-kit a:hover, .about-faq summary:hover { color: #a93a30; }
+  .about-page :is(.promise-card, .team-card):hover { transform: translateY(-4px); box-shadow: 0 12px 24px #23412e12; }
+  .about-page .about-story-image:hover img { transform: scale(1.035); }
+  .home-sections .home-shelf-filters button:hover { box-shadow: 0 0 0 3px #23412e15; transform: translateY(-2px); }
+  .home-sections .home-shelf-more:hover, .catalog-page .catalog-clear-filters:hover:not(:disabled) { background: #dde8c9; box-shadow: 0 6px 16px #23412e15; transform: translateY(-2px); }
+  .site-header a:not(.site-header__brand):hover, .site-header button:hover { box-shadow: 0 0 0 3px #23412e12; }
+}
+.catalog-page .catalog-card--open button.catalog-quick-add[data-state='added'] { background: #315c3e; }
+.catalog-page .catalog-card--open button.catalog-quick-add[data-state='adding'] { cursor: wait; }
+.catalog-page .catalog-card--open button.catalog-quick-add[data-state='added'] > span { animation: storefront-added 280ms ease-out; }
+.catalog-page .catalog-card__link:focus-visible, .about-action:focus-visible, .about-faq summary:focus-visible, .home-hero-kit a:focus-visible { outline: 3px solid #a96a12; outline-offset: 4px; }
+.catalog-page .catalog-card--open button.catalog-quick-add:active:not(:disabled), .home-hero-actions a:active, .about-action:active, .promotion-page .promotion-primary:active:not(:disabled), .catalog-page .catalog-ai-fields button:active:not(:disabled), .catalog-page .catalog-filter-actions button:active:not(:disabled), .site-header :is(a, button):active { transform: scale(.97); }
+@keyframes storefront-added { from { opacity: .4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .site-header :is(a, button), .home-hero-actions a, .home-hero-skip, .home-hero-kit a, .catalog-page :is(button, .catalog-card__detail, img), .about-action, .about-faq summary, .about-page :is(.promise-card, .team-card, img), .promotion-page :is(button, .promotion-primary), .home-sections :is(button, .home-shelf-more, .home-cta__actions a) { transition-duration: 0ms; }
+  .catalog-page .catalog-card--open :is(.catalog-card__link:hover img, button.catalog-quick-add:hover:not(:disabled), button.catalog-quick-add:active:not(:disabled)), .home-hero-actions a:is(:hover, :active), .about-action:is(:hover, :active), .about-page :is(.promise-card, .team-card):hover, .about-page .about-story-image:hover img, .site-header :is(a, button):active { transform: none; }
+  .catalog-page .catalog-card--open button.catalog-quick-add[data-state='added'] > span { animation: none; }
+}
+
+.storefront-back-top { position: fixed; right: 24px; bottom: calc(24px + var(--preview-banner-space, 0px)); z-index: 35; display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: #fffdf7; color: #23412e; box-shadow: 0 7px 20px #23412e25; cursor: pointer; transition: transform 180ms ease,box-shadow 180ms ease; }
+.storefront-back-top svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 2; }
+.storefront-back-top circle:first-child { stroke: #e0e5d9; }.storefront-back-top circle:last-child { stroke: #c8483c; }
+.storefront-back-top span { font-size: 1.2rem; }.storefront-back-top:focus-visible { outline: 3px solid #a96a12; outline-offset: 4px; }
+@media (hover:hover) and (pointer:fine) { .storefront-back-top:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #23412e38; } }
+.storefront-back-top:active { transform: scale(.97); }
+.home-hero-actions a:first-child, .about-action, .kit-try, .kit-preview-open, .home-cta__actions a, .site-header__kit { position: relative; overflow: hidden; }
+.home-hero-actions a:first-child::after, .about-action::after, .kit-try::after, .kit-preview-open::after, .home-cta__actions a::after, .site-header__kit::after { content: ''; position: absolute; inset: -30% auto -30% -60%; width: 35%; transform: skewX(-24deg); background: linear-gradient(90deg,transparent,#ffffff55,transparent); pointer-events:none; opacity:0; }
+@media (hover:hover) and (pointer:fine) { .home-hero-actions a:first-child:hover::after, .about-action:hover::after, .kit-try:hover::after, .kit-preview-open:hover::after, .home-cta__actions a:hover::after, .site-header__kit:hover::after { animation: storefront-shine 650ms ease; } }
+@keyframes storefront-shine { from { left:-60%;opacity:0; } 20% { opacity:1; } to { left:130%;opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .storefront-back-top { transition:none; }.storefront-back-top:is(:hover,:active) { transform:none; } .home-hero-actions a:first-child::after,.about-action::after,.kit-try::after,.kit-preview-open::after,.home-cta__actions a::after,.site-header__kit::after { display:none; } }

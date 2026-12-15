@@ -16,13 +16,14 @@ function ProductImage({ src, alt }: { src?: string | null; alt: string }) {
   );
 }
 
-const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string; showFrom?: boolean; quickAdd?: boolean; disabled?: boolean; onQuickAdd?: (product: Product) => Promise<void> }>(
-  function ProductCard({ product, search = '', showFrom = false, quickAdd = false, disabled = false, onQuickAdd }, ref) {
+const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string; showFrom?: boolean; quickAdd?: boolean; disabled?: boolean; onQuickAdd?: (product: Product) => Promise<void>; appearance?: 'default' | 'catalog' | 'shelf' }>(
+  function ProductCard({ product, search = '', showFrom = false, quickAdd = false, disabled = false, onQuickAdd, appearance = 'default' }, ref) {
     const { user, loading } = useAuth();
     const navigate = useNavigate();
     const [adding, setAdding] = useState(false);
     const [notice, setNotice] = useState('');
     const locked = useRef(false);
+    const openCard = appearance !== 'default';
     const productPath = `/san-pham/${encodeURIComponent(product.slug)}${search}`;
     const image = product.skus.find((sku) => sku.imageUrl)?.imageUrl;
     const sku = cardSku(product);
@@ -49,15 +50,16 @@ const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string;
     }
 
     return (
-      <article ref={ref} className="catalog-card">
+      <article ref={ref} className={openCard ? 'catalog-card catalog-card--open' : 'catalog-card'}>
         <Link to={`/san-pham/${encodeURIComponent(product.slug)}${search}`} className="catalog-card__link">
-          <ProductImage src={image} alt={product.name} />
-          <div className="catalog-card__body"><h3>{product.name}</h3></div>
+          <div className="catalog-card__media"><ProductImage src={image} alt={product.name} />{openCard && badge && <span className="product-discount">{badge}</span>}</div>
+          <div className="catalog-card__body">{openCard && <p className="catalog-card__category">{product.category.name}</p>}<h3>{product.name}</h3></div>
         </Link>
         <div className="catalog-card__footer">
-          {badge && <span className="product-discount">{badge}</span>}
+          {!openCard && badge && <span className="product-discount">{badge}</span>}
           {sku ? <p className="catalog-card__price"><span>{showFrom ? 'Từ ' : ''}{formatPrice(discounted ? sku.salePrice! : sku.price)}</span>{discounted && <del>{formatPrice(sku.price)}</del>}</p> : <p className="catalog-card__price">Giá đang cập nhật</p>}
-          {quickAdd && <button className="catalog-quick-add" type="button" aria-label={adding ? 'Đang thêm vào giỏ' : product.skus.length > 1 ? `Chọn biến thể ${product.name}` : `Thêm ${product.name} vào giỏ`} title={adding ? 'Đang thêm vào giỏ' : 'Thêm vào giỏ'} disabled={disabled || loading || adding || product.skus.length === 0 || (product.skus.length === 1 && (!product.skus[0].inStock || product.skus[0].availableStock <= 0))} onClick={() => void quickAddToCart()}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></button>}
+          {openCard && <Link to={productPath} className="catalog-card__detail" aria-label={'Xem chi tiết ' + product.name}><span aria-hidden="true">↗</span></Link>}
+          {quickAdd && <button className="catalog-quick-add" type="button" aria-busy={adding} data-state={adding ? 'adding' : notice === 'Đã thêm vào giỏ.' ? 'added' : 'idle'} aria-label={adding ? 'Đang thêm vào giỏ' : product.skus.length > 1 ? `Chọn biến thể ${product.name}` : `Thêm ${product.name} vào giỏ`} title={adding ? 'Đang thêm vào giỏ' : 'Thêm vào giỏ'} disabled={disabled || loading || adding || product.skus.length === 0 || (product.skus.length === 1 && (!product.skus[0].inStock || product.skus[0].availableStock <= 0))} onClick={() => void quickAddToCart()}>{openCard ? <span>{adding ? 'Đang thêm…' : notice === 'Đã thêm vào giỏ.' ? '✓ Đã thêm vào giỏ' : '+ Thêm vào giỏ'}</span> : <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 4h2l2 11h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>}</button>}
         </div>
         {notice && <p className="catalog-card__notice" role="status">{notice}</p>}
       </article>

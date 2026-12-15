@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import StaggeredText from '../components/home/StaggeredText';
 import HomeSections from '../components/home/HomeSections';
+import { HeroNumbers, HeroKitExample } from '../components/home/HeroOverview';
 import './home-hero.css';
 
 function HeroPosterOverlay() {
@@ -53,19 +54,20 @@ export default function HomePage() {
         )}
         {(ready || !introPlaying) && <HeroPosterOverlay />}
         {ready ? (
-          <div className="home-hero-copy">
-            <p className="home-hero-eyebrow">PICNIC · HẸN HÒ · ĐI BIỂN</p>
+          <div className="home-hero-copy"><div className="home-hero-main">
+            <p className="home-hero-eyebrow">Đồ dùng cho chuyến đi trong ngày</p>
             <h1 aria-label="Gói gọn đồ dùng, mở trọn cuộc vui.">
               <StaggeredText text="Gói gọn đồ dùng," />
               <br />
-              <StaggeredText text="mở trọn cuộc vui." offset={0.4} />
+              <StaggeredText text="mở trọn" offset={0.4} />{' '}<span className="home-hero-mark"><StaggeredText text="cuộc vui." offset={0.6} /></span>
             </h1>
-            <p>Chuẩn bị cho chuyến đi trong ngày theo cách thật nhẹ nhàng.</p>
+            <p>Chọn chuyến đi và số người, DAYORA gợi ý đủ thảm, bình, hộp cho cả nhóm. Muốn tự chọn từng món cũng được.</p>
             <div className="home-hero-actions">
               <Link to="/tao-bo">Tạo bộ cho chuyến đi <span aria-hidden="true">→</span></Link>
-              <Link to="/san-pham">Xem sản phẩm</Link>
+              <Link to="/san-pham">Xem tất cả sản phẩm</Link>
             </div>
-          </div>
+            <HeroNumbers />
+          </div><HeroKitExample /></div>
         ) : (
           <button className="home-hero-skip" type="button" onClick={finish}>Bỏ qua giới thiệu <span aria-hidden="true">→</span></button>
         )}

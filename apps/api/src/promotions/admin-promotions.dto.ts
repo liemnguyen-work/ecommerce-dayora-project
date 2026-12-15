@@ -1,6 +1,9 @@
 import { IsBoolean, IsDateString, IsInt, IsOptional, IsString, Length, Matches, MaxLength, Min } from 'class-validator';
 
 export class PromotionDto {
+  @IsOptional() @IsString() @MaxLength(6000) description?: string | null;
+  @IsOptional() @IsString() @MaxLength(4000) terms?: string | null;
+  @IsOptional() @IsString() @Length(1, 100) voucherId?: string | null;
   @IsOptional() @IsString() @Length(1, 120) title?: string;
   @IsOptional() @IsString() @MaxLength(2000) subtitle?: string | null;
   @IsOptional() @IsString() @MaxLength(2000) imageUrl?: string | null;

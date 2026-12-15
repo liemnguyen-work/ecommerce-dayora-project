@@ -1,0 +1,18 @@
+{
+  "before": {
+    "html": "<button type=\"button\" class=\"quick-add-button\" aria-label=\"Thêm Bình nước cá nhân 500 ml vào giỏ\">+ Thêm vào giỏ</button>",
+    "parent": "<div class=\"quick-add\"><button type=\"button\" class=\"quick-add-button\" aria-label=\"Thêm Bình nước cá nhân 500 ml vào giỏ\">+ Thêm vào giỏ</button></div>",
+    "background": "rgb(35, 65, 46)",
+    "transform": "none",
+    "transition": "background-color 1e-05s ease-out, transform 1e-05s cubic-bezier(0.2, 0.7, 0.2, 1)"
+  },
+  "hover": {
+    "background": "rgb(200, 72, 60)",
+    "transform": "none",
+    "shadow": "none"
+  },
+  "active": {
+    "transform": "matrix(0.97, 0, 0, 0.97, 0, 0)",
+    "background": "rgb(200, 72, 60)"
+  }
+}

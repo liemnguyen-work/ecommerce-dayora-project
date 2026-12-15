@@ -743,7 +743,26 @@ function Vouchers() {
   );
 }
 
+type PromotionVoucher = { id: string; code: string };
+
+function PromotionDetailsFields({ promotion }: { promotion?: PromotionItem }) {
+  const [search, setSearch] = useState('');
+  const [selected, setSelected] = useState(promotion?.voucherId ?? '');
+  const { data, error } = useLoad<PromotionVoucher[] | { items: PromotionVoucher[] }>('/admin/vouchers' + (search.trim() ? '?' + new URLSearchParams({ q: search.trim() }) : ''));
+  const vouchers = data ? Array.isArray(data) ? data : data.items : [];
+  return <>
+    <label className="grid gap-1 sm:col-span-2">Nội dung ưu đãi<textarea name="description" className="admin-input !w-full" defaultValue={promotion?.description ?? ''} maxLength={6000} rows={4} /></label>
+    <label className="grid gap-1 sm:col-span-2">Điều kiện chương trình<textarea name="terms" className="admin-input !w-full" defaultValue={promotion?.terms ?? ''} maxLength={4000} rows={3} /></label>
+    <label className="grid gap-1 sm:col-span-2">Tìm voucher<input type="search" className="admin-input !w-full" value={search} onChange={event => setSearch(event.target.value)} placeholder="Nhập mã nếu chưa thấy trong danh sách" /></label>
+    <label className="grid gap-1 sm:col-span-2">Voucher liên kết (tùy chọn)<select name="voucherId" className="admin-input !w-full" value={selected} onChange={event => setSelected(event.target.value)}><option value="">Không gắn mã giảm giá</option>{selected && !vouchers.some(item => item.id === selected) && <option value={selected}>Giữ voucher đã chọn</option>}{vouchers.map(item => <option key={item.id} value={item.id}>{item.code}</option>)}</select></label>
+    {error && <p role="alert" className="text-berry sm:col-span-2">Chưa tải được danh sách voucher. Mã đã liên kết vẫn được giữ khi lưu.</p>}
+  </>;
+}
+
 type PromotionItem = {
+  description?: string | null;
+  terms?: string | null;
+  voucherId?: string | null;
   id: string;
   title: string;
   subtitle: string | null;
@@ -769,7 +788,7 @@ function PromotionEdit({ promotion, onSaved }: { promotion: PromotionItem; onSav
     const from = String(values.get('startsAt') ?? '');
     const to = String(values.get('endsAt') ?? '');
     if (!title || (link && !validPromotionLink(link)) || (from && to && new Date(from).getTime() >= new Date(to).getTime())) { setError('Kiểm tra tiêu đề, liên kết nội bộ và khoảng thời gian.'); return; }
-    const body: Record<string, string | null> = { title, subtitle: subtitle || null, link: link || null };
+    const body: Record<string, string | null> = { title, subtitle: subtitle || null, link: link || null, description: String(values.get('description') ?? '').trim() || null, terms: String(values.get('terms') ?? '').trim() || null, voucherId: String(values.get('voucherId') ?? '') || null };
     if (from !== localDateTime(promotion.startsAt)) body.startsAt = from ? new Date(from).toISOString() : null;
     if (to !== localDateTime(promotion.endsAt)) body.endsAt = to ? new Date(to).toISOString() : null;
     lock.current = true; setSaving(true); setError('');
@@ -779,8 +798,8 @@ function PromotionEdit({ promotion, onSaved }: { promotion: PromotionItem; onSav
   }
   return <details className="mt-2"><summary className="cursor-pointer font-semibold">Sửa khuyến mãi</summary><form onSubmit={event => { void save(event); }} className="mt-3 grid gap-3 sm:grid-cols-2">
     <label className="grid gap-1">Tiêu đề<input name="title" className="admin-input !w-full" defaultValue={promotion.title} maxLength={120} required /></label><label className="grid gap-1">Mô tả ngắn<input name="subtitle" className="admin-input !w-full" defaultValue={promotion.subtitle ?? ''} maxLength={2000} /></label>
-    <label className="grid gap-1">Liên kết nội bộ<input name="link" className="admin-input !w-full" defaultValue={promotion.link ?? ''} maxLength={2000} /></label><label className="grid gap-1">Bắt đầu<input name="startsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.startsAt)} /></label><label className="grid gap-1">Hết hạn<input name="endsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.endsAt)} /></label>
-    <p className="text-sm sm:col-span-2">Để trống thời gian hoặc liên kết để bỏ giới hạn. Thời gian theo múi giờ trên máy.</p><button type="submit" className="admin-button" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu khuyến mãi'}</button>{error && <p role="alert" className="text-berry">{error}</p>}
+    <label className="grid gap-1">Liên kết sản phẩm của chương trình<input name="link" className="admin-input !w-full" defaultValue={promotion.link ?? ''} maxLength={2000} /></label><label className="grid gap-1">Bắt đầu<input name="startsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.startsAt)} /></label><label className="grid gap-1">Hết hạn<input name="endsAt" type="datetime-local" step="1" className="admin-input !w-full" defaultValue={localDateTime(promotion.endsAt)} /></label>
+    <PromotionDetailsFields promotion={promotion} /><p className="text-sm sm:col-span-2">Để trống thời gian hoặc liên kết để bỏ giới hạn. Thời gian theo múi giờ trên máy.</p><button type="submit" className="admin-button" disabled={saving}>{saving ? 'Đang lưu…' : 'Lưu khuyến mãi'}</button>{error && <p role="alert" className="text-berry">{error}</p>}
   </form></details>;
 }
 
@@ -789,6 +808,7 @@ function Promotions() {
   const [sending, setSending] = useState(false);
   const [msg, setMsg] = useState('');
   const [actionError, setActionError] = useState('');
+  const [formVersion, setFormVersion] = useState(0);
   const pending = useRef(false);
   const items = data ? (Array.isArray(data) ? data : data.items) : [];
 
@@ -842,9 +862,10 @@ function Promotions() {
     try {
       await api('/admin/promotions', {
         method: 'POST',
-        body: JSON.stringify({ title, ...(subtitle ? { subtitle } : {}), ...(link ? { link } : {}), startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString() }),
+        body: JSON.stringify({ title, description: String(values.get('description') ?? '').trim() || null, terms: String(values.get('terms') ?? '').trim() || null, voucherId: String(values.get('voucherId') ?? '') || null, ...(subtitle ? { subtitle } : {}), ...(link ? { link } : {}), startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString() }),
       });
       form.reset();
+      setFormVersion(value => value + 1);
       setMsg('Đã tạo khuyến mãi.');
       await reload();
     } catch (error: unknown) {
@@ -862,9 +883,9 @@ function Promotions() {
           <legend className="px-2 font-semibold">Tạo khuyến mãi</legend>
           <label className="grid gap-1">Tiêu đề<input name="title" required minLength={3} maxLength={120} className="admin-input !w-full" /></label>
           <label className="grid gap-1">Mô tả ngắn (tùy chọn)<input name="subtitle" maxLength={2000} className="admin-input !w-full" /></label>
-          <label className="grid gap-1">Liên kết nội bộ (tùy chọn)<input name="link" pattern="/.*" maxLength={2000} placeholder="/san-pham" className="admin-input !w-full" /></label>
+          <label className="grid gap-1">Liên kết sản phẩm của chương trình (tùy chọn)<input name="link" pattern="/.*" maxLength={2000} placeholder="/san-pham" className="admin-input !w-full" /></label>
           <label className="grid gap-1">Ngày hết hạn<input name="endsAt" type="date" required aria-describedby="promotion-date-help" className="admin-input !w-full" /></label>
-          <p id="promotion-date-help" className="text-sm sm:col-span-2">Bắt đầu ngay; hết hạn lúc 00:00 ngày đã chọn theo múi giờ trên máy.</p>
+          <PromotionDetailsFields key={formVersion} /><p id="promotion-date-help" className="text-sm sm:col-span-2">Bắt đầu ngay; hết hạn lúc 00:00 ngày đã chọn theo múi giờ trên máy.</p>
           <button type="submit" className="admin-button sm:col-span-2">{sending ? 'Đang xử lý…' : 'Tạo khuyến mãi'}</button>
         </fieldset>
       </form>
@@ -879,7 +900,7 @@ function Promotions() {
             <thead><tr>{['Tiêu đề', 'Liên kết', 'Hết hạn', 'Bật/Tắt'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{items.map(promotion => (
               <Fragment key={promotion.id}><tr>
-                <th scope="row" data-label="Tiêu đề"><span className="block font-semibold">{promotion.title}</span><span className="block text-sm font-normal">{promotion.subtitle}</span></th>
+                <th scope="row" data-label="Tiêu đề"><Link to={`/uu-dai/${encodeURIComponent(promotion.id)}`} className="block font-semibold underline underline-offset-4">{promotion.title}</Link><span className="block text-sm font-normal">{promotion.subtitle}</span></th>
                 <td data-label="Liên kết">{promotion.link ? validPromotionLink(promotion.link)
                   ? <Link to={promotion.link} className="break-all underline underline-offset-4">{promotion.link}</Link>
                   : 'Liên kết không hợp lệ' : 'Không có liên kết'}</td>

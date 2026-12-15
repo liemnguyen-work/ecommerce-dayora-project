@@ -1,0 +1,82 @@
+[
+  {
+    "width": 320,
+    "page": "home",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 320,
+    "page": "about",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 320,
+    "page": "catalog",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 390,
+    "page": "home",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 390,
+    "page": "about",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 390,
+    "page": "catalog",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 768,
+    "page": "home",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 768,
+    "page": "about",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 768,
+    "page": "catalog",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1440,
+    "page": "home",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1440,
+    "page": "about",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1440,
+    "page": "catalog",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1918,
+    "page": "home",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1918,
+    "page": "about",
+    "horizontalOverflow": false
+  },
+  {
+    "width": 1918,
+    "page": "catalog",
+    "horizontalOverflow": false
+  },
+  {
+    "touch": true,
+    "addFeedback": true,
+    "faq": true
+  }
+]

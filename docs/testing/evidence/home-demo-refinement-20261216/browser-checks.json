@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "errors": [],
+      "assets": [],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "errors": [],
+      "assets": [],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "errors": [],
+      "assets": [],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1366,
+      "hover": {
+        "color": "rgb(35, 65, 46)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "ctaHover": {
+        "background": "rgb(177, 59, 48)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)"
+      },
+      "errors": [],
+      "assets": [],
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1918,
+      "hover": {
+        "color": "rgb(35, 65, 46)",
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      "ctaHover": {
+        "background": "rgb(177, 59, 48)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)"
+      },
+      "errors": [],
+      "assets": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "typingAndReplay": true
+}

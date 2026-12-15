@@ -30,6 +30,34 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 | 11/12/2026 | Lưu riêng bài tập và cấu hình công cụ cũ; cập nhật tài liệu theo Codex | Liêm yêu cầu repo tập trung vào đồ án DAYORA | ZIP 155 tệp đã kiểm; giữ apps, lịch sử Git, log cũ và 88 task; bỏ kiểm Buổi 2; link GitHub Pages bài tập có thể ngừng khi merge. Xem [ghi nhận lưu trữ](history/HOMEWORK-ARCHIVE.md). Chưa commit/push hoặc nghiệm thu web | Liêm đồng ý phạm vi; kết quả chờ Liêm review |
 
 
+## 16/12/2026 — Trang chi tiết ưu đãi và danh sách giá giảm
+
+Theo PM, thêm /uu-dai/:id và API detail, nối nội dung/điều kiện/voucher quản trị, giữ response list cũ. Migration thêm ba cột nullable và FK tới Voucher. Chuẩn bị 8 SKU/6 Product có salePrice mẫu cùng script vận hành mặc định dry-run, seed chỉ đặt giá khi tạo mới. Không thay code QA, checkout hoặc công thức giá. [Biên bản](testing/PROMOTION-DETAIL.md). Bản local chờ PM duyệt, chưa push/deploy hoặc áp DB.
+
+
+## 16/12/2026 — Bổ sung hai ưu đãi và chỉnh catalog theo mẫu
+
+Thêm dữ liệu Giữ mát cho ngày đi chơi (PICNIC50K/GN) và Uống mát, mang gọn (DAYORA10/BL). Nối bằng Promotion/Voucher hiện có, không tạo luật giảm riêng theo nhóm. Catalog có kiểu thẻ không khung trắng, giá gạch gọn và nút thêm giỏ rộng, giữ kiểu thẻ mặc định ở trang khác. Căn giữa mã voucher. [Minh chứng](testing/PROMOTION-CATALOG-REFINEMENT.md). Chưa commit/push/deploy hoặc ghi DB thật.
+
+
+## 16/12/2026 — Banner, Về chúng tôi và phản hồi tương tác
+
+Theo PM, chỉnh banner chữ/nhấn vàng/số liệu API/ví dụ bốn người, bố cục Về chúng tôi theo web mẫu, giữ tám thành viên và FAQ. Thêm hover/pressed/focus công khai cùng phản hồi thêm giỏ chỉ sau response thành công. Giữ nghiệp vụ, QA và các thay đổi ưu đãi trước đó. [Biên bản](testing/STOREFRONT-EXPERIENCE.md). Bản local chưa commit/push/deploy.
+
+
+## 16/12/2026 — Hoàn tất phần dưới trang chủ, FAQ và bản gom
+
+Đồng bộ marquee/story/kit demo/shelf/trips/offers/CTA/footer với mẫu, giữ Bán chạy và ba ưu đãi. Bốn FAQ đúng mẫu, accordion có aria và animation. Giữ dữ liệu Kit mẫu cùng cảnh báo, không thay engine. Thêm preview portable loopback-only. PM yêu cầu gom ưu đãi/catalog/hover/banner/About và tài liệu trong một đợt commit/push/PR. [Bàn giao mới nhất](testing/STOREFRONT-DELIVERY.md).
+
+
+## 16/12/2026 — Chốt Kit demo và kiểu câu chuyện trang chủ
+
+Theo ảnh PM, thay snapshots minh họa bằng ba bộ món thiết yếu không có thẻ tùy chọn rỗng, tính tiền theo từng món và ghi rõ giá minh họa. Khối story dùng nền xanh nhạt/số bước lớn/ảnh ngang của bản cũ cùng tương tác cuộn và tab hiện tại. Giữ backend và QA, push tiếp cùng nhánh PR #1015 theo chỉ đạo Liêm. [Phạm vi và kiểm tra](testing/HOME-DEMO-REFINEMENT.md).
+
+
+## 16/12/2026 — Điều hướng/menu, bìa và nút về đầu trang
+
+Theo ảnh PM, header/menu chung dùng logo/nút tròn/panel phải, giữ tài khoản/giỏ/quyền ADMIN. Chỉ trang chủ có header trong suốt trên bìa, cuộn đổi nền sáng. Back-to-top đặt chung tại App, bỏ instance trùng. Tiêu đề tab dùng dấu -. Sửa wrap email ở màn hình 320 px, không đổi nội dung chính sách. Tiếp tục cùng PR #1015. [Minh chứng](testing/NAVIGATION-REFINEMENT.md).
 ## 15/12/2026 — Cải thiện trải nghiệm Kit AI
 
 PM Liêm chấp thuận giữ ngữ cảnh, hỏi bổ sung, tóm tắt nhu cầu có thể chỉnh và phân biệt đã mang đủ với chưa chọn món. API ai-parse mở rộng context tùy chọn, giữ tương thích yêu cầu text-only và ai-chat. Không sửa engine tính bộ, giỏ, checkout, SePay, quản trị, schema hoặc cấu hình triển khai. Thêm kiểm thử độc lập, không sửa tệp QA. [Phạm vi, kết quả và lưu ý triển khai](testing/KIT-AI-EXPERIENCE.md).

@@ -30,12 +30,20 @@ export class AdminPromotionsService {
     }
   }
 
+  private async validateVoucher(id: string | null | undefined) {
+    if (id == null) return;
+    const voucher = await this.prisma.voucher.findUnique({ where: { id }, select: { id: true } });
+    if (!voucher) throw new BadRequestException('Mã giảm giá liên kết không tồn tại');
+  }
+
   async create(dto: PromotionDto) {
+    await this.validateVoucher(dto.voucherId);
     const linkUrl = this.resolveLink(dto);
     this.validate({ ...dto, linkUrl });
     const promotion = await this.prisma.promotion.create({
       data: {
         title: dto.title!.trim(), subtitle: dto.subtitle, imageUrl: dto.imageUrl?.trim(), linkUrl,
+        description: dto.description?.trim() || null, terms: dto.terms?.trim() || null, voucherId: dto.voucherId,
         startsAt: dto.startsAt == null ? dto.startsAt : new Date(dto.startsAt),
         endsAt: dto.endsAt == null ? dto.endsAt : new Date(dto.endsAt),
         isActive: dto.isActive, sortOrder: dto.sortOrder,
@@ -47,6 +55,7 @@ export class AdminPromotionsService {
   async update(id: string, dto: PromotionDto) {
     const current = await this.prisma.promotion.findUnique({ where: { id } });
     if (!current) throw new NotFoundException('Không tìm thấy khuyến mãi');
+    await this.validateVoucher(dto.voucherId);
     const linkUrl = this.resolveLink(dto);
     this.validate({
       title: dto.title === undefined ? current.title : dto.title,
@@ -58,6 +67,9 @@ export class AdminPromotionsService {
       where: { id },
       data: {
         title: dto.title?.trim(), subtitle: dto.subtitle, imageUrl: dto.imageUrl === null ? null : dto.imageUrl?.trim(), linkUrl,
+        ...(dto.description !== undefined ? { description: dto.description?.trim() || null } : {}),
+        ...(dto.terms !== undefined ? { terms: dto.terms?.trim() || null } : {}),
+        ...(dto.voucherId !== undefined ? { voucherId: dto.voucherId } : {}),
         startsAt: dto.startsAt == null ? dto.startsAt : new Date(dto.startsAt),
         endsAt: dto.endsAt == null ? dto.endsAt : new Date(dto.endsAt),
         isActive: dto.isActive, sortOrder: dto.sortOrder,

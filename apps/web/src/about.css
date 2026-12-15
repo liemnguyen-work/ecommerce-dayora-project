@@ -1,224 +1,53 @@
-.about-hero {
-  padding-block: 24px 64px;
-}
+.about-page { width: 90%; max-width: 1720px; margin: auto; padding: 48px 0 96px; color: #23412e; }
+.about-page section { min-width: 0; }
+.about-page h1, .about-page h2, .about-page h3 { font-weight: 800; }
+.about-page h2 { margin: 0 0 18px; font-size: clamp(1.7rem, 2.4vw, 2.4rem); line-height: 1.25; letter-spacing: -.025em; }
+.about-page p { line-height: 1.65; }
+.about-page .about-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: #b13b30; font-size: .85rem; font-weight: 600; }
+.about-page .about-eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; }
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: center; margin-bottom: 64px; }
+.about-hero h1 { margin: 0 0 24px; font-size: clamp(2.2rem, 4.3vw, 4.75rem); line-height: 1.15; letter-spacing: -.035em; }
+.about-mark { background: linear-gradient(transparent 65%, #f2c14e 65%, #f2c14e 95%, transparent 95%); border-radius: 4px; }
+.about-intro { max-width: 960px; margin: 0; color: #52665b; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.about-logo { display: block; width: min(100%, 270px); height: auto; justify-self: center; filter: drop-shadow(0 18px 20px #23412e20); }
+.about-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; margin: 0 0 90px; }
+.about-story-image { overflow: hidden; border-radius: 24px; }
+.about-story-image img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; }
+.about-story-content > p:not(.about-eyebrow) { margin: 0; color: #52665b; }
+.about-action { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; margin-top: 26px; padding: 10px 14px 10px 24px; border-radius: 999px; background: #c8483c; color: #fffdf7; font-weight: 700; text-decoration: none; box-shadow: 0 9px 22px #c8483c2b; }
+.about-action span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ffffff26; }
+.about-promises { margin-bottom: 90px; }
+.promise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 30px; }
+.promise-grid > div, .team-grid > div { min-width: 0; }
+.promise-card { height: 100%; padding: 28px; border-radius: 24px; background: #f5f2e8; }
+.promise-card h3 { margin: 0 0 14px; font-size: 1.2rem; }
+.promise-card p { margin: 0; color: #52665b; }
+.about-team { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr); gap: 64px; align-items: start; margin-bottom: 96px; }
+.about-section-intro p { max-width: 380px; margin: 0; color: #52665b; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.team-card { height: 100%; padding: 20px; border-radius: 22px; background: #f5f2e8; overflow-wrap: anywhere; }
+.team-avatar { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 50%; background: #dde8c9; font-weight: 800; font-size: 1.15rem; }
+.team-card h3 { margin: 0 0 5px; font-size: 1rem; }
+.team-card p { margin: 0; color: #52665b; font-size: .83rem; }
+.about-faq { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: 64px; }
+.about-faq-list { display: grid; gap: 12px; align-content: start; }
+.about-faq details { padding: 20px 24px; border-radius: 20px; background: #f5f2e8; }
+.about-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; list-style: none; cursor: pointer; }
+.about-faq summary::-webkit-details-marker { display: none; }
+.about-faq summary::after { content: '+'; display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fffdf7; font-weight: 700; }
+.about-faq details[open] summary::after { content: '−'; background: #dde8c9; }
+.about-faq details p { margin: 16px 0 0; color: #52665b; }
+@media (max-width: 1100px) { .about-hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 36px; } .about-team { grid-template-columns: 1fr; gap: 28px; } .about-split { gap: 36px; } }
+@media (max-width: 767px) { .about-page { width: calc(100% - 36px); padding-top: 32px; } .about-hero { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; } .about-logo { width: 170px; } .about-hero h1 { font-size: clamp(2rem, 7.6vw, 3rem); } .about-split, .about-faq { grid-template-columns: 1fr; gap: 28px; } .about-split, .about-promises, .about-team { margin-bottom: 56px; } .promise-grid { grid-template-columns: 1fr; gap: 14px; } .promise-card { padding: 24px; } .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .team-card { padding: 18px 16px; } .about-faq details { padding: 18px; } }
 
-.about-hero h1 {
-  font-size: clamp(44px, 4.6vw, 72px) !important;
-}
-
-.about-story-image img {
-  width: 100%;
-}
-
-/* DAYORA ABOUT — Card Styling */
-/* Task: PRJ-P1-PD-1.3 */
-
-.about-hero img {
-  display: block;
-  width: min(100%, 240px);
-  height: auto;
-  margin-inline: auto;
-  object-fit: contain;
-}
-
-.about-split {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 64px;
-  align-items: center;
-}
-
-.about-split > * {
-  min-width: 0;
-}
-
-.about-split img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 20px;
-}
-
-.about-promises,
-.about-team,
-.about-faq {
-  padding-block: 40px;
-}
-
-.promise-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-/* Khung cho ba lời hứa */
-.promise-grid > * {
-  min-width: 0;
-  padding: 24px;
-  background: #ffffff;
-  border: 1px solid var(--color-leaf);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgb(35 65 46 / 6%);
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-/* Khung cho tám thành viên */
-.team-grid > * {
-  min-width: 0;
-  padding: 20px 16px;
-  background: #ffffff;
-  border: 1px solid var(--color-leaf);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgb(35 65 46 / 6%);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.team-avatar {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: var(--color-leaf);
-  color: var(--color-ink);
-  font-weight: 800;
-}
-
-.about-faq {
-  max-width: 900px;
-  margin-inline: auto;
-}
-
-.about-faq details {
-  margin-bottom: 12px;
-  padding: 20px 24px;
-  background: #ffffff;
-  border: 1px solid var(--color-leaf);
-  border-radius: 16px;
-}
-
-.about-faq summary {
-  cursor: pointer;
-  font-weight: 700;
-}
-
-/* DAYORA ABOUT — Typography */
-
-.about-eyebrow {
-  color: var(--color-berry);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  margin-bottom: 12px;
-}
-
-.about-hero h1 {
-  font-weight: 800;
-  line-height: 1.15;
-  margin: 16px 0 24px;
-}
-
-.about-hero .mark {
-  color: var(--color-berry);
-}
-
-.about-story-content h2,
-.about-promises h2,
-.about-team h2,
-.about-faq h2 {
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 800;
-  line-height: 1.3;
-  margin: 0 0 24px;
-}
-
-.promise-card h3 {
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1.4;
-  margin: 0 0 12px;
-}
-
-.promise-card p {
-  margin: 0;
-  line-height: 1.7;
-}
-
-.team-card h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 0 0 8px;
-}
-
-.team-card p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.about-story-content .btn-berry {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 20px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: var(--color-berry);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Tablet */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .about-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .promise-grid,
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile 390px */
-@media (max-width: 767px) {
-  .about-hero {
-  display: block;
-  padding-block: 20px 40px;
-}
-  .about-hero h1 {
-    font-size: clamp(30px, 8vw, 40px) !important;
-  }
-
-  .about-split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .promise-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .promise-grid > * {
-    padding: 20px;
-  }
-
-  .team-grid > * {
-    padding: 16px 12px;
-  }
-}
+/* Reference FAQ: native buttons, explicit state and animated answer height. */
+.about-faq-item { overflow: hidden; padding: 18px 24px; border-radius: 20px; background: #f5f2e8; transition: box-shadow 180ms ease, background 180ms ease; }
+.about-faq-item > button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: #23412e; text-align: left; font: inherit; cursor: pointer; }
+.about-faq-plus { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fffdf7; font-weight: 700; transition: transform 220ms ease, background 220ms ease; }
+.about-faq-item[data-open='true'] .about-faq-plus { transform: rotate(45deg); background: #dde8c9; }
+.about-faq-answer { overflow: hidden; }
+.about-faq-answer p { margin: 12px 0 4px; color: #52665b; line-height: 1.7; }
+.about-faq-item > button:focus-visible { outline: 3px solid #a96a12; outline-offset: 4px; border-radius: 6px; }
+@media (hover:hover) and (pointer:fine) { .about-faq-item:hover { background: #eeefdf; box-shadow: 0 8px 20px #23412e0d; } .about-faq-item > button:hover { color: #a93a30; } }
+@media (max-width:767px) { .about-faq-item { padding: 16px 18px; } }
+@media (prefers-reduced-motion:reduce) { .about-faq-item,.about-faq-plus { transition: none; } }

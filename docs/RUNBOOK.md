@@ -344,3 +344,20 @@ Dịch vụ `dayora-api-qa` và DB `DAYORA-QA` dành cho ca kiểm thử. Chạy
 - Script: `scripts/smoke-live.mjs` tại commit `9a82457`.
 - QA và Production đều đạt 10/10 route. Mỗi môi trường có 3 phản hồi `200`, 5 phản hồi `400` và 2 phản hồi `401` theo tiêu chí smoke test.
 - `/api/health` ở cả hai môi trường trả `200` nhưng chưa có trường `sha`. Chờ triển khai bản có thay đổi 2.2 và chạy lại để đối chiếu với Source trên Render.
+
+
+## Bàn giao trang chi tiết ưu đãi — 16/12/2026
+
+Bản đang chờ PM duyệt localhost, chưa được tự coi là lệnh deploy. Sau duyệt, áp migration 20261216003000_promotion_details trên đúng DB trước API mới, rồi frontend. Chương trình cũ có thể thiếu description/terms/voucherId, điền qua quản trị sau khi schema/API đã sẵn sàng. Không seed lại để ghi đè nội dung cũ.
+
+Giá giảm catalog có kế hoạch riêng, [xem hướng dẫn và điều kiện apply](testing/PROMOTION-DETAIL.md). Script mặc định chỉ đọc, giữ giá quản trị đã có. Không dùng migration/seed làm thao tác tự thay giá production. Lượt này chưa áp database hay giá trên môi trường thật.
+
+
+## Hai chương trình bổ sung, chờ duyệt local — 16/12/2026
+
+Không chạy seed lại để ghi đè nội dung quản trị. Sau khi PM duyệt, có thể xem kế hoạch qua script create-additional-promotions.mts mặc định read-only, chỉ --apply trên DB được xác nhận và sau migration chi tiết ưu đãi. Script giữ chương trình đã có và bỏ qua voucher/nhóm hàng không khả dụng. [Điều kiện và minh chứng](testing/PROMOTION-CATALOG-REFINEMENT.md).
+
+
+## Preview portable và bàn giao storefront — 16/12/2026
+
+Sau khi cài dependencies/build API, chạy node scripts/preview-storefront.cjs từ repo. Chỉ mở 127.0.0.1:4181 và dữ liệu bộ nhớ, envDir=false. Có admin/cart mẫu, không checkout/DB/payment thật. Bản gom có migration và hai script dữ liệu chỉ chạy riêng theo chỉ đạo, mặc định dry-run. [Hướng dẫn/kiểm tra](testing/STOREFRONT-DELIVERY.md).

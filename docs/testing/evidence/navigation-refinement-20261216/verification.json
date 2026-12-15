@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-12-16T03:16:53.428+07:00",
+  "baseCommit": "986f4e7f39b2800866cd12034b7c401a049cab86",
+  "environment": "localhost with mocked/in-memory data",
+  "checks": {
+    "webLint": "pass",
+    "webBuild": "pass",
+    "webUnit": 24,
+    "ui": {
+      "storefront-experience": 38,
+      "catalog-completion": 36,
+      "promotion-detail": 20,
+      "promotion-preview": 6
+    },
+    "uiTotal": 100,
+    "browserWidths": [
+      320,
+      390,
+      768,
+      1366,
+      1918
+    ],
+    "routeViews": 70,
+    "pageErrors": 0,
+    "assetErrors": 0,
+    "horizontalOverflow": false
+  },
+  "notRerun": [
+    "backend service tests locally",
+    "live DB or payment transactions"
+  ],
+  "sourceHashes": {
+    "apps/web/index.html": "80b5fcbfcf7385cf27237f49130346c938d9c11d16b1ffc23f0300979343df61",
+    "apps/web/playwright.storefront-preview.config.ts": "a041ce6ae3b6456178b90441e09cd9c12f76289dd0d516f2f5a2a311cb1baf8d",
+    "apps/web/src/App.tsx": "a2ad6ee9694016c4c3c59ebbf4ab3daa5f614dbcbc301005711103dfc0f145ea",
+    "apps/web/src/components/SiteHeader.tsx": "c02b3ec9b62b5bef43f607b57c2922a0c91ebdaa21dbb9b0f71244affe7dc0e8",
+    "apps/web/src/components/SiteHeader.css": "9daf60261702ba9f3004053ae959380356e4daa776bb6a45fecc2a0802866839",
+    "apps/web/src/components/BackToTop.tsx": "bc08a9e7d99fae88dafe5b04fa0f5e9d78a17528f8d1add1c6abaf888108fec4",
+    "apps/web/src/components/catalog/CatalogLayout.tsx": "e3fa8e1294e1c1ad473f5051566f5c4efc485089149296cda5eff156edb9b641",
+    "apps/web/src/components/home/HomeSections.tsx": "f598fc156ac501203346c6113052b15c41f2e5fb9125302fb37e0a921c27392b",
+    "apps/web/src/components/home/home-sections.css": "41181242b57b4fab8b887e1fb7248a55aa8017cf62d83e70fa25a1384049dd89",
+    "apps/web/src/pages/AboutPage.tsx": "bae3a22a3bb95e16f4ab44f69bae1ae3ca5f33cedb3410e1296a68ca57348906",
+    "apps/web/src/pages/home-hero.css": "01b1cdb674788b081f486f1241bda9e362710325257a2dda6e2646e41c54149d",
+    "apps/web/src/storefront-interactions.css": "f4f14360f7de83e1ef96f5d8c3e6f63b882e9a57657dba8f65ff624d48ffc1a5",
+    "apps/web/tests/ui/navigation-preview.preview.ts": "918427acb1a738f76726ef45a640aafb619b3ea6920c874701a26717b345a822"
+  }
+}

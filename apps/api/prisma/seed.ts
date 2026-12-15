@@ -1,3 +1,5 @@
+import { additionalPicnicPromotions } from './picnic-promotions.js';
+import { picnicSalePrices } from './picnic-sale-prices.js';
 import { contentByProductName, makeSlug } from './product-content.js';
 import { rules, validateRules } from './kit-rules-v1.js';
 
@@ -961,6 +963,7 @@ async function main(): Promise<void> {
         code,
         ...skuData,
         price: item.price,
+        salePrice: picnicSalePrices.find(entry => entry.code === code)?.salePrice ?? null,
         stock: 50,
         reserved: 0,
         imageUrl: `/products/${code}.jpg`,
@@ -998,7 +1001,7 @@ async function main(): Promise<void> {
     'Giảm 50.000đ cho đơn hàng từ 500.000đ.';
 
   // PRJ-P2-BD2-3.1 — Seed voucher DAYORA10
-  await prisma.voucher.upsert({
+  const picnicVoucher = await prisma.voucher.upsert({
     where: {
       code: 'DAYORA10',
     },
@@ -1058,6 +1061,10 @@ async function main(): Promise<void> {
     create: {
       id: '0d3797d7-c916-4e43-aead-0667f73ad032',
       title: 'Ưu đãi mùa picnic',
+      subtitle: 'Chuẩn bị cho chuyến đi cùng mã DAYORA10.',
+      description: 'Khám phá đồ dùng picnic và xem mức giảm, điều kiện của mã giảm giá bên cạnh.',
+      terms: 'Nhập mã tại giỏ hàng hoặc bước thanh toán. Điều kiện và số tiền giảm được kiểm tra theo voucher hiện hành. Phí giao được tính theo địa chỉ.',
+      voucherId: picnicVoucher.id,
       imageUrl: '/home/trip-picnic.jpg',
       linkUrl: '/san-pham',
       startsAt,
@@ -1067,6 +1074,18 @@ async function main(): Promise<void> {
   });
 
   console.log('Seed khuyến mãi mùa picnic thành công');
+
+  // Only create the two reviewed campaigns. Preserve content already managed by Admin.
+  for (const proposal of additionalPicnicPromotions) {
+    const { voucherCode, ...content } = proposal;
+    const voucher = await prisma.voucher.findUnique({ where: { code: voucherCode }, select: { id: true } });
+    if (!voucher) throw new Error('Thiếu voucher của chương trình: ' + voucherCode);
+    await prisma.promotion.upsert({
+      where: { id: content.id }, update: {},
+      create: { ...content, voucherId: voucher.id, startsAt, endsAt, isActive: true },
+    });
+  }
+  console.log('Đã chuẩn bị hai chương trình bổ sung, giữ nội dung quản trị đã có');
 }
 
 await main().finally(() => prisma.$disconnect());

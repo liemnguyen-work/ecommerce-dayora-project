@@ -133,3 +133,17 @@ Kiểm tra bằng bàn phím theo thứ tự mở → Tab → Shift+Tab → Esca
 - Giữ chỉ báo focus rõ ràng trên cột. Thông tin phải đọc được khi dùng bàn phím, kể cả khi con trỏ chuột nằm ngoài biểu đồ.
 
 Kiểm tra ít nhất hai cột liên tiếp bằng bàn phím và trình đọc màn hình. Đối chiếu đủ ngày, doanh thu và số đơn với dữ liệu của từng cột.
+
+## Cập nhật trải nghiệm cửa hàng theo PM — 16/12/2026
+
+Theo chỉ đạo Liêm, giao diện công khai hiện có hero chữ gọn/nhấn Butter, catalog và shelf không khung trắng, phản hồi hover/pressed/focus/pending/success, About hai cột, marquee pause, story bốn bước và FAQ height/opacity. Hiệu ứng dịch chuyển chỉ áp cho con trỏ chính xác và được giảm khi prefers-reduced-motion. Giữ các token màu hiện có, vùng chạm tối thiểu 44px và liên kết riêng tư. Đây là triển khai theo phạm vi PM giao, không ghi thay xác nhận review của Đạt hoặc Thành. [Biên bản bản gom](../docs/testing/STOREFRONT-DELIVERY.md).
+
+
+## Tinh chỉnh Kit demo và story theo ảnh PM — 16/12/2026
+
+Kit panel dùng nền xanh/vàng với sắc đỏ nhẹ, thẻ câu mẫu viền chuyển màu, lộ trình món compact, CTA đỏ và xanh có hover/focus rõ. Story dùng nền xanh nhạt, số 01–04 lớn, ảnh ngang 1130/636, caption pill và tab bốn bước toàn chiều ngang. Mobile/reduced-motion dùng thẻ vuốt ngang, không giữ sticky 400vh. Giữ token/font/tài nguyên hiện có. [Ảnh và kiểm tra](../docs/testing/HOME-DEMO-REFINEMENT.md).
+
+
+## Header/menu và ảnh bìa theo PM — 16/12/2026
+
+Header dùng logo, nút tròn và menu bên phải trên desktop/mobile, chiều cao chung theo biến --site-header-height. Chỉ trang chủ dùng header trong suốt trên bìa khi ở đầu trang, cuộn đổi nền sáng. Menu bo góc, chữ lớn/mũi tên đỏ, scroll độc lập và reduced-motion, có focus trap/Escape/return focus. Back-to-top chỉ một instance cho các route, giữ vòng tiến độ/hover. [Ảnh và kiểm tra](../docs/testing/NAVIGATION-REFINEMENT.md).
