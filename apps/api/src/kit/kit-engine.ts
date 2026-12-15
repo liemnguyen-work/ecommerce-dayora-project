@@ -137,6 +137,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         sku: selected,
         quantity,
         lineTotal,
+        minimumQuantity: selected ? Math.max(1, needed(selected)) : 0,
       };
     });
 

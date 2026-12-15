@@ -4,10 +4,11 @@ import { useAuth } from '../lib/auth';
 import './kit-builder.css';
 import { api } from '../lib/api';
 import { notifyCartChanged } from '../lib/cart';
+import KitLineQuantity from '../components/KitLineQuantity';
 import KitAiPrompt, { type AiParse } from '../components/KitAiPrompt';
 import { emptyTrip, ownedNames, suppliedLine, type AiTrip } from '../lib/kit-ai-state';
 
-interface KitLine { required?: number; owned?: number; toBuy?: number; essential: boolean; kind?: 'ESSENTIAL' | 'OPTIONAL'; label?: string; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string } } | null }
+interface KitLine { minimumQuantity?: number; required?: number; owned?: number; toBuy?: number; essential: boolean; kind?: 'ESSENTIAL' | 'OPTIONAL'; label?: string; ruleId: string; useType: string; reason: string; quantity: number; lineTotal: number; sku: { id: string; code: string; product?: { name: string }; unit?: string } | null }
 interface Kit { complete: boolean; ruleSetVersion: number; lines: KitLine[]; subtotal: number; shippingFee: number; total: number; overBudget: boolean; overBy: number; warnings: string[] }
 interface KitOption { id: string; code: string; name: string; price: number; capacityPeople: number | null; unit: string; unitQty: number; availableStock: number }
 
@@ -371,14 +372,7 @@ export default function KitBuilderPage() {
             {pendingRaise?.ruleId === line.ruleId && <button type="button" className="kit-raise-budget" disabled={adjusting} onClick={() => void raiseBudget()}>Nâng ngân sách thêm {money(Math.ceil(pendingRaise.overBy / 10000) * 10000)} và giữ món này</button>}
             {line.sku && <button type="button" className="kit-line-remove" disabled={adjusting} onClick={() => void adjustLine(line, false, 0)}>Bỏ món</button>}</div>
           </div>
-          {line.sku && <div className="kit-line-purchase">
-            {line.sku && <div className="kit-demo-quantity">
-              <button type="button" aria-label={"Giảm " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting || line.quantity <= 1} onClick={() => void adjustLine(line, true, line.quantity - 1)}>−</button>
-              <input key={line.ruleId + ":" + line.quantity} type="number" min="1" max="99" step="1" defaultValue={line.quantity} aria-label={"Số lượng " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting} onBlur={(event) => { const value = event.currentTarget.valueAsNumber; if (!Number.isInteger(value) || value < 1 || value > 99) { event.currentTarget.value = String(line.quantity); setActionError("Vui lòng nhập số lượng từ 1 đến 99."); return; } event.currentTarget.value = String(line.quantity); if (value !== line.quantity) void adjustLine(line, true, value); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }} />
-              <button type="button" aria-label={"Tăng " + (line.sku.product?.name ?? lineLabel(line))} disabled={adjusting || line.quantity >= 99} onClick={() => void adjustLine(line, true, line.quantity + 1)}>+</button>
-            </div>}
-            <strong>{money(line.lineTotal)}</strong>
-          </div>}
+          {line.sku && <KitLineQuantity line={{ ...line, sku: line.sku, reason: readableText(line.reason) }} label={lineLabel(line)} people={kitInput?.people ?? people} busy={adjusting} onChange={quantity => void adjustLine(line, true, quantity)} onEditOwned={() => editAiField('owned')} />}
         </article>)}</section>)}</fieldset>
         </div>
         <aside className="kit-summary"><h3>Bộ của bạn</h3>

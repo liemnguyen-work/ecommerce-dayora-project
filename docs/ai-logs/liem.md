@@ -10768,3 +10768,218 @@ Codex xác minh CI/contract/Vercel và trạng thái chặn merge. Chưa có app
 ### Kiểm tra và minh chứng
 
 PR https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1016. CI https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/49649196346. Local backend 661/661, web unit 35/35, UI Kit AI 26/26, lint/build đạt theo mục 007. Bổ sung này chỉ ghi trạng thái, không đổi mã nguồn. Backend production vẫn ở 740ab65. Cần approve lần đẩy cuối, merge main, Render deploy, đối chiếu health và thử API/Gemini thật trước khi xác nhận website đã có bản sửa.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-009
+
+* Thời gian ghi: 2026-12-16T04:28:27+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Triển khai / Kiểm tra runtime
+* Liên quan: LIEM-20261215-AI-UX-7B31-008, PR #1016, main 65a68d0
+
+### Công cụ
+
+Codex, GitHub CLI, Chrome/ChatGPT in-app browser qua CUA và Node fetch tới API công khai.
+
+### Mục đích
+
+Cập nhật website sau khi PM thông báo approve/merge PR và kiểm tra AI thật.
+
+### Prompt
+
+Tóm lược Liêm: đã approve và merge PR #1016, yêu cầu cập nhật website rồi kiểm tra AI thật.
+
+### Kết quả đề xuất
+
+GitHub xác nhận MERGED tại commit 65a68d017ae5f3e59a3fe304383130a91c267443. Thực hiện Manual Deploy latest commit cho dịch vụ production ecommerce-dayora-project. Render deployment dep-dcgqvqm1egvs73echu40 báo Live lúc 04:27:02 GMT+7. Health qua Vercel và Render trả 200 với sha65a68d0. Ghi minh chứng và bổ sung tài liệu kiểm tra, không thay code hoặc cấu hình.
+
+### Phản biện
+
+Đối chiếu cả phiên bản API và giá trị form hiển thị, không chỉ dựa vào note của AI. Câu đi núi trả scenario=null vì không nằm trong ba tình huống, nhưng people/budget vẫn đúng. Cảnh báo vượt ngân sách vẫn hoạt động. Các phép thử không tạo đơn/ghi giỏ/thanh toán hay sửa QA.
+
+### Quyết định của nhóm
+
+PM Liêm xác nhận đã approve/merge và cho phép cập nhật production, kiểm tra AI thật. Không tự suy đây là QA nghiệm thu lại hoặc xác nhận tất cả câu tự nhiên luôn đúng.
+
+### Người kiểm tra
+
+Codex kiểm tra năm yêu cầu API thật cùng hai lượt nhập/chỉnh tiếp trên UI Guest. Chưa có phản hồi PM về trải nghiệm sau lần triển khai này.
+
+### Kiểm tra và minh chứng
+
+Năm ca API đạt: 3 người/600k, picnic3 người/600000 đồng, tăng người và giảm ngân sách theo context vẫn giữ đồ mang sẵn, 5 người với thảm 4 người, và từ chối 0 người bằng 422. UI hiển thị 3/600000 sau câu đầu, 4/500000 sau câu tiếp. Nguồn docs/testing/evidence/kit-ai-input-fix-20261216/live-verification.json và docs/testing/KIT-AI-INPUT-FIX.md. Kết quả thực tế supersede trạng thái chưa triển khai trong mục008, giữ nguyên lịch sử cũ. Không chạy lại các bộ local vì lượt này không đổi code.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-010
+
+* Thời gian ghi: 2026-12-16T04:36:56+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích / Hướng dẫn quản trị
+* Liên quan: PR #1015, docs/testing/PROMOTION-CATALOG-REFINEMENT.md
+
+### Công cụ
+
+Codex, đọc mã nguồn local và Node fetch API công khai.
+
+### Mục đích
+
+Xác định vì sao trang chủ chỉ có một ưu đãi và hướng dẫn PM tự quản lý đủ ba chương trình theo bản mẫu.
+
+### Prompt
+
+Tóm lược Liêm: hỏi phần ưu đãi cần sửa code hay tự thêm từ quản trị, yêu cầu hướng dẫn chi tiết như ba ưu đãi đã xem.
+
+### Kết quả đề xuất
+
+GET /api/promotions trả đúng một bản ghi Ưu đãi mùa picnic. Chi tiết có subtitle/description/terms/voucher đều null. Hai chương trình Giữ mát cho ngày đi chơi và Uống mát, mang gọn có trong picnic-promotions.ts nhưng chưa được tạo trên production. AdminPage cho phép tạo/sửa nội dung, chọn voucher, đích sản phẩm và thời gian. Backend đã hỗ trợ imageUrl/sortOrder nhưng form chưa có hai trường này. Hướng dẫn sửa bản ghi picnic và thêm hai chương trình còn lại qua quản trị, phân biệt phần nội dung tự thêm được với ảnh/thứ tự cần bổ sung form.
+
+### Phản biện
+
+Không coi merge/deploy code là đã áp dữ liệu mẫu. Không hướng dẫn nhập ảnh vào trường không tồn tại. Không coi nhóm sản phẩm gợi ý là phạm vi giảm voucher. Hai chương trình dùng DAYORA10 chia sẻ hạn mức. Điều kiện mẫu cần đối chiếu voucher thực trước khi điền.
+
+### Quyết định của nhóm
+
+PM đang hỏi cách thao tác, chưa thực hiện ghi dữ liệu hoặc sửa code trong lượt này.
+
+### Người kiểm tra
+
+Codex đối chiếu API công khai với AdminPage.tsx, promotions service/DTO và picnic-promotions.ts. Chưa xác minh danh sách voucher riêng trong phiên admin.
+
+### Kiểm tra và minh chứng
+
+Hai GET công khai HTTP200. Không ghi DB, không đăng nhập hoặc thay voucher/khuyến mãi, không sửa source/QA. Phần nhật ký được nối thêm trong checkout local.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-011
+
+* Thời gian ghi: 2026-12-16T04:43:34+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích / Đối chiếu giá thật
+* Liên quan: LIEM-20261215-AI-UX-7B31-010, picnic-sale-prices.ts
+
+### Công cụ
+
+Codex, đọc source và Node fetch API công khai.
+
+### Mục đích
+
+Giải thích vì sao trang sản phẩm mới có một sản phẩm hiện giá gạch.
+
+### Prompt
+
+Tóm lược Liêm: quay lại trang sản phẩm, hỏi vì sao giá gạch khuyến mãi chỉ có một sản phẩm, chưa đủ như đã đề xuất.
+
+### Kết quả đề xuất
+
+GET /api/products?limit=100 trả HTTP200, 26/26 Product. Chỉ DAY-TM-004 Thảm picnic cá nhân có price89000/salePrice79000. Các SKU khác salePrice=null. Bộ đề xuất tám SKU/sáu Product vẫn chưa áp production. ProductCard và product-price.ts đã hiển thị giá gạch khi salePrice thấp hơn price. AdminPage có ô Giá giảm (đ) theo SKU nên có thể nhập giá bán sau giảm qua quản trị, không cần đổi giao diện.
+
+### Phản biện
+
+Không quy lỗi cho cache hoặc deployment khi API chỉ có một giá giảm. Không coi tạo Promotion/Voucher là tự sửa salePrice. Giá hiện tại DAY-HD-001 là99000, khác đề xuất89000, vì vậy không được ghi đè giá gốc theo bản mẫu hoặc áp mù toàn bộ kế hoạch. Chưa thay giá hay chạy script apply.
+
+### Quyết định của nhóm
+
+Lượt này đối chiếu và giải thích nguyên nhân theo câu hỏi PM. Chưa ghi dữ liệu giá hoặc sửa source.
+
+### Người kiểm tra
+
+Codex đối chiếu API với ProductCard, helper product-price, form SKU và script kế hoạch giá.
+
+### Kiểm tra và minh chứng
+
+API200, tổng26 sản phẩm, đúng một SKU salePrice thấp hơn price. Không thay DB, tồn kho, voucher, đơn hàng hoặc QA. Nhật ký nối thêm local.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-012
+
+* Thời gian ghi: 2026-12-16T04:51:04+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích / Giải thích quy tắc hiện tại
+* Liên quan: kit-engine.ts, KitBuilderPage.tsx
+
+### Công cụ
+
+Codex đọc ảnh PM và mã nguồn hiện có.
+
+### Mục đích
+
+Giải thích cảnh báo khi giảm bình/hộp từ ba xuống hai trong bộ ba người, chưa có đồ mang sẵn.
+
+### Prompt
+
+PM hỏi trường hợp trong ảnh có được điều chỉnh xuống hay không.
+
+### Kết quả đề xuất
+
+Engine tính required=perPerson*people, trừ owned thành toBuy, chặn requestedQuantity*unitCapacity nhỏ hơn toBuy. Do đó ba người/ba bình/ba hộp và owned0 không giảm còn hai khi vẫn giữ hạng mục được chọn. Khi request bị từ chối, frontend giữ bộ cũ nên số lượng/tổng tiền/complete chưa đổi. Có thể giảm phần dư, khai báo đồ thực sự mang sẵn hoặc bỏ hẳn hạng mục, trường hợp thiếu thiết yếu sẽ cảnh báo.
+
+### Phản biện
+
+Nút trừ hiện chỉ khóa ở một, không khóa tại mức đáp ứng nhu cầu, nên cho bấm rồi mới báo lỗi chung. Đề xuất cải thiện thông báo theo định mức, chưa sửa source hoặc thay quy tắc.
+
+### Quyết định của nhóm
+
+Chưa có yêu cầu thay đổi nghiệp vụ trong lượt giải thích này.
+
+### Người kiểm tra
+
+Codex đối chiếu điều kiện backend, xử lý lỗi frontend và ca R05.
+
+### Kiểm tra và minh chứng
+
+Đọc source/ảnh, không gọi API ghi dữ liệu, không chạy lại kiểm thử vì không đổi code. Nhật ký nối thêm local.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-013
+
+* Thời gian ghi: 2026-12-16T05:02:04+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phát triển / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-012, main65a68d0
+
+### Công cụ
+
+Codex, Git, Vitest, ESLint, TypeScript/Vite, Playwright và CUA.
+
+### Mục đích
+
+Khóa dấu trừ tại mức mua tối thiểu, giải thích rõ, mở localhost cho PM rồi cập nhật website.
+
+### Prompt
+
+Tóm lược Liêm: khóa nút giảm ở mức tối thiểu và giải thích lý do, giữ quy tắc/chức năng khác, kiểm tra rồi cập nhật website, cho xem localhost để test.
+
+### Kết quả đề xuất
+
+Kit Engine chỉ trả thêm minimumQuantity từ needed sẵn có, không đổi điều kiện nghiệp vụ. KitLineQuantity khóa nút, đặt min/kiểm tra ô nhập, giải thích mở bằng chuột/chạm/bàn phím và mở form Đồ mang sẵn. Preview loopback dùng KitService/engine thật, fixture riêng, không đọc .env/DB/AI. Thêm test riêng, hợp đồng API và tài liệu. Nối nguyên lịch sử009–012 và minh chứng AI đã có local, không viết lại mục cũ.
+
+### Phản biện
+
+Nút disabled không nhận click nên lý do nằm trong details bên ngoài, không chỉ tooltip. Mức tối thiểu từ backend tránh suy sai sức chứa/quy cách. Nhập tay thấp hơn mức cần giữ giá trị cũ, không gọi adjust. Mức mua thêm khi mang đủ vẫn tối thiểu một trên UI như trước, có thể Bỏ món.
+
+### Quyết định của nhóm
+
+PM cho phép sửa, kiểm tra và cập nhật website. Không thay rule, DB, dữ liệu giá hay QA. Chưa coi PM đã nghiệm thu localhost mới.
+
+### Người kiểm tra
+
+Codex chạy670 backend,35 unit web,12 UI tối thiểu và26 hồi quy Kit AI, lint/build đạt. Đã quan sát localhost và giữ tab cho PM thử.
+
+### Kiểm tra và minh chứng
+
+Nguồn docs/testing/KIT-QUANTITY-MINIMUM.md, test-results/kit-minimum/results.json. Service/engine local thật, fixture riêng, không DB/AI production. Localhost4182 vẫn chạy. Chưa ghi CI remote hoặc production đạt tại thời điểm ghi.

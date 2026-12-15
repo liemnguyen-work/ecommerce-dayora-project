@@ -142,3 +142,16 @@
   .kit-demo-quantity button { width: 36px; height: 36px; }
   .kit-form input[type=number] { min-height: 44px; }
 }
+
+/* The limit is explained outside the disabled button, including on touch screens. */
+.kit-quantity-decrease { display: inline-flex; }
+.kit-quantity-decrease:has(button:disabled) { cursor: help; }
+.kit-quantity-explanation { grid-column: 1 / -1; min-width: 0; padding: 9px 12px; border: 1px solid #d8e1cc; border-radius: 12px; background: #edf2e5; color: #23412e; }
+.kit-quantity-explanation summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; cursor: pointer; font-size: .75rem; line-height: 1.5; list-style: none; }
+.kit-quantity-explanation summary::-webkit-details-marker { display: none; }
+.kit-quantity-explanation summary span { text-decoration: underline; text-underline-offset: 3px; }
+.kit-quantity-explanation summary:focus-visible, .kit-quantity-explanation button:focus-visible { outline: 2px solid #975000; outline-offset: 3px; border-radius: 4px; }
+.kit-result-card .kit-quantity-explanation p { margin: 6px 0; color: #3f5545; font-size: .78rem; }
+.kit-quantity-explanation button { min-height: 36px; padding: 4px 0; border: 0; background: transparent; color: #23412e; font: inherit; font-size: .78rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kit-quantity-explanation summary:hover, .kit-quantity-explanation button:hover { color: #a93a30; }
+.kit-result-card .kit-quantity-input-error { grid-column: 1 / -1; color: #a33d2b; font-size: .8rem; }
