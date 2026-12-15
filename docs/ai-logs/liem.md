@@ -10983,3 +10983,89 @@ Codex chạy670 backend,35 unit web,12 UI tối thiểu và26 hồi quy Kit AI, 
 ### Kiểm tra và minh chứng
 
 Nguồn docs/testing/KIT-QUANTITY-MINIMUM.md, test-results/kit-minimum/results.json. Service/engine local thật, fixture riêng, không DB/AI production. Localhost4182 vẫn chạy. Chưa ghi CI remote hoặc production đạt tại thời điểm ghi.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-014
+
+* Thời gian ghi: 2026-12-16T05:11:19+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Triển khai / Kiểm tra production
+* Liên quan: LIEM-20261215-AI-UX-7B31-013, PR #1017
+
+### Công cụ
+
+Codex, GitHub CLI, Render qua CUA, website Guest qua IAB và Node fetch API.
+
+### Mục đích
+
+Hoàn tất cập nhật website và kiểm tra khóa nút/giải thích với API thật.
+
+### Prompt
+
+Tiếp tục yêu cầu PM sửa nút giảm, kiểm tra, cập nhật website và để localhost cho PM thử.
+
+### Kết quả đề xuất
+
+Commit a23d731 qua CI check(2m0s), contract-check(41s), Vercel preview. Repo hiện đã có approval count0/last-push false do PM điều chỉnh trước đó, Codex chỉ đọc và không thay bảo vệ. PR1017 merge vào0481114 bằng merge thường sau khi check đạt. Render Manual Deploy latest commit, Live05:09:25 GMT+7. Health Render/Vercel200 cùngsha0481114. UI/HTTP thật kiểm tra thành công, giữ localhost4182 chạy.
+
+### Phản biện
+
+Không chỉ dựa vào build hoặc preview: kiểm tra response minimumQuantity, UI disabled, giải thích mở được và backend422 với request ép dưới giới hạn. Không ghi dữ liệu production hoặc đồng nhất fixture với DB thật.
+
+### Quyết định của nhóm
+
+PM cho phép cập nhật website trong yêu cầu hiện tại. Không có thay đổi nghiệp vụ hoặc yêu cầu QA chạy lại, chưa tự ghi PM đã nghiệm thu bản mới.
+
+### Người kiểm tra
+
+Codex quan sát Render Live, năm ca API production và UI tăng4/giảm3/khóa3/mang sẵn1 thành2.
+
+### Kiểm tra và minh chứng
+
+Nguồn docs/testing/evidence/kit-minimum-20261216/production-verification.json và docs/testing/KIT-QUANTITY-MINIMUM.md. Không ghi cart/order/payment, không sửa giá quản trị. Runtime này bổ sung kết quả local670 backend/35 unit web/38 UI trong mục013. Minh chứng và mục014 nối thêm local sau deploy, code production ở0481114.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-015
+
+* Thời gian ghi: 2026-12-16T05:19:35+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / Rà repo / Chốt tài liệu
+* Liên quan: LIEM-20261215-AI-UX-7B31-014, main0481114
+
+### Công cụ
+
+Codex, Git/rg, GitHub CLI và public health API.
+
+### Mục đích
+
+Ghi nhận PM chốt website, rà phụ thuộc/tham chiếu nguồn và hoàn thiện trạng thái tài liệu GitHub.
+
+### Prompt
+
+PM xác nhận chốt website final, sau đó yêu cầu kiểm tra repo có liên hệ hoặc nhắc tới nguồn tham khảo đã hỏi rồi chốt website và GitHub.
+
+### Kết quả đề xuất
+
+Xác nhận remote đúng repo nhóm, fork=false, parent/source=null, không submodule, Vercel proxy tới Render của nhóm, không tên tài khoản/cá nhân chủ nguồn trong văn bản đã rà hay Git author. Có16 lượt nhắc website mẫu trong12 tệp:11 tài liệu/log/minh chứng và1 comment CSS, không kết nối vận hành. Giữ nguồn tham khảo, cập nhật bốn ghi chú README/setup/kiến trúc cũ đang nói PR chờ tích hợp, thêm FINAL-WEBSITE-BASELINE và mục lục/tiến độ. Nối nguyên mục014 cùng minh chứng production đã lưu local. Không đổi code, config, dữ liệu giá, QA hoặc lịch sử log.
+
+### Phản biện
+
+Tìm từ khóa rộng ban đầu bắt cả địa danh/chữ minh chứng và có ignore ảnh hưởng rg, đã kiểm tra lại bằng rg no-ignore và git grep trên origin/main. Không suy không fork thành chưa tham khảo/kế thừa. Không OCR toàn bộ ảnh/video hoặc tuyên bố kiểm toán provenance. Không xóa nguồn hoặc viết lại lịch sử để làm repo trông độc lập.
+
+### Quyết định của nhóm
+
+PM xác nhận website hiện tại là final và yêu cầu chốt GitHub sau rà nguồn. Mốc chức năng0481114, chỉ chốt tài liệu trong đợt này. Không tự thay đổi luật nghiệp vụ hoặc ghi QA đã chạy lại.
+
+### Người kiểm tra
+
+Codex xác nhận main/health0481114, check-runs thành công, không PR mở tại thời điểm rà. PM là người xác nhận bản website final.
+
+### Kiểm tra và minh chứng
+
+Nguồn docs/FINAL-WEBSITE-BASELINE.md, production proof mục014. Kiểm tra diff để giữ source/config/QA không đổi. Các bước chốt remote tiếp theo được đối chiếu theo PR/CI thật, không ghi trước đã merge/deploy tài liệu.

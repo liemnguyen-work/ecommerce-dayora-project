@@ -4,7 +4,7 @@
 
 # DAYORA
 
-> Các nâng cấp Kit AI được bàn giao tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Trang chi tiết ưu đãi và giao diện cửa hàng được bàn giao tại [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015). Nội dung và lệnh dành riêng cho mỗi phần áp dụng trên nhánh tương ứng hoặc sau khi tích hợp. README không đồng nghĩa website demo đã triển khai mọi thay đổi đang có trên PR.
+> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](docs/FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
 
 
 **Gói gọn đồ dùng, mở trọn cuộc vui.**
@@ -85,7 +85,7 @@ Khả năng nhập bằng AI cần `GEMINI_API_KEY` hợp lệ tại backend. Kh
 
 ### Ưu đãi và trải nghiệm cửa hàng
 
-Phần mở rộng tại [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015) bổ sung:
+Phần mở rộng đã tích hợp từ [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015) bổ sung:
 
 - Trang chi tiết ưu đãi tại `/uu-dai/:id`, đọc nội dung, thời gian, điều kiện và voucher do quản trị cấu hình. Khách có thể sao chép mã và chuyển tới đúng nhóm sản phẩm của chương trình.
 - Ba chương trình ưu đãi mẫu và kế hoạch giá giảm cho nhiều SKU. Giá gốc, giá bán và điều kiện voucher được giữ riêng, checkout tiếp tục kiểm tra số tiền cuối cùng.
@@ -286,7 +286,7 @@ Hướng dẫn xử lý chi tiết nằm trong [SETUP](docs/SETUP.md) và [RUNBO
 | `npm run build` | Build backend và frontend |
 | `node tools/contract-check.mjs apps/api --strict-routes` | Đối chiếu schema và các route với hợp đồng API |
 | `npm run test:ui -w web` | Chạy bộ kiểm tra giao diện Playwright |
-| `npm run test:ui -w web -- --config playwright.kit-ai.config.ts` | Chạy riêng Kit AI khi dùng nhánh PR #1013 hoặc sau khi tích hợp |
+| `npm run test:ui -w web -- --config playwright.kit-ai.config.ts` | Chạy riêng hồi quy Kit AI đã tích hợp |
 | `npm run test:ui -w web -- --config playwright.storefront-preview.config.ts` | Kiểm tra giao diện/header/menu với localhost riêng của PR #1015 |
 | `npm run test:ui -w web -- --config playwright.promotions.config.ts` | Kiểm tra trang chi tiết ưu đãi bằng API mô phỏng của PR #1015 |
 | `npm run test:ui -w web -- --config playwright.promotion-preview.config.ts` | Kiểm tra ưu đãi/catalog với dữ liệu bộ nhớ của PR #1015 |
@@ -304,7 +304,7 @@ Cấu hình UI hiện kiểm tra ở desktop `1366 × 900` và mobile `390 × 84
 
 ### Xem thử riêng giao diện ưu đãi và storefront
 
-Chỉ áp dụng khi đang dùng nhánh `feat/promotion-detail-preview-20261216` của [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015), hoặc mã của PR đã được tích hợp. Sau khi cài dependencies, chạy tại gốc repo:
+Công cụ preview đã tích hợp từ [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015). Sau khi cài dependencies, chạy tại gốc repo:
 
 ```bash
 npm run prisma:generate -w api
@@ -349,7 +349,7 @@ Quy trình vận hành, cấu hình OAuth và kiểm tra sau triển khai đư�
 | `/` | Trang chủ |
 | `/san-pham` | Danh mục, tìm kiếm, lọc và sắp xếp |
 | `/san-pham/:slug` | Chi tiết sản phẩm |
-| `/uu-dai/:id` | Chi tiết chương trình ưu đãi, có trong PR #1015 hoặc sau khi tích hợp |
+| `/uu-dai/:id` | Chi tiết chương trình ưu đãi đã tích hợp |
 | `/tao-bo` | Kit Builder và trợ lý AI |
 | `/dang-ky`, `/dang-nhap` | Đăng ký, đăng nhập |
 | `/dang-nhap/callback` | Xử lý kết quả OAuth |

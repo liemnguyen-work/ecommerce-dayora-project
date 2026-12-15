@@ -19,3 +19,8 @@ Mục lục tài liệu DAYORA. Hướng dẫn và sơ đồ Markdown xem trực
 - **Dùng AI:** [AGENTS](AGENTS.md) · [AI-SETUP](docs/AI-SETUP.md) · [TASK-TEMPLATE](tasks/TASK-TEMPLATE.md) · [REVIEW-TEMPLATE](reviews/REVIEW-TEMPLATE.md)
 - **Nhật ký AI:** [quy tắc ghi log](docs/ai-logs/ai-logging-rules.md) · [mẫu log](docs/ai-logs/TEMPLATE.md) · [AI_USAGE_LOG](docs/ai-logs/AI_USAGE_LOG.md) · log cá nhân `docs/ai-logs/<tên>.md`
 - **Ghi chú phiên làm việc:** [task_plan](plan/task_plan.md) · [findings](plan/findings.md) · [progress](plan/progress.md)
+
+
+## Mốc final ngày 16/12/2026
+
+PM đã chốt website hiện tại. Xem [phiên bản, kiểm tra và rà liên kết nguồn](docs/FINAL-WEBSITE-BASELINE.md) khi hoàn thiện báo cáo.

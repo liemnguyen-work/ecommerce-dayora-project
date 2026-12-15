@@ -1,0 +1,446 @@
+{
+  "checkedAt": "2026-12-15T22:10:42.278Z",
+  "expectedSha": "0481114",
+  "health": [
+    {
+      "url": "https://ecommerce-dayora-project.vercel.app/api/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "dayora-api",
+        "sha": "0481114"
+      }
+    },
+    {
+      "url": "https://ecommerce-dayora-project.onrender.com/api/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "dayora-api",
+        "sha": "0481114"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "three people require three bottles",
+      "pass": true,
+      "status": 201,
+      "lines": [
+        {
+          "ruleId": "PICNIC:seating",
+          "useType": "seating",
+          "label": "Thảm / chỗ ngồi",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Cần 3 người được đáp ứng, đã có 0; mua 1 Tấm.",
+          "selected": true,
+          "sku": {
+            "id": "c9141cc6-4611-464c-b4a1-3fae480e77b6",
+            "code": "DAY-TM-002",
+            "useType": "seating",
+            "capacityPeople": 4,
+            "unitQty": 1,
+            "unit": "Tấm",
+            "price": 229000,
+            "salePrice": 199000,
+            "stock": 50,
+            "reserved": 0,
+            "status": "ACTIVE",
+            "product": {
+              "name": "Thảm picnic gấp gọn 4 người",
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC",
+                "BEACH"
+              ]
+            },
+            "scenarios": [
+              "PICNIC",
+              "BEACH"
+            ]
+          },
+          "quantity": 1,
+          "lineTotal": 199000,
+          "minimumQuantity": 1,
+          "essential": true
+        },
+        {
+          "ruleId": "PICNIC:drink_personal",
+          "useType": "drink_personal",
+          "label": "Bình mang nước",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Cần 3 bình, đã có 0; mua 3 Bình.",
+          "selected": true,
+          "sku": {
+            "id": "28fc174d-a88d-4a83-ad77-cccb96d68734",
+            "code": "DAY-BL-001",
+            "useType": "drink_personal",
+            "capacityPeople": null,
+            "unitQty": 1,
+            "unit": "Bình",
+            "price": 159000,
+            "salePrice": 139000,
+            "stock": 50,
+            "reserved": 0,
+            "status": "ACTIVE",
+            "product": {
+              "name": "Bình nước cá nhân 750 ml",
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC",
+                "BEACH",
+                "DATE"
+              ]
+            },
+            "scenarios": [
+              "PICNIC",
+              "BEACH",
+              "DATE"
+            ]
+          },
+          "quantity": 3,
+          "lineTotal": 417000,
+          "minimumQuantity": 3,
+          "essential": true
+        },
+        {
+          "ruleId": "PICNIC:food_container",
+          "useType": "food_container",
+          "label": "Hộp đựng đồ ăn",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Cần 3 hộp, đã có 0; mua 3 Hộp.",
+          "selected": true,
+          "sku": {
+            "id": "eb21b63a-6ef0-4315-8282-ccf4f519d373",
+            "code": "DAY-HD-002",
+            "useType": "food_container",
+            "capacityPeople": null,
+            "unitQty": 1,
+            "unit": "Hộp",
+            "price": 59000,
+            "salePrice": null,
+            "stock": 50,
+            "reserved": 0,
+            "status": "ACTIVE",
+            "product": {
+              "name": "Hộp đựng thực phẩm 600 ml",
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC",
+                "DATE"
+              ]
+            },
+            "scenarios": [
+              "PICNIC",
+              "DATE"
+            ]
+          },
+          "quantity": 3,
+          "lineTotal": 177000,
+          "minimumQuantity": 3,
+          "essential": true
+        },
+        {
+          "ruleId": "PICNIC:utensils",
+          "useType": "utensils",
+          "label": "Dụng cụ ăn cá nhân",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Chưa chọn hạng mục này.",
+          "selected": false,
+          "sku": null,
+          "quantity": 0,
+          "lineTotal": 0,
+          "minimumQuantity": 0,
+          "essential": false
+        },
+        {
+          "ruleId": "PICNIC:drink_cup",
+          "useType": "drink_cup",
+          "label": "Ly uống tại chỗ",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Chưa chọn hạng mục này.",
+          "selected": false,
+          "sku": null,
+          "quantity": 0,
+          "lineTotal": 0,
+          "minimumQuantity": 0,
+          "essential": false
+        },
+        {
+          "ruleId": "PICNIC:tissue",
+          "useType": "tissue",
+          "label": "Khăn giấy",
+          "required": 15,
+          "owned": 0,
+          "toBuy": 15,
+          "reason": "Cần 15 tờ, đã có 0; mua 1 Gói.",
+          "selected": true,
+          "sku": {
+            "id": "7b601be1-1f75-4fd5-9b66-917bbde5ec92",
+            "code": "DAY-VS-002",
+            "useType": "tissue",
+            "capacityPeople": null,
+            "unitQty": 100,
+            "unit": "Gói",
+            "price": 19000,
+            "salePrice": null,
+            "stock": 50,
+            "reserved": 0,
+            "status": "ACTIVE",
+            "product": {
+              "name": "Khăn giấy khô gói 100 tờ",
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC",
+                "DATE",
+                "BEACH"
+              ]
+            },
+            "scenarios": [
+              "PICNIC",
+              "DATE",
+              "BEACH"
+            ]
+          },
+          "quantity": 1,
+          "lineTotal": 19000,
+          "minimumQuantity": 1,
+          "essential": true
+        },
+        {
+          "ruleId": "PICNIC:trash_bag",
+          "useType": "trash_bag",
+          "label": "Túi thu gom rác",
+          "required": 3,
+          "owned": 0,
+          "toBuy": 3,
+          "reason": "Cần 3 túi rời, đã có 0; mua 1 Cuộn.",
+          "selected": true,
+          "sku": {
+            "id": "0a87b9b0-35b6-45f6-808a-4af6d79e1f73",
+            "code": "DAY-VS-001",
+            "useType": "trash_bag",
+            "capacityPeople": null,
+            "unitQty": 20,
+            "unit": "Cuộn",
+            "price": 29000,
+            "salePrice": null,
+            "stock": 50,
+            "reserved": 0,
+            "status": "ACTIVE",
+            "product": {
+              "name": "Túi thu gom rác 20 lít cuộn 20 túi",
+              "status": "ACTIVE",
+              "scenarios": [
+                "PICNIC",
+                "BEACH",
+                "DATE"
+              ]
+            },
+            "scenarios": [
+              "PICNIC",
+              "BEACH",
+              "DATE"
+            ]
+          },
+          "quantity": 1,
+          "lineTotal": 29000,
+          "minimumQuantity": 1,
+          "essential": true
+        }
+      ],
+      "subtotal": 841000,
+      "total": 871000,
+      "ruleSetVersion": 1
+    },
+    {
+      "name": "increase surplus",
+      "pass": true,
+      "status": 201,
+      "bottle": {
+        "ruleId": "PICNIC:drink_personal",
+        "useType": "drink_personal",
+        "label": "Bình mang nước",
+        "required": 3,
+        "owned": 0,
+        "toBuy": 3,
+        "reason": "Cần 3 bình, đã có 0; mua 4 Bình.",
+        "selected": true,
+        "sku": {
+          "id": "28fc174d-a88d-4a83-ad77-cccb96d68734",
+          "code": "DAY-BL-001",
+          "useType": "drink_personal",
+          "capacityPeople": null,
+          "unitQty": 1,
+          "unit": "Bình",
+          "price": 159000,
+          "salePrice": 139000,
+          "stock": 50,
+          "reserved": 0,
+          "status": "ACTIVE",
+          "product": {
+            "name": "Bình nước cá nhân 750 ml",
+            "status": "ACTIVE",
+            "scenarios": [
+              "PICNIC",
+              "BEACH",
+              "DATE"
+            ]
+          },
+          "scenarios": [
+            "PICNIC",
+            "BEACH",
+            "DATE"
+          ]
+        },
+        "quantity": 4,
+        "lineTotal": 556000,
+        "minimumQuantity": 3,
+        "essential": true
+      }
+    },
+    {
+      "name": "decrease surplus to minimum",
+      "pass": true,
+      "status": 201,
+      "subtotal": 841000,
+      "bottle": {
+        "ruleId": "PICNIC:drink_personal",
+        "useType": "drink_personal",
+        "label": "Bình mang nước",
+        "required": 3,
+        "owned": 0,
+        "toBuy": 3,
+        "reason": "Cần 3 bình, đã có 0; mua 3 Bình.",
+        "selected": true,
+        "sku": {
+          "id": "28fc174d-a88d-4a83-ad77-cccb96d68734",
+          "code": "DAY-BL-001",
+          "useType": "drink_personal",
+          "capacityPeople": null,
+          "unitQty": 1,
+          "unit": "Bình",
+          "price": 159000,
+          "salePrice": 139000,
+          "stock": 50,
+          "reserved": 0,
+          "status": "ACTIVE",
+          "product": {
+            "name": "Bình nước cá nhân 750 ml",
+            "status": "ACTIVE",
+            "scenarios": [
+              "PICNIC",
+              "BEACH",
+              "DATE"
+            ]
+          },
+          "scenarios": [
+            "PICNIC",
+            "BEACH",
+            "DATE"
+          ]
+        },
+        "quantity": 3,
+        "lineTotal": 417000,
+        "minimumQuantity": 3,
+        "essential": true
+      }
+    },
+    {
+      "name": "backend still rejects forced below-minimum",
+      "pass": true,
+      "status": 422,
+      "body": {
+        "message": "Số lượng hoặc sức chứa không đủ đáp ứng nhu cầu.",
+        "ruleId": "PICNIC:drink_personal"
+      }
+    },
+    {
+      "name": "one owned bottle lowers minimum to two",
+      "pass": true,
+      "status": 201,
+      "bottle": {
+        "ruleId": "PICNIC:drink_personal",
+        "useType": "drink_personal",
+        "label": "Bình mang nước",
+        "required": 3,
+        "owned": 1,
+        "toBuy": 2,
+        "reason": "Cần 3 bình, đã có 1; mua 2 Bình.",
+        "selected": true,
+        "sku": {
+          "id": "28fc174d-a88d-4a83-ad77-cccb96d68734",
+          "code": "DAY-BL-001",
+          "useType": "drink_personal",
+          "capacityPeople": null,
+          "unitQty": 1,
+          "unit": "Bình",
+          "price": 159000,
+          "salePrice": 139000,
+          "stock": 50,
+          "reserved": 0,
+          "status": "ACTIVE",
+          "product": {
+            "name": "Bình nước cá nhân 750 ml",
+            "status": "ACTIVE",
+            "scenarios": [
+              "PICNIC",
+              "BEACH",
+              "DATE"
+            ]
+          },
+          "scenarios": [
+            "PICNIC",
+            "BEACH",
+            "DATE"
+          ]
+        },
+        "quantity": 2,
+        "lineTotal": 278000,
+        "minimumQuantity": 2,
+        "essential": true
+      }
+    }
+  ],
+  "deployment": {
+    "commit": "048111438f66fa894066c8673d138f7e3cafa087",
+    "pr": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1017",
+    "render": "https://dashboard.render.com/web/srv-dc6q1c9ksfps73f89jq0/deploys/dep-dcgrjrc9v7es73afqs0g",
+    "status": "Deploy succeeded / Live",
+    "liveAt": "2026-12-16T05:09:25+07:00"
+  },
+  "ui": {
+    "method": "Observed production in fresh Guest IAB tab through CUA",
+    "url": "https://ecommerce-dayora-project.vercel.app/tao-bo?scenario=PICNIC&people=3",
+    "initial": {
+      "quantity": 3,
+      "decreaseDisabled": true,
+      "explanationOpened": true
+    },
+    "surplus": {
+      "quantity": 4,
+      "decreaseEnabled": true
+    },
+    "backToMinimum": {
+      "quantity": 3,
+      "decreaseDisabled": true
+    },
+    "ownedOne": {
+      "quantity": 2,
+      "decreaseDisabled": true,
+      "minimumHint": "Tối thiểu 2 bình"
+    },
+    "cartWrites": 0,
+    "ordersCreated": 0
+  }
+}
