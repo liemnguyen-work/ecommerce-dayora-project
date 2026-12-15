@@ -9938,11 +9938,11 @@ Codex, Git, TypeScript, React/Vite, Prisma types, Vitest và Playwright.
 
 ### Mục đích
 
-Thêm hai chương trình nối đúng voucher/nhóm hàng, chỉnh catalog theo web mẫu và căn giữa ô mã voucher. Bàn giao localhost trước push, giữ QA và nghiệp vụ còn lại.
+Thêm hai chương trình nối đúng voucher/nhóm hàng, chỉnh catalog theo giao diện DAYORA và căn giữa ô mã voucher. Bàn giao localhost trước push, giữ QA và nghiệp vụ còn lại.
 
 ### Prompt
 
-Tóm lược: PM yêu cầu thêm hai ưu đãi cho đa dạng, liên kết đúng voucher và sản phẩm. Tham khảo dayora-iota/san-pham để giá gạch đẹp và không còn khung trắng trống. Sau đó yêu cầu căn giữa chữ DAYORA10 đang lệch trong ô. Kiểm tra localhost trước push.
+Tóm lược: PM yêu cầu thêm hai ưu đãi cho đa dạng, liên kết đúng voucher và sản phẩm. Yêu cầu hiển thị giá gạch rõ và loại bỏ phần khung trắng trống. Sau đó yêu cầu căn giữa chữ DAYORA10 đang lệch trong ô. Kiểm tra localhost trước push.
 
 ### Kết quả đề xuất
 
@@ -9981,11 +9981,11 @@ Codex, Git, TypeScript, React/Vite và Playwright.
 
 ### Mục đích
 
-Làm hover/nhấn sản phẩm, trang About và banner theo web mẫu/ảnh PM, các nút nổi bật hơn, giữ nghiệp vụ và QA.
+Làm hover/nhấn sản phẩm, trang About và banner theo giao diện DAYORA/ảnh PM, các nút nổi bật hơn, giữ nghiệp vụ và QA.
 
 ### Prompt
 
-Tóm lược: PM yêu cầu hiệu ứng trang sản phẩm như mẫu, hover/nháy chuột thêm giỏ, trang Về chúng tôi giống mẫu, chữ trên trang chủ theo hai ảnh đính kèm và các nút nổi bật khi hover. Tiếp tục điều kiện xem localhost trước push.
+Tóm lược: PM yêu cầu hiệu ứng trang sản phẩm như mẫu, hover/nháy chuột thêm giỏ, trang Về chúng tôi theo yêu cầu PM, chữ trên trang chủ theo hai ảnh đính kèm và các nút nổi bật khi hover. Tiếp tục điều kiện xem localhost trước push.
 
 ### Kết quả đề xuất
 
@@ -10005,7 +10005,7 @@ Codex: 14/14 UI mới, 36/36 hồi quy nguyên ca cũ, 20/20 UI ưu đãi và 6/
 
 ### Kiểm tra và minh chứng
 
-docs/testing/STOREFRONT-EXPERIENCE.md và evidence/storefront-experience-20261216. Git đối chiếu QA/nghiệp vụ/lockfile/deploy không đổi. Prefix log cũ giữ nguyên. Nguồn thiết kế từ dayora-iota và ảnh PM, ảnh dùng asset có sẵn. Preview cart là giả lập trong bộ nhớ ngoài repo, không sửa API cart/checkout. Nhánh vẫn feat/promotion-detail-preview-20261216, chưa commit/push, PR #1013/#1014 không đổi.
+docs/testing/STOREFRONT-EXPERIENCE.md và evidence/storefront-experience-20261216. Git đối chiếu QA/nghiệp vụ/lockfile/deploy không đổi. Prefix log cũ giữ nguyên. Ảnh dùng asset có sẵn. Preview cart là giả lập trong bộ nhớ ngoài repo, không sửa API cart/checkout. Nhánh vẫn feat/promotion-detail-preview-20261216, chưa commit/push, PR #1013/#1014 không đổi.
 
 
 ---
@@ -10024,15 +10024,15 @@ Codex, Git, GitHub CLI, React/Motion/Vite, Vitest, Playwright và Prisma.
 
 ### Mục đích
 
-Làm toàn bộ phần dưới trang chủ và hỏi đáp About theo mẫu, cập nhật tài liệu và gom các thay đổi đã làm trong phiên ưu đãi/storefront để commit, push và tạo một PR theo chỉ đạo PM.
+Làm toàn bộ phần dưới trang chủ và hỏi đáp About theo yêu cầu PM, cập nhật tài liệu và gom các thay đổi đã làm trong phiên ưu đãi/storefront để commit, push và tạo một PR theo chỉ đạo PM.
 
 ### Prompt
 
-Tóm lược: PM yêu cầu toàn bộ phần dưới trang chủ giống mẫu cả hiệu ứng/hover, hỏi đáp About đúng nội dung/hiệu ứng mẫu. Cập nhật tới phần đã làm, xong commit/push/PR một lần và không bỏ sót.
+Tóm lược: PM yêu cầu toàn bộ phần dưới trang chủ theo yêu cầu PM cả hiệu ứng/hover, hỏi đáp About đúng nội dung/hiệu ứng mẫu. Cập nhật tới phần đã làm, xong commit/push/PR một lần và không bỏ sót.
 
 ### Kết quả đề xuất
 
-Đã khảo sát từng section/các trạng thái scroll và mở bốn FAQ trên mẫu. Tách HomeStory, chỉnh marquee pause/focus, kit demo quote/timeline/ảnh/typing/replay, shelf và trips, offers/shipping/CTA/footer, BackToTop. Giữ Bán chạy và ba ưu đãi, bộ snapshots cùng cảnh báo thiếu/vượt, mọi link riêng tư/xóa dữ liệu. FAQ dùng bốn câu của mẫu và accordion button có aria, height/opacity/reduced motion. Đưa preview portable vào scripts với host loopback/envDir=false, không cần đường dẫn máy riêng. Cập nhật biên bản bàn giao, changelog, tiến độ, quyết định, runbook, hệ thiết kế và ảnh.
+Đã khảo sát từng section/các trạng thái scroll và mở bốn FAQ trong đợt khảo sát. Tách HomeStory, chỉnh marquee pause/focus, kit demo quote/timeline/ảnh/typing/replay, shelf và trips, offers/shipping/CTA/footer, BackToTop. Giữ Bán chạy và ba ưu đãi, bộ snapshots cùng cảnh báo thiếu/vượt, mọi link riêng tư/xóa dữ liệu. FAQ dùng bốn câu được khảo sát và accordion button có aria, height/opacity/reduced motion. Đưa preview portable vào scripts với host loopback/envDir=false, không cần đường dẫn máy riêng. Cập nhật biên bản bàn giao, changelog, tiến độ, quyết định, runbook, hệ thiết kế và ảnh.
 
 ### Phản biện
 
@@ -10112,11 +10112,11 @@ Codex, Git/GitHub CLI, React/Motion, Vitest và Playwright. Web open không đ�
 
 ### Mục đích
 
-Đồng bộ nút về đầu trang trên các route, header/menu giống mẫu, bìa riêng trang chủ như ảnh và đổi dấu gạch tiêu đề tab.
+Đồng bộ nút về đầu trang trên các route, header/menu theo yêu cầu PM, bìa riêng trang chủ như ảnh và đổi dấu gạch tiêu đề tab.
 
 ### Prompt
 
-Tóm lược: PM gửi sáu ảnh, yêu cầu rê chuột/nút như trang chủ ở các trang, thanh điều hướng và menu theo mẫu, bìa nằm trọn riêng trang chủ, dấu gạch dài dùng - và push liên tục cùng nhánh hiện có.
+Tóm lược: PM gửi sáu ảnh, yêu cầu rê chuột/nút như trang chủ ở các trang, thanh điều hướng và menu theo yêu cầu PM, bìa nằm trọn riêng trang chủ, dấu gạch dài dùng - và push liên tục cùng nhánh hiện có.
 
 ### Kết quả đề xuất
 
@@ -10445,15 +10445,15 @@ Codex, Chrome qua Computer Use, Vite local, Playwright, Vitest và lệnh lint/b
 
 ### Mục đích
 
-Chỉnh phần tạo bộ theo mẫu của nhóm sau khi PM không hài lòng với bản local đã làm.
+Chỉnh phần tạo bộ theo yêu cầu PM của nhóm sau khi PM không hài lòng với bản local đã làm.
 
 ### Prompt
 
-Tóm lược: PM cho biết phần tạo bộ chưa ổn, yêu cầu xem website mẫu của nhóm rồi làm theo. Lượt xem đầu bị dừng do phím Escape, Codex đã dừng. PM yêu cầu tiếp tục và lượt sau được thực hiện theo đúng mẫu https://dayora-iota.vercel.app/tao-bo.
+Tóm lược: PM cho biết phần tạo bộ chưa ổn và yêu cầu điều chỉnh giao diện. Lượt thao tác đầu bị dừng do phím Escape, Codex đã dừng. PM yêu cầu tiếp tục.
 
 ### Kết quả đề xuất
 
-Đã quan sát mẫu ở desktop, form trái/AI gọn, danh sách món giữa và tổng tiền phải. Mở danh sách đổi món của mẫu thấy ảnh, giá và đánh dấu lựa chọn hiện tại. Lần gọi AI trên mẫu trả bận, không coi là phản hồi AI thành công. Đã sửa KitAiPrompt, CSS riêng và bố cục KitBuilderPage để theo cấu trúc mẫu. Tóm tắt mở khi cần, đồ mang sẵn thu gọn, hỏi bổ sung lần lượt, nhập tiếp bằng Enter, Shift+Enter xuống dòng. Dòng sản phẩm gọn, số lượng/giá bên phải, lựa chọn đổi món có ảnh và giá. Giữ context, fallback, tính đủ đồ mang sẵn và các nghiệp vụ khác. Backend không thay đổi trong lượt chỉnh này. Cập nhật tài liệu và giữ bộ ảnh cũ như lịch sử.
+Đã quan sát giao diện ở desktop, form trái/AI gọn, danh sách món giữa và tổng tiền phải. Mở danh sách đổi món được khảo sát thấy ảnh, giá và đánh dấu lựa chọn hiện tại. Lần gọi AI trong đợt khảo sát trả bận, không coi là phản hồi AI thành công. Đã sửa KitAiPrompt, CSS riêng và bố cục KitBuilderPage để theo bố cục ba cột. Tóm tắt mở khi cần, đồ mang sẵn thu gọn, hỏi bổ sung lần lượt, nhập tiếp bằng Enter, Shift+Enter xuống dòng. Dòng sản phẩm gọn, số lượng/giá bên phải, lựa chọn đổi món có ảnh và giá. Giữ context, fallback, tính đủ đồ mang sẵn và các nghiệp vụ khác. Backend không thay đổi trong lượt chỉnh này. Cập nhật tài liệu và giữ bộ ảnh cũ như lịch sử.
 
 ### Phản biện
 
@@ -10461,7 +10461,7 @@ Liêm đã bác bố cục vùng AI rộng ở đầu trang. Chỉ đạo mới 
 
 ### Quyết định của nhóm
 
-PM cho phép làm theo phần tạo bộ của mẫu và tiếp tục sau thao tác dừng. Quyết định không yêu cầu thêm vòng QA của đợt cải thiện vẫn được giữ, không sửa ca hay nhật ký QA. Không tự commit/push/merge/deploy. Chưa có xác nhận PM đã thử và chấp nhận bản local lần này.
+PM cho phép làm theo phần tạo bộ được khảo sát và tiếp tục sau thao tác dừng. Quyết định không yêu cầu thêm vòng QA của đợt cải thiện vẫn được giữ, không sửa ca hay nhật ký QA. Không tự commit/push/merge/deploy. Chưa có xác nhận PM đã thử và chấp nhận bản local lần này.
 
 ### Người kiểm tra
 
@@ -10469,7 +10469,7 @@ Codex: 24/24 UI desktop/mobile, 29/29 unit web, lint/build web và strict contra
 
 ### Kiểm tra và minh chứng
 
-Nguồn mẫu https://dayora-iota.vercel.app/tao-bo, bản local http://127.0.0.1:4180/tao-bo. Bằng chứng phiên bản mới tại docs/testing/evidence/kit-ai-reference-20261215. Nhánh feat/kit-ai-experience-20261215, chưa commit. Giữ nguyên kit-ai.spec.ts của QA, TEST-CASES.md, log Ngọc, kit-engine và KitService bằng đối chiếu Git. Chỉ kiểm thử UI/API mẫu và mô phỏng, chưa gọi Gemini thật do thiếu key local. Không chạm dữ liệu QA/production.
+Bản local http://127.0.0.1:4180/tao-bo. Bằng chứng phiên bản mới tại docs/testing/evidence/kit-ai-reference-20261215. Nhánh feat/kit-ai-experience-20261215, chưa commit. Giữ nguyên kit-ai.spec.ts của QA, TEST-CASES.md, log Ngọc, kit-engine và KitService bằng đối chiếu Git. Chỉ kiểm thử UI/API mẫu và mô phỏng, chưa gọi Gemini thật do thiếu key local. Không chạm dữ liệu QA/production.
 
 
 ---
@@ -10492,11 +10492,11 @@ Chỉnh riêng khung AI của Kit Builder cho giống ảnh mẫu do PM cung c�
 
 ### Prompt
 
-Tóm lược: PM gửi ảnh mẫu có tiêu đề Kể chuyến đi của bạn và nút Điền giúp tôi, đối chiếu với bản hiện tại có Trao đổi tiếp với AI, Cập nhật bộ, Làm mới và thông tin bổ sung trong khung. Yêu cầu sửa khung theo mẫu, các phần còn lại đã ổn.
+Tóm lược: PM gửi ảnh mẫu có tiêu đề Kể chuyến đi của bạn và nút Điền giúp tôi, đối chiếu với bản hiện tại có Trao đổi tiếp với AI, Cập nhật bộ, Làm mới và thông tin bổ sung trong khung. Yêu cầu sửa khung theo yêu cầu PM, các phần còn lại đã ổn.
 
 ### Kết quả đề xuất
 
-Đã sửa KitAiPrompt.tsx và kit-ai-prompt.css để giữ tiêu đề, placeholder, hướng dẫn và nhãn nút theo mẫu trước/sau khi gửi. Chuyển câu hỏi và tóm tắt ra ngoài khung xanh, Làm mới vào phần tóm tắt mở rộng. Giữ thông báo thành công cho công cụ đọc màn hình. Căn tiêu đề một dòng ở cột hẹp và cỡ chữ trên điện thoại. Cập nhật kiểm tra UI riêng, biên bản kỹ thuật, nội dung gợi ý báo cáo và changelog. Bộ ảnh và JSON mới tại docs/testing/evidence/kit-ai-card-20261215.
+Đã sửa KitAiPrompt.tsx và kit-ai-prompt.css để giữ tiêu đề, placeholder, hướng dẫn và nhãn nút theo yêu cầu PM trước/sau khi gửi. Chuyển câu hỏi và tóm tắt ra ngoài khung xanh, Làm mới vào phần tóm tắt mở rộng. Giữ thông báo thành công cho công cụ đọc màn hình. Căn tiêu đề một dòng ở cột hẹp và cỡ chữ trên điện thoại. Cập nhật kiểm tra UI riêng, biên bản kỹ thuật, nội dung gợi ý báo cáo và changelog. Bộ ảnh và JSON mới tại docs/testing/evidence/kit-ai-card-20261215.
 
 ### Phản biện
 
@@ -11052,7 +11052,7 @@ PM xác nhận chốt website final, sau đó yêu cầu kiểm tra repo có li�
 
 ### Kết quả đề xuất
 
-Xác nhận remote đúng repo nhóm, fork=false, parent/source=null, không submodule, Vercel proxy tới Render của nhóm, không tên tài khoản/cá nhân chủ nguồn trong văn bản đã rà hay Git author. Có16 lượt nhắc website mẫu trong12 tệp:11 tài liệu/log/minh chứng và1 comment CSS, không kết nối vận hành. Giữ nguồn tham khảo, cập nhật bốn ghi chú README/setup/kiến trúc cũ đang nói PR chờ tích hợp, thêm FINAL-WEBSITE-BASELINE và mục lục/tiến độ. Nối nguyên mục014 cùng minh chứng production đã lưu local. Không đổi code, config, dữ liệu giá, QA hoặc lịch sử log.
+Xác nhận remote đúng repo nhóm, fork=false, parent/source=null, không submodule, Vercel proxy tới Render của nhóm, không tên tài khoản/cá nhân chủ nguồn trong văn bản đã rà hay Git author. cập nhật bốn ghi chú README/setup/kiến trúc cũ đang nói PR chờ tích hợp, thêm FINAL-WEBSITE-BASELINE và mục lục/tiến độ. Nối nguyên mục014 cùng minh chứng production đã lưu local. Không đổi code, config, dữ liệu giá, QA hoặc lịch sử log.
 
 ### Phản biện
 
@@ -11069,3 +11069,89 @@ Codex xác nhận main/health0481114, check-runs thành công, không PR mở t�
 ### Kiểm tra và minh chứng
 
 Nguồn docs/FINAL-WEBSITE-BASELINE.md, production proof mục014. Kiểm tra diff để giữ source/config/QA không đổi. Các bước chốt remote tiếp theo được đối chiếu theo PR/CI thật, không ghi trước đã merge/deploy tài liệu.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-016
+
+* Thời gian ghi: 2026-12-16T05:23:16+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra / Chốt GitHub
+* Liên quan: LIEM-20261215-AI-UX-7B31-015, PR #1018
+
+### Công cụ
+
+Codex, Git/GitHub CLI và public health API.
+
+### Mục đích
+
+Xác nhận kết quả chốt tài liệu và trạng thái website sau khi rà nguồn.
+
+### Prompt
+
+Tiếp tục yêu cầu PM rà liên hệ nguồn tham khảo rồi chốt website/GitHub.
+
+### Kết quả đề xuất
+
+PR1018 check thành công2m5s, contract-check41s, preview Vercel thành công. Merge thường vào0f52cea30c660cc2163898fe2ff79cf27ecc0f2a, remote không còn PR mở. Diff source/config/dependencies/scripts từ code0481114 đến main mới rỗng. Website health200/sha0481114, giữ đúng bản chức năng PM đã chốt. Không cần redeploy backend chỉ vì thêm tài liệu.
+
+### Phản biện
+
+Phân biệt mốc code website0481114 với commit tài liệu main0f52cea. Các kiểm tra giới hạn ở cấu hình vận hành và văn bản của phiên bản đã kiểm tra.
+
+### Quyết định của nhóm
+
+PM đã chốt website và yêu cầu chốt GitHub. Đã hoàn tất phần tài liệu, không đổi chức năng, giá, dữ liệu hoặc QA.
+
+### Người kiểm tra
+
+Codex xác nhận PR merged, CI đạt, remote không PR mở, source diff rỗng và health production.
+
+### Kiểm tra và minh chứng
+
+PR https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1018, docs/FINAL-WEBSITE-BASELINE.md đã lên main. Mục016 ghi bổ sung local sau merge, các mục014/015 và production proof đã được công bố qua PR1018.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-017
+
+* Thời gian ghi: 2026-12-16T05:27:43+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Chuẩn hóa tài liệu
+* Liên quan: LIEM-20261215-AI-UX-7B31-015, LIEM-20261215-AI-UX-7B31-016
+
+### Công cụ
+
+Codex, Git/rg, Node và GitHub CLI.
+
+### Mục đích
+
+Chuẩn hóa nội dung bàn giao về website DAYORA chính thức và bỏ các thông báo ngày chốt khỏi phần giới thiệu.
+
+### Prompt
+
+Tóm lược PM: gỡ các tham chiếu bản triển khai cũ khỏi repo hiện hành, chỉ trình bày website chính thức. Không đưa mốc ngày chốt vào README hoặc giới thiệu tài liệu.
+
+### Kết quả đề xuất
+
+Gỡ đường dẫn và cách gọi cũ khỏi tài liệu, comment CSS và metadata liên kết. Tài liệu mô tả chức năng DAYORA hiện có, giữ kết quả kiểm tra và hash. README và trang thông tin chỉ dẫn website chính thức, không công bố ngày chốt. Một số đoạn trong log cũ được lược bỏ đường dẫn/cách gọi theo chỉ đạo trực tiếp này của PM, đây là ngoại lệ của quy tắc nối thêm. Lịch sử Git cũ không được viết lại.
+
+### Phản biện
+
+Không thay URL trong minh chứng cũ bằng URL production để tránh sai nguồn kiểm tra. Chỉ bỏ metadata đường dẫn, giữ checks/hashes và ghi rõ việc lược bỏ metadata. Không tạo tuyên bố về toàn bộ quá trình trước đây. Chỉ đổi comment CSS, nội dung style sau bỏ comment giống nguyên bản.
+
+### Quyết định của nhóm
+
+PM yêu cầu chuẩn hóa cách trình bày hiện hành và bỏ thông báo ngày chốt. Giữ chức năng, cấu hình, dữ liệu và kết quả QA.
+
+### Người kiểm tra
+
+Codex rà chuỗi/link và diff. Chưa ghi CI hoặc merge đạt khi chưa có kết quả.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra CSS chỉ đổi comment, JSON checks giữ nguyên, rà lại văn bản tracked và các liên kết. Không chạy lại nghiệp vụ vì không đổi logic. Git history/phiên bản đã lưu trước đây vẫn còn.

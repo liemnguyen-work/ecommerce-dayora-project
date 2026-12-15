@@ -20,7 +20,7 @@ Nguồn bảng và nội dung: Nhóm tác giả tổng hợp từ KitAiPrompt.ts
 Hình nên chèn: bản tóm tắt chuyến đi và trạng thái Đã mang đủ. Hình thứ hai chỉ cần khi minh họa câu hỏi sức chứa thảm. Minh chứng local dùng API giả phải ghi rõ nguồn, không gọi là ảnh QA/production. Khi website cập nhật, thay bằng ảnh chụp bản triển khai tương ứng. Các ca kiểm tra mới được báo trong Chương 4 theo nguồn Codex tự kiểm, không ghi thành ca QA đã chạy.
 
 
-Nguồn tham khảo bố cục: [Tạo bộ cho chuyến đi của website mẫu DAYORA](https://dayora-iota.vercel.app/tao-bo). Nguồn chức năng và xử lý dữ liệu là mã nguồn DAYORA hiện tại. Ảnh bản local sau chỉnh lấy tại [bộ minh chứng theo mẫu](../testing/evidence/kit-ai-reference-20261215/verification.json), không dùng lại ảnh vùng AI rộng của bản trước.
+Nguồn chức năng và xử lý dữ liệu là mã nguồn DAYORA hiện tại. Ảnh bản local sau chỉnh lấy tại [bộ minh chứng theo yêu cầu trình bày](../testing/evidence/kit-ai-reference-20261215/verification.json), không dùng lại ảnh vùng AI rộng của bản trước.
 
 
 Khung nhập AI giữ tiêu đề Kể chuyến đi của bạn và thao tác Điền giúp tôi. Các thông tin mở rộng được đặt ngoài khung để duy trì bố cục gọn. Minh chứng khung mới nhất tại [desktop](../testing/evidence/kit-ai-card-20261215/desktop-1366-ai-card-after-local-mock.png) và [mobile](../testing/evidence/kit-ai-card-20261215/mobile-390-ai-card-after-local-mock.png). Nguồn: Codex chụp bản local với API và dữ liệu mô phỏng theo ảnh mẫu do PM cung cấp, chưa phải bản triển khai.

@@ -21,6 +21,6 @@ Mục lục tài liệu DAYORA. Hướng dẫn và sơ đồ Markdown xem trực
 - **Ghi chú phiên làm việc:** [task_plan](plan/task_plan.md) · [findings](plan/findings.md) · [progress](plan/progress.md)
 
 
-## Mốc final ngày 16/12/2026
+## Website DAYORA
 
-PM đã chốt website hiện tại. Xem [phiên bản, kiểm tra và rà liên kết nguồn](docs/FINAL-WEBSITE-BASELINE.md) khi hoàn thiện báo cáo.
+Xem [thông tin hệ thống và kiểm tra triển khai](docs/FINAL-WEBSITE-BASELINE.md) khi hoàn thiện báo cáo.

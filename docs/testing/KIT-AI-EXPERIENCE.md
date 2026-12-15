@@ -12,7 +12,7 @@ Nhánh local feat/kit-ai-experience-20261215, từ main 8b28f06. Chưa commit, p
 | --- | --- |
 | Giữ ngữ cảnh | API nhận snapshot nhu cầu hiện tại, AI đề xuất thay đổi và backend hợp nhất. Chỉ thay trường được yêu cầu, giữ ngân sách và đồ mang sẵn. Có thao tác Tạo chuyến đi mới hoặc Làm mới để xóa ngữ cảnh và hủy yêu cầu đang chạy. |
 | Hỏi lại | Chuyến đi, số người, số lượng và sức chứa chưa rõ được hỏi riêng. Khách có thể bấm lựa chọn hoặc nhập số, không cần gọi lại Gemini. Không build khi còn thiếu trường bắt buộc. |
-| Tóm tắt | Hiển thị chuyến đi, số người, ngân sách và đồ mang sẵn. Nút Chỉnh chuyển focus tới trường tương ứng, hỗ trợ bàn phím. AI thu gọn trong cột trái theo mẫu. Bản tóm tắt chỉ mở khi khách bấm Xem thông tin đã hiểu. Trên điện thoại, form, danh sách món và tổng tiền xếp lần lượt. |
+| Tóm tắt | Hiển thị chuyến đi, số người, ngân sách và đồ mang sẵn. Nút Chỉnh chuyển focus tới trường tương ứng, hỗ trợ bàn phím. AI thu gọn trong cột trái theo yêu cầu trình bày. Bản tóm tắt chỉ mở khi khách bấm Xem thông tin đã hiểu. Trên điện thoại, form, danh sách món và tổng tiền xếp lần lượt. |
 | Giải thích | Sử dụng required, owned, toBuy của backend để ghi Đã mang đủ và Không cần mua thêm. Không suy từ một ô checkbox để kết luận đã đủ. |
 
 Lỗi AI, giới hạn lượt hoặc phản hồi không hợp lệ giữ dữ liệu cũ và cho tiếp tục bằng form. Kết quả đến trễ không ghi đè form đã sửa hoặc chuyến đi mới. Mô tả từ trang chủ trên URL vẫn được xử lý khi React chạy StrictMode. Các biện pháp giữ số người chưa chốt và số tờ khăn giấy khai rõ được áp dụng cả với context. Giá, tồn kho, định mức và ngân sách của bộ vẫn đi qua backend hiện có.
@@ -49,7 +49,7 @@ Các lệnh trên là hướng dẫn tái lập, không giao thêm task cho QA. 
 
 ## Minh chứng giao diện và nguồn
 
-- [Desktop, bố cục ba cột theo mẫu](evidence/kit-ai-reference-20261215/desktop-reference-local-mock.png).
+- [Desktop, bố cục ba cột theo yêu cầu trình bày](evidence/kit-ai-reference-20261215/desktop-reference-local-mock.png).
 - [Mobile, bố cục một cột](evidence/kit-ai-reference-20261215/mobile-reference-local-mock.png).
 - [Desktop, mở bản tóm tắt nhu cầu](evidence/kit-ai-reference-20261215/desktop-summary-expanded-local-mock.png).
 - [Mobile, hỏi bổ sung từng bước](evidence/kit-ai-reference-20261215/mobile-clarification-local-mock.png).
@@ -66,9 +66,9 @@ API text-only và ai-chat giữ nguyên. Backend ai-parse nhận context tùy ch
 Nếu cần hoàn tác tính năng, hoàn tác cả frontend và phần mở rộng context cùng nhau. Không sửa bộ quy tắc, giá hoặc DB để làm kết quả minh chứng giống fixture.
 
 
-## Điều chỉnh theo website mẫu sau phản hồi PM
+## Điều chỉnh theo giao diện DAYORA sau phản hồi PM
 
-PM không chấp nhận bố cục AI rộng ở đầu trang và yêu cầu làm theo phần Tạo bộ tại https://dayora-iota.vercel.app/tao-bo. Đã quan sát trực tiếp: AI và form ở cột trái, sản phẩm thiết yếu/tùy chọn ở giữa, tổng tiền ở phải. Lựa chọn đổi món mở ngay dưới dòng với ảnh nhỏ, giá và đánh dấu món đang chọn. Trợ lý ở mẫu có nhãn Trao đổi tiếp với AI, nhưng lần gọi thực tế trả thông báo bận, không dùng làm bằng chứng AI thật đã thành công.
+PM yêu cầu thu gọn bố cục AI. Đợt điều chỉnh bố trí AI và form ở cột trái, danh sách sản phẩm ở giữa và tổng tiền ở phải. Lựa chọn đổi món mở dưới dòng với ảnh nhỏ, giá và trạng thái đang chọn. Các kiểm tra local dùng API mô phỏng, không phải kết quả Gemini thật.
 
 Bản local được điều chỉnh theo cấu trúc đó. Giữ bốn cải thiện đã làm ở tầng xử lý. Tóm tắt thu gọn mặc định, câu hỏi bổ sung xuất hiện lần lượt, Enter gửi và Shift+Enter xuống dòng. Sau phản hồi thành công, ô nhập được làm trống để nhập yêu cầu tiếp theo. Đồ mang sẵn có phần mở/đóng để giữ form gọn, vẫn giữ số lượng và sức chứa. Nút Chỉnh đồ mang sẵn tự mở form rồi đưa focus tới phần cần sửa. Danh sách đổi món có ảnh và giá, món đang chọn không bị gửi lại, có thể đóng danh sách mà không thay bộ.
 

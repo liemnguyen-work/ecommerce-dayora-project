@@ -4,7 +4,7 @@
 
 # DAYORA
 
-> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](docs/FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
+> Website chính thức: [DAYORA](https://ecommerce-dayora-project.vercel.app/). Xem [thông tin hệ thống](docs/FINAL-WEBSITE-BASELINE.md) và các minh chứng triển khai.
 
 
 **Gói gọn đồ dùng, mở trọn cuộc vui.**

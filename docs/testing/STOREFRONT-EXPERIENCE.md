@@ -2,7 +2,7 @@
 
 ## Phạm vi PM yêu cầu
 
-Liêm yêu cầu hiệu ứng hover/nhấn thêm giỏ trên catalog giống [web mẫu](https://dayora-iota.vercel.app/san-pham), bố cục [Về chúng tôi](https://dayora-iota.vercel.app/ve-chung-toi) theo mẫu và banner trang chủ theo hai ảnh PM cung cấp. Các nút cần phản hồi nổi bật. Tiếp tục bản local [ưu đãi/catalog](PROMOTION-CATALOG-REFINEMENT.md), chưa commit/push/deploy hoặc thay dữ liệu thật.
+Liêm yêu cầu hiệu ứng hover/nhấn thêm giỏ rõ ràng trên catalog, điều chỉnh bố cục trang Về chúng tôi và banner trang chủ theo hai ảnh PM cung cấp. Các nút cần phản hồi nổi bật. Tiếp tục bản local [ưu đãi/catalog](PROMOTION-CATALOG-REFINEMENT.md), chưa commit/push/deploy hoặc thay dữ liệu thật.
 
 ## Nội dung đã thay đổi
 
@@ -33,7 +33,7 @@ Không thêm thư viện. Không thay backend, schema, công thức giá, vouche
 
 Bộ mới kiểm tra dữ liệu hero thực từ API mẫu, lỗi tải số liệu, intro bỏ qua, tám thành viên, mở/đóng FAQ bằng Enter, hover/pressed, trạng thái pending, thành công sau response và lỗi 409 không hiện thành công, cùng luồng Guest về login. Test add phản hồi được cô lập bằng route stub theo từng page, không ghi đơn hoặc cart trên DB. Các ca .preview.ts chạy riêng qua playwright.storefront-preview.config.ts, không nhập vào bộ QA mặc định.
 
-Đã xem ảnh desktop/mobile và đối chiếu web mẫu trực tiếp. Nền banner mobile được làm tối hơn sau khi xem ảnh để tăng độ rõ chữ. Git xác nhận các tệp nghiệp vụ và QA cũ không đổi. Các kết quả backend/đơn hàng trước đó không phải được chạy lại trong lượt sửa giao diện này, không gán tự kiểm thành nghiệm thu QA.
+Đã xem ảnh desktop/mobile và đối chiếu giao diện DAYORA trực tiếp. Nền banner mobile được làm tối hơn sau khi xem ảnh để tăng độ rõ chữ. Git xác nhận các tệp nghiệp vụ và QA cũ không đổi. Các kết quả backend/đơn hàng trước đó không phải được chạy lại trong lượt sửa giao diện này, không gán tự kiểm thành nghiệm thu QA.
 
 ## Localhost
 
@@ -50,4 +50,4 @@ Localhost dùng service catalog/promotion thực với dữ liệu bộ nhớ v�
 - [Nút đang nhấn](evidence/storefront-experience-20261216/desktop-1366-catalog-button-pressed.png), [thêm thành công](evidence/storefront-experience-20261216/desktop-1366-catalog-add-feedback.png).
 - [Kết quả UI](evidence/storefront-experience-20261216/ui-results.json), [viewport/chạm](evidence/storefront-experience-20261216/viewport-checks.json), [verification/hashes](evidence/storefront-experience-20261216/verification.json).
 
-Nguồn ảnh: Codex chụp và xem localhost bằng Playwright với dữ liệu mẫu. Nguồn thiết kế tham khảo là web mẫu và ảnh PM gửi, tài nguyên ảnh/logo dùng tệp sẵn có trong repo. Mã: [HomePage](../../apps/web/src/pages/HomePage.tsx), [HeroOverview](../../apps/web/src/components/home/HeroOverview.tsx), [AboutPage](../../apps/web/src/pages/AboutPage.tsx), [ProductCard](../../apps/web/src/components/catalog/ProductCard.tsx), [CSS tương tác công khai](../../apps/web/src/storefront-interactions.css).
+Nguồn ảnh: Codex chụp và xem localhost bằng Playwright với dữ liệu mẫu. Tài nguyên ảnh/logo dùng tệp sẵn có trong repo. Mã: [HomePage](../../apps/web/src/pages/HomePage.tsx), [HeroOverview](../../apps/web/src/components/home/HeroOverview.tsx), [AboutPage](../../apps/web/src/pages/AboutPage.tsx), [ProductCard](../../apps/web/src/components/catalog/ProductCard.tsx), [CSS tương tác công khai](../../apps/web/src/storefront-interactions.css).

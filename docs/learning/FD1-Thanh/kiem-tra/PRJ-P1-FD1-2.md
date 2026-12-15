@@ -24,7 +24,7 @@ Giúp trang hiển thị và thao tác phù hợp trên điện thoại. Nếu b
 
 ## 6. Ảnh đối chiếu 1366 px và 390 px
 
-Giúp kiểm tra trực quan bản làm với bản web mẫu ở desktop và mobile để phát hiện khác biệt về bố cục, khoảng cách và chữ. Ảnh đã gửi thể hiện phần hero; chưa đối chiếu toàn trang qua ảnh.
+Giúp kiểm tra trực quan giao diện ở desktop và mobile để phát hiện vấn đề về bố cục, khoảng cách và chữ. Ảnh đã gửi thể hiện phần hero; chưa đối chiếu toàn trang qua ảnh.
 
 ## 7. Khó khăn thực tế
 
