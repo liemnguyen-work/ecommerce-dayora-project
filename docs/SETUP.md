@@ -1,6 +1,6 @@
 # Cài đặt DAYORA trên máy mới
 
-> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
+> Website chính thức: [DAYORA](https://ecommerce-dayora-project.vercel.app/). Xem [thông tin hệ thống](FINAL-WEBSITE-BASELINE.md) và các minh chứng triển khai.
 
 
 Hướng dẫn dành cho thành viên chạy web và API trên Windows bằng Git Bash. Thực hiện các lệnh tại thư mục gốc repo `ecommerce-dayora-project`, trừ khi có ghi khác.

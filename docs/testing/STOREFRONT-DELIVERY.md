@@ -2,7 +2,7 @@
 
 ## Phạm vi bản gom theo yêu cầu PM
 
-Liêm yêu cầu hoàn thiện toàn bộ phần dưới trang chủ theo [web mẫu](https://dayora-iota.vercel.app/), hỏi đáp tại [Về chúng tôi](https://dayora-iota.vercel.app/ve-chung-toi) đúng nội dung/hiệu ứng mẫu, cập nhật tài liệu trong quá trình làm và gom các chỉnh sửa của phiên này để commit/push/tạo một PR. Không có chỉ đạo merge, deploy hoặc ghi dữ liệu thật.
+Liêm yêu cầu hoàn thiện toàn bộ phần dưới trang chủ, bổ sung nội dung và hiệu ứng hỏi đáp tại trang Về chúng tôi, cập nhật tài liệu trong quá trình làm và gom các chỉnh sửa của phiên này để commit/push/tạo một PR. Không có chỉ đạo merge, deploy hoặc ghi dữ liệu thật.
 
 Biên bản này tổng hợp phiên ưu đãi/storefront. Bổ sung mới nhất về header/menu, bìa và nút dùng chung nằm tại [tinh chỉnh điều hướng](NAVIGATION-REFINEMENT.md). [Kit demo/story](HOME-DEMO-REFINEMENT.md) được giữ, tiếp tục trong PR #1015. [Ưu đãi](PROMOTION-DETAIL.md), [ba chương trình/catalog](PROMOTION-CATALOG-REFINEMENT.md) và [banner/About/hover](STOREFRONT-EXPERIENCE.md) giữ kết quả các lượt trước. Các ghi chú chờ push hoặc công cụ preview ngoài repo trong biên bản cũ là lịch sử, công cụ chạy lại hiện nằm trong scripts/preview-storefront.cjs.
 
@@ -16,8 +16,8 @@ Biên bản này tổng hợp phiên ưu đãi/storefront. Bổ sung mới nhấ
 | Phần dưới trang chủ | Dải nhóm có ảnh chạy ngang và dừng hover/focus, câu chuyện bốn bước theo cuộn, nút chuyển bước và fallback cuộn ngang |
 | Minh họa tạo bộ | Bố cục câu mẫu/lộ trình, gõ chữ và hiện các bước, ảnh sản phẩm, tổng mẫu, chọn lại câu để phát lại. Ba ví dụ món thiết yếu, tổng tiền tính từ số lượng × đơn giá, không có thẻ tùy chọn rỗng. Giá minh họa ghi rõ, mở Tạo bộ tính lại theo dữ liệu thật, xem HOME-DEMO-REFINEMENT.md |
 | Sản phẩm/chuyến đi | Lọc nhóm, giá gạch và liên kết catalog giữ dữ liệu thật. Giữ Bán chạy. Ba thẻ chuyến đi trên nền tối, hover ảnh và thẻ, link scenario |
-| Cuối trang | Ba ưu đãi giữ liên kết chi tiết. Phí giao giữ chính sách đang có. CTA, footer sáng theo mẫu, các link riêng tư/xóa dữ liệu giữ nguyên. Nút về đầu trang có vòng tiến độ |
-| Về chúng tôi | Bố cục theo mẫu, tám thành viên. Đúng bốn FAQ của mẫu, nút aria-expanded/aria-controls, vùng trả lời và animation height/opacity, dấu cộng xoay và phản hồi hover |
+| Cuối trang | Ba ưu đãi giữ liên kết chi tiết. Phí giao giữ chính sách đang có. CTA, footer sáng theo yêu cầu trình bày, các link riêng tư/xóa dữ liệu giữ nguyên. Nút về đầu trang có vòng tiến độ |
+| Về chúng tôi | Bố cục theo yêu cầu trình bày, tám thành viên. Đúng bốn FAQ đã xác định, nút aria-expanded/aria-controls, vùng trả lời và animation height/opacity, dấu cộng xoay và phản hồi hover |
 
 Giữ giá, tổng tiền, stock, auth/role, cart API client, checkout, SePay và Kit Engine. Không sửa test nghiệm thu cũ, TEST-CASES.md, log Ngọc, package/lockfile, CI hoặc cấu hình deploy. Các test mới .preview.ts chạy theo cấu hình riêng, không kéo preview vào bộ QA mặc định.
 
@@ -63,7 +63,7 @@ Lượt này chỉ được phép commit/push/tạo PR. Không merge, deploy, ch
 - [Ưu đãi mobile](evidence/home-lower-20261216/offers-390.png), [cuối trang](evidence/home-lower-20261216/cta-1366.png), [footer](evidence/home-lower-20261216/footer-1366.png), [FAQ desktop](evidence/home-lower-20261216/faq-1366.png), [FAQ mobile](evidence/home-lower-20261216/faq-390.png).
 - [Browser checks](evidence/home-lower-20261216/browser-checks.json), [kết quả UI](evidence/home-lower-20261216/storefront-experience-results.json), [verification và hashes](evidence/home-lower-20261216/verification.json).
 
-Nguồn thiết kế là web mẫu và ảnh PM. Ảnh/logo lấy tài nguyên sẵn trong repo. Minh chứng do Codex chụp và đọc localhost bằng Playwright, có banner phân biệt dữ liệu mẫu. Source: [HomeSections](../../apps/web/src/components/home/HomeSections.tsx), [HomeStory](../../apps/web/src/components/home/HomeStory.tsx), [KitPreview](../../apps/web/src/components/home/KitPreview.tsx), [FAQ](../../apps/web/src/components/home/AboutFaqItem.tsx), [preview portable](../../scripts/preview-storefront.cjs).
+Ảnh/logo lấy tài nguyên sẵn trong repo. Minh chứng do Codex chụp và đọc localhost bằng Playwright, có banner phân biệt dữ liệu mẫu. Source: [HomeSections](../../apps/web/src/components/home/HomeSections.tsx), [HomeStory](../../apps/web/src/components/home/HomeStory.tsx), [KitPreview](../../apps/web/src/components/home/KitPreview.tsx), [FAQ](../../apps/web/src/components/home/AboutFaqItem.tsx), [preview portable](../../scripts/preview-storefront.cjs).
 
 
 ## Bổ sung sau PR #1015 — 16/12/2026

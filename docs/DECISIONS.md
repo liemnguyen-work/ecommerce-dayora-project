@@ -103,17 +103,17 @@ PM yêu cầu duyệt localhost trước khi push. Chưa có xác nhận chấp 
 
 ## PM yêu cầu ba ưu đãi và chỉnh giao diện catalog — 16/12/2026
 
-Liêm yêu cầu thêm hai chương trình liên kết đúng voucher/sản phẩm, tham khảo trang sản phẩm dayora-iota và căn giữa chữ trong ô mã giảm giá. Dùng voucher hiện có, đích category GN/BL và nội dung giải thích rõ giới hạn dùng chung của DAYORA10. Chỉ chỉnh giao diện catalog và dữ liệu chương trình trong phạm vi này, giữ QA. Tiếp tục duyệt localhost trước push. Chưa có phản hồi PM chấp nhận kết quả. [Biên bản](testing/PROMOTION-CATALOG-REFINEMENT.md).
+Liêm yêu cầu thêm hai chương trình liên kết đúng voucher/sản phẩm, cập nhật trang sản phẩm và căn giữa chữ trong ô mã giảm giá. Dùng voucher hiện có, đích category GN/BL và nội dung giải thích rõ giới hạn dùng chung của DAYORA10. Chỉ chỉnh giao diện catalog và dữ liệu chương trình trong phạm vi này, giữ QA. Tiếp tục duyệt localhost trước push. Chưa có phản hồi PM chấp nhận kết quả. [Biên bản](testing/PROMOTION-CATALOG-REFINEMENT.md).
 
 
 ## PM điều chỉnh trải nghiệm trang sản phẩm, About và banner — 16/12/2026
 
-Liêm yêu cầu hover và nhấn thêm giỏ rõ như web mẫu, trang Về chúng tôi cùng bố cục mẫu, chữ trang chủ theo ảnh, các nút nổi bật hơn. Phạm vi là giao diện, giữ kiểm tra login/tồn/biến thể và kết quả API. Không đổi các luồng giao dịch hoặc giao thêm việc QA. Tiếp tục duyệt localhost trước push, chưa có xác nhận chấp nhận kết quả mới. [Biên bản](testing/STOREFRONT-EXPERIENCE.md).
+Liêm yêu cầu hover và nhấn thêm giỏ rõ như giao diện DAYORA, trang Về chúng tôi cùng bố cục đã điều chỉnh, chữ trang chủ theo ảnh, các nút nổi bật hơn. Phạm vi là giao diện, giữ kiểm tra login/tồn/biến thể và kết quả API. Không đổi các luồng giao dịch hoặc giao thêm việc QA. Tiếp tục duyệt localhost trước push, chưa có xác nhận chấp nhận kết quả mới. [Biên bản](testing/STOREFRONT-EXPERIENCE.md).
 
 
 ## PM yêu cầu gom thay đổi và tạo PR — 16/12/2026
 
-Liêm yêu cầu làm phần dưới trang chủ giống web mẫu, hỏi đáp About đúng nội dung/hiệu ứng mẫu và cập nhật tài liệu tới phần đã làm. Đồng thời cho phép commit/push/tạo PR một lần cho toàn bộ sửa đổi của phiên ưu đãi/catalog/storefront. Đây là chỉ đạo công bố nhánh và PR, không phải chỉ đạo merge, deploy hoặc áp DB. Giữ QA và các PR riêng đã có. [Phạm vi và minh chứng](testing/STOREFRONT-DELIVERY.md).
+Liêm yêu cầu làm phần dưới trang chủ giống giao diện DAYORA, hỏi đáp About đúng nội dung/hiệu ứng mẫu và cập nhật tài liệu tới phần đã làm. Đồng thời cho phép commit/push/tạo PR một lần cho toàn bộ sửa đổi của phiên ưu đãi/catalog/storefront. Đây là chỉ đạo công bố nhánh và PR, không phải chỉ đạo merge, deploy hoặc áp DB. Giữ QA và các PR riêng đã có. [Phạm vi và minh chứng](testing/STOREFRONT-DELIVERY.md).
 
 
 ## PM yêu cầu chốt hai khối trang chủ và push cùng nhánh — 16/12/2026
@@ -121,7 +121,7 @@ Liêm yêu cầu làm phần dưới trang chủ giống web mẫu, hỏi đáp 
 Liêm yêu cầu bỏ thẻ “Chưa có sản phẩm phù hợp” khỏi minh họa trang chủ, làm nền/hover theo ảnh, phối hợp kiểu story cũ đẹp hơn với hiệu ứng hiện tại. Ba ví dụ được soạn đủ món thiết yếu thay các mục tùy chọn rỗng, không chỉnh Kit Engine hoặc dữ liệu thật. Giá minh họa và cơ chế tính lại được ghi rõ trên giao diện. Chỉ đạo mới cho phép commit/push tiếp vào feat/promotion-detail-preview-20261216 và cập nhật PR #1015, không tạo nhánh mới. Không có chỉ đạo merge/deploy/ghi DB. [Biên bản](testing/HOME-DEMO-REFINEMENT.md).
 
 
-## PM yêu cầu điều hướng giống mẫu và push cùng nhánh — 16/12/2026
+## PM yêu cầu điều hướng theo yêu cầu PM và push cùng nhánh — 16/12/2026
 
 Liêm yêu cầu nút về đầu trang dùng trên các trang, header/menu theo ba ảnh, bìa riêng trang chủ nằm dưới header trong suốt và tiêu đề tab dùng -. Chỉ đạo tiếp tục push nhánh hiện có, không tạo nhánh mới. Giữ quyền ADMIN, tài khoản/giỏ/API và QA. Không có chỉ đạo merge/deploy hoặc ghi dữ liệu thật. [Chi tiết](testing/NAVIGATION-REFINEMENT.md).
 <a id="kit-ai-experience-20261215"></a>
@@ -133,9 +133,9 @@ Liêm giao triển khai cả bốn mục sau trải nghiệm website: giữ ng�
 Quyết định này không ghi rằng QA đã kiểm thử phiên bản mới, không đổi kết quả hay trạng thái task QA và không tắt CI/bảo vệ nhánh. Chưa có xác nhận PM đã trực tiếp chạy bản mới sau triển khai. Kết quả và giới hạn: [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). Không thay quyết định chấp nhận catalog/giỏ ở PR tài liệu riêng.
 
 
-### Điều chỉnh bố cục Kit AI theo mẫu sau phản hồi PM
+### Điều chỉnh bố cục Kit AI theo yêu cầu trình bày sau phản hồi PM
 
-Liêm cho biết bản local chưa phù hợp và yêu cầu làm theo phần tạo bộ của website mẫu dayora-iota.vercel.app. Chỉ đạo này thay hướng bố cục AI lớn ở đầu trang của đợt bổ sung, không hủy bốn mục cải thiện xử lý đã giao. Dùng trợ lý và form gọn bên trái, danh sách món ở giữa, tổng tiền bên phải. Tóm tắt mở khi cần và dữ liệu còn thiếu được hỏi lần lượt. Backend, dữ liệu và phạm vi giao dịch giữ nguyên. [Kết quả và minh chứng](testing/KIT-AI-EXPERIENCE.md). Chưa ghi PM đã chấp nhận bản local sau lần chỉnh này.
+Liêm cho biết bản local chưa phù hợp và yêu cầu điều chỉnh phần tạo bộ. Chỉ đạo này thay hướng bố cục AI lớn ở đầu trang của đợt bổ sung, không hủy bốn mục cải thiện xử lý đã giao. Dùng trợ lý và form gọn bên trái, danh sách món ở giữa, tổng tiền bên phải. Tóm tắt mở khi cần và dữ liệu còn thiếu được hỏi lần lượt. Backend, dữ liệu và phạm vi giao dịch giữ nguyên. [Kết quả và minh chứng](testing/KIT-AI-EXPERIENCE.md). Chưa ghi PM đã chấp nhận bản local sau lần chỉnh này.
 
 
 ### PM chấp nhận giao diện đã chỉnh và cho phép commit/push

@@ -3,7 +3,7 @@ tags: [architecture]
 ---
 # Kiến trúc hệ thống DAYORA
 
-> PM Liêm chốt website final ngày 16/12/2026. Các PR #1013, #1015, #1016 và #1017 đã tích hợp vào main. Mốc mã chức năng đã kiểm tra online là 0481114. Xem [mốc final và minh chứng](FINAL-WEBSITE-BASELINE.md). Các cập nhật tài liệu sau mốc này không thay chức năng website.
+> Website chính thức: [DAYORA](https://ecommerce-dayora-project.vercel.app/). Xem [thông tin hệ thống](FINAL-WEBSITE-BASELINE.md) và các minh chứng triển khai.
 
 
 Tài liệu đối chiếu mã nguồn của nhánh đang xem, cập nhật ngày 16/12/2026. Cấu hình đang chạy trên mỗi môi trường được đối chiếu qua SHA tại `/api/health` theo [RUNBOOK](RUNBOOK.md). Các sơ đồ dưới đây mô tả tổ chức và xử lý trong mã nguồn, không thay cho biên bản kiểm thử môi trường triển khai.

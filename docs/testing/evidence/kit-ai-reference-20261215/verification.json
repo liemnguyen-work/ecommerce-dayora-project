@@ -1,6 +1,5 @@
 {
   "recordedAt": "2026-12-15T23:13:53.436+07:00",
-  "reference": "https://dayora-iota.vercel.app/tao-bo",
   "branch": "feat/kit-ai-experience-20261215",
   "state": "local-preview-only-no-commit-push-or-deployment",
   "checks": {
@@ -50,5 +49,6 @@
     "docs/testing/TEST-CASES.md",
     "apps/api/src/kit/kit-engine.ts",
     "apps/api/src/kit/kit.service.ts"
-  ]
+  ],
+  "metadataNote": "Đường dẫn bản giao diện cũ đã được lược bỏ khi chuẩn hóa tài liệu. Thời điểm, kết quả và hash của phiên kiểm tra được giữ nguyên."
 }

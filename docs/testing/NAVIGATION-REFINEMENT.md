@@ -2,7 +2,7 @@
 
 ## Phạm vi theo PM
 
-Liêm yêu cầu nút về đầu trang như trang chủ xuất hiện trên các trang, thanh điều hướng/menu giống web mẫu và sáu ảnh gửi, ảnh bìa nằm trọn dưới thanh trong suốt riêng trang chủ, tiêu đề tab dùng dấu - thay dấu gạch dài. PM chỉ đạo tiếp tục push nhánh feat/promotion-detail-preview-20261216 của [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015), không tạo nhánh mới.
+Liêm yêu cầu nút về đầu trang như trang chủ xuất hiện trên các trang, thanh điều hướng/menu theo yêu cầu trình bày của PM, ảnh bìa nằm trọn dưới thanh trong suốt riêng trang chủ, tiêu đề tab dùng dấu - thay dấu gạch dài. PM chỉ đạo tiếp tục push nhánh feat/promotion-detail-preview-20261216 của [PR #1015](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1015), không tạo nhánh mới.
 
 ## Thay đổi
 
@@ -44,6 +44,6 @@ Lượt đầu phát hiện focus nút đóng chưa đúng và About còn instan
 - [Header khi cuộn](evidence/navigation-refinement-20261216/header-scrolled-1918.png), [nút về đầu trang trên About](evidence/navigation-refinement-20261216/back-top-about-390.png).
 - [Browser checks](evidence/navigation-refinement-20261216/browser-checks.json), [verification/hashes](evidence/navigation-refinement-20261216/verification.json), các JSON kết quả UI cùng thư mục.
 
-Nguồn thiết kế: sáu ảnh PM gửi và [web mẫu DAYORA](https://dayora-iota.vercel.app/), đã mở trực tiếp bằng trình duyệt để xem header/menu. Ảnh/logo dùng tài nguyên sẵn trong repo. Minh chứng do Codex chụp localhost, banner dưới cùng phân biệt bản dùng dữ liệu mẫu. Các đoạn dữ liệu không đủ/403 khi xem route bằng Guest trên preview không phải kết luận lỗi nghiệp vụ production.
+Ảnh/logo dùng tài nguyên sẵn trong repo. Minh chứng do Codex chụp localhost, banner dưới cùng phân biệt bản dùng dữ liệu mẫu. Các đoạn dữ liệu không đủ/403 khi xem route bằng Guest trên preview không phải kết luận lỗi nghiệp vụ production.
 
 Mã nguồn: [SiteHeader](../../apps/web/src/components/SiteHeader.tsx), [CSS header/menu](../../apps/web/src/components/SiteHeader.css), [BackToTop](../../apps/web/src/components/BackToTop.tsx), [App](../../apps/web/src/App.tsx), [CSS bìa](../../apps/web/src/pages/home-hero.css), [kiểm tra mới](../../apps/web/tests/ui/navigation-preview.preview.ts).

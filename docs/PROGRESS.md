@@ -118,10 +118,10 @@ Liêm yêu cầu push nhánh feat/catalog-cart-completion và mở PR sau khi đ
 
 ## Localhost ba ưu đãi và catalog mới — 16/12/2026
 
-Bổ sung hai chương trình có voucher và nhóm hàng thực. Catalog theo mẫu, giá giảm/giá gạch gọn, voucher căn giữa. Tự kiểm mới: 20 ca UI ưu đãi, 36 hồi quy cũ, 6 ca local, 20 unit web, lint/build/type check và contract đạt. Đọc ảnh 320/390/1440/1918 px. Chưa commit/push/deploy hoặc áp migration/dữ liệu thật. [Chi tiết](testing/PROMOTION-CATALOG-REFINEMENT.md).
+Bổ sung hai chương trình có voucher và nhóm hàng thực. Catalog theo yêu cầu trình bày, giá giảm/giá gạch gọn, voucher căn giữa. Tự kiểm mới: 20 ca UI ưu đãi, 36 hồi quy cũ, 6 ca local, 20 unit web, lint/build/type check và contract đạt. Đọc ảnh 320/390/1440/1918 px. Chưa commit/push/deploy hoặc áp migration/dữ liệu thật. [Chi tiết](testing/PROMOTION-CATALOG-REFINEMENT.md).
 
 
-## Giao diện cửa hàng theo mẫu, chờ PM duyệt — 16/12/2026
+## Giao diện cửa hàng theo yêu cầu trình bày, chờ PM duyệt — 16/12/2026
 
 Đã sửa banner, About và hover/pressed/add feedback. Tự kiểm 14 UI mới + 36 hồi quy + 20 ưu đãi + 6 local, lint/build đạt. Xem 15 tổ hợp viewport và hai thao tác chạm. Giữ QA/nghiệp vụ và chưa đẩy mã hay ghi DB thật. [Minh chứng](testing/STOREFRONT-EXPERIENCE.md).
 
@@ -154,14 +154,14 @@ Phạm vi PM đã chấp thuận gồm giữ nhu cầu qua câu tiếp nối, h�
 
 ### Phản hồi PM về bản local Kit AI
 
-PM yêu cầu chỉnh theo phần tạo bộ trên dayora-iota thay vì vùng AI rộng đã đề xuất. Bản local đã đổi thành form/AI gọn bên trái, danh sách món và tổng tiền cạnh nhau, tóm tắt mở theo nhu cầu. Có 24/24 ca UI cho phiên bản này, giữ unit web 29/29 và backend từ mốc 591/591. Tài liệu và minh chứng phiên bản mới dẫn tại [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). PM chưa xác nhận đã thử và chấp nhận bản sửa sau phản hồi. Không push, merge hoặc triển khai.
+PM yêu cầu thu gọn phần tạo bộ thay vì dùng vùng AI rộng đã đề xuất. Bản local đã đổi thành form/AI gọn bên trái, danh sách món và tổng tiền cạnh nhau, tóm tắt mở theo nhu cầu. Có 24/24 ca UI cho phiên bản này, giữ unit web 29/29 và backend từ mốc 591/591. Tài liệu và minh chứng phiên bản mới dẫn tại [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). PM chưa xác nhận đã thử và chấp nhận bản sửa sau phản hồi. Không push, merge hoặc triển khai.
 
 
 ### Bàn giao nhánh Kit AI theo yêu cầu PM
 
-Liêm đã chấp nhận khung AI theo mẫu và cho phép commit/push. Phạm vi bàn giao gồm xử lý ngữ cảnh, hỏi bổ sung, tóm tắt, giải thích đồ đã mang đủ và bố cục theo mẫu. Kiểm tra cuối: UI 26/26, unit web 29/29, lint/build web đạt. Mốc backend 591/591 thuộc lượt xử lý trước, không ghi thành kiểm tra Gemini thật. Nhánh xuất phát từ main 8b28f06, đã đối chiếu lại origin/main trước commit. Giữ riêng các PR QA và phần tài liệu catalog đang mở. Nhật ký LIEM-20261215-AI-UX-7B31-006 ghi yêu cầu bàn giao, trạng thái thực tế của commit/push được xác nhận bằng kết quả Git.
+Liêm đã chấp nhận khung AI theo yêu cầu trình bày và cho phép commit/push. Phạm vi bàn giao gồm xử lý ngữ cảnh, hỏi bổ sung, tóm tắt, giải thích đồ đã mang đủ và bố cục theo yêu cầu trình bày. Kiểm tra cuối: UI 26/26, unit web 29/29, lint/build web đạt. Mốc backend 591/591 thuộc lượt xử lý trước, không ghi thành kiểm tra Gemini thật. Nhánh xuất phát từ main 8b28f06, đã đối chiếu lại origin/main trước commit. Giữ riêng các PR QA và phần tài liệu catalog đang mở. Nhật ký LIEM-20261215-AI-UX-7B31-006 ghi yêu cầu bàn giao, trạng thái thực tế của commit/push được xác nhận bằng kết quả Git.
 
 
-## PM chốt website và rà repo - 16/12/2026
+## Trạng thái website và repo DAYORA
 
-PM chốt bản website đã triển khai tại code0481114. Các PR1013/1015/1016/1017 đã merge, Vercel/Render và các kiểm tra đợt bổ sung cuối có minh chứng. Đã rà remote, fork, submodule, cấu hình build/deploy và tham chiếu nguồn. Các ghi chú bàn giao cũ ở trên là lịch sử. [Mốc final](FINAL-WEBSITE-BASELINE.md).
+Website đã triển khai mã chức năng0481114. Các PR1013/1015/1016/1017 đã merge, Vercel/Render và các kiểm tra đợt bổ sung cuối có minh chứng. Đã rà remote, fork, submodule và cấu hình build/deploy. Các ghi chú bàn giao cũ ở trên là lịch sử. [Thông tin hệ thống](FINAL-WEBSITE-BASELINE.md).

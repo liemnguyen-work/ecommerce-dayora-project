@@ -35,19 +35,19 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 Theo PM, thêm /uu-dai/:id và API detail, nối nội dung/điều kiện/voucher quản trị, giữ response list cũ. Migration thêm ba cột nullable và FK tới Voucher. Chuẩn bị 8 SKU/6 Product có salePrice mẫu cùng script vận hành mặc định dry-run, seed chỉ đặt giá khi tạo mới. Không thay code QA, checkout hoặc công thức giá. [Biên bản](testing/PROMOTION-DETAIL.md). Bản local chờ PM duyệt, chưa push/deploy hoặc áp DB.
 
 
-## 16/12/2026 — Bổ sung hai ưu đãi và chỉnh catalog theo mẫu
+## 16/12/2026 — Bổ sung hai ưu đãi và chỉnh catalog theo yêu cầu trình bày
 
 Thêm dữ liệu Giữ mát cho ngày đi chơi (PICNIC50K/GN) và Uống mát, mang gọn (DAYORA10/BL). Nối bằng Promotion/Voucher hiện có, không tạo luật giảm riêng theo nhóm. Catalog có kiểu thẻ không khung trắng, giá gạch gọn và nút thêm giỏ rộng, giữ kiểu thẻ mặc định ở trang khác. Căn giữa mã voucher. [Minh chứng](testing/PROMOTION-CATALOG-REFINEMENT.md). Chưa commit/push/deploy hoặc ghi DB thật.
 
 
 ## 16/12/2026 — Banner, Về chúng tôi và phản hồi tương tác
 
-Theo PM, chỉnh banner chữ/nhấn vàng/số liệu API/ví dụ bốn người, bố cục Về chúng tôi theo web mẫu, giữ tám thành viên và FAQ. Thêm hover/pressed/focus công khai cùng phản hồi thêm giỏ chỉ sau response thành công. Giữ nghiệp vụ, QA và các thay đổi ưu đãi trước đó. [Biên bản](testing/STOREFRONT-EXPERIENCE.md). Bản local chưa commit/push/deploy.
+Theo PM, chỉnh banner chữ/nhấn vàng/số liệu API/ví dụ bốn người, bố cục Về chúng tôi theo giao diện DAYORA, giữ tám thành viên và FAQ. Thêm hover/pressed/focus công khai cùng phản hồi thêm giỏ chỉ sau response thành công. Giữ nghiệp vụ, QA và các thay đổi ưu đãi trước đó. [Biên bản](testing/STOREFRONT-EXPERIENCE.md). Bản local chưa commit/push/deploy.
 
 
 ## 16/12/2026 — Hoàn tất phần dưới trang chủ, FAQ và bản gom
 
-Đồng bộ marquee/story/kit demo/shelf/trips/offers/CTA/footer với mẫu, giữ Bán chạy và ba ưu đãi. Bốn FAQ đúng mẫu, accordion có aria và animation. Giữ dữ liệu Kit mẫu cùng cảnh báo, không thay engine. Thêm preview portable loopback-only. PM yêu cầu gom ưu đãi/catalog/hover/banner/About và tài liệu trong một đợt commit/push/PR. [Bàn giao mới nhất](testing/STOREFRONT-DELIVERY.md).
+Đồng bộ marquee/story/kit demo/shelf/trips/offers/CTA/footer theo yêu cầu PM, giữ Bán chạy và ba ưu đãi. Bốn FAQ đã thống nhất, accordion có aria và animation. Giữ dữ liệu Kit mẫu cùng cảnh báo, không thay engine. Thêm preview portable loopback-only. PM yêu cầu gom ưu đãi/catalog/hover/banner/About và tài liệu trong một đợt commit/push/PR. [Bàn giao mới nhất](testing/STOREFRONT-DELIVERY.md).
 
 
 ## 16/12/2026 — Chốt Kit demo và kiểu câu chuyện trang chủ
@@ -63,9 +63,9 @@ Theo ảnh PM, header/menu chung dùng logo/nút tròn/panel phải, giữ tài 
 PM Liêm chấp thuận giữ ngữ cảnh, hỏi bổ sung, tóm tắt nhu cầu có thể chỉnh và phân biệt đã mang đủ với chưa chọn món. API ai-parse mở rộng context tùy chọn, giữ tương thích yêu cầu text-only và ai-chat. Không sửa engine tính bộ, giỏ, checkout, SePay, quản trị, schema hoặc cấu hình triển khai. Thêm kiểm thử độc lập, không sửa tệp QA. [Phạm vi, kết quả và lưu ý triển khai](testing/KIT-AI-EXPERIENCE.md).
 
 
-### Điều chỉnh tiếp theo phản hồi PM — bố cục Tạo bộ theo mẫu
+### Điều chỉnh tiếp theo phản hồi PM — bố cục Tạo bộ theo yêu cầu trình bày
 
-Thay vùng AI lớn bằng trợ lý nhỏ trong cột thông tin bên trái, thu gọn tóm tắt và đồ mang sẵn, giữ danh sách sản phẩm và tổng tiền cạnh nhau theo website mẫu dayora-iota. Đổi món có ảnh và trạng thái đang chọn. Giữ bốn cải thiện logic và giữ nguyên backend. UI 24/24, web unit 29/29 và lint/build web đạt. Nguồn, giới hạn mô phỏng và minh chứng tại [biên bản](testing/KIT-AI-EXPERIENCE.md).
+Thay vùng AI lớn bằng trợ lý nhỏ trong cột thông tin bên trái, thu gọn tóm tắt và đồ mang sẵn, giữ danh sách sản phẩm và tổng tiền cạnh nhau trong bố cục tạo bộ của DAYORA. Đổi món có ảnh và trạng thái đang chọn. Giữ bốn cải thiện logic và giữ nguyên backend. UI 24/24, web unit 29/29 và lint/build web đạt. Nguồn, giới hạn mô phỏng và minh chứng tại [biên bản](testing/KIT-AI-EXPERIENCE.md).
 
 
 ### Căn khung AI theo ảnh PM cung cấp

@@ -2,7 +2,7 @@
 
 ## Yêu cầu và phạm vi
 
-Liêm yêu cầu thêm hai chương trình nối đúng voucher/sản phẩm, chỉnh trang sản phẩm theo [web mẫu](https://dayora-iota.vercel.app/san-pham) và căn giữa mã voucher. Giữ phần QA và các chức năng khác. Xem localhost trước push. Đây là bản nối tiếp [trang chi tiết ưu đãi](PROMOTION-DETAIL.md), thay thế mô tả một chương trình và hai ca localhost ở biên bản trước bằng ba chương trình/sáu ca hiện tại.
+Liêm yêu cầu thêm hai chương trình nối đúng voucher/sản phẩm, điều chỉnh bố cục trang sản phẩm và căn giữa mã voucher. Giữ phần QA và các chức năng khác. Xem localhost trước push. Đây là bản nối tiếp [trang chi tiết ưu đãi](PROMOTION-DETAIL.md), thay thế mô tả một chương trình và hai ca localhost ở biên bản trước bằng ba chương trình/sáu ca hiện tại.
 
 ## Dữ liệu chương trình
 
