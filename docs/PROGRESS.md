@@ -88,13 +88,19 @@ Xuất số liệu ra một file riêng để đối chiếu, rồi cập nhật
 
 Script đọc ROADMAP và issue của repo nhóm; không tự bổ sung task chưa có trong ROADMAP, kiểm chứng môi trường hoặc bảo toàn phần đối chiếu P6 nếu ghi thẳng đè file này. Không chạy tạo issue hay đóng task chỉ để làm số liệu khớp code.
 
-## Bổ sung local ngày 13/12/2026 — catalog và giỏ
+## Phần bổ sung catalog và giỏ — PM chấp nhận ngày 15/12/2026
+
+PM Liêm đã tự kiểm tra và chấp nhận ba phần bổ sung: nhãn phần trăm giảm giá trên thẻ sản phẩm, gợi ý sản phẩm bổ sung trong giỏ hàng và quản trị Product/Category gồm tạo/sửa sản phẩm, quản lý nhóm hàng và tồn kho. Đối với đúng đợt bổ sung này, không cần thêm vòng review hoặc yêu cầu QA kiểm thử lại. Quyết định không mở rộng sang các thay đổi mới hoặc các phần khác của hệ thống. Xem [K14 ngày 15/12/2026](DECISIONS.md#k14-catalog-cart-acceptance-20261215).
+
+Trạng thái hiện hành: **PM Liêm đã tự kiểm tra và chấp nhận**. Các mục ngày 13/12 bên dưới là lịch sử, không còn là yêu cầu chờ review hoặc giao QA chạy tiếp cho ba phần này. Giữ kết quả tự động/local và kết quả QA cũ theo đúng nguồn.
+
+### Lịch sử bổ sung local — 13/12/2026
 
 PM Liêm giao thêm biểu mẫu Product, xóa Category rỗng có bảo vệ FK, gợi ý tối đa bốn sản phẩm trong giỏ và badge giảm giá dùng chung; D14 được điều chỉnh có giữ lịch sử ngày 11/12. Nhánh feat/catalog-cart-completion từ nguồn main đã xác minh 7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46, chưa commit/push/PR/deploy.
 
 Kiểm tra local: backend 522/522; nhóm liên quan sau thay đổi cuối 79/79; web unit 18/18; UI Chromium 36/36 ở 1366×900 và 390×844; lint/build đạt; strict contract 0 lỗi, 0 ghi chú. UI dùng API giả, backend test dùng Prisma mock; chưa nghiệm thu PostgreSQL/deployed QA thật. Không sửa dữ liệu QA/production hoặc TEST-CASES.md Ngọc đang cập nhật. Không tự đóng task hoặc ghi QA của thành viên khác hoàn tất.
 
-Chi tiết file, minh chứng và việc QA cần chạy tiếp: [biên bản bổ sung](testing/CATALOG-CART-COMPLETION-RESULTS.md), [ca/QA guide mới](testing/CATALOG-CART-COMPLETION.md). Nhật ký Liêm nối mục LIEM-20261213-CATALOG-CART-001.
+Chi tiết file, minh chứng và kế hoạch kiểm tra tham khảo đã được cập nhật theo K14: [biên bản bổ sung](testing/CATALOG-CART-COMPLETION-RESULTS.md), [ca/QA guide mới](testing/CATALOG-CART-COMPLETION.md). Nhật ký Liêm nối mục LIEM-20261213-CATALOG-CART-001.
 
 ### PM duyệt demo và cho phép commit local — 13/12/2026
 

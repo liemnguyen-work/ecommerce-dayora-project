@@ -10006,3 +10006,129 @@ Codex kiểm tra 270 liên kết nội bộ còn lại, đối chiếu hash 1101
 ### Kiểm tra và minh chứng
 
 Nhánh docs/readme-handoff-20261216, base 6aef82c29f741984fb9d9962db0996593faa4fac, PR code riêng https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013. Phạm vi: README.md, HOME.md, PROJECT.md, apps/web/README.md, docs/ARCHITECTURE.md, docs/business-workflow.md, docs/user-roles.md, docs/REPORT-OUTLINE.md, docs/SETUP.md, docs/RELEASE-CHECKLIST.md, docs/DEMO-SCRIPT.md, docs/PROGRESS.md, docs/ai-logs/liem.md. Script tmp/prepare-dayora-docs-pr.cjs ngoài repo. Kiểm tra prefix log main nguyên byte sau khi nối. Không sửa docs/testing, log Ngọc, apps/*/src, package/lockfile, migration, workflow hoặc cấu hình triển khai. Các log 007–009 là nguyên văn lịch sử được chuyển từ worktree tính năng, không viết lại thành kết quả trên main. Trạng thái commit/push/PR được báo sau thao tác thực tế.
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-001
+
+* Thời gian ghi: 2026-12-15T16:27:59+07:00
+* Thời gian thực hiện: cập nhật tài liệu trong lượt hiện tại. Thời điểm PM tự kiểm tra không được cung cấp riêng, xác nhận của PM ghi nhận ngày 15/12/2026.
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM), đã xác nhận trong cuộc trao đổi
+* Loại mục: Quyết định / Cập nhật tài liệu
+* Liên quan: LIEM-20261213-CATALOG-CART-001, LIEM-20261213-CATALOG-CART-004, LIEM-20261213-CATALOG-CART-005, quyết định K14
+
+### Công cụ
+
+Codex, đọc tài liệu repo, cập nhật Markdown và kiểm tra diff/liên kết nội bộ.
+
+### Mục đích
+
+Đồng bộ trạng thái nghiệm thu riêng cho ba phần bổ sung catalog/giỏ theo xác nhận trực tiếp của PM.
+
+### Prompt
+
+Tóm lược: Liêm xác nhận đã tự kiểm tra và chấp nhận các phần bổ sung, không cần review hay QA kiểm thử lại. Yêu cầu cập nhật tài liệu liên quan để phản ánh đúng quyết định này.
+
+### Kết quả đề xuất
+
+Ghi K14 trong DECISIONS và CHANGELOG. Cập nhật trạng thái hiện hành trong hai tài liệu CATALOG-CART-COMPLETION và PROGRESS. Thêm ngoại lệ có phạm vi rõ trong AGENTS, TEST-PROCESS và mẫu PR để không tiếp tục yêu cầu review/QA lặp lại đợt bổ sung này. Giữ các mốc và kết quả cũ với nhãn lịch sử, không thay Expected/Actual hoặc minh chứng cũ.
+
+### Phản biện
+
+PM bác bỏ việc tiếp tục chờ review hoặc yêu cầu QA kiểm thử lại ba phần đã tự kiểm tra. Phân biệt chấp nhận của PM với kết quả QA và các giới hạn minh chứng local/mock đã được ghi trước đó. Không tự gán SHA, môi trường hoặc chi tiết các bước PM đã kiểm khi chưa được cung cấp.
+
+### Quyết định của nhóm
+
+Quyết định của PM Liêm trong phạm vi ba phần bổ sung đã nêu: PM Liêm đã tự kiểm tra và chấp nhận, không cần thêm vòng review hoặc QA kiểm thử lại. Không mở rộng miễn review sang thay đổi mới/phần khác và không thay CI. Yêu cầu hiện tại chỉ cập nhật tài liệu local, không tự commit, push, merge hoặc deploy.
+
+### Người kiểm tra
+
+PM Liêm xác nhận đã tự kiểm tra và chấp nhận chức năng trong hội thoại. Codex kiểm tra nội dung tài liệu được sửa, phạm vi diff và tính toàn vẹn byte lịch sử nhật ký. Không chạy lại test ứng dụng hoặc ghi QA đã test các ca bổ sung.
+
+### Kiểm tra và minh chứng
+
+Các tệp cập nhật: `docs/DECISIONS.md`, `docs/testing/CATALOG-CART-COMPLETION-RESULTS.md`, `docs/testing/CATALOG-CART-COMPLETION.md`, `docs/PROGRESS.md`, `docs/TEST-PROCESS.md`, `.github/pull_request_template.md`, `AGENTS.md`, `docs/CHANGELOG.md` và nối mục này vào log Liêm. Đối chiếu bằng kiểm tra cấu trúc/liên kết của bản sửa và git diff --check. Không sửa source, test, TEST-CASES.md, workflow CI hoặc dữ liệu.
+
+
+---
+
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-002
+
+* Thời gian ghi: 2026-12-15T16:39:02+07:00
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / Bàn giao tài liệu
+* Liên quan: LIEM-20261215-CATALOG-ACCEPT-F815-001, K14
+
+### Công cụ
+
+Codex, Git CLI và checkout riêng từ origin/main.
+
+### Mục đích
+
+Commit và push riêng các tài liệu xác nhận PM tự kiểm tra, chấp nhận phần bổ sung catalog/giỏ, giữ nguyên thay đổi khác.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu commit rồi push các tài liệu vừa cập nhật lên repo, giữ nguyên các thay đổi khác.
+
+### Kết quả đề xuất
+
+Đã fetch và tạo checkout riêng từ origin/main 8b28f068ab95528745fb81561bdda509d3db4d86. Chuẩn bị đúng 8 tài liệu của K14 và nối riêng hai mục nhật ký của đầu việc này trên bản log từ main. Không đưa các mục nhật ký khác đang sửa ở thư mục gốc vào commit.
+
+### Phản biện
+
+Thư mục gốc có nhiều mục log chưa commit từ trước. Giữ nguyên các byte và trạng thái index của thư mục đó, dùng checkout riêng để tránh gộp nhầm. Nội dung K14 chỉ áp dụng đợt bổ sung đã được PM chấp nhận, không thay workflow CI hoặc kết quả QA cũ.
+
+### Quyết định của nhóm
+
+PM Liêm cho phép commit và push tài liệu của đầu việc này lên repo. Đây là bước bàn giao tiếp theo của K14, thay phạm vi trước đó chỉ cập nhật local. Không sửa mã ứng dụng, dữ liệu hoặc đóng issue.
+
+### Người kiểm tra
+
+Codex đối chiếu các tài liệu với bản K14 đã cập nhật, kiểm diff, liên kết quyết định và tính toàn vẹn log trước khi commit. PM Liêm là người xác nhận tự kiểm tra và chấp nhận chức năng. Không chạy lại QA hoặc test ứng dụng cho thay đổi Markdown này.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra diff và liên kết ở lượt cập nhật tài liệu đã đạt. Kết quả Git commit/push được xác nhận bằng output thực tế khi hoàn tất, không điền SHA của commit chưa tồn tại tại thời điểm ghi mục này. Nội dung cũ của log từ origin/main được giữ nguyên tiền tố.
+
+
+---
+
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-003
+
+* Thời gian ghi: 2026-12-15T16:41:22+07:00
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra / Bàn giao Git
+* Liên quan: LIEM-20261215-CATALOG-ACCEPT-F815-001, LIEM-20261215-CATALOG-ACCEPT-F815-002
+
+### Công cụ
+
+Codex và Git CLI trên checkout riêng.
+
+### Mục đích
+
+Đưa tài liệu K14 lên repo theo yêu cầu của PM, giữ nguyên các thay đổi khác.
+
+### Prompt
+
+Tiếp tục yêu cầu của Liêm: commit rồi push các tài liệu vừa cập nhật, giữ nguyên thay đổi khác.
+
+### Kết quả đề xuất
+
+Đã tạo commit 87021c0 với 9 tệp tài liệu/nhật ký, 155 dòng thêm và 11 dòng bỏ. Các thay đổi log khác tại thư mục gốc không nằm trong commit. git diff --cached --check đạt, liên kết K14 và tiền tố log được xác minh. Push HEAD:main bị GitHub từ chối GH006 vì main bắt buộc qua pull request và status check check. Chuẩn bị push nhánh docs/catalog-acceptance-20261215 và mở PR theo bảo vệ hiện có.
+
+### Phản biện
+
+Quyết định PM không yêu cầu thêm review/QA chức năng cho ba phần bổ sung không thay thế bảo vệ nhánh của GitHub. Giữ bảo vệ và CI, không dùng force push, admin bypass hoặc đổi ruleset. Chưa ghi push main hay merge thành công.
+
+### Quyết định của nhóm
+
+PM Liêm đã cho phép commit và push tài liệu. Dùng nhánh tài liệu/PR để tuân thủ bảo vệ của repo. Không thay phạm vi chấp nhận K14, không yêu cầu QA chạy lại ba phần bổ sung.
+
+### Người kiểm tra
+
+Codex quan sát commit thành công và thông báo remote rejected thực tế, đối chiếu SHA/file list. Thư mục gốc giữ nguyên byte và index. Chưa có kết quả check trên PR tại thời điểm ghi mục này.
+
+### Kiểm tra và minh chứng
+
+Commit 87021c0 là commit đã tồn tại. Đầu ra git push ghi Changes must be made through a pull request và Required status check check is expected. Các tệp source, test, workflow CI và dữ liệu không thay đổi.

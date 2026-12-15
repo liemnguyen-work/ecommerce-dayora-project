@@ -28,3 +28,5 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 
 
 | 11/12/2026 | Lưu riêng bài tập và cấu hình công cụ cũ; cập nhật tài liệu theo Codex | Liêm yêu cầu repo tập trung vào đồ án DAYORA | ZIP 155 tệp đã kiểm; giữ apps, lịch sử Git, log cũ và 88 task; bỏ kiểm Buổi 2; link GitHub Pages bài tập có thể ngừng khi merge. Xem [ghi nhận lưu trữ](history/HOMEWORK-ARCHIVE.md). Chưa commit/push hoặc nghiệm thu web | Liêm đồng ý phạm vi; kết quả chờ Liêm review |
+
+| 15/12/2026 | Ghi nhận [K14](DECISIONS.md#k14-catalog-cart-acceptance-20261215): PM Liêm đã tự kiểm tra và chấp nhận ba phần bổ sung catalog/giỏ | PM xác nhận đã tự kiểm tra và yêu cầu kết thúc trạng thái chờ review/QA của đợt bổ sung | Không cần thêm vòng review hoặc QA kiểm thử lại nhãn giảm giá, gợi ý giỏ và quản trị Product/Category của đợt này. Giữ kết quả cũ theo đúng nguồn, các phần khác và CI không thay đổi | PM Liêm |
