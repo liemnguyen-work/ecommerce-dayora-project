@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-12-15T17:28:31.440+07:00",
+  "branch": "feat/kit-ai-experience-20261215",
+  "base": "8b28f068ab95528745fb81561bdda509d3db4d86",
+  "state": "implemented-and-self-checked-locally-not-committed-or-deployed",
+  "checks": {
+    "backend": {
+      "passed": 591,
+      "total": 591,
+      "files": 60,
+      "providerAndDb": "mocked"
+    },
+    "webUnit": {
+      "passed": 29,
+      "total": 29
+    },
+    "aiUi": {
+      "passed": 18,
+      "total": 18,
+      "viewports": [
+        "1366x900",
+        "390x844"
+      ],
+      "api": "mocked"
+    },
+    "catalogCartAdminUi": {
+      "passed": 36,
+      "total": 36,
+      "api": "mocked"
+    },
+    "lintApi": "passed",
+    "lintWeb": "passed",
+    "buildApi": "passed",
+    "buildWeb": "passed",
+    "contractStrict": {
+      "errors": 0,
+      "notes": 0
+    }
+  },
+  "realModel": {
+    "mode": "real-model-with-fixture-rules-no-database",
+    "configured": false,
+    "cases": [],
+    "externalCalls": 0,
+    "limitation": "Local Gemini API key is not configured. Real-model checks were not run. Automated checks use mocked Gemini."
+  },
+  "protectedFilesUnchanged": [
+    "apps/api/src/kit/kit-ai.spec.ts",
+    "docs/ai-logs/ngoc.md",
+    "docs/testing/TEST-CASES.md",
+    "apps/api/src/kit/kit-engine.ts",
+    "apps/api/src/kit/kit.service.ts"
+  ],
+  "approval": "PM Liem approved the four improvements and requested no additional QA round. Not a claim QA tested this revision.",
+  "sourceSha256": {
+    "apps/api/src/kit/kit-ai.service.ts": "bc7ddf9af1fdfa0ebee7536650ded5ff16e7fbbaf3f365bcbe57337d508ab341",
+    "apps/api/src/kit/kit.controller.ts": "07238bb1896053fab7331fa71b090999ab1fd0b8306d79cca047fb7969247bf8",
+    "apps/api/src/kit/kit.dto.ts": "2c18430f7723ecb7c36d5c495b1df30617166a1c8156e78d545ba1dec5a8bd5a",
+    "apps/web/src/components/KitAiPrompt.tsx": "9bb074a9031e0ec048fd3b7fb206e6c1845e474532c02ed4b1d99202ac5f77a4",
+    "apps/web/src/components/kit-ai-prompt.css": "4f2a68c2bc8a28aca51a2783779e9380166d5ca2e9698a3755f84c1d2064cdb3",
+    "apps/web/src/pages/KitBuilderPage.tsx": "a41c3697447ffc24e6b0f3a63d181975971a8218c4bbbfe5b768843f7cc4a852",
+    "apps/web/src/pages/kit-builder.css": "fe0e58219b101de7fcad51bf9ddd9e341c85563a3712a174cd03198b2b73268f",
+    "apps/api/src/kit/kit-ai-context.spec.ts": "a1e952cfa58f2a492007e7cefd1787c496a2d1cf07795eaf4ee52aa9ca703043",
+    "apps/api/src/kit/kit-ai-context.ts": "18852f49637d259a6fcbc753a8ba62c3d7efaf36dc3dc16c2c412f9705c79cca",
+    "apps/web/playwright.kit-ai.config.ts": "42f6b5cd997ba228c054662be7ff5f1cbed4e11671a26352c419c89d7c5c756a",
+    "apps/web/src/lib/kit-ai-state.ts": "e868a6be9b3c4b0c58472ac25a75d9354c439d14b9c86db612885bdde6d86333",
+    "apps/web/tests/kit-ai-state.spec.ts": "5b33fc1382ffdd46f956b3a61a6621fab8f417392b16de3ff12e1a1fb5be4022",
+    "apps/web/tests/ui/kit-ai-experience.spec.ts": "d63c8b5d21b96ac1b1eef4b9c6d132ebe650b972886a8322120c3c32167d45ff"
+  }
+}

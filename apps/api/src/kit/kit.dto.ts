@@ -1,6 +1,7 @@
 
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsIn,
@@ -108,6 +109,31 @@ export class AdjustKitDto extends BuildKitDto {
   change?: KitChangeDto;
 }
 
+export class KitAiContextOwnedDto {
+  @IsIn(['seating', 'drink_personal', 'tissue', 'food_container', 'drink_cup', 'utensils', 'trash_bag', 'bag'])
+  useType!: string;
+  @IsOptional() @IsInt() @Min(1) @Max(10000)
+  @ValidateBy({ name: 'ownedQuantityLimit', validator: { validate: (value: unknown, args) => value == null || (typeof value === 'number' && value <= ((args?.object as { useType?: string })?.useType === 'tissue' ? 10000 : 20)) } })
+  quantity?: number;
+  @IsOptional() @IsInt() @Min(1) @Max(99)
+  @ValidateBy({ name: 'matCapacityOnly', validator: { validate: (value: unknown, args) => value == null || (args?.object as { useType?: string })?.useType === 'seating' } })
+  capacityPeople?: number;
+}
+
+export class KitAiContextDto {
+  @ValidateIf((_object, value) => value !== null)
+  @IsIn(['PICNIC', 'DATE', 'BEACH'])
+  scenario!: 'PICNIC' | 'DATE' | 'BEACH' | null;
+  @ValidateIf((_object, value) => value !== null)
+  @IsInt() @Min(1) @Max(8)
+  people!: number | null;
+  @ValidateIf((_object, value) => value !== null)
+  @IsInt() @Min(1) @Max(Number.MAX_SAFE_INTEGER)
+  budget!: number | null;
+  @IsArray() @ArrayMaxSize(8) @ValidateNested({ each: true }) @Type(() => KitAiContextOwnedDto)
+  owned!: KitAiContextOwnedDto[];
+}
+
 export class KitAiDto {
   @ValidateBy({
     name: 'tripDescription',
@@ -116,6 +142,9 @@ export class KitAiDto {
     },
   }, { message: 'Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.' })
   text!: string;
+
+  @IsOptional() @ValidateNested() @Type(() => KitAiContextDto)
+  context?: KitAiContextDto;
 }
 
 export class KitAiChatOwnedDto extends OwnedKitItemDto {

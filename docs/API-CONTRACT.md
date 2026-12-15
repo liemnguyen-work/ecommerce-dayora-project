@@ -2088,3 +2088,26 @@ theo DTO và ValidationPipe trả HTTP 400.
  ]
 }
 ```
+
+
+## Kit AI — bổ sung ngữ cảnh và hỏi lại ngày 15/12/2026
+
+`POST /api/kits/ai-parse` giữ payload `{ text }` và hành vi phản hồi cũ. Giao diện tạo bộ mới gửi thêm `context` tùy chọn:
+
+```json
+{
+  "text": "Đổi thành 6 người, giữ nguyên ngân sách",
+  "context": {
+    "scenario": "BEACH", "people": 4, "budget": 800000,
+    "owned": [{ "useType": "seating", "quantity": 1, "capacityPeople": 4 }]
+  }
+}
+```
+
+Với context, AI trả bản thay đổi nội bộ. Backend kiểm tra rồi hợp nhất vào nhu cầu cũ, phản hồi HTTP 201 vẫn gồm `scenario, people, budget, owned, note`. Trường không được cập nhật giữ nguyên. Trường khách xác nhận chưa biết có thể là null, ngân sách null nghĩa là chưa giới hạn. `scenario` chỉ có thể null ở chế độ context để giao diện hỏi chọn chuyến đi. `quantity` hoặc `capacityPeople` chưa rõ được bỏ trống để hỏi lại, không suy từ số người.
+
+Khởi tạo mới gửi `{ scenario: null, people: null, budget: null, owned: [] }`. Bỏ giới hạn ngân sách, đổi hoặc xóa đồ mang sẵn phải xuất phát từ yêu cầu rõ ràng của khách. Không nhận giá, tồn kho hoặc SKU từ AI làm căn cứ tính bộ. Dữ liệu build vẫn đi qua DTO và KitService hiện có. Route `ai-chat` giữ nguyên.
+
+Giữ giới hạn số người 1–8 và mã lỗi `AI_PEOPLE_OUT_OF_RANGE`. Khi lỗi hoặc phản hồi không hợp lệ, giao diện giữ thông tin trước đó và cho chỉnh form. Câu trả lời bổ sung bằng nút/số không gọi Gemini. Xem [phạm vi và kiểm tra](testing/KIT-AI-EXPERIENCE.md).
+
+Triển khai backend hỗ trợ context trước frontend mới. Không cần migration, thư viện hoặc biến môi trường mới. API cũ không nhận trường context, nên không ghép frontend mới với backend cũ.
