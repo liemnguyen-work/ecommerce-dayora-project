@@ -22,6 +22,21 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | K11 | Dùng bố cục giao diện phù hợp website bán hàng thay cho phương án K10 | áp dụng theo xác nhận của QA do Liêm cung cấp; ngày và người duyệt chưa xác minh |
 | K12 | Thay VNPay Sandbox bằng **SePay** (QR VietQR và webhook). Lý do: nhóm không tự đăng ký được VNPay Sandbox. Dùng Test mode khi phát triển; xác thực webhook bằng khóa API, giữ nguyên nguyên tắc giữ tồn, xử lý đến muộn và ba trục trạng thái D06–D08. ZaloPay, MoMo và giả lập nội bộ là phương án dự phòng; payOS không được chọn vì cần gắn tài khoản ngân hàng thật. | chốt 26/11/2026 theo quyết định nhóm |
 | K13 | Tách phần CSS giỏ hàng từ `catalog.css` sang `cart.css` do FD1 phụ trách; phần quản trị sang `admin.css` do FD2 phụ trách; màu và token chung ở `index.css` do PD phụ trách. Mỗi file có một người sửa theo phân công; thay đổi dùng chung phối hợp trước để tránh ghi đè hoặc xung đột. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
+| K14 | Nghiệm thu riêng đợt bổ sung catalog/giỏ ngày 13/12/2026: PM Liêm tự kiểm tra và chấp nhận, không cần thêm vòng review hoặc QA kiểm thử lại. Xem chi tiết bên dưới. | **chốt ngày 15/12/2026 theo xác nhận trực tiếp của PM Liêm** |
+
+<a id="k14-catalog-cart-acceptance-20261215"></a>
+
+### K14 — PM tự kiểm tra và chấp nhận phần bổ sung ngày 15/12/2026
+
+PM Liêm đã tự kiểm tra và chấp nhận ba phần bổ sung: nhãn phần trăm giảm giá trên thẻ sản phẩm, gợi ý sản phẩm bổ sung trong giỏ hàng và quản trị Product/Category gồm tạo/sửa sản phẩm, quản lý nhóm hàng và tồn kho.
+
+Đối với đúng đợt bổ sung này, không cần thêm vòng review hoặc yêu cầu QA kiểm thử lại. Quyết định không mở rộng sang các thay đổi mới hoặc các phần khác của hệ thống.
+
+- Nguồn xác nhận: PM Liêm nêu đã tự kiểm tra và yêu cầu cập nhật quyết định trong cuộc trao đổi ngày 15/12/2026.
+- Quyết định này thay trạng thái chờ review/nghiệm thu riêng của đợt bổ sung trong D14, hai tài liệu CATALOG-CART-COMPLETION và mục tiến độ tương ứng.
+- Giữ nguyên số liệu, môi trường và giới hạn của các lượt kiểm tra đã lưu. Ghi người chấp nhận là **PM Liêm**, không đổi thành QA đã kiểm thử hoặc đã Pass các ca mới.
+- Khi dùng checklist PR cho phần đã được chấp nhận này, ghi mục review/QA bổ sung là **Không áp dụng theo K14**, dẫn quyết định thay vì yêu cầu chạy lại. CI hiện hành và kết quả QA của các phần khác được giữ nguyên.
+- Đây là cập nhật quyết định và tài liệu. Không tự thay đổi mã ứng dụng, dữ liệu, triển khai, trạng thái issue hoặc quyền merge/push.
 
 ## Nghiệp vụ (bảng 2.6 — câu hỏi cần chốt trước khi code)
 | Mã | Câu hỏi | Phương án đề xuất | Trạng thái |
@@ -39,7 +54,7 @@ Những dòng có trạng thái **đề xuất** cần được nhóm duyệt; k
 | D11 | Innovation | FR18 (checklist + email nhắc) chỉ làm nếu cuối P5 core đạt; quyết định ở buổi chốt P5. Có thể thay bằng phương án khác nếu nhóm chốt và ghi CHANGELOG | đề xuất |
 | D12 | Đối soát webhook chưa tìm thấy đơn | Bổ sung bảng `PaymentWebhookEvent` độc lập, chống trùng `(provider, txnNo)`, lưu giao dịch đã xác thực ở trạng thái `UNMATCHED` trước khi trả HTTP 200. Giữ `Payment.orderId` và `OrderStatusLog.orderId` bắt buộc; không tạo đơn giả. Lỗi lưu trả 5xx; giao dịch lặp không phát sinh tác động lần hai. | chốt phương án 01/12/2026 bởi PM Liêm; Hoàn triển khai, Châu review model/migration/hợp đồng trước merge |
 | D13 | Khối “Bán chạy” trên trang chủ | Làm theo FR01; xếp theo tổng số lượng bán của đơn đã thanh toán (`paymentStatus = PAID`), chưa hủy, trong 30 ngày gần nhất, dùng cùng định nghĩa số lượng/thời gian của D10. Không xếp theo doanh thu hoặc số lượt xem. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
-| D14 | “Gợi ý bổ sung” ở giỏ | **Trong phạm vi bổ sung ngày 13/12/2026:** tối đa bốn Product đang bán, còn SKU khả dụng, loại Product đã có trong giỏ; ưu tiên nhóm hàng/tình huống, fallback ổn định; khách chủ động thêm dòng mua lẻ, không dùng AI. Lỗi gợi ý độc lập với checkout/voucher. Xem lịch sử D14 bên dưới. | PM Liêm giao bổ sung ngày 13/12/2026; thay quyết định loại khỏi phạm vi ngày 11/12, chờ review/nghiệm thu bản triển khai |
+| D14 | “Gợi ý bổ sung” ở giỏ | **Trong phạm vi bổ sung ngày 13/12/2026:** tối đa bốn Product đang bán, còn SKU khả dụng, loại Product đã có trong giỏ; ưu tiên nhóm hàng/tình huống, fallback ổn định; khách chủ động thêm dòng mua lẻ, không dùng AI. Lỗi gợi ý độc lập với checkout/voucher. Xem lịch sử D14 bên dưới. | PM Liêm giao bổ sung ngày 13/12/2026 và xác nhận đã tự kiểm tra, chấp nhận ngày 15/12/2026 theo K14. Không cần thêm review hoặc QA kiểm thử lại đợt bổ sung này |
 | D15 | Điều hướng quản trị | Header hiện mục **“Quản trị”** khi tài khoản đã đăng nhập có role `ADMIN`; khách chưa đăng nhập và tài khoản khác không thấy mục này. API quản trị vẫn kiểm tra quyền tại backend; hiển thị/ẩn điều hướng không thay thế phân quyền. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
 | D16 | Giữ các API hiện có | Giữ `DELETE /cart` cho nút **“Xóa giỏ”** và `POST /kits/ai-chat` cho hội thoại Kit Builder. Với tiền tố API hiện tại, URL công khai tương ứng là `/api/cart` và `/api/kits/ai-chat`. Không loại bỏ hai API khi đồng bộ phạm vi/tài liệu. | **chốt theo PRJ-P6-PM-2.2**; PM Liêm ghi nhận ngày 11/12/2026 |
 

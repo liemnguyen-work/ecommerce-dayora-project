@@ -58,3 +58,4 @@ Theo ảnh PM, thay snapshots minh họa bằng ba bộ món thiết yếu khôn
 ## 16/12/2026 — Điều hướng/menu, bìa và nút về đầu trang
 
 Theo ảnh PM, header/menu chung dùng logo/nút tròn/panel phải, giữ tài khoản/giỏ/quyền ADMIN. Chỉ trang chủ có header trong suốt trên bìa, cuộn đổi nền sáng. Back-to-top đặt chung tại App, bỏ instance trùng. Tiêu đề tab dùng dấu -. Sửa wrap email ở màn hình 320 px, không đổi nội dung chính sách. Tiếp tục cùng PR #1015. [Minh chứng](testing/NAVIGATION-REFINEMENT.md).
+| 15/12/2026 | Ghi nhận [K14](DECISIONS.md#k14-catalog-cart-acceptance-20261215): PM Liêm đã tự kiểm tra và chấp nhận ba phần bổ sung catalog/giỏ | PM xác nhận đã tự kiểm tra và yêu cầu kết thúc trạng thái chờ review/QA của đợt bổ sung | Không cần thêm vòng review hoặc QA kiểm thử lại nhãn giảm giá, gợi ý giỏ và quản trị Product/Category của đợt này. Giữ kết quả cũ theo đúng nguồn, các phần khác và CI không thay đổi | PM Liêm |

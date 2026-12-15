@@ -36,6 +36,10 @@
 
 <!-- Nếu không thay đổi giao diện, ghi “Không áp dụng” và lý do. -->
 
+## Ngoại lệ nghiệm thu riêng đã chốt
+
+Với đúng đợt bổ sung nhãn giảm giá, gợi ý giỏ và quản trị Product/Category đã được PM Liêm tự kiểm tra, chấp nhận ngày 15/12/2026, áp dụng [K14](../docs/DECISIONS.md#k14-catalog-cart-acceptance-20261215): không cần thêm vòng review hoặc QA kiểm thử lại. Ghi các mục review/QA bổ sung bên dưới là **Không áp dụng theo K14** thay vì đánh dấu QA đã kiểm thử. Giữ kết quả và minh chứng hiện có. Các thay đổi mới/phần khác và CI tiếp tục theo quy trình chung.
+
 ## Reviewer / QA kiểm tra
 
 Đánh dấu từng mục sau khi kiểm tra. Nếu một mục không áp dụng, ghi lý do trong nhận xét review.
