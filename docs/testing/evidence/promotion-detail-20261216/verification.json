@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-12-16T01:14:46.310+07:00",
+  "branch": "feat/promotion-detail-preview-20261216",
+  "baseCommit": "6aef82c29f741984fb9d9962db0996593faa4fac",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "tests": {
+    "backend": {
+      "files": 62,
+      "passed": 578
+    },
+    "frontendUnit": {
+      "passed": 20
+    },
+    "promotionUi": {
+      "passed": 20
+    },
+    "regressionUi": {
+      "passed": 36
+    },
+    "localhostUi": {
+      "passed": 2
+    }
+  },
+  "lint": "both passed",
+  "build": "both passed",
+  "apiContract": {
+    "errors": 0,
+    "notes": 0
+  },
+  "prismaSchema": "valid",
+  "migration": "SQL compared against schema diff, not applied to any database",
+  "saleOperation": "Type checked, dry-run by default, not executed against DB",
+  "preview": {
+    "url": "http://127.0.0.1:4181",
+    "mode": "in-memory fixtures, real service methods, preview admin identity",
+    "realDatabase": false,
+    "externalWrites": false,
+    "discountedSkus": 8,
+    "discountedProducts": 6
+  },
+  "qa": {
+    "existingCasesUnchanged": true,
+    "ngocLogUnchanged": true,
+    "existingTestFilesUnchanged": true,
+    "noQaSignoffClaimed": true
+  },
+  "approval": "Waiting for PM to review localhost before any commit/push",
+  "sha256": {
+    "apps/api/src/promotions/admin-promotions.dto.ts": "ba4bd53cd645532a25fc558f0e2124353cafa8ac183a5d0713a5f624ab8e273a",
+    "apps/api/src/promotions/admin-promotions.service.ts": "5568ef094c4bef454fea3f91c61cf63bb001dd0f991a44dfb76ed94f02be1076",
+    "apps/api/src/promotions/promotions.controller.ts": "f7d3db4afecdbadc89a2551bfcaafb24b9da1157532fe3c3c173d36a46e24452",
+    "apps/api/src/promotions/promotions.service.ts": "b19776e20e763f72826353980d33397924f284fa245fbdaa67c0a8a6965bb01a",
+    "apps/web/src/App.tsx": "4628ceae1b69b1d6b998c77d64c1879c3fd3fea8662becfb3a2a6c5f016592d4",
+    "apps/web/src/components/home/HomeSections.tsx": "c5d8523b43044d67515868d4105b88fd83797e7d3320bd996f11989b1eefc6ce",
+    "apps/web/src/pages/AdminPage.tsx": "7355d1395c0845c6152bd8ffc47bb7d5779aefbbfdecc5eac8095dd47f4e04aa",
+    "apps/api/prisma/schema.prisma": "b5f98210d6e594ad91524465ab20f13b85e2f7002316e989c62f4ba797b9804e",
+    "apps/api/prisma/seed.ts": "6425e42933621adb3f918e174f783aff840ac237a5fe30f40ecddc1642852270",
+    "apps/api/prisma/picnic-sale-prices.ts": "77723372f11d0476c60052b596219b5879c556619c1acff16cbe1ea75603fc7e",
+    "apps/api/scripts/apply-picnic-sale-prices.mts": "5c6dec5bcaf303704c8b0ddd621366c59bb75500c211726b12a35a8b743e1d31",
+    "apps/api/src/promotions/sale-price-plan.ts": "13be07321c8eba8bac91ce7e13c59a7bf784e7e1e03fcbe2a48ba83d88c66ac6",
+    "apps/web/src/pages/PromotionPage.tsx": "c4f638bb372ac7520cbca3bf04968c885bc1c42fc879db57981c398525891efc",
+    "apps/web/src/pages/promotion-page.css": "c9ba909e75b373c6a079950df94582e356b518bbb4785510f3ce37e763a90408",
+    "apps/web/src/lib/promotions.ts": "da1ad73a8c4898d4191f0339c2da51a4196d0212a082ebe5be95f03c095fc5bf"
+  }
+}

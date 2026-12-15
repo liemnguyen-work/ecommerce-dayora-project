@@ -4,6 +4,7 @@ import ProductCard from '../components/catalog/ProductCard';
 import { api } from '../lib/api';
 import { catalogQuery, type CatalogResult, type Category } from '../lib/catalog';
 import '../catalog.css';
+import './catalog-page.css';
 
 export default function CatalogPage() {
   const navigate = useNavigate();
@@ -73,31 +74,29 @@ export default function CatalogPage() {
   return (
     <main className="catalog-page">
       <form className="catalog-ai" onSubmit={(event) => { event.preventDefault(); const text = String(new FormData(event.currentTarget).get('mo-ta') ?? '').trim(); if (text.length < 3) { setAiError('Vui lòng nhập ít nhất 3 ký tự.'); return; } setAiError(''); navigate(`/tao-bo?${new URLSearchParams({ 'mo-ta': text }).toString()}`); }}>
-        <label htmlFor="catalog-ai-text">Chưa biết chọn gì?</label>
+        <label htmlFor="catalog-ai-text"><span aria-hidden="true">✦</span> Chưa biết chọn gì?</label>
         <div className="catalog-ai-fields"><input id="catalog-ai-text" name="mo-ta" minLength={3} maxLength={300} required placeholder="Kể chuyến đi, ví dụ: 5 người đi biển, tầm 900k" aria-describedby={aiError ? 'catalog-ai-error' : undefined} aria-invalid={!!aiError} /><button type="submit">AI lên bộ <span aria-hidden="true">→</span></button></div>
         {aiError && <p id="catalog-ai-error" className="catalog-ai-error" role="alert">{aiError}</p>}
       </form>
-      <header className="catalog-heading"><p className="catalog-eyebrow">DAYORA · CHUYẾN ĐI TRONG NGÀY</p><h1>Mang theo vừa đủ.</h1><p>Chọn những món đồ phù hợp cho cuộc vui của bạn.</p></header>
       <div className="catalog-layout">
         <aside aria-label="Tìm kiếm và bộ lọc">
           <details className="catalog-filters" open={filtersOpen} onToggle={(event) => setFiltersOpen(event.currentTarget.open)}>
             <summary>Bộ lọc <span aria-hidden="true">⌄</span></summary>
             <form key={query} onSubmit={applyFilters} className="catalog-filter-form">
               <label>Tìm kiếm<input name="q" type="search" defaultValue={params.get('q') ?? ''} placeholder="Tìm sản phẩm..." /></label>
-              <label>Nhóm hàng<select name="category" defaultValue={params.get('category') ?? ''}><option value="">Tất cả nhóm hàng</option>{categories.map((category) => <option key={category.id} value={category.code}>{category.name}</option>)}</select></label>
+              <label>Nhóm hàng<select key={categories.map(category => category.code).join('|')} name="category" defaultValue={params.get('category') ?? ''}><option value="">Tất cả nhóm hàng</option>{categories.map((category) => <option key={category.id} value={category.code}>{category.name}</option>)}</select></label>
               {categoryError && <p role="alert">Chưa tải được nhóm hàng. Vui lòng tải lại trang.</p>}
-              <label>Chuyến đi<select name="scenario" defaultValue={params.get('scenario') ?? ''}><option value="">Tất cả chuyến đi</option><option value="PICNIC">Picnic</option><option value="DATE">Hẹn hò</option><option value="BEACH">Đi biển</option></select></label>
+              <div className="catalog-filter-pair"><label>Chuyến đi<select name="scenario" defaultValue={params.get('scenario') ?? ''}><option value="">Tất cả chuyến đi</option><option value="PICNIC">Picnic</option><option value="DATE">Hẹn hò</option><option value="BEACH">Đi biển</option></select></label><label>Chất liệu<input name="material" defaultValue={params.get('material') ?? ''} placeholder="Nhập chất liệu" /></label></div>
               <fieldset><legend>Khoảng giá (₫)</legend><div className="catalog-price-inputs"><label>Tối thiểu<input name="minPrice" type="number" min="0" step="1" defaultValue={params.get('minPrice') ?? ''} placeholder="0" /></label><label>Tối đa<input name="maxPrice" type="number" min="0" step="1" defaultValue={params.get('maxPrice') ?? ''} placeholder="Không giới hạn" /></label></div></fieldset>
-              <label>Chất liệu<input name="material" defaultValue={params.get('material') ?? ''} placeholder="Ví dụ: cotton" /></label>
-              <label>Sức chứa<select name="capacity" defaultValue={params.get('capacity') ?? ''}><option value="">Tất cả</option>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} người</option>)}</select></label>
-              <label>Kích thước (cm)<input name="size" pattern="[0-9]+x[0-9]+(x[0-9]+)?" defaultValue={params.get('size') ?? ''} placeholder="Ví dụ: 200x150" title="Nhập kích thước dạng 200x150 hoặc 200x150x10" /></label>
+              <div className="catalog-filter-pair"><label>Sức chứa<select name="capacity" defaultValue={params.get('capacity') ?? ''}><option value="">Tất cả</option>{[2, 4, 6, 8].map((n) => <option key={n} value={n}>{n} người</option>)}</select></label>
+              <label>Kích thước (cm)<input name="size" pattern="[0-9]+x[0-9]+(x[0-9]+)?" defaultValue={params.get('size') ?? ''} placeholder="Ví dụ: 200x150" title="Nhập kích thước dạng 200x150 hoặc 200x150x10" /></label></div>
               <label>Sắp xếp<select name="sort" defaultValue={params.get('sort') ?? ''}><option value="">Mặc định</option><option value="price_asc">Giá thấp đến cao</option><option value="price_desc">Giá cao đến thấp</option></select></label>
               {formError && <p className="catalog-filter-error" role="alert">{formError}</p>}
               <div className="catalog-filter-actions"><button type="submit">Áp dụng bộ lọc</button><button type="button" className="catalog-clear-filters" onClick={clearFilters} disabled={!query}>Xóa bộ lọc</button></div>
             </form>
           </details>
         </aside>
-        <section aria-labelledby="catalog-products-heading" aria-busy={loading}><h2 id="catalog-products-heading" className="sr-only">Danh sách sản phẩm</h2>{loading ? <div className="catalog-message" role="status">Đang tìm sản phẩm phù hợp…</div> : error ? <div className="catalog-message catalog-message-error" role="alert">{error === 'filter' ? <><h2>Bộ lọc chưa hợp lệ{Number(params.get('minPrice')) > Number(params.get('maxPrice')) && params.has('maxPrice') ? ': giá tối thiểu lớn hơn giá tối đa' : '.'}</h2><button type="button" onClick={clearFilters}>Xóa bộ lọc</button></> : <><h2>Chưa tải được danh mục sản phẩm</h2><p>{error === 'connection' ? 'Kết nối đang gián đoạn.' : 'Không thể tải danh mục.'}</p>{error === 'connection' && <button type="button" onClick={retry}>Thử lại</button>}</>}</div> : !result?.items.length ? <div className="catalog-message" role="status"><h2>Không có sản phẩm phù hợp với bộ lọc hiện tại</h2><p>Hãy thử xóa bớt tiêu chí lọc.</p></div> : <><p className="catalog-count">{result.total} sản phẩm</p><div className="catalog-grid">{result.items.map((product) => <ProductCard key={product.id} product={product} search={query ? `?${query}` : ''} showFrom quickAdd />)}</div></>}</section>
+        <section className="catalog-results" aria-labelledby="catalog-products-heading" aria-busy={loading}><header className="catalog-heading"><div><h1 id="catalog-products-heading">Mang theo vừa đủ.</h1><p>Chọn từng món cho buổi picnic, cuộc hẹn chiều hay một ngày bên biển.</p></div>{!loading && !error && result && <p className="catalog-count" aria-live="polite">{result.total} sản phẩm</p>}</header>{loading ? <div className="catalog-message" role="status">Đang tìm sản phẩm phù hợp…</div> : error ? <div className="catalog-message catalog-message-error" role="alert">{error === 'filter' ? <><h2>Bộ lọc chưa hợp lệ{Number(params.get('minPrice')) > Number(params.get('maxPrice')) && params.has('maxPrice') ? ': giá tối thiểu lớn hơn giá tối đa' : '.'}</h2><button type="button" onClick={clearFilters}>Xóa bộ lọc</button></> : <><h2>Chưa tải được danh mục sản phẩm</h2><p>{error === 'connection' ? 'Kết nối đang gián đoạn.' : 'Không thể tải danh mục.'}</p>{error === 'connection' && <button type="button" onClick={retry}>Thử lại</button>}</>}</div> : !result?.items.length ? <div className="catalog-message" role="status"><h2>Không có sản phẩm phù hợp với bộ lọc hiện tại</h2><p>Hãy thử xóa bớt tiêu chí lọc.</p></div> : <><div className="catalog-grid">{result.items.map((product) => <ProductCard key={product.id} product={product} search={query ? `?${query}` : ''} showFrom quickAdd appearance="catalog" />)}</div></>}</section>
       </div>
     </main>
   );

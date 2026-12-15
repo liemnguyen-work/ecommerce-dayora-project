@@ -183,6 +183,7 @@ model Voucher {
   isActive      Boolean  @default(true)
 
   usages VoucherUsage[]
+  promotions Promotion[]
 }
 
 model VoucherUsage {
@@ -198,6 +199,10 @@ model VoucherUsage {
 }
 
 model Promotion {
+  description String?
+  terms       String?
+  voucherId   String?
+  voucher     Voucher? @relation(fields: [voucherId], references: [id], onDelete: SetNull)
   id        String    @id @default(uuid())
   title     String
   subtitle  String?

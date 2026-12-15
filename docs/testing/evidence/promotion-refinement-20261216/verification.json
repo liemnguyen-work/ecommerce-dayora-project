@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-12-16T01:34:44.451+07:00",
+  "branch": "feat/promotion-detail-preview-20261216",
+  "baseCommit": "6aef82c29f741984fb9d9962db0996593faa4fac",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "databaseWrites": false,
+  "campaigns": 3,
+  "vouchers": [
+    "DAYORA10",
+    "PICNIC50K"
+  ],
+  "discountedSkus": 8,
+  "discountedProducts": 6,
+  "checks": {
+    "promotionUi": 20,
+    "existingRegressionUi": 36,
+    "localhostUi": 6,
+    "webUnit": 20,
+    "viewportWidths": [
+      320,
+      390,
+      1440,
+      1918
+    ],
+    "lint": "passed for both apps",
+    "webBuild": "passed",
+    "seedAndOperationTypeCheck": "passed",
+    "apiContract": {
+      "errors": 0,
+      "notes": 0
+    }
+  },
+  "existingQaAndProtectedFilesUnchanged": true,
+  "sourceHashes": {
+    "apps/api/prisma/picnic-promotions.ts": "9e6d2a562e82edbdb36402558b9f35835c296f58741f7b534141507dfc4633d4",
+    "apps/api/prisma/seed.ts": "4e0e6c79df60ac0083a2e8d831e6e0f6a4cef0ba8b28baa4afba1752f13a2077",
+    "apps/api/scripts/create-additional-promotions.mts": "1dd9285fc73cd3846aff6ab0f90dc84d274b42e1e501e2882a1ba3ef7f1e0dbf",
+    "apps/web/src/components/catalog/ProductCard.tsx": "9b861541255f92c5ca440a0f726d2966751c8ad5922844f315a317eae6d01c66",
+    "apps/web/src/pages/CatalogPage.tsx": "d873d979af4afec1af538051e6f652abd15fc36a48691826db77dfc6d63914c1",
+    "apps/web/src/pages/catalog-page.css": "81f4a27f9afabe751ec224e8323eb54f0c83fdc96af484a05c51bcf99ba4a007",
+    "apps/web/src/pages/promotion-page.css": "1a8d325740720e31082af9864cf389da39a521117f1ecd30896fb939ba6c16f2",
+    "apps/web/tests/ui/promotion-preview.preview.ts": "d706fad9a786cb129924e8703997b31eae7e01fab5573eea2dece4dfabb62ac5",
+    "apps/web/playwright.promotion-preview.config.ts": "4562e0eefde73c738bec550ae66bbcc7f1386fb45aed681a4bc4cc8ec119ab5b"
+  }
+}

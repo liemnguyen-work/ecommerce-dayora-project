@@ -8,6 +8,7 @@ import LoginPage, { OAuthCallbackPage } from './pages/LoginPage';
 import PrivacyPage from './pages/PrivacyPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
+const PromotionPage = lazy(() => import('./pages/PromotionPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ProductPage = lazy(() => import('./pages/ProductPage'));
@@ -18,9 +19,11 @@ const OrderPage = lazy(() => import('./pages/OrderPage'));
 import PaymentResultPage from './pages/PaymentResultPage';
 const KitBuilderPage = lazy(() => import('./pages/KitBuilderPage'));
 import './motion.css';
+import './storefront-interactions.css';
 
 const pageTitles = [
   { path: '/', title: 'DAYORA — Gói gọn đồ dùng, mở trọn cuộc vui' },
+  { path: '/uu-dai/:id', title: 'Chi tiết ưu đãi — DAYORA' },
   { path: '/san-pham', title: 'Sản phẩm — DAYORA' },
   { path: '/san-pham/:slug', title: 'Sản phẩm — DAYORA' },
   { path: '/dang-nhap', title: 'Đăng nhập — DAYORA' },
@@ -88,6 +91,7 @@ export default function App() {
       <Suspense fallback={<main role="status">{'\u0110ang t\u1ea3i...'}</main>}>
       <Routes>
 <Route path="/" element={<HomePage />} />
+        <Route path="/uu-dai/:id" element={<PromotionPage />} />
         <Route path="/san-pham" element={<CatalogPage />} />
         <Route path="/san-pham/:slug" element={<ProductPage />} />
         <Route path="/dang-nhap" element={<LoginPage />} />

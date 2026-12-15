@@ -9,7 +9,7 @@ export default function SiteFooter() {
           <Link to="/" className="site-footer__logo" aria-label="DAYORA — Trang chủ">
             <img src="/brand/logo-badge-480.png" alt="" /><span>DAYORA</span>
           </Link>
-          <p className="site-footer__slogan">Bộ đồ dùng cho chuyến đi trong ngày.</p>
+          <p className="site-footer__slogan">Đồ dùng cho chuyến đi trong ngày.</p>
           <p className="site-footer__description">Gói gọn đồ dùng, mở trọn cuộc vui.</p>
         </div>
         <div className="site-footer__navigation">
@@ -43,7 +43,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} DAYORA. Mọi quyền được bảo lưu.</span>
+        <span>© {new Date().getFullYear()} DAYORA. Đồ án môn học.</span><span>Ảnh trên trang trích từ phim giới thiệu DAYORA.</span>
       </div>
     </footer>
   );

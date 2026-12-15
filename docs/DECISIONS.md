@@ -77,3 +77,25 @@ Các dòng trên ghi lại phạm vi đã chốt trong PRJ-P6-PM-2.2, không ph�
 
 ## Ghi chú dữ liệu
 - Chỗ dữ liệu sản phẩm mâu thuẫn (xem [PITFALLS](learning/PITFALLS.md#b1)): ghi ngày, quyết định, người duyệt ở đây.
+
+
+## PM giao trang chi tiết ưu đãi và duyệt local trước push — 16/12/2026
+
+Liêm chấp thuận đề xuất Xem ưu đãi mở trang chi tiết rồi mới chuyển tới sản phẩm. Yêu cầu kết nối dữ liệu quản trị, thêm sản phẩm có giá gạch thực từ salePrice, giữ các chức năng khác/phần QA, cập nhật tài liệu và kiểm tra. Migration chỉ bổ sung thông tin chương trình và liên kết Voucher. Không tạo công thức giảm giá mới hoặc tự nâng giá gốc.
+
+PM yêu cầu duyệt localhost trước khi push. Chưa có xác nhận chấp nhận bản đang bàn giao. Không sửa dữ liệu QA/production, chưa chạy migration hoặc áp giá lên DB thật. [Chi tiết](testing/PROMOTION-DETAIL.md).
+
+
+## PM yêu cầu ba ưu đãi và chỉnh giao diện catalog — 16/12/2026
+
+Liêm yêu cầu thêm hai chương trình liên kết đúng voucher/sản phẩm, tham khảo trang sản phẩm dayora-iota và căn giữa chữ trong ô mã giảm giá. Dùng voucher hiện có, đích category GN/BL và nội dung giải thích rõ giới hạn dùng chung của DAYORA10. Chỉ chỉnh giao diện catalog và dữ liệu chương trình trong phạm vi này, giữ QA. Tiếp tục duyệt localhost trước push. Chưa có phản hồi PM chấp nhận kết quả. [Biên bản](testing/PROMOTION-CATALOG-REFINEMENT.md).
+
+
+## PM điều chỉnh trải nghiệm trang sản phẩm, About và banner — 16/12/2026
+
+Liêm yêu cầu hover và nhấn thêm giỏ rõ như web mẫu, trang Về chúng tôi cùng bố cục mẫu, chữ trang chủ theo ảnh, các nút nổi bật hơn. Phạm vi là giao diện, giữ kiểm tra login/tồn/biến thể và kết quả API. Không đổi các luồng giao dịch hoặc giao thêm việc QA. Tiếp tục duyệt localhost trước push, chưa có xác nhận chấp nhận kết quả mới. [Biên bản](testing/STOREFRONT-EXPERIENCE.md).
+
+
+## PM yêu cầu gom thay đổi và tạo PR — 16/12/2026
+
+Liêm yêu cầu làm phần dưới trang chủ giống web mẫu, hỏi đáp About đúng nội dung/hiệu ứng mẫu và cập nhật tài liệu tới phần đã làm. Đồng thời cho phép commit/push/tạo PR một lần cho toàn bộ sửa đổi của phiên ưu đãi/catalog/storefront. Đây là chỉ đạo công bố nhánh và PR, không phải chỉ đạo merge, deploy hoặc áp DB. Giữ QA và các PR riêng đã có. [Phạm vi và minh chứng](testing/STOREFRONT-DELIVERY.md).

@@ -44,7 +44,7 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper text-ink shadow-sm">
+    <header className="site-header sticky top-0 z-40 border-b border-ink/10 bg-paper text-ink shadow-sm">
       <div className="mx-auto flex min-h-18 max-w-[1440px] items-center gap-2 px-4 sm:px-6 lg:gap-6 lg:px-10">
         <Link to="/" aria-label="DAYORA — Trang chủ" className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
           <img src="/brand/logo-badge-128.png" alt="" className="h-10 w-10 object-contain sm:h-12 sm:w-12" />

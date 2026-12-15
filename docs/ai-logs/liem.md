@@ -9834,3 +9834,218 @@ Codex thực thi test backend 525/525, web unit 18/18, lint/build PASS, strict c
 ### Kiểm tra và bảo toàn
 
 Giữ nguyên TEST-CASES.md và test nghiệm thu có sẵn so với main tích hợp. Không sửa nội dung log cũ; SHA256 prefix trước khi nối: 60fbfca0091e2b959676f3a7cdff24b32b541934c24c23500e07333ace74a652. Chi tiết kiểm local nằm ở docs/testing/evidence/catalog-cart-completion/pr-validation.json. Chưa ghi push/PR/CI thành công khi chưa thực hiện xong.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-011
+
+* Thời gian ghi: 2026-12-16T00:45:16.683+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích UX / Đề xuất luồng khuyến mãi
+* Liên quan: LIEM-20261215-AI-UX-7B31-010
+
+### Công cụ
+
+Codex, đọc mã nguồn và tham khảo Baymard qua công cụ web.
+
+### Mục đích
+
+Giải thích việc bấm Xem ưu đãi đi thẳng danh mục và đề xuất luồng khuyến mãi phù hợp DAYORA.
+
+### Prompt
+
+Tóm lược: PM gửi ảnh thẻ Ưu đãi mùa picnic, thấy bấm khuyến mãi ra trang sản phẩm chưa hợp lý và hỏi cách tổ chức đúng.
+
+### Kết quả đề xuất
+
+Đã đọc HomeSections, PromotionsService, quản trị khuyến mãi, Promotion schema, pricing và seed. Thẻ dùng linkUrl từ dữ liệu, bản seed đặt /san-pham. Promotion hiện là nội dung quảng bá có liên kết/thời gian, không có quan hệ trực tiếp tới voucher hay danh sách SKU giảm giá. Đề xuất Xem ưu đãi mở nội dung điều kiện chương trình trước, sau đó có nút sao chép mã hoặc tới sản phẩm đúng phạm vi. Nếu đi thẳng danh mục thì nhãn nút phải nói rõ mục tiêu và bộ lọc liên quan. Không đưa ví dụ voucher vào nội dung live khi chưa có chương trình hợp lệ.
+
+### Phản biện
+
+Đi tới danh mục không tự nó là lỗi. Vấn đề là nhãn Xem ưu đãi tạo kỳ vọng được xem quyền lợi/điều kiện nhưng trang đích chỉ là toàn bộ sản phẩm. Không coi sao chép mã là đã áp dụng, không tự nối promotion với voucher hoặc đổi chính sách tính tiền chỉ bằng tên chương trình. Chỉ đề xuất, chưa sửa giao diện/API/schema/dữ liệu.
+
+### Quyết định của nhóm
+
+PM mới yêu cầu tư vấn. Chưa có chỉ đạo triển khai luồng khuyến mãi mới, không commit/push mục phân tích này hoặc thay đổi PR #1014.
+
+### Người kiểm tra
+
+Codex đối chiếu mã: HomeSections liên kết tới promotion.linkUrl, seed khuyến mãi tới /san-pham, pricing nhận salePrice/voucher còn Promotion không quyết định mức giảm. Không gọi database hoặc thử giao dịch. Chưa có kết quả kiểm thử luồng đề xuất vì chưa triển khai.
+
+### Kiểm tra và minh chứng
+
+Nguồn nội bộ apps/web/src/components/home/HomeSections.tsx, apps/api/src/promotions/promotions.service.ts, admin-promotions.service.ts, apps/api/src/pricing/pricing.ts, apps/api/prisma/schema.prisma và seed.ts. Nguồn UX https://baymard.com/research-articles/decorative-functional-image-accessibility, nội dung phân biệt link tới sản phẩm và link mở chi tiết ưu đãi. Giữ nguyên code, QA và lịch sử log, chỉ nối phân tích local.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-012
+
+* Thời gian ghi: 2026-12-16T01:14:46.310+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Triển khai ưu đãi / Tự kiểm / Bàn giao localhost
+* Liên quan: LIEM-20261215-AI-UX-7B31-011
+
+### Công cụ
+
+Codex, Git, npm, Prisma, NestJS/React/Vite, Vitest/Supertest và Playwright.
+
+### Mục đích
+
+Thực hiện trang chi tiết ưu đãi kết nối dữ liệu quản trị, thêm dữ liệu giá giảm để PM xem localhost trước push, giữ chức năng khác và phần QA.
+
+### Prompt
+
+Tóm lược: PM đồng ý trang chi tiết theo đề xuất, yêu cầu kết nối dữ liệu quản trị, giữ các chức năng khác/phần QA, cập nhật tài liệu và kiểm tra đầy đủ. Muốn nhiều sản phẩm có giá gạch hơn, duyệt localhost trước khi push.
+
+### Kết quả đề xuất
+
+Tạo nhánh/worktree riêng từ main 6aef82c29f741984fb9d9962db0996593faa4fac. Thêm API/public page /uu-dai/:id, description/terms/voucherId và FK nullable, quản trị nhập nội dung/chọn voucher. Đọc điều kiện mã từ Voucher, kiểm tra available không thay checkout. Trang chủ đổi link sang chi tiết, đích mua sắm dùng link cũ. Giữ API list cũ. Chuẩn bị dữ liệu tám SKU/sáu Product giảm giá, seed chỉ dùng khi tạo mới và script giá riêng dry-run mặc định có kiểm tra giá cũ/trạng thái/tồn dữ liệu. Mở preview 4181 dùng service thật trên in-memory fixtures và danh tính quản trị mẫu. Cập nhật yêu cầu, API contract, changelog, quyết định, tiến độ, runbook và biên bản có ảnh.
+
+### Phản biện
+
+Không chỉ đổi link tới toàn bộ sản phẩm rồi gọi là chi tiết. Không tự suy voucher từ tên chương trình hoặc tạo mức giảm bằng frontend. Không nâng giá gốc để tạo giảm giá. Kiểm tra đã phát hiện validate voucher bị thiếu ở update, đã sửa. Fixture lỗi mạng/textarea label và kiểu ESM script đã được sửa rồi chạy lại. Không sửa ca QA để làm pass. Không áp migration/seed/giá lên DB dùng chung hoặc coi phiên preview admin là tài khoản thật.
+
+### Quyết định của nhóm
+
+PM cho phép triển khai trong phạm vi ưu đãi, thêm sản phẩm giá gạch và kiểm tra, giữ các phần khác. PM yêu cầu xem localhost trước push. Chưa có xác nhận PM đã chấp nhận kết quả vừa làm, không tự commit/push/PR/merge/deploy hoặc áp dữ liệu thật. Không giao thêm task QA và không sửa phần QA hiện có.
+
+### Người kiểm tra
+
+Codex: API 578/578 ở 62 tệp, unit web 20/20, UI ưu đãi 20/20 trên desktop/mobile, hồi quy catalog/giỏ/admin 36/36, thử UI trực tiếp localhost 2/2. Lint/build hai ứng dụng đạt. Schema validate và SQL diff đạt, chưa chạy SQL trên DB. Script vận hành type check đạt. API contract strict 0 lỗi/0 ghi chú. Đọc ảnh desktop/mobile. Nguồn là tự kiểm mock/in-memory, không gán QA của Ngọc hoặc PostgreSQL production đã đạt.
+
+### Kiểm tra và minh chứng
+
+Biên bản docs/testing/PROMOTION-DETAIL.md và evidence/promotion-detail-20261216 có JSON/ảnh theo bản local. Source hashes tại verification.json. Phiên localhost http://127.0.0.1:4181, dữ liệu mẫu riêng, không external writes. Giữ các tệp test cũ, TEST-CASES.md, log Ngọc, checkout, cart, pricing, Kit, package/lockfile, workflow và cấu hình deploy bằng đối chiếu Git. Log 011 được chuyển nguyên văn từ worktree tài liệu, chỉ nối log 012 và giữ nguyên prefix log main. Không thay PR #1013/#1014. Bản chưa commit/push, chờ PM duyệt.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-013
+
+* Thời gian ghi: 2026-12-16T01:34:44.451+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phản hồi / Triển khai / Tự kiểm kỹ thuật
+* Liên quan: LIEM-20261215-AI-UX-7B31-012
+
+### Công cụ
+
+Codex, Git, TypeScript, React/Vite, Prisma types, Vitest và Playwright.
+
+### Mục đích
+
+Thêm hai chương trình nối đúng voucher/nhóm hàng, chỉnh catalog theo web mẫu và căn giữa ô mã voucher. Bàn giao localhost trước push, giữ QA và nghiệp vụ còn lại.
+
+### Prompt
+
+Tóm lược: PM yêu cầu thêm hai ưu đãi cho đa dạng, liên kết đúng voucher và sản phẩm. Tham khảo dayora-iota/san-pham để giá gạch đẹp và không còn khung trắng trống. Sau đó yêu cầu căn giữa chữ DAYORA10 đang lệch trong ô. Kiểm tra localhost trước push.
+
+### Kết quả đề xuất
+
+Đã xem trang mẫu và ảnh PM. Chuẩn bị thêm Giữ mát cho ngày đi chơi gắn PICNIC50K/nhóm GN và Uống mát, mang gọn gắn DAYORA10/nhóm BL. Seed chỉ tạo mới theo ID, script riêng mặc định dry-run giữ nội dung quản trị. Preview 4181 đủ ba chương trình với service thật trên dữ liệu bộ nhớ. Thêm appearance=catalog cho ProductCard, CSS riêng CatalogPage, nhóm và giá gạch/nút rộng, không đổi xử lý quickAdd. Căn giữa mã voucher ở input 64 px. Sửa select nhóm để phản ánh URL khi dữ liệu category tải xong. Cập nhật biên bản, changelog, quyết định, tiến độ, runbook và ảnh/JSON.
+
+### Phản biện
+
+Không dựng mức giảm riêng trên frontend hay hứa mã chỉ áp cho GN/BL khi mô hình voucher hiện tính trên đơn. DAYORA10 chia sẻ giới hạn giữa hai chương trình. Không nâng giá gốc. Vòng thử đầu phát hiện select category tải bất đồng bộ chưa chọn đúng URL, đã sửa. Tên sản phẩm và Prisma findFirst của fixture được chỉnh theo service thật. Tách cache dev preview và đặt test .preview.ts chạy riêng để không kéo dữ liệu local vào bộ QA mặc định. Không sửa ca QA hiện có.
+
+### Quyết định của nhóm
+
+PM cho phép bổ sung hai chương trình, chỉnh catalog và căn giữa ô mã. Giữ nguyên yêu cầu duyệt localhost trước push. Chưa có xác nhận chấp nhận bản mới. Chưa commit/push/PR/deploy hay chạy script/migration/seed trên DB thật. Không giao QA kiểm thử lại.
+
+### Người kiểm tra
+
+Codex tự kiểm: 20/20 UI ưu đãi, 36/36 hồi quy catalog/cart/admin giữ test cũ, 6/6 local desktop/mobile, 20/20 unit web. Lint web/API, build web, type check seed/script và contract 0 lỗi/0 ghi chú đạt. Đã đọc ảnh ở 320/390/1440/1918 px, không tràn ngang và mã căn giữa. Kết quả backend 578 của mục 012 không phải chạy lại trong lượt này. Chờ Liêm xem bản local, không gán kết quả cho QA hoặc production.
+
+### Kiểm tra và minh chứng
+
+docs/testing/PROMOTION-CATALOG-REFINEMENT.md và evidence/promotion-refinement-20261216 chứa ảnh, kết quả và source hashes. Git xác nhận QA log/cases/tests cũ, cart/checkout/pricing/payments/Kit và cấu hình deploy không đổi. Prefix log cũ giữ nguyên. Nguồn ảnh từ localhost in-memory, không external writes. URL http://127.0.0.1:4181, các thay đổi admin mẫu chỉ tồn tại trong bộ nhớ. PR #1013 và #1014 giữ nguyên.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-014
+
+* Thời gian ghi: 2026-12-16T01:55:15.010+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phản hồi / Giao diện / Tự kiểm
+* Liên quan: LIEM-20261215-AI-UX-7B31-013
+
+### Công cụ
+
+Codex, Git, TypeScript, React/Vite và Playwright.
+
+### Mục đích
+
+Làm hover/nhấn sản phẩm, trang About và banner theo web mẫu/ảnh PM, các nút nổi bật hơn, giữ nghiệp vụ và QA.
+
+### Prompt
+
+Tóm lược: PM yêu cầu hiệu ứng trang sản phẩm như mẫu, hover/nháy chuột thêm giỏ, trang Về chúng tôi giống mẫu, chữ trên trang chủ theo hai ảnh đính kèm và các nút nổi bật khi hover. Tiếp tục điều kiện xem localhost trước push.
+
+### Kết quả đề xuất
+
+Đã xem mẫu bằng trình duyệt, đọc ảnh, bố cục và màu hover/pressed. Sửa HomePage/home-hero.css, thêm HeroOverview lấy count API và ví dụ bốn người có link tham số. Giữ video intro. AboutPage/about.css thành hai cột/chuyện/cam kết/tám người/FAQ, giữ FAQ cũ. ProductCard thêm nhãn pending/success theo state có sẵn. Thêm storefront-interactions.css giới hạn trang công khai, lớp SiteHeader, giữ handlers. Tạo bộ test .preview.ts riêng, ảnh/biên bản và cập nhật tài liệu. Mở local 4181 với cart bộ nhớ riêng để PM thử giao diện, không checkout hoặc dữ liệu thật.
+
+### Phản biện
+
+Không báo thêm thành công ngay khi nhấn. Chỉ hiện sau addToCart resolve, lỗi và Guest/biến thể giữ luồng cũ. Không hardcode số catalog, lỗi tải dùng dấu gạch. Ví dụ bốn người là nhu cầu, không phải kết quả Kit hoặc báo giá thực. Không sửa role/login/cart nghiệp vụ. Giữ giảm chuyển động, focus và chạm, làm tối nền mobile sau đọc ảnh. Bộ test phản hồi cart dùng stub riêng không ghi DB. Không lấy các khoảng trắng do animation chưa vào viewport của ảnh mẫu làm bố cục cần sao chép.
+
+### Quyết định của nhóm
+
+PM yêu cầu chỉnh UI/hiệu ứng trong phạm vi trên, giữ localhost để duyệt trước push. Chưa có xác nhận PM chấp nhận bản mới. Không commit/push/deploy, không giao QA test lại hoặc thay log/cases QA.
+
+### Người kiểm tra
+
+Codex: 14/14 UI mới, 36/36 hồi quy nguyên ca cũ, 20/20 UI ưu đãi và 6/6 local ưu đãi/biến thể. Lint/build web đạt. Xem 15 tổ hợp trang và độ rộng 320/390/768/1440/1918, thêm hai kiểm tra chạm, không tràn ngang. Xem ảnh desktop/mobile và hover/pressed. Chờ Liêm duyệt. Kết quả không phải nghiệm thu QA, DB hoặc thanh toán thật.
+
+### Kiểm tra và minh chứng
+
+docs/testing/STOREFRONT-EXPERIENCE.md và evidence/storefront-experience-20261216. Git đối chiếu QA/nghiệp vụ/lockfile/deploy không đổi. Prefix log cũ giữ nguyên. Nguồn thiết kế từ dayora-iota và ảnh PM, ảnh dùng asset có sẵn. Preview cart là giả lập trong bộ nhớ ngoài repo, không sửa API cart/checkout. Nhánh vẫn feat/promotion-detail-preview-20261216, chưa commit/push, PR #1013/#1014 không đổi.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-015
+
+* Thời gian ghi: 2026-12-16T02:24:29.965+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoàn thiện giao diện / Tự kiểm toàn bộ / Chuẩn bị phát hành nhánh
+* Liên quan: LIEM-20261215-AI-UX-7B31-011 đến 014
+
+### Công cụ
+
+Codex, Git, GitHub CLI, React/Motion/Vite, Vitest, Playwright và Prisma.
+
+### Mục đích
+
+Làm toàn bộ phần dưới trang chủ và hỏi đáp About theo mẫu, cập nhật tài liệu và gom các thay đổi đã làm trong phiên ưu đãi/storefront để commit, push và tạo một PR theo chỉ đạo PM.
+
+### Prompt
+
+Tóm lược: PM yêu cầu toàn bộ phần dưới trang chủ giống mẫu cả hiệu ứng/hover, hỏi đáp About đúng nội dung/hiệu ứng mẫu. Cập nhật tới phần đã làm, xong commit/push/PR một lần và không bỏ sót.
+
+### Kết quả đề xuất
+
+Đã khảo sát từng section/các trạng thái scroll và mở bốn FAQ trên mẫu. Tách HomeStory, chỉnh marquee pause/focus, kit demo quote/timeline/ảnh/typing/replay, shelf và trips, offers/shipping/CTA/footer, BackToTop. Giữ Bán chạy và ba ưu đãi, bộ snapshots cùng cảnh báo thiếu/vượt, mọi link riêng tư/xóa dữ liệu. FAQ dùng bốn câu của mẫu và accordion button có aria, height/opacity/reduced motion. Đưa preview portable vào scripts với host loopback/envDir=false, không cần đường dẫn máy riêng. Cập nhật biên bản bàn giao, changelog, tiến độ, quyết định, runbook, hệ thiết kế và ảnh.
+
+### Phản biện
+
+Không copy giá hoặc tính bộ mẫu của web tham khảo sang quy tắc backend. Không xóa Bán chạy hoặc ba chương trình mới chỉ vì mẫu chỉ có một. Bốn câu FAQ đối chiếu policy pricing/auth/kit hiện có. Giữ cảnh báo thiếu/vượt của snapshots, không tự cho là bộ đủ. Animation có focus/touch/reduced-motion và mobile fallback. Test riêng kiểm tra mobile swipe thay vì bỏ qua. Không sửa test/log QA hoặc các handler giao dịch.
+
+### Quyết định của nhóm
+
+Liêm đã chỉ đạo làm các phần UI nêu trên và cho phép gom commit/push/tạo PR một lần, thay điều kiện chỉ chờ local của lượt trước trong phạm vi công bố nhánh. Chưa có chỉ đạo merge/deploy/áp migration hoặc dữ liệu thật. Giữ PR #1013/#1014 riêng, không tự đóng/gộp chúng. Không giao thêm việc QA.
+
+### Người kiểm tra
+
+Codex: chạy lại toàn bộ backend 578/578, web unit 20/20, UI 88/88 gồm 26 storefront, 20 ưu đãi, 6 local và 36 hồi quy cũ. Lint/build cả hai app, Prisma validate, type check seed/scripts và API contract 0 lỗi/0 ghi chú đạt. Rà Console/ảnh/JS/CSS và tràn ngang trên 320/390/768/1366/1918 px đều đạt, đọc ảnh thực tế. Tệp test nghiệm thu cũ đối chiếu origin/main không khác. Không gán kết quả cho QA hoặc DB/production.
+
+### Kiểm tra và minh chứng
+
+docs/testing/STOREFRONT-DELIVERY.md và evidence/home-lower-20261216 chứa kết quả/ảnh/hashes của working tree trước commit. Prefix log cũ giữ nguyên. Các kiểm tra tự động có log lỗi giả lập security/webhook theo test, test vẫn đạt. Mục này ghi sau kiểm tra, trước thao tác Git theo chỉ đạo PM, không bịa commit/URL PR chưa được tạo. Kết quả commit/push/PR sẽ đối chiếu Git và GitHub khi bàn giao. Không đưa secrets/.env hoặc dữ liệu QA thật vào repo.

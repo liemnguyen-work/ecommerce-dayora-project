@@ -655,3 +655,10 @@ Các điểm dễ mất điểm:
 - Link phải truy cập được lúc chấm. Commit dồn cuối kỳ không hợp lệ.
 - Bảo vệ: GV yêu cầu sửa code trực tiếp (1 chức năng đơn giản + 1 nâng cao).
 - Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md), không thuộc bản phát hành đồ án; lịch sử phân công vẫn được giữ.
+
+
+## Bổ sung FR13 — chi tiết ưu đãi, 16/12/2026
+
+PM yêu cầu Xem ưu đãi mở nội dung chương trình trước khi mua sắm. Trang đọc nội dung/điều kiện/thời gian/voucher do quản trị lưu, không hardcode mức giảm. Chương trình không công khai trả trang không khả dụng. Sao chép mã không tự áp dụng, điều kiện cuối vẫn kiểm tra tại giỏ/checkout. Quản trị được chọn hoặc bỏ voucher liên kết.
+
+Bổ sung dữ liệu salePrice cho một số SKU đã được đề xuất, giữ nguyên giá gốc, tồn và đơn. Xem [phạm vi và minh chứng](docs/testing/PROMOTION-DETAIL.md). Chỉ áp dụng giá/migration lên môi trường thật sau khi duyệt preview và xác nhận môi trường, không đổi công thức giảm giá.

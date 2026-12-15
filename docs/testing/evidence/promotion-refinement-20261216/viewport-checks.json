@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1918,
+    "catalogOverflow": false,
+    "detailOverflow": false,
+    "voucher": {
+      "align": "center",
+      "height": 64
+    }
+  },
+  {
+    "width": 1440,
+    "catalogOverflow": false,
+    "detailOverflow": false,
+    "voucher": {
+      "align": "center",
+      "height": 64
+    }
+  },
+  {
+    "width": 390,
+    "catalogOverflow": false,
+    "detailOverflow": false,
+    "voucher": {
+      "align": "center",
+      "height": 64
+    }
+  },
+  {
+    "width": 320,
+    "catalogOverflow": false,
+    "detailOverflow": false,
+    "voucher": {
+      "align": "center",
+      "height": 64
+    }
+  }
+]

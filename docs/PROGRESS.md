@@ -101,3 +101,23 @@ Liêm đã xem demo nhánh feat/catalog-cart-completion và xác nhận giao di�
 ### Bàn giao PR theo yêu cầu PM — 13/12/2026
 
 Liêm yêu cầu push nhánh feat/catalog-cart-completion và mở PR sau khi đã commit b4a957d. Tích hợp main 9acdc5bac8de1daae8214b56ba8d32c770d8362e không conflict; backend 525/525, web unit 18/18, lint/build và strict contract đạt. Web không đổi so với bản UI 36/36; ảnh local được giữ. GitHub CI/reviewer/QA chỉ ghi đạt khi có kết quả thực tế; không tự merge/deploy. Nhật ký nối mục LIEM-20261213-CATALOG-CART-005.
+
+
+## Bản xem thử ưu đãi — 16/12/2026
+
+Đã triển khai trên nhánh riêng feat/promotion-detail-preview-20261216 từ main 6aef82c. Trang chi tiết đọc dữ liệu quản trị, có voucher/điều kiện/time và đích sản phẩm. Local có 8 SKU/6 Product giảm giá. Tự kiểm: API 578/578, unit web 20/20, UI ưu đãi 20/20, hồi quy 36/36, local 2/2, lint/build/contract/schema đạt. Kết quả là kiểm tra kỹ thuật với mock/in-memory, không gán thành QA đã chạy bản này. Chưa push/deploy, chưa áp migration/giá lên DB, chờ PM xem localhost. [Biên bản](testing/PROMOTION-DETAIL.md).
+
+
+## Localhost ba ưu đãi và catalog mới — 16/12/2026
+
+Bổ sung hai chương trình có voucher và nhóm hàng thực. Catalog theo mẫu, giá giảm/giá gạch gọn, voucher căn giữa. Tự kiểm mới: 20 ca UI ưu đãi, 36 hồi quy cũ, 6 ca local, 20 unit web, lint/build/type check và contract đạt. Đọc ảnh 320/390/1440/1918 px. Chưa commit/push/deploy hoặc áp migration/dữ liệu thật. [Chi tiết](testing/PROMOTION-CATALOG-REFINEMENT.md).
+
+
+## Giao diện cửa hàng theo mẫu, chờ PM duyệt — 16/12/2026
+
+Đã sửa banner, About và hover/pressed/add feedback. Tự kiểm 14 UI mới + 36 hồi quy + 20 ưu đãi + 6 local, lint/build đạt. Xem 15 tổ hợp viewport và hai thao tác chạm. Giữ QA/nghiệp vụ và chưa đẩy mã hay ghi DB thật. [Minh chứng](testing/STOREFRONT-EXPERIENCE.md).
+
+
+## Bản gom theo yêu cầu PM — 16/12/2026
+
+Phần dưới trang chủ và FAQ hoàn tất trên local, các thay đổi trước về ưu đãi/catalog/hero/About vẫn được giữ. Tự kiểm toàn bộ: backend 578, web unit 20, UI 88 ca đều đạt, lint/build/schema/type check/contract đạt. Xem năm độ rộng, không lỗi tài nguyên/tràn ngang. PM đã yêu cầu commit/push/tạo một PR. Không merge/deploy hoặc ghi dữ liệu thật. [Bàn giao](testing/STOREFRONT-DELIVERY.md).
