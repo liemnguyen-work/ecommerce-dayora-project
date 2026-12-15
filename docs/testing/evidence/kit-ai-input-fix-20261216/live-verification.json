@@ -1,0 +1,157 @@
+{
+  "checkedAt": "2026-12-15T21:27:09.638Z",
+  "base": "https://ecommerce-dayora-project.vercel.app/api",
+  "health": [
+    {
+      "url": "https://ecommerce-dayora-project.vercel.app/api/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "dayora-api",
+        "sha": "65a68d0"
+      }
+    },
+    {
+      "url": "https://ecommerce-dayora-project.onrender.com/api/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "dayora-api",
+        "sha": "65a68d0"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "text": "3 người, đi núi, 600k",
+      "context": {
+        "scenario": "PICNIC",
+        "people": 2,
+        "budget": null,
+        "owned": []
+      },
+      "status": 201,
+      "body": {
+        "scenario": null,
+        "people": 3,
+        "budget": 600000,
+        "owned": [],
+        "note": "Cập nhật số lượng người lên 3 và đặt ngân sách 600k"
+      },
+      "pass": true
+    },
+    {
+      "text": "3 người đi picnic, ngân sách 600000 đồng",
+      "context": {
+        "scenario": "PICNIC",
+        "people": 2,
+        "budget": null,
+        "owned": []
+      },
+      "status": 201,
+      "body": {
+        "scenario": "PICNIC",
+        "people": 3,
+        "budget": 600000,
+        "owned": [],
+        "note": "Cap nhat so nguoi va ngan sach"
+      },
+      "pass": true
+    },
+    {
+      "text": "thêm 1 người, giảm ngân sách 100k",
+      "context": {
+        "scenario": "PICNIC",
+        "people": 3,
+        "budget": 600000,
+        "owned": [
+          {
+            "useType": "drink_personal",
+            "quantity": 2
+          }
+        ]
+      },
+      "status": 201,
+      "body": {
+        "scenario": "PICNIC",
+        "people": 4,
+        "budget": 500000,
+        "owned": [
+          {
+            "useType": "drink_personal",
+            "quantity": 2
+          }
+        ],
+        "note": "Thêm một người và giảm ngân sách 100k"
+      },
+      "pass": true
+    },
+    {
+      "text": "5 người đi biển, 900k, đã có 1 thảm 4 người",
+      "context": {
+        "scenario": null,
+        "people": null,
+        "budget": null,
+        "owned": []
+      },
+      "status": 201,
+      "body": {
+        "scenario": "BEACH",
+        "people": 5,
+        "budget": 900000,
+        "owned": [
+          {
+            "useType": "seating",
+            "quantity": 1,
+            "capacityPeople": 4
+          }
+        ],
+        "note": "Cập nhật thông tin chuyến đi biển cho 5 người với ngân sách 900k và 1 thảm 4 người"
+      },
+      "pass": true
+    },
+    {
+      "text": "0 người đi picnic, 600k",
+      "context": {
+        "scenario": "PICNIC",
+        "people": 2,
+        "budget": null,
+        "owned": []
+      },
+      "status": 422,
+      "body": {
+        "statusCode": 422,
+        "code": "AI_PEOPLE_OUT_OF_RANGE",
+        "message": "Số người phải từ 1 đến 8."
+      },
+      "pass": true
+    }
+  ],
+  "ui": {
+    "method": "Observed production UI through CUA in a fresh guest browser tab",
+    "url": "https://ecommerce-dayora-project.vercel.app/tao-bo",
+    "initial": {
+      "text": "3 người đi picnic, ngân sách 600000 đồng",
+      "people": 3,
+      "budget": 600000,
+      "status": "Đã cập nhật chuyến đi."
+    },
+    "followup": {
+      "text": "thêm 1 người, giảm ngân sách 100k",
+      "people": 4,
+      "budget": 500000,
+      "status": "Đã cập nhật chuyến đi."
+    },
+    "budgetProtection": "Over-budget warning remains visible; requested budget stays 500000",
+    "ordersCreated": 0,
+    "cartWrites": 0
+  },
+  "deployment": {
+    "sha": "65a68d017ae5f3e59a3fe304383130a91c267443",
+    "render": "https://dashboard.render.com/web/srv-dc6q1c9ksfps73f89jq0/deploys/dep-dcgqvqm1egvs73echu40",
+    "status": "Deploy succeeded / Live",
+    "liveAt": "2026-12-16T04:27:02+07:00",
+    "vercelStatus": "success",
+    "pr": "https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1016"
+  }
+}

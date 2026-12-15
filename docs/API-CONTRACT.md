@@ -468,6 +468,10 @@ Phần trăm giảm là thông tin UI suy từ cùng SKU được chọn hiển 
 - `POST /payments/sepay/webhook`
 - `POST /reviews`
 
+## Kit Builder - số lượng mua tối thiểu
+
+Response của POST /kits/build và POST /kits/adjust bổ sung lines[].minimumQuantity (Int, chỉ đọc). Với dòng có SKU, giá trị là max(1, ceil(toBuy / sức đáp ứng của một SKU)), dùng sức chứa khi rule shared và unitQty cho các mode còn lại. Dòng không mua có giá trị 0. Mức 1 giữ giới hạn UI hiện hành khi khách chủ động mua thêm dù đã mang đủ. Frontend dùng để khóa nút trừ, đặt min cho ô nhập và giải thích phần cần mua. Không gửi trường này trong request, không thay kiểm tra số lượng/tồn/ngân sách tại backend. Client cũ có thể bỏ qua trường mới.
+
 ## Kit Builder — bàn giao kết quả phân tích cho form
 
 `POST /api/kits/ai-parse` nhận `{ text }`. Khi thành công (HTTP 201), API trả `scenario`, `people`, `budget`, `owned` và `note`. Form dùng `people: null` để chờ khách chọn số người trước khi gọi `POST /api/kits/build`. Ngân sách chưa chốt cũng được biểu thị bằng `null`.
