@@ -9921,3 +9921,46 @@ Codex đối chiếu các tài liệu với bản K14 đã cập nhật, kiểm 
 ### Kiểm tra và minh chứng
 
 Kiểm tra diff và liên kết ở lượt cập nhật tài liệu đã đạt. Kết quả Git commit/push được xác nhận bằng output thực tế khi hoàn tất, không điền SHA của commit chưa tồn tại tại thời điểm ghi mục này. Nội dung cũ của log từ origin/main được giữ nguyên tiền tố.
+
+
+---
+
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-003
+
+* Thời gian ghi: 2026-12-15T16:41:22+07:00
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra / Bàn giao Git
+* Liên quan: LIEM-20261215-CATALOG-ACCEPT-F815-001, LIEM-20261215-CATALOG-ACCEPT-F815-002
+
+### Công cụ
+
+Codex và Git CLI trên checkout riêng.
+
+### Mục đích
+
+Đưa tài liệu K14 lên repo theo yêu cầu của PM, giữ nguyên các thay đổi khác.
+
+### Prompt
+
+Tiếp tục yêu cầu của Liêm: commit rồi push các tài liệu vừa cập nhật, giữ nguyên thay đổi khác.
+
+### Kết quả đề xuất
+
+Đã tạo commit 87021c0 với 9 tệp tài liệu/nhật ký, 155 dòng thêm và 11 dòng bỏ. Các thay đổi log khác tại thư mục gốc không nằm trong commit. git diff --cached --check đạt, liên kết K14 và tiền tố log được xác minh. Push HEAD:main bị GitHub từ chối GH006 vì main bắt buộc qua pull request và status check check. Chuẩn bị push nhánh docs/catalog-acceptance-20261215 và mở PR theo bảo vệ hiện có.
+
+### Phản biện
+
+Quyết định PM không yêu cầu thêm review/QA chức năng cho ba phần bổ sung không thay thế bảo vệ nhánh của GitHub. Giữ bảo vệ và CI, không dùng force push, admin bypass hoặc đổi ruleset. Chưa ghi push main hay merge thành công.
+
+### Quyết định của nhóm
+
+PM Liêm đã cho phép commit và push tài liệu. Dùng nhánh tài liệu/PR để tuân thủ bảo vệ của repo. Không thay phạm vi chấp nhận K14, không yêu cầu QA chạy lại ba phần bổ sung.
+
+### Người kiểm tra
+
+Codex quan sát commit thành công và thông báo remote rejected thực tế, đối chiếu SHA/file list. Thư mục gốc giữ nguyên byte và index. Chưa có kết quả check trên PR tại thời điểm ghi mục này.
+
+### Kiểm tra và minh chứng
+
+Commit 87021c0 là commit đã tồn tại. Đầu ra git push ghi Changes must be made through a pull request và Required status check check is expected. Các tệp source, test, workflow CI và dữ liệu không thay đổi.
