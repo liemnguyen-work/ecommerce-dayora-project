@@ -96,3 +96,8 @@ Nguồn ảnh: Codex chụp giao diện local bằng Playwright, API và dữ li
 ## PM xác nhận giao diện và cho phép bàn giao
 
 Sau phần điều chỉnh khung AI, PM phản hồi đồng ý và yêu cầu commit/push. Các dòng “chưa commit/push” ở phần minh chứng trước mô tả trạng thái tại thời điểm chụp, không còn là giới hạn ủy quyền. Tiếp tục giữ AI local mô phỏng, không ghi nhận Gemini thật hoặc triển khai online đã đạt. Không tự merge main hoặc thay đổi PR của QA. Nhật ký LIEM-20261215-AI-UX-7B31-006 lưu yêu cầu này.
+
+
+## Bổ sung đối chiếu số người và ngân sách
+
+Ngày 16/12/2026 bổ sung kiểm tra khai báo rõ ràng để tránh Gemini trả trống people/budget. Giữ cơ chế hội thoại và các bảo vệ cũ. [Phạm vi, kiểm thử và trạng thái phát hành](KIT-AI-INPUT-FIX.md).

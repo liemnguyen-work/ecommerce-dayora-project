@@ -10682,3 +10682,46 @@ Codex quan sát commit thành công và thông báo remote rejected thực tế,
 ### Kiểm tra và minh chứng
 
 Commit 87021c0 là commit đã tồn tại. Đầu ra git push ghi Changes must be made through a pull request và Required status check check is expected. Các tệp source, test, workflow CI và dữ liệu không thay đổi.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-007
+
+* Thời gian ghi: 2026-12-16T04:14:26+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Sửa lỗi / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-006, main 740ab65
+
+### Công cụ
+
+Codex, Git CLI, Vitest, ESLint, TypeScript, Vite và Playwright.
+
+### Mục đích
+
+Sửa lỗi AI bỏ sót số người và ngân sách, giữ chức năng khác và cập nhật website.
+
+### Prompt
+
+Tóm lược yêu cầu Liêm: sửa AI hay bỏ sót số người/ngân sách, giữ các chức năng khác, kiểm tra đầy đủ rồi cập nhật website.
+
+### Kết quả đề xuất
+
+Bổ sung kit-ai-trip-declarations.ts và tích hợp vào ai-parse. Đọc khai báo rõ ràng từ câu nhập độc lập với note, xử lý chỉnh tiếp từ context, giữ số chốt cuối, không lấy sức chứa thảm hay giá món làm số người/ngân sách. Giữ dữ liệu khi model tự trả null ở trường không thay đổi. Thêm hai tệp kiểm thử độc lập, không sửa QA, giao diện, engine, thanh toán hoặc cơ sở dữ liệu. Cập nhật changelog và tài liệu kiểm tra.
+
+### Phản biện
+
+Codex phát hiện ca hồi quy chốt 4 người sau câu khai đồ mang sẵn bị nhận nhầm là sức chứa. Đã tách ngữ cảnh câu và bổ sung kiểm thử, toàn bộ backend sau sửa đạt 661/661. Giới hạn: bộ đối chiếu chỉ xử lý khai báo rõ ràng, diễn giải mơ hồ vẫn thuộc model. Không dùng note làm nguồn số liệu và không giả lập khi nhà cung cấp lỗi.
+
+### Quyết định của nhóm
+
+PM Liêm cho phép sửa và triển khai website trong lượt này. Không thay quy tắc nghiệp vụ, bảo vệ nhánh hoặc CI. Không suy chỉ đạo triển khai là đã có QA hoặc PM nghiệm thu bản mới.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra tự động. Chưa có phản hồi trải nghiệm của PM cho bản sửa mới tại thời điểm ghi.
+
+### Kiểm tra và minh chứng
+
+Backend 661/661 (65 tệp), unit web 35/35, UI Kit AI desktop/mobile 26/26, lint/build hai ứng dụng đạt. Thử lỗi model null/thiếu/sai giá trị, relative context, sức chứa thảm, số chốt cuối, ngoài khoảng và lỗi upstream. Nguồn docs/testing/KIT-AI-INPUT-FIX.md. Mô hình và API trong các ca local được mô phỏng. Chưa ghi nhận CI remote hoặc triển khai của bản sửa này tại thời điểm ghi.
