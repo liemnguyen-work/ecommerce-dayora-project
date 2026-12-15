@@ -124,3 +124,20 @@ Liêm yêu cầu bỏ thẻ “Chưa có sản phẩm phù hợp” khỏi minh 
 ## PM yêu cầu điều hướng giống mẫu và push cùng nhánh — 16/12/2026
 
 Liêm yêu cầu nút về đầu trang dùng trên các trang, header/menu theo ba ảnh, bìa riêng trang chủ nằm dưới header trong suốt và tiêu đề tab dùng -. Chỉ đạo tiếp tục push nhánh hiện có, không tạo nhánh mới. Giữ quyền ADMIN, tài khoản/giỏ/API và QA. Không có chỉ đạo merge/deploy hoặc ghi dữ liệu thật. [Chi tiết](testing/NAVIGATION-REFINEMENT.md).
+<a id="kit-ai-experience-20261215"></a>
+
+## PM chấp thuận cải thiện trải nghiệm Kit AI — 15/12/2026
+
+Liêm giao triển khai cả bốn mục sau trải nghiệm website: giữ ngữ cảnh khi đổi nhu cầu, hỏi lại dữ liệu còn thiếu, tóm tắt thông tin có thể chỉnh và giải thích hạng mục đã mang đủ. Giữ chức năng khác và tránh tệp QA đang sửa. Liêm xác nhận đã review hướng cải thiện và không yêu cầu thêm vòng QA cho đúng đợt thay đổi này. Codex vẫn chạy các kiểm tra kỹ thuật liên quan, cập nhật tài liệu và báo kết quả thực tế.
+
+Quyết định này không ghi rằng QA đã kiểm thử phiên bản mới, không đổi kết quả hay trạng thái task QA và không tắt CI/bảo vệ nhánh. Chưa có xác nhận PM đã trực tiếp chạy bản mới sau triển khai. Kết quả và giới hạn: [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). Không thay quyết định chấp nhận catalog/giỏ ở PR tài liệu riêng.
+
+
+### Điều chỉnh bố cục Kit AI theo mẫu sau phản hồi PM
+
+Liêm cho biết bản local chưa phù hợp và yêu cầu làm theo phần tạo bộ của website mẫu dayora-iota.vercel.app. Chỉ đạo này thay hướng bố cục AI lớn ở đầu trang của đợt bổ sung, không hủy bốn mục cải thiện xử lý đã giao. Dùng trợ lý và form gọn bên trái, danh sách món ở giữa, tổng tiền bên phải. Tóm tắt mở khi cần và dữ liệu còn thiếu được hỏi lần lượt. Backend, dữ liệu và phạm vi giao dịch giữ nguyên. [Kết quả và minh chứng](testing/KIT-AI-EXPERIENCE.md). Chưa ghi PM đã chấp nhận bản local sau lần chỉnh này.
+
+
+### PM chấp nhận giao diện đã chỉnh và cho phép commit/push
+
+Sau khi xem khung AI theo ảnh mẫu, Liêm phản hồi “oke á” và yêu cầu commit rồi push. Chấp nhận này áp dụng phần giao diện vừa trình bày và cho phép bàn giao toàn bộ đợt cải thiện Kit AI trên nhánh feat/kit-ai-experience-20261215. Không suy thành Gemini thật hoặc môi trường triển khai đã được kiểm thử. Giữ quyết định không giao thêm QA cho đợt bổ sung. Commit/push nhánh riêng, không tự merge main, triển khai hoặc thay đổi các PR QA. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-006.

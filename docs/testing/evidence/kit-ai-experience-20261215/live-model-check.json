@@ -1,0 +1,7 @@
+{
+  "mode": "real-model-with-fixture-rules-no-database",
+  "configured": false,
+  "cases": [],
+  "externalCalls": 0,
+  "limitation": "Local Gemini API key is not configured. Real-model checks were not run. Automated checks use mocked Gemini."
+}

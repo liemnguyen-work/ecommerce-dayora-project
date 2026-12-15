@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-12-15T23:13:53.436+07:00",
+  "reference": "https://dayora-iota.vercel.app/tao-bo",
+  "branch": "feat/kit-ai-experience-20261215",
+  "state": "local-preview-only-no-commit-push-or-deployment",
+  "checks": {
+    "kitUi": {
+      "passed": 24,
+      "total": 24,
+      "viewports": [
+        "1366x900",
+        "390x844"
+      ],
+      "mode": "mock-api"
+    },
+    "webUnit": {
+      "passed": 29,
+      "total": 29
+    },
+    "webLint": "passed",
+    "webBuild": "passed",
+    "apiContract": {
+      "errors": 0,
+      "notes": 0
+    },
+    "backend": "Unchanged since the preceding 591/591 test run",
+    "qaFiles": "unchanged"
+  },
+  "manualLocal": {
+    "pageHttp": 200,
+    "firstInput": "4 người đi biển, ngân sách 800k, đã có 1 thảm đủ 4 người và 2 bình nước.",
+    "followup": "Đổi thành 6 người, giữ nguyên ngân sách và đồ mang sẵn.",
+    "observed": {
+      "people": 6,
+      "budget": 800000
+    },
+    "mode": "AI mock, seed fixtures, no external writes"
+  },
+  "referenceObservation": "Observed compact left assistant/form, central essential/optional product rows and right sticky summary. Swap options expand inline with thumbnails and current-SKU marker. The real reference AI returned busy, not a successful response.",
+  "changedSourceSha256": {
+    "apps/web/src/components/KitAiPrompt.tsx": "1bf67f91b4b84de60a5255c168f2fd41c071c8e6c4245bf05b81a277e9deadec",
+    "apps/web/src/components/kit-ai-prompt.css": "659d0640ac38e01f637a6bd61460f677a1fa3728316d5d44af511b05637f2823",
+    "apps/web/src/pages/KitBuilderPage.tsx": "6f570ff8f47b49262ff57ae4411cf35e61c02bfb38f6d601c4aa7823bd250c24",
+    "apps/web/src/pages/kit-builder.css": "38d35f0d6331f205be022808f3acac566537c28465a5513ef09a5355f7f9ee9e",
+    "apps/web/tests/ui/kit-ai-experience.spec.ts": "6ceeba678da294b2423e9c09626507870575fdffee5e31acb959edb387d89769"
+  },
+  "protectedFiles": [
+    "apps/api/src/kit/kit-ai.spec.ts",
+    "docs/ai-logs/ngoc.md",
+    "docs/testing/TEST-CASES.md",
+    "apps/api/src/kit/kit-engine.ts",
+    "apps/api/src/kit/kit.service.ts"
+  ]
+}

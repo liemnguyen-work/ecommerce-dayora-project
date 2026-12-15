@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-12-15T23:41:12.011+07:00",
+  "branch": "feat/kit-ai-experience-20261215",
+  "baseCommit": "8b28f068ab95528745fb81561bdda509d3db4d86",
+  "scope": "Match the compact AI card to the two PM supplied screenshots. Leave the rest of the previously adjusted Kit Builder unchanged.",
+  "ui": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "projects": [
+      "desktop-1366",
+      "mobile-390"
+    ],
+    "api": "mock"
+  },
+  "webUnit": {
+    "passed": 29,
+    "failed": 0
+  },
+  "webLint": "passed",
+  "webBuild": "passed",
+  "diffCheck": "passed",
+  "protectedPaths": [
+    "apps/api/src/kit/kit-ai.spec.ts",
+    "docs/ai-logs/ngoc.md",
+    "docs/testing/TEST-CASES.md",
+    "apps/api/src/kit/kit-engine.ts",
+    "apps/api/src/kit/kit.service.ts"
+  ],
+  "protectedPathsUnchangedAgainstHead": true,
+  "backend": "Unchanged in this card revision. Earlier backend test results are historical, not rerun here.",
+  "preview": "http://127.0.0.1:4180/tao-bo",
+  "realAi": false,
+  "databaseWrites": false,
+  "productionDeployed": false,
+  "acceptance": "PM requested this design adjustment. Runtime acceptance of the resulting revision has not been confirmed.",
+  "sha256": {
+    "apps/web/src/components/KitAiPrompt.tsx": "82e7b73347f9ba2019f4dce020eab2054b8a3540a37594205f211befc7af4512",
+    "apps/web/src/components/kit-ai-prompt.css": "00c151b7ec7372ad464ffe33b73b95bd0ff428947595c06b2d91da24caead8fe",
+    "apps/web/tests/ui/kit-ai-experience.spec.ts": "4c89e3ce7f5743aa7a2b9c10afaf34b8052718b53b25523ac6e7b2eded3c758f"
+  }
+}

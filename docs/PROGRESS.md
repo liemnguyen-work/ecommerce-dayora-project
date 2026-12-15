@@ -3,6 +3,8 @@ tags: [progress, snapshot]
 ---
 # Tiến độ repo chung — cập nhật tới P6
 
+> Các bảng task/số liệu ngày 11/12 bên dưới là snapshot lịch sử. Cập nhật tài liệu ngày 16/12 tại cuối tệp dẫn tới mô tả kiến trúc/nghiệp vụ hiện hành. Không dùng số liệu lịch sử để kết luận trạng thái QA hoặc môi trường hôm nay.
+
 > Cập nhật ngày 11/12/2026 (UTC+07), theo GitHub của `liemnguyen-work/ecommerce-dayora-project` và nguồn đối chiếu [853917f](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/853917fac854fd56afb4524b1e433a96a4e1f9bb). [Bảng task](ROADMAP.md) · [Quyết định](DECISIONS.md) · [PR tài liệu P6 #805](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/805).
 
 ## Cách đọc trạng thái
@@ -137,3 +139,24 @@ Kit demo đã có ba ví dụ chỉ gồm món thiết yếu, tổng tiền tự
 ## Điều hướng dùng chung trong PR #1015 — 16/12/2026
 
 Đã chỉnh header/menu và bìa theo ảnh PM, đưa back-to-top ra App và đổi dấu phân cách tiêu đề tab. Tự kiểm cuối: 24 unit, 38 storefront/nav + 36 hồi quy cũ + 20 ưu đãi + 6 local = 100 UI đạt. Lint/build đạt, 70 lượt route/viewport không page error/tài nguyên/tràn ngang. Tệp QA và backend giữ nguyên, tiếp tục push nhánh hiện có theo yêu cầu. [Bàn giao](testing/NAVIGATION-REFINEMENT.md).
+## Đồng bộ tài liệu sau README — 16/12/2026
+
+PM xác nhận README ổn và yêu cầu rà tài liệu còn lệch, giữ nguyên code/website. Đã hoàn thiện ARCHITECTURE với quan hệ dữ liệu và các luồng, cập nhật business-workflow/user-roles theo service, bổ sung mục lục, lệnh setup, URL và checklist bàn giao, căn dàn ý báo cáo theo nhóm chức năng DAYORA. Không đánh dấu checklist đã đạt, không sửa snapshot issue, lịch sử triển khai hoặc kết quả QA. Mô tả theo nhánh hiện hành, phần Kit AI đã push tại 8ebd878 chưa được tự ghi là đã merge/deploy. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-008.
+
+
+### Bàn giao tài liệu bằng PR riêng
+
+PM chấp nhận README/tài liệu và yêu cầu commit, push, tạo PR. Nhánh docs/readme-handoff-20261216 xuất phát từ main 6aef82c, giữ nguyên code và dữ liệu QA vừa tích hợp trên main. Phần Kit AI giữ tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013), các liên kết minh chứng của tính năng trỏ tới commit 8ebd878 để không tạo liên kết nội bộ hỏng trước khi merge. Không tự merge hoặc triển khai. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-010.
+## Cải thiện trải nghiệm Kit AI — 15/12/2026
+
+Phạm vi PM đã chấp thuận gồm giữ nhu cầu qua câu tiếp nối, hỏi lại thông tin thiếu, tóm tắt có thể chỉnh và thể hiện đồ mang sẵn đã đáp ứng đủ. Triển khai trong checkout/nhánh riêng feat/kit-ai-experience-20261215 từ main 8b28f06. Kết quả tự kiểm được ghi trong [biên bản kỹ thuật](testing/KIT-AI-EXPERIENCE.md), không cộng vào kết quả QA của Ngọc. Theo yêu cầu trực tiếp của PM, không giao thêm vòng QA cho đúng đợt này. Trạng thái commit/push/triển khai chỉ ghi khi đã thực hiện, không suy từ việc code và test local đã có.
+
+
+### Phản hồi PM về bản local Kit AI
+
+PM yêu cầu chỉnh theo phần tạo bộ trên dayora-iota thay vì vùng AI rộng đã đề xuất. Bản local đã đổi thành form/AI gọn bên trái, danh sách món và tổng tiền cạnh nhau, tóm tắt mở theo nhu cầu. Có 24/24 ca UI cho phiên bản này, giữ unit web 29/29 và backend từ mốc 591/591. Tài liệu và minh chứng phiên bản mới dẫn tại [KIT-AI-EXPERIENCE](testing/KIT-AI-EXPERIENCE.md). PM chưa xác nhận đã thử và chấp nhận bản sửa sau phản hồi. Không push, merge hoặc triển khai.
+
+
+### Bàn giao nhánh Kit AI theo yêu cầu PM
+
+Liêm đã chấp nhận khung AI theo mẫu và cho phép commit/push. Phạm vi bàn giao gồm xử lý ngữ cảnh, hỏi bổ sung, tóm tắt, giải thích đồ đã mang đủ và bố cục theo mẫu. Kiểm tra cuối: UI 26/26, unit web 29/29, lint/build web đạt. Mốc backend 591/591 thuộc lượt xử lý trước, không ghi thành kiểm tra Gemini thật. Nhánh xuất phát từ main 8b28f06, đã đối chiếu lại origin/main trước commit. Giữ riêng các PR QA và phần tài liệu catalog đang mở. Nhật ký LIEM-20261215-AI-UX-7B31-006 ghi yêu cầu bàn giao, trạng thái thực tế của commit/push được xác nhận bằng kết quả Git.

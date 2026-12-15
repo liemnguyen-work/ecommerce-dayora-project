@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# DAYORA — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Phần mở rộng Kit AI về ngữ cảnh, hỏi bổ sung và tóm tắt đang được bàn giao riêng tại [PR #1013](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1013). Các mô tả/lệnh riêng cho phần này áp dụng khi dùng nhánh đó hoặc sau khi tích hợp. PR tài liệu không đưa mã tính năng vào main và không xác nhận website đã triển khai tính năng mới.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Ứng dụng React/TypeScript phục vụ khách hàng và quản trị viên, dùng Vite, React Router, Tailwind CSS, CSS riêng và Motion. Workspace npm có tên `web`.
 
-## React Compiler
+Hướng dẫn toàn dự án nằm tại [README gốc](../../README.md), [SETUP](../../docs/SETUP.md) và [kiến trúc](../../docs/ARCHITECTURE.md).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chạy từ thư mục gốc repo
 
-## Expanding the ESLint configuration
+Chuẩn bị Node.js 24, cài thư viện bằng `npm ci`, tạo cấu hình từ [.env.example](.env.example). Backend và database được chuẩn bị theo SETUP.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev:api
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Mở terminal thứ hai tại thư mục gốc:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev:web
 ```
+
+Web mặc định tại `http://localhost:5173`. API local mặc định tại `http://localhost:3000/api`.
+
+## Cấu hình frontend
+
+| Biến | Mục đích |
+| --- | --- |
+| `VITE_API_URL` | API base, local dùng `http://localhost:3000/api`, triển khai dùng `/api` |
+| `VITE_SUPABASE_URL` | URL Supabase khi cấu hình OAuth |
+| `VITE_SUPABASE_ANON_KEY` | Khóa anon/publishable công khai cho OAuth |
+
+Biến `VITE_*` có thể xuất hiện trong trình duyệt. Không đặt mật khẩu database, JWT secret, khóa SePay hoặc Gemini vào frontend. Khởi động lại Vite sau khi sửa cấu hình môi trường.
+
+## Cấu trúc
+
+| Thư mục/tệp | Vai trò |
+| --- | --- |
+| [src/App.tsx](src/App.tsx) | Định tuyến |
+| [src/pages](src/pages) | Các trang khách hàng, quản trị và Kit Builder |
+| [src/components](src/components) | Thành phần dùng chung và biểu mẫu |
+| [src/lib](src/lib) | API, xác thực và tiện ích trạng thái |
+| [public](public) | Tài nguyên giao diện và trang chính sách tĩnh |
+| [tests](tests) | Unit và kiểm tra tương tác UI |
+
+## Lệnh kiểm tra tại thư mục gốc repo
+
+```bash
+npm run lint -w web
+npm run test -w web
+npm run build -w web
+```
+
+Khi chạy Playwright lần đầu, cài Chromium:
+
+```bash
+npm exec -w web -- playwright install chromium
+npm run test:ui -w web
+```
+
+Riêng trải nghiệm Kit AI:
+
+```bash
+npm run test:ui -w web -- --config playwright.kit-ai.config.ts
+```
+
+Cấu hình UI hiện có desktop `1366 × 900` và mobile `390 × 844`. Phản hồi API mô phỏng trong các tệp kiểm tra không thay kết quả dùng dịch vụ thật. Xem [biên bản Kit AI](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/8ebd8787d303bdcbd10106b10aa97d0b7e01702a/docs/testing/KIT-AI-EXPERIENCE.md).
+
+## Triển khai
+
+[vercel.json](../../vercel.json) tại gốc repo cấu hình build với `VITE_API_URL=/api`, output `apps/web/dist` và chuyển tiếp `/api` tới Render. Dùng Root Directory là gốc repo khi triển khai theo cấu hình này. Backend cần tương thích trước khi đưa frontend phụ thuộc API mới lên.
+
+Đối chiếu commit, health và URL callback OAuth theo [RUNBOOK](../../docs/RUNBOOK.md). Việc push nhánh tính năng không đồng nghĩa website chính thức đã chạy phiên bản đó.

@@ -662,3 +662,8 @@ Các điểm dễ mất điểm:
 PM yêu cầu Xem ưu đãi mở nội dung chương trình trước khi mua sắm. Trang đọc nội dung/điều kiện/thời gian/voucher do quản trị lưu, không hardcode mức giảm. Chương trình không công khai trả trang không khả dụng. Sao chép mã không tự áp dụng, điều kiện cuối vẫn kiểm tra tại giỏ/checkout. Quản trị được chọn hoặc bỏ voucher liên kết.
 
 Bổ sung dữ liệu salePrice cho một số SKU đã được đề xuất, giữ nguyên giá gốc, tồn và đơn. Xem [phạm vi và minh chứng](docs/testing/PROMOTION-DETAIL.md). Chỉ áp dụng giá/migration lên môi trường thật sau khi duyệt preview và xác nhận môi trường, không đổi công thức giảm giá.
+## Bổ sung trải nghiệm Kit AI được PM chấp thuận ngày 15/12/2026
+
+Trong phạm vi FR06–FR08, khách có thể tiếp tục điều chỉnh một chuyến đi bằng mô tả tự nhiên. Thông tin không được yêu cầu đổi phải được giữ lại. Có thao tác tạo chuyến đi mới để xóa nhu cầu cũ. Khi thiếu chuyến đi, số người, số lượng hoặc sức chứa đồ mang sẵn, hệ thống hỏi lại và chưa tạo bộ từ dữ liệu thiếu.
+
+Hiển thị bản tóm tắt chuyến đi, số người, ngân sách và đồ mang sẵn, cho chuyển tới trường cần chỉnh. Với hạng mục đã được vật dụng mang sẵn đáp ứng đủ, hiển thị Đã mang đủ và Không cần mua thêm. Không thay cách chọn hàng, giá, tồn, quy tắc và giao dịch. Phạm vi kiểm tra và quyết định không yêu cầu QA chạy thêm ghi tại [KIT-AI-EXPERIENCE](docs/testing/KIT-AI-EXPERIENCE.md).
