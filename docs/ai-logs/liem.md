@@ -10682,3 +10682,89 @@ Codex quan sát commit thành công và thông báo remote rejected thực tế,
 ### Kiểm tra và minh chứng
 
 Commit 87021c0 là commit đã tồn tại. Đầu ra git push ghi Changes must be made through a pull request và Required status check check is expected. Các tệp source, test, workflow CI và dữ liệu không thay đổi.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-007
+
+* Thời gian ghi: 2026-12-16T04:14:26+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Sửa lỗi / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-006, main 740ab65
+
+### Công cụ
+
+Codex, Git CLI, Vitest, ESLint, TypeScript, Vite và Playwright.
+
+### Mục đích
+
+Sửa lỗi AI bỏ sót số người và ngân sách, giữ chức năng khác và cập nhật website.
+
+### Prompt
+
+Tóm lược yêu cầu Liêm: sửa AI hay bỏ sót số người/ngân sách, giữ các chức năng khác, kiểm tra đầy đủ rồi cập nhật website.
+
+### Kết quả đề xuất
+
+Bổ sung kit-ai-trip-declarations.ts và tích hợp vào ai-parse. Đọc khai báo rõ ràng từ câu nhập độc lập với note, xử lý chỉnh tiếp từ context, giữ số chốt cuối, không lấy sức chứa thảm hay giá món làm số người/ngân sách. Giữ dữ liệu khi model tự trả null ở trường không thay đổi. Thêm hai tệp kiểm thử độc lập, không sửa QA, giao diện, engine, thanh toán hoặc cơ sở dữ liệu. Cập nhật changelog và tài liệu kiểm tra.
+
+### Phản biện
+
+Codex phát hiện ca hồi quy chốt 4 người sau câu khai đồ mang sẵn bị nhận nhầm là sức chứa. Đã tách ngữ cảnh câu và bổ sung kiểm thử, toàn bộ backend sau sửa đạt 661/661. Giới hạn: bộ đối chiếu chỉ xử lý khai báo rõ ràng, diễn giải mơ hồ vẫn thuộc model. Không dùng note làm nguồn số liệu và không giả lập khi nhà cung cấp lỗi.
+
+### Quyết định của nhóm
+
+PM Liêm cho phép sửa và triển khai website trong lượt này. Không thay quy tắc nghiệp vụ, bảo vệ nhánh hoặc CI. Không suy chỉ đạo triển khai là đã có QA hoặc PM nghiệm thu bản mới.
+
+### Người kiểm tra
+
+Codex chạy kiểm tra tự động. Chưa có phản hồi trải nghiệm của PM cho bản sửa mới tại thời điểm ghi.
+
+### Kiểm tra và minh chứng
+
+Backend 661/661 (65 tệp), unit web 35/35, UI Kit AI desktop/mobile 26/26, lint/build hai ứng dụng đạt. Thử lỗi model null/thiếu/sai giá trị, relative context, sức chứa thảm, số chốt cuối, ngoài khoảng và lỗi upstream. Nguồn docs/testing/KIT-AI-INPUT-FIX.md. Mô hình và API trong các ca local được mô phỏng. Chưa ghi nhận CI remote hoặc triển khai của bản sửa này tại thời điểm ghi.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-008
+
+* Thời gian ghi: 2026-12-16T04:19:10+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra / Trở ngại triển khai
+* Liên quan: LIEM-20261215-AI-UX-7B31-007, PR #1016, commit 8c2cf61
+
+### Công cụ
+
+Codex, GitHub CLI và Chrome qua công cụ điều khiển giao diện.
+
+### Mục đích
+
+Kiểm tra CI và đưa bản sửa AI lên main/website trong phạm vi PM yêu cầu.
+
+### Prompt
+
+Tiếp tục yêu cầu Liêm kiểm tra đầy đủ và cập nhật website sau khi sửa phần AI bỏ sót số người/ngân sách.
+
+### Kết quả đề xuất
+
+Commit 8c2cf61 được push và mở PR #1016. check thành công (2m25s), contract-check thành công (37s), Vercel preview thành công. Đã chuẩn bị trang Render của đúng dịch vụ production. Chưa bấm deploy bản sửa vì merge main bị chặn.
+
+### Phản biện
+
+GitHub trả base branch policy prohibits the merge. Kiểm tra protection xác nhận required_approving_review_count=1 và require_last_push_approval=true, reviewDecision=REVIEW_REQUIRED. Thử bật auto-merge theo điều kiện hiện có nhưng repository trả Auto merge is not allowed. Không bật cấu hình repo, không admin bypass, không tự tạo approval và không triển khai vòng qua main.
+
+### Quyết định của nhóm
+
+PM đã cho phép sửa/triển khai, nhưng điều kiện bắt buộc của GitHub chưa được đáp ứng. Giữ bảo vệ và chờ approval thực tế từ thành viên khác. Không coi PM đã duyệt kết quả mới hoặc QA đã chạy lại bản sửa.
+
+### Người kiểm tra
+
+Codex xác minh CI/contract/Vercel và trạng thái chặn merge. Chưa có approval hoặc nghiệm thu Gemini thật cho bản sửa mới.
+
+### Kiểm tra và minh chứng
+
+PR https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1016. CI https://github.com/liemnguyen-work/ecommerce-dayora-project/actions/runs/49649196346. Local backend 661/661, web unit 35/35, UI Kit AI 26/26, lint/build đạt theo mục 007. Bổ sung này chỉ ghi trạng thái, không đổi mã nguồn. Backend production vẫn ở 740ab65. Cần approve lần đẩy cuối, merge main, Render deploy, đối chiếu health và thử API/Gemini thật trước khi xác nhận website đã có bản sửa.

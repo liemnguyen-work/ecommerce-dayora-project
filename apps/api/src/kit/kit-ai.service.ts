@@ -2,6 +2,7 @@ import { BadGatewayException, Inject, Injectable, ServiceUnavailableException, U
 import { PrismaService } from '../prisma/prisma.service';
 import { mergeTripPatch, tripPatchInstruction, tripPatchSchema } from './kit-ai-context';
 import type { KitAiChatDto, KitAiContextDto } from './kit.dto';
+import { declaredTripFields } from './kit-ai-trip-declarations';
 import { declaredOwnedQuantities, explicitlyUndecidedPeople } from './kit-ai-declarations';
 
 @Injectable()
@@ -85,7 +86,12 @@ export class KitAiService {
       // conversational mode as well. Counts are declarations, not purchases.
       const declared = [...declaredOwnedQuantities(text)].filter(([useType]) => types.includes(useType));
       const corrected = declared.length ? mergeTripPatch({ ownedUpdates: declared.map(([useType, quantity]) => ({ useType, quantity })), note: merged.note }, merged, types) : merged;
-      return explicitlyUndecidedPeople(text) ? { ...corrected, people: null } : corrected;
+      const fields = declaredTripFields(text, context);
+      // A null model field must not erase an unchanged customer requirement.
+      const raw = data as Record<string, unknown>;
+      if (raw.people === null && fields.people === undefined) fields.people = context.people;
+      if (raw.budget === null && fields.budget === undefined) fields.budget = context.budget;
+      return mergeTripPatch({ ...fields, ...(explicitlyUndecidedPeople(text) ? { people: null } : {}), note: corrected.note }, corrected, types);
     }
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new UnprocessableEntityException('Invalid AI data');
     const value = data as Record<string, unknown>;
@@ -95,7 +101,9 @@ export class KitAiService {
     if (typeof value.scenario !== 'string' || !['PICNIC', 'DATE', 'BEACH'].includes(value.scenario) || (value.people !== null && (!Number.isInteger(value.people) || (value.people as number) < 1 || (value.people as number) > 8)) || (value.budget !== null && (!Number.isSafeInteger(value.budget) || (value.budget as number) < 0)) || !Array.isArray(value.owned) || typeof value.note !== 'string') {
       throw new UnprocessableEntityException('Invalid AI data');
     }
-    const people = explicitlyUndecidedPeople(text) ? null : (value.people as number | null);
+    const fields = declaredTripFields(text);
+    const verified = mergeTripPatch({ ...fields, note: '' }, { scenario: value.scenario as KitAiContextDto['scenario'], people: value.people as number | null, budget: value.budget as number | null, owned: [] }, types);
+    const people = explicitlyUndecidedPeople(text) ? null : verified.people;
     const declared = declaredOwnedQuantities(text);
     const owned: Array<{ useType: string; quantity?: number; capacityPeople?: number; selfProvided?: boolean; quantitySpecified?: boolean }> = [];
     for (const item of value.owned as unknown[]) {
@@ -119,7 +127,7 @@ export class KitAiService {
       });
     }
     const note = (value.note as string).replace(/<[^>]*>/g, '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 200);
-    return { scenario: value.scenario, people, budget: value.budget, owned: this.normalizeOwned(owned, value.scenario, people, ruleSet.rules), note };
+    return { scenario: value.scenario, people, budget: verified.budget, owned: this.normalizeOwned(owned, value.scenario, people, ruleSet.rules), note };
   }
 
   async chat(input: KitAiChatDto) {
