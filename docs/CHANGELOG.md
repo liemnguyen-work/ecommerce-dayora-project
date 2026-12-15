@@ -28,3 +28,18 @@ Quy định môn học: mọi thay đổi lớn sau khi chốt scope phải ghi 
 
 
 | 11/12/2026 | Lưu riêng bài tập và cấu hình công cụ cũ; cập nhật tài liệu theo Codex | Liêm yêu cầu repo tập trung vào đồ án DAYORA | ZIP 155 tệp đã kiểm; giữ apps, lịch sử Git, log cũ và 88 task; bỏ kiểm Buổi 2; link GitHub Pages bài tập có thể ngừng khi merge. Xem [ghi nhận lưu trữ](history/HOMEWORK-ARCHIVE.md). Chưa commit/push hoặc nghiệm thu web | Liêm đồng ý phạm vi; kết quả chờ Liêm review |
+
+
+## 15/12/2026 — Cải thiện trải nghiệm Kit AI
+
+PM Liêm chấp thuận giữ ngữ cảnh, hỏi bổ sung, tóm tắt nhu cầu có thể chỉnh và phân biệt đã mang đủ với chưa chọn món. API ai-parse mở rộng context tùy chọn, giữ tương thích yêu cầu text-only và ai-chat. Không sửa engine tính bộ, giỏ, checkout, SePay, quản trị, schema hoặc cấu hình triển khai. Thêm kiểm thử độc lập, không sửa tệp QA. [Phạm vi, kết quả và lưu ý triển khai](testing/KIT-AI-EXPERIENCE.md).
+
+
+### Điều chỉnh tiếp theo phản hồi PM — bố cục Tạo bộ theo mẫu
+
+Thay vùng AI lớn bằng trợ lý nhỏ trong cột thông tin bên trái, thu gọn tóm tắt và đồ mang sẵn, giữ danh sách sản phẩm và tổng tiền cạnh nhau theo website mẫu dayora-iota. Đổi món có ảnh và trạng thái đang chọn. Giữ bốn cải thiện logic và giữ nguyên backend. UI 24/24, web unit 29/29 và lint/build web đạt. Nguồn, giới hạn mô phỏng và minh chứng tại [biên bản](testing/KIT-AI-EXPERIENCE.md).
+
+
+### Căn khung AI theo ảnh PM cung cấp
+
+Giữ nhãn Kể chuyến đi của bạn, nội dung ví dụ và nút Điền giúp tôi sau khi gửi. Chuyển Làm mới vào tóm tắt mở rộng và đặt công cụ bổ sung ngoài khung xanh. Căn cỡ chữ trên cột hẹp và điện thoại. Không đổi nghiệp vụ hoặc bố cục các phần còn lại trong lượt này. UI 26/26, unit web 29/29 và lint/build web đạt, nguồn tại [biên bản](testing/KIT-AI-EXPERIENCE.md). Chưa triển khai hoặc nghiệm thu runtime.

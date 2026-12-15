@@ -1,9 +1,52 @@
-﻿.kit-ai-bar{padding:26px;border:1px solid #d9e5d2;border-radius:24px;background:#f2f7ea;color:#23412e}.kit-ai-heading{display:flex;gap:14px;align-items:start}.kit-ai-heading>span{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:#f7e6b1;color:#754708;font-size:1.4rem}.kit-ai-heading label{font-weight:800;font-size:1.2rem}.kit-ai-heading p{margin:5px 0 18px;color:#52685a}.kit-ai-fields{display:flex;gap:10px}.kit-ai-fields input{min-width:0;flex:1;padding:13px 15px;border:1px solid #b8c9b4;border-radius:14px;background:#fff;color:#23412e}.kit-ai-fields button{border:0;border-radius:14px;padding:13px 20px;background:#ad372f;color:#fff;font-weight:800;cursor:pointer}.kit-ai-fields button:disabled{opacity:.6;cursor:not-allowed}.kit-ai-bar :focus-visible{outline:3px solid #975000;outline-offset:3px}.kit-ai-error{color:#9b2921}.kit-ai-note{color:#23412e}@media(max-width:768px){.kit-ai-fields{flex-direction:column}.kit-ai-fields input,.kit-ai-fields button{min-height:48px}.kit-ai-bar{padding:20px}}
-.kit-ai-bar{position:relative;overflow:hidden;margin-bottom:28px;padding:32px;border-color:#d7e4ce;border-radius:26px;background:linear-gradient(135deg,#f1f7e8,#f8f9ef 68%,#f8efdc);box-shadow:0 15px 38px rgba(35,65,46,.07)}
-.kit-ai-bar::after{content:'\2733';position:absolute;right:32px;top:18px;font-size:76px;line-height:1;color:#789765;opacity:.14;pointer-events:none}
-.kit-ai-heading{gap:18px;position:relative;z-index:1}.kit-ai-heading>span{width:52px;height:52px;border-radius:17px;background:#244a34;color:#f5df9e;font-size:1.5rem;box-shadow:0 6px 15px #23412e25}
-.kit-ai-eyebrow{margin:1px 0 8px;color:#a33f30;font-size:.7rem;font-weight:800;letter-spacing:.14em}.kit-ai-eyebrow span{color:#9f7c33}.kit-ai-heading label{display:block;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.3;letter-spacing:-.02em}.kit-ai-heading p{max-width:610px;margin:8px 0 22px;color:#4d6655;line-height:1.6}
-.kit-ai-fields{position:relative;z-index:1}.kit-ai-fields input{min-height:56px;padding:14px 18px;border-color:#b8cbb2;border-radius:15px;box-shadow:0 3px 10px #23412e0a}.kit-ai-fields input::placeholder{color:#728477}.kit-ai-fields button{min-height:56px;border-radius:15px;padding:14px 24px;background:#c7463d;box-shadow:0 8px 18px #b23f3330;transition:background .2s,transform .2s}.kit-ai-fields button:hover:not(:disabled){background:#a83129;transform:translateY(-2px)}
-.kit-ai-error{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#fff1ed;color:#94271e;font-weight:600}.kit-ai-note{margin:12px 0 0}.kit-ai-hint{margin:14px 0 0;color:#60755f;font-size:.85rem}
-@media(max-width:768px){.kit-ai-bar{padding:22px;margin-bottom:20px}.kit-ai-bar::after{right:15px;font-size:55px}.kit-ai-heading{gap:12px}.kit-ai-heading>span{width:42px;height:42px;border-radius:13px}.kit-ai-heading p{margin-bottom:16px}.kit-ai-fields input,.kit-ai-fields button{min-height:48px}}
-@media(prefers-reduced-motion:reduce){.kit-ai-fields button{transition:none}.kit-ai-fields button:hover:not(:disabled){transform:none}}
+/* Compact assistant, following the original DAYORA Kit Builder. */
+.kit-ai-assistant { min-width: 0; margin: 0 0 14px; }
+.kit-ai-bar { min-width: 0; padding: 16px; margin: 0; border: 0; border-radius: 22px; background: #dfe8c9; color: #23412e; }
+.kit-ai-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.kit-ai-heading > span { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #23412e; color: white; font-size: .7rem; font-weight: 800; }
+.kit-ai-heading label { font-size: .85rem; line-height: 1.4; font-weight: 800; }
+.kit-ai-fields textarea { display: block; width: 100%; min-height: 104px; min-width: 0; resize: vertical; padding: 11px; border: 1px solid #d4ddca; border-radius: 14px; background: #fffdf7; color: #23412e; font: inherit; font-size: .95rem; line-height: 1.55; }
+.kit-ai-fields textarea::placeholder { color: #84907e; }
+.kit-ai-hint { margin: 8px 0 10px; color: #536448; font-size: .8rem; line-height: 1.6; }
+.kit-ai-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kit-ai-controls > button[type=submit] { min-height: 40px; border: 0; border-radius: 999px; padding: 9px 16px; background: #c7463d; color: white; cursor: pointer; font: inherit; font-size: 1.1rem; font-weight: 500; }
+.kit-ai-bar button:disabled { opacity: .65; cursor: not-allowed; }
+.kit-ai-assistant :focus-visible { outline: 3px solid #975000; outline-offset: 3px; }
+.kit-ai-reset, .kit-ai-edit-owned, .kit-ai-summary-toggle { border: 0; background: transparent; color: #23412e; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: .73rem; min-height: 36px; padding: 4px 0; }
+.kit-ai-error { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff1e7; color: #8d2f23; font-size: .78rem; line-height: 1.6; }
+.kit-ai-summary-toggle { text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin-top: 8px; text-align: left; }
+.kit-ai-summary-toggle span { text-decoration: none; font-size: 1rem; }
+.kit-ai-summary { padding-top: 10px; border-top: 1px solid #c4d1b3; overflow-wrap: anywhere; }
+.kit-ai-summary[hidden] { display: none; }
+.kit-ai-summary h2 { margin: 0 0 8px; font-size: .8rem; }
+.kit-ai-summary-fields { display: grid; gap: 5px; }
+.kit-ai-summary-fields button { display: grid; grid-template-columns: 1fr auto; gap: 3px 6px; width: 100%; min-height: 40px; padding: 7px 9px; border: 0; border-radius: 10px; background: #f9fbef; color: #23412e; text-align: left; font: inherit; cursor: pointer; }
+.kit-ai-summary-fields small { grid-column: 1 / -1; color: #52664b; font-size: .67rem; }
+.kit-ai-summary-fields strong { font-size: .75rem; }
+.kit-ai-summary-fields span { font-size: .68rem; text-decoration: underline; }
+.kit-ai-owned-summary { display: block; margin-top: 10px; font-size: .75rem; }
+.kit-ai-summary ul { padding-left: 16px; margin: 6px 0; font-size: .73rem; line-height: 1.6; }
+.kit-ai-summary > p { font-size: .73rem; }
+.kit-ai-last-request { padding-top: 8px; border-top: 1px dashed #b9c9a7; line-height: 1.6; }
+.kit-ai-last-request small { display: block; font-weight: 700; }
+.kit-ai-followup { margin-top: 12px; }
+.kit-ai-question { border-top: 1px solid #c4d1b3; padding-top: 10px; }
+.kit-ai-question > label, .kit-ai-question > p { display: block; margin: 0 0 8px; font-size: .78rem; font-weight: 700; line-height: 1.6; }
+.kit-ai-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-ai-choices button, .kit-ai-answer button { min-height: 36px; min-width: 36px; padding: 6px 9px; border: 1px solid #b9c9a7; border-radius: 10px; background: #fffdf7; color: #23412e; font: inherit; font-size: .75rem; cursor: pointer; }
+.kit-ai-answer { display: flex; gap: 6px; margin-top: 8px; }
+.kit-ai-answer input { width: 100%; min-width: 0; flex: 1; padding: 8px; border: 1px solid #c4d1b3; border-radius: 10px; background: #fffdf7; color: #23412e; font: inherit; font-size: .75rem; }
+.kit-ai-question [role=alert] { font-size: .73rem; color: #94271e; }
+@media (max-width: 640px) {
+  .kit-ai-fields textarea { min-height: 114px; font-size: 1.1rem; }
+  .kit-ai-heading label { font-size: 1.125rem; }
+  .kit-ai-heading > span { width: 28px; height: 28px; font-size: .8rem; }
+  .kit-ai-hint { font-size: .85rem; }
+  .kit-ai-controls > button[type=submit] { font-size: 1.375rem; }
+  .kit-ai-controls > button[type=submit], .kit-ai-choices button, .kit-ai-answer button { min-height: 44px; }
+}
+
+.kit-ai-tools { padding: 0 3px; }
+.kit-ai-tools .kit-ai-summary-toggle { margin-top: 3px; }
+.kit-ai-summary-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kit-ai-summary-top h2 { margin: 0; }
+.kit-ai-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

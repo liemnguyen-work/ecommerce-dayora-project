@@ -1,5 +1,7 @@
 # Quy trình kiểm thử và review PR
 
+Đối với riêng bốn cải thiện Kit AI ngày 15/12/2026, PM Liêm đã review hướng thay đổi và yêu cầu không thêm vòng QA. Codex tự kiểm kỹ thuật, ghi đúng kết quả và giữ nguyên các ca/nhật ký QA. Quyết định không thay CI hoặc bảo vệ nhánh. Xem [quyết định PM](DECISIONS.md#kit-ai-experience-20261215) và [biên bản](testing/KIT-AI-EXPERIENCE.md).
+
 Commit test nghiệm thu trước khi viết code để chốt từ đầu hành vi mà tính năng phải đáp ứng. Khi review PR, dù test đã pass, QA vẫn đối chiếu file test với phiên bản đã chốt trước khi triển khai để phát hiện những thay đổi đối với kết quả mong đợi.
 
 ## 1. Cách lấy file test nghiệm thu

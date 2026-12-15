@@ -35,7 +35,7 @@ export class KitController {
   @Post('ai-parse')
   @UseGuards(KitAiRateLimitGuard)
   parse(@Body(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true })) input: KitAiDto) {
-    return this.ai.parse(input.text);
+    return this.ai.parse(input.text, input.context);
   }
 
   @Post('ai-chat')

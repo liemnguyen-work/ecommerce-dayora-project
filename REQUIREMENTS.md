@@ -655,3 +655,10 @@ Các điểm dễ mất điểm:
 - Link phải truy cập được lúc chấm. Commit dồn cuối kỳ không hợp lệ.
 - Bảo vệ: GV yêu cầu sửa code trực tiếp (1 chức năng đơn giản + 1 nâng cao).
 - Bài tập cũ được [lưu riêng](docs/history/HOMEWORK-ARCHIVE.md), không thuộc bản phát hành đồ án; lịch sử phân công vẫn được giữ.
+
+
+## Bổ sung trải nghiệm Kit AI được PM chấp thuận ngày 15/12/2026
+
+Trong phạm vi FR06–FR08, khách có thể tiếp tục điều chỉnh một chuyến đi bằng mô tả tự nhiên. Thông tin không được yêu cầu đổi phải được giữ lại. Có thao tác tạo chuyến đi mới để xóa nhu cầu cũ. Khi thiếu chuyến đi, số người, số lượng hoặc sức chứa đồ mang sẵn, hệ thống hỏi lại và chưa tạo bộ từ dữ liệu thiếu.
+
+Hiển thị bản tóm tắt chuyến đi, số người, ngân sách và đồ mang sẵn, cho chuyển tới trường cần chỉnh. Với hạng mục đã được vật dụng mang sẵn đáp ứng đủ, hiển thị Đã mang đủ và Không cần mua thêm. Không thay cách chọn hàng, giá, tồn, quy tắc và giao dịch. Phạm vi kiểm tra và quyết định không yêu cầu QA chạy thêm ghi tại [KIT-AI-EXPERIENCE](docs/testing/KIT-AI-EXPERIENCE.md).
