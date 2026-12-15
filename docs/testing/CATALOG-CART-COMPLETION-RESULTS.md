@@ -1,5 +1,15 @@
 # Kết quả local và bàn giao catalog/giỏ — 13/12/2026
 
+## Trạng thái hiện hành — 15/12/2026
+
+**PM Liêm đã tự kiểm tra và chấp nhận. Không cần thêm vòng review hoặc QA kiểm thử lại ba phần bổ sung của đợt này.** Phạm vi và cách ghi nhận theo [K14](../DECISIONS.md#k14-catalog-cart-acceptance-20261215).
+
+Ba phần được chấp nhận gồm nhãn phần trăm giảm giá trên thẻ sản phẩm, gợi ý sản phẩm trong giỏ và quản trị Product/Category. Nguồn xác nhận là PM Liêm trong cuộc trao đổi ngày 15/12/2026. Các kết quả kiểm tra và giới hạn minh chứng bên dưới giữ nguyên nguồn, không chuyển thành kết quả QA mới.
+
+## Lịch sử bàn giao — ghi nhận ngày 13/12/2026
+
+Các trạng thái chờ review/QA trong phần lịch sử dưới đây đã được thay bằng quyết định K14 đối với đúng ba phần bổ sung. Chúng không còn là việc QA phải thực hiện để chấp nhận đợt này.
+
 Trạng thái: **đã triển khai cục bộ và được PM Liêm duyệt demo giao diện; còn chờ review kỹ thuật/nghiệm thu với DB riêng**. PM đã cho phép commit local, sau đó yêu cầu push nhánh và mở PR để review vào main. Không tự merge/deploy, seed hoặc migration lên cơ sở dữ liệu dùng chung. Không sửa Word/Figma/mục lục báo cáo.
 
 ## Nguồn và thay đổi
@@ -44,7 +54,7 @@ Lượt UI đầu phát hiện tên truy cập của select lẫn nội dung opt
 
 [Danh mục ảnh + SHA256](evidence/catalog-cart-completion/manifest.json) · [Kết quả Playwright chi tiết](evidence/catalog-cart-completion/playwright-results.json).
 
-## Tệp và điểm review
+## Tệp và điểm đối chiếu của phần bổ sung
 
 | Nhóm | Tệp/hàm quan trọng |
 |---|---|
@@ -58,10 +68,10 @@ Lượt UI đầu phát hiện tên truy cập của select lẫn nội dung opt
 | Công cụ | `apps/web/package.json`, `package-lock.json` (Playwright dev), `.gitignore` (runtime browser output) |
 | Tài liệu | `REQUIREMENTS.md` (FR03/FR09/FR14), `docs/DECISIONS.md` (D14 mới + giữ lịch sử cũ), `docs/API-CONTRACT.md`, `docs/PROGRESS.md`, hai tệp bổ sung kiểm thử này và minh chứng, nối thêm `docs/ai-logs/liem.md` |
 
-## Giới hạn và việc tiếp theo
+## Giới hạn minh chứng và kế hoạch tại mốc bàn giao 13/12/2026
 
 - Chưa kết nối DB PostgreSQL riêng và chưa dùng tài khoản/dữ liệu QA dùng chung. Các lỗi FK/serialization đã kiểm bằng mock nhánh lỗi, **chưa chứng minh cuộc đua thực trên PostgreSQL**. Máy không có lệnh docker/psql trong PATH tại lần kiểm tra; chưa có cấu hình DB thử riêng được bàn giao. Không tự dùng DATABASE_URL của môi trường thật để lấp phần này.
-- UI test kiểm thao tác và số hiển thị từ stub; chưa nghiệm thu pricing/voucher/ShippingRate hoặc dữ liệu deployed bằng DB thật. Cần QA đối chiếu theo [các bước chạy tiếp](CATALOG-CART-COMPLETION.md#qa-cần-kiểm-tra-tiếp-trên-môi-trường-riêng), ghi SHA, URL, RuleSet, dữ liệu và ảnh của lượt thật.
+- UI test kiểm thao tác và số hiển thị từ stub; chưa nghiệm thu pricing/voucher/ShippingRate hoặc dữ liệu deployed bằng DB thật. Tại mốc bàn giao 13/12 đã đề xuất [kế hoạch đối chiếu môi trường riêng](CATALOG-CART-COMPLETION.md#qa-cần-kiểm-tra-tiếp-trên-môi-trường-riêng). Theo K14, kế hoạch này được giữ làm tham khảo và không còn là yêu cầu QA phải chạy tiếp cho đợt bổ sung đã được PM chấp nhận.
 - Cơ chế gợi ý tải các ứng viên active rồi lọc/xếp; cần tối ưu DB khi catalog lớn. Không thêm AI hoặc dịch vụ gợi ý mới.
 - Không có migration/biến môi trường runtime mới; API và web cần được review/phát hành cùng nhau vì web dùng route gợi ý mới và cờ add mới. PM đã duyệt demo, yêu cầu commit rồi push nhánh/mở PR; CI và review tiếp tục trên GitHub. Chưa có yêu cầu tự merge hoặc triển khai production.
 - Reviewer và Ngọc chưa duyệt các ca mới; chưa đổi trạng thái issue, không ghi QA hoàn tất. Giữ các kết quả cũ của `TEST-CASES.md` khi tích hợp.

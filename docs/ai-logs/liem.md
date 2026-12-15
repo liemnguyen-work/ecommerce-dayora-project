@@ -9834,3 +9834,90 @@ Codex thực thi test backend 525/525, web unit 18/18, lint/build PASS, strict c
 ### Kiểm tra và bảo toàn
 
 Giữ nguyên TEST-CASES.md và test nghiệm thu có sẵn so với main tích hợp. Không sửa nội dung log cũ; SHA256 prefix trước khi nối: 60fbfca0091e2b959676f3a7cdff24b32b541934c24c23500e07333ace74a652. Chi tiết kiểm local nằm ở docs/testing/evidence/catalog-cart-completion/pr-validation.json. Chưa ghi push/PR/CI thành công khi chưa thực hiện xong.
+
+
+---
+
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-001
+
+* Thời gian ghi: 2026-12-15T16:27:59+07:00
+* Thời gian thực hiện: cập nhật tài liệu trong lượt hiện tại. Thời điểm PM tự kiểm tra không được cung cấp riêng, xác nhận của PM ghi nhận ngày 15/12/2026.
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM), đã xác nhận trong cuộc trao đổi
+* Loại mục: Quyết định / Cập nhật tài liệu
+* Liên quan: LIEM-20261213-CATALOG-CART-001, LIEM-20261213-CATALOG-CART-004, LIEM-20261213-CATALOG-CART-005, quyết định K14
+
+### Công cụ
+
+Codex, đọc tài liệu repo, cập nhật Markdown và kiểm tra diff/liên kết nội bộ.
+
+### Mục đích
+
+Đồng bộ trạng thái nghiệm thu riêng cho ba phần bổ sung catalog/giỏ theo xác nhận trực tiếp của PM.
+
+### Prompt
+
+Tóm lược: Liêm xác nhận đã tự kiểm tra và chấp nhận các phần bổ sung, không cần review hay QA kiểm thử lại. Yêu cầu cập nhật tài liệu liên quan để phản ánh đúng quyết định này.
+
+### Kết quả đề xuất
+
+Ghi K14 trong DECISIONS và CHANGELOG. Cập nhật trạng thái hiện hành trong hai tài liệu CATALOG-CART-COMPLETION và PROGRESS. Thêm ngoại lệ có phạm vi rõ trong AGENTS, TEST-PROCESS và mẫu PR để không tiếp tục yêu cầu review/QA lặp lại đợt bổ sung này. Giữ các mốc và kết quả cũ với nhãn lịch sử, không thay Expected/Actual hoặc minh chứng cũ.
+
+### Phản biện
+
+PM bác bỏ việc tiếp tục chờ review hoặc yêu cầu QA kiểm thử lại ba phần đã tự kiểm tra. Phân biệt chấp nhận của PM với kết quả QA và các giới hạn minh chứng local/mock đã được ghi trước đó. Không tự gán SHA, môi trường hoặc chi tiết các bước PM đã kiểm khi chưa được cung cấp.
+
+### Quyết định của nhóm
+
+Quyết định của PM Liêm trong phạm vi ba phần bổ sung đã nêu: PM Liêm đã tự kiểm tra và chấp nhận, không cần thêm vòng review hoặc QA kiểm thử lại. Không mở rộng miễn review sang thay đổi mới/phần khác và không thay CI. Yêu cầu hiện tại chỉ cập nhật tài liệu local, không tự commit, push, merge hoặc deploy.
+
+### Người kiểm tra
+
+PM Liêm xác nhận đã tự kiểm tra và chấp nhận chức năng trong hội thoại. Codex kiểm tra nội dung tài liệu được sửa, phạm vi diff và tính toàn vẹn byte lịch sử nhật ký. Không chạy lại test ứng dụng hoặc ghi QA đã test các ca bổ sung.
+
+### Kiểm tra và minh chứng
+
+Các tệp cập nhật: `docs/DECISIONS.md`, `docs/testing/CATALOG-CART-COMPLETION-RESULTS.md`, `docs/testing/CATALOG-CART-COMPLETION.md`, `docs/PROGRESS.md`, `docs/TEST-PROCESS.md`, `.github/pull_request_template.md`, `AGENTS.md`, `docs/CHANGELOG.md` và nối mục này vào log Liêm. Đối chiếu bằng kiểm tra cấu trúc/liên kết của bản sửa và git diff --check. Không sửa source, test, TEST-CASES.md, workflow CI hoặc dữ liệu.
+
+
+---
+
+## P6 / LIEM-20261215-CATALOG-ACCEPT-F815-002
+
+* Thời gian ghi: 2026-12-15T16:39:02+07:00
+* Mã phiên nhật ký: LIEM-20261215-CATALOG-ACCEPT-F815
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / Bàn giao tài liệu
+* Liên quan: LIEM-20261215-CATALOG-ACCEPT-F815-001, K14
+
+### Công cụ
+
+Codex, Git CLI và checkout riêng từ origin/main.
+
+### Mục đích
+
+Commit và push riêng các tài liệu xác nhận PM tự kiểm tra, chấp nhận phần bổ sung catalog/giỏ, giữ nguyên thay đổi khác.
+
+### Prompt
+
+Tóm lược: Liêm yêu cầu commit rồi push các tài liệu vừa cập nhật lên repo, giữ nguyên các thay đổi khác.
+
+### Kết quả đề xuất
+
+Đã fetch và tạo checkout riêng từ origin/main 8b28f068ab95528745fb81561bdda509d3db4d86. Chuẩn bị đúng 8 tài liệu của K14 và nối riêng hai mục nhật ký của đầu việc này trên bản log từ main. Không đưa các mục nhật ký khác đang sửa ở thư mục gốc vào commit.
+
+### Phản biện
+
+Thư mục gốc có nhiều mục log chưa commit từ trước. Giữ nguyên các byte và trạng thái index của thư mục đó, dùng checkout riêng để tránh gộp nhầm. Nội dung K14 chỉ áp dụng đợt bổ sung đã được PM chấp nhận, không thay workflow CI hoặc kết quả QA cũ.
+
+### Quyết định của nhóm
+
+PM Liêm cho phép commit và push tài liệu của đầu việc này lên repo. Đây là bước bàn giao tiếp theo của K14, thay phạm vi trước đó chỉ cập nhật local. Không sửa mã ứng dụng, dữ liệu hoặc đóng issue.
+
+### Người kiểm tra
+
+Codex đối chiếu các tài liệu với bản K14 đã cập nhật, kiểm diff, liên kết quyết định và tính toàn vẹn log trước khi commit. PM Liêm là người xác nhận tự kiểm tra và chấp nhận chức năng. Không chạy lại QA hoặc test ứng dụng cho thay đổi Markdown này.
+
+### Kiểm tra và minh chứng
+
+Kiểm tra diff và liên kết ở lượt cập nhật tài liệu đã đạt. Kết quả Git commit/push được xác nhận bằng output thực tế khi hoàn tất, không điền SHA của commit chưa tồn tại tại thời điểm ghi mục này. Nội dung cũ của log từ origin/main được giữ nguyên tiền tố.

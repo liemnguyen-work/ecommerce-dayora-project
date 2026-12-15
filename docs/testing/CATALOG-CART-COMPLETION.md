@@ -1,14 +1,20 @@
 # Ca bổ sung: quản trị catalog, gợi ý giỏ và nhãn giảm giá
 
-Phạm vi PM giao ngày 13/12/2026, nhánh `feat/catalog-cart-completion`, nguồn `7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46` của repo nhóm đã được xác minh trực tiếp trước khi tạo worktree. PM đã duyệt demo giao diện, cho phép commit rồi push nhánh/mở PR; chưa tự merge/deploy. Các ca dưới đây là **bổ sung đang chờ QA review**, không thay test nghiệm thu đã chốt.
+## Trạng thái hiện hành — 15/12/2026
 
-## Phối hợp QA
+**PM Liêm đã tự kiểm tra và chấp nhận. Không cần thêm vòng review hoặc QA kiểm thử lại ba phần bổ sung của đợt này**, theo [K14](../DECISIONS.md#k14-catalog-cart-acceptance-20261215). Các ca và lệnh dưới đây được lưu để tham khảo, giải thích hành vi và bảo trì. Chúng không phải danh sách đang giao QA chạy tiếp. Giữ nguyên Expected/Actual và minh chứng QA đã có.
+
+## Nguồn phạm vi và lịch sử phối hợp ngày 13/12/2026
+
+Phạm vi PM giao ngày 13/12/2026, nhánh `feat/catalog-cart-completion`, nguồn `7e0bafd3fdeee0bac0f4a032eceb3dfd3deb3e46` của repo nhóm đã được xác minh trực tiếp trước khi tạo worktree. PM đã duyệt demo giao diện, cho phép commit rồi push nhánh/mở PR; chưa tự merge/deploy. Tại mốc bàn giao này, các ca bổ sung từng chờ QA review. Trạng thái chờ đó được thay bằng K14 ngày 15/12/2026, các test nghiệm thu đã chốt giữ nguyên.
+
+## Lịch sử phối hợp QA — 13/12/2026
 
 Ngọc xác nhận đang sửa local `docs/testing/TEST-CASES.md` ở worktree `dayora-p6-qa-1.5`, nhánh `prj/p6-qa-1.5`, để ghi kết quả/minh chứng. Giữ nguyên tệp đó; không chuyển nhánh/stash/reset/clean hoặc sửa worktree của QA. Theo thông tin Ngọc cung cấp, chưa thấy chỉnh local ở AdminPage, CartPage, card, admin-catalog, DECISIONS, API-CONTRACT. Đây là xác nhận phạm vi của Ngọc, không phải tuyên bố kiểm tra được mọi thay đổi chưa push. Khi tích hợp, Ngọc giữ các kết quả cũ và đối chiếu các mã bổ sung dưới đây ở tệp riêng.
 
 Các PR đang mở đã đối chiếu lúc bắt đầu: #766 (test Kit AI), #999 (sửa đọc số lượng đồ đã có). Không sửa các tệp Kit AI hoặc log cá nhân của hai nhánh này.
 
-## Thiết kế cần review
+## Thiết kế phần bổ sung
 
 - Giữ API tạo/sửa Product, SKU, giá/tồn/ẩn hiện. Thêm ProductEditor; Product mới không có SKU được thông báo và chọn sẵn trong biểu mẫu tạo SKU hiện có. Các lỗi giữ nội dung nhập; cập nhật danh sách nhóm khi vừa tạo nhóm mới.
 - Category chỉ có một thực thể hiện có. `deleteMany` kèm `products: { none: {} }` là DELETE có điều kiện nguyên tử; không lọc status Product. Khóa ngoại Category–Product tiếp tục bảo vệ insert đồng thời. Không dùng kiểm tra count rồi DELETE vô điều kiện. Không migration.
@@ -49,7 +55,7 @@ Các PR đang mở đã đối chiếu lúc bắt đầu: #766 (test Kit AI), #9
 | CC-UI-01 | Home/catalog/related/recommendations | Dùng ProductCard chung, giá bán + giá gốc gạch + badge nhất quán |
 | CC-UI-02 | Desktop 1366×900 và mobile 390×844 | Không tràn ngang trang; biểu mẫu, focus, dialog, thông báo dùng được; không pageerror |
 
-## Chạy lại local
+## Lệnh kiểm tra local tham khảo
 
 ```bash
 npm ci
@@ -65,7 +71,11 @@ node tools/contract-check.mjs apps/api
 
 Playwright tự bật Vite loopback `127.0.0.1:4173`, `VITE_API_URL=/api`, chặn request `/api/**` bằng dữ liệu giả từng test. Không dùng phiên ADMIN thật/DB thật. Ảnh là giao diện React đang chạy với **API giả local**, không phải minh chứng QA triển khai. Công cụ dev mới `@playwright/test` 1.66.0, nguồn npm/Microsoft Playwright, giấy phép Apache-2.0; không thêm vào runtime ứng dụng. `vitest` tận dụng công cụ workspace có sẵn.
 
-## QA cần kiểm tra tiếp trên môi trường riêng
+<a id="qa-cần-kiểm-tra-tiếp-trên-môi-trường-riêng"></a>
+
+## Kế hoạch đối chiếu môi trường riêng tại mốc 13/12/2026 — lưu tham khảo
+
+Theo K14, các bước từng đề xuất bên dưới không còn là yêu cầu review hoặc QA kiểm thử lại cho đợt bổ sung đã được PM Liêm tự kiểm tra và chấp nhận. Giữ kế hoạch để tham khảo khi bảo trì hoặc có thay đổi mới, không điền kết quả Pass cho các bước chưa chạy.
 
 1. Review các ca mới trước khi coi là test nghiệm thu. Giữ Expected/Actual cũ của Ngọc; khi chấp nhận phạm vi mới, dẫn tệp bổ sung thay vì ghi đè kết quả trước.
 2. Tạo DB PostgreSQL **riêng** khớp schema, chạy migration theo quy trình cho DB riêng; tạo dữ liệu giả và tài khoản ADMIN/CUSTOMER riêng, không dùng full seed trên DB chung. Chưa có cấu hình DB test riêng được bàn giao cho lượt này.
