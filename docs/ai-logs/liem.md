@@ -11198,3 +11198,46 @@ Codex trực tiếp kiểm tra diff, lời giải thích và chạy các kiểm 
 ### Kiểm tra và minh chứng
 
 Prisma validate/generate, lint và build hai ứng dụng đạt. Backend đạt 670/670 ca trong 66 tệp khi chạy tối đa hai tiến trình, frontend đạt 35/35 ca trong 4 tệp. Lượt backend đầu có 5 ca quá hạn 5 giây khi chạy đồng thời nhiều tác vụ; không đổi timeout hay assertions, chạy lại toàn bộ với --maxWorkers=2 đạt. Hợp đồng API trong phạm vi Order/OrderItem/OrderStatusLog/Payment/Voucher/VoucherUsage/Review và /admin/orders,/orders,/payments,/reviews,/me có 0 lỗi, 0 ghi chú. Đối chiếu 211 tệp giữ nguyên phần xử lý; các chỉ thị công cụ, migration và QA cũ được bảo toàn. Không chạy seed/migration, không ghi cơ sở dữ liệu, không gọi SePay/Gemini thật và không chạy lại Playwright. Chi tiết: docs/testing/VIETNAMESE-SOURCE-COMMENTS.md và docs/testing/evidence/vietnamese-source-comments/verification.json.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-042
+
+* Thời gian ghi: 2026-12-17T01:45:15+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra / Quyết định
+* Liên quan: LIEM-20261215-AI-UX-7B31-041, PR #1021
+
+### Công cụ
+
+Codex, Git, GitHub CLI và công cụ gắn PR vào cuộc trao đổi.
+
+### Mục đích
+
+Commit, push và tạo PR riêng cho phần Việt hóa chú thích cùng tài liệu đã cập nhật, bảo toàn các thay đổi khác theo chỉ đạo PM.
+
+### Prompt
+
+Tóm lược yêu cầu trực tiếp của PM Liêm: commit rồi push phần Việt hóa chú thích và tài liệu vừa cập nhật lên repo, tạo PR, giữ nguyên các thay đổi khác.
+
+### Kết quả đề xuất
+
+Đã fetch và đối chiếu origin/main vẫn tại ec63e92. Đối chiếu SHA-256 của 211 tệp chú thích với bản ghi xác minh, kiểm tra phạm vi stage đúng 219 tệp gồm chú thích và tài liệu liên quan, không có tệp ngoài phạm vi. Tạo commit 8cd48d2b015b6dc652da43fe66ff9c201d7ec6a5, push nhánh docs/vietnamese-source-comments và tạo PR https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1021 về main. Đã gắn PR vào cuộc trao đổi. Bản làm việc sạch sau commit đầu, không thay đổi các bản làm việc khác.
+
+### Phản biện
+
+Không chạy lại các bộ kiểm thử đã đạt vì các tệp nguồn vẫn khớp bản được kiểm tra ở mục 041. Chỉ đối chiếu hash, phạm vi Git và lỗi khoảng trắng trước commit. Không sửa lại mục 041 khi PM cho phép commit sau đó. Không thay điều kiện kiểm thử, migration, phụ thuộc hoặc minh chứng QA cũ. Trạng thái MERGEABLE cho biết không xung đột, không đồng nghĩa được phép merge hoặc CI đã đạt.
+
+### Quyết định của nhóm
+
+PM Liêm đã cho phép commit, push và tạo PR cho đúng phần Việt hóa và tài liệu. Quyết định này bổ sung trạng thái chưa có chỉ đạo commit/push được ghi ở mục 041. Chưa có chỉ đạo merge hoặc cập nhật website production.
+
+### Người kiểm tra
+
+Codex trực tiếp xác nhận danh sách stage, commit, push thành công và PR mở đúng nhánh. Không gán cho PM hoặc QA một vòng kiểm thử mới.
+
+### Kiểm tra và minh chứng
+
+PR #1021 ở trạng thái OPEN, MERGEABLE khi kiểm tra, commit đầu 8cd48d2b015b6dc652da43fe66ff9c201d7ec6a5. Các job CI/check, contract-check và Vercel đang chạy tại thời điểm ghi mục này; Vercel Preview Comments đã thành công. Không ghi CI đạt trước khi có kết quả và không thực hiện merge. Việc Vercel tạo preview tự động của nhánh được phân biệt với triển khai website production. Kết quả kiểm thử cục bộ 670/670 backend, 35/35 frontend và các kiểm tra khác tiếp tục được dẫn đúng nguồn ở mục 041 cùng docs/testing/VIETNAMESE-SOURCE-COMMENTS.md. Mục nhật ký này được bổ sung bằng commit tài liệu riêng để ghi nhận thao tác đã thực hiện.
