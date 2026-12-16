@@ -1,3 +1,8 @@
+/**
+ * Kiểm tra khả năng truy cập các tuyến triển khai bằng GET hoặc POST với dữ liệu rỗng. Kết quả
+ * chỉ phản ánh tuyến có phản hồi, không chứng minh nghiệp vụ đã thành công.
+ */
+
 const baseUrl = process.argv[2] ?? 'https://ecommerce-dayora-project.vercel.app';
 
 const routes = [

@@ -1,3 +1,7 @@
+/**
+ * Quản trị đơn với bộ lọc và quy tắc chuyển trạng thái đơn, thanh toán, giao hàng.
+ */
+
 import {
   BadRequestException,
   ConflictException,
@@ -25,6 +29,9 @@ type D08Order = {
   shippingStatus: string;
 };
 
+/**
+ * Xác định bước chuyển tiếp theo được phép từ trạng thái đơn, thanh toán và giao hàng hiện tại.
+ */
 function getAllowedTransitions(
   order: D08Order,
   field: 'status' | 'shippingStatus',
@@ -57,6 +64,9 @@ function getAllowedTransitions(
   return ALLOWED_SHIPPING_TRANSITIONS[order.shippingStatus] ?? [];
 }
 
+/**
+ * Kiểm tra ngày lọc, xử lý ngày theo múi giờ Việt Nam và phân biệt ngày trọn vẹn với mốc có giờ.
+ */
 function parseOrderFilterDate(value: string): {
   date: Date;
   dateOnly: boolean;
@@ -104,6 +114,10 @@ function parseOrderFilterDate(value: string): {
   return { date, dateOnly };
 }
 
+/**
+ * Tạo khoảng thời gian lọc với cận cuối phù hợp để ngày kết thúc bao gồm đủ ngày khi người dùng
+ * chỉ nhập ngày.
+ */
 function buildOrderDateFilter(query: OrdersQueryDto) {
   const from = query.from !== undefined
     ? parseOrderFilterDate(query.from)
@@ -146,7 +160,13 @@ function buildOrderDateFilter(query: OrdersQueryDto) {
 }
 @Injectable()
 export class AdminOrdersService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(private readonly prisma: PrismaService) {}
+/**
+ * Kết hợp bộ lọc, tìm kiếm và phân trang đơn cho quản trị viên.
+ */
 async list(query: OrdersQueryDto = {}) {
    const page = query.page ?? 1;
   const skip = (page - 1) * 10;
@@ -219,6 +239,9 @@ const [items, total] = await Promise.all([
   };
 }
 
+/**
+ * Lấy chi tiết đơn, các dòng hàng và thông tin cần đối chiếu khi xử lý đơn.
+ */
 async detail(id: string) {
   const order = await this.prisma.order.findUnique({
     where: { id },
@@ -239,6 +262,10 @@ async detail(id: string) {
 
   return order;
 }
+/**
+ * Kiểm tra trạng thái kỳ vọng và bước chuyển hợp lệ, cập nhật đơn cùng nhật ký và tài nguyên liên
+ * quan trong giao dịch.
+ */
 async update(
   id: string,
   dto: UpdateStatusDto,

@@ -139,7 +139,7 @@ async function prepareFixture(
     26,
   );
 
-  // Test fixture only. Never run on shared Supabase.
+  // Dữ liệu chỉ dành cho database thử riêng. Giữ nguyên Supabase dùng chung.
   const reset = await db.product.updateMany({
     where: {
       slug: { in: slugs },
@@ -152,7 +152,7 @@ async function prepareFixture(
 
   assert.equal(reset.count, 26);
 
-  // An unrelated product must remain unchanged.
+  // Sản phẩm ngoài phạm vi kiểm thử phải được giữ nguyên.
   const extraSlug =
     'p6-content-test-unrelated-product';
 
@@ -312,7 +312,7 @@ async function main() {
 
     await prepareFixture(db);
 
-    // PG01: Preview must not change any table.
+    // PG01: lập bản xem trước không được thay đổi bảng dữ liệu nào.
     const before = await freshSnapshot();
 
     const preview = await createContentPreview(
@@ -334,7 +334,7 @@ async function main() {
       'PG01 PASS: preview is read-only',
     );
 
-    // PG02: Rollback after two real successful writes.
+    // PG02: hoàn tác giao dịch sau khi hai lần ghi thực tế đã thành công.
     let insideTransaction = false;
 
     const injected = injectFailure(
@@ -383,7 +383,7 @@ async function main() {
       'PG02 PASS: rollback after two actual writes',
     );
 
-    // PG03: Reject stale preview after another edit.
+    // PG03: từ chối bản xem trước đã cũ sau khi có cập nhật khác.
     const first = preview.products[0];
 
     const writer = client();
@@ -433,7 +433,7 @@ async function main() {
       before,
     );
 
-    // PG04: Commit only the 26 reviewed products.
+    // PG04: chỉ ghi nhận thay đổi cho 26 sản phẩm đã được duyệt.
     const applyPreview =
       await createContentPreview(db, TARGET);
 
@@ -494,7 +494,7 @@ async function main() {
       'PG04 PASS: exact content scope; protected data unchanged',
     );
 
-    // PG05: Repeating with a fresh preview is a no-op.
+    // PG05: chạy lại với bản xem trước mới không tạo thay đổi thừa.
     const repeatPreview =
       await createContentPreview(db, TARGET);
 
@@ -519,7 +519,7 @@ async function main() {
       'PG05 PASS: idempotent; zero additional writes',
     );
 
-    // PG06: An old preview cannot be replayed.
+    // PG06: bản xem trước cũ không được áp dụng lại.
     await assert.rejects(
       applyContentPreview(
         db,

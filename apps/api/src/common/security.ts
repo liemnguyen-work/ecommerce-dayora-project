@@ -1,3 +1,7 @@
+/**
+ * Cấu hình kiểm tra đầu vào, header bảo mật, CORS và giới hạn dung lượng yêu cầu.
+ */
+
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import {
   json,
@@ -7,6 +11,10 @@ import {
   type NextFunction,
 } from 'express';
 import { SafeExceptionFilter } from './safe-exception.filter.js';
+/**
+ * Áp dụng ValidationPipe, bộ lọc lỗi an toàn và danh sách origin được phép gửi cookie, đồng thời
+ * giới hạn phần thân yêu cầu.
+ */
 export function configureSecurity(
   app: INestApplication,
   production: boolean,

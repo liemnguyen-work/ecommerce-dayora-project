@@ -1,7 +1,11 @@
+/**
+ * Biến màu, phông chữ và các quy tắc nền tảng dùng chung.
+ */
+
 
 @import 'tailwindcss';
 
-/* DAYORA — Design Tokens */
+/* DAYORA: biến màu sắc và kiểu chữ của hệ thiết kế. */
 @theme {
   --color-ink: #23412E;
   --color-paper: #FFFDF7;
@@ -12,7 +16,7 @@
   --font-display: 'Be Vietnam Pro', system-ui, sans-serif;
   --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
 }
-/* DAYORA — Shared Variables */
+/* DAYORA: biến bố cục và màu sắc dùng chung. */
 :root {
   --gutter: clamp(24px, 5vw, 80px);
   --section-gap: clamp(112px, 9vw, 152px);
@@ -24,7 +28,7 @@
 
   --radius: 24px;
 }
-/* DAYORA — Base Styles */
+/* DAYORA: định dạng nền tảng của giao diện. */
 @layer base {
   :focus-visible {
     outline: 3px solid var(--berry-deep, #a93a30);

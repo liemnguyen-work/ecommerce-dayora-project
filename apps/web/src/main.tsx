@@ -1,3 +1,7 @@
+/**
+ * Khởi tạo React, bộ định tuyến, ngữ cảnh xác thực và các kiểu trình bày dùng chung.
+ */
+
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

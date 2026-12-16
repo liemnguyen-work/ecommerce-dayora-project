@@ -1,3 +1,7 @@
+/**
+ * Thanh điều hướng chung, giỏ hàng và bảng menu trên thiết bị nhỏ.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
@@ -19,6 +23,9 @@ const menuNavigation = [
   navigation[3],
 ];
 
+/**
+ * Hiển thị điều hướng theo phiên đăng nhập, theo dõi giỏ và quản lý đóng/mở menu.
+ */
 export default function SiteHeader() {
   const { user, loading } = useAuth();
   const accountHref = user ? '/tai-khoan' : '/dang-nhap';
@@ -37,6 +44,9 @@ export default function SiteHeader() {
   useEffect(() => {
     let active = true;
     let request = 0;
+    /**
+     * Đọc lại giỏ khi phiên đăng nhập hoặc sự kiện thay đổi giỏ yêu cầu cập nhật.
+     */
     function refreshCart() {
       const current = ++request;
       if (!user) return;
@@ -53,6 +63,9 @@ export default function SiteHeader() {
 
   useEffect(() => {
     let frame = 0;
+    /**
+     * Đồng bộ kiểu hiển thị thanh đầu trang với vị trí cuộn.
+     */
     const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setScrolled(window.scrollY > 16)); };
     update(); window.addEventListener('scroll', update, { passive: true });
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', update); };
@@ -64,7 +77,7 @@ export default function SiteHeader() {
     if (open && !dialog.open) { dialog.showModal(); closeButton.current?.focus({ preventScroll: true }); }
     if (!open && dialog.open) dialog.close();
     if (!open) return;
-    // Lock the root so the intro video's independent body lock remains intact.
+    // Khóa cuộn tại phần tử gốc để giữ nguyên cơ chế khóa cuộn riêng của video mở đầu.
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = 'hidden';
@@ -74,6 +87,9 @@ export default function SiteHeader() {
   useEffect(() => { if (drawer.current?.open) drawer.current.close(); }, [pathname]);
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  /**
+   * Đóng bảng menu sau thao tác điều hướng hoặc yêu cầu đóng của người dùng.
+   */
   function closeMenu() {
     if (closing) return;
     setClosing(true);

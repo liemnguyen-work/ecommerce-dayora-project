@@ -1,3 +1,7 @@
+/**
+ * Các khối nội dung trang chủ cùng hiệu ứng và bố cục thích ứng.
+ */
+
 .home-sections { background: #fffdf7; color: #23412e; }
 .home-section { width: 90%; max-width: 1720px; margin-inline: auto; padding-block: clamp(56px, 7vw, 110px); scroll-margin-top: 96px; }
 .home-section h2, .home-cta h2 { margin: 0 0 18px; font-size: clamp(2rem, 3.8vw, 3.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }

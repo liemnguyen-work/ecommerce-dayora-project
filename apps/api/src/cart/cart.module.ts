@@ -1,3 +1,7 @@
+/**
+ * Đăng ký controller, dịch vụ và các phụ thuộc của mô-đun giỏ hàng.
+ */
+
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module.js';
 import { PrismaModule } from '../prisma/prisma.module.js';

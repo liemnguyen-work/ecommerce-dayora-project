@@ -1,5 +1,9 @@
+/**
+ * Nội dung mô tả và hướng dẫn sử dụng theo sản phẩm.
+ */
+
 // PRJ-P6-BD2-1.2 (#645)
-// Shared product content. No database side effects.
+// Nội dung sản phẩm dùng chung. Việc nạp tệp này không ghi vào database.
 
 export const contentByProductName: Record<
   string,
@@ -174,6 +178,9 @@ export const contentByProductName: Record<
   },
 };
 
+/**
+ * Chuẩn hóa tên tiếng Việt thành slug dùng để tra nội dung sản phẩm.
+ */
 export function makeSlug(name: string): string {
   return name
     .normalize('NFD')
@@ -194,6 +201,9 @@ export type ProductContent = {
   guide: string;
 };
 
+/**
+ * Trả nội dung sản phẩm theo tên và kiểm tra mục nội dung cần có.
+ */
 export function getProductContents(): ProductContent[] {
   const contents = Object.entries(
     contentByProductName,

@@ -1,3 +1,7 @@
+/**
+ * Biểu mẫu giao hàng và xác nhận đơn trên cơ sở báo giá đã kiểm tra ở máy chủ.
+ */
+
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth, type User } from '../lib/auth';
@@ -52,6 +56,9 @@ class RulesetChangedError extends Error {
   oldVersion?: number;
   newVersion?: number;
 
+  /**
+   * Khởi tạo lỗi nghiệp vụ có dữ liệu kèm theo để giao diện xử lý thay đổi của đơn.
+   */
   constructor(oldVersion?: number, newVersion?: number) {
     super('Quy tắc chọn đồ vừa cập nhật.');
     this.name = 'RulesetChangedError';
@@ -63,6 +70,9 @@ class RulesetChangedError extends Error {
 class ConfirmError extends Error {
   preview: Preview;
 
+  /**
+   * Khởi tạo lỗi nghiệp vụ có dữ liệu kèm theo để giao diện xử lý thay đổi của đơn.
+   */
   constructor(preview: Preview) {
     super('Thông tin đơn hàng vừa thay đổi. Vui lòng kiểm tra lại.');
     this.name = 'ConfirmError';
@@ -71,6 +81,9 @@ class ConfirmError extends Error {
 }
 
 
+/**
+ * Quản lý địa chỉ, voucher, báo giá và các bước xác nhận lại dữ liệu trước khi tạo đơn.
+ */
 function CheckoutForm({ user }: { user: User }) {
   const navigate = useNavigate();
   const [name, setName] = useState(user.fullName);
@@ -144,6 +157,9 @@ function CheckoutForm({ user }: { user: User }) {
     return () => { active = false; };
   }, [cart, district, province, voucher, previewRetryCount]);
 
+  /**
+   * Kiểm tra các trường giao hàng bắt buộc và định dạng trước khi gửi yêu cầu.
+   */
   function validate() {
     const next: RecipientErrors = {};
     if (!name.trim()) next.name = 'Vui lòng nhập họ tên người nhận.';
@@ -155,6 +171,9 @@ function CheckoutForm({ user }: { user: User }) {
     return Object.keys(next).length === 0;
   }
 
+  /**
+   * Gửi yêu cầu tạo đơn kèm dữ liệu kỳ vọng để máy chủ đối chiếu giá, tồn và quy tắc.
+   */
   async function placeOrder(total: number, orderCart = cart, voucherCode = voucher) {
     if (!orderCart) throw new Error('Giỏ hàng chưa sẵn sàng.');
     const response = await fetch(`${API_BASE}/orders`, {
@@ -192,6 +211,9 @@ function CheckoutForm({ user }: { user: User }) {
     return { id: body.id };
   }
 
+  /**
+   * Kiểm tra biểu mẫu, làm mới báo giá cần thiết và bắt đầu xác nhận đặt hàng.
+   */
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!validate()) {
@@ -225,6 +247,9 @@ function CheckoutForm({ user }: { user: User }) {
     }
   }
 
+  /**
+   * Chấp nhận báo giá mới sau khi người dùng đã xem các thay đổi của giỏ.
+   */
   async function acceptChanges() {
     if (!confirm) return;
     setSending(true);
@@ -254,6 +279,9 @@ function CheckoutForm({ user }: { user: User }) {
     }
   }
 
+  /**
+   * Cung cấp thuộc tính và xử lý cập nhật thống nhất cho các ô thông tin giao hàng.
+   */
   const inputProps = (field: keyof RecipientErrors) => ({
     'aria-invalid': Boolean(errors[field]),
     'aria-describedby': errors[field] ? `checkout-${field}-error` : undefined,
@@ -385,6 +413,9 @@ function CheckoutForm({ user }: { user: User }) {
   );
 }
 
+/**
+ * Kiểm tra điều kiện truy cập rồi hiển thị biểu mẫu đặt hàng.
+ */
 export default function CheckoutPage() {
   const { user, loading } = useAuth();
   if (loading) return <main className="checkout-page"><p role="status">Đang kiểm tra đăng nhập…</p></main>;

@@ -1,3 +1,5 @@
+# Đối chiếu hợp đồng API và mô hình dữ liệu trong quy trình tích hợp.
+
 name: Contract check
 
 on:

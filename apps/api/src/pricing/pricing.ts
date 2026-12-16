@@ -1,3 +1,7 @@
+/**
+ * Các phép tính tiền thuần, kiểm tra giảm giá, giới hạn voucher và tổng đơn.
+ */
+
 import { shippingFee, type ShippingRate } from './shipping.js';
 export interface PricingItem {
   price: number;
@@ -25,6 +29,9 @@ export interface PricingInput {
   shippingRate: ShippingRate;
 }
 export class PricingError extends Error {
+  /**
+   * Khởi tạo lỗi có mã hoặc dữ liệu cần thiết để bên gọi phân biệt và xử lý đúng trường hợp.
+   */
   constructor(
     public readonly code: 'INVALID_INPUT' | 'OVERFLOW' | 'VOUCHER_INACTIVE' | 'VOUCHER_TIME' | 'VOUCHER_MINIMUM' | 'VOUCHER_LIMIT',
     message: string,
@@ -34,18 +41,28 @@ export class PricingError extends Error {
     this.name = 'PricingError';
   }
 }
+/**
+ * Chặn số tiền vượt phạm vi số nguyên an toàn trước khi tiếp tục cộng hoặc nhân.
+ */
 function safeNumber(value: bigint): number {
   if (value > BigInt(Number.MAX_SAFE_INTEGER)) {
     throw new PricingError('OVERFLOW', 'Số tiền vượt giới hạn integer an toàn');
   }
   return Number(value);
 }
+/**
+ * Kiểm tra giá trị đầu vào là số nguyên trong phạm vi được phép cho trường nghiệp vụ.
+ */
 function integer(value: unknown, field: string, minimum = 0): asserts value is number {
   if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < minimum) {
     throw new PricingError('INVALID_INPUT', `Đầu vào không hợp lệ: ${field}`);
   }
 }
 
+/**
+ * Tính tiền hàng theo giá hiện hành, kiểm tra điều kiện voucher rồi cộng phí giao để có tổng thực
+ * trả.
+ */
 export function calculatePricing(input: PricingInput) {
   if (!input.items.length) {
     throw new PricingError('INVALID_INPUT', 'Giỏ hàng không được rỗng');

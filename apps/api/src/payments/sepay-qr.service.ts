@@ -1,11 +1,22 @@
+/**
+ * Tạo thông tin QR SePay cho đơn thuộc người dùng và còn thời hạn thanh toán.
+ */
+
 import { ConflictException, Inject, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class SepayQrService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  /**
+   * Khóa đơn, kiểm tra chủ sở hữu/trạng thái/thời hạn rồi tạo bản ghi thanh toán chờ và QR đúng số
+   * tiền, mã đơn.
+   */
   async create(userId: string, orderId: string) {
     const accountNumber = process.env.SEPAY_ACCOUNT_NUMBER;
     const accountName = process.env.SEPAY_ACCOUNT_NAME;

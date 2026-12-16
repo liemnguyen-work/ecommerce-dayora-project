@@ -1,3 +1,7 @@
+/**
+ * Biểu mẫu tạo hoặc sửa thông tin sản phẩm tại trang quản trị.
+ */
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../../lib/api';
 import './catalog-editor.css';
@@ -8,6 +12,9 @@ export interface EditableProduct {
   scenarios: string[]; status: 'ACTIVE' | 'INACTIVE'; isFeatured: boolean;
 }
 
+/**
+ * Nạp dữ liệu ban đầu và quản lý trạng thái biểu mẫu sản phẩm.
+ */
 export default function ProductEditor({ product, onSaved, onCancel }: {
   product?: EditableProduct; onSaved: (product: EditableProduct) => Promise<void>; onCancel?: () => void;
 }) {
@@ -27,11 +34,17 @@ export default function ProductEditor({ product, onSaved, onCancel }: {
     return () => { active = false; };
   }, [attempt]);
 
+  /**
+   * Kiểm tra trường nhập, chọn POST khi tạo mới hoặc PATCH khi sửa và xử lý phản hồi API.
+   */
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
     const form = event.currentTarget;
     const values = new FormData(form);
+    /**
+     * Đọc và chuẩn hóa giá trị trường văn bản trước khi gửi lên máy chủ.
+     */
     const text = (name: string) => String(values.get(name) ?? '').trim();
     const body = { name: text('name'), slug: text('slug'), categoryId: text('categoryId'),
       description: text('description') || null, guide: text('guide') || null, material: text('material') || null,

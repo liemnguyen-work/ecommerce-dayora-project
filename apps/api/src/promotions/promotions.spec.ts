@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PrismaService } from '../prisma/prisma.service.js';
 
-// Thay PrismaService bằng bản giả để kiểm tra HTTP không kết nối database.
+// Thay PrismaService bằng bản giả để kiểm tra HTTP không kết nối cơ sở dữ liệu.
 vi.mock('../prisma/prisma.service.js', () => ({
   PrismaService: class {
     promotion = { findMany: vi.fn() };

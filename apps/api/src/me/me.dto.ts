@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho thông tin tài khoản.
+ */
+
 import { IsString, Length, Matches, MaxLength, MinLength, ValidateIf } from 'class-validator';
 
 export class ProfileDto {

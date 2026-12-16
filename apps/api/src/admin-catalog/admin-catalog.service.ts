@@ -1,3 +1,7 @@
+/**
+ * Nghiệp vụ nhóm hàng, sản phẩm và SKU dành cho quản trị viên.
+ */
+
 
 import {
   BadRequestException,
@@ -21,11 +25,17 @@ import type {
 
 @Injectable()
 export class AdminCatalogService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * Chuyển lỗi ràng buộc dữ liệu Prisma thành thông báo nghiệp vụ để client xử lý đúng.
+   */
   private handlePrismaError(error: unknown): never {
     if (
       typeof error === 'object' &&
@@ -53,11 +63,11 @@ export class AdminCatalogService {
 
     throw error;
   }
-  // CATEGORY
+  // Quản lý nhóm hàng.
 
   async deleteCategory(id: string) {
-    // Conditional DELETE is atomic; the existing FK also rejects a concurrent
-    // Product insert. Include hidden products: no status filter here.
+    // Câu lệnh xóa có điều kiện được thực hiện nguyên tử. Khóa ngoại cũng chặn việc
+    // thêm sản phẩm đồng thời. Phải tính cả sản phẩm đã ẩn khi kiểm tra nhóm còn dữ liệu.
     try {
       const result = await this.prisma.category.deleteMany({
         where: { id, products: { none: {} } },
@@ -75,10 +85,16 @@ export class AdminCatalogService {
     throw new NotFoundException('Nhóm hàng không còn tồn tại.');
   }
 
+  /**
+   * Trả toàn bộ nhóm hàng phục vụ biểu mẫu và danh sách quản trị.
+   */
   async listCategories() {
     return this.prisma.category.findMany({});
   }
 
+  /**
+   * Tạo nhóm hàng và xử lý ràng buộc mã nhóm duy nhất.
+   */
   async createCategory(dto: CreateCategoryDto) {
     try {
       return await this.prisma.category.create({
@@ -104,6 +120,9 @@ export class AdminCatalogService {
     }
   }
 
+  /**
+   * Cập nhật nhóm hàng đã tồn tại, giữ các ràng buộc về mã và quan hệ dữ liệu.
+   */
   async updateCategory(
     id: string,
     dto: UpdateCategoryDto,
@@ -139,13 +158,16 @@ export class AdminCatalogService {
     }
   }
 
-  // PRODUCT
+  // Quản lý thông tin chung của sản phẩm.
 
   async listProducts() {
-    // Admin xem cả ACTIVE và INACTIVE.
+    // Quản trị viên xem cả trạng thái ACTIVE và INACTIVE.
     return this.prisma.product.findMany({ include: { skus: true } });
   }
 
+  /**
+   * Kiểm tra nhóm hàng rồi tạo thông tin chung của sản phẩm theo dữ liệu hợp lệ.
+   */
   async createProduct(dto: CreateProductDto) {
     try {
       return await this.prisma.product.create({
@@ -169,6 +191,9 @@ export class AdminCatalogService {
     }
   }
 
+/**
+ * Cập nhật sản phẩm, kiểm tra nhóm hàng đích và xử lý xung đột dữ liệu.
+ */
 async updateProduct(
   id: string,
   dto: UpdateProductDto,
@@ -204,7 +229,7 @@ async updateProduct(
     this.handlePrismaError(error);
   }
 }
-  // SKU
+  // Quản lý biến thể, giá và tồn kho theo SKU.
 
 
   async listSkus(query: SkuQueryDto) {
@@ -237,6 +262,9 @@ async updateProduct(
     };
   }
 
+  /**
+   * Tạo SKU thuộc sản phẩm hợp lệ sau khi đối chiếu giá, tồn và mã biến thể.
+   */
   async createSku(dto: CreateSkuDto) {
     const product = await this.prisma.product.findUnique({
       where: { id: dto.productId },
@@ -288,8 +316,12 @@ async updateProduct(
     }
   }
 
+  /**
+   * Đọc SKU hiện tại, kiểm tra giá/tồn mới rồi cập nhật có điều kiện để tránh ghi đè thay đổi đồng
+   * thời.
+   */
   async updateSku(id: string, dto: UpdateSkuDto) {
-    // 1. Lay thong tin SKU hien tai.
+    // 1. Đọc thông tin SKU hiện tại.
     const current = await this.prisma.sku.findUnique({
       where: { id },
     });
@@ -298,7 +330,7 @@ async updateProduct(
       throw new NotFoundException('SKU not found');
     }
 
-    // 2. Khong cho ton kho thap hon so luong dang giu.
+    // 2. Giới hạn tồn kho mới từ số lượng đang giữ cho các đơn hàng trở lên.
     if (
       dto.stock !== undefined &&
       dto.stock < current.reserved
@@ -308,7 +340,7 @@ async updateProduct(
       );
     }
 
-    // 3. Tinh gia sau khi cap nhat.
+    // 3. Xác định giá sau khi áp dụng các trường cập nhật.
     const nextPrice =
       dto.price !== undefined
         ? dto.price
@@ -319,7 +351,7 @@ async updateProduct(
         ? dto.salePrice
         : current.salePrice;
 
-    // Gia giam neu co phai nho hon gia niem yet.
+    // Giá giảm, nếu có, phải thấp hơn giá niêm yết.
     if (
       nextSalePrice !== null &&
       nextSalePrice !== undefined &&
@@ -329,8 +361,8 @@ async updateProduct(
         'Giá giảm phải nhỏ hơn giá niêm yết',
       );
     }
-    // 4. Optimistic locking:
-    // Chi cap nhat neu du lieu chua thay doi.
+    // 4. Kiểm soát cập nhật đồng thời bằng cách đối chiếu dữ liệu cũ.
+    // Chỉ cập nhật khi dữ liệu đọc ban đầu vẫn còn khớp.
    
 const result = await this.prisma.sku.updateMany({
   where: {
@@ -345,13 +377,13 @@ const result = await this.prisma.sku.updateMany({
   },
 });
 
-    // 5. Khong cap nhat duoc -> HTTP 409.
+    // 5. Trả HTTP 409 khi bản ghi đã bị thay đổi hoặc không còn đáp ứng điều kiện.
     if (result.count !== 1) {
       throw new ConflictException(
         'SKU changed; retry',
       );
     }
-    // 6. Tra ve SKU sau khi cap nhat.
+    // 6. Trả về SKU sau khi cập nhật thành công.
     return this.prisma.sku.findUniqueOrThrow({
       where: { id },
     });
@@ -367,7 +399,7 @@ const result = await this.prisma.sku.updateMany({
     this.handlePrismaError(error);
   }
 }
-  // Chuyển SKU sang INACTIVE bằng optimistic locking.
+  // Chuyển SKU sang INACTIVE bằng kiểm tra dữ liệu kỳ vọng để phát hiện cập nhật đồng thời.
   async hideSku(id: string) {
     const current = await this.prisma.sku.findUnique({
       where: { id },

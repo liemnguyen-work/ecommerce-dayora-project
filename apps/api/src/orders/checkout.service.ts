@@ -1,3 +1,7 @@
+/**
+ * Giao dịch tạo/hủy đơn, giữ tồn, hết hạn giữ hàng và lưu thông tin giao dịch tại thời điểm chốt.
+ */
+
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -24,11 +28,17 @@ export type CreateOrderInput = {
 export class CheckoutService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(CheckoutService.name);
   private timer?: ReturnType<typeof setInterval>;
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     private readonly prisma: PrismaService,
     private readonly orders: OrdersService,
   ) {}
 
+  /**
+   * Đọc chi tiết theo cả ID đơn và ID người dùng để kiểm soát quyền sở hữu dữ liệu.
+   */
   async detail(userId: string, id: string) {
     if (typeof userId !== 'string' || !userId.trim()) {
       throw new NotFoundException('Không tìm thấy đơn hàng');
@@ -52,6 +62,10 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
       voucherCode: order.voucherCode,
     };
   }
+  /**
+   * Cập nhật trạng thái đơn và giải phóng tồn, lượt voucher trong cùng giao dịch để tránh trả hàng
+   * hai lần.
+   */
   private async release(tx: Prisma.TransactionClient, id: string, userId?: string, expired = false) {
     const order = await tx.order.findFirst({
       where: { id, userId },
@@ -103,6 +117,9 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
         },
       });
     }}
+  /**
+   * Khởi động tác vụ định kỳ xử lý đơn quá thời hạn giữ hàng.
+   */
   onModuleInit() {
     if (process.env.DISABLE_ORDER_EXPIRY !== '1') {
       this.timer = setInterval(() => {
@@ -113,10 +130,16 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
     }
   }
 
+  /**
+   * Dừng bộ hẹn giờ khi module bị hủy để không để lại tác vụ chạy nền.
+   */
   onModuleDestroy() {
     if (this.timer) clearInterval(this.timer);
   }
 
+  /**
+   * Tìm đơn giữ hàng quá hạn và giải phóng từng đơn bằng giao dịch có kiểm tra trạng thái.
+   */
   async expireStaleOrders() {
     const orders = await this.prisma.order.findMany({
       where: { status: 'PENDING_PAYMENT', paymentStatus: 'UNPAID', reserveExpiresAt: { lte: new Date() } },
@@ -130,6 +153,9 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
       }
     }
   }
+  /**
+   * Hủy đơn thuộc khách hàng hiện tại và trả phần tài nguyên đang giữ theo quy tắc nghiệp vụ.
+   */
   async cancel(userId: string, id: string) {
     if (typeof userId !== 'string' || !userId.trim()) {
       throw new NotFoundException('Không tìm thấy đơn hàng');
@@ -138,8 +164,13 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
     return this.detail(userId, id);
   }
 
+  /**
+   * Tính lại giá, phí giao, voucher và phiên bản Kit, giữ SKU bằng cập nhật có điều kiện rồi tạo
+   * đơn cùng các dòng dữ liệu chốt.
+   */
   async create(userId: string, dto: CreateOrderInput) {
     const voucherCode = dto.voucherCode?.trim().toUpperCase();
+    // Tính lại tiền tại máy chủ trước khi giữ hàng. Dữ liệu kỳ vọng chỉ dùng để phát hiện thay đổi cần khách xác nhận.
     const preview = await this.orders.preview(userId, {
       voucherCode,
       address: dto.recipient,
@@ -187,7 +218,7 @@ if (shippingZone === null) {
 
       const kitItems = cartItems.filter((item) => item.kitGroupId !== 'SINGLE');
       if (kitItems.length) {
-        // Use the same advisory lock as RuleSet publication during checkout.
+        // Dùng cùng khóa nghiệp vụ với thao tác phát hành RuleSet để checkout kiểm tra nhất quán phiên bản quy tắc.
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(704002)`;
         const current = await tx.ruleSet.findFirst({
           where: { status: 'PUBLISHED' }, orderBy: { version: 'desc' }, select: { version: true },
@@ -208,6 +239,7 @@ if (shippingZone === null) {
 
       let voucherId: string | undefined;
       let discount = 0;
+      // Khóa voucher trước khi đếm lượt dùng và ghi lượt mới để các đơn đồng thời không vượt giới hạn.
       if (voucherCode) {
         await tx.$queryRaw`SELECT "id" FROM "Voucher" WHERE "code" = ${voucherCode} FOR UPDATE`;
         const voucher = await tx.voucher.findUnique({ where: { code: voucherCode } });
@@ -248,6 +280,7 @@ if (shippingZone === null) {
       for (const line of preview.lines) {
         quantities.set(line.skuId, (quantities.get(line.skuId) ?? 0) + line.quantity);
       }
+      // Giữ hàng bằng cập nhật có điều kiện trên tồn khả dụng, giá và trạng thái. Nếu một SKU không còn khớp thì toàn bộ giao dịch bị hoàn tác.
       for (const [skuId, quantity] of [...quantities].sort(([a], [b]) => a.localeCompare(b))) {
         const line = preview.lines.find((entry) => entry.skuId === skuId)!;
         const changed = await tx.$executeRaw`
@@ -263,6 +296,7 @@ if (shippingZone === null) {
         }
       }
 
+      // Lưu bản chụp giá và thông tin bộ vào đơn. Giá hoặc quy tắc thay đổi sau này không sửa lại đơn đã tạo.
       const order = await tx.order.create({
         data: {
           code: randomUUID(),

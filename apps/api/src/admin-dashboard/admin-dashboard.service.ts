@@ -1,3 +1,7 @@
+/**
+ * Tổng hợp chỉ số và chuỗi thống kê của trang tổng quan quản trị.
+ */
+
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { DashboardQueryDto } from './admin-dashboard.dto.js';
@@ -5,6 +9,9 @@ import { DashboardQueryDto } from './admin-dashboard.dto.js';
 const day = 86_400_000;
 const offset = 7 * 3_600_000;
 
+/**
+ * Đọc mốc thời gian thống kê và từ chối chuỗi ngày không hợp lệ.
+ */
 function parseDate(value: string): number {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new BadRequestException('Ngày không hợp lệ');
@@ -22,8 +29,15 @@ function parseDate(value: string): number {
 
 @Injectable()
 export class AdminDashboardService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(private readonly prisma: PrismaService) { }
 
+  /**
+   * Tổng hợp doanh thu, đơn, khách hàng và sản phẩm theo các điều kiện thời gian và trạng thái
+   * nghiệp vụ.
+   */
   async dashboard(query: DashboardQueryDto) {
     const today = new Date(Date.now() + offset)
       .toISOString()

@@ -1,7 +1,11 @@
+/**
+ * Hợp đồng dữ liệu và phép ghép nhu cầu cho hội thoại AI nhiều lượt.
+ */
+
 import { UnprocessableEntityException } from '@nestjs/common';
 import type { KitAiContextDto } from './kit.dto';
 
-// This is a patch to customer requirements, never a source of prices or SKUs.
+// Đây là phần cập nhật nhu cầu khách hàng. Giá và SKU luôn được lấy từ dữ liệu nghiệp vụ phía máy chủ.
 export const tripPatchSchema = {
   type: 'OBJECT', properties: {
     scenario: { type: 'STRING', enum: ['PICNIC', 'DATE', 'BEACH'], nullable: true },
@@ -28,7 +32,14 @@ export const tripPatchInstruction = [
   'If a user mentions products to buy, do not treat those as already owned. Do not output products, prices, stock, invented information or HTML. note is a short Vietnamese explanation, not a claim that a kit is complete.',
 ].join(' ');
 
+/**
+ * Kiểm tra phần cập nhật AI trả về và ghép vào nhu cầu hiện tại, giữ các trường khách chưa yêu
+ * cầu thay đổi.
+ */
 export function mergeTripPatch(value: unknown, context: KitAiContextDto, types: string[]) {
+  /**
+   * Từ chối phần cập nhật không đúng hợp đồng trước khi ghép vào dữ liệu chuyến đi.
+   */
   const invalid = () => { throw new UnprocessableEntityException('Thông tin AI chưa hợp lệ. Bạn có thể chỉnh thông tin chuyến đi bên dưới.'); };
   if (!value || typeof value !== 'object' || Array.isArray(value)) return invalid();
   const patch = value as Record<string, unknown>;

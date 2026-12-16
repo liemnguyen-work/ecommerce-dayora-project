@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho quản trị tài khoản.
+ */
+
 import { Type } from 'class-transformer';
 import { IsBoolean, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 export class UserQueryDto {

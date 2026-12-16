@@ -209,7 +209,7 @@ describe('Auth', () => {
   });
 });
 
-// OAuth acceptance tests: Supabase and Prisma are mocked, no real credentials are used.
+// Kiểm tra đăng nhập OAuth với Supabase và Prisma giả lập, dùng dữ liệu xác thực thử riêng.
 import { Test } from '@nestjs/testing';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';

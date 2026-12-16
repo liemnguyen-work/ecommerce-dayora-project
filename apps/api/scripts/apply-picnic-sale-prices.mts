@@ -1,4 +1,8 @@
-/** Explicit data operation, NOT part of startup, migration or normal seed updates. */
+/**
+ * Tác vụ áp dụng kế hoạch giá giảm sau khi kiểm tra SKU và giá gốc.
+ */
+
+/** Công cụ ghi dữ liệu theo yêu cầu riêng, chỉ chạy khi được gọi rõ ràng ngoài luồng khởi động, migration và seed thông thường. */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
@@ -8,6 +12,9 @@ import { picnicSalePrices } from '../prisma/picnic-sale-prices.js';
 const apply = process.argv.includes('--apply');
 if (!process.env.DATABASE_URL) throw new Error('Cần cấu hình DATABASE_URL của đúng môi trường trước khi xem kế hoạch.');
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
+/**
+ * Đọc kế hoạch giá, đối chiếu dữ liệu đích và chỉ ghi khi tham số áp dụng cho phép.
+ */
 async function main() {
   const rows = await prisma.sku.findMany({ where: { code: { in: picnicSalePrices.map(item => item.code) } }, select: { id: true, code: true, price: true, salePrice: true, status: true, product: { select: { status: true } } } });
   const plan = planSalePrices(picnicSalePrices, rows);

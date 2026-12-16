@@ -1,3 +1,7 @@
+/**
+ * Bộ minh họa theo tình huống ở trang chủ, dẫn sang Kit Builder để tính theo dữ liệu thực.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
@@ -6,6 +10,9 @@ import './kit-preview.css';
 import { kitDemos as demos, demoTotals, type KitDemoData } from './kit-demo-data';
 
 const STEP_MS = 900;
+/**
+ * Trình bày nhu cầu, các món minh họa và tổng tiền của một tình huống mẫu.
+ */
 function KitDemo({ demo, active, reduced, selected, choose }: { demo: KitDemoData; active: boolean; reduced: boolean; selected: number; choose: (index: number) => void }) {
   const [shown, setShown] = useState(0); const [characters, setCharacters] = useState(0);
   const totals = demoTotals(demo.items);
@@ -32,6 +39,9 @@ function KitDemo({ demo, active, reduced, selected, choose }: { demo: KitDemoDat
     </div>
   </div>;
 }
+/**
+ * Chọn tình huống minh họa và cung cấp liên kết sang trang tạo bộ.
+ */
 export default function KitPreview() {
   const [index,setIndex] = useState(0); const [replay,setReplay] = useState(0);
   const root = useRef<HTMLElement>(null); const inView = useInView(root,{ once:true, amount:.15 }); const reduced = useReducedMotion() ?? false;

@@ -1,7 +1,14 @@
+/**
+ * Đọc mã nguồn và tài liệu để đối chiếu mô hình dữ liệu và API.
+ */
+
 // Đọc schema Prisma và route NestJS của một thư mục apps/api thành dữ liệu so sánh được.
 import fs from 'node:fs';
 import path from 'node:path';
 
+/**
+ * Duyệt các tệp nguồn theo thư mục phục vụ phân tích hợp đồng.
+ */
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -55,7 +62,13 @@ export function parseRoutes(apiDir) {
 // So actual với contract. Trả danh sách { level: 'lỗi' | 'ghi chú', msg }.
 export function compare(contract, actual, { strictRoutes = false } = {}) {
   const out = [];
+  /**
+   * Ghi nhận một sai khác cần xử lý trong kết quả đối chiếu.
+   */
   const err = (msg) => out.push({ level: 'lỗi', msg });
+  /**
+   * Ghi nhận thông tin đối chiếu không được phân loại là lỗi.
+   */
   const note = (msg) => out.push({ level: 'ghi chú', msg });
 
   for (const [en, vals] of Object.entries(contract.enums)) {

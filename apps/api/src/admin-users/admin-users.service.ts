@@ -1,3 +1,7 @@
+/**
+ * Quản trị tài khoản với bộ lọc vai trò và kiểm soát thay đổi trạng thái hoạt động.
+ */
+
 
 import {
   BadRequestException,
@@ -21,11 +25,17 @@ const select = {
 
 @Injectable()
 export class AdminUsersService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * Lọc và phân trang tài khoản, chỉ trả các trường được phép dùng ở giao diện quản trị.
+   */
   async list(query: UserQueryDto) {
     const page = query.page ?? 1;
 
@@ -75,6 +85,10 @@ export class AdminUsersService {
     };
   }
 
+  /**
+   * Kiểm tra người thực hiện và các ràng buộc bảo vệ tài khoản quản trị trước khi đổi trạng thái
+   * hoạt động.
+   */
   async update(
     actorId: string,
     id: string,

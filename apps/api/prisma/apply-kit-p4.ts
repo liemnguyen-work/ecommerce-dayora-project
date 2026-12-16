@@ -1,3 +1,7 @@
+/**
+ * Điểm chạy tác vụ áp dụng dữ liệu Kit Builder từ bản xem trước đã duyệt.
+ */
+
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,6 +17,9 @@ import {
 const APPROVED_PREVIEW_SHA256 =
   'a2bddf31ab907e6eace8a2fbd950735d01bbb8f48eabfb858d81f898dd45e16c';
 
+/**
+ * Đọc cấu hình và bản xem trước, gọi nghiệp vụ áp dụng rồi đóng kết nối cơ sở dữ liệu.
+ */
 async function main() {
   const previewPath = process.env.KIT_PREVIEW_PATH;
 

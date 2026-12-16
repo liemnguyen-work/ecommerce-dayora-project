@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho quản trị phiên bản quy tắc.
+ */
+
 import {
   Allow,
   IsInt,

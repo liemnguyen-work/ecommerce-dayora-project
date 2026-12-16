@@ -1,3 +1,7 @@
+/**
+ * Chi tiết đơn, QR thanh toán và theo dõi thay đổi trạng thái từ API.
+ */
+
 /* eslint-disable react-refresh/only-export-components -- issue yêu cầu export bảng nhãn trạng thái từ OrderPage */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -62,6 +66,9 @@ const shippingSteps: [Order['shippingStatus'], string][] = [
 const orderNotFoundMessage =
   'Không tìm thấy đơn hàng. Đơn có thể không tồn tại hoặc bạn không có quyền xem đơn này.';
 
+/**
+ * Lấy mã HTTP từ lỗi để phân biệt hết phiên, không có quyền và lỗi tải dữ liệu.
+ */
 function getResponseStatus(error: unknown) {
   if (!error || typeof error !== 'object' || !('body' in error)) return undefined;
   const body = error.body;
@@ -79,6 +86,9 @@ type PaymentQr = {
   expiresAt: string;
 };
 
+/**
+ * Quản lý chi tiết đơn, yêu cầu QR, hủy đơn và theo dõi kết quả thanh toán.
+ */
 function OrderDetails({ id }: { id: string }) {
   const navigate = useNavigate();
   const [qr, setQr] = useState<PaymentQr | null>(null);
@@ -102,6 +112,9 @@ function OrderDetails({ id }: { id: string }) {
   const [error, setError] = useState('');
   const [missingOrder, setMissingOrder] = useState(false);
 
+  /**
+   * Tải đơn thuộc tài khoản và chỉ cập nhật khi lượt tải còn hợp lệ.
+   */
   const load = useCallback(async () => {
     if (!id) {
       setError('Mã đơn hàng không hợp lệ.');
@@ -127,6 +140,9 @@ function OrderDetails({ id }: { id: string }) {
     }
   }, [id]);
 
+  /**
+   * Yêu cầu máy chủ tạo dữ liệu QR cho đơn còn được phép thanh toán.
+   */
   async function pay() {
     setBusy(true);
     setError('');
@@ -145,6 +161,9 @@ function OrderDetails({ id }: { id: string }) {
     }
   }
 
+  /**
+   * Gửi yêu cầu hủy đơn sau xác nhận rồi làm mới chi tiết.
+   */
   async function confirmCancel() {
     setBusy(true);
     setError('');
@@ -189,6 +208,9 @@ function OrderDetails({ id }: { id: string }) {
     const expires = Date.parse(qr.expiresAt);
     const controller = new AbortController();
     let timer: number | undefined;
+    /**
+     * Cập nhật thời gian còn lại để giao diện phản ánh hạn giữ hàng.
+     */
     const tick = () => {
       const seconds = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
       setRemaining(seconds);
@@ -198,6 +220,9 @@ function OrderDetails({ id }: { id: string }) {
       }
     };
     const countdown = window.setInterval(tick, 1000);
+    /**
+     * Đọc lại trạng thái đơn theo nhịp để nhận kết quả thanh toán hoặc thay đổi nghiệp vụ.
+     */
     async function poll() {
       if (Date.now() >= expires || controller.signal.aborted) return;
       try {
@@ -223,6 +248,9 @@ function OrderDetails({ id }: { id: string }) {
     };
   }, [qr, waiting, id, navigate]);
 
+  /**
+   * Sao chép nội dung chuyển khoản và hiển thị phản hồi thao tác.
+   */
   async function copyContent(content: string) {
     try {
       await navigator.clipboard.writeText(content);
@@ -391,6 +419,9 @@ function OrderDetails({ id }: { id: string }) {
   );
 }
 
+/**
+ * Lấy mã đơn từ tuyến và hiển thị vùng chi tiết tương ứng.
+ */
 export default function OrderPage() {
   const { id = '' } = useParams();
   const { user, loading } = useAuth();

@@ -1,3 +1,7 @@
+/**
+ * Nghiệp vụ tài khoản, đăng nhập, xác minh OAuth và ký token của DAYORA.
+ */
+
 import { ConflictException, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -7,7 +11,7 @@ import { hashPassword, verifyPassword } from './password.js';
 
 // Thời hạn token tính bằng giây.
 const TOKEN_LIFETIME = 7 * 24 * 60 * 60;
-// Hash giả dùng chung để vẫn chạy xác minh khi không tìm thấy tài khoản.
+// Bản băm giả dùng chung để vẫn chạy xác minh khi không tìm thấy tài khoản.
 const DUMMY_HASH = hashPassword('dayora-dummy-password');
 const publicUser = {
   id: true,
@@ -23,6 +27,9 @@ const publicUser = {
 export class AuthService {
   private readonly secret: string;
 
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     private readonly prisma: PrismaService,
     private readonly config: ConfigService,
@@ -34,6 +41,10 @@ export class AuthService {
     this.secret = secret;
   }
 
+  /**
+   * Xác minh danh tính OAuth với Supabase, liên kết tài khoản nội bộ và kiểm tra trạng thái hoạt
+   * động.
+   */
   async oauthLogin(accessToken: string) {
     const url = this.config.get<string>('SUPABASE_URL')?.trim();
     const key = this.config.get<string>('SUPABASE_ANON_KEY')?.trim();
@@ -68,6 +79,9 @@ export class AuthService {
     if (!user.isActive) throw new UnauthorizedException('Invalid OAuth login');
     return user;
   }
+  /**
+   * Kiểm tra email trùng, băm mật khẩu với salt và tạo tài khoản khách hàng.
+   */
   async register(dto: RegisterDto) {
     const email = dto.email.trim().toLowerCase();
     const existingUser = await this.prisma.user.findUnique({ where: { email } });
@@ -94,6 +108,9 @@ export class AuthService {
     }
   }
 
+  /**
+   * Nạp tài khoản theo ID và từ chối phiên của người dùng không còn được phép hoạt động.
+   */
   async getUser(id: string) {
     const user = await this.prisma.user.findUnique({
       where: { id },
@@ -105,6 +122,9 @@ export class AuthService {
     return user;
   }
 
+  /**
+   * Kiểm tra email, mật khẩu và trạng thái tài khoản trước khi cấp phiên đăng nhập.
+   */
   async login(dto: LoginDto) {
     const email = dto.email.trim().toLowerCase();
     const user = await this.prisma.user.findUnique({ where: { email } });
@@ -125,6 +145,10 @@ export class AuthService {
     };
   }
 
+  /**
+   * Ký JWT HS256 chứa định danh và thời hạn để backend có thể xác minh phiên mà không tin dữ liệu
+   * trình duyệt.
+   */
   signToken(id: string): string {
     const header = { alg: 'HS256', typ: 'JWT' };
     const payload = {
@@ -141,6 +165,9 @@ export class AuthService {
     return `${content}.${signature}`;
   }
 
+  /**
+   * Kiểm tra cấu trúc, chữ ký và thời hạn JWT, chỉ trả ID người dùng khi mọi kiểm tra đều hợp lệ.
+   */
   verifyToken(token: string): string {
     try {
       const parts = token.split('.');

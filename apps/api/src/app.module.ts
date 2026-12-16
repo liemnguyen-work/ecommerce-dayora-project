@@ -1,3 +1,7 @@
+/**
+ * Lắp ghép các mô-đun NestJS và cấu hình dùng chung của máy chủ.
+ */
+
 import { AdminRuleSetsModule } from './admin-rulesets/admin-rulesets.module.js';
 import { ReviewsModule } from './reviews/reviews.module.js';
 import { PaymentsModule } from './payments/payments.module.js';

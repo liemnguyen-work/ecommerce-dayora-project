@@ -1,6 +1,13 @@
+/**
+ * Chân trang dùng chung với liên kết điều hướng và chính sách.
+ */
+
 import { Link } from 'react-router-dom';
 import './SiteFooter.css';
 
+/**
+ * Hiển thị thông tin và các liên kết chung ở cuối trang.
+ */
 export default function SiteFooter() {
   return (
     <footer className="site-footer">

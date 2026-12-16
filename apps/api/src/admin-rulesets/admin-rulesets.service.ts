@@ -1,3 +1,7 @@
+/**
+ * Tạo bản nháp, sửa và phát hành quy tắc Kit Builder theo phiên bản.
+ */
+
 import {
   Inject,
   Injectable,
@@ -23,11 +27,17 @@ type CreateRuleSetInput = {
 
 @Injectable()
 export class AdminRuleSetsService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * Tạo phiên bản DRAFT mới từ dữ liệu quy tắc hợp lệ và ghi người thực hiện.
+   */
   async create(dto: CreateRuleSetInput, actorId: string) {
     return this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`
@@ -85,6 +95,9 @@ export class AdminRuleSetsService {
     });
   }
 
+  /**
+   * Chỉ sửa bản nháp có phiên bản dữ liệu còn khớp, lưu nhật ký thay đổi để truy vết.
+   */
   async update(
     id: string,
     dto: UpdateRuleSetInput,
@@ -147,6 +160,10 @@ export class AdminRuleSetsService {
     });
   }
 
+  /**
+   * Khóa việc phát hành, đối chiếu bản nháp rồi chuyển phiên bản sang PUBLISHED nhất quán với
+   * checkout.
+   */
   async publish(id: string, actorId: string) {
     return this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`
@@ -207,6 +224,9 @@ export class AdminRuleSetsService {
     });
   }
 
+  /**
+   * Liệt kê các phiên bản quy tắc và trạng thái phục vụ quản trị.
+   */
   async list() {
     const ruleSets = await this.prisma.ruleSet.findMany({
       orderBy: { version: 'desc' },
@@ -220,6 +240,9 @@ export class AdminRuleSetsService {
     }));
   }
 
+  /**
+   * Lấy một phiên bản quy tắc cùng lịch sử thay đổi để kiểm tra trước khi sửa hoặc phát hành.
+   */
   async detail(id: string) {
     const ruleSet = await this.prisma.ruleSet.findUnique({
       where: { id },

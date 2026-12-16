@@ -1,3 +1,7 @@
+/**
+ * Trang giới thiệu DAYORA và các câu hỏi thường gặp.
+ */
+
 import { Link } from 'react-router-dom';
 import { Rise } from '../components/home/HomeMotion';
 import AboutFaqItem from '../components/home/AboutFaqItem';
@@ -15,6 +19,9 @@ const team = [
   ['Hoàn', 'Backend giao dịch'], ['Châu', 'Backend dữ liệu và quản trị'],
   ['Ngọc', 'Kiểm thử chất lượng'], ['Kiệt', 'DevOps và triển khai'],
 ];
+/**
+ * Ghép nội dung giới thiệu, hình ảnh và vùng hỏi đáp tương tác.
+ */
 export default function AboutPage() {
   return <main className="about-page" aria-label="Về chúng tôi">
     <Rise><section className="about-hero" aria-labelledby="about-title">

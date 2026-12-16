@@ -1,4 +1,8 @@
-// Suggested sale data for review. Never increase a regular price to manufacture a discount.
+/**
+ * Kế hoạch giá gốc và giá giảm theo mã SKU, chưa tự áp dụng vào dữ liệu đang chạy.
+ */
+
+// Dữ liệu giá giảm đề xuất để duyệt. Giữ giá gốc, không nâng giá để tạo mức giảm giả.
 export const picnicSalePrices = [
   { code: 'DAY-TM-001', price: 149000, salePrice: 129000 },
   { code: 'DAY-TM-002', price: 229000, salePrice: 199000 },

@@ -1,3 +1,7 @@
+/**
+ * Trang hiển thị kết quả thanh toán dựa trên trạng thái đơn từ máy chủ.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -8,12 +12,18 @@ import type { Order } from './OrderPage';
 const paymentResultError =
   'Không đọc được kết quả thanh toán. Vui lòng kiểm tra lại trạng thái trong Đơn hàng của tôi.';
 
+/**
+ * Lấy mã đơn và khởi tạo vùng kiểm tra kết quả thanh toán.
+ */
 export default function PaymentResultPage() {
   const { search } = useLocation();
   const id = new URLSearchParams(search).get('orderId');
   return <PaymentResult key={id} id={id} />;
 }
 
+/**
+ * Đọc trạng thái đơn để trình bày thành công, đang chờ hoặc lỗi có thể thử lại.
+ */
 function PaymentResult({ id }: { id: string | null }) {
   const [result, setResult] = useState<Order | null>(null);
   const [error, setError] = useState('');
@@ -43,6 +53,9 @@ function PaymentResult({ id }: { id: string | null }) {
     };
   }, [attempt, id]);
 
+  /**
+   * Yêu cầu kiểm tra lại trạng thái đơn khi người dùng chọn thử lại.
+   */
   function retryCheck() {
     setResult(null);
     setError('');

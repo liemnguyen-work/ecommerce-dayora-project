@@ -1,8 +1,15 @@
+/**
+ * Thao tác xóa nhóm hàng có bước xác nhận và hiển thị lỗi nghiệp vụ.
+ */
+
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { api } from '../../lib/api';
 import './catalog-editor.css';
 
+/**
+ * Quản lý hộp xác nhận xóa nhóm và trạng thái đang gửi yêu cầu.
+ */
 export default function CategoryDeleteButton({ category, disabled, onDeleted }: {
   category: { id: string; name: string }; disabled: boolean; onDeleted: () => Promise<void>;
 }) {
@@ -11,6 +18,9 @@ export default function CategoryDeleteButton({ category, disabled, onDeleted }: 
   const locked = useRef(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  /**
+   * Gửi yêu cầu xóa nhóm, báo lỗi nếu còn sản phẩm và cập nhật danh sách khi thành công.
+   */
   async function remove() {
     if (locked.current) return;
     locked.current = true; setSaving(true); setError('');

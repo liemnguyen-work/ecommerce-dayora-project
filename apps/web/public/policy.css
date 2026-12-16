@@ -1,3 +1,7 @@
+/**
+ * Kiểu trình bày dùng chung cho các trang chính sách tĩnh.
+ */
+
 :root { color-scheme: light; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: #23412e; background: #fffdf7; line-height: 1.75; }
 * { box-sizing: border-box; }
 body { margin: 0; }

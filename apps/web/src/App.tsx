@@ -1,3 +1,7 @@
+/**
+ * Khai báo các tuyến giao diện và xử lý tiêu đề, vị trí cuộn khi điều hướng.
+ */
+
 
 import { lazy, Suspense, useEffect } from 'react';
 const AccountPage = lazy(() => import('./pages/AccountPage'));
@@ -42,6 +46,9 @@ const pageTitles = [
   { path: '/admin', title: 'Quản trị - DAYORA' },
 ];
 
+/**
+ * Đồng bộ tiêu đề thẻ trình duyệt với đường dẫn hiện tại.
+ */
 function PageTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -50,6 +57,9 @@ function PageTitle() {
   return null;
 }
 
+/**
+ * Đưa trang về đầu hoặc tới phần được chỉ định khi người dùng chuyển tuyến.
+ */
 function ScrollOnNavigation() {
   const { pathname, hash } = useLocation();
 
@@ -68,6 +78,9 @@ function ScrollOnNavigation() {
 
     let frame = 0;
     const observer = new MutationObserver(() => findTarget());
+    /**
+     * Tìm phần tử đích của liên kết trong trang trước khi thực hiện cuộn.
+     */
     const findTarget = () => {
       const target = document.getElementById(id);
       if (target) {
@@ -83,6 +96,9 @@ function ScrollOnNavigation() {
   return null;
 }
 
+/**
+ * Ghép bố cục dùng chung với các tuyến khách hàng và quản trị.
+ */
 export default function App() {
   return (
     <>

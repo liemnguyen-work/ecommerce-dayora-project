@@ -1,3 +1,7 @@
+/**
+ * Các vùng quản trị danh mục, tài khoản, ưu đãi, đơn hàng, quy tắc và đánh giá.
+ */
+
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
@@ -19,9 +23,15 @@ const sections: [Section, string][] = [
   ['danh-gia', 'Đánh giá'],
 ];
 
+/**
+ * Chuẩn hóa lỗi API thành thông báo cho vùng quản trị đang thao tác.
+ */
 const errText = (error: unknown): string =>
   error instanceof Error ? error.message : 'Có lỗi xảy ra.';
 
+/**
+ * Quản lý tải dữ liệu quản trị, làm mới và loại bỏ phản hồi đã lỗi thời.
+ */
 function useLoad<T>(path: string) {
   const [result, setResult] = useState<{
     path: string;
@@ -31,6 +41,9 @@ function useLoad<T>(path: string) {
   }>({ path, data: null, error: '', loading: true });
   const version = useRef(0);
 
+  /**
+   * Tải dữ liệu theo địa chỉ API và chỉ nhận kết quả của lượt hiện tại.
+   */
   const load = useCallback(() => {
     const current = ++version.current;
     return api<T>(path)
@@ -46,6 +59,9 @@ function useLoad<T>(path: string) {
       });
   }, [path]);
 
+  /**
+   * Yêu cầu tải lại sau khi dữ liệu quản trị thay đổi.
+   */
   const reload = useCallback(() => {
     setResult({ path, data: null, error: '', loading: true });
     return load();
@@ -53,12 +69,12 @@ function useLoad<T>(path: string) {
 
   useEffect(() => {
     void load();
-    // Vô hiệu hóa phản hồi đang chờ khi đổi path hoặc rời mục.
+    // Vô hiệu hóa phản hồi đang chờ khi đổi đường dẫn hoặc rời mục.
     const invalidate = () => { version.current++; };
     return invalidate;
   }, [load]);
 
-  // Không hiển thị dữ liệu endpoint cũ trong lúc effect của path mới chưa chạy.
+  // Không hiển thị dữ liệu API cũ trong lúc hiệu ứng của đường dẫn mới chưa chạy.
   const state = result.path === path
     ? result
     : { data: null, error: '', loading: true };
@@ -93,10 +109,16 @@ const skuUseTypeLabels: Record<string, string> = {
 
 type AdminCategory = { id: string; name: string; code: string; sortOrder: number };
 
+/**
+ * Chuẩn hóa tên nhóm thành mã đường dẫn đề xuất cho biểu mẫu.
+ */
 function categorySlug(name: string): string {
   return name.trim().toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Quản lý danh sách nhóm và các thao tác tạo, sửa, xóa có kiểm tra.
+ */
 function Categories() {
   const { data, loading, error, reload } = useLoad<AdminCategory[]>('/admin/categories');
   const [name, setName] = useState('');
@@ -107,6 +129,9 @@ function Categories() {
   const [saving, setSaving] = useState(false);
   const locked = useRef(false);
 
+  /**
+   * Gửi biểu mẫu tạo hoặc sửa nhóm rồi làm mới danh sách.
+   */
   async function submit(event: FormEvent<HTMLFormElement>, id?: string) {
     event.preventDefault();
     if (locked.current) return;
@@ -154,6 +179,9 @@ function Categories() {
   </section>;
 }
 
+/**
+ * Hiển thị sản phẩm, SKU, tồn kho và các thao tác quản trị tương ứng.
+ */
 function Products() {
   const { data, error, loading, reload } = useLoad<AdminProduct[]>('/admin/products');
   const [editing, setEditing] = useState<AdminProduct | null>(null);
@@ -164,6 +192,9 @@ function Products() {
   const [saving, setSaving] = useState(false);
   const locked = useRef(false);
 
+  /**
+   * Kiểm tra biểu mẫu SKU và gửi yêu cầu tạo biến thể cho sản phẩm.
+   */
   async function createSku(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
@@ -199,6 +230,9 @@ function Products() {
     finally { locked.current = false; setSaving(false); }
   }
 
+  /**
+   * Thực hiện yêu cầu thay đổi dữ liệu sản phẩm và xử lý thông báo kết quả.
+   */
   async function mutate(path: string, body?: object) {
     if (locked.current) return;
     locked.current = true;
@@ -217,6 +251,9 @@ function Products() {
     }
   }
 
+  /**
+   * Kiểm tra các giá trị SKU rồi gửi phần cập nhật cho máy chủ xác thực lại.
+   */
   async function saveSku(event: FormEvent<HTMLFormElement>, sku: AdminProduct['skus'][number]) {
     event.preventDefault();
     if (locked.current) return;
@@ -227,6 +264,9 @@ function Products() {
     const price = Number(rawPrice);
     const stock = Number(rawStock);
     const salePrice = rawSale === '' ? null : Number(rawSale);
+    /**
+     * Kiểm tra giá trị số nguyên hợp lệ trước khi gửi biểu mẫu SKU.
+     */
     const validInt = (value: number) => Number.isInteger(value) && value >= 0 && value <= 2147483647;
     setMsg('');
     if (!rawPrice || !rawStock || !validInt(price) || !validInt(stock) || (salePrice !== null && !validInt(salePrice))) {
@@ -244,6 +284,9 @@ function Products() {
     await mutate(`/admin/skus/${encodeURIComponent(sku.id)}`, { price, salePrice, stock });
   }
 
+  /**
+   * Đổi trạng thái ẩn/hiện của sản phẩm hoặc SKU theo thao tác đã chọn.
+   */
   async function toggle(product: AdminProduct) {
     const path = `/admin/products/${encodeURIComponent(product.id)}`;
     await mutate(product.status === 'ACTIVE' ? `${path}/hide` : path,
@@ -336,6 +379,9 @@ type AdminUser = {
   createdAt: string;
 };
 
+/**
+ * Tải, lọc tài khoản theo vai trò và quản lý trạng thái hoạt động.
+ */
 function Users() {
   const { user: actor } = useAuth();
   const [q, setQ] = useState('');
@@ -353,6 +399,9 @@ function Users() {
   const [actionError, setActionError] = useState('');
   const locked = useRef(false);
 
+  /**
+   * Gửi yêu cầu đổi trạng thái tài khoản và tải lại kết quả quản trị.
+   */
   async function toggle(id: string, isActive: boolean) {
     if (locked.current) return;
     locked.current = true;
@@ -443,8 +492,14 @@ type VoucherItem = {
   status: string;
 };
 
+/**
+ * Định dạng giá trị tiền cho bảng và biểu mẫu quản trị.
+ */
 const formatPrice = (value: number) => `${value.toLocaleString('vi-VN')} đ`;
 
+/**
+ * Chuyển mốc thời gian về định dạng phù hợp với ô nhập ngày giờ.
+ */
 function localDateTime(value: string | null): string {
   if (!value) return '';
   const date = new Date(value);
@@ -452,11 +507,17 @@ function localDateTime(value: string | null): string {
   return local.toISOString().slice(0, 19);
 }
 
+/**
+ * Hiển thị biểu mẫu sửa điều kiện và giới hạn của voucher.
+ */
 function VoucherEdit({ voucher, onSaved, onClose }: { voucher: VoucherItem; onSaved: () => Promise<void>; onClose: () => void }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const lock = useRef(false);
+  /**
+   * Gửi dữ liệu voucher đã chỉnh và hiển thị lỗi nghiệp vụ nếu không được chấp nhận.
+   */
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (lock.current) return;
@@ -497,6 +558,9 @@ type DashboardData = {
   revenueByDay: { date: string; revenue: number; orders: number }[];
 };
 
+/**
+ * Tải và trình bày các chỉ số tổng quan theo khoảng thời gian.
+ */
 function Dashboard() {
   const [range, setRange] = useState({ from: '', to: '' });
   const [dateError, setDateError] = useState('');
@@ -506,6 +570,9 @@ function Dashboard() {
   if (range.to) query.set('to', range.to);
   const { data, error, loading, reload } = useLoad<DashboardData>(`/admin/dashboard${query.size ? `?${query}` : ''}`);
 
+  /**
+   * Áp dụng khoảng ngày thống kê và làm mới dữ liệu tổng quan.
+   */
   function applyRange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
@@ -586,6 +653,9 @@ function Dashboard() {
   );
 }
 
+/**
+ * Quản lý danh sách voucher và biểu mẫu tạo mã mới.
+ */
 function Vouchers() {
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
@@ -601,6 +671,9 @@ function Vouchers() {
   const [actionError, setActionError] = useState('');
   const pending = useRef(false);
 
+  /**
+   * Kiểm tra và gửi dữ liệu tạo voucher đến API quản trị.
+   */
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
@@ -659,6 +732,9 @@ function Vouchers() {
     }
   }
 
+  /**
+   * Bật hoặc tắt voucher rồi làm mới danh sách.
+   */
   async function toggle(id: string, isActive: boolean) {
     if (pending.current) return;
     pending.current = true;
@@ -745,6 +821,9 @@ function Vouchers() {
 
 type PromotionVoucher = { id: string; code: string };
 
+/**
+ * Hiển thị các trường nội dung và điều kiện của chương trình ưu đãi.
+ */
 function PromotionDetailsFields({ promotion }: { promotion?: PromotionItem }) {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(promotion?.voucherId ?? '');
@@ -772,12 +851,21 @@ type PromotionItem = {
   isActive: boolean;
 };
 
+/**
+ * Kiểm tra liên kết ưu đãi thuộc đường dẫn nội bộ hợp lệ.
+ */
 const validPromotionLink = (value: string) => /^\/(?!\/)[^\\\s\p{Cc}]*$/u.test(value);
 
+/**
+ * Quản lý biểu mẫu chỉnh nội dung, lịch hiển thị và voucher liên kết.
+ */
 function PromotionEdit({ promotion, onSaved }: { promotion: PromotionItem; onSaved: () => Promise<void> }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const lock = useRef(false);
+  /**
+   * Gửi phần chỉnh sửa ưu đãi và xử lý kết quả cập nhật từ máy chủ.
+   */
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (lock.current) return;
@@ -803,6 +891,9 @@ function PromotionEdit({ promotion, onSaved }: { promotion: PromotionItem; onSav
   </form></details>;
 }
 
+/**
+ * Quản lý các chương trình ưu đãi cùng trạng thái hiển thị.
+ */
 function Promotions() {
   const { data, error, loading, reload } = useLoad<PromotionItem[] | { items: PromotionItem[] }>('/admin/promotions');
   const [sending, setSending] = useState(false);
@@ -812,6 +903,9 @@ function Promotions() {
   const pending = useRef(false);
   const items = data ? (Array.isArray(data) ? data : data.items) : [];
 
+  /**
+   * Bật hoặc tắt chương trình ưu đãi đã chọn.
+   */
   async function toggle(id: string, isActive: boolean) {
     if (pending.current) return;
     pending.current = true;
@@ -833,6 +927,9 @@ function Promotions() {
     }
   }
 
+  /**
+   * Gửi dữ liệu tạo chương trình sau khi kiểm tra các trường biểu mẫu.
+   */
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending.current) return;
@@ -978,6 +1075,9 @@ const historyFields: Record<string, { label: string; values: Record<string, stri
 
 type OrderAction = ['status' | 'shippingStatus', string, string];
 
+/**
+ * Chọn các bước trạng thái được phép hiển thị cho đơn đang xử lý.
+ */
 function nextSteps(order: Pick<AdminOrder, 'status' | 'paymentStatus' | 'shippingStatus'>): OrderAction[] {
   const steps: OrderAction[] = [];
   if (order.status === 'PENDING_PAYMENT' && order.paymentStatus === 'PAID') {
@@ -997,13 +1097,19 @@ function nextSteps(order: Pick<AdminOrder, 'status' | 'paymentStatus' | 'shippin
   return steps;
 }
 
+/**
+ * Hiển thị dòng hàng, thanh toán và thao tác cập nhật trạng thái đơn.
+ */
 function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Promise<void> }) {
-  // Mount riêng theo ID: phản hồi của đơn đã đóng không thể ghi đè đơn mới.
+  // Khởi tạo riêng theo ID: phản hồi của đơn đã đóng không thể ghi đè đơn mới.
   const { data: detail, error, loading, reload } = useLoad<OrderDetail>(`/admin/orders/${encodeURIComponent(id)}`);
   const [sending, setSending] = useState(false);
   const [actionError, setActionError] = useState('');
   const locked = useRef(false);
 
+  /**
+   * Gửi trạng thái đích cùng trạng thái kỳ vọng để máy chủ phát hiện cập nhật đồng thời.
+   */
   async function move(field: OrderAction[0], to: string) {
     if (locked.current || !detail) return;
     if (to === 'CANCELLED' && !window.confirm(detail.paymentStatus === 'PAID'
@@ -1094,6 +1200,9 @@ function OrderDetailPanel({ id, onChanged }: { id: string; onChanged: () => Prom
   );
 }
 
+/**
+ * Hiển thị điều hướng trang theo tổng số bản ghi.
+ */
 function Pager({ page, total, size, onPage }: { page: number; total: number; size: number; onPage: (page: number) => void }) {
   const last = Math.max(1, Math.ceil(total / size));
   if (last === 1) return null;
@@ -1107,9 +1216,15 @@ function Pager({ page, total, size, onPage }: { page: number; total: number; siz
   );
 }
 
+/**
+ * Quản lý nội dung ô tìm kiếm và thao tác xác nhận bộ lọc.
+ */
 function SearchBox({ label, placeholder, maxLength, onSearch }: { label: string; placeholder: string; maxLength: number; onSearch: (value: string) => void }) {
   const [value, setValue] = useState('');
 
+  /**
+   * Áp dụng từ khóa đang nhập vào danh sách quản trị.
+   */
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onSearch(value);
@@ -1127,6 +1242,9 @@ function SearchBox({ label, placeholder, maxLength, onSearch }: { label: string;
   );
 }
 
+/**
+ * Kết hợp bộ lọc, phân trang và vùng chi tiết khi quản lý đơn.
+ */
 function Orders() {
   const [filter, setFilter] = useState('');
   const [q, setQ] = useState('');
@@ -1234,6 +1352,9 @@ type RuleSetHeader = {
 const ruleSetStatus = { DRAFT: 'Nháp', PUBLISHED: 'Đang dùng', ARCHIVED: 'Lưu trữ' };
 const ruleScenarios: Record<string, string> = { PICNIC: 'Dã ngoại', DATE: 'Hẹn hò', BEACH: 'Đi biển' };
 
+/**
+ * Hiển thị chi tiết phiên bản quy tắc, sửa bản nháp và phát hành khi được phép.
+ */
 function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Promise<void> }) {
   const { data: current, loading, error, reload } = useLoad<RuleSetHeader & { rules: Rule[]; logs: { id: string; actorId: string; action: string; diff: unknown; createdAt: string }[] }>(
     `/admin/rulesets/${encodeURIComponent(id)}`,
@@ -1247,6 +1368,9 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
   const saveLock = useRef(false);
   const rules = editedRules ?? current?.rules ?? [];
 
+  /**
+   * Chuyển quy tắc sang dạng có thể chỉnh trong biểu mẫu bản nháp.
+   */
   function edit(index: number, patch: Partial<Rule>) {
     if (current?.status !== 'DRAFT' || saveLock.current) return;
     setEditedRules(previous => (previous ?? current.rules).map((rule, i) => i === index ? { ...rule, ...patch } : rule));
@@ -1255,6 +1379,9 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
     setSaveError('');
   }
 
+  /**
+   * Kiểm tra dữ liệu quy tắc rồi gửi cập nhật kèm thông tin phiên bản kỳ vọng.
+   */
   async function save() {
     if (current?.status !== 'DRAFT' || saveLock.current) return;
     if (rules.some(rule => !Number.isInteger(rule.perPerson) || rule.perPerson < 1)) {
@@ -1282,6 +1409,9 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
     }
   }
 
+  /**
+   * Gửi yêu cầu phát hành bản nháp và tải lại trạng thái phiên bản.
+   */
   async function publish() {
     if (current?.status !== 'DRAFT' || saveLock.current || dirty) return;
     if (!window.confirm(`Phát hành phiên bản ${current.version}? Lượt tạo bộ tiếp theo sẽ dùng bản này.`)) return;
@@ -1298,7 +1428,7 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
       setPublishing(false);
       return;
     }
-    // Tải lại cả chi tiết và chip để nhận trạng thái do backend quyết định.
+    // Tải lại cả chi tiết và nhãn để nhận trạng thái do máy chủ quyết định.
     await reload();
     await onPublished();
     saveLock.current = false;
@@ -1359,6 +1489,9 @@ function RuleSetDetail({ id, onPublished }: { id: string; onPublished: () => Pro
   );
 }
 
+/**
+ * Liệt kê các phiên bản quy tắc và điều phối tạo bản nháp mới.
+ */
 function RuleSets() {
   const { data, error, loading, reload } = useLoad<RuleSetHeader[]>('/admin/rulesets');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -1367,6 +1500,9 @@ function RuleSets() {
   const [publishMessage, setPublishMessage] = useState('');
   const createLock = useRef(false);
 
+  /**
+   * Tạo bản nháp từ nội dung được chọn để phát triển phiên bản kế tiếp.
+   */
   async function newDraft() {
     if (createLock.current) return;
     createLock.current = true;
@@ -1425,6 +1561,9 @@ function RuleSets() {
 
 type AdminReview = { id: string; productId: string; rating: number; comment: string | null; createdAt: string; user: { fullName: string } };
 
+/**
+ * Tải và hiển thị đánh giá sản phẩm cho quản trị viên.
+ */
 function Reviews() {
   const { data, error, loading, reload } = useLoad<AdminReview[]>('/admin/reviews');
   const { data: products } = useLoad<AdminProduct[]>('/admin/products');
@@ -1433,6 +1572,9 @@ function Reviews() {
   const [actionError, setActionError] = useState('');
   const locked = useRef(false);
 
+  /**
+   * Xác nhận và gửi yêu cầu xóa đánh giá, sau đó làm mới danh sách.
+   */
   async function remove(review: AdminReview) {
     if (locked.current || !window.confirm('Xóa đánh giá này? Thao tác không thể hoàn tác.')) return;
     locked.current = true; setDeleting(true); setMessage(''); setActionError('');
@@ -1451,6 +1593,9 @@ function Reviews() {
   </div>;
 }
 
+/**
+ * Kiểm tra vai trò quản trị và chọn vùng nội dung theo điều hướng.
+ */
 export default function AdminPage() {
   const { user, loading } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -1465,7 +1610,7 @@ export default function AdminPage() {
     );
   }
 
-  // Chỉ mount nội dung quản trị sau khi xác nhận quyền.
+  // Chỉ khởi tạo nội dung quản trị sau khi xác nhận quyền.
   if (user?.role !== 'ADMIN') {
     return (
       <main className="admin-page">

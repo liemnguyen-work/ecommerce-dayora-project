@@ -1,3 +1,7 @@
+/**
+ * Bố cục, hình ảnh, hỏi đáp và điều chỉnh màn hình nhỏ của trang giới thiệu.
+ */
+
 .about-page { width: 90%; max-width: 1720px; margin: auto; padding: 48px 0 96px; color: #23412e; }
 .about-page section { min-width: 0; }
 .about-page h1, .about-page h2, .about-page h3 { font-weight: 800; }
@@ -40,7 +44,7 @@
 @media (max-width: 1100px) { .about-hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 36px; } .about-team { grid-template-columns: 1fr; gap: 28px; } .about-split { gap: 36px; } }
 @media (max-width: 767px) { .about-page { width: calc(100% - 36px); padding-top: 32px; } .about-hero { grid-template-columns: 1fr; gap: 28px; margin-bottom: 48px; } .about-logo { width: 170px; } .about-hero h1 { font-size: clamp(2rem, 7.6vw, 3rem); } .about-split, .about-faq { grid-template-columns: 1fr; gap: 28px; } .about-split, .about-promises, .about-team { margin-bottom: 56px; } .promise-grid { grid-template-columns: 1fr; gap: 14px; } .promise-card { padding: 24px; } .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .team-card { padding: 18px 16px; } .about-faq details { padding: 18px; } }
 
-/* Reference FAQ: native buttons, explicit state and animated answer height. */
+/* Hỏi đáp dùng nút HTML, trạng thái mở rõ ràng và hiệu ứng thay đổi chiều cao câu trả lời. */
 .about-faq-item { overflow: hidden; padding: 18px 24px; border-radius: 20px; background: #f5f2e8; transition: box-shadow 180ms ease, background 180ms ease; }
 .about-faq-item > button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: #23412e; text-align: left; font: inherit; cursor: pointer; }
 .about-faq-plus { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fffdf7; font-weight: 700; transition: transform 220ms ease, background 220ms ease; }

@@ -1,3 +1,7 @@
+/**
+ * Trang danh sách sản phẩm với tìm kiếm, bộ lọc, sắp xếp và trạng thái tải.
+ */
+
 import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/catalog/ProductCard';
@@ -6,6 +10,9 @@ import { catalogQuery, type CatalogResult, type Category } from '../lib/catalog'
 import '../catalog.css';
 import './catalog-page.css';
 
+/**
+ * Đồng bộ bộ lọc với truy vấn và hiển thị danh mục theo phản hồi API.
+ */
 export default function CatalogPage() {
   const navigate = useNavigate();
   const [aiError, setAiError] = useState('');
@@ -22,6 +29,9 @@ export default function CatalogPage() {
 
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)');
+    /**
+     * Cập nhật trường bộ lọc đang thao tác và quản lý trạng thái lọc tương ứng.
+     */
     const onChange = (event: MediaQueryListEvent) => setFiltersOpen(event.matches);
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
@@ -47,11 +57,17 @@ export default function CatalogPage() {
     return () => { active = false; };
   }, [query, retryCount]);
 
+  /**
+   * Thực hiện lại lượt tải danh mục bị lỗi.
+   */
   function retry() {
     setLoading(true);
     setRetryCount((count) => count + 1);
   }
 
+  /**
+   * Áp dụng bộ lọc hiện tại và cập nhật truy vấn danh mục.
+   */
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const next = catalogQuery(new FormData(event.currentTarget));
@@ -65,6 +81,9 @@ export default function CatalogPage() {
     setParams(next);
   }
 
+  /**
+   * Đưa các bộ lọc về trạng thái ban đầu.
+   */
   function clearFilters() {
     if (!query) return;
     setFormError('');

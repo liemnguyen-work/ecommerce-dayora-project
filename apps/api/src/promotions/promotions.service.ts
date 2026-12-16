@@ -1,10 +1,21 @@
+/**
+ * Ưu đãi công khai và thông tin voucher liên kết theo điều kiện hiển thị.
+ */
+
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class PromotionsService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  /**
+   * Tìm chương trình đang được phép hiển thị và lấy thông tin voucher liên kết để trình bày điều
+   * kiện áp dụng.
+   */
   async detail(id: string) {
     const now = new Date();
     const promotion = await this.prisma.promotion.findFirst({
@@ -30,6 +41,9 @@ export class PromotionsService {
       startsAt: voucher.startsAt, endsAt: voucher.endsAt, available } };
   }
 
+  /**
+   * Lấy các chương trình đang hoạt động, đúng khoảng thời gian và thứ tự hiển thị.
+   */
   list() {
     const now = new Date();
     return this.prisma.promotion.findMany({

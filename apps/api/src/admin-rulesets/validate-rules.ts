@@ -1,3 +1,7 @@
+/**
+ * Kiểm tra cấu trúc và ràng buộc của bộ quy tắc trước khi lưu hoặc phát hành.
+ */
+
 export type RuleValidationError = {
   path: string;
   message: string;
@@ -5,6 +9,10 @@ export type RuleValidationError = {
 
 const SCENARIOS = ['PICNIC', 'DATE', 'BEACH'] as const;
 
+/**
+ * Kiểm tra tình huống, công dụng, định mức và dữ liệu bắt buộc của từng quy tắc để loại bộ không
+ * hợp lệ.
+ */
 export function validateRules(
   value: unknown,
 ): RuleValidationError[] {

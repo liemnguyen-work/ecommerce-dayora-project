@@ -1,3 +1,7 @@
+/**
+ * Thẻ sản phẩm, ảnh, giá bán và thao tác thêm nhanh vào giỏ.
+ */
+
 import { forwardRef, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatPrice, type Product } from '../../lib/catalog';
@@ -7,6 +11,9 @@ import '../../catalog.css';
 import { cardSku, discountLabel, hasSale } from '../../lib/product-price';
 import './product-discount.css';
 
+/**
+ * Hiển thị ảnh sản phẩm và xử lý trường hợp ảnh không tải được.
+ */
 function ProductImage({ src, alt }: { src?: string | null; alt: string }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   return (
@@ -17,6 +24,9 @@ function ProductImage({ src, alt }: { src?: string | null; alt: string }) {
 }
 
 const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string; showFrom?: boolean; quickAdd?: boolean; disabled?: boolean; onQuickAdd?: (product: Product) => Promise<void>; appearance?: 'default' | 'catalog' | 'shelf' }>(
+  /**
+   * Chọn SKU hiển thị, trình bày giá gốc/giảm và cung cấp liên kết chi tiết cùng nút thêm vào giỏ.
+   */
   function ProductCard({ product, search = '', showFrom = false, quickAdd = false, disabled = false, onQuickAdd, appearance = 'default' }, ref) {
     const { user, loading } = useAuth();
     const navigate = useNavigate();
@@ -30,6 +40,9 @@ const ProductCard = forwardRef<HTMLElement, { product: Product; search?: string;
     const discounted = sku && hasSale(sku);
     const badge = sku && discountLabel(sku);
 
+    /**
+     * Kiểm tra phiên đăng nhập và SKU khả dụng trước khi gửi yêu cầu thêm nhanh.
+     */
     async function quickAddToCart() {
       if (locked.current || disabled) return;
       if (product.skus.length !== 1) { navigate(productPath); return; }

@@ -44,7 +44,7 @@ function mockCart(price: number, warnings: unknown[] = []) {
 }
 
 async function preview(dto: Record<string, unknown>) {
-  // Import khi chạy test để test vẫn được thu thập
+  // Nạp khi chạy kiểm thử để các ca vẫn được thu thập
   // ngay cả khi OrdersService chưa được tạo.
   let module: typeof import('./orders.service.js');
 

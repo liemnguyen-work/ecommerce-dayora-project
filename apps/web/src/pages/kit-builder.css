@@ -1,4 +1,8 @@
-/* Kit Builder uses a compact three-column layout. */
+/**
+ * Biểu mẫu nhu cầu, các dòng bộ đồ, số lượng và bảng tổng tiền.
+ */
+
+/* Kit Builder bố trí gọn thành ba cột trên màn hình đủ rộng. */
 .kit-page { max-width: 1500px; margin: auto; padding: 32px 24px 72px; color: #23412e; }
 .kit-page *, .kit-page *::before, .kit-page *::after { box-sizing: border-box; }
 .kit-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
@@ -143,7 +147,7 @@
   .kit-form input[type=number] { min-height: 44px; }
 }
 
-/* The limit is explained outside the disabled button, including on touch screens. */
+/* Hiển thị giải thích giới hạn bên ngoài nút bị khóa để người dùng màn hình cảm ứng vẫn đọc được. */
 .kit-quantity-decrease { display: inline-flex; }
 .kit-quantity-decrease:has(button:disabled) { cursor: help; }
 .kit-quantity-explanation { grid-column: 1 / -1; min-width: 0; padding: 9px 12px; border: 1px solid #d8e1cc; border-radius: 12px; background: #edf2e5; color: #23412e; }

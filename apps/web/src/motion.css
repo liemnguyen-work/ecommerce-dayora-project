@@ -1,3 +1,7 @@
+/**
+ * Hiệu ứng chuyển động dùng chung và xử lý tùy chọn giảm chuyển động.
+ */
+
 /* Các hiệu ứng dùng chung có thể áp dụng cho thành phần cần chuyển động. */
 @keyframes dayora-fade-in {
   from { opacity: 0; }

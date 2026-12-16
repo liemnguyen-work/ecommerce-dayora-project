@@ -1,3 +1,7 @@
+/**
+ * Giới hạn đăng nhập theo IP và email, có khóa xử lý các yêu cầu đồng thời.
+ */
+
 import { HttpException, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Request, Response } from 'express';
 const WINDOW_MS = 15 * 60 * 1000;
@@ -8,6 +12,9 @@ const MAX_ENTRIES = 10000;
 type AttemptState = { failures: number; startedAt: number; blockedUntil?: number };
 
 export class LoginRateLimitException extends HttpException {
+  /**
+   * Khởi tạo lỗi có mã hoặc dữ liệu cần thiết để bên gọi phân biệt và xử lý đúng trường hợp.
+   */
   constructor(readonly retryAfterSeconds: number) {
     super('Quá nhiều lần thử đăng nhập. Vui lòng thử lại sau.', 429);
   }
@@ -17,6 +24,9 @@ export class LoginRateLimitException extends HttpException {
 export class AuthRateLimit {
   private readonly attempts = new Map<string, AttemptState>();
   private readonly queues = new Map<string, Promise<void>>();
+/**
+ * Xử lý tác vụ theo khóa IP/email để các lần thử đồng thời không vượt giới hạn đếm.
+ */
 async run<T>(
   req: Request,
   res: Response,

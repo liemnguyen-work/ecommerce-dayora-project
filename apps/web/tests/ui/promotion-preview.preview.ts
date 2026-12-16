@@ -1,4 +1,4 @@
-// Runs ONLY against the explicitly started in-memory preview. No production/QA data.
+// Chỉ chạy trên bản xem trước trong bộ nhớ đã được mở riêng, giữ nguyên dữ liệu website và QA.
 import { test, expect } from '@playwright/test';
 const id = '0d3797d7-c916-4e43-aead-0667f73ad032';
 test('local preview connects admin and public services and displays the reviewed sale data', async ({ page, request }, info) => {

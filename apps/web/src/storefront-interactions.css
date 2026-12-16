@@ -1,4 +1,8 @@
-/* Visual feedback on the public storefront only. No admin/checkout selectors. */
+/**
+ * Trạng thái rê chuột, nhấn và lấy nét cho các thành phần mua sắm.
+ */
+
+/* Phản hồi tương tác cho giao diện cửa hàng công khai, giữ phạm vi định dạng quản trị và checkout riêng. */
 .site-header :is(a, button), .home-hero-actions a, .home-hero-skip, .home-hero-kit a,
 .catalog-page :is(button, .catalog-card__detail), .about-action, .about-faq summary,
 .promotion-page :is(button, .promotion-primary), .home-sections :is(button, .home-shelf-more, .home-cta__actions a) {

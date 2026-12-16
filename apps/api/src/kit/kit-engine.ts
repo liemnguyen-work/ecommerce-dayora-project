@@ -1,3 +1,7 @@
+/**
+ * Bộ tính toán Kit thuần: nhu cầu, đồ mang sẵn, sức chứa, tồn kho và ngân sách.
+ */
+
 import { shippingFee as calculateShippingFee, type ShippingRate } from '../pricing/shipping.js';
 export interface KitInput {
   scenario: string;
@@ -42,21 +46,28 @@ const useTypeLabels: Record<string, string> = {
   tissue: 'Khăn giấy',
   trash_bag: 'Túi thu gom rác',
 };
+/**
+ * Chọn SKU đang hoạt động, đúng công dụng và tình huống của quy tắc trước khi tính khả năng đáp
+ * ứng.
+ */
 export function eligible(rule: KitRule, skus: KitSku[]): KitSku[] {
   return skus.filter((sku) => sku.useType === rule.useType && sku.scenarios.includes(rule.scenario) && sku.status === 'ACTIVE' &&
     (rule.mode === 'shared' ? (sku.capacityPeople ?? 0) : sku.unitQty) > 0 && sku.stock - sku.reserved > 0);
 }
 
 export class KitAdjustmentError extends Error {
+  /**
+   * Khởi tạo lỗi có mã hoặc dữ liệu cần thiết để bên gọi phân biệt và xử lý đúng trường hợp.
+   */
   constructor(public readonly ruleId: string, message: string, public readonly overBy?: number) {
     super(message);
     this.name = 'KitAdjustmentError';
   }
 }
 
-/** Compute the kit from the provided rules and stock snapshot. */
+/** Tính bộ đồ dùng theo quy tắc và dữ liệu tồn kho, trừ vật dụng đã có trước khi xác định lượng cần mua. */
 export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku[], shippingRate: ShippingRate) {
-  // Compare an explicit replacement with the kit supplied before the change.
+  // Đối chiếu yêu cầu đổi món với bộ trước khi thay đổi để phát hiện tác động tới ngân sách.
   const beforeChange: { total: number; lines: Array<{ ruleId: string; sku: KitSku | null; quantity: number }> } | undefined = input.change
     ? buildKitSnapshot({ ...input, change: undefined }, rules, skus, shippingRate)
     : undefined;
@@ -91,7 +102,13 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
         .filter((item) => item.useType === rule.useType)
         .reduce((total, item) => total + (item.quantity ?? 0) * (rule.mode === 'shared' ? (item.capacityPeople ?? 0) : 1), 0);
       const toBuy = Math.max(0, required - owned);
+      /**
+       * Quy đổi một SKU thành sức chứa theo người hoặc số đơn vị sử dụng theo kiểu quy tắc.
+       */
       const unitCapacity = (sku: KitSku) => rule.mode === 'shared' ? sku.capacityPeople ?? 0 : sku.unitQty;
+      /**
+       * Làm tròn lên số lượng phải mua để đáp ứng phần nhu cầu còn thiếu của hạng mục.
+       */
       const needed = (sku: KitSku) => Math.ceil(toBuy / unitCapacity(sku));
       const candidates = eligible(rule, skus).filter((sku) =>
         sku.stock - sku.reserved - (used.get(sku.id) ?? 0) >= needed(sku),
@@ -142,7 +159,7 @@ export function buildKitSnapshot(input: KitInput, rules: KitRule[], skus: KitSku
     });
 
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
-  // The actual shipping charge depends on the delivery address at checkout.
+  // Phí giao hàng thực tế phụ thuộc địa chỉ được xác nhận tại bước checkout.
   const shippingFee = calculateShippingFee({ ...shippingRate, freeFromValue: null }, subtotal);
   const total = subtotal + shippingFee;
   if (input.change && input.budget !== undefined && beforeChange && total > input.budget && total > beforeChange.total) {

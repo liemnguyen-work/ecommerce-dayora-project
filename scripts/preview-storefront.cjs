@@ -1,4 +1,9 @@
-// Local preview only: no .env, database, payment, or outside write is used.
+/**
+ * Máy chủ xem thử giao diện bằng dữ liệu trong bộ nhớ, không ghi cơ sở dữ liệu hay thanh toán
+ * thật.
+ */
+
+// Bản xem trước cục bộ dùng dữ liệu tạm, giữ nguyên .env, database, thanh toán và dữ liệu bên ngoài.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -13,6 +18,9 @@ const { PromotionDto } = require(path.join(root, 'apps/api/dist/promotions/admin
 const { PromotionsService } = require(path.join(root, 'apps/api/dist/promotions/promotions.service.js'));
 const { AdminPromotionsService } = require(path.join(root, 'apps/api/dist/promotions/admin-promotions.service.js'));
 const { CatalogService } = require(path.join(root, 'apps/api/dist/catalog/catalog.service.js'));
+/**
+ * Chuyển dữ liệu TypeScript thành đối tượng trong ngữ cảnh chạy riêng để phục vụ xem thử.
+ */
 function evaluate(source) {
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const context = { exports: {} }; vm.runInNewContext(code, context); return context.exports;
@@ -20,12 +28,18 @@ function evaluate(source) {
 const seed = fs.readFileSync(path.join(root, 'apps/api/prisma/seed.ts'), 'utf8');
 const tree = ts.createSourceFile('seed.ts', seed, ts.ScriptTarget.Latest, true);
 let sourceItems;
+/**
+ * Tìm mảng dữ liệu danh mục trong cây cú pháp của tệp seed.
+ */
 function visit(node) { if (ts.isVariableDeclaration(node) && node.name.getText(tree) === 'items') sourceItems = node.initializer.getText(tree); ts.forEachChild(node, visit); }
 visit(tree); if (!sourceItems) throw new Error('Missing seed item array');
 const items = evaluate('export const items = ' + sourceItems).items;
 const salePrices = evaluate(fs.readFileSync(path.join(root, 'apps/api/prisma/picnic-sale-prices.ts'), 'utf8')).picnicSalePrices;
 const categoryNames = { TM: 'Thảm picnic', BL: 'Bình nước và ly', HD: 'Hộp đựng thực phẩm', GN: 'Túi giữ nhiệt', VS: 'Vật dụng vệ sinh', PK: 'Phụ kiện tiện ích' };
 const categories = Object.entries(categoryNames).map(([code, name], index) => ({ id: 'preview-category-' + code, code, name, sortOrder: index }));
+/**
+ * Chuẩn hóa tên thành slug cho dữ liệu xem thử.
+ */
 const slugify = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const grouped = new Map();
 for (const item of items) {
@@ -47,7 +61,13 @@ for (const proposal of extraPromotions) {
   if (!voucher || !products.some(product => product.category.code === new URL(content.linkUrl, 'http://preview.local').searchParams.get('category'))) throw new Error('Campaign data not linked');
   promotions.push({ ...content, voucherId: voucher.id, startsAt: voucher.startsAt, endsAt: voucher.endsAt, isActive: true });
 }
+/**
+ * Ghép chương trình ưu đãi với voucher tương ứng trong bộ nhớ.
+ */
 const hydrate = row => row ? { ...row, voucher: vouchers.find(v => v.id === row.voucherId) ?? null } : null;
+/**
+ * Kiểm tra chương trình đang bật và nằm trong thời gian hiển thị.
+ */
 const active = row => row.isActive && (!row.startsAt || row.startsAt <= new Date()) && (!row.endsAt || row.endsAt > new Date());
 const prisma = {
   promotion: {
@@ -70,12 +90,24 @@ const prisma = {
 const publicPromotions = new PromotionsService(prisma);
 const adminPromotions = new AdminPromotionsService(prisma);
 const catalog = new CatalogService(prisma);
-// Disposable cart for visual preview of add feedback. No checkout/payment writes.
+// Giỏ tạm phục vụ xem phản hồi thêm hàng, giữ nguyên dữ liệu checkout và thanh toán.
 const previewCart = [];
+/**
+ * Tạo dữ liệu giỏ cùng tổng tiền từ các dòng xem thử trong bộ nhớ.
+ */
 const cartSnapshot = () => ({ items: previewCart.map(row => ({ ...row, lineTotal: row.quantity * row.sku.effectivePrice })), subtotal: previewCart.reduce((sum, row) => sum + row.quantity * row.sku.effectivePrice, 0), warnings: [] });
 const adminUser = { id: 'preview-admin', email: 'preview-admin@dayora.local', fullName: 'Quản trị bản xem thử', role: 'ADMIN', isActive: true };
+/**
+ * Gửi phản hồi JSON không lưu bộ nhớ đệm cho API xem thử.
+ */
 function reply(res, code, value) { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(value)); }
+/**
+ * Đọc JSON đầu vào và từ chối nội dung vượt giới hạn dung lượng.
+ */
 async function body(req) { let text = ''; for await (const part of req) { text += part; if (text.length > 100000) throw new Error('Dữ liệu quá lớn'); } return text ? JSON.parse(text) : {}; }
+/**
+ * Điều phối API mô phỏng và từ chối các thao tác ghi dữ liệu thật.
+ */
 async function request(req, res) {
   const url = new URL(req.url, 'http://127.0.0.1:4181');
   try {
@@ -124,7 +156,14 @@ async function request(req, res) {
   const { createServer } = await import(pathToFileURL(webRequire.resolve('vite')));
   const server = await createServer({ envDir: false, cacheDir: path.join(root, 'node_modules/.vite-promotion-local-preview'), root: path.join(root, 'apps/web'), configFile: path.join(root, 'apps/web/vite.config.ts'),
     server: { host: '127.0.0.1', port: 4181, strictPort: true },
-    plugins: [{ name: 'promotion-preview-only', configureServer(server) { server.middlewares.use('/api', (req, res) => { void request(req, res); }); },
+    plugins: [{ name: 'promotion-preview-only',
+      /**
+       * Đăng ký API mô phỏng với máy chủ Vite tại localhost.
+       */
+      configureServer(server) { server.middlewares.use('/api', (req, res) => { void request(req, res); }); },
+      /**
+       * Chèn nhãn nhận diện bản xem thử và dành chỗ cho nhãn ở cuối màn hình.
+       */
       transformIndexHtml() { return [{ tag: 'script', injectTo: 'body', children: "const b=document.createElement('div');b.textContent='BẢN XEM THỬ LOCAL • Dữ liệu mẫu riêng • Quản trị mẫu • Không thay đổi website thật';b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:99999;padding:8px 12px;background:#fff0cd;color:#633c0b;text-align:center;font:12px/1.5 system-ui;pointer-events:none';document.body.append(b);document.body.style.paddingBottom='42px';document.documentElement.style.setProperty('--preview-banner-space','42px');" }]; },
     }],
   });

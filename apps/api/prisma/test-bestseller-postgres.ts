@@ -303,7 +303,7 @@ assert.equal(
       return order;
     }
 
-    // PG01: No orders exist for the test products.
+    // PG01: các sản phẩm thử chưa có đơn hàng.
     assert.deepEqual(
       await rankingIds(),
       fallbackIds,
@@ -314,7 +314,7 @@ assert.equal(
       'no orders: featured, createdAt DESC, id ASC',
     );
 
-    // PG02: Unpaid orders must not contribute.
+    // PG02: đơn chưa thanh toán không được tính vào số lượng bán.
     await createOrder(
       'unpaid',
       'UNPAID',
@@ -333,7 +333,7 @@ assert.equal(
       'unpaid orders do not contribute',
     );
 
-    // PG03: Cancelled paid orders must not contribute.
+    // PG03: loại đơn đã hủy dù đã có thanh toán.
     await createOrder(
       'cancelled',
       'PAID',
@@ -352,7 +352,7 @@ assert.equal(
       'cancelled paid orders do not contribute',
     );
 
-    // PG04: Old, future, failed and expired orders.
+    // PG04: kiểm tra đơn ngoài khoảng thời gian, thanh toán lỗi và hết hạn.
     await createOrder(
       'outside-window',
       'PAID',
@@ -395,8 +395,8 @@ assert.equal(
       'outside-window, future, failed and expired excluded',
     );
 
-    // PG05: Count valid sales across multiple SKUs,
-    // including historical sales of inactive SKUs.
+    // PG05: cộng số lượng bán hợp lệ của nhiều SKU,
+    // bao gồm lịch sử bán của SKU hiện đã ngừng hoạt động.
     await createOrder(
       'valid-normal',
       'PAID',
@@ -432,7 +432,7 @@ assert.equal(
       'quantity aggregation: 15 > 12 > 0; inactive historical SKU included',
     );
 
-    // PG06: Equal positive quantities.
+    // PG06: kiểm tra thứ tự khi số lượng bán dương bằng nhau.
     await createOrder(
       'equal-sales',
       'PAID',
@@ -455,7 +455,7 @@ assert.equal(
       'equal positive sales use featured, createdAt and id',
     );
 
-    // PG07: Limit is applied after ranking.
+    // PG07: giới hạn số kết quả sau khi xếp hạng.
     const limited = await getRanking(2);
 
     assert.equal(limited.total, 4);
@@ -476,7 +476,7 @@ assert.equal(
       'limit after ranking, total preserved, createdAt returned',
     );
 
-    // PG08: Admin creates a product without createdAt.
+    // PG08: quản trị tạo sản phẩm mà không truyền createdAt.
     const lowerBound = Date.now() - 2000;
 
     const created = await admin.createProduct({
@@ -506,7 +506,7 @@ assert.equal(
       'new product receives default createdAt',
     );
 
-    // PG09: Admin update must preserve createdAt.
+    // PG09: cập nhật sản phẩm phải giữ thời điểm tạo createdAt.
     await delay(1100);
 
     const edited = await admin.updateProduct(
@@ -533,7 +533,7 @@ assert.equal(
       'Admin edit preserves original createdAt',
     );
 
-    // PG10: Original product data is untouched.
+    // PG10: dữ liệu sản phẩm ban đầu được giữ nguyên.
     const currentOriginalProducts =
       await db.product.findMany({
         where: {

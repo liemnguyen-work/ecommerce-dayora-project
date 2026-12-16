@@ -1,3 +1,7 @@
+/**
+ * Lập bản xem trước và áp dụng nội dung sản phẩm với cơ chế đối chiếu dữ liệu gốc.
+ */
+
 import {
   Prisma,
   type PrismaClient,
@@ -49,6 +53,9 @@ const productSelect = {
   guide: true,
 } satisfies Prisma.ProductSelect;
 
+/**
+ * So sánh mô tả và hướng dẫn để chỉ lập thay đổi cho nội dung thực sự khác.
+ */
 function sameContent(
   first: ContentValues,
   second: ContentValues,
@@ -59,6 +66,9 @@ function sameContent(
   );
 }
 
+/**
+ * Đọc các trường sản phẩm cần cho bước đối chiếu nội dung.
+ */
 async function readProducts(client: ContentReader) {
   const expected = getProductContents();
 
@@ -107,6 +117,9 @@ async function readProducts(client: ContentReader) {
   });
 }
 
+/**
+ * Lập danh sách nội dung trước/sau và thông tin đích để duyệt trước khi ghi.
+ */
 export async function createContentPreview(
   database: ProductContentDatabase,
   target: string,
@@ -154,6 +167,9 @@ export async function createContentPreview(
   };
 }
 
+/**
+ * Kiểm tra cấu trúc và phạm vi bản xem trước, từ chối dữ liệu không đúng kế hoạch.
+ */
 export function validatePreview(
   preview: ContentPreview,
   target: string,
@@ -220,6 +236,9 @@ export function validatePreview(
   }
 }
 
+/**
+ * Đối chiếu lại nội dung hiện tại với bản đã duyệt trước khi ghi cập nhật trong giao dịch.
+ */
 export async function applyContentPreview(
   database: ProductContentDatabase,
   preview: ContentPreview,
@@ -236,8 +255,8 @@ export async function applyContentPreview(
         (item) => item.slug,
       );
 
-      // Lock all target products in a stable order.
-      // The locks are released when the transaction ends.
+      // Khóa các sản phẩm đích theo thứ tự ổn định để giảm nguy cơ khóa chéo.
+      // Các khóa được giải phóng khi giao dịch kết thúc.
       await tx.$queryRaw`
         SELECT "id"
         FROM "public"."Product"
@@ -252,7 +271,7 @@ export async function applyContentPreview(
         rows.map((row) => [row.slug, row]),
       );
 
-      // Validate all 26 products before any write.
+      // Kiểm tra đủ 26 sản phẩm trước khi thực hiện lần ghi đầu tiên.
       for (const entry of preview.products) {
         const current = bySlug.get(entry.slug);
 
@@ -277,7 +296,7 @@ export async function applyContentPreview(
           continue;
         }
 
-        // Compare-and-set: never overwrite newer content.
+        // So sánh trước khi ghi để giữ nguyên nội dung đã được cập nhật sau bản xem trước.
         const result = await tx.product.updateMany({
           where: {
             id: entry.id,

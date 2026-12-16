@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+/**
+ * Điểm chạy kiểm tra đối chiếu mô hình và tuyến API với hợp đồng tài liệu.
+ */
+
 // So apps/api với API-CONTRACT.md.
 // Dùng: node tools/contract-check.mjs [apps/api] [--contract docs/API-CONTRACT.md] [--strict-routes]
 // Thoát mã 1 nếu có "lỗi"; "ghi chú" chỉ để xem.
@@ -24,7 +28,13 @@ const onlyModels = list('--models');
 const onlyRoutes = list('--routes');
 const strictRoutes = args.includes('--strict-routes');
 const actual = { ...parseSchema(apiDir), routes: parseRoutes(apiDir) };
+/**
+ * Lấy giá trị của tùy chọn dòng lệnh được chỉ định.
+ */
 const pick = (obj, keys) => Object.fromEntries(Object.entries(obj).filter(([k]) => keys.includes(k)));
+/**
+ * Kiểm tra đường dẫn API có thuộc phạm vi cần đối chiếu hay không.
+ */
 const inScope = (r) => onlyRoutes.some((p) => r.split(' ')[1] === p || r.split(' ')[1].startsWith(p + '/'));
 
 if (onlyModels) {

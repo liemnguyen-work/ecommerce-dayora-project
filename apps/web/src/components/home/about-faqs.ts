@@ -1,4 +1,8 @@
-// Public copy matched to the reference and existing DAYORA pricing/auth/kit behavior.
+/**
+ * Dữ liệu câu hỏi và câu trả lời của trang giới thiệu.
+ */
+
+// Nội dung hỏi đáp phản ánh cách DAYORA xử lý giá, đăng nhập và tạo bộ đồ dùng.
 export const aboutFaqs = [
   { question: 'Phí giao hàng bao nhiêu?', answer: 'Nội thành TP.HCM 20.000đ, ngoại thành 30.000đ, tỉnh khác 40.000đ. Miễn phí giao trong TP.HCM khi tiền hàng sau giảm từ 500.000đ. Khi chưa nhập địa chỉ, giỏ hàng tạm tính 30.000đ.' },
   { question: 'Một đơn dùng được mấy mã giảm giá?', answer: 'Mỗi đơn dùng được 1 voucher, cộng thêm giá sale có sẵn trên sản phẩm. Voucher tính trên tiền hàng sau sale, không tính trên phí giao.' },

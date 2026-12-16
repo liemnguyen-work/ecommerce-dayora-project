@@ -9,7 +9,7 @@ import { CatalogService } from './catalog.service.js';
 import { CatalogController } from './catalog.controller.js';
 import { CatalogModule } from './catalog.module.js';
 
-// Thay PrismaService trong kiểm thử module, không mở kết nối database.
+// Thay PrismaService trong kiểm thử mô-đun, không mở kết nối cơ sở dữ liệu.
 vi.mock('../prisma/prisma.service.js', () => ({
   PrismaService: class PrismaService {},
 }));

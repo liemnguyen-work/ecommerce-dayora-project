@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// Actual React UI with a local, per-test API stub. NOT deployed/DB evidence.
+// Chạy giao diện React thật với API giả lập cục bộ theo từng ca, tách biệt với minh chứng triển khai và database.
 const category = { id: 'c1', name: 'Đồ picnic thử', code: 'picnic-test', sortOrder: 0 };
 const sku = (id: string) => ({ id, code: 'DAY-TM-001', color: 'Xanh', unit: 'cái', unitQty: 1, useType: 'seating', capacityPeople: 4, price: 89000, salePrice: 79000, effectivePrice: 79000, stock: 5, reserved: 2, availableStock: 3, inStock: true, imageUrl: null, status: 'ACTIVE' });
 const product = (id: string, name: string) => ({ id, name, slug: id, categoryId: 'c1', category, description: 'Dữ liệu giả cho test local', guide: 'Dùng ngoài trời', material: 'Vải', scenarios: ['PICNIC'], status: 'ACTIVE', isFeatured: false, createdAt: '2026-12-13T00:00:00Z', minPrice: 79000, skus: [sku(id + '-sku')] });

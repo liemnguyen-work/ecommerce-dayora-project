@@ -1,3 +1,7 @@
+/**
+ * Quản lý mã giảm giá và kiểm tra giới hạn sử dụng khi thay đổi cấu hình.
+ */
+
 
 import {
   BadRequestException,
@@ -35,10 +39,16 @@ export type UpdateVoucherInput = UpdateVoucherDto & {
 
 @Injectable()
 export class AdminVouchersService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
+  /**
+   * Trả danh sách voucher cùng dữ liệu sử dụng phục vụ quản trị.
+   */
   async list(query: VoucherQueryDto) {
     const now = new Date();
     const page = query.page ?? 1;
@@ -67,6 +77,9 @@ export class AdminVouchersService {
     };
   }
 
+  /**
+   * Khóa voucher, đối chiếu thời gian và lượt đã dùng, chỉ cập nhật các trường được gửi hợp lệ.
+   */
   async update(id: string, dto: UpdateVoucherInput) {
     const limit = dto.usageLimit;
 
@@ -208,6 +221,9 @@ export class AdminVouchersService {
       });
     });
   }
+  /**
+   * Kiểm tra mã, thời gian, mức giảm và giới hạn rồi tạo voucher mới.
+   */
   async create(dto: CreateVoucherInput) {
     const code = typeof dto.code === 'string' ? dto.code.trim().toUpperCase() : '';
     const description = typeof dto.description === 'string' ? dto.description.trim() : '';

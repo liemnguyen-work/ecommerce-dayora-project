@@ -1,3 +1,7 @@
+/**
+ * Tạo bộ theo quy tắc, chỉnh món/số lượng và chuyển kết quả vào giỏ.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
@@ -27,14 +31,32 @@ const ownedOptions = [
   { name: 'Dụng cụ ăn uống', icon: '✳', detail: 'Muỗng, nĩa hoặc đũa' },
 ];
 const ownedTypes: Record<string, string> = { 'Thảm picnic': 'seating', 'Bình nước': 'drink_personal', 'Khăn giấy': 'tissue', 'Hộp đựng thức ăn': 'food_container', 'Ly hoặc cốc': 'drink_cup', 'Dụng cụ ăn uống': 'utensils' };
+/**
+ * Lấy giới hạn nhập phù hợp cho số đồ dùng đã mang sẵn.
+ */
 const ownedLimit = (name: string) => name === 'Khăn giấy' ? 10000 : 20;
+/**
+ * Định dạng số tiền hiển thị trong quá trình tạo và điều chỉnh bộ.
+ */
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value);
 const PENDING_KIT = 'dayora:pending-kit';
 const useTypeLabels: Record<string, string> = { seating: 'Thảm / chỗ ngồi', drink_personal: 'Bình nước', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly uống nước', utensils: 'Dụng cụ ăn uống', tissue: 'Khăn giấy', trash_bag: 'Túi thu gom rác', bag: 'Túi đựng đồ' };
+/**
+ * Chọn tên công dụng hiển thị cho một dòng bộ đồ.
+ */
 const lineLabel = (line: KitLine) => line.label || useTypeLabels[line.useType] || 'Đồ dùng';
+/**
+ * Chuyển nội dung giải thích thành văn bản có thể trình bày cho người dùng.
+ */
 const readableText = (text: string) => text.replace(/\b(seating|drink_personal|food_container|drink_cup|utensils|tissue|trash_bag)\b/g, (type) => useTypeLabels[type] ?? 'đồ dùng');
+/**
+ * Xác định dòng thuộc nhóm thiết yếu để hiển thị và kiểm soát thao tác phù hợp.
+ */
 const isEssential = (line: KitLine) => line.kind ? line.kind === 'ESSENTIAL' : line.essential;
 
+/**
+ * Điều phối biểu mẫu nhu cầu, trợ lý AI, kết quả bộ và các thao tác điều chỉnh.
+ */
 export default function KitBuilderPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -92,6 +114,9 @@ export default function KitBuilderPage() {
   const [actionError, setActionError] = useState('');
   const [lineErrors, setLineErrors] = useState<Record<string, string>>({});
   const [pendingRaise, setPendingRaise] = useState<{ ruleId: string; change: { ruleId: string; skuId?: string; quantity?: number }; overBy: number; kit: Kit } | null>(null);
+  /**
+   * Đánh dấu kết quả cũ không còn phù hợp khi thông tin nhu cầu thay đổi.
+   */
   function invalidateKit() {
     setHasContext(true);
     setAiErrorVersion((version) => version + 1);
@@ -107,20 +132,32 @@ export default function KitBuilderPage() {
     setBuildError('');
     setBuilding(false);
   }
+  /**
+   * Xóa thông báo lỗi riêng của dòng sau khi người dùng điều chỉnh.
+   */
   function clearLineError(ruleId: string) {
     setLineErrors((previous) => { const next = { ...previous }; delete next[ruleId]; return next; });
   }
+  /**
+   * Gắn thông báo lỗi điều chỉnh vào đúng dòng hàng hoặc vùng thông báo chung.
+   */
   function showAdjustmentError(error: unknown, fallback: string, targetRuleId: string) {
     const message = error instanceof Error ? error.message : fallback;
     const body = typeof error === 'object' && error !== null && 'body' in error ? error.body : null;
     const ruleId = typeof body === 'object' && body !== null && 'ruleId' in body && typeof body.ruleId === 'string' ? body.ruleId : targetRuleId;
     setLineErrors((previous) => ({ ...previous, [ruleId]: message }));
   }
+  /**
+   * Lấy dữ liệu các dòng đang chọn để gửi yêu cầu điều chỉnh có ngữ cảnh.
+   */
   function snapshotLines(lines: KitLine[]) {
     return lines.map((item) => ({ ruleId: item.ruleId, selected: Boolean(item.sku), ...(item.sku ? { skuId: item.sku.id, quantity: item.quantity } : {}) }));
   }
   const [options, setOptions] = useState<Record<string, KitOption[]>>({});
   const [loadingOptions, setLoadingOptions] = useState<string | null>(null);
+  /**
+   * Tải các SKU có thể thay thế cho đúng công dụng trong bộ.
+   */
   async function loadOptions(line: KitLine) {
     if (!kitInput) return;
     const revision = inputRevision.current;
@@ -134,6 +171,9 @@ export default function KitBuilderPage() {
     } catch (error) { if (revision === inputRevision.current) setActionError(error instanceof Error ? error.message : 'Không thể tải lựa chọn.'); }
     finally { setLoadingOptions(null); }
   }
+  /**
+   * Gửi lựa chọn thay SKU và nhận lại bộ được máy chủ kiểm tra.
+   */
   async function chooseSku(line: KitLine, skuId: string) {
     if (!kit || !kitInput || adjusting) return;
     const revision = inputRevision.current;
@@ -151,6 +191,9 @@ export default function KitBuilderPage() {
     finally { setAdjusting(false); }
   }
   const [kitInput, setKitInput] = useState<{ scenario: Scenario; people: number; budget?: number; owned: { useType: string; quantity: number; capacityPeople?: number }[] } | null>(null);
+  /**
+   * Gửi thay đổi số lượng hoặc bỏ món và cập nhật kết quả đã tính lại.
+   */
   async function adjustLine(target: KitLine, selected: boolean, quantity: number) {
     if (!kit || !kitInput || adjusting) return;
     const revision = inputRevision.current;
@@ -174,12 +217,18 @@ export default function KitBuilderPage() {
       setAdjusting(false);
     }
   }
+  /**
+   * Ghi nhớ đề xuất nâng ngân sách để người dùng chủ động quyết định.
+   */
   function rememberRaise(error: unknown, ruleId: string, change: { ruleId: string; skuId?: string; quantity?: number }, snapshot: Kit) {
     const body = typeof error === 'object' && error !== null && 'body' in error ? error.body : null;
     if (typeof body === 'object' && body !== null && 'overBy' in body && typeof body.overBy === 'number' && Number.isSafeInteger(body.overBy) && body.overBy > 0 && kitInput?.budget !== undefined) {
       setPendingRaise({ ruleId, change, overBy: body.overBy, kit: snapshot });
     }
   }
+  /**
+   * Áp dụng mức ngân sách người dùng đã chọn và tính lại bộ.
+   */
   async function raiseBudget() {
     if (!pendingRaise || !kitInput || kitInput.budget === undefined || adjusting || kit !== pendingRaise.kit) return;
     const revision = inputRevision.current;
@@ -200,6 +249,9 @@ export default function KitBuilderPage() {
       setPendingRaise(null);
     } finally { setAdjusting(false); }
   }
+  /**
+   * Kiểm tra điều kiện đưa bộ vào giỏ, yêu cầu đăng nhập khi cần và giữ dữ liệu bộ để tiếp tục.
+   */
   async function addKit() {
     if (!kit || kitStale || adjusting) return;
     const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
@@ -234,6 +286,9 @@ export default function KitBuilderPage() {
       ...(name === 'Thảm picnic' && Number(seatingCapacity) >= 1 ? { capacityPeople: Number(seatingCapacity) } : {}),
     })),
   } : emptyTrip();
+  /**
+   * Cập nhật trường thông tin đã hiểu từ AI và làm mất hiệu lực kết quả bộ cũ.
+   */
   function editAiField(field: 'scenario' | 'people' | 'budget' | 'owned') {
     const ids = { scenario: 'kit-scenario-input', people: 'kit-people-input', budget: 'kit-budget', owned: 'kit-owned-input' };
     if (field === 'owned') setOwnedOpen(true);
@@ -241,11 +296,18 @@ export default function KitBuilderPage() {
     target?.scrollIntoView({ block: 'center', behavior: 'auto' });
     target?.focus({ preventScroll: true });
   }
+  /**
+   * Bắt đầu chuyến đi mới bằng cách xóa ngữ cảnh AI tại giao diện.
+   */
   function resetAiTrip() {
     invalidateKit(); setAiActive(false); setHasContext(false); setScenarioConfirmed(false);
     setScenario('PICNIC'); setPeople(2); setPeopleDraft(''); setBudget(''); setOwned([]);
     setOwnedQuantities({}); setSeatingCapacity(''); setOwnedOpen(false); setKit(null); setBuildError('');
   }
+  /**
+   * Ghép thông tin AI đã hiểu vào biểu mẫu, giữ các trường cần thiết và xây dựng lại bộ khi đủ dữ
+   * liệu.
+   */
   async function handleAiParsed(data: AiParse) {
     invalidateKit();
     setLineErrors({});
@@ -278,6 +340,9 @@ export default function KitBuilderPage() {
       return;
     }
   }
+  /**
+   * Gửi nhu cầu, đồ đã có và các lựa chọn hiện tại để máy chủ tạo bộ theo phiên bản quy tắc.
+   */
   async function buildKit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     buildController.current?.abort();
