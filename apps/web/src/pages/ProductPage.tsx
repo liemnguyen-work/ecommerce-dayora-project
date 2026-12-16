@@ -1,3 +1,7 @@
+/**
+ * Chi tiết sản phẩm, chọn SKU, thêm giỏ và đọc đánh giá công khai.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -28,6 +32,9 @@ type CartNotice = {
 const PENDING_ADD_KEY = 'dayora:pendingAdd';
 const PENDING_ADD_TTL = 30 * 60 * 1000;
 
+/**
+ * Lưu ý định thêm giỏ có thời hạn để tiếp tục sau đăng nhập.
+ */
 function savePendingAdd(skuId: string, quantity: number) {
   sessionStorage.setItem(PENDING_ADD_KEY, JSON.stringify({ skuId, quantity, at: Date.now() }));
 }
@@ -47,6 +54,9 @@ interface Reviews {
   page: number;
 }
 
+/**
+ * Tải dữ liệu sản phẩm và vô hiệu hóa phản hồi khi người dùng chuyển trang hoặc thử lại.
+ */
 function useCatalogApi<T>(path: string) {
   const [state, setState] = useState<{ data: T | null; loading: boolean; error: boolean }>({
     data: null,
@@ -69,6 +79,9 @@ function useCatalogApi<T>(path: string) {
   return state;
 }
 
+/**
+ * Quản lý tải trang đánh giá và trạng thái xem thêm.
+ */
 function ProductReviews({ slug }: { slug: string }) {
   const { data, loading, error } = useCatalogApi<Reviews>(
     `/products/${encodeURIComponent(slug)}/reviews`,
@@ -82,6 +95,9 @@ function ProductReviews({ slug }: { slug: string }) {
   const active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
 
+  /**
+   * Tải trang đánh giá tiếp theo, chặn yêu cầu trùng và loại bản ghi đã có.
+   */
   async function loadMore() {
     if (loadingLock.current) return;
     loadingLock.current = true;
@@ -162,6 +178,9 @@ function ProductReviews({ slug }: { slug: string }) {
   );
 }
 
+/**
+ * Hiển thị sản phẩm, SKU, giá và điều kiện số lượng có thể thêm vào giỏ.
+ */
 function ProductDetails({ product }: { product: ProductDetail }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -208,7 +227,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
       }
       const pendingSku = product.skus.find((item) => item.id === skuId);
       if (!pendingSku) return;
-      // Consume before the request so rerenders and reloads cannot send it twice.
+      // Xóa yêu cầu tạm trước khi gọi API để tránh thêm giỏ hai lần khi tải lại hoặc render lại.
       sessionStorage.removeItem(PENDING_ADD_KEY);
       void addToCart(skuId, pendingQuantity)
         .then(() => {
@@ -223,12 +242,18 @@ function ProductDetails({ product }: { product: ProductDetail }) {
     }
   }, [user, product]);
 
+  /**
+   * Giới hạn số lượng nhập theo SKU và mức tồn khả dụng đang hiển thị.
+   */
   function updateQuantity(value: number) {
     const next = Math.max(1, Math.min(maxQty, value));
     setQuantity(next);
     setQuantityInput(String(next));
   }
 
+  /**
+   * Lưu ý định nếu chưa đăng nhập hoặc gửi thêm giỏ với SKU, số lượng đã chọn.
+   */
   async function handleAddToCart() {
     if (!sku || !available) return;
     if (!user) {
@@ -307,6 +332,9 @@ function ProductDetails({ product }: { product: ProductDetail }) {
   );
 }
 
+/**
+ * Phân biệt các trạng thái đang tải, không tìm thấy, lỗi và sản phẩm có dữ liệu.
+ */
 function ProductContent({ slug }: { slug: string }) {
   const { search } = useLocation();
   const [retryCount, setRetryCount] = useState(0);
@@ -331,6 +359,9 @@ function ProductContent({ slug }: { slug: string }) {
   return <ProductDetails key={state.data.id} product={state.data} />;
 }
 
+/**
+ * Đọc slug từ tuyến và khởi tạo trang chi tiết sản phẩm.
+ */
 export default function ProductPage() {
   const { slug = '' } = useParams();
   return <main className="mx-auto min-h-screen max-w-6xl px-4 py-12 text-ink sm:px-8"><ProductContent key={slug} slug={slug} /></main>;

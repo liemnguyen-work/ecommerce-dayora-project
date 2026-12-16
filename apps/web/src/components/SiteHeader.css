@@ -1,3 +1,7 @@
+/**
+ * Thanh điều hướng, menu trượt, lớp phủ và các trạng thái cuộn.
+ */
+
 :root { --site-header-height: 96px; }
 .site-header { position: sticky; top: 0; z-index: 40; min-height: var(--site-header-height); background: #fffdf7f5; color: #23412e; border-bottom: 1px solid #23412e10; box-shadow: 0 2px 16px #23412e08; transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease; }
 .site-header--home { position: fixed; left: 0; right: 0; }

@@ -1,3 +1,7 @@
+/**
+ * Đăng ký controller, dịch vụ và các phụ thuộc của mô-đun thanh toán SePay.
+ */
+
 import { SepayWebhookController } from './sepay-webhook.controller.js';
 import { SepayWebhookService } from './sepay-webhook.service.js';
 import { SepayQrController } from './sepay-qr.controller.js';

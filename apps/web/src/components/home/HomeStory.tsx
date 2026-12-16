@@ -1,3 +1,7 @@
+/**
+ * Phần minh họa hành trình chọn chuyến đi, nhận bộ và đặt hàng.
+ */
+
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
 const chapters = [
@@ -6,16 +10,25 @@ const chapters = [
   { tab: 'Nhận bộ gợi ý', title: 'Để DAYORA gợi ý', text: 'DAYORA gợi ý các món thiết yếu theo bộ quy tắc, kèm các món tùy chọn để bạn thêm nếu cần.', image: '/home/story-3.jpg' },
   { tab: 'Đổi món, đặt hàng', title: 'Chỉnh theo ý bạn', text: 'Chọn lại món phù hợp, hoàn tất đơn hàng và dành thời gian cho những khoảnh khắc bên nhau.', image: '/home/story-4.jpg' },
 ];
+/**
+ * Hiển thị bước đang chọn và cho phép chuyển sang một bước khác.
+ */
 function ChapterProgress({ progress, index }: { progress: MotionValue<number>; index: number }) {
   const scaleX = useTransform(progress, [index / 4, (index + 1) / 4], [0, 1], { clamp: true });
   return <span className="story-progress"><motion.span style={{ scaleX }} /></span>;
 }
+/**
+ * Đồng bộ nội dung, ảnh và tiến trình theo bước hành trình hiện tại.
+ */
 export default function HomeStory() {
   const ref = useRef<HTMLElement>(null); const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const [active, setActive] = useState(0);
   useMotionValueEvent(scrollYProgress, 'change', value => setActive(Math.min(3, Math.floor(value * 4))));
   const chapter = chapters[active];
+  /**
+   * Chuyển bước hành trình và ghi nhận thao tác lựa chọn của người dùng.
+   */
   function select(index: number) {
     const node = ref.current; if (!node) return;
     const top = node.getBoundingClientRect().top + window.scrollY;

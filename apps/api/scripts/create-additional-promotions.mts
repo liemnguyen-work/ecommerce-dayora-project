@@ -1,4 +1,8 @@
-/** Explicit campaign data operation. Default is read-only, never runs at startup. */
+/**
+ * Tác vụ tạo ưu đãi từ dữ liệu chương trình, voucher và sản phẩm liên quan.
+ */
+
+/** Công cụ dữ liệu ưu đãi chạy riêng. Mặc định chỉ xem trước và không tự chạy khi khởi động. */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
@@ -7,6 +11,9 @@ import { additionalPicnicPromotions } from '../prisma/picnic-promotions.js';
 if (!process.env.DATABASE_URL) throw new Error('Cần DATABASE_URL của đúng môi trường.');
 const apply = process.argv.includes('--apply');
 const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
+/**
+ * Kiểm tra voucher và đích mua sắm rồi tạo hoặc cập nhật chương trình theo chế độ chạy được chọn.
+ */
 async function main() {
   const now = new Date();
   await prisma.$transaction(async tx => {

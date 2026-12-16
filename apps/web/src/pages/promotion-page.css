@@ -1,3 +1,7 @@
+/**
+ * Trang chi tiết ưu đãi, điều kiện và khung sao chép voucher.
+ */
+
 .promotion-page { max-width: 1240px; margin: auto; padding: 28px 28px 80px; color: #23412e; }
 .promotion-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; font-size: .85rem; color: #52664f; }
 .promotion-breadcrumb a, .promotion-back { text-decoration: underline; text-underline-offset: 4px; }

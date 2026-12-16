@@ -19,7 +19,7 @@ import { AppModule } from '../app.module.js';
 import { AuthService } from '../auth/auth.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-// Mock Prisma: không kết nối database thật.
+// Mô phỏng Prisma: không kết nối cơ sở dữ liệu thật.
 const prisma = {
   user: {
     findUnique: vi.fn(),

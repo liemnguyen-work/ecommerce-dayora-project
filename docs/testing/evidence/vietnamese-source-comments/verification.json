@@ -1,0 +1,1526 @@
+{
+  "base": "ec63e929ec2c5ed03f6c8a8382acfa31a7fd7a25",
+  "sourceFilesAudited": 278,
+  "productionFilesAudited": 197,
+  "sourceFilesChanged": 211,
+  "existingTestFilesCommentOnly": 14,
+  "newFunctionExplanations": 514,
+  "existingFunctionExplanations": 31,
+  "namedFunctionsDocumented": 545,
+  "namedFunctionsTotal": 545,
+  "translatedComments": 190,
+  "englishOnlyProseCommentsRemaining": 0,
+  "logicPreserved": true,
+  "toolDirectivesPreserved": true,
+  "existingMigrationsAndQaEvidencePreserved": true,
+  "records": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "b834f581072f92d666bd68799d4dcb0303dcca599a1d038fc904be5859786a7d",
+      "sha256After": "b80f23a00f0e275159c704d1294f4d5057c4502e5f498f4b1c5eeae1124a92aa"
+    },
+    {
+      "file": ".github/workflows/contract-check.yml",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "7112b35ef39adb1c23ee20ee5524024696e315cd03bd5aa70f7052ffeb511d1c",
+      "sha256After": "63560881de8a5bcb83aafbe864c3a41c05f45c9355024072c8be81fbee8ef860"
+    },
+    {
+      "file": ".gitignore",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "193d7ba8f0af269acfe6996c43bdbfa1269b79a7ff18356f130d8cbb310832d1",
+      "sha256After": "f0418b0a81aa1431253137aa5889a61d1eeb065f35b93ec5ea5e2ec5fce3996b"
+    },
+    {
+      "file": "apps/api/.env.example",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "a226fbe2250672cc90ab7972e3e788d59e7aaf89ca22df6c7cbd184dcd227a11",
+      "sha256After": "004b13b4db5e7d635f9a33b52a9d554d988c9d5f93f44235eff5f18d6eb290b7"
+    },
+    {
+      "file": "apps/api/eslint.config.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d8852a123ddf650a3125b6c939d344ae42725d37f7a1b020489874a9925e7142",
+      "sha256After": "1b179590599957614845f63e65ff4a4c2cfc2b73b73a8cc773853faa74554b9b"
+    },
+    {
+      "file": "apps/api/prisma.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ba983ef0597fb92dbac12173da1fd2fd3abe95d693208c8f0a93af3f74f68e30",
+      "sha256After": "2ab3c68c5ecd2bae47d5db8ac3150fe9e73257ceb2e0547d152450d19c3ddfa8"
+    },
+    {
+      "file": "apps/api/prisma/apply-kit-p4-core.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d2c20868048088fc65f8e599e61f5b45ded74b7162ae42b393e84cfc73c0c056",
+      "sha256After": "fde76f89f3d116fc944e3c80a02278bde3024b271f42a6f0055a66ee7f698a3d"
+    },
+    {
+      "file": "apps/api/prisma/apply-kit-p4.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "964e0a0325ad93cf3db5302478243c1f9e25d2fce32c3d3ce39697e2eb52ad05",
+      "sha256After": "6c15f2ba678c5086216419834682caa884dd43e1be7c6b016ee2ac265994179f"
+    },
+    {
+      "file": "apps/api/prisma/kit-rules-v1.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "bf43d48f51dd8f0d18216ed124c4592df52b0ab0871f0ec98086b4998c122508",
+      "sha256After": "6eaedda168ed4a3c84af76e2750571979f15777ab214784e7b85f552b3225ec6"
+    },
+    {
+      "file": "apps/api/prisma/picnic-promotions.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "9e6d2a562e82edbdb36402558b9f35835c296f58741f7b534141507dfc4633d4",
+      "sha256After": "bb539aba8147ffdea96ef05d25514d3169b21a19d77cb633576eed42d4d53f6b"
+    },
+    {
+      "file": "apps/api/prisma/picnic-sale-prices.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "77723372f11d0476c60052b596219b5879c556619c1acff16cbe1ea75603fc7e",
+      "sha256After": "9e9189d9044aa6443db6e54c206f5b9b80256b37dcc6bbe0610ec6dfb1554041"
+    },
+    {
+      "file": "apps/api/prisma/prepare-kit-p4.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "76ad26c2a10828dca12e06292ea98f3be4af262a88fb404ffbbb5b506d0af1e1",
+      "sha256After": "8eda82fd89a3c2d9ad67dd25526f656b5481673391430c37c2857661df88d154"
+    },
+    {
+      "file": "apps/api/prisma/product-content.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4decc937c470fcd9cfb41e73d8e441d997e4a09db16c3160917df0d666d26f07",
+      "sha256After": "1678f1d85e20a259f6d27188264b7a20b6172792764f3614882f24f6585e2581"
+    },
+    {
+      "file": "apps/api/prisma/schema.prisma",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "b5f98210d6e594ad91524465ab20f13b85e2f7002316e989c62f4ba797b9804e",
+      "sha256After": "37680e1fd7ac229fd1e9f2b5ab1af20e41da317e1e1c5d19a949e6d0ef4cc2f1"
+    },
+    {
+      "file": "apps/api/prisma/seed.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4e0e6c79df60ac0083a2e8d831e6e0f6a4cef0ba8b28baa4afba1752f13a2077",
+      "sha256After": "fd953fac2117d2dff1a638639558f65e8378730da53133ce155b4a172981c81e"
+    },
+    {
+      "file": "apps/api/prisma/test-apply-kit-p4-postgres.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "7676a754c845e75e8c7f3e66c5f5c84577da227dc974e874cb8867f6e5112dec",
+      "sha256After": "cbdb7207ffa8a3e762f44c1ff35b0c83238c91ee940578fcfb79f11c74322b0a"
+    },
+    {
+      "file": "apps/api/prisma/test-bestseller-postgres.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f07beee807823d6609c0113f86425c39614cc5b4b996e0f692482ed225888b2c",
+      "sha256After": "eff529b3bf028a9a85ff1604675245e6838b02e3def4fd0a38cbab73a3321eac"
+    },
+    {
+      "file": "apps/api/prisma/test-update-product-content-postgres.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "27e1c3d811b80a302a291168f433653bd006bf341de0aeaba80c9c4cfb54e839",
+      "sha256After": "90b9dcc38a18f5d92b9b72f521f930d56f0d4b3dec7f55ed27d163ca1098724f"
+    },
+    {
+      "file": "apps/api/prisma/update-product-content-core.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "2731060fc6fe56fbd2b5afb0ad683d00e32cbe29fd37f33178c24dd2e947a5c4",
+      "sha256After": "2ad384025e6cfbbe21bb90015bf6e8b124b61426fe99e0c3b4449a1b921b244c"
+    },
+    {
+      "file": "apps/api/prisma/update-product-content.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4c468252acb27b261009c466267535d05bbf065ed7b095f3d48404bc537decb6",
+      "sha256After": "ebee15e12276db6bb122f7a95a247e34bd1b1362be2e7b516c4677405741024d"
+    },
+    {
+      "file": "apps/api/scripts/apply-picnic-sale-prices.mts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5c6dec5bcaf303704c8b0ddd621366c59bb75500c211726b12a35a8b743e1d31",
+      "sha256After": "de4de6381601778d9fae8d84bd8745df1790996c47f2ec4608b77537b5eef90a"
+    },
+    {
+      "file": "apps/api/scripts/create-additional-promotions.mts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "1dd9285fc73cd3846aff6ab0f90dc84d274b42e1e501e2882a1ba3ef7f1e0dbf",
+      "sha256After": "b60113b027a5caebf9771c217d32c0f29ed08ce51ef6f376ffd7d87d3bafdfcf"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b42eff73ddec8063454b058c4ca68a39cec4232fef6d5ec3df477220ad079a7b",
+      "sha256After": "a5d988c25e382e9a540ddf146b90c22c92e9d916d9ecad8d555da565da743a6c"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "895dfba8221988b55f4ca4211a8287745d03465fbcf68ac1b4c581adb110c288",
+      "sha256After": "e28a46a6b95b086bddd0266ec42cbcaf03aba3a5ed8229c0112e2710d7a2cdbf"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "749dc12bc12fff24e16781d3261b5ca6308aad42e019ba8126b0c115c1774958",
+      "sha256After": "8e7f0cc32cbe96a24509fb407c385198b3be9c68f7009a49ff9c7c4f67d899cd"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "2c76ec15efa70c3c4d2e96e5a121038e6ce731e11661364d7976347e5d32e934",
+      "sha256After": "1b55911267d0c9720d92082f5b3f224acacdb851c701d88620fe85371834a79f"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/admin-catalog.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4fdcc6c438bdbfa6a5d109d77e4284feadf6ec6b199e2342c31410785f2e51cd",
+      "sha256After": "8183063810278e565bef090896a4038b5db6c4273fb4768254368cb518978ca7"
+    },
+    {
+      "file": "apps/api/src/admin-catalog/catalog-completion.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "28cfcdd17c7df2533d0d0136b7bf4daa5a1a6c93adc19114a028432a31a0c539",
+      "sha256After": "49884327249a9f48fc26a4611b6d69c1bee7041dbfc0ab74de80ae13b5648725"
+    },
+    {
+      "file": "apps/api/src/admin-dashboard/admin-dashboard.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "42be748867ab87895695e1a1dc256e29cc8625a5c7615555dc8ec608059ca95f",
+      "sha256After": "b284b7e63ab691b8b774f597e221d639b11b4368a472bddaba8b2322e0fd71cb"
+    },
+    {
+      "file": "apps/api/src/admin-dashboard/admin-dashboard.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "9c780e27bf29d3f7596605e8f1d087b76cb7992e3db078969fa245ae480b50f8",
+      "sha256After": "0afb7798d5266837853bd28eeee3e90b71d62873862f06ebaaa3f35dbad730fc"
+    },
+    {
+      "file": "apps/api/src/admin-dashboard/admin-dashboard.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a55f5ab52828c9508555f1f9b2a16a95b1fe319eb549eefbe0540328a839d6a6",
+      "sha256After": "a7d5ed59859181e2c428560a9980ee3ad299d8a12b76cc5025360ae3fc0fda50"
+    },
+    {
+      "file": "apps/api/src/admin-dashboard/admin-dashboard.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f748e0c543e64203a6b1a1f2d9ab95d82b9a5c9f2b8eb34907e80de12c95dc91",
+      "sha256After": "eb1f760c608952c12ce6a1832bbc94914ed2a240d3535631e2c36d28524d6448"
+    },
+    {
+      "file": "apps/api/src/admin-orders/admin-orders.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d56ebc55d47b50ae521abd91a36da9ba336be6f55a7d4c69882f5dc710285e14",
+      "sha256After": "04a4ec28744eaf5019fcae5852ae6ad5dd09b80a7284ce60109abc135690cc12"
+    },
+    {
+      "file": "apps/api/src/admin-orders/admin-orders.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f1f00c1cec332ae9c1feecf6adfce879760d68dd48f6a7261fe4537ce7685dc0",
+      "sha256After": "e0bd851c2163776a96b31163d99059046c7441940b7c9223dfd656ace1414afb"
+    },
+    {
+      "file": "apps/api/src/admin-orders/admin-orders.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d44d0c8a7d0a26d84b0e579acf8a644f6f9ea98c90244b7650b3fcdde83584ff",
+      "sha256After": "793bb4a762388ae540cfddcc1314ce43f5da820766c1fe37a15333d1f119c90d"
+    },
+    {
+      "file": "apps/api/src/admin-orders/admin-orders.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5c470a585ce45b2e37c9217d76bd86ef7f9ce481d67ca5e92dbd48311adf53f7",
+      "sha256After": "c9f2617f6d36b0fd0dbce40bb925658116e75b0485da759ac7bfee3f1715af88"
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4a07fd1fef69ee59f3b87a446e31f732e95fcfc6bd498f0229cb68facae0d48d",
+      "sha256After": "bf7457c90bf213e492b6424ebca323565ee339e04a29ef5ff902860ac0b80c0c"
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "9027a5da3c562083b50d1f97b3f48ab38ddc32681bb7f147f962df473a68bcaf",
+      "sha256After": "b804c26059bf6bec69d2e923a430baa463d0820dc8fdb08e55fe4b8647e98802"
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3ec563583dd8ed87b0e0992f8191e7e59093c6ca124d7d1d1518827ca2f63b89",
+      "sha256After": "88adc8214cd50205874b8babab86ae0bba562f10f271efefe6950342244ffa4e"
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/admin-rulesets.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "eeb413810b27c22bb501c508f42deb664cbb40c76aed464b17560145238d3a00",
+      "sha256After": "bc37d20633124382cdac1915d872fc232ce749e24c9f226d874e18a2bec017aa"
+    },
+    {
+      "file": "apps/api/src/admin-rulesets/validate-rules.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "528740e1cab40271eaea423402f8da3a21d77556a6253627396544b7e428894a",
+      "sha256After": "cdd54dad5e552b0c96f9363481a19a45f3e0d9b5cb570b5f980d6f1d19157427"
+    },
+    {
+      "file": "apps/api/src/admin-users/admin-users.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "42d44055ccd6df8f734fd8b7b9f388a52a4e53812b4298495110db7a2ff3ad28",
+      "sha256After": "3e53c601b03b42edab3edc28256b319f7241886f54d3d4d847cd674a68d6ba4c"
+    },
+    {
+      "file": "apps/api/src/admin-users/admin-users.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3ff7d72f15e967c9876d4c1c25ccaa69962089b67c8ba94f4379fefcb1fdad9b",
+      "sha256After": "aaab2608cca2c12e8b9a39ec7c1444d6461b01a22046b23b34778e5c3786aa72"
+    },
+    {
+      "file": "apps/api/src/admin-users/admin-users.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4999a09c9b27bd1ce5695dd2c314e4e0370129c852a2325a685c762b94001c20",
+      "sha256After": "b9c4cb738a0c3fd455adec6b447bd0de000e4d9aaa28bab20a03e2fc8efcef49"
+    },
+    {
+      "file": "apps/api/src/admin-users/admin-users.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4ae9cea6847c55abe5a0217240c7f2a6877596e77e3a25baedc31085a9881e5e",
+      "sha256After": "fe77895a57cf2ab09123c1f9682a9ea19fe77ac13776c9bbd2703e589c33050a"
+    },
+    {
+      "file": "apps/api/src/admin-vouchers/admin-vouchers.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "369c91a140a31217b6dac08bd1336f476f68a430c8426a099f77a249e52fffc9",
+      "sha256After": "8ddac398569b288500d4d38cf9ac20c1ea2d2e166de62506d1a3252ea7539336"
+    },
+    {
+      "file": "apps/api/src/admin-vouchers/admin-vouchers.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a6adcf540e445632b8ee428bce62a674d151245f7ece1c941cdf46fc1c2deda0",
+      "sha256After": "4283d518cc09e01306ef131bf7fe48c741ecc43219cc45c90a99dfad75466044"
+    },
+    {
+      "file": "apps/api/src/admin-vouchers/admin-vouchers.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "93de66d8219772b4af706af033785738c4bf810f561c77d40f3baa1131c51b2d",
+      "sha256After": "b46a1e8afad38a314314cc2d3d86aa83dea749ff5572074ffc04463d2a27a7dd"
+    },
+    {
+      "file": "apps/api/src/admin-vouchers/admin-vouchers.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8486cb9a13828bcf924a0db2669eea2c0aac28b8ea4a32a8ed47f1b0449bb20c",
+      "sha256After": "02fe4cff4e46eb2a1994392d4d44f8ada51bc44fc1ae0655cf909e0244099c1c"
+    },
+    {
+      "file": "apps/api/src/app.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "974149237bdfdc6896fab3bcec96c419e1f0eb5d93dca67dec9f7daec28e0821",
+      "sha256After": "36ddfb2a33f7ce8b08ea46f79d037b9f01f51d9ff8538a98e52086d2db38d5e9"
+    },
+    {
+      "file": "apps/api/src/app.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "51b2a6bab6d9ee887b8016880c8db26017e4585f9ba651e78a9616059b1d5e06",
+      "sha256After": "9d7cf8dd42c29642e62fe62748d44fafeb0154f5ea7240975221f46799023c75"
+    },
+    {
+      "file": "apps/api/src/auth/auth-rate-limit.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8603e2cfa869f853936086a117eec41f0be4d046b45902fdebe2e92436334112",
+      "sha256After": "5c5fb8c3ebdeba8aa9231824e4cf1cba187ee58369a8a1fa7bc3541eb006cd31"
+    },
+    {
+      "file": "apps/api/src/auth/auth.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "7a0fb1cc4476276bbfa79101be9152b70005a91f8dc7e9f8c966ae43afee949a",
+      "sha256After": "3fc59903771a31353e9fa07cecd4df166929c5efeafb28f517aca0806c753d4e"
+    },
+    {
+      "file": "apps/api/src/auth/auth.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c20eb8552308d749d6f03810bd613138c74b6804c0f8c33ed38af2e95bb97a5b",
+      "sha256After": "314cf18efd3c9a4583de95160a42a003b357e12f972f8c4ec2048b88ecaf9db4"
+    },
+    {
+      "file": "apps/api/src/auth/auth.guard.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5928880e344160835116ed9aefc05a95f42c80d08b23672e1721e4251023e837",
+      "sha256After": "6d50bdf1f91b0399d76f66aafc9e0488c07cd436f92fc7059a5d44e4904757d9"
+    },
+    {
+      "file": "apps/api/src/auth/auth.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "60e054356d9a4058357eefc1a15963a5e287cbb1d4a2a2d84d5a8734b584356d",
+      "sha256After": "db78e7ab27c260cceb10419c15d32cdca2d89c9aa44eaac779af66cfc1abf915"
+    },
+    {
+      "file": "apps/api/src/auth/auth.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8aea7a3ec9a5f34deea5204b246def0275f9bc1fb171d7cf4d2cd4515096f40f",
+      "sha256After": "56dd4e30dc715d55d43131f037cee707133e29f2d328b3a53f98f6a710a07c2c"
+    },
+    {
+      "file": "apps/api/src/auth/auth.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "851ad214708137a8aaa8c272853afef1c59db779de8c226d54e36294701dc444",
+      "sha256After": "8160e8f39167c9c5bceb80ffe46dccdb6970b1c13dcbeb3d42617165cd5c4949"
+    },
+    {
+      "file": "apps/api/src/auth/password.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "819140045a5798720826eb412e8da69471c243cbe48e6eaa4b6f7b5f3e5a941d",
+      "sha256After": "f0c1dd042f9a6d360097dbd0edb5a9a225bb93bcbc83a55f1f61e857eeba9cba"
+    },
+    {
+      "file": "apps/api/src/cart/cart-recommendations.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a0e1b78c9c29689f4b9ff7bcbd488b6eaaeb5afe0ee4f7f1f053da1970b316fb",
+      "sha256After": "aefdb513bf16432b6809698b25ee9a006d33eb0b89b761d3c347aa1ef53e62f3"
+    },
+    {
+      "file": "apps/api/src/cart/cart.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "57098204996b12834a28fd7b61b13df6e9e636898647dda3c23ebdffffb5ad94",
+      "sha256After": "c01552d580ebae381215ee34dd61620c3442adbc1fc7e90f44a380628e2f2b3d"
+    },
+    {
+      "file": "apps/api/src/cart/cart.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f31d6079bbf17f9b1ae94702ebfd05a4ede5568bc85d27307d4e89ca01899878",
+      "sha256After": "7fc8e87bf93bc23d8453c5872afbfd180939310d44a756bfb5dc62f8aa257e14"
+    },
+    {
+      "file": "apps/api/src/cart/cart.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "e0eb6584f2a41f4ae90fd9c7c0ac4dd4b028725d3e783763c689e7b25c5c1f84",
+      "sha256After": "71ac0fe984b1934b0fd53a44cc3ce046cf8ea3e9dd706934693a3450c18905a7"
+    },
+    {
+      "file": "apps/api/src/cart/cart.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "0cb95e9213fb949799e5a45de7bfed771301c609e672be486855c75e765c2fa7",
+      "sha256After": "ed6ec4453596d541737d937b149c106cd4bc6ec897de4df897aeda61a698b2c9"
+    },
+    {
+      "file": "apps/api/src/catalog/catalog-query.pipe.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d68b1eb1e730847ea15ff4fc6c562419b1a96b7bbaf6f0f02b500ea7fbdb664e",
+      "sha256After": "9c09856b61fcfc44fbb4666f17f857e5113ee21ed4547651aa9e43a3d7cf5b95"
+    },
+    {
+      "file": "apps/api/src/catalog/catalog.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "438b45447193bdd34aa8057b0c87a521d6e4371a3079084ecb413afd5a1cab06",
+      "sha256After": "6a131884630234b4ae46fb9504803897edb464d332118f7079425e2d18a72188"
+    },
+    {
+      "file": "apps/api/src/catalog/catalog.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "e6c04a392c7ca5cc0c25c7ea5ec8d0261b35784fbeb0a9a7d2ca2ff0d5423b3b",
+      "sha256After": "8a622187e15febb0dc46769d54cdac71e7d18c44294b21d1f5bbaec7a5afc3f0"
+    },
+    {
+      "file": "apps/api/src/catalog/catalog.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d20a776aaf0b9f2c35599215299af2800423d0e8f73b59d1975423c8fe8a2777",
+      "sha256After": "87da65e06e6ac065c9328397667a48725574fce58d8f1410b5210c4fc0c21869"
+    },
+    {
+      "file": "apps/api/src/catalog/catalog.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4447a7c6bc42d04a9eb10aa05b7838eeb45816b7d676a1b8e884d15eea2a3c43",
+      "sha256After": "681432f409b9e25c9febd25a2d354022b6c0356d08b91c6a2c79bed3bfbed0ec"
+    },
+    {
+      "file": "apps/api/src/common/auth-rate-limit.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "623d2b3420baef3ead08870a34762bc2444b9565d18d3752a9b277a365acfd64",
+      "sha256After": "048ba5dd991d5441c7f9c1f9c9b7c7e690690add961df46581bebad2c646ba6f"
+    },
+    {
+      "file": "apps/api/src/common/safe-exception.filter.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c80b51f589554c2fa5fec8f0b4c2e8d817f5aa7cde507b339c7a3c8855556f37",
+      "sha256After": "9a5827978f304650c75bea81261e0e19b42eebd389ef54e346bdc1f8327bbec7"
+    },
+    {
+      "file": "apps/api/src/common/security.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c8bf9f1d32638a5034f06cbdd6e72a3cda6baf335549ab4993add943cd7306b7",
+      "sha256After": "998c3709ef4a1fadaf04d9d49c0bb7498cceb87a85ac46d95817049edacb47df"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai-context.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "18852f49637d259a6fcbc753a8ba62c3d7efaf36dc3dc16c2c412f9705c79cca",
+      "sha256After": "7cf9b09dcbfb1d70d82b175a3037dac1e00d43abb5105fc7a1dea139195c50fc"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai-declarations.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5cce3c4d9bbf7b4d0a9c26fe5839fa331635a25b38256775cf6317b5c013aaee",
+      "sha256After": "8df25a72a609a65802479ee9256276e8be9e97e2b7192c5b7e02395b10a182fb"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai-rate-limit.guard.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ac5d16aede91b7cdc08e3109038219251663a0937c2f9adfe4c6e9fb49d87f31",
+      "sha256After": "f6fca4aa13fe4fbdfd9a862660db8b4563eb4d52d3a3284fc96266673d592556"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai-trip-declarations.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "056578afc13f31e7a450acee91b6600ec0782df5cc2a5c2f15fe42f3ac751737",
+      "sha256After": "d02149277d59b2b3d0238cae9fa29f587fd63f5e0e017e6ed5f2414fa0f8ac36"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b0aa084e94cecd76bfe81b9be059eec89f192a9773f513bdc4c01d4f0daf94cd",
+      "sha256After": "302f98eff4d33e7552353246494faf0ec7c429cb5382231a01af726c679564b4"
+    },
+    {
+      "file": "apps/api/src/kit/kit-ai.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "92de5c264a6430c2ea6b6e3ea61ff8e5fcf170d41d699e3c9b460613ad86f90c",
+      "sha256After": "513ee5efcbaf323785e3f24874a969a09b909e4f34f61a017d5d625824339dbd"
+    },
+    {
+      "file": "apps/api/src/kit/kit-engine.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ecbb94abb8489f0c0e52fb6aa7c0cab3285dc795eb543e1bf9f722d3b214762d",
+      "sha256After": "aa28b183e7345b980882df9b44a64c6b7ea403fa0ef5171779fde91b703e4dc0"
+    },
+    {
+      "file": "apps/api/src/kit/kit-engine.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "cc0b98c99df1ec51ce20ba33fbe3e4aeb5b4f0a58722109f82d9d3db91a9cf18",
+      "sha256After": "36e466f0c4723ce0b89b68f85b2914cdd1aae7e8f4e59e6df60eb2336e3ad774"
+    },
+    {
+      "file": "apps/api/src/kit/kit.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "07238bb1896053fab7331fa71b090999ab1fd0b8306d79cca047fb7969247bf8",
+      "sha256After": "ab31072e1e444b66d081ac6d35d0ef4d27e3e5387cbca209e20cc9f90f0f5ecc"
+    },
+    {
+      "file": "apps/api/src/kit/kit.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "2c18430f7723ecb7c36d5c495b1df30617166a1c8156e78d545ba1dec5a8bd5a",
+      "sha256After": "e73148d0c85a12e925e37f9cb572131e385ec1494bc598e1fcea9e638f347eac"
+    },
+    {
+      "file": "apps/api/src/kit/kit.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "00606fad1afa36bebc9db0ec59fb67c765637b25c2618c53075475bceea9f27a",
+      "sha256After": "9ea4148d8413b772305b68ef364a6498bcc08f6a356d18a1d0b438dcd2e18a22"
+    },
+    {
+      "file": "apps/api/src/kit/kit.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f59d00d0fcf97430790f116f51f1c1a7869447bb83f6dc9efd66f1f18fe467a7",
+      "sha256After": "57f9b4412e1bb880ff18532741e1a242a3043f43caa1bcdc57fc9f4cdfa62675"
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "098b5c764e9214fe0ecd0abc28317a20fd30a5856f118075fe082539b479ae5e",
+      "sha256After": "a0eeeebf867dcae1e2a47d85a08aa033a265dcb020e2f18ff7b3e0fddc6bd78f"
+    },
+    {
+      "file": "apps/api/src/me/me.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "030e3aef98cb7bdce3014fb7cc68e7683232c2d47608274c1ea4579c4a9dab9c",
+      "sha256After": "666909a7729e57b6ac36ea908010075d8aae3b8a779640b6ef2b46a229ad08c6"
+    },
+    {
+      "file": "apps/api/src/me/me.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a35629964e9ea833a2905fc6071131492167cc90c59422781d31eea9c210ad31",
+      "sha256After": "3a854bd00cda4e85e01934623b4e13236d35d649922b3ac69d5c815abd80d492"
+    },
+    {
+      "file": "apps/api/src/me/me.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f0ad9772e75599b5b826e8bc57b3e0c4ffd70b506bf4f4d44e1a60acc509ac8a",
+      "sha256After": "c5d3a9e514fa58ba76d3b5a1741f1fa0fb160454a029421a11f2b78e4c738844"
+    },
+    {
+      "file": "apps/api/src/me/me.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3722afde3c1abf3a1185b62a5617f46980eca98f62652191cd2a6da2990c9afc",
+      "sha256After": "dd3ebd2e11ceac141da48ea2e63f3d989263faeec5354f4fba6d3fd5ea63c3ae"
+    },
+    {
+      "file": "apps/api/src/orders/checkout.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "60da6250e2a4ae284b02a99fb884047e984840436038b9160f21ac5b7aeadd3d",
+      "sha256After": "46c5bed26e178e24fa635a62bde26005141ae2451d44faddbbddb2be1eeb08c7"
+    },
+    {
+      "file": "apps/api/src/orders/orders.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3011f4b1ab12847b41f986c2ca212f90ecf892bc6ba3a58760758804b577fcfa",
+      "sha256After": "b2d4d88282e2bb8f173c9e5342300bd4644c1dfb95aba3467b8256f27f911b06"
+    },
+    {
+      "file": "apps/api/src/orders/orders.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "59902279d26dade51bb5327e792e2ea9fb413d487b18e3f74750d3cf8da1338d",
+      "sha256After": "729badc62b946a08c2a8dc07eb32a9af4c29cdf7fa74702997ecf8e144becd56"
+    },
+    {
+      "file": "apps/api/src/orders/orders.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "dcaf92a302c21701b12d8fa1d8a15679413de3f9682edee33241d5c2e2646515",
+      "sha256After": "d9778bfbbadcce928729cf4a4daef0e61ddc14194d6b27864518847652101ddd"
+    },
+    {
+      "file": "apps/api/src/orders/orders.service.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c42d4088cb6a6e8f7e0abd59fa802bcec06745f67be10392bc81b217a7e59d91",
+      "sha256After": "6c72fa5cd911cce92053d16ea6d3611a389d7088b677ed34523cf790924c316a"
+    },
+    {
+      "file": "apps/api/src/orders/orders.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "78f05c4afe4ec6e2e168a65248a26acfa61f592e122e5f01e075d937be391b8f",
+      "sha256After": "0ebee7277b41a4619e58077616a3bc90838f72e92d484f4a5da1821529cdeea0"
+    },
+    {
+      "file": "apps/api/src/payments/payments.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "97a7e706aa9354caa6b1e2bf6dea790456445c2d57e8d005a5de742655e0ba1e",
+      "sha256After": "64a9a104a73fa6fe33980d257eab807fc05f6cc1172e3f8a46fa318f0aaea2f5"
+    },
+    {
+      "file": "apps/api/src/payments/sepay-qr.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "bfa629dd092c333092a6c43b43aa838fc43a3d6bb9d757dcd9a630492b89075c",
+      "sha256After": "fa9f1616ef6dbb8ee11b0e7854c6f1f8435fecfa119713d0c14d134ef9bbff6a"
+    },
+    {
+      "file": "apps/api/src/payments/sepay-qr.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "232e7f12933bad61507beafa92d16d594f65fe5068ba051cb928e5883dfdecd8",
+      "sha256After": "30ebbece8eb855fc3589bd0521be9d3e4574d48aa39602d52e0406c1c0871008"
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "79f60995f960241a3cbe00356976d85a3b14a0f7f8dedf9264e51f2095d1d5f1",
+      "sha256After": "d469160f8709a151953230bf0e4e9ddbca6ba31e65e17fc52cb3b6a7883f21f5"
+    },
+    {
+      "file": "apps/api/src/payments/sepay-webhook.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4bd39d42f68ab69e5057a21a57fe4341382147c5a5e10db3f46bb56c6b5c9f92",
+      "sha256After": "ab45e7902a7b57b8f900dc59ad4bd5040735ca6729c79759cd127ca9697a15cc"
+    },
+    {
+      "file": "apps/api/src/pricing/pricing.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4fe32ae089ca5403693c77607f66ab61bc810847c55741c70a1e2cfa1c4e0fe5",
+      "sha256After": "393dbb63391e628b00570ca09f7289723fb6615656b8c45d9f064b6fcedc911f"
+    },
+    {
+      "file": "apps/api/src/pricing/shipping.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "94596c88be65681b969a12c864306f5734e1dc97150fffca8712bc1bd76030ee",
+      "sha256After": "a4d1281ce039db657a1a25d1c9b340c38fa665ae9ef2a358681ab784f7c52280"
+    },
+    {
+      "file": "apps/api/src/prisma/prisma.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5a4a3fae0b1a85e822b78d7f180da7e1ad616cd51ff714aa5271a103e21339f4",
+      "sha256After": "bcf1cdbeca6c1fd0c02dc0f991c072cc19a50be4cc208550fde836dcd7177fbe"
+    },
+    {
+      "file": "apps/api/src/prisma/prisma.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "eccda26b96e6416a94305bb5c4fc578beba50dc2640661b7ca7186ce390f74a7",
+      "sha256After": "af12f18529edc6d8c4d1432e6f643fb7fc8d3babdab9758aad5611f3408bb31b"
+    },
+    {
+      "file": "apps/api/src/promotions/admin-promotions.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "399fb0faa6d44ddf7bd5c744081dc6e848c35ab22b5ce0e953d9526a9af9b0b9",
+      "sha256After": "dcf7cf942b2bfcccbad540d30a7291ffd20d3e7b80dbe3de9824f7661858201b"
+    },
+    {
+      "file": "apps/api/src/promotions/admin-promotions.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ba4bd53cd645532a25fc558f0e2124353cafa8ac183a5d0713a5f624ab8e273a",
+      "sha256After": "ed9ff33b40dc1664bd7228314b72d9128b40517fac487b7de100b4b4b34ab23c"
+    },
+    {
+      "file": "apps/api/src/promotions/admin-promotions.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d27c8bffbf20f2428015d9022702524c23720ee8d91a66d0675c89611059c504",
+      "sha256After": "42316f408fe2647bccabae2463f8d1ba7152c83b0d83842c1f0791d9d3a50718"
+    },
+    {
+      "file": "apps/api/src/promotions/admin-promotions.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5568ef094c4bef454fea3f91c61cf63bb001dd0f991a44dfb76ed94f02be1076",
+      "sha256After": "bf0b3272ee8374e028bb2d701bb4cb3913a1fc8596d8be18bbb0546deb5add30"
+    },
+    {
+      "file": "apps/api/src/promotions/promotions.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f7d3db4afecdbadc89a2551bfcaafb24b9da1157532fe3c3c173d36a46e24452",
+      "sha256After": "03768aaccc30e1b7e3181a7ff1f8f028c3ff3268c0ecdd3d7f7b6a1a6a0f3bff"
+    },
+    {
+      "file": "apps/api/src/promotions/promotions.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "955197ce571f9b65da276c5eb535057378a99252d515745efd87bf6d69b719d1",
+      "sha256After": "ab94089e5f38c495a58468b6a90263dc5a67b748771df596a096f1867abbe617"
+    },
+    {
+      "file": "apps/api/src/promotions/promotions.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b19776e20e763f72826353980d33397924f284fa245fbdaa67c0a8a6965bb01a",
+      "sha256After": "d53d9519c657872c9fd7da7bc27acd97bed68a59a87e53bdeadf9ff4e1584fc9"
+    },
+    {
+      "file": "apps/api/src/promotions/promotions.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3bceed1f78780771f7b9e4cb27a48c133bbb36cf62187a5b0b08cc861b2f63e1",
+      "sha256After": "07189242f28c5cea17114c07feeb9e3977839b854858dcab51661d81d83afef6"
+    },
+    {
+      "file": "apps/api/src/promotions/sale-price-plan.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "13be07321c8eba8bac91ce7e13c59a7bf784e7e1e03fcbe2a48ba83d88c66ac6",
+      "sha256After": "e9d675bc47161eb4a9e539d42e165b8e51a7258b8863973b1871ccaead824285"
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.controller.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b1349765953a9b895066d6951fe266928515f437cafaf79b9bd28d798332fbc5",
+      "sha256After": "200e62d38d6d1fb478b1b71b7a4fe75e97bc1a43b6ea24e8ed944d08392cc174"
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.dto.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4ab9c0dc7b697dd93ec1e6b288d20f2d31e377821e841af74f71450e77266ee1",
+      "sha256After": "32477abcb2205477f30119829842aadd13ee26bc07ac564cca58e95ab5a43942"
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.module.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ca137919956ebe19c5ceb8b7d86a91ed74a7e7e9d66efc06568c61e2f66dedb1",
+      "sha256After": "8a2abac2bfd9e63fac4af57dfe18ec7ee3e6f0a7407eb5c7686f3f98e86eafed"
+    },
+    {
+      "file": "apps/api/src/reviews/reviews.service.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "797b49353b36ae7d8f7446285e33668aafb42506b273c3530fff28dbc3ce2347",
+      "sha256After": "63a1ee80ec26ce5802984b9c9f34f646f3af164cbdbbcb17f9c3822c99330d13"
+    },
+    {
+      "file": "apps/api/vitest.config.mts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "41d45009fd51f2dc33cf4bee08b6759dc16d059de7131da94efb6154d63084ec",
+      "sha256After": "58cfa4cdebf9f6070d46327fafad5688fd848a75a5057a925916360b1835c0f2"
+    },
+    {
+      "file": "apps/web/.env.example",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "694217a3339a40cf90a116601ff189b7373a841d394791f576e77cbc7e844568",
+      "sha256After": "bfc422c9b0b0882655e8932d1f5408f398b1861e4ca49fb2d547f08372e129b6"
+    },
+    {
+      "file": "apps/web/eslint.config.js",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "cf80a7510234dcd5ae594b30b44682b8b45ba13c0fcb5bf8928bea143802aa1c",
+      "sha256After": "02ec68b3d54b51438972583d73b365b07df54b70ef80234a385411d5cf61e417"
+    },
+    {
+      "file": "apps/web/index.html",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "9527d456cf4792e135dfd8229a82d302d521e660f4ebb49748d55d293a15e6a2",
+      "sha256After": "b67bab27ecc1462c8ef5dcebea9a7755531b1f774bd118d8223591fc9474cb3c"
+    },
+    {
+      "file": "apps/web/playwright.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "bfa9f0b73439c25070f4eb1acb01c1713601387890624808a942dd501bb8c165",
+      "sha256After": "aded474745044802c70c462a503d19c9e54fc83776ad21136dce0840f72a24c9"
+    },
+    {
+      "file": "apps/web/playwright.kit-ai.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "42f6b5cd997ba228c054662be7ff5f1cbed4e11671a26352c419c89d7c5c756a",
+      "sha256After": "af9e881a6852cc65a234554572440538143a1313551abf9d91c4c303ca6b1a48"
+    },
+    {
+      "file": "apps/web/playwright.kit-minimum.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5cc3ffd7f5f358ff3d1d96876cd64bbfe2db9fb6863b322c014cc00dfeb1ddc5",
+      "sha256After": "02c351b9e93fa2fe6f281a379210adc50aca69da8bea030f0c3a5d9eec5e3f67"
+    },
+    {
+      "file": "apps/web/playwright.promotion-preview.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4562e0eefde73c738bec550ae66bbcc7f1386fb45aed681a4bc4cc8ec119ab5b",
+      "sha256After": "e260e30f5e3a125827879d64d3fb85cd9d114af746dfdf1c045a9542d0242688"
+    },
+    {
+      "file": "apps/web/playwright.promotions.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5c0a4eaf4b8a6f4e29e27bee4a447bc9721f9e33cbf080727178bde035bba2a1",
+      "sha256After": "c75222aa3bbe7877c5a4d84c3e41ab3f0f1a51bf7240ec9146b1a11e8ddf7783"
+    },
+    {
+      "file": "apps/web/playwright.storefront-preview.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a041ce6ae3b6456178b90441e09cd9c12f76289dd0d516f2f5a2a311cb1baf8d",
+      "sha256After": "826bf96967b3aa0af0e429cf3aebb91366a6d140c542ee84426748625156dad9"
+    },
+    {
+      "file": "apps/web/public/data-deletion/index.html",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "28b019d7a5d0796a25ccbb37a78ef87ff1816f71eb9b2fe1cfea731e1f601c12",
+      "sha256After": "270227007f8e44f2b0591c593d7694fe5d29791302109399aa4acd3daef5a09e"
+    },
+    {
+      "file": "apps/web/public/policy.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "88d97f1c0d3d9587b5d4bf9d7484180c921d3d912b875365f5eb1fd343b08190",
+      "sha256After": "a378666e74757dbe0679aa4b4128c67f51a861f5e7620608377f85317658a728"
+    },
+    {
+      "file": "apps/web/public/privacy-policy/index.html",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "5cce8b88a87db8308dc0ce9b43b59c1c8542b6f2d6463c9ba5433ff3d63126ff",
+      "sha256After": "23b427606bcee329a4c6d9619a5b0cba48bcdbf71eef7931c0a5d9f98c852304"
+    },
+    {
+      "file": "apps/web/src/App.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
+      "sha256After": "ba35676965564cc6726778c894bc6d387451e5ca2b85be33fe3aa8ee4964580a"
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a2ad6ee9694016c4c3c59ebbf4ab3daa5f614dbcbc301005711103dfc0f145ea",
+      "sha256After": "249418a2d32f19d5a4ab1210556e2100c94af30f04d721d1edc7bb49be9db60c"
+    },
+    {
+      "file": "apps/web/src/about.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "172c1b6b3bd9ff8ce862454063074ee31d9c98661a72a555cc7e3fb487d40dee",
+      "sha256After": "e068d70214d8ab9b9708e5f4285d96c99414ec97e5833bbebd4ab154cc9d4511"
+    },
+    {
+      "file": "apps/web/src/admin.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "522b04754b1cb5efe1cdd7cab647e627cdc24446a8468b9cbb29ba8713ead163",
+      "sha256After": "2d3cf0361a6238ca19bda0eda4acbc2e42ade3a83e2657f34dcdb51b18a2e7a1"
+    },
+    {
+      "file": "apps/web/src/cart.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "d1ef93eed57d5e0255815f562027df79544234abb07a8b020bab6a248e06ec41",
+      "sha256After": "72095f959f6737221752fe5f7b0336058b01daa049fb453fe001320b393d699c"
+    },
+    {
+      "file": "apps/web/src/catalog.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "a07404d66928f9aabc894b72bf7cdb1b88161ce6649ca4ecddeb0a85b1c78901",
+      "sha256After": "1ecc41f348bd006207bb1298535fc87e3fec1001503c936e6dc5d0dce2ccb8db"
+    },
+    {
+      "file": "apps/web/src/components/BackToTop.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "bc08a9e7d99fae88dafe5b04fa0f5e9d78a17528f8d1add1c6abaf888108fec4",
+      "sha256After": "38508129f24ccff529ccde16b9f232fa41e4fb6e4f42fe27f1342e536c08957b"
+    },
+    {
+      "file": "apps/web/src/components/KitAiPrompt.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "82e7b73347f9ba2019f4dce020eab2054b8a3540a37594205f211befc7af4512",
+      "sha256After": "94cfc3734c780c9a0da75596107e83fb7689871cc6571fddcb162241e46d0fd1"
+    },
+    {
+      "file": "apps/web/src/components/KitLineQuantity.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ba26ad67e698f344df08a277112dd80165660499c1a5bc0db1ed4a6ea6042d39",
+      "sha256After": "7721cef849bba6fd263ba73710a1c8e26ede7467d3e36318c4ba2e94acdc0ee8"
+    },
+    {
+      "file": "apps/web/src/components/SiteFooter.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "17449e1271ecae822f85ea1a49f8b81b596697a39fab799742e676ba98fb2d97",
+      "sha256After": "8400f3b5181151e41dfe2f98fe8207a946f22dbfe5548292550ef39fcefe6f1a"
+    },
+    {
+      "file": "apps/web/src/components/SiteFooter.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "006d6de3f9de6a61b4194be8f6b4bf69597c7570344a851196f22eb111aec668",
+      "sha256After": "51bc8a2fbd18d9587eaab24a14a0631cbbb0e9acb87e77172055fa531498b243"
+    },
+    {
+      "file": "apps/web/src/components/SiteHeader.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "9daf60261702ba9f3004053ae959380356e4daa776bb6a45fecc2a0802866839",
+      "sha256After": "b6662ad8ae429dfcd3f5074eacb4776cce938edfa15826819734545c5dc35882"
+    },
+    {
+      "file": "apps/web/src/components/SiteHeader.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c02b3ec9b62b5bef43f607b57c2922a0c91ebdaa21dbb9b0f71244affe7dc0e8",
+      "sha256After": "1994a643d10a2db7d39cc8b898aa5d3533a031b34a5ca7e233e325d466696d16"
+    },
+    {
+      "file": "apps/web/src/components/admin/CategoryDeleteButton.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "057687deec5fcb27fdec617243d5ca05c38e0fe973752918d1c5b244a33d345e",
+      "sha256After": "dc7987426c1e448cea1cab0f0bc6fb5591505ed04169c419bd557f466aa8ccbf"
+    },
+    {
+      "file": "apps/web/src/components/admin/ProductEditor.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "cd88ea9730f1da3e5177d0267971c9784282f7ba6957b8ce3dad6128eeef9e2b",
+      "sha256After": "eb297ab35fd2acc2e09b302ba306049fe8b006c8fcccf680a547a08476596dfb"
+    },
+    {
+      "file": "apps/web/src/components/admin/catalog-editor.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "7cb1a8f00dc322ed7c0191914f5bd50a19a5a2c6ed3e57b55ce6a5f7b0ec8334",
+      "sha256After": "6c6c1fb19dc63323e1e0827fa7d93f851e41ff156669e9ac7ec056b5f1c53ac9"
+    },
+    {
+      "file": "apps/web/src/components/cart/CartRecommendations.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "813227d5938ad3570b4f009b9a8fb7637f572cec2472dfd0d8a6650ec7d32e14",
+      "sha256After": "974ba38de096458b10ff606beaececfcd20d47f9639fd74ec07b44b216498540"
+    },
+    {
+      "file": "apps/web/src/components/cart/cart-recommendations.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "bebadbb589c8a0eeadc3cc5c136f6d1cf02e158742bc3e53b0fc68ddbe24ea6c",
+      "sha256After": "b2ae7b1df3b34b4cead102f8d343ef3da31a108a778c2ee3ddd1917de1a194ec"
+    },
+    {
+      "file": "apps/web/src/components/catalog/CatalogLayout.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b24ba132f9a45acbf1949c1a7ac2dca47c8dfced1623fb781c7dfa69bc27e151",
+      "sha256After": "c4e259ece9b6b3904a8f27551e216d449dad68ce70a0ef8adec9eec9de133541"
+    },
+    {
+      "file": "apps/web/src/components/catalog/ProductCard.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f41be4a6fcd7bb1f26832429ce0ffa3ae0bee8b351f965b4a9e2db6b23e74305",
+      "sha256After": "ced44b798c141ba3f59a6178b883f7ea68a451f56288e84f688b5ccda47feabd"
+    },
+    {
+      "file": "apps/web/src/components/catalog/product-discount.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "17842f4d826a82d1d831c3b66950cdbb13f2ac9cc9ae7c7d3e99ce6506e3af2a",
+      "sha256After": "d83c81dc6563739e1ab76e4c6355cb55f1ce11fbf5a3fb8fe4cf974344ca7e00"
+    },
+    {
+      "file": "apps/web/src/components/home/AboutFaqItem.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5a2511bd345d6056eb9dd9a8c5625da1abd7bfbecdeec14adb6b68fb08fe42c7",
+      "sha256After": "b7e1afa9fc93b64ad7ba3c086b099450b29936a8f9e4dfbd9be677c3c0b6b76f"
+    },
+    {
+      "file": "apps/web/src/components/home/FaqItem.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8f091270c301c8c810bb1df58a3e4b4019047ce405a32d5c6c48a7da2abadfab",
+      "sha256After": "ce9c1efb6d331775071f1cc06425b5c38b99504dbe3ca2307ed15ecc5912f119"
+    },
+    {
+      "file": "apps/web/src/components/home/HeroOverview.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a4e3d6a8cc7a5e4c3c5de24b149b217e8e344519714b230183755225d9c54d7f",
+      "sha256After": "6a029b9b487e6b3df6b07f05361e26af557fcdde603cca6f1277649986f88cdc"
+    },
+    {
+      "file": "apps/web/src/components/home/HomeMotion.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ac037f0862cd33af340865e5a4b93078fb16383f52e60b0499ecd38c738b3e43",
+      "sha256After": "2654d0cec76d02b23e7103ef45e3cf0de1e85a8c5cb02f757f636048f26815d2"
+    },
+    {
+      "file": "apps/web/src/components/home/HomeSections.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f598fc156ac501203346c6113052b15c41f2e5fb9125302fb37e0a921c27392b",
+      "sha256After": "8fc93e312dff2f12bb2b1333d345ce7e9f46ef57ceeac8d43847ea5b881c18b3"
+    },
+    {
+      "file": "apps/web/src/components/home/HomeStory.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "eec2fb2679257e9b4ed0f411438cbfa229dfc6661803c82c7639c2f1be69b345",
+      "sha256After": "1dddec5148cf518edecd147c5ec563f259ad1db3e9520fee5dfe717734dd9532"
+    },
+    {
+      "file": "apps/web/src/components/home/KitPreview.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "e0a9c6dc18e1a0aeb03d83d9d1877536d3a52ffac8d26acc6fad355a358060c7",
+      "sha256After": "ed8da617b490b9506666b12aaf0d08f78cb16205de791cf85c815ca526e3acac"
+    },
+    {
+      "file": "apps/web/src/components/home/StaggeredText.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f0eddb8edb77aa26e24b2186f17b0e051116ad6ec4619b8093c085d5baca2233",
+      "sha256After": "575fca1e520fad2c7b4a4323fed8208f4abfaf8a843b2da0c23d61cca67d2273"
+    },
+    {
+      "file": "apps/web/src/components/home/about-faqs.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b94b76e780f5d67a633951819991af33baf974c69fb873fc3cc6c461b6376115",
+      "sha256After": "c1ff0ff2441c8cb208f4a8779b70dd626c7c0a563f54473d7ee234688fa12e7e"
+    },
+    {
+      "file": "apps/web/src/components/home/faqs.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "e16236f5644499912a6d3a637205c3c5e2aeb0f707cb561bb54eca96edf1ee4d",
+      "sha256After": "5b4552c480f87bcd41d8ea65172512c26f6711281e71fbe68fc7dab171899640"
+    },
+    {
+      "file": "apps/web/src/components/home/featured-products.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "389caf2c9a7109c50b2003db55061c55b0fc8995be13c3c6ec0c2389c51052a7",
+      "sha256After": "e4e7174727c5d6dbab6ed5274dbb86932493916ce0dd56ef078f26fbd1f0104f"
+    },
+    {
+      "file": "apps/web/src/components/home/home-sections.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "41181242b57b4fab8b887e1fb7248a55aa8017cf62d83e70fa25a1384049dd89",
+      "sha256After": "f33402f84d364a5d026670ebe1a459cb9cf3662efa95d17a38fc4f0b2292becb"
+    },
+    {
+      "file": "apps/web/src/components/home/kit-demo-data.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "1f45196a666d161794bb3fd3a5780ff9528f772f8ec9146eaa8c3b3ba0dfdf86",
+      "sha256After": "913446106ae920d04e625efa5c12702eb039ca646fb736e109f8624d06932ebc"
+    },
+    {
+      "file": "apps/web/src/components/home/kit-preview.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "0395298dd44b4f7246ecf0c07011d0ec82a081084a70191bf4a0c7aa082f30d3",
+      "sha256After": "023efe7534548c3a288c5cb623245da3bff00d31638efb04f848c69ecbc308c9"
+    },
+    {
+      "file": "apps/web/src/components/kit-ai-prompt.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "00c151b7ec7372ad464ffe33b73b95bd0ff428947595c06b2d91da24caead8fe",
+      "sha256After": "1382be03371d008da645b0186767d46176182059dde9e2fd0bd571c0c53e25fe"
+    },
+    {
+      "file": "apps/web/src/index.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "e6eb2224c2a3ed801ea0cd0909cc3b5ce94de8baceb22281c1e2d6f38f3c268c",
+      "sha256After": "5d5ba4fa39bd983db5fdc7f37f58883d3b40a4f7459df14c97d9b0ad3bb8b536"
+    },
+    {
+      "file": "apps/web/src/lib/api.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "162a238c26571f31c7a29999ab91bd52d800a4d7a295a899e65ff32f62d9a224",
+      "sha256After": "6a14f0ce0e0a9a3bbf91afc4d4eb0fbfbe000477f418d7ac010d5415f8a22664"
+    },
+    {
+      "file": "apps/web/src/lib/auth.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "14e8408eb54e05e7317bf2f33089ca150b17c9d1d96579dc97a3c316f860844f",
+      "sha256After": "6c376b0cc32b532b55a8333a2728cdecbdea132bebb2d20db44597789db2a758"
+    },
+    {
+      "file": "apps/web/src/lib/cart.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8498fde2eeb40dfb4b4de80f8aab980904263e5aa2fe9f86db8270b5199b37ce",
+      "sha256After": "b2bf8c9551d691f535f9e5af0a5ebe7abe9dadf374a694a304f432a6ba65da3d"
+    },
+    {
+      "file": "apps/web/src/lib/catalog.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "329217ab921485eb24d3b386a2a14ffb1b840da6d4a1457c2a5d48c873b7b4f7",
+      "sha256After": "5efae2a30b8eb6d4122c7f82461593f9427c24a3ef42c8bd30ed23d4820cdb75"
+    },
+    {
+      "file": "apps/web/src/lib/kit-ai-state.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "e868a6be9b3c4b0c58472ac25a75d9354c439d14b9c86db612885bdde6d86333",
+      "sha256After": "7e22095ae011811963606b11e1584441439f669798b0312ee68f4612b1d6094e"
+    },
+    {
+      "file": "apps/web/src/lib/product-price.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "6bb7b9fcc38da7fae0ab060c44e03e1efc0d69f9caaa88cea70477b2df6e2266",
+      "sha256After": "b016601bc4513266748676ad8e19af628fd1c129555802407d0ed0996940ac97"
+    },
+    {
+      "file": "apps/web/src/lib/promotions.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "da1ad73a8c4898d4191f0339c2da51a4196d0212a082ebe5be95f03c095fc5bf",
+      "sha256After": "ca6323b0c9827de6ed0220e24d63fbebbe79881fb973b8173d860937e1f778dd"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4f55a2885b397fc410ddd9e9f7bb947e13ae17924d0d7bf55be47ed01c57013c",
+      "sha256After": "a5b34f4b62ba0d511362cb626726f9d93bef76cb9d487c12b206db3656c751c1"
+    },
+    {
+      "file": "apps/web/src/motion.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "b4bb28ca31ba49bb6c809767f441181e849f7146df35ad5aab20d67f2835b5c2",
+      "sha256After": "befb8bcbfc9bbf568d04d16669998ee53f10f63294816dec2faee9c7958e6c38"
+    },
+    {
+      "file": "apps/web/src/pages/AboutPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "bae3a22a3bb95e16f4ab44f69bae1ae3ca5f33cedb3410e1296a68ca57348906",
+      "sha256After": "e5a26d1fa853a71150e298da12c8c593bedaac56aace33fc7784da72947f7272"
+    },
+    {
+      "file": "apps/web/src/pages/AccountPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8a3e06a9c69f746666193a70bf8a2227d278318fd29ba736b9dc8101505cc4f7",
+      "sha256After": "d169fc8c11d7459edf5f480c41e30e04e9a70067b31b2fd2fd3ebe3daf5c585f"
+    },
+    {
+      "file": "apps/web/src/pages/AdminPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "7355d1395c0845c6152bd8ffc47bb7d5779aefbbfdecc5eac8095dd47f4e04aa",
+      "sha256After": "435f227530fc55eee4b7727f6c38e27234e4fe77f922d262d0e68bb9e546ee59"
+    },
+    {
+      "file": "apps/web/src/pages/CartPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "fef02a9744cd64d5387d091a636141d5f3b1eb55aef012b63675964e4d8cb321",
+      "sha256After": "814c41d314451e9eef1eb78d9f11b0f484189c0d593ebc0a475852cf3b7455dc"
+    },
+    {
+      "file": "apps/web/src/pages/CatalogPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "17df824f8aa3360217bbea5e3ebe968fc0327231d5703f8a6d7fbce6eb240277",
+      "sha256After": "68a94eaae0aa7e361769f1762315a6f95750b4951e819f6ea61db660b40ad064"
+    },
+    {
+      "file": "apps/web/src/pages/CheckoutPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "94dceff586d2662d503e8e94e8ec9eee1978c13a18d675b6fc6f7885b791a1da",
+      "sha256After": "374246b7bf89dcb2301e0d6dc8569db163c5684bdf501639ddd075fecae07e1b"
+    },
+    {
+      "file": "apps/web/src/pages/HomePage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f419ba64c382521fbd0fc5ed756428432ffb7b3dc626639d09627e8572678221",
+      "sha256After": "732b7147112b13111e52e075495197c5ba275321c3985ffb57e6253c9d4e605e"
+    },
+    {
+      "file": "apps/web/src/pages/KitBuilderPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "b9abe0ba757b664efb38cdafbc5a26b374caf0124b2930a500b3b0142b096cb2",
+      "sha256After": "c5c26f11995f4158d616948bfca0107156c26a26b43735a48aa2a2731f663a78"
+    },
+    {
+      "file": "apps/web/src/pages/LoginPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "f582e9cab8004c5e02474bbf4e0edd99bc941f693f72cc2118c04372607d6944",
+      "sha256After": "4eaf445cca83dc2fa86a57bed8a615627ae7e68f2e14c0256d57a617c09b05da"
+    },
+    {
+      "file": "apps/web/src/pages/OrderCreatedPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "6bfdbd9657ab9b431cf9f39e04ead3d40d091988ee60c323ad6a04588df9b696",
+      "sha256After": "f5cf10a8708063144c81105d408f6009b0c663342ead7b78e9c2b07003a795f5"
+    },
+    {
+      "file": "apps/web/src/pages/OrderPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "90ad536f871ab48016682a452af2ce731305c0755ecaf4eb289ecbacf63df020",
+      "sha256After": "0bbb8e9336308fb6d59535635c712860f1f2a434c31e8946a4aa5dbb97a1a678"
+    },
+    {
+      "file": "apps/web/src/pages/PaymentResultPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "df70c217f89ccaa948b0db8d3a53e7d221879161df87400eb04f3596dd9c2904",
+      "sha256After": "d729a99aec4c417824fa8fef6eec945d2e421144e2c1628f2e839fa45e33d799"
+    },
+    {
+      "file": "apps/web/src/pages/PrivacyPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "a4c9eef2a630d608afac51bd493f2fc76b89f45bff50b277ca739ea895296642",
+      "sha256After": "9eca50b48ff7577fce194dc3005f5f6995bb7323e7baf7522cde02dbaaf101bc"
+    },
+    {
+      "file": "apps/web/src/pages/ProductPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "4d0d7f66794ec5f88ce03cc248c9af5de4fa53741c3d7b3ef8098a932ac16529",
+      "sha256After": "4ffd749ecdad8c03734de02e05d53d0048fbdce91f192c257cd710bf0d138e17"
+    },
+    {
+      "file": "apps/web/src/pages/PromotionPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c4f638bb372ac7520cbca3bf04968c885bc1c42fc879db57981c398525891efc",
+      "sha256After": "8d5b7d570de8ab3ff2557173156827afe73b7530c5fa407674b64c9e8704c3c8"
+    },
+    {
+      "file": "apps/web/src/pages/RegisterPage.tsx",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "c0bd29bc06324691093dcaffa55175d1fb6ca94a153fa10e5f21278387b3cdd0",
+      "sha256After": "9773b4bf58057785706cb53dbcd35e41282bb4d98fd75af59dac8c87306eb31b"
+    },
+    {
+      "file": "apps/web/src/pages/catalog-page.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "81f4a27f9afabe751ec224e8323eb54f0c83fdc96af484a05c51bcf99ba4a007",
+      "sha256After": "29a763100225eeb810a9d7e65dfe398beeddca96a8ddfb346a3dd13676ab0250"
+    },
+    {
+      "file": "apps/web/src/pages/home-hero.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "f8b045cd042fd3bcebf1537b828193a183ca3140fc45f3629fca0bde590091e1",
+      "sha256After": "d53978221d7ba898df59b76de19645956e7da66d75c9b017fc4bed854f81d76f"
+    },
+    {
+      "file": "apps/web/src/pages/kit-builder.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "952884123d3d28eea311984df6558a3853fd261f2fd143f95c5f6c3d12e8df98",
+      "sha256After": "b57845bd72eb39ef16e4a0db9d1f0226cd55349e086512cddd72ad69314807a9"
+    },
+    {
+      "file": "apps/web/src/pages/promotion-page.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "1a8d325740720e31082af9864cf389da39a521117f1ecd30896fb939ba6c16f2",
+      "sha256After": "917236ad54b7392ec111c7a76f99e3c9b923a733449c08a2cd596496fffb52e8"
+    },
+    {
+      "file": "apps/web/src/storefront-interactions.css",
+      "isTest": false,
+      "verification": "CSS-rules-identical",
+      "sha256Before": "f4f14360f7de83e1ef96f5d8c3e6f63b882e9a57657dba8f65ff624d48ffc1a5",
+      "sha256After": "0de6b7199b95b9d00d34fed88b16f6f5c2f4917458b3a44d7e566f64cb107131"
+    },
+    {
+      "file": "apps/web/tests/ui/catalog-completion.spec.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "fa3046b610f2b2681647550ed10b5b6f1522bdaf954e276e019c6408b5e3be06",
+      "sha256After": "a3cd4b990f8a28aca0a40bb1480e83330d190f9dff8ffd34187e502a0add1be9"
+    },
+    {
+      "file": "apps/web/tests/ui/promotion-preview.preview.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "d706fad9a786cb129924e8703997b31eae7e01fab5573eea2dece4dfabb62ac5",
+      "sha256After": "92f4e2da10b62f7066b32bc32c7b5d431482610af86c12df1ff9c261a1242100"
+    },
+    {
+      "file": "apps/web/tests/ui/storefront-experience.preview.ts",
+      "isTest": true,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "519edf633e73d316f6b93cbc2816cd31b1a8a5ca83c376e9d3b9c5181da69430",
+      "sha256After": "69e51efa4cde771dceb76e5e49ec711458fd551112b722e4bf0e4668be78855a"
+    },
+    {
+      "file": "apps/web/vite.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "2347c8cbb1ea70c096e6dfcafde7d79a92f682b90959f6471bebf6ec9d01407c",
+      "sha256After": "3d4b45db1f35ee451db6b4308a210cea94eba212da5e81cfe2935114f90bad66"
+    },
+    {
+      "file": "apps/web/vitest.config.ts",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "5509cae4e86ff1224ad3a5793c0199d8a06f8cb1799dbb79f4cfb03171c30599",
+      "sha256After": "0a8f23e99ce8e515fa8f7e5a14d94fbc501103a52535891ba8c6c65237f65812"
+    },
+    {
+      "file": "render.yaml",
+      "isTest": false,
+      "verification": "non-comment-content-identical",
+      "sha256Before": "616a498621c657e0b79c4a982339975e556ed972a39a5e990193f3eec6fe903b",
+      "sha256After": "ae03b2a653a70fca2a9d4721f66d401491e8303e27576c82eb23d6c54e5f2ba3"
+    },
+    {
+      "file": "scripts/preview-kit-minimum.cjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "cbe7f0d5932cfb08c4a7c238384474673bea8904958afb52c852ea8847d8ca34",
+      "sha256After": "d264793f0889381b88fef344bfa4a39f1b008cb7251b99142460efb88d50c9f0"
+    },
+    {
+      "file": "scripts/preview-storefront.cjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "92f71269b2058f927f0331d7f2e90ed1b2fdc60a271749b9beaf64780c8c2592",
+      "sha256After": "cee97953614ae01dfd48933a248430071b4e0241131ca68c488f974d34f0167c"
+    },
+    {
+      "file": "scripts/roadmap-issues.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "ea2181bc959cc04146a88ba0d8ad7c92a82ece324955664f2480c6bb5335db25",
+      "sha256After": "e19182833bbc121fe6e3feeb9b4af079ece64fb8c6be0eba0cc10bd1c6a04379"
+    },
+    {
+      "file": "scripts/roadmap-lib.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "3437ebfc7456abbb4462653fe965b28f3b4ff3537ffba47fabcfc3eeaa8f6944",
+      "sha256After": "80c935a792bd73bd8527914c412cd423f8690dffcfb57c7761ae67453d778b17"
+    },
+    {
+      "file": "scripts/roadmap-report.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8578d1434e0644dececca484cc7536268af44486b3cf85ecf5a499b51d76ff53",
+      "sha256After": "f72e738fbbb6f8b5ae98a5edf1007bb81592c57a1f2c3db0845c227868d8d581"
+    },
+    {
+      "file": "scripts/smoke-live.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "2ba9240c7226c63a9d02f18f96e08c6a8f728ac7e85876512d1ab20b7e537cb5",
+      "sha256After": "d4e6248c16ca55a7290f8dc1509f7c1d2c9bc7a07300066bbafd947da050b6c8"
+    },
+    {
+      "file": "tools/contract-check.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "8e0c70b865344a02ea79531d3cd705faa91a6fb972fe86e4e75b94352ecd1630",
+      "sha256After": "02f4d25ae429a94d5589c97c3a46bd80d052e496958ff9113ad65644119d77db"
+    },
+    {
+      "file": "tools/lib-contract.mjs",
+      "isTest": false,
+      "verification": "source-and-emitted-AST-identical",
+      "sha256Before": "cf64dccb22e5078769c4d7a46ad4f679aef54a4d1807558567f1f4232dc664b8",
+      "sha256After": "e6b27019ded1adee1508df1e87b452281a0dcfb2feb7f0af21f2b0f8718a5855"
+    }
+  ],
+  "checks": {
+    "node": "24.24.0",
+    "prismaValidate": "passed",
+    "prismaGenerate": "passed",
+    "lint": "passed",
+    "backendTests": {
+      "files": 66,
+      "passed": 670,
+      "total": 670,
+      "command": "npm test -w api -- --maxWorkers=2",
+      "initialAttempt": {
+        "passed": 665,
+        "timedOut": 5,
+        "timeoutMs": 5000
+      },
+      "timeoutOrAssertionsChanged": false
+    },
+    "frontendTests": {
+      "files": 4,
+      "passed": 35,
+      "total": 35
+    },
+    "build": "api-and-web-passed",
+    "contract": {
+      "errors": 0,
+      "notes": 0,
+      "scope": "Order,OrderItem,OrderStatusLog,Payment,Voucher,VoucherUsage,Review; /admin/orders,/orders,/payments,/reviews,/me"
+    },
+    "playwrightRerun": false,
+    "liveServicesOrDatabaseWrites": false
+  }
+}

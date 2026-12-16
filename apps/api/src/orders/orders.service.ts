@@ -1,3 +1,7 @@
+/**
+ * Danh sách đơn của khách hàng và bản tính trước khi xác nhận checkout.
+ */
+
 import {
   BadRequestException,
   Injectable,
@@ -23,11 +27,17 @@ type PreviewWarning = {
 
 @Injectable()
 export class OrdersService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     private readonly prisma: PrismaService,
     private readonly cart: CartService,
   ) {}
 
+  /**
+   * Lọc đơn theo tài khoản để khách hàng chỉ nhận dữ liệu đơn của chính mình.
+   */
   async list(userId: string) {
     return this.prisma.order.findMany({
       where: { userId },
@@ -36,6 +46,10 @@ export class OrdersService {
     });
   }
 
+  /**
+   * Đọc lại giỏ, SKU, voucher và vùng giao hàng để tính tổng, cảnh báo thay đổi giá/tồn trước khi
+   * tạo đơn.
+   */
   async preview(userId: string, dto: PreviewDto) {
     // Đọc giỏ hàng thuộc đúng người dùng.
     const cart = await this.cart.get(userId);

@@ -12,6 +12,7 @@ Mục lục tài liệu DAYORA. Hướng dẫn và sơ đồ Markdown xem trực
 - **Tiến độ repo chung:** [PROGRESS](docs/PROGRESS.md) (số liệu GitHub và đối chiếu P6; `roadmap:report` dùng để lấy bảng thống kê) · bảng theo dõi trong từng `phases/P*/P*-OVERVIEW.md`
 - **Yêu cầu & thiết kế:** [REQUIREMENTS](REQUIREMENTS.md) · [PROJECT_PLAN](PROJECT_PLAN.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DECISIONS](docs/DECISIONS.md) · [CHANGELOG](docs/CHANGELOG.md) · [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md)
 - **Nghiệp vụ:** [business-workflow](docs/business-workflow.md) · [user-roles](docs/user-roles.md) · [competitor-analysis](docs/competitor-analysis.md)
+- **Đọc mã nguồn:** [Cấu trúc, hàm và các luồng xử lý](docs/SOURCE-CODE-GUIDE.md) · [Phạm vi Việt hóa và kiểm tra](docs/testing/VIETNAMESE-SOURCE-COMMENTS.md)
 - **Học:** [LEARNING-PATH](docs/learning/LEARNING-PATH.md) · [PITFALLS](docs/learning/PITFALLS.md) · thư mục riêng `docs/learning/<VAI>-<Tên>/`
 - **Cài đặt và vận hành:** [SETUP](docs/SETUP.md) · [RUNBOOK](docs/RUNBOOK.md) · [VERCEL-DEPLOY](docs/VERCEL-DEPLOY.md) · [API-CONTRACT](docs/API-CONTRACT.md)
 - **Kiểm thử:** [TEST-CASES](docs/testing/TEST-CASES.md) · [AC02-KIT-CASES](docs/testing/AC02-KIT-CASES.md) · [USABILITY](docs/testing/USABILITY.md) · [TEST-PROCESS](docs/TEST-PROCESS.md) · [Kit AI: phạm vi và minh chứng](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/8ebd8787d303bdcbd10106b10aa97d0b7e01702a/docs/testing/KIT-AI-EXPERIENCE.md)

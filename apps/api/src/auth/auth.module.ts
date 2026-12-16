@@ -1,3 +1,7 @@
+/**
+ * Đăng ký controller, dịch vụ và các phụ thuộc của mô-đun xác thực tài khoản.
+ */
+
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from '../prisma/prisma.module.js';

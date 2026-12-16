@@ -1,3 +1,7 @@
+/**
+ * Kiểm tra dữ liệu tạo/cập nhật nhóm hàng, sản phẩm và SKU trước khi vào service.
+ */
+
 import { Type } from 'class-transformer';
 import { Scenario } from '../generated/prisma/enums.js';
 import {
@@ -32,6 +36,10 @@ const STATUSES = ['ACTIVE', 'INACTIVE'] as const;
 export class SalePriceBelowPrice
   implements ValidatorConstraintInterface
 {
+  /**
+   * Kiểm tra giá giảm khi DTO có đủ giá gốc. Service tiếp tục đối chiếu dữ liệu hiện tại với yêu
+   * cầu PATCH thiếu giá gốc.
+   */
   validate(value: unknown, args: ValidationArguments): boolean {
     if (value === undefined || value === null) {
       return true;
@@ -43,8 +51,8 @@ export class SalePriceBelowPrice
 
     const data = args.object as { price?: unknown };
 
-    // Với PATCH chỉ gửi salePrice, Service phải lấy price hiện tại
-    // từ database để kiểm tra.
+    // Với PATCH chỉ gửi salePrice, dịch vụ phải lấy price hiện tại
+    // từ cơ sở dữ liệu để kiểm tra.
     if (data.price === undefined) {
       return true;
     }
@@ -56,13 +64,16 @@ export class SalePriceBelowPrice
     );
   }
 
+  /**
+   * Trả thông báo xác thực dùng cho ràng buộc giá giảm thấp hơn giá gốc.
+   */
   defaultMessage(): string {
     return 'salePrice phải nhỏ hơn price';
   }
 }
 
 // =====================================================
-// 1. CREATE CATEGORY
+// 1. Dữ liệu tạo nhóm hàng.
 // =====================================================
 
 export class CreateCategoryDto {
@@ -84,7 +95,7 @@ export class CreateCategoryDto {
 }
 
 // =====================================================
-// 2. UPDATE CATEGORY
+// 2. Dữ liệu cập nhật nhóm hàng.
 // =====================================================
 
 export class UpdateCategoryDto {
@@ -149,7 +160,7 @@ scenarios?: Scenario[];
 }
 
 // =====================================================
-// 4. UPDATE PRODUCT
+// 4. Dữ liệu cập nhật sản phẩm.
 // =====================================================
 
 export class UpdateProductDto {
@@ -198,7 +209,7 @@ scenarios?: Scenario[];
 }
 
 // =====================================================
-// 5. CREATE SKU
+// 5. Dữ liệu tạo biến thể SKU.
 // =====================================================
 
 export class SkuQueryDto {
@@ -311,13 +322,13 @@ heightCm?: number | null;
 }
 
 // =====================================================
-// 6. UPDATE SKU
+// 6. Dữ liệu cập nhật biến thể SKU.
 // =====================================================
 
 export class UpdateSkuDto {
   // KHÔNG khai báo code.
   // KHÔNG khai báo productId.
-  // KHÔNG cho client cập nhật reserved.
+  // KHÔNG cho phía gọi API cập nhật trường reserved.
 
   @ValidateIf((_, value) => value !== undefined)
   @IsInt()

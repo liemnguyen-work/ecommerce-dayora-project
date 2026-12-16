@@ -1,7 +1,14 @@
+/**
+ * Hiệu ứng xuất hiện chữ theo nhịp cho nội dung giới thiệu.
+ */
+
 import { motion, useReducedMotion } from 'motion/react';
 
 type StaggeredTextProps = { text: string; offset?: number; step?: number };
 
+/**
+ * Chia nội dung thành các phần hiển thị theo nhịp chuyển động đã cấu hình.
+ */
 export default function StaggeredText({ text, offset = 0, step = 0.1 }: StaggeredTextProps) {
   const reduced = useReducedMotion();
   const words = text.split(' ');

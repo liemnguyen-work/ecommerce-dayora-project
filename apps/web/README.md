@@ -7,6 +7,8 @@
 
 Hướng dẫn toàn dự án nằm tại [README gốc](../../README.md), [SETUP](../../docs/SETUP.md) và [kiến trúc](../../docs/ARCHITECTURE.md).
 
+Mã nguồn có giải thích tiếng Việt cho các thành phần và hàm xử lý. Xem [hướng dẫn đọc mã và luồng dữ liệu](../../docs/SOURCE-CODE-GUIDE.md) và [biên bản kiểm tra chú thích](../../docs/testing/VIETNAMESE-SOURCE-COMMENTS.md).
+
 ## Chạy từ thư mục gốc repo
 
 Chuẩn bị Node.js 24, cài thư viện bằng `npm ci`, tạo cấu hình từ [.env.example](.env.example). Backend và database được chuẩn bị theo SETUP.

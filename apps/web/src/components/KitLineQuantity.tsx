@@ -1,3 +1,7 @@
+/**
+ * Điều khiển số lượng có giới hạn tối thiểu theo công dụng và đồ đã mang sẵn.
+ */
+
 import { useId, useState } from 'react';
 
 type Props = {
@@ -9,17 +13,22 @@ type Props = {
   onEditOwned: () => void;
 };
 
+/**
+ * Khóa nút giảm tại mức tối thiểu và giải thích ràng buộc, đồng thời chuyển thao tác tăng/giảm
+ * hợp lệ cho trang tạo bộ.
+ */
 export default function KitLineQuantity({ line, label, people, busy, onChange, onEditOwned }: Props) {
   const hintId = useId();
   const errorId = useId();
   const [error, setError] = useState('');
-  // The backend supplies the same lower bound it uses to validate adjustments.
-  // The fallback keeps compatibility during a staggered API/web deployment.
+  // Backend cung cấp mức tối thiểu theo cùng quy tắc dùng để kiểm tra yêu cầu điều chỉnh.
+  // Giá trị dự phòng giữ khả năng tương thích khi frontend và API được triển khai lệch thời điểm.
   const minimum = Number.isSafeInteger(line.minimumQuantity) && line.minimumQuantity! >= 1 ? line.minimumQuantity! : 1;
   const unit = line.sku.unit?.toLocaleLowerCase('vi') || 'sản phẩm';
   const atMinimum = line.quantity <= minimum;
   const name = line.sku.product?.name ?? label;
   const limitText = `Tối thiểu ${minimum} ${unit}`;
+  // Giải thích theo phần còn thiếu và đồ mang sẵn. Việc khóa nút chỉ hỗ trợ thao tác, máy chủ vẫn kiểm tra lại khi điều chỉnh.
   const reason = line.toBuy === 0
     ? `Bạn đã mang đủ cho hạng mục này. Nếu chọn mua thêm thì số lượng tối thiểu là 1 ${unit}. Chọn Bỏ món nếu không muốn mua thêm.`
     : `Nhóm ${people} người. ${line.reason} Với sản phẩm đang chọn, cần mua ít nhất ${minimum} ${unit} để đáp ứng phần còn thiếu. Vì vậy không thể giảm xuống ${minimum - 1}. Nếu mang thêm đồ sẵn có, hãy khai báo đúng số lượng để DAYORA tính lại phần cần mua.`;

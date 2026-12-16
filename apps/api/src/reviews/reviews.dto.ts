@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho đánh giá sản phẩm.
+ */
+
 import { IsInt, IsNotEmpty, IsOptional, IsString, Max, MaxLength, Min, Matches } from 'class-validator';
 
 export class CreateReviewDto {

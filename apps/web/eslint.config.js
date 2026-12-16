@@ -1,3 +1,7 @@
+/**
+ * Cấu hình kiểm tra chất lượng mã và các quy tắc phù hợp với môi trường của ứng dụng.
+ */
+
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'

@@ -1,3 +1,5 @@
+# Tự động kiểm tra schema, chất lượng mã, kiểm thử và bản dựng khi tích hợp thay đổi.
+
 name: CI
 
 on:

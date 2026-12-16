@@ -1,3 +1,7 @@
+/**
+ * Hồ sơ, đổi mật khẩu và lịch sử sản phẩm đã xem theo người dùng.
+ */
+
 import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { hashPassword, verifyPassword } from '../auth/password.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -15,14 +19,23 @@ const visible = { status: 'ACTIVE', skus: { some: { status: 'ACTIVE' } } } as co
 
 @Injectable()
 export class MeService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  /**
+   * Đọc các trường hồ sơ được phép trả về của tài khoản đã xác thực.
+   */
   async profile(id: string) {
     const user = await this.prisma.user.findUnique({ where: { id }, select: profileSelect });
     if (!user) throw new NotFoundException('Không tìm thấy tài khoản');
     return user;
   }
 
+  /**
+   * Chỉ cập nhật những trường thông tin cá nhân được nghiệp vụ cho phép.
+   */
   updateProfile(id: string, dto: ProfileDto) {
     return this.prisma.user.update({
       where: { id },
@@ -31,6 +44,9 @@ export class MeService {
     });
   }
 
+  /**
+   * Đối chiếu mật khẩu hiện tại và băm mật khẩu mới trước khi cập nhật tài khoản.
+   */
   async password(id: string, dto: PasswordDto) {
     const user = await this.prisma.user.findUnique({
       where: { id },
@@ -51,6 +67,9 @@ export class MeService {
     return { message: 'Đã đổi mật khẩu' };
   }
 
+  /**
+   * Kiểm tra sản phẩm rồi lưu hoặc cập nhật lượt xem của người dùng, giữ lịch sử trong giới hạn.
+   */
   async recordViewed(userId: string, productId: string) {
     const product = await this.prisma.product.findFirst({
       where: { id: productId, ...visible },
@@ -65,6 +84,9 @@ export class MeService {
     return { recorded: true };
   }
 
+  /**
+   * Trả các sản phẩm đã xem gần đây của tài khoản với dữ liệu sản phẩm được phép hiển thị.
+   */
   async viewed(userId: string) {
     const records = await this.prisma.viewedProduct.findMany({
       where: { userId, product: visible },

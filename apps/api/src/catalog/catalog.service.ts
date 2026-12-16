@@ -1,3 +1,7 @@
+/**
+ * Truy vấn sản phẩm công khai, biến thể, sản phẩm liên quan và gợi ý giỏ hàng.
+ */
+
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -42,6 +46,10 @@ const productSelect = {
 type CatalogProduct = Prisma.ProductGetPayload<{ select: typeof productSelect }>;
 type CatalogSku = CatalogProduct['skus'][number];
 
+/**
+ * Kiểm tra cùng một SKU theo giá đang áp dụng, sức chứa và kích thước để các điều kiện lọc không
+ * bị ghép sai giữa các biến thể.
+ */
 function matchesSku(sku: CatalogSku, query: CatalogQuery): boolean {
   const price = sku.salePrice ?? sku.price;
   if (query.minPrice !== undefined && price < query.minPrice) return false;
@@ -60,6 +68,10 @@ function matchesSku(sku: CatalogSku, query: CatalogQuery): boolean {
   return true;
 }
 
+/**
+ * Tạo dữ liệu SKU công khai với giá đang áp dụng và tồn khả dụng, giữ stock/reserved nội bộ ở
+ * backend.
+ */
 function publicSku({ stock, reserved, ...sku }: CatalogSku) {
   const availableStock = Math.max(0, stock - reserved);
   return {
@@ -75,8 +87,15 @@ function publicSku({ stock, reserved, ...sku }: CatalogSku) {
 
 @Injectable()
 export class CatalogService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(private readonly prisma: PrismaService) {}
 
+  /**
+   * Loại sản phẩm đã có trong giỏ, chọn SKU còn tồn và xếp hạng gợi ý theo nhóm hàng, tình huống sử
+   * dụng.
+   */
   async recommendationsForCart(userId: string) {
     const cart = await this.prisma.cart.findUnique({
       where: { userId },
@@ -93,8 +112,8 @@ export class CatalogService {
       select: productSelect,
       orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }],
     });
-    // Filter available SKUs before taking four Products. Never recommend a
-    // different variant of a Product already in the cart (including Kit lines).
+    // Lọc SKU còn tồn khả dụng trước khi lấy tối đa bốn sản phẩm gợi ý. Loại cả
+    // biến thể khác của sản phẩm đã có trong giỏ, kể cả các dòng thuộc bộ đồ dùng.
     const score = (product: Pick<CatalogProduct, 'category' | 'scenarios'>) =>
       Number(categories.has(product.category.id)) + Number(product.scenarios.some(value => scenarios.has(value)));
     return { items: products
@@ -105,6 +124,9 @@ export class CatalogService {
       .map(product => ({ ...product, minPrice: Math.min(...product.skus.map(sku => sku.effectivePrice)) })) };
   }
 
+  /**
+   * Chỉ trả nhóm có sản phẩm và SKU đang hoạt động để bộ lọc công khai có dữ liệu sử dụng được.
+   */
   categories() {
     return this.prisma.category.findMany({
       where: {
@@ -115,6 +137,10 @@ export class CatalogService {
     });
   }
 
+  /**
+   * Tìm sản phẩm hoạt động theo slug, lấy SKU và các sản phẩm cùng nhóm rồi chuẩn hóa dữ liệu trả
+   * về.
+   */
   async detail(slug: string) {
     if (slug.length > 200 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       throw new NotFoundException('Không tìm thấy sản phẩm');
@@ -228,6 +254,9 @@ export class CatalogService {
 
     return quantities;
   }
+  /**
+   * Kết hợp điều kiện sản phẩm và SKU, xếp hạng theo yêu cầu rồi giới hạn kết quả sau khi lọc.
+   */
   async list(query: CatalogQuery) {
     const where: Prisma.ProductWhereInput = {
       status: 'ACTIVE',
@@ -298,7 +327,7 @@ export class CatalogService {
           return createdAtOrder;
         }
 
-        // Sản phẩm cũ có thể cùng mốc backfill.
+        // Sản phẩm cũ có thể cùng mốc thời gian được điền bổ sung.
         // Dùng id ASC để bảo đảm thứ tự ổn định.
         if (a.id < b.id) {
           return -1;

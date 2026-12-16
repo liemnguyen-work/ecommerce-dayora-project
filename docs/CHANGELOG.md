@@ -77,3 +77,8 @@ Giữ nhãn Kể chuyến đi của bạn, nội dung ví dụ và nút Điền 
 ## 16/12/2026 - Đối chiếu số người và ngân sách Kit AI
 
 Khắc phục trường hợp AI bỏ trống dữ liệu dù note nhắc đúng câu nhập. Đối chiếu khai báo rõ ràng, giữ ngữ cảnh khi chỉnh tiếp và phân biệt sức chứa thảm với số người. Không đổi Kit Engine hoặc các chức năng khác. [Kiểm tra và phạm vi](testing/KIT-AI-INPUT-FIX.md).
+
+
+## Việt hóa chú thích và giải thích mã nguồn
+
+Việt hóa phần chú thích còn tiếng Anh, bổ sung giải thích hàm, thành phần giao diện, mô hình dữ liệu và các bước xử lý chính. Thêm [hướng dẫn đọc mã](SOURCE-CODE-GUIDE.md) và [biên bản kiểm tra](testing/VIETNAMESE-SOURCE-COMMENTS.md). Giữ nguyên mã thực thi, dữ liệu cấu hình, chuỗi chỉ dẫn AI, lịch sử migration và các kết quả QA đã có.

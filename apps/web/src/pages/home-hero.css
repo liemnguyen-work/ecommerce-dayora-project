@@ -1,8 +1,12 @@
+/**
+ * Phần mở đầu trang chủ, ảnh/video nền và nội dung điều hướng.
+ */
+
 html { scrollbar-gutter: stable; }
 .home-opening { position: relative; min-height: 100svh; overflow: hidden; background: #23412e; color: #fffdf7; display: flex; align-items: center; }
 .home-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .home-opening::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(18 38 25 / 76%), rgb(18 38 25 / 15%)); }
-/* Align the overlay with the centered 16:9 poster, including on cropped screens. */
+/* Căn lớp phủ theo ảnh bìa 16:9 đặt giữa, kể cả khi ảnh bị cắt theo kích thước màn hình. */
 .home-hero-poster-overlay {
   position: absolute;
   inset: 0;
@@ -25,7 +29,7 @@ html { scrollbar-gutter: stable; }
   position: absolute;
   inset: 0;
   background: url('/hero-last-frame.webp') center / 100% 100% no-repeat;
-  /* Sample the grass immediately to the left of the mark. */
+  /* Lấy vùng nền cỏ ngay bên trái dấu để hòa trộn lớp phủ. */
   transform: translateX(8%);
 }
 
@@ -42,7 +46,7 @@ html { scrollbar-gutter: stable; }
 .home-opening a:focus-visible, .home-hero-skip:focus-visible { outline: 3px solid #f2c14e; outline-offset: 4px; }
 @media (max-width: 600px) { .home-opening::after { background: linear-gradient(0deg, rgb(18 38 25 / 80%), rgb(18 38 25 / 15%)); } .home-hero-copy { align-self: end; padding: 5rem 0; } }
 
-/* Reference storefront composition. Intro playback and poster behavior stay unchanged. */
+/* Bố cục cửa hàng DAYORA, giữ cơ chế phát video mở đầu và hiển thị ảnh bìa. */
 .home-opening { min-height: calc(100svh - 72px); }
 .home-hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: end; gap: 48px; width: 90%; max-width: 1720px; padding: clamp(64px, 9vh, 112px) 0; }
 .home-hero-main { min-width: 0; max-width: 850px; }
@@ -74,7 +78,7 @@ html { scrollbar-gutter: stable; }
 
 @media (max-width: 600px) { .home-opening::after { background: linear-gradient(180deg, rgb(18 38 25 / 72%), rgb(18 38 25 / 52%)); } }
 
-/* Home alone places navigation over a full-height cover. Other pages keep their header in flow. */
+/* Riêng trang chủ đặt điều hướng trên ảnh bìa toàn chiều cao. Các trang khác giữ header trong luồng bố cục. */
 .home-opening { min-height: calc(100svh - var(--preview-banner-space, 0px)); padding-top: var(--site-header-height, 96px); }
 .home-hero-copy { padding-block: clamp(32px, 5svh, 64px) 40px; }
 @media (min-width:901px) { .home-hero-kit { position: absolute; width: 320px; right: max(5%, calc((100% - 1720px) / 2)); bottom: 24px; } .home-hero-copy { position: static; } }

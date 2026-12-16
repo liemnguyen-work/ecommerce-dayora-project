@@ -1,3 +1,5 @@
+// Mô hình PostgreSQL với quan hệ, chỉ mục và ràng buộc duy nhất của dữ liệu DAYORA.
+
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -55,6 +57,7 @@ enum RuleSetStatus {
   ARCHIVED
 }
 
+// Tài khoản, vai trò và trạng thái hoạt động của người dùng.
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -72,6 +75,7 @@ model User {
   reviews        Review[]
 }
 
+// Nhóm hàng dùng để tổ chức danh mục sản phẩm.
 model Category {
   id        String @id @default(uuid())
   code      String @unique
@@ -81,6 +85,7 @@ model Category {
   products Product[]
 }
 
+// Thông tin chung của sản phẩm, tình huống sử dụng và nhóm hàng.
 model Product {
   id          String        @id @default(uuid())
   slug        String        @unique
@@ -100,6 +105,7 @@ model Product {
   reviews        Review[]
 }
 
+// Biến thể có mã riêng, giá, tồn kho, số lượng đang giữ và thuộc tính công dụng.
 model Sku {
   id        String  @id @default(uuid())
   code      String  @unique
@@ -132,6 +138,7 @@ model Sku {
   orderItems OrderItem[]
 }
 
+// Lịch sử xem sản phẩm theo tài khoản.
 model ViewedProduct {
   userId    String
   productId String
@@ -143,6 +150,7 @@ model ViewedProduct {
   @@id([userId, productId])
 }
 
+// Giỏ duy nhất của một tài khoản theo ràng buộc userId.
 model Cart {
   id        String   @id @default(uuid())
   userId    String   @unique
@@ -153,6 +161,7 @@ model Cart {
   items CartItem[]
 }
 
+// Dòng giỏ theo SKU, nhóm bộ đồ và dữ liệu phiên bản quy tắc đã chọn.
 model CartItem {
   id         String @id @default(uuid())
   cartId     String
@@ -168,6 +177,7 @@ model CartItem {
   @@unique([cartId, skuId, kitGroupId])
 }
 
+// Điều kiện, thời hạn, mức giảm và giới hạn sử dụng mã ưu đãi.
 model Voucher {
   id            String   @id @default(uuid())
   code          String   @unique
@@ -186,6 +196,7 @@ model Voucher {
   promotions Promotion[]
 }
 
+// Lượt sử dụng voucher gắn với tài khoản và đơn hàng.
 model VoucherUsage {
   id        String   @id @default(uuid())
   voucherId String
@@ -198,6 +209,7 @@ model VoucherUsage {
   order   Order   @relation(fields: [orderId], references: [id])
 }
 
+// Nội dung chương trình, lịch hiển thị, liên kết mua sắm và voucher liên kết.
 model Promotion {
   description String?
   terms       String?
@@ -214,6 +226,7 @@ model Promotion {
   endsAt    DateTime?
 }
 
+// Cấu hình phí giao và ngưỡng miễn phí theo vùng.
 model ShippingRate {
   id            String @id @default(uuid())
   zone          String @unique
@@ -221,6 +234,7 @@ model ShippingRate {
   freeFromValue Int?
 }
 
+// Đơn hàng với thông tin giao, các trạng thái và tổng tiền đã xác nhận.
 model Order {
   id     String @id @default(uuid())
   code   String @unique
@@ -254,12 +268,13 @@ model Order {
   reviews      Review[]
 }
 
+// Dòng hàng lưu bản chụp tên, giá và thông tin bộ tại thời điểm đặt.
 model OrderItem {
   id      String @id @default(uuid())
   orderId String
   skuId   String
 
-  // Snapshot tại thời điểm mua
+  // Bản chụp dữ liệu tại thời điểm mua
   productName   String
   skuCode       String
   color String
@@ -277,6 +292,7 @@ model OrderItem {
   sku   Sku   @relation(fields: [skuId], references: [id])
 }
 
+// Nhật ký chuyển trạng thái, người thực hiện và lý do.
 model OrderStatusLog {
   id        String   @id @default(uuid())
   orderId   String
@@ -290,6 +306,7 @@ model OrderStatusLog {
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
 
+// Sự kiện thanh toán có khóa duy nhất nhà cung cấp/mã giao dịch để chống xử lý trùng.
 model PaymentWebhookEvent {
   id           String   @id @default(uuid())
   provider     String
@@ -302,6 +319,7 @@ model PaymentWebhookEvent {
   @@unique([provider, txnNo])
 }
 
+// Lần thanh toán, mã tham chiếu và kết quả giao dịch của đơn.
 model Payment {
   id      String @id @default(uuid())
   orderId String
@@ -326,6 +344,7 @@ model Payment {
   @@unique([provider, txnNo])
 }
 
+// Đánh giá gắn với tài khoản, sản phẩm và đơn đủ điều kiện.
 model Review {
   id        String   @id @default(uuid())
   userId    String
@@ -342,6 +361,7 @@ model Review {
   @@unique([userId, productId, orderId])
 }
 
+// Phiên bản quy tắc Kit Builder với dữ liệu quy tắc và trạng thái phát hành.
 model RuleSet {
   id          String        @id @default(uuid())
   version     Int           @unique
@@ -355,6 +375,7 @@ model RuleSet {
   logs RuleChangeLog[]
 }
 
+// Lịch sử tạo, sửa và phát hành phiên bản quy tắc.
 model RuleChangeLog {
   id        String   @id @default(uuid())
   ruleSetId String

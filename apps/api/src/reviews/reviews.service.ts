@@ -1,3 +1,7 @@
+/**
+ * Đánh giá sau mua, thống kê công khai và chức năng quản trị đánh giá.
+ */
+
 import { BadRequestException, ConflictException, ForbiddenException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
@@ -10,8 +14,15 @@ type CreateReviewInput = {
 
 @Injectable()
 export class ReviewsService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  /**
+   * Chỉ cho đánh giá sản phẩm thuộc đơn của khách đã thanh toán và đã giao, dùng ràng buộc duy nhất
+   * để ngăn đánh giá trùng.
+   */
   async create(userId: string, dto: CreateReviewInput) {
     const order = await this.prisma.order.findFirst({
       where: {
@@ -36,6 +47,10 @@ export class ReviewsService {
     }
   }
 
+  /**
+   * Phân trang đánh giá, tính trung bình sao và rút gọn tên người đánh giá khi trả dữ liệu công
+   * khai.
+   */
   async list(slug: string, page: number) {
     if (!Number.isSafeInteger(page) || page < 1) throw new BadRequestException('Trang không hợp lệ');
     const product = await this.prisma.product.findUnique({ where: { slug }, select: { id: true } });
@@ -61,12 +76,18 @@ export class ReviewsService {
     return { items, average: aggregate._avg.rating ?? 0, count: aggregate._count._all, page };
   }
 
+  /**
+   * Xóa đánh giá được quản trị chỉ định và báo không tìm thấy nếu bản ghi không tồn tại.
+   */
   async deleteReview(id: string) {
     const result = await this.prisma.review.deleteMany({ where: { id } });
     if (result.count !== 1) throw new NotFoundException('Không tìm thấy đánh giá');
     return { deleted: true };
   }
 
+  /**
+   * Lấy danh sách đánh giá phục vụ quản trị theo thứ tự mới nhất.
+   */
   async adminList() {
     return this.prisma.review.findMany({
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
@@ -74,6 +95,9 @@ export class ReviewsService {
     });
   }
 
+  /**
+   * Tìm các cặp đơn–sản phẩm đã đủ điều kiện và chưa được người dùng đánh giá.
+   */
   async reviewable(userId: string) {
     const [orders, reviews] = await Promise.all([
       this.prisma.order.findMany({

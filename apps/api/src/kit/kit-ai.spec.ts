@@ -118,7 +118,7 @@ describe('POST /api/kits/ai-parse acceptance', () => {
       expect.objectContaining({ useType: 'seating', quantity: 1, capacityPeople: 4 }),
     ]);
   });
-  // Proposed chat contract: { text, needs, lines } -> { needs, changes, note }.
+  // Hợp đồng trao đổi AI: nhận { text, needs, lines } và trả { needs, changes, note }.
   it('mua lại bình nước đã tự lo', async () => {
     fetchMock.mockResolvedValueOnce(gemini({ changes: [{ ruleId: 'PICNIC:drink', selected: true }], note: '' }));
     const response = await request(app.getHttpServer()).post('/api/kits/ai-chat').send({

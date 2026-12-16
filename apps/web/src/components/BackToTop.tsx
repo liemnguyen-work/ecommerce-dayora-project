@@ -1,7 +1,14 @@
+/**
+ * Nút trở về đầu trang và chỉ báo vị trí cuộn.
+ */
+
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 
+/**
+ * Theo dõi vị trí cuộn để hiển thị nút và đưa người dùng về đầu trang khi nhấn.
+ */
 export default function BackToTop() {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -9,6 +16,9 @@ export default function BackToTop() {
   const reduced = useReducedMotion();
   useEffect(() => {
     let frame = 0;
+    /**
+     * Cập nhật trạng thái hiển thị và tỷ lệ cuộn từ chiều cao trang thực tế.
+     */
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {

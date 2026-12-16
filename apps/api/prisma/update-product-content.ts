@@ -1,3 +1,7 @@
+/**
+ * Công cụ xem trước, sao lưu và cập nhật nội dung sản phẩm có kiểm tra môi trường đích.
+ */
+
 
 import 'dotenv/config';
 
@@ -21,6 +25,9 @@ import {
 
 class SafetyError extends Error {}
 
+/**
+ * Đọc biến môi trường bắt buộc và dừng nếu thiếu cấu hình.
+ */
 function requireEnv(name: string): string {
   const value = process.env[name]?.trim();
 
@@ -31,16 +38,25 @@ function requireEnv(name: string): string {
   return value;
 }
 
+/**
+ * Tính dấu kiểm SHA-256 để đối chiếu tệp dữ liệu đã duyệt.
+ */
 function sha256(value: Buffer | string): string {
   return createHash('sha256')
     .update(value)
     .digest('hex');
 }
 
+/**
+ * Chuyển dữ liệu thành JSON dễ đọc và có ký tự xuống dòng cuối tệp.
+ */
 function json(value: unknown): string {
   return JSON.stringify(value, null, 2) + '\n';
 }
 
+/**
+ * Trích phần nội dung trước thay đổi để tạo dữ liệu sao lưu.
+ */
 function backupFromPreview(preview: ContentPreview) {
   return {
     version: 1,
@@ -56,6 +72,9 @@ function backupFromPreview(preview: ContentPreview) {
   };
 }
 
+/**
+ * Kiểm tra cấu hình kết nối và môi trường đích trước khi cho tác vụ tiếp tục.
+ */
 function getDatabaseTarget() {
   const connectionString = requireEnv('DATABASE_URL');
   const environment = requireEnv('CONTENT_TARGET');
@@ -208,6 +227,9 @@ type DatabaseTarget = ReturnType<
   typeof getDatabaseTarget
 >;
 
+/**
+ * Đối chiếu danh tính cơ sở dữ liệu và các điều kiện an toàn của môi trường đích.
+ */
 async function verifyDatabase(
   prisma: PrismaClient,
   target: DatabaseTarget,
@@ -248,7 +270,7 @@ async function verifyDatabase(
     );
   }
 
-  // Stop rather than risk unexpected trigger side effects.
+  // Dừng khi phát hiện trigger ngoài dự kiến để tránh tác động ghi dữ liệu không kiểm soát.
   const triggers = await prisma.$queryRaw<
     { name: string }[]
   >`
@@ -277,6 +299,9 @@ async function verifyDatabase(
   };
 }
 
+/**
+ * Xác định thư mục chứa bản xem trước theo cấu hình được chấp nhận.
+ */
 function getPreviewDirectory(): string {
   const directory = requireEnv(
     'CONTENT_PREVIEW_DIR',
@@ -291,6 +316,9 @@ function getPreviewDirectory(): string {
   return directory;
 }
 
+/**
+ * Đọc bản xem trước và đối chiếu dấu kiểm trước khi sử dụng.
+ */
 function loadPreview(directory: string) {
   const raw = readFileSync(
     join(directory, 'preview.json'),
@@ -332,6 +360,9 @@ function loadPreview(directory: string) {
   };
 }
 
+/**
+ * Tổng hợp phạm vi thay đổi để người vận hành kiểm tra.
+ */
 function summarize(preview: ContentPreview) {
   const changed = preview.products.filter(
     (entry) =>
@@ -347,6 +378,10 @@ function summarize(preview: ContentPreview) {
   };
 }
 
+/**
+ * Điều phối chế độ xem trước hoặc áp dụng theo tham số, lưu bằng chứng và đóng kết nối sau khi
+ * chạy.
+ */
 async function main() {
   const args = process.argv.slice(2);
 
@@ -437,8 +472,8 @@ async function main() {
       const raw = json(preview);
       const digest = sha256(raw);
 
-      // A new directory is mandatory:
-      // never overwrite an earlier backup.
+      // Mỗi lần áp dụng cần một thư mục sao lưu mới,
+      // giữ nguyên các bản sao lưu đã tạo trước đó.
       mkdirSync(directory, {
         mode: 0o700,
       });
@@ -509,7 +544,7 @@ main().catch((error: unknown) => {
   ) {
     console.error(`STOP: ${error.message}`);
   } else {
-    // Avoid printing credentials or raw connection errors.
+    // Giữ kín thông tin xác thực và nội dung lỗi kết nối có thể chứa bí mật.
     console.error(
       'STOP: operation failed. Inspect the error locally without sharing credentials.',
     );

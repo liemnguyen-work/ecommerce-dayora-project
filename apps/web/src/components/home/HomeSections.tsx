@@ -1,3 +1,7 @@
+/**
+ * Các phần danh mục, sản phẩm nổi bật, ưu đãi và thông tin hỗ trợ trên trang chủ.
+ */
+
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import HomeStory from './HomeStory';
@@ -12,6 +16,9 @@ type Promotion = { id: string; title: string; subtitle?: string | null; imageUrl
 type Category = { id: string; code: string; name: string };
 type Result<T> = { data: T | null; loading: boolean; error: boolean };
 
+/**
+ * Nạp dữ liệu trang chủ từ API và bỏ qua kết quả của lượt tải đã hủy.
+ */
 function useHomeData<T>(path: string) {
   const [retry, setRetry] = useState(0);
   const [result, setResult] = useState<Result<T>>({ data: null, loading: true, error: false });
@@ -32,6 +39,9 @@ const trips = [
 const categoryImages: Record<string, string> = { TM: '/home/fruit.jpg', BL: '/home/bottle.jpg', HD: '/products/DAY-HD-001.jpg', GN: '/products/DAY-GN-001.jpg', VS: '/products/DAY-VS-002.jpg', PK: '/products/DAY-PK-002.jpg' };
 const categoryCodes = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
 
+/**
+ * Ghép các khối nội dung với dữ liệu sản phẩm và ưu đãi được trả từ máy chủ.
+ */
 export default function HomeSections() {
   const products = useHomeData<{ items: Product[] }>('/products');
   const bestsellers = useHomeData<{ items: Product[] }>('/products?sort=bestseller&limit=8');

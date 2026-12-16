@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho thống kê quản trị.
+ */
+
 import { IsOptional, IsString, Matches } from 'class-validator';
 
 export class DashboardQueryDto {

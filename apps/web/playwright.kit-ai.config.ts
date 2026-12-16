@@ -1,7 +1,11 @@
+/**
+ * Cấu hình trình duyệt, máy chủ và phạm vi ca kiểm thử giao diện Playwright.
+ */
+
 import { defineConfig } from '@playwright/test';
 import base from './playwright.config';
 
-// Separate artifacts/port so AI checks do not overwrite the catalog evidence.
+// Tách cổng và thư mục kết quả để kiểm tra AI không ghi đè minh chứng catalog.
 export default defineConfig({ ...base,
   testMatch: 'kit-ai-experience.spec.ts',
   reporter: [['list'], ['json', { outputFile: 'test-results/kit-ai-experience/results.json' }]],

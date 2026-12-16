@@ -7,7 +7,7 @@ import { AppModule } from '../app.module.js';
 import { AuthService } from '../auth/auth.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-// HTTP through real Nest guards/validation/services, Prisma replaced; no DB writes.
+// Gửi HTTP qua guard, kiểm tra dữ liệu và service NestJS thật. Prisma được thay bằng đối tượng giả lập nên không ghi database.
 const prisma = {
   category: { deleteMany: vi.fn(), findUnique: vi.fn() },
   product: { create: vi.fn(), update: vi.fn(), findMany: vi.fn() },

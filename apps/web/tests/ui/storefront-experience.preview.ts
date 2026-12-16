@@ -1,4 +1,4 @@
-// Opt-in local UI checks. Requests must confirm isolated preview before any interaction.
+// Chỉ kiểm tra giao diện cục bộ khi được chọn. Xác minh bản xem trước độc lập trước khi thao tác.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ request }) => {
   expect(await (await request.get('/api/health')).json()).toMatchObject({ service: 'dayora-promotion-preview', realDatabase: false, externalWrites: false });

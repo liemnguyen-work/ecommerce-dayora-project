@@ -1,3 +1,7 @@
+/**
+ * Dữ liệu quy tắc Kit Builder phiên bản đầu và bước kiểm tra trước khi sử dụng.
+ */
+
 type Scenario = 'PICNIC' | 'DATE' | 'BEACH';
 
 type KitRule = {
@@ -11,7 +15,7 @@ type KitRule = {
 
 const scenarios: Scenario[] = ['PICNIC', 'DATE', 'BEACH'];
 
-// Task #153: RuleSet v1
+// Công việc #153: bộ quy tắc RuleSet phiên bản 1.
 // Định mức demo theo tài liệu KIT-RULES-PROPOSAL.
 // TC mặc định không được tự thêm vào bộ kit.
 
@@ -100,6 +104,9 @@ export const rules: KitRule[] = scenarios.flatMap((scenario) =>
   }))
 );
 
+/**
+ * Kiểm tra định mức, công dụng và tình huống của bộ quy tắc khởi tạo.
+ */
 export function validateRules(rulesToValidate: KitRule[]): void {
   if (rulesToValidate.length !== 21) {
     throw new Error('RuleSet v1 must contain exactly 21 rules');

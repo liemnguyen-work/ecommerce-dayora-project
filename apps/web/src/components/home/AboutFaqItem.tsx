@@ -1,5 +1,12 @@
+/**
+ * Mục hỏi đáp mở rộng tại trang giới thiệu.
+ */
+
 import { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+/**
+ * Cho phép mở hoặc thu gọn câu trả lời bằng thao tác nhấn.
+ */
 export default function AboutFaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false); const id = useId(); const reduced = useReducedMotion();
   return <div className="about-faq-item" data-open={open}>

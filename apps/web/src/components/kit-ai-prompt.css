@@ -1,4 +1,8 @@
-/* Compact assistant, following the original DAYORA Kit Builder. */
+/**
+ * Trợ lý AI trong trang tạo bộ, câu hỏi bổ sung và thông báo kết quả.
+ */
+
+/* Bố cục trợ lý AI gọn trong cột thông tin của Kit Builder DAYORA. */
 .kit-ai-assistant { min-width: 0; margin: 0 0 14px; }
 .kit-ai-bar { min-width: 0; padding: 16px; margin: 0; border: 0; border-radius: 22px; background: #dfe8c9; color: #23412e; }
 .kit-ai-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }

@@ -1,3 +1,7 @@
+/**
+ * Hồ sơ, đơn hàng, lịch sử xem và đánh giá của tài khoản đã đăng nhập.
+ */
+
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
@@ -17,6 +21,9 @@ type ReviewableItem = {
   product: { id: string; name: string; slug: string };
 };
 
+/**
+ * Hiển thị biểu mẫu chấm sao và nhận xét cho sản phẩm đủ điều kiện.
+ */
 function ReviewForm({ item, onSubmitted }: { item: ReviewableItem; onSubmitted: (item: ReviewableItem) => void }) {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
@@ -24,6 +31,9 @@ function ReviewForm({ item, onSubmitted }: { item: ReviewableItem; onSubmitted: 
   const [error, setError] = useState('');
   const locked = useRef(false);
 
+  /**
+   * Gửi nhận xét gắn với đơn và sản phẩm được chọn, hiển thị lỗi kiểm tra từ máy chủ.
+   */
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
@@ -76,10 +86,16 @@ function ReviewForm({ item, onSubmitted }: { item: ReviewableItem; onSubmitted: 
 }
 
 
+/**
+ * Quản lý tải dữ liệu tài khoản với khả năng bỏ qua phản hồi lỗi thời.
+ */
 function useAccountLoad<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState('');
   const version = useRef(0);
+  /**
+   * Tải dữ liệu được yêu cầu và chỉ cập nhật khi lượt tải còn hiệu lực.
+   */
   const load = useCallback(() => {
     const current = ++version.current;
     return api<T>(path).then(result => {
@@ -90,9 +106,15 @@ function useAccountLoad<T>(path: string) {
   }, [path]);
   useEffect(() => {
     void load();
+    /**
+     * Vô hiệu hóa lượt tải cũ để dữ liệu không ghi đè trạng thái mới.
+     */
     const invalidate = () => { version.current++; };
     return invalidate;
   }, [load]);
+  /**
+   * Xóa dữ liệu và lỗi cũ rồi gọi lại hàm tải thông tin tài khoản.
+   */
   const reload = () => { setData(null); setError(''); return load(); };
   return { data, error, loading: data === null && !error, reload };
 }
@@ -107,6 +129,9 @@ const paymentLabels: Record<string, string> = {
   UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', FAILED: 'Thanh toán thất bại', EXPIRED: 'Hết hạn thanh toán',
 };
 
+/**
+ * Hiển thị các đơn của tài khoản và liên kết theo dõi chi tiết.
+ */
 function Orders() {
   const { data, error, loading, reload } = useAccountLoad<AccountOrder[] | { items: AccountOrder[] }>('/orders');
   const orders = Array.isArray(data) ? data : data?.items ?? [];
@@ -123,6 +148,9 @@ function Orders() {
   ))}</ul>;
 }
 
+/**
+ * Hiển thị các mục đã đánh giá và biểu mẫu cho mục còn đủ điều kiện.
+ */
 function Reviews() {
   const { data, error, loading, reload } = useAccountLoad<ReviewableItem[]>('/reviews/reviewable');
   const [reviewedProduct, setReviewedProduct] = useState<ReviewableItem['product'] | null>(null);
@@ -140,6 +168,9 @@ function Reviews() {
 
 type AccountProfile = { id: string; email: string; fullName: string; phone: string | null };
 
+/**
+ * Quản lý biểu mẫu hồ sơ và đổi mật khẩu với thông báo riêng cho từng thao tác.
+ */
 function ProfileForms({ profile }: { profile: AccountProfile }) {
   const { refreshUser } = useAuth();
   const [fullName, setFullName] = useState(profile.fullName);
@@ -153,6 +184,9 @@ function ProfileForms({ profile }: { profile: AccountProfile }) {
   const saveLocked = useRef(false);
   const passwordLocked = useRef(false);
 
+  /**
+   * Kiểm tra dữ liệu hồ sơ, gửi cập nhật và đồng bộ tài khoản sau thành công.
+   */
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saveLocked.current) return;
@@ -183,6 +217,9 @@ function ProfileForms({ profile }: { profile: AccountProfile }) {
     }
   }
 
+  /**
+   * Kiểm tra các trường mật khẩu và gửi yêu cầu đổi mật khẩu hiện tại.
+   */
   async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (passwordLocked.current) return;
@@ -237,6 +274,9 @@ function ProfileForms({ profile }: { profile: AccountProfile }) {
   </div>;
 }
 
+/**
+ * Ghép thông tin tài khoản và biểu mẫu cập nhật hồ sơ.
+ */
 function Profile() {
   const { data, loading, error, reload } = useAccountLoad<AccountProfile>('/me/profile');
   if (loading) return <p role="status">Đang tải hồ sơ…</p>;
@@ -250,6 +290,9 @@ type Viewed = {
   skus?: { imageUrl?: string | null }[];
 };
 
+/**
+ * Hiển thị một sản phẩm trong lịch sử xem của khách hàng.
+ */
 function ViewedTile({ product }: { product: Viewed }) {
   const images = [product.imageUrl, ...(product.skus?.map(sku => sku.imageUrl) ?? [])]
     .filter((src): src is string => typeof src === 'string' && src.trim().length > 0);
@@ -271,6 +314,9 @@ function ViewedTile({ product }: { product: Viewed }) {
   </article>;
 }
 
+/**
+ * Tải và trình bày các sản phẩm tài khoản đã xem.
+ */
 function ViewedList() {
   const { data, error, loading, reload } = useAccountLoad<Viewed[] | { items: Viewed[] }>('/me/viewed');
   const items = Array.isArray(data) ? data : data?.items ?? [];
@@ -282,6 +328,9 @@ function ViewedList() {
   </div>;
 }
 
+/**
+ * Điều phối các thẻ hồ sơ, đơn hàng, đánh giá và lịch sử xem theo lựa chọn.
+ */
 export default function AccountPage() {
   const { user, loading, logout } = useAuth();
   const [sending, setSending] = useState(false);
@@ -291,6 +340,9 @@ export default function AccountPage() {
   const tab = tabs.find(([key]) => key === params.get('tab'))?.[0] ?? 'don-hang';
   const pending = useRef(false);
 
+  /**
+   * Chọn thẻ nội dung tài khoản và cập nhật vị trí điều hướng tương ứng.
+   */
   function selectTab(key: Tab) {
     setParams(previous => {
       const next = new URLSearchParams(previous);
@@ -299,6 +351,9 @@ export default function AccountPage() {
     });
   }
 
+  /**
+   * Kết thúc phiên đăng nhập rồi điều hướng khỏi vùng thông tin cá nhân.
+   */
   async function handleLogout() {
     if (pending.current) return;
     pending.current = true;

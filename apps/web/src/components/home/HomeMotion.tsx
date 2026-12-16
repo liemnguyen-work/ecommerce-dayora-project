@@ -1,6 +1,13 @@
+/**
+ * Hiệu ứng xuất hiện dùng chung cho các khối nội dung trang chủ.
+ */
+
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
+/**
+ * Bọc nội dung bằng hiệu ứng xuất hiện khi đi vào vùng nhìn thấy.
+ */
 export function Rise({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   return (

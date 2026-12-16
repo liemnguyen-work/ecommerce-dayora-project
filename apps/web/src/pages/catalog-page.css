@@ -1,4 +1,8 @@
-/* Catalog-only presentation. Shared cards on home, cart and account retain their layout. */
+/**
+ * Bố cục danh sách sản phẩm, vùng lọc và điều chỉnh màn hình nhỏ.
+ */
+
+/* Định dạng riêng trang danh sách sản phẩm, giữ bố cục thẻ dùng chung ở trang chủ, giỏ hàng và tài khoản. */
 .catalog-page { width: 90%; max-width: 1720px; padding: 28px 0 80px; }
 .catalog-page .catalog-ai { margin-bottom: 28px; gap: 16px; padding: 10px 12px 10px 20px; border: 0; border-radius: 999px; background: linear-gradient(100deg, #dde8c9, #edcf77); box-shadow: none; }
 .catalog-page .catalog-ai > label { display: flex; align-items: center; gap: 10px; }

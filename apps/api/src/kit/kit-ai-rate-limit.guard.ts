@@ -1,4 +1,8 @@
-﻿import { CanActivate, ExecutionContext, HttpException, Injectable } from '@nestjs/common';
+﻿/**
+ * Giới hạn lưu lượng gọi trợ lý AI theo IP trước khi sử dụng dịch vụ bên ngoài.
+ */
+
+import { CanActivate, ExecutionContext, HttpException, Injectable } from '@nestjs/common';
 import type { Request, Response } from 'express';
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -9,6 +13,9 @@ const MAX_ENTRIES = 10000;
 export class KitAiRateLimitGuard implements CanActivate {
   private readonly clients = new Map<string, { count: number; expiresAt: number }>();
 
+  /**
+   * Kiểm tra cửa sổ số lượt gọi theo IP và dọn trạng thái cũ để hạn chế lạm dụng API AI.
+   */
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<Request>();
     const response = context.switchToHttp().getResponse<Response>();
@@ -31,6 +38,9 @@ export class KitAiRateLimitGuard implements CanActivate {
     return true;
   }
 
+  /**
+   * Trả HTTP 429 và Retry-After để client biết khi nào có thể thử lại.
+   */
   private reject(response: Response, waitMs: number): never {
     response.setHeader('Retry-After', String(Math.max(1, Math.ceil(waitMs / 1000))));
     throw new HttpException('Too many requests. Please try again later.', 429);

@@ -1,54 +1,56 @@
-# Dependencies: reinstall with the package manager
+# Loại tệp bí mật, thư viện cài đặt và sản phẩm sinh tự động khỏi quản lý Git.
+
+# Thư viện phụ thuộc: cài lại bằng trình quản lý gói
 node_modules/
 
-# Build output and coverage
+# Kết quả biên dịch và độ bao phủ kiểm thử
 dist/
 build/
 coverage/
 *.tsbuildinfo
 
-# Tool caches
+# Bộ nhớ đệm của công cụ
 .vite/
 .cache/
 .turbo/
 .eslintcache
 
-# Secrets and machine-specific environment files
+# Thông tin bí mật và cấu hình môi trường riêng của từng máy
 .env
 .env.*
 !.env.example
 !.env.sample
 !.env.template
 
-# Local service files
+# Tệp của dịch vụ chạy cục bộ
 **/supabase/.temp/
 **/supabase/.branches/
 
-# Runtime and package-manager debug logs
+# Nhật ký khi chạy ứng dụng và gỡ lỗi trình quản lý gói
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Personal editor and operating-system files
+# Tệp cá nhân của trình soạn thảo và hệ điều hành
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
 
-# Keep source, lockfiles, migrations, docs and AI logs tracked.
-# Example environment files must contain placeholders only.
-# Ignore rules do not remove files that Git already tracks.
+# Tiếp tục quản lý mã nguồn, tệp khóa phiên bản, migration, tài liệu và nhật ký AI bằng Git.
+# Tệp môi trường mẫu chỉ chứa giá trị minh họa.
+# Quy tắc bỏ qua không loại bỏ các tệp đã được Git quản lý.
 node_modules/
 dist/
 .env
 .env.*
 !.env.example
 coverage/
-# Generated Prisma client
+# Mã Prisma Client được sinh tự động
 apps/api/src/generated/
 
-# Reproducible local browser output; curated evidence lives under docs/testing/evidence.
+# Kết quả trình duyệt có thể tạo lại ở máy local. Minh chứng được chọn lưu tại docs/testing/evidence.
 apps/web/test-results/
 apps/web/playwright-report/

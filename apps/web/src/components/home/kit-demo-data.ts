@@ -1,3 +1,7 @@
+/**
+ * Dữ liệu minh họa ở trang chủ, không thay cho báo giá và kiểm tra tồn kho của máy chủ.
+ */
+
 export type DemoScenario = 'PICNIC' | 'DATE' | 'BEACH';
 export interface DemoItem {
   skuCode: string;
@@ -17,10 +21,13 @@ export interface KitDemoData {
   owned: string | null;
   items: DemoItem[];
 }
-// Curated illustrations, not API quotes. Opening Kit Builder recalculates live prices and stock.
+// Dữ liệu minh họa được biên soạn sẵn. Kit Builder tính lại theo giá và tồn hiện hành khi khách mở bộ.
 const tissue: DemoItem = { skuCode: 'DAY-VS-002', type: 'tissue', label: 'Khăn giấy', name: 'Khăn giấy khô gói 100 tờ', quantity: 1, unitPrice: 19000, reason: 'Một gói 100 tờ dùng chung cho cả nhóm.' };
 const trash: DemoItem = { skuCode: 'DAY-VS-001', type: 'trash_bag', label: 'Túi thu gom rác', name: 'Túi thu gom rác 20 lít cuộn 20 túi', quantity: 1, unitPrice: 29000, reason: 'Mang túi đựng rác để giữ nơi vui chơi sạch sẽ.' };
 export const DEMO_SHIPPING = 30000;
+/**
+ * Tính tổng minh họa từ số lượng và giá của tình huống đang trình bày.
+ */
 export function demoTotals(items: readonly DemoItem[]) {
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   return { subtotal, shipping: DEMO_SHIPPING, total: subtotal + DEMO_SHIPPING };

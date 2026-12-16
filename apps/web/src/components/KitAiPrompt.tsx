@@ -1,3 +1,7 @@
+/**
+ * Trợ lý diễn giải chuyến đi và thu thập thông tin thiếu trước khi điền Kit Builder.
+ */
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '../lib/api';
 import { answerTripQuestion, ownedNames, scenarioNames, tripQuestions, validAiTrip, type AiParse, type AiTrip, type TripQuestion } from '../lib/kit-ai-state';
@@ -10,10 +14,16 @@ type Props = {
   onEdit: (field: 'scenario' | 'people' | 'budget' | 'owned') => void;
 };
 
+/**
+ * Hiển thị câu hỏi bổ sung theo loại thông tin còn thiếu.
+ */
 function QuestionAnswer({ question, busy, onAnswer }: { question: TripQuestion; busy: boolean; onAnswer: (value: number) => void }) {
   const [draft, setDraft] = useState('');
   const [attempted, setAttempted] = useState(false);
   const valid = draft !== '' && Number.isInteger(Number(draft)) && Number(draft) >= 1 && Number(draft) <= question.max;
+  /**
+   * Chuyển câu trả lời hợp lệ về luồng cập nhật thông tin chuyến đi.
+   */
   function apply() { setAttempted(true); if (valid) onAnswer(Number(draft)); }
   const id = 'ai-answer-' + question.key;
   return <div className="kit-ai-question">
@@ -24,6 +34,9 @@ function QuestionAnswer({ question, busy, onAnswer }: { question: TripQuestion; 
   </div>;
 }
 
+/**
+ * Quản lý yêu cầu AI, câu hỏi bổ sung và thông tin chuyến đi đã hiểu.
+ */
 export default function KitAiPrompt({ initialText = '', resetErrorVersion, inputVersion, context, active, onParsed, onReset, onEdit }: Props) {
   const [text, setText] = useState(initialText.slice(0, 300));
   const [busy, setBusy] = useState(false);
@@ -47,6 +60,9 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, input
     return () => window.clearTimeout(timer);
   }, [initialText]);
 
+  /**
+   * Gửi nội dung cùng ngữ cảnh, chỉ nhận kết quả còn thuộc lượt yêu cầu hiện tại.
+   */
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const normalized = text.trim();
@@ -55,6 +71,9 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, input
     const requestId = ++sequence.current;
     pending.current = true; setBusy(true); setErrorState(null); setNote('');
     const requestController = new AbortController(); controller.current = requestController;
+    /**
+     * Nhận biết phản hồi đã lỗi thời khi người dùng gửi lượt mới hoặc thay đổi phiên làm việc.
+     */
     const stale = () => requestId !== sequence.current || latest.current.contextKey !== contextKey || latest.current.inputVersion !== inputVersion;
     try {
       const result = await api<AiParse>('/kits/ai-parse', { method: 'POST', signal: requestController.signal, body: JSON.stringify({ text: normalized, context }) });
@@ -76,10 +95,16 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, input
         : 'Trợ lý AI tạm thời chưa dùng được. Thông tin cũ vẫn được giữ, bạn có thể tiếp tục bằng form bên dưới.' });
     } finally { if (requestId === sequence.current) { pending.current = false; setBusy(false); } }
   }
+  /**
+   * Xóa ngữ cảnh chuyến đi tại giao diện để bắt đầu mô tả mới.
+   */
   function resetTrip() {
     ++sequence.current; controller.current?.abort(); pending.current = false;
     setBusy(false); setText(''); setNote(''); setLastRequest(''); setShowSummary(false); setErrorState(null); onReset();
   }
+  /**
+   * Ghép câu trả lời bổ sung vào thông tin đã hiểu rồi cập nhật biểu mẫu.
+   */
   function answer(key: string, value: number) {
     const next = answerTripQuestion(context, key, value);
     if (next !== context) void onParsed({ ...next, note: '' });

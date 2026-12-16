@@ -1,3 +1,7 @@
+/**
+ * Nạp quy tắc đã phát hành và dữ liệu SKU để tạo bộ hoặc lấy lựa chọn thay thế.
+ */
+
 
 import {
   Inject,
@@ -16,11 +20,18 @@ import type { KitInput, KitRule } from './kit-engine';
 
 @Injectable()
 export class KitService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(
     @Inject(PrismaService)
     private readonly prisma: PrismaService,
   ) {}
 
+  /**
+   * Lấy RuleSet PUBLISHED mới nhất cùng SKU/sản phẩm hoạt động để bộ tính toán dùng dữ liệu hiện
+   * hành.
+   */
   private async data() {
     const ruleset = await this.prisma.ruleSet.findFirst({
       where: {
@@ -76,6 +87,9 @@ export class KitService {
     };
   }
 
+  /**
+   * Kiểm tra cấu trúc quy tắc trong database và chuyển thành định dạng chung mà Kit Engine sử dụng.
+   */
   private normalizeRules(rawRules: unknown[]): KitRule[] {
     return rawRules.map((rawRule) => {
       if (
@@ -126,6 +140,10 @@ export class KitService {
     });
   }
 
+  /**
+   * Kết hợp quy tắc, SKU và phí giao tạm tính, trả bộ kèm phiên bản và giải thích lỗi điều chỉnh
+   * theo hạng mục.
+   */
   async build(input: KitInput) {
     const data = await this.data();
     const shippingRate = await this.prisma.shippingRate.findUnique({ where: { zone: 'HCM_OUTER' } });
@@ -165,6 +183,9 @@ export class KitService {
     }
   }
 
+  /**
+   * Chỉ trả SKU đủ điều kiện của một hạng mục, sắp theo giá để người dùng lựa chọn thay thế.
+   */
   async options(scenario: string, id: string) {
     const data = await this.data();
     const rules = this.normalizeRules(data.rules);

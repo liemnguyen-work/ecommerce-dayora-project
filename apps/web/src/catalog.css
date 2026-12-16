@@ -1,3 +1,7 @@
+/**
+ * Các thành phần bộ lọc và danh sách sản phẩm.
+ */
+
 .catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .catalog-card { display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden; border: 1px solid #dde8c9; border-radius: 16px; background: #fff; }
 .catalog-card__link { display: flex; flex: 1; flex-direction: column; color: #23412e; text-decoration: none; }
@@ -68,7 +72,7 @@
   font-weight: 800;
 }
 
-/* Product reviews */
+/* Phần đánh giá sản phẩm. */
 .product-reviews {
   min-width: 0;
   margin-top: clamp(48px, 7vw, 72px);

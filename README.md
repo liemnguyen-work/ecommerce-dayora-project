@@ -159,6 +159,8 @@ Frontend gọi API qua cùng tên miền Vercel khi triển khai. Backend kiểm
 
 Các module API gồm xác thực, catalog, giỏ hàng, tính giá, đơn hàng, thanh toán, đánh giá, Kit Builder và các module quản trị tương ứng. Schema dữ liệu nằm tại [apps/api/prisma/schema.prisma](apps/api/prisma/schema.prisma).
 
+Mã nguồn có chú thích và giải thích tiếng Việt cho các hàm, luồng xử lý chính. Xem [hướng dẫn đọc mã và luồng dữ liệu](docs/SOURCE-CODE-GUIDE.md) để tìm đúng tệp khi học, bảo trì hoặc thuyết trình. Phạm vi Việt hóa và kết quả kiểm tra được ghi tại [biên bản chú thích mã nguồn](docs/testing/VIETNAMESE-SOURCE-COMMENTS.md).
+
 ## 5. Cài đặt và chạy cục bộ
 
 ### 5.1. Chuẩn bị

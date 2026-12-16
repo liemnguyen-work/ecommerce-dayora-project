@@ -1,3 +1,7 @@
+/**
+ * Đăng ký controller, dịch vụ và các phụ thuộc của mô-đun quản trị tài khoản.
+ */
+
 
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module.js';

@@ -1,3 +1,7 @@
+/**
+ * Biểu mẫu chỉnh sản phẩm, nhóm hàng và SKU tại trang quản trị.
+ */
+
 .product-editor { min-width: 0; padding: 1.25rem; border: 1px solid #c7cfc0; border-radius: 1rem; background: #faf9f3; color: #203327; }
 .product-editor h2, .category-delete-dialog h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: .5rem; }
 .product-editor > p { margin-bottom: 1rem; }

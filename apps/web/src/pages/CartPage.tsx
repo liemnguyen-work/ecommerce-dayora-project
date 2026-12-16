@@ -1,3 +1,7 @@
+/**
+ * Giỏ hàng, voucher, sản phẩm gợi ý và kết quả tính thử đơn từ máy chủ.
+ */
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -20,10 +24,16 @@ import '../catalog.css';
 import CartRecommendations from '../components/cart/CartRecommendations';
 import type { Product } from '../lib/catalog';
 
+/**
+ * Chuyển lỗi thao tác giỏ thành thông báo hiển thị được.
+ */
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Không thể cập nhật giỏ hàng.';
 }
 
+/**
+ * Chọn thông báo phù hợp cho trường hợp áp dụng voucher thất bại.
+ */
 function voucherError(error: unknown, code: string): string {
   if (typeof error === 'object' && error !== null && 'body' in error) {
     const body = error.body;
@@ -34,12 +44,18 @@ function voucherError(error: unknown, code: string): string {
   return errorMessage(error);
 }
 
+/**
+ * Diễn giải cảnh báo tính lại đơn để người dùng hiểu phần dữ liệu cần điều chỉnh.
+ */
 function warningLabel(warning: CartWarning | undefined): string | null {
   if (warning?.type === 'OUT_OF_STOCK') return 'Sản phẩm hiện đã hết hàng.';
   if (warning?.type === 'INSUFFICIENT_STOCK') return 'Số lượng trong giỏ vượt tồn kho khả dụng.';
   return null;
 }
 
+/**
+ * Ghép kết quả tính thử từ máy chủ với các dòng giỏ để hiển thị nhất quán.
+ */
 async function cartWithPreview(code: string) {
   const nextCart = await getCart();
   if (!nextCart.items.length) return { nextCart, nextPreview: null, previewError: null };
@@ -54,6 +70,9 @@ async function cartWithPreview(code: string) {
   }
 }
 
+/**
+ * Điều phối tải giỏ, tính thử tiền, thay đổi số lượng và xác nhận xóa dòng.
+ */
 export default function CartPage() {
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
@@ -67,6 +86,9 @@ export default function CartPage() {
   const removeDialogRef = useRef<HTMLDialogElement>(null);
   const recommendationLock = useRef(false);
 
+  /**
+   * Thêm món gợi ý và làm mới giỏ cùng số tiền tính thử.
+   */
   async function addRecommendation(product: Product) {
     if (busy || recommendationLock.current) return;
     recommendationLock.current = true;
@@ -82,6 +104,9 @@ export default function CartPage() {
     } finally { recommendationLock.current = false; setBusy(false); }
   }
 
+  /**
+   * Đọc lại giỏ và kết quả tính thử, chỉ cập nhật lượt yêu cầu mới nhất.
+   */
   const refresh = useCallback(async (code = savedVoucher()) => {
     try {
       const { nextCart, nextPreview, previewError } = await cartWithPreview(code);
@@ -123,6 +148,9 @@ export default function CartPage() {
     };
   }, [user]);
 
+  /**
+   * Gửi số lượng mới, xử lý giới hạn tồn kho và tải lại tổng tiền.
+   */
   async function change(id: string, quantity: number) {
     if (quantity < 1) return;
     setBusy(true);
@@ -137,6 +165,9 @@ export default function CartPage() {
     }
   }
 
+  /**
+   * Xóa dòng hàng đã xác nhận và cập nhật lại giỏ.
+   */
   async function remove(id: string) {
     setBusy(true);
     setError('');
@@ -150,15 +181,24 @@ export default function CartPage() {
     }
   }
 
+  /**
+   * Mở hộp xác nhận với đúng dòng hàng người dùng muốn xóa.
+   */
   function askBeforeRemoving(id: string, productName: string) {
     setPendingRemoval({ id, productName });
     removeDialogRef.current?.showModal();
   }
 
+  /**
+   * Đóng hộp xác nhận khi chưa có yêu cầu xóa đang chạy.
+   */
   function closeRemoveDialog() {
     removeDialogRef.current?.close();
   }
 
+  /**
+   * Thực hiện xóa dòng đang được xác nhận và xử lý kết quả thao tác.
+   */
   async function confirmRemoval() {
     if (!pendingRemoval) return;
     const id = pendingRemoval.id;
@@ -177,6 +217,9 @@ export default function CartPage() {
     }
   }
 
+  /**
+   * Kiểm tra mã được nhập bằng API tính thử thay vì tự tính mức giảm tại trình duyệt.
+   */
   async function applyVoucher() {
     if (!cart) return;
     const code = voucher.trim().toUpperCase();
@@ -196,6 +239,9 @@ export default function CartPage() {
     }
   }
 
+  /**
+   * Kích hoạt tải lại dữ liệu giỏ sau lỗi.
+   */
   function retry() {
     setLoading(true);
     setError('');

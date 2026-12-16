@@ -1,3 +1,7 @@
+/**
+ * Tạo bản xem trước thay đổi dữ liệu Kit Builder để kiểm tra trước khi ghi.
+ */
+
 
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -51,10 +55,13 @@ const dateProductCodes = [
   'DAY-VS-001',
 ];
 
+/**
+ * Đọc hiện trạng dữ liệu và xuất phạm vi thay đổi đề xuất mà chưa áp dụng vào cơ sở dữ liệu.
+ */
 async function main() {
   validateRules(rules);
 
-  // Preview only: no create, update or delete.
+  // Chỉ lập bản xem trước, giữ nguyên toàn bộ dữ liệu trong database.
   const snapshot = await prisma.$transaction(
     async (tx) => {
       const existing = await tx.ruleSet.findUnique({

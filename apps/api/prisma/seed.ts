@@ -1,3 +1,7 @@
+/**
+ * Khởi tạo danh mục, SKU và quy tắc với các bước đối chiếu tính đầy đủ của dữ liệu.
+ */
+
 import { additionalPicnicPromotions } from './picnic-promotions.js';
 import { picnicSalePrices } from './picnic-sale-prices.js';
 import { contentByProductName, makeSlug } from './product-content.js';
@@ -13,7 +17,7 @@ const prisma = new PrismaClient({
   }),
 });
 
-// Task #150: 6 Category
+// Công việc #150: dữ liệu sáu nhóm hàng Category.
 const categories = [
   ['TM', 'Thảm picnic'],
   ['BL', 'Bình nước và ly'],
@@ -23,7 +27,7 @@ const categories = [
   ['PK', 'Phụ kiện tiện ích'],
 ] as const;
 
-// Task #150: 3 ShippingRate
+// Công việc #150: dữ liệu ba vùng phí giao hàng ShippingRate.
 const shippingRates = [
   {
     zone: 'HCM_INNER',
@@ -45,7 +49,7 @@ const shippingRates = [
   },
 ];
 
-// Task #151: Kiểu dữ liệu một SKU
+// Công việc #151: Kiểu dữ liệu một SKU
 type Item = {
   code: string;
   name: string;
@@ -452,38 +456,38 @@ const items: Item[] = [
 type SeedScenario = 'PICNIC' | 'DATE' | 'BEACH';
 
 const scenariosByProductName: Record<string, SeedScenario[]> = {
-  // TM - Tham picnic (4 Product)
+  // TM - Thảm picnic, gồm bốn sản phẩm.
   'Thảm picnic gấp gọn 2 người': ['PICNIC', 'DATE', 'BEACH'],
   'Thảm picnic gấp gọn 4 người': ['PICNIC', 'BEACH'],
   'Thảm picnic gia đình 6 người': ['PICNIC', 'BEACH'],
   'Thảm picnic cá nhân': ['PICNIC', 'BEACH'],
 
-  // BL - Binh va ly (4 Product)
+  // BL - Bình và ly, gồm bốn sản phẩm.
   'Bình nước cá nhân 750 ml': ['PICNIC', 'BEACH', 'DATE'],
   'Ly picnic có nắp 350 ml': ['PICNIC', 'DATE'],
   'Bình nước cá nhân 500 ml': ['BEACH'],
   'Bình nước quai xách 1.000 ml': ['PICNIC', 'BEACH'],
 
-  // HD - Hop dung thuc pham (4 Product)
+  // HD - Hộp đựng thực phẩm, gồm bốn sản phẩm.
   'Hộp đựng thực phẩm 1.000 ml': ['PICNIC', 'DATE'],
   'Hộp đựng thực phẩm 600 ml': ['PICNIC', 'DATE'],
   'Hộp đựng thực phẩm 1.500 ml': ['PICNIC', 'BEACH'],
   'Hộp đựng thực phẩm 2 ngăn 1.000 ml': ['PICNIC', 'DATE'],
 
-  // GN - Tui giu nhiet (4 Product)
+  // GN - Túi giữ nhiệt, gồm bốn sản phẩm.
   'Túi giữ nhiệt xách tay 15 lít': ['PICNIC', 'BEACH'],
   'Túi giữ nhiệt nhỏ 8 lít': ['DATE', 'BEACH'],
   'Túi giữ nhiệt nhóm 25 lít': ['PICNIC', 'BEACH'],
   'Túi giữ nhiệt đeo vai 12 lít': ['PICNIC', 'BEACH'],
 
-  // VS - Ve sinh (5 Product)
+  // VS - Vệ sinh, gồm năm sản phẩm.
   'Túi thu gom rác 20 lít cuộn 20 túi': ['PICNIC', 'BEACH', 'DATE'],
   'Khăn giấy khô gói 100 tờ': ['PICNIC', 'DATE', 'BEACH'],
   'Khăn lau vải dùng lại': ['PICNIC', 'DATE'],
   'Túi thu gom rác 35 lít cuộn 15 túi': ['PICNIC', 'BEACH'],
   'Túi đựng đồ đã dùng 5 lít': ['BEACH'],
 
-  // PK - Phu kien (5 Product)
+  // PK - Phụ kiện, gồm năm sản phẩm.
   'Giỏ picnic có nắp 18 lít': ['PICNIC', 'DATE'],
   'Bộ muỗng nĩa đũa cá nhân': ['PICNIC', 'DATE'],
   'Túi tote đựng đồ picnic': ['PICNIC', 'DATE', 'BEACH'],
@@ -492,6 +496,9 @@ const scenariosByProductName: Record<string, SeedScenario[]> = {
 };
 
 
+/**
+ * Kiểm tra phân công tình huống cho từng SKU trước khi khởi tạo dữ liệu.
+ */
 function validateScenarioAssignments(): void {
   const productNames = new Set(items.map(getProductName));
   const assignedNames = Object.keys(scenariosByProductName);
@@ -522,6 +529,9 @@ function validateScenarioAssignments(): void {
 
 
 
+/**
+ * Lấy tên sản phẩm dùng để gom các SKU thuộc cùng một sản phẩm.
+ */
 function getProductName(item: Item): string {
   return item.productName ?? item.name;
 }
@@ -534,7 +544,7 @@ const variantPairs = [
   ['GN-001', 'GN-004'],
 ] as const;
 
-// Kiểm tra toàn bộ danh mục trước khi ghi database
+// Kiểm tra toàn bộ danh mục trước khi ghi cơ sở dữ liệu
 function validateCatalog(): void {
   const groups = ['TM', 'BL', 'HD', 'GN', 'VS', 'PK'];
   const codes = items.map((item) => item.code);
@@ -683,6 +693,9 @@ function validateCatalog(): void {
   console.log('Catalog validated: 30 SKUs and 26 Products');
 }
 
+/**
+ * Kiểm tra mỗi sản phẩm có đủ mô tả và hướng dẫn sử dụng tương ứng.
+ */
 function validateProductContent(): void {
   const productNames = new Set(items.map(getProductName));
 
@@ -712,6 +725,9 @@ function validateProductContent(): void {
     `Product content validated: ${productNames.size} Products`,
   );
 }
+/**
+ * Khởi tạo tài khoản quản trị theo cấu hình, không dùng mật khẩu được viết cố định trong mã.
+ */
 async function seedAdmin(): Promise<string | null> {
   const email = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.SEED_ADMIN_PASSWORD;
@@ -744,7 +760,7 @@ async function seedAdmin(): Promise<string | null> {
   console.log('Admin seed completed');
   return admin.id;
 }
-// Kiểm tra dữ liệu thực tế sau khi upsert
+// Kiểm tra dữ liệu thực tế sau thao tác tạo mới hoặc cập nhật theo khóa
 async function verifyCatalogInDatabase(): Promise<void> {
   const [dbProducts, dbSkus] = await Promise.all([
     prisma.product.count(),
@@ -786,6 +802,9 @@ async function verifyCatalogInDatabase(): Promise<void> {
 }
 
 
+/**
+ * Khởi tạo bộ quy tắc nếu cần theo điều kiện của tác vụ seed.
+ */
 async function seedRuleSet(adminId: string): Promise<void> {
   validateRules(rules);
 
@@ -829,8 +848,11 @@ async function seedRuleSet(adminId: string): Promise<void> {
   console.log('RuleSet v1 published: 21 rules');
 }
 
+/**
+ * Chạy các kiểm tra dữ liệu rồi khởi tạo danh mục và các cấu hình liên quan theo thứ tự.
+ */
 async function main(): Promise<void> {
-  // Kiểm tra dữ liệu trước khi ghi vào database
+  // Kiểm tra dữ liệu trước khi ghi vào cơ sở dữ liệu
   validateCatalog();
   validateScenarioAssignments();
   validateProductContent();
@@ -843,7 +865,7 @@ async function main(): Promise<void> {
     'Túi giữ nhiệt xách tay 15 lít',
   ]);
 
-  // Task #150: Seed 6 Category
+  // Công việc #150: khởi tạo sáu nhóm hàng.
   const categoryIds = new Map<string, string>();
 
   for (const [i, [code, name]] of categories.entries()) {
@@ -863,7 +885,7 @@ async function main(): Promise<void> {
     categoryIds.set(code, category.id);
   }
 
-  // Task #150: Seed 3 ShippingRate
+  // Công việc #150: khởi tạo ba vùng phí giao hàng.
   for (const rate of shippingRates) {
     await prisma.shippingRate.upsert({
       where: { zone: rate.zone },
@@ -879,7 +901,7 @@ async function main(): Promise<void> {
     });
   }
 
-  // Task #151: Seed 26 Product và 30 Sku
+  // Công việc #151: Khởi tạo 26 Product và 30 Sku
   for (const item of items) {
     const group = item.code.split('-')[0];
     const categoryId = categoryIds.get(group);
@@ -921,13 +943,13 @@ async function main(): Promise<void> {
     const product = await prisma.product.upsert({
       where: { slug },
 
-      // Giữ nguyên scenarios và lựa chọn nổi bật khác của Admin
+      // Giữ nguyên trường scenarios và lựa chọn nổi bật khác của quản trị viên
       update: {
         ...productData,
         ...(isFeatured ? { isFeatured: true } : {}),
       },
 
-      // Khởi tạo scenarios và trạng thái nổi bật cho Product mới
+      // Khởi tạo trường scenarios và trạng thái nổi bật cho Product mới
       create: {
         slug,
         ...productData,
@@ -939,7 +961,7 @@ async function main(): Promise<void> {
     const code = `DAY-${item.code}`;
 
     // Chỉ đồng bộ thông tin cơ bản của SKU.
-    // Không ghi đè giá, tồn kho và hình ảnh do Admin quản lý.
+    // Không ghi đè giá, tồn kho và hình ảnh do quản trị viên quản lý.
     const skuData = {
       productId: product.id,
       color: item.color,
@@ -973,13 +995,13 @@ async function main(): Promise<void> {
 
   console.log('Product and Sku seed completed');
 
-  // Kiểm tra số lượng và mã SKU thực tế trong database
+  // Kiểm tra số lượng và mã SKU thực tế trong cơ sở dữ liệu
   await verifyCatalogInDatabase();
 
-  // Task #152: Seed Admin
+  // Công việc #152: khởi tạo tài khoản quản trị theo cấu hình môi trường.
   const adminId = await seedAdmin();
 
-  // Task #153: Seed RuleSet v1
+  // Công việc #153: khởi tạo bộ quy tắc phiên bản 1.
   if (adminId) {
     await seedRuleSet(adminId);
   } else {
@@ -988,7 +1010,7 @@ async function main(): Promise<void> {
     );
   }
 
-  // PRJ-P6-BD2-3.1 — Seed voucher và khuyến mãi trong main()
+  // PRJ-P6-BD2-3.1 - Khởi tạo voucher và khuyến mãi trong main()
   const startsAt = new Date();
 
   // Hết ngày 30/06/2027 theo giờ Việt Nam (UTC+7).
@@ -1000,7 +1022,7 @@ async function main(): Promise<void> {
   const picnic50kDescription =
     'Giảm 50.000đ cho đơn hàng từ 500.000đ.';
 
-  // PRJ-P2-BD2-3.1 — Seed voucher DAYORA10
+  // PRJ-P2-BD2-3.1: khởi tạo mã giảm giá DAYORA10.
   const picnicVoucher = await prisma.voucher.upsert({
     where: {
       code: 'DAYORA10',
@@ -1052,7 +1074,7 @@ async function main(): Promise<void> {
 
   console.log('Seed voucher PICNIC50K thành công');
 
-  // PRJ-P2-BD2-3.3 — Seed khuyến mãi mùa picnic
+  // PRJ-P2-BD2-3.3 - Khởi tạo khuyến mãi mùa picnic
   await prisma.promotion.upsert({
     where: {
       id: '0d3797d7-c916-4e43-aead-0667f73ad032',
@@ -1075,7 +1097,7 @@ async function main(): Promise<void> {
 
   console.log('Seed khuyến mãi mùa picnic thành công');
 
-  // Only create the two reviewed campaigns. Preserve content already managed by Admin.
+  // Chỉ tạo hai chương trình đã được duyệt và giữ nội dung hiện có do quản trị viên chỉnh sửa.
   for (const proposal of additionalPicnicPromotions) {
     const { voucherCode, ...content } = proposal;
     const voucher = await prisma.voucher.findUnique({ where: { code: voucherCode }, select: { id: true } });

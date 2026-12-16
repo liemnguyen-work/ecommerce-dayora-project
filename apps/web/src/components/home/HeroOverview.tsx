@@ -1,8 +1,15 @@
+/**
+ * Các chỉ số và bộ đồ minh họa trong phần mở đầu trang chủ.
+ */
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import type { Category } from '../../lib/catalog';
 
+/**
+ * Trình bày các chỉ số giới thiệu danh mục và quy mô bộ đồ.
+ */
 export function HeroNumbers() {
   const [counts, setCounts] = useState<{ products?: number; categories?: number }>({});
   useEffect(() => {
@@ -21,6 +28,9 @@ export function HeroNumbers() {
   </dl>;
 }
 
+/**
+ * Minh họa các công dụng trong một bộ picnic để người dùng hiểu cách chuẩn bị đồ.
+ */
 export function HeroKitExample() {
   return <aside className="home-hero-kit" aria-label="Ví dụ chuẩn bị bộ picnic cho bốn người">
     <p>Bộ picnic cho 4 người</p>

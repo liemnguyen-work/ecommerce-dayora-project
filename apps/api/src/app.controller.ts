@@ -1,7 +1,15 @@
+/**
+ * API kiểm tra dịch vụ và nhận diện phiên bản triển khai.
+ */
+
 import { Controller, Get } from '@nestjs/common';
 
 @Controller()
 export class AppController {
+  /**
+   * Trả trạng thái dịch vụ và SHA triển khai. Endpoint này không tự thực hiện một truy vấn nghiệp
+   * vụ.
+   */
   @Get('health')
   health() {
     return {

@@ -1,10 +1,20 @@
+/**
+ * Đọc phân công, lộ trình và tham số dòng lệnh để hỗ trợ quản lý công việc.
+ */
+
 // Đọc bảng task (docs/ROADMAP.md) và GitHub username (docs/ROLES.md) cho roadmap-issues.mjs, roadmap-report.mjs.
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 export const ORDER = ['PM', 'PD', 'FD1', 'FD2', 'BD1', 'BD2', 'QA', 'DO'];
 export const ROADMAP = 'docs/ROADMAP.md';
+/**
+ * Tách các ô của một dòng bảng Markdown.
+ */
 const cells = line => line.split('|').slice(1, -1).map(c => c.trim());
+/**
+ * Bỏ dấu định dạng và khoảng trắng thừa của giá trị trong bảng.
+ */
 const clean = s => s.replace(/`/g, '').trim();
 const ID = /(PRJ|HW)-P\d-[A-Z0-9]+-\d+/g;
 
@@ -59,10 +69,22 @@ export function taskGuide(member, task) {
   return { steps, files, reviewer };
 }
 
+/**
+ * Chạy GitHub CLI bằng các đối số riêng, trả kết quả văn bản.
+ */
 export const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+/**
+ * Đọc kết quả JSON từ lệnh GitHub CLI.
+ */
 export const ghJson = (...args) => JSON.parse(gh(...args) || 'null');
 
+/**
+ * Kiểm tra một cờ có được truyền trên dòng lệnh hay không.
+ */
 export const flag = name => process.argv.includes(`--${name}`);
+/**
+ * Lấy giá trị đứng sau tên tùy chọn dòng lệnh.
+ */
 export function option(name) {
   const i = process.argv.indexOf(`--${name}`);
   return i === -1 ? undefined : process.argv[i + 1];

@@ -1,3 +1,7 @@
+/**
+ * Chân trang và các liên kết hỗ trợ.
+ */
+
 .site-footer { color: #23412e; background: #fffdf7; padding: 54px 0 0; }
 .site-footer__inner { width: 90%; max-width: 1720px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 90px; }
 .site-footer__brand { min-width: 0; }.site-footer__logo { display: inline-flex; border-radius: 12px; }.site-footer__logo img { width: 150px; height: 150px; object-fit: contain; }.site-footer__logo span { display:none; }

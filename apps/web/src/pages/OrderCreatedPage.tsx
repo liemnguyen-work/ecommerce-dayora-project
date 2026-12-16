@@ -1,6 +1,13 @@
+/**
+ * Thành phần trình bày thông tin đơn vừa được tạo.
+ */
+
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import '../catalog.css';
 
+/**
+ * Đọc mã đơn từ đường dẫn và cờ moi từ truy vấn để hiển thị thông báo cùng liên kết mua sắm.
+ */
 export default function OrderCreatedPage() {
   const { id = '' } = useParams();
   const [searchParams] = useSearchParams();

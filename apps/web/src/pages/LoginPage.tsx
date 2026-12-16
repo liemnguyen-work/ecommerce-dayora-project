@@ -1,3 +1,7 @@
+/**
+ * Đăng nhập, đăng ký và tiếp nhận kết quả xác thực bên ngoài.
+ */
+
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../lib/auth.tsx';
@@ -6,12 +10,18 @@ type FormErrors = { fullName?: string; email?: string; password?: string };
 
 const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/+$/, '');
 
+/**
+ * Tạo địa chỉ bắt đầu xác thực bên ngoài theo cấu hình môi trường.
+ */
 function oauthHref(provider: 'google' | 'facebook', next: string) {
   const back = `${window.location.origin}/dang-nhap/callback?next=${encodeURIComponent(next)}`;
   const params = new URLSearchParams({ provider, redirect_to: back });
   return `${SUPABASE_URL}/auth/v1/authorize?${params}`;
 }
 
+/**
+ * Hiển thị các lựa chọn xác thực bên ngoài đã cấu hình.
+ */
 function SocialButtons({ next }: { next: string }) {
   if (!SUPABASE_URL) return null;
 
@@ -39,6 +49,9 @@ function SocialButtons({ next }: { next: string }) {
   );
 }
 
+/**
+ * Chỉ chấp nhận đường dẫn nội bộ làm đích điều hướng sau đăng nhập.
+ */
 function safeNext(value: string | null): string {
   if (
     !value ||
@@ -61,6 +74,9 @@ function safeNext(value: string | null): string {
   }
 }
 
+/**
+ * Tiếp nhận dữ liệu xác thực trả về và hoàn tất phiên đăng nhập của ứng dụng.
+ */
 export function OAuthCallbackPage() {
   const { oauthLogin } = useAuth();
   const navigate = useNavigate();
@@ -93,6 +109,9 @@ export function OAuthCallbackPage() {
   );
 }
 
+/**
+ * Quản lý biểu mẫu đăng nhập hoặc đăng ký cùng thông báo kiểm tra dữ liệu.
+ */
 export function AuthPage({ register = false }: { register?: boolean }) {
   const { user, loading, login, register: createAccount } = useAuth();
   const navigate = useNavigate();
@@ -109,9 +128,12 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [serverError, setServerError] = useState('');
   const [sending, setSending] = useState(false);
-  // Khóa ngay lập tức, kể cả khi React chưa render lại nút disabled.
+  // Khóa ngay lập tức, kể cả khi React chưa cập nhật lại trạng thái vô hiệu hóa của nút.
   const submitting = useRef(false);
 
+  /**
+   * Kiểm tra biểu mẫu, gọi thao tác xác thực tương ứng và chuyển đến trang tiếp tục hợp lệ.
+   */
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
@@ -202,6 +224,9 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   );
 }
 
+/**
+ * Hiển thị trang xác thực ở chế độ đăng nhập.
+ */
 export default function LoginPage() {
   return <AuthPage />;
 }

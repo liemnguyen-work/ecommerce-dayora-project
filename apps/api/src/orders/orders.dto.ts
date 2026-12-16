@@ -1,3 +1,7 @@
+/**
+ * Khai báo cấu trúc dữ liệu đầu vào và các điều kiện kiểm tra cho đặt hàng.
+ */
+
 import { Type } from 'class-transformer';
 import {
   IsArray,

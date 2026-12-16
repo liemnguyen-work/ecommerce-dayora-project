@@ -1,3 +1,7 @@
+/**
+ * Ngữ cảnh xác thực dùng chung và đồng bộ tài khoản với cookie phiên ở máy chủ.
+ */
+
 import {
   createContext,
   useCallback,
@@ -30,6 +34,9 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+/**
+ * Cung cấp người dùng hiện tại cùng các thao tác xác thực cho toàn bộ giao diện.
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -52,6 +59,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, []);
 
+  /**
+   * Gửi thông tin đăng nhập và chỉ nhận kết quả nếu phiên yêu cầu vẫn còn hiệu lực.
+   */
   const login = useCallback(async (email: string, password: string) => {
     const current = ++version.current;
     try {
@@ -65,6 +75,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /**
+   * Đổi dữ liệu đăng nhập bên ngoài thành phiên tài khoản của hệ thống.
+   */
   const oauthLogin = useCallback(async (accessToken: string) => {
     const current = ++version.current;
     try {
@@ -78,6 +91,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /**
+   * Gửi biểu mẫu đăng ký rồi cập nhật thông tin tài khoản theo kết quả máy chủ.
+   */
   const register = useCallback(async (fullName: string, email: string, password: string) => {
     await api<User>('/auth/register', {
       method: 'POST',
@@ -90,6 +106,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [login]);
 
+  /**
+   * Kết thúc phiên và vô hiệu hóa các yêu cầu tải người dùng cũ tại giao diện.
+   */
   const logout = useCallback(async () => {
     const current = ++version.current;
     try {
@@ -100,6 +119,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  /**
+   * Đọc lại tài khoản hiện tại và tránh khôi phục phiên từ phản hồi đã lỗi thời.
+   */
   const refreshUser = useCallback(async () => {
     const current = version.current;
     const value = await api<User>('/auth/me');
@@ -115,7 +137,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-// Hook dùng chung với provider để giữ toàn bộ giao diện xác thực trong một file.
+// Hook dùng chung với bộ cung cấp ngữ cảnh để giữ xử lý xác thực trong một tệp.
 // eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);

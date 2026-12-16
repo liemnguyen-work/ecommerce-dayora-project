@@ -11155,3 +11155,46 @@ Codex rà chuỗi/link và diff. Chưa ghi CI hoặc merge đạt khi chưa có 
 ### Kiểm tra và minh chứng
 
 Kiểm tra CSS chỉ đổi comment, JSON checks giữ nguyên, rà lại văn bản tracked và các liên kết. Không chạy lại nghiệp vụ vì không đổi logic. Git history/phiên bản đã lưu trước đây vẫn còn.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-041
+
+* Thời gian ghi: 2026-12-17T01:38:32+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: Yêu cầu Việt hóa chú thích và giải thích mã nguồn để đáp ứng yêu cầu môn học
+
+### Công cụ
+
+Codex, Git, TypeScript, PostCSS, Node.js 24, Prisma CLI, ESLint, Vitest và công cụ đối chiếu hợp đồng API của repo.
+
+### Mục đích
+
+Việt hóa chú thích còn tiếng Anh và bổ sung giải thích các hàm, luồng chính, giữ nguyên logic/chức năng và cập nhật tài liệu liên quan.
+
+### Prompt
+
+Tóm lược yêu cầu PM: Việt hóa đầy đủ chú thích, giải thích hàm và các luồng chính bằng tiếng Việt, giữ nguyên các chức năng, kiểm tra đầy đủ và đồng bộ tài liệu.
+
+### Kết quả đề xuất
+
+Tạo bản làm việc riêng từ main ec63e92 trên nhánh docs/vietnamese-source-comments để bảo toàn thay đổi đang có ở các bản làm việc khác. Rà 278 tệp, cập nhật chú thích trong 211 tệp, Việt hóa/chuẩn hóa 190 chú thích và thêm 514 phần giải thích. Sau cập nhật, 545/545 hàm có tên hoặc phương thức thuộc phần ứng dụng/công cụ được rà có giải thích; 31 vị trí đã có giải thích phù hợp được giữ. Bổ sung vai trò 19 mô hình Prisma. Tạo docs/SOURCE-CODE-GUIDE.md, docs/testing/VIETNAMESE-SOURCE-COMMENTS.md và bản ghi xác minh, cập nhật README, README frontend, HOME và CHANGELOG.
+
+### Phản biện
+
+Codex đối chiếu lời giải thích với hàm thực tế, chỉnh các mô tả về lớp trang trí trang chủ, tải lại hồ sơ, giá kỳ vọng, chọn SKU giá thấp nhất, trang thông báo đơn và quản trị trạng thái tài khoản. Giữ tên kỹ thuật, chỉ thị công cụ, chuỗi chỉ dẫn AI, thông báo nghiệp vụ và cấu hình để tránh ảnh hưởng hành vi. Không sửa migration đã áp dụng, mã sinh, thư viện, lockfile hoặc minh chứng QA cũ. Kiểm tra cây cú pháp nguồn/mã biên dịch và nội dung CSS/cấu hình xác nhận phần xử lý không đổi.
+
+### Quyết định của nhóm
+
+PM Liêm đã giao thực hiện đầy đủ phần chú thích và tài liệu trong phạm vi giữ nguyên chức năng. Chưa có chỉ đạo commit, push hoặc triển khai đợt cập nhật chú thích này. Không gán thành QA kiểm thử lại hoặc nhóm đã duyệt phiên bản mới.
+
+### Người kiểm tra
+
+Codex trực tiếp kiểm tra diff, lời giải thích và chạy các kiểm tra được ghi trong biên bản. Không ghi PM hoặc thành viên QA đã kiểm tra đợt chú thích này khi chưa có phản hồi thực tế.
+
+### Kiểm tra và minh chứng
+
+Prisma validate/generate, lint và build hai ứng dụng đạt. Backend đạt 670/670 ca trong 66 tệp khi chạy tối đa hai tiến trình, frontend đạt 35/35 ca trong 4 tệp. Lượt backend đầu có 5 ca quá hạn 5 giây khi chạy đồng thời nhiều tác vụ; không đổi timeout hay assertions, chạy lại toàn bộ với --maxWorkers=2 đạt. Hợp đồng API trong phạm vi Order/OrderItem/OrderStatusLog/Payment/Voucher/VoucherUsage/Review và /admin/orders,/orders,/payments,/reviews,/me có 0 lỗi, 0 ghi chú. Đối chiếu 211 tệp giữ nguyên phần xử lý; các chỉ thị công cụ, migration và QA cũ được bảo toàn. Không chạy seed/migration, không ghi cơ sở dữ liệu, không gọi SePay/Gemini thật và không chạy lại Playwright. Chi tiết: docs/testing/VIETNAMESE-SOURCE-COMMENTS.md và docs/testing/evidence/vietnamese-source-comments/verification.json.

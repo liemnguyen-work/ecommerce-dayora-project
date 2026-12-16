@@ -680,7 +680,7 @@ async function testConcurrency(
       `${testId} PASS: ${result.error}`,
     );
 
-    // Remove only the test-created concurrent row.
+    // Chỉ xóa bản ghi đồng thời được tạo riêng trong ca kiểm thử này.
     if (kind === 'RULESET') {
       await db.$transaction(async (tx) => {
         const ruleSet =

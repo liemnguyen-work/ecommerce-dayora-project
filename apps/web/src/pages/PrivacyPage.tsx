@@ -1,5 +1,12 @@
+/**
+ * Thông tin quyền riêng tư và hướng dẫn xóa dữ liệu tài khoản.
+ */
+
 import CatalogLayout from '../components/catalog/CatalogLayout.tsx';
 
+/**
+ * Hiển thị nội dung chính sách và các liên kết hỗ trợ xử lý dữ liệu cá nhân.
+ */
 export default function PrivacyPage() {
   return (
     <CatalogLayout title="Chính sách quyền riêng tư">

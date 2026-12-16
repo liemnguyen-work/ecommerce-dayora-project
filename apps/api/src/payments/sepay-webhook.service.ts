@@ -1,7 +1,15 @@
+/**
+ * Xử lý thông báo SePay, chống trùng giao dịch và cập nhật đồng bộ thanh toán, đơn và tồn kho.
+ */
+
 import { BadRequestException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 
+/**
+ * Lấy các mã đơn có thể đối chiếu từ code và nội dung chuyển khoản, kể cả UUID có hoặc không có
+ * dấu gạch nối.
+ */
 function orderCodes(code: unknown, content: unknown): string[] {
   const candidates = new Set<string>();
   for (const value of [code, content]) {
@@ -18,10 +26,18 @@ function orderCodes(code: unknown, content: unknown): string[] {
 
 @Injectable()
 export class SepayWebhookService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
+  /**
+   * Xác thực API Key, tài khoản nhận và tiền vào, chống trùng mã giao dịch rồi khóa đơn để đối
+   * chiếu và ghi nhận kết quả.
+   */
   async process(authorization: string | undefined, body: Record<string, unknown>) {
     const secret = process.env.SEPAY_WEBHOOK_KEY;
+    // So sánh khóa webhook với độ dài và thời gian so sánh an toàn, không tin nội dung chuyển khoản trước bước này.
     const supplied = Buffer.from(authorization ?? '', 'utf8');
     const expected = Buffer.from(`Apikey ${secret ?? ''}`, 'utf8');
     if (!secret || supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) throw new UnauthorizedException('Không hợp lệ');
@@ -38,6 +54,7 @@ export class SepayWebhookService {
     const codes = orderCodes(body.code, body.content);
     try {
       return await this.prisma.$transaction(async (tx) => {
+        // Ghi mã giao dịch duy nhất trước khi xử lý. Webhook lặp lại được nhận diện bằng ràng buộc dữ liệu.
         await tx.paymentWebhookEvent.create({ data: { provider: 'SEPAY', txnNo, amount, receivedCode: codes[0] ?? null, result: 'UNMATCHED' } });
         const matches = codes.length ? await tx.order.findMany({ where: { code: { in: codes } }, select: { id: true } }) : [];
         if (matches.length !== 1) return { success: true };
@@ -45,7 +62,13 @@ export class SepayWebhookService {
         await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${id} FOR UPDATE`;
         const order = await tx.order.findUnique({ where: { id }, include: { items: true } });
         if (!order) return { success: true };
+        /**
+         * Ghi lịch sử thay đổi trạng thái trong cùng giao dịch xử lý webhook để phục vụ đối soát.
+         */
         const log = async (field: string, fromValue: string, toValue: string, note: string) => tx.orderStatusLog.create({ data: { orderId: id, field, fromValue, toValue, actorId: null, note } });
+        /**
+         * Lưu kết quả xử lý sự kiện webhook, kể cả trường hợp chưa khớp đơn hoặc cần đối soát.
+         */
         const event = (result: string) => tx.paymentWebhookEvent.update({ where: { provider_txnNo: { provider: 'SEPAY', txnNo } }, data: { result } });
         if (amount !== order.total || order.paymentStatus === 'PAID') {
           await tx.payment.create({ data: { orderId: id, provider: 'SEPAY', referenceCode: randomUUID(), txnNo, amount, status: 'UNPAID' } });
@@ -59,8 +82,8 @@ export class SepayWebhookService {
         const checkedAt = new Date();
         const overdue = order.status === 'PENDING_PAYMENT' && order.paymentStatus === 'UNPAID' && !!order.reserveExpiresAt && order.reserveExpiresAt <= checkedAt;
         if (overdue) {
-          // The expiry worker may not have run yet. Expire and release the order
-          // under the same order lock before applying the late-payment policy.
+          // Tác vụ hết hạn có thể chưa chạy. Cần đánh dấu hết hạn và trả lượng hàng giữ
+          // dưới cùng khóa đơn hàng trước khi áp dụng chính sách thanh toán đến muộn.
           if (order.voucherCode) await tx.$queryRaw`SELECT "id" FROM "Voucher" WHERE "code" = ${order.voucherCode} FOR UPDATE`;
           for (const [skuId] of lines) await tx.$queryRaw`SELECT "id" FROM "Sku" WHERE "id" = ${skuId} FOR UPDATE`;
           for (const [skuId, qty] of lines) {
@@ -106,6 +129,7 @@ export class SepayWebhookService {
           }
           if (voucherId) await tx.voucherUsage.create({ data: { voucherId, userId: order.userId, orderId: id } });
         }
+        // Ghi nhận đã nhận tiền độc lập với khả năng giao hàng. Nếu không còn đáp ứng được đơn thì giữ nhánh cần hoàn tiền thủ công.
         const pending = await tx.payment.findFirst({ where: { orderId: id, provider: 'SEPAY', status: { in: ['UNPAID', 'EXPIRED'] }, txnNo: null }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] });
         if (pending) await tx.payment.update({ where: { id: pending.id }, data: { status: 'PAID', txnNo, amount, paidAt: new Date() } });
         else await tx.payment.create({ data: { orderId: id, provider: 'SEPAY', referenceCode: randomUUID(), txnNo, amount, status: 'PAID', paidAt: new Date() } });

@@ -1,3 +1,8 @@
+/**
+ * Điểm tiếp nhận HTTP, kiểm tra đầu vào/quyền theo khai báo của tuyến và chuyển xử lý sang dịch
+ * vụ nghiệp vụ.
+ */
+
 import {
   Body,
   Controller,
@@ -23,13 +28,22 @@ type AuthRequest = {
 @Controller('cart')
 @UseGuards(JwtAuthGuard)
 export class CartController {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(private readonly cart: CartService) {}
 
+  /**
+   * Tiếp nhận yêu cầu: lấy giỏ của người dùng đang đăng nhập.
+   */
   @Get()
   get(@Req() req: AuthRequest) {
     return this.cart.get(req.user.id);
   }
 
+  /**
+   * Tiếp nhận yêu cầu: thêm một dòng hàng vào giỏ của tài khoản đã xác thực.
+   */
   @Post('items')
   addItem(
     @Req() req: AuthRequest,
@@ -46,6 +60,10 @@ export class CartController {
     });
   }
 
+  /**
+   * Tiếp nhận yêu cầu: nhận nhiều dòng của bộ đồ và thông tin quy tắc để dịch vụ kiểm tra trước khi
+   * thêm giỏ.
+   */
   @Post('items/bulk')
   addBulk(
     @Req() req: AuthRequest,
@@ -54,6 +72,10 @@ export class CartController {
     return this.cart.add(req.user.id, dto);
   }
 
+  /**
+   * Tiếp nhận yêu cầu: chuyển yêu cầu đổi số lượng cùng mã người dùng để kiểm tra quyền sở hữu dòng
+   * giỏ.
+   */
   @Patch('items/:id')
   update(
     @Req() req: AuthRequest,
@@ -67,6 +89,9 @@ export class CartController {
     );
   }
 
+  /**
+   * Tiếp nhận yêu cầu: chuyển yêu cầu xóa dòng trong giỏ của người dùng đã xác thực.
+   */
   @Delete('items/:id')
   remove(
     @Req() req: AuthRequest,
@@ -75,6 +100,9 @@ export class CartController {
     return this.cart.remove(req.user.id, id);
   }
 
+  /**
+   * Tiếp nhận yêu cầu: yêu cầu xóa toàn bộ giỏ của người dùng đang đăng nhập.
+   */
   @Delete()
   clear(@Req() req: AuthRequest) {
     return this.cart.clear(req.user.id);

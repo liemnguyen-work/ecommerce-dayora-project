@@ -1,3 +1,7 @@
+/**
+ * Cấu hình trình duyệt, máy chủ và phạm vi ca kiểm thử giao diện Playwright.
+ */
+
 import { defineConfig } from '@playwright/test';
 import base from './playwright.config';
 export default defineConfig({ ...base, testMatch: 'promotion-detail.spec.ts',

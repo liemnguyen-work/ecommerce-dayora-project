@@ -1,3 +1,7 @@
+/**
+ * Kiểm tra bản xem trước đã duyệt và áp dụng đúng phạm vi dữ liệu Kit Builder bằng giao dịch.
+ */
+
 import { isDeepStrictEqual } from 'node:util';
 import type { Prisma } from '../src/generated/prisma/client.js';
 import { rules, validateRules } from './kit-rules-v1.js';
@@ -42,6 +46,9 @@ export type ApprovedPreview = {
 export const APPROVED_ADMIN_ID =
   'cfda7380-b266-4122-8550-ed5d1b24acae';
 
+/**
+ * Chỉ chấp nhận đúng mã quản trị viên đã được phê duyệt cho đợt áp dụng dữ liệu.
+ */
 export function assertApprovedAdminId(adminId: string) {
   if (adminId !== APPROVED_ADMIN_ID) {
     throw new Error('Admin ID is not the approved actor');
@@ -62,6 +69,9 @@ const expectedCodes = [
   'DAY-VS-004',
 ];
 
+/**
+ * Dừng thao tác ngay khi một điều kiện an toàn không được đáp ứng.
+ */
 function ensure(
   condition: unknown,
   message: string,
@@ -71,6 +81,9 @@ function ensure(
   }
 }
 
+/**
+ * Đối chiếu sâu dữ liệu thực tế với giá trị được phê duyệt.
+ */
 function equal(
   actual: unknown,
   expected: unknown,
@@ -82,6 +95,9 @@ function equal(
   );
 }
 
+/**
+ * Kiểm tra phạm vi SKU, sản phẩm và quy tắc trong bản xem trước trước khi cho ghi.
+ */
 export function validatePreview(
   preview: ApprovedPreview,
 ) {
@@ -174,6 +190,9 @@ export function validatePreview(
   }
 }
 
+/**
+ * Khóa và đối chiếu trạng thái dữ liệu rồi áp dụng các thay đổi đã duyệt trong cùng giao dịch.
+ */
 export async function applyKitP4(
   tx: Prisma.TransactionClient,
   preview: ApprovedPreview,
@@ -190,7 +209,7 @@ export async function applyKitP4(
 
   assertApprovedAdminId(adminId);
 
-  // Same lock namespace as AdminRuleSetsService.
+  // Dùng cùng nhóm khóa với AdminRuleSetsService để tránh cập nhật quy tắc đồng thời.
   await tx.$queryRaw`
     SELECT 1::int AS locked
     FROM pg_advisory_xact_lock(704002)
@@ -242,7 +261,7 @@ export async function applyKitP4(
     'Approved Admin is missing or inactive',
   );
 
-  // Lock and verify every reviewed Product and SKU.
+  // Khóa và đối chiếu từng sản phẩm, SKU đã được duyệt trước khi ghi dữ liệu.
   for (const item of preview.productChanges) {
     await tx.$queryRaw`
       SELECT id FROM "Product"
@@ -364,7 +383,7 @@ export async function applyKitP4(
     'Affected Product SKU scope changed',
   );
 
-  // No database mutation occurs before this point.
+  // Chỉ bắt đầu thay đổi dữ liệu sau khi hoàn tất toàn bộ kiểm tra ở trên.
 
   for (const item of preview.skuChanges) {
     if (item.beforeUseType === item.afterUseType) {

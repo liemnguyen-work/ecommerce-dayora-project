@@ -1,3 +1,7 @@
+/**
+ * Chuẩn hóa tham số tìm kiếm, lọc và sắp xếp sản phẩm từ query string.
+ */
+
 import { BadRequestException, Injectable } from '@nestjs/common';
 import type { PipeTransform } from '@nestjs/common';
 import type { Scenario } from '../generated/prisma/enums.js';
@@ -19,6 +23,9 @@ const MAX_LIMIT = 100;
 
 @Injectable()
 export class CatalogQueryPipe implements PipeTransform<unknown, CatalogQuery> {
+  /**
+   * Chỉ nhận các tham số được hỗ trợ, kiểm tra kiểu và giới hạn số trước khi service sử dụng chúng.
+   */
   transform(value: unknown): CatalogQuery {
     if (!value || typeof value !== 'object' || Array.isArray(value)) {
       throw new BadRequestException('Truy vấn không hợp lệ');

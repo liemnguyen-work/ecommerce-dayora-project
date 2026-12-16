@@ -1,3 +1,7 @@
+/**
+ * Tổng hợp tiến độ từ lộ trình và các dấu hiệu hoàn thành quan sát được.
+ */
+
 // Báo cáo tiến độ repo chung từ GitHub: task bài tập/đồ án đã đóng, PR đã merge, số commit của từng người.
 // Chạy: npm run roadmap:report -- --repo owner/repo  (ghi docs/PROGRESS.md; thêm --out <file> để ghi chỗ khác)
 // Issue đóng = task xong (PR ghi "Closes #n" rồi merge). File sinh tự động, đừng sửa tay.
@@ -18,7 +22,13 @@ const prs = ghJson('pr', 'list', '--repo', repo, '--state', 'merged', '--limit',
 // Số commit lấy theo GitHub login (git log local chỉ có tên/email, không khớp chắc chắn với login).
 const commits = login => login ? gh('api', '--paginate', `repos/${repo}/commits?author=${login}&per_page=100`, '--jq', '.[].sha').split('\n').filter(Boolean).length : 0;
 
+/**
+ * Xác định dấu hiệu hoàn thành task theo dữ liệu mà báo cáo thu thập được.
+ */
 const done = t => issues.get(t.id)?.state === 'CLOSED';
+/**
+ * Tính tỷ lệ hoàn thành phục vụ bảng tổng hợp.
+ */
 const ratio = list => `${list.filter(done).length}/${list.length}`;
 const phases = [...new Set(tasks.map(t => t.phase))];
 const rows = ORDER.filter(r => people[r]).map(role => {
@@ -28,6 +38,9 @@ const rows = ORDER.filter(r => people[r]).map(role => {
   return { role, p, mine, last, merged: prs.filter(pr => pr.author?.login === p.login).length, commits: commits(p.login) };
 });
 const ready = tasks.filter(t => !done(t) && t.deps.every(d => done(tasks.find(x => x.id === d))));
+/**
+ * Định dạng một dòng tiến độ trong báo cáo.
+ */
 const line = t => `- ${t.id} (${t.role}) ${t.task.replace(/\s*\(\[hướng dẫn\]\([^)]+\)\)/, '')}${issues.get(t.id) ? ` · #${issues.get(t.id).number}` : ''}`;
 
 const missing = tasks.filter(t => !issues.has(t.id)).length;

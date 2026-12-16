@@ -1,3 +1,7 @@
+/**
+ * Cấu hình trình duyệt, máy chủ và phạm vi ca kiểm thử giao diện Playwright.
+ */
+
 import { defineConfig } from '@playwright/test';
 export default defineConfig({ testDir: './tests/ui', testMatch: 'promotion-preview.preview.ts', workers: 1,
   reporter: [['list'], ['json', { outputFile: 'test-results/promotion-preview/results.json' }]],

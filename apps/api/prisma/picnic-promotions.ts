@@ -1,4 +1,8 @@
-// Campaign content for PM preview. Voucher conditions remain managed by Voucher.
+/**
+ * Dữ liệu chương trình ưu đãi và mã voucher để tác vụ vận hành đối chiếu trước khi áp dụng.
+ */
+
+// Nội dung chương trình để PM xem trước. Điều kiện mã giảm giá do Voucher quản lý.
 export const additionalPicnicPromotions = [
   {
     id: 'b96eeb81-0465-4862-948c-2e7c7aa50a01',

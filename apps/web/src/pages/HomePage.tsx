@@ -1,3 +1,7 @@
+/**
+ * Trang chủ, phần giới thiệu mở đầu và các khối nội dung mua sắm.
+ */
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import StaggeredText from '../components/home/StaggeredText';
@@ -5,6 +9,9 @@ import HomeSections from '../components/home/HomeSections';
 import { HeroNumbers, HeroKitExample } from '../components/home/HeroOverview';
 import './home-hero.css';
 
+/**
+ * Phủ lớp trang trí lên ảnh chờ để phần mở đầu đồng bộ với khung hình giới thiệu.
+ */
 function HeroPosterOverlay() {
   return (
     <div className="home-hero-poster-overlay" aria-hidden="true">
@@ -15,11 +22,17 @@ function HeroPosterOverlay() {
 
 let introSeenThisLoad = false;
 
+/**
+ * Ghép phần mở đầu với các khối giới thiệu, danh mục và tạo bộ.
+ */
 export default function HomePage() {
   const [ready, setReady] = useState(() => introSeenThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [introPlaying, setIntroPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  /**
+   * Kết thúc phần giới thiệu mở đầu và khôi phục khả năng thao tác với trang chủ.
+   */
   const finish = useCallback(() => {
     videoRef.current?.pause();
     introSeenThisLoad = true;

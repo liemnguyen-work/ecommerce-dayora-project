@@ -1,3 +1,7 @@
+/**
+ * Lập nội dung issue từ lộ trình, mặc định xem trước và chỉ tạo thật khi có cờ áp dụng.
+ */
+
 // Tạo GitHub Issue cho mọi task trong docs/ROADMAP.md (bài tập HW-* và đồ án PRJ-*), milestone theo phase.
 // Mặc định chỉ in ra (dry run). Tạo thật: npm run roadmap:issues -- --repo owner/repo --apply
 // Xem trước một issue: npm run roadmap:issues -- --show PRJ-P1-BD1-1
@@ -16,14 +20,20 @@ for (const t of tasks) {
   for (const d of t.deps) if (!ids.has(d)) throw new Error(`${t.id}: phụ thuộc ${d} không có trong ${ROADMAP}`);
 }
 
+/**
+ * Tạo tiêu đề issue từ mã và mô tả task.
+ */
 const title = t => `${t.id} — ${t.task.replace(/`/g, '').replace(/\s*\(\[hướng dẫn\]\([^)]+\)\)/, '')}`;
-// "`kit-engine.spec.ts`, `kit-ai.spec.ts`" → ['kit-engine.spec.ts', 'kit-ai.spec.ts']
+// Tách chuỗi tên tệp kiểm thử thành danh sách, ví dụ kit-engine.spec.ts và kit-ai.spec.ts.
 const specs = t => [...t.test.matchAll(/`([\w.-]+\.spec\.ts)`/g)].map(m => m[1]);
 // Hướng dẫn HW chỉ trỏ bản lịch sử đã lưu riêng; không yêu cầu file ở checkout hiện hành.
 const guideOf = t => { const n = t.task.match(/Buổi (\d+)/)?.[1]; return n ? `https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/SESSION${n}-GUIDE.md` : 'https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/7b9e2eae28b0ef88d02b7da28d391902e7c5d00a/docs/ASSIGNMENTS.md'; };
 // Mỗi bước dạng "việc — Xong khi: kiểm tra" thành mục checklist, phần kiểm tra xuống dòng.
 const item = (n, text) => { const [work, check] = text.split(' — Xong khi: '); return `- [ ] **${n}.** ${work}${check ? `\n  _Xong khi:_ ${check}` : ''}`; };
 
+/**
+ * Tổng hợp phân công, các bước, kiểm tra và hướng dẫn mở PR thành nội dung issue.
+ */
 function body(t) {
   const member = people[t.role];
   const bt = t.kind === 'homework';

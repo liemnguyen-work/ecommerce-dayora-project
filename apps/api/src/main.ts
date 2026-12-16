@@ -1,3 +1,7 @@
+/**
+ * Điểm khởi động API DAYORA: nạp môi trường, đăng ký bảo mật và mở cổng HTTP.
+ */
+
 import 'reflect-metadata';
 import 'dotenv/config';
 
@@ -6,6 +10,9 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { configureSecurity } from './common/security.js';
 
+/**
+ * Khởi tạo NestJS, đặt tiền tố /api và áp dụng cấu hình bảo mật trước khi tiếp nhận yêu cầu.
+ */
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(
     AppModule,

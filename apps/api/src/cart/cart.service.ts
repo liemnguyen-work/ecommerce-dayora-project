@@ -1,3 +1,7 @@
+/**
+ * Giỏ hàng theo người dùng, kiểm tra SKU, tồn kho và thông tin bộ đồ dùng.
+ */
+
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -18,7 +22,14 @@ type CartWarning = {
 
 @Injectable()
 export class CartService {
+  /**
+   * Nhận các phụ thuộc được NestJS cung cấp để dịch vụ hoặc controller sử dụng.
+   */
   constructor(private readonly prisma: PrismaService) {}
+  /**
+   * Đọc giỏ thuộc người dùng hiện tại, tính giá từ database và trả cảnh báo khi SKU hoặc tồn thay
+   * đổi.
+   */
   async get(userId: string) {
     const cart = await this.prisma.cart.upsert({
       where: { userId },
@@ -113,6 +124,10 @@ export class CartService {
       warnings,
     };
   }
+/**
+ * Thêm các dòng vào giỏ trong giao dịch, kiểm tra SKU, lượng mua và dữ liệu bộ thay vì tin giá từ
+ * client.
+ */
 async add(userId: string, dto: AddCartDto) {
   if (!dto.items?.length) {
     throw new BadRequestException('Danh sách sản phẩm trống');
@@ -255,6 +270,9 @@ async add(userId: string, dto: AddCartDto) {
   return this.get(userId);
 }
 
+  /**
+   * Kiểm tra quyền sở hữu dòng giỏ và tổng lượng cùng SKU trước khi cập nhật số lượng.
+   */
   async update(userId: string, id: string, quantity: number) {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
       throw new BadRequestException('Số lượng phải từ 1 đến 99');
@@ -315,6 +333,9 @@ async add(userId: string, dto: AddCartDto) {
     return this.get(userId);
   }
 
+  /**
+   * Chỉ xóa dòng giỏ thuộc người dùng đã xác thực, giữ dữ liệu giỏ của tài khoản khác.
+   */
   async remove(userId: string, id: string) {
     const result = await this.prisma.cartItem.deleteMany({
       where: {
@@ -330,6 +351,9 @@ async add(userId: string, dto: AddCartDto) {
     return this.get(userId);
   }
 
+  /**
+   * Xóa các dòng của giỏ thuộc người dùng hiện tại để trả lại trạng thái giỏ rỗng.
+   */
   async clear(userId: string) {
     await this.prisma.cartItem.deleteMany({
       where: {

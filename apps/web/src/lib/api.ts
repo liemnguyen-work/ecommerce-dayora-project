@@ -1,5 +1,13 @@
+/**
+ * Lớp gọi API dùng chung, gửi cookie phiên và chuẩn hóa lỗi kết nối.
+ */
+
 export const API_BASE = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
 
+/**
+ * Ghép địa chỉ API theo môi trường, gửi yêu cầu kèm cookie và chuyển phản hồi lỗi thành lỗi có
+ * thể hiển thị.
+ */
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);
   if (init?.body && !headers.has('Content-Type')) {

@@ -1,3 +1,7 @@
+/**
+ * Chuẩn hóa lỗi trả về để không lộ chi tiết nội bộ của máy chủ.
+ */
+
 
 import {
   Catch,
@@ -15,6 +19,10 @@ export class SafeExceptionFilter implements ExceptionFilter {
     SafeExceptionFilter.name,
   );
 
+  /**
+   * Phân loại lỗi HTTP và lỗi phân tích JSON, trả thông báo an toàn thay vì đưa nguyên lỗi hệ thống
+   * ra trình duyệt.
+   */
   catch(error: unknown, host: ArgumentsHost): void {
     const response = host
       .switchToHttp()
@@ -52,8 +60,8 @@ export class SafeExceptionFilter implements ExceptionFilter {
           ? body
           : (body as { message?: unknown }).message;
 
-      // NestJS có thể chuyển lỗi parser thành
-      // BadRequestException trước khi gọi filter.
+      // NestJS có thể chuyển lỗi phân tích dữ liệu thành
+      // BadRequestException trước khi gọi bộ lọc ngoại lệ.
       if (
         status === 400 &&
         typeof message === 'string' &&

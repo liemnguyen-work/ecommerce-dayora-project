@@ -1,3 +1,7 @@
+/**
+ * Chi tiết chương trình ưu đãi, điều kiện voucher và liên kết mua sắm.
+ */
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
@@ -5,7 +9,13 @@ import { formatPrice } from '../lib/catalog';
 import { promotionDestination, promotionImage, type PromotionDetail } from '../lib/promotions';
 import './promotion-page.css';
 
+/**
+ * Định dạng mốc thời gian ưu đãi theo ngôn ngữ hiển thị.
+ */
 const dateText = (value: string) => new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
+/**
+ * Tải chương trình theo mã tuyến và trình bày nội dung cùng voucher liên kết.
+ */
 export default function PromotionPage() {
   const { id = '' } = useParams();
   const [request, setRequest] = useState<{ id: string; data?: PromotionDetail; error?: string; missing?: boolean }>({ id: '' });
@@ -25,6 +35,9 @@ export default function PromotionPage() {
   }, [id, attempt]);
   const data = request.id === id ? request.data : undefined;
   const error = request.id === id ? request.error : undefined;
+  /**
+   * Sao chép mã voucher, thông báo kết quả hoặc lỗi thao tác.
+   */
   async function copyCode() {
     if (!data?.voucher?.available) return;
     setCopyError('');

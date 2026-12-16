@@ -1,3 +1,7 @@
+/**
+ * Khối minh họa tạo bộ ở trang chủ và các bước chọn đồ.
+ */
+
 .kit-preview { position: relative; width: 100%; margin: 0; padding: 0; color: #23412e; }
 .kit-showcase { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.1fr); gap: 40px; align-items: start; }
 .kit-controls, .kit-route, .kit-pick-card > div { min-width: 0; }

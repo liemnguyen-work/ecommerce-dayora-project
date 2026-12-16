@@ -1,9 +1,16 @@
+/**
+ * Danh sách gợi ý bổ sung cho giỏ và thao tác thêm nhanh.
+ */
+
 import { useEffect, useState } from 'react';
 import { api } from '../../lib/api';
 import type { Product } from '../../lib/catalog';
 import ProductCard from '../catalog/ProductCard';
 import './cart-recommendations.css';
 
+/**
+ * Trình bày sản phẩm gợi ý, giá và trạng thái đang thêm để tránh nhấn lặp.
+ */
 export default function CartRecommendations({ productIds, disabled, onAdd }: {
   productIds: string[]; disabled: boolean; onAdd: (product: Product) => Promise<void>;
 }) {

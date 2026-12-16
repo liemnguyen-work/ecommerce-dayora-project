@@ -1,3 +1,7 @@
+/**
+ * Đăng ký controller, dịch vụ và các phụ thuộc của mô-đun quản trị nhóm hàng, sản phẩm và SKU.
+ */
+
 
 import { Module } from '@nestjs/common';
 
