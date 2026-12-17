@@ -58,6 +58,9 @@ export interface PreviewVoucher {
 }
 
 export interface Preview {
+  pointsUsed?: number;
+  pointsDiscount?: number;
+  pointsToEarn?: number;
   subtotal: number;
   saleDiscount: number;
   voucher: PreviewVoucher | null;
@@ -84,13 +87,14 @@ export const expectedOf = (cart: Cart) =>
 /**
  * Gửi giỏ, voucher và địa chỉ để máy chủ tính lại tổng tiền.
  */
-export function previewOrder(cart: Cart, voucherCode?: string, address?: ShippingAddress): Promise<Preview> {
+export function previewOrder(cart: Cart, voucherCode?: string, address?: ShippingAddress, pointsToUse = 0): Promise<Preview> {
   return api<Preview>('/orders/preview', {
     method: 'POST',
     body: JSON.stringify({
       voucherCode: voucherCode || undefined,
       address,
       expected: expectedOf(cart),
+      pointsToUse,
     }),
   });
 }

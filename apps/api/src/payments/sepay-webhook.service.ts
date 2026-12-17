@@ -1,3 +1,4 @@
+import { refundPoints } from '../loyalty/loyalty.js';
 /**
  * Xử lý thông báo SePay, chống trùng giao dịch và cập nhật đồng bộ thanh toán, đơn và tồn kho.
  */
@@ -90,6 +91,7 @@ export class SepayWebhookService {
             const released = await tx.sku.updateMany({ where: { id: skuId, reserved: { gte: qty } }, data: { reserved: { decrement: qty } } });
             if (released.count !== 1) throw new Error('Không thể trả tồn kho đã giữ');
           }
+          await refundPoints(tx, order);
           await tx.voucherUsage.deleteMany({ where: { orderId: id } });
           await tx.payment.updateMany({ where: { orderId: id, status: 'UNPAID' }, data: { status: 'EXPIRED' } });
           await tx.order.update({ where: { id }, data: { status: 'CANCELLED', paymentStatus: 'EXPIRED' } });
@@ -102,7 +104,8 @@ export class SepayWebhookService {
         const expired = order.status === 'CANCELLED' && order.paymentStatus === 'EXPIRED';
         const manual = order.status === 'CANCELLED' && order.paymentStatus === 'UNPAID';
         if (!held && !expired && !manual) throw new Error('Trạng thái đơn cần đối soát');
-        let canFulfill = held || expired;
+        // Điểm của đơn hết hạn đã hoàn: không tự phục hồi đơn giá cũ, ghi nhận để hoàn tiền thủ công.
+        let canFulfill = held || (expired && !order.pointsUsed);
         let voucherId: string | undefined;
         if (expired && order.voucherCode) {
           await tx.$queryRaw`SELECT "id" FROM "Voucher" WHERE "code" = ${order.voucherCode} FOR UPDATE`;

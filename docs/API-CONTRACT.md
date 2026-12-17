@@ -820,6 +820,24 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": false,
     "relation": false
    },
+   "loyaltyPoints": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "loyaltyEntries": {
+    "type": "LoyaltyEntry",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
+   "aiInteractions": {
+    "type": "AiInteraction",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
    "viewedProducts": {
     "type": "ViewedProduct",
     "list": true,
@@ -1568,6 +1586,30 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": false,
     "relation": false
    },
+   "loyaltyEligible": {
+    "type": "Boolean",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "pointsUsed": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "pointsDiscount": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "loyaltyEntries": {
+    "type": "LoyaltyEntry",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
    "shippingZone": {
     "type": "String",
     "list": false,
@@ -2062,6 +2104,124 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": false,
     "relation": true
    }
+  },
+  "AiInteraction": {
+   "id": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "userId": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "guestSessionId": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "kind": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "question": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "context": {
+    "type": "Json",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "response": {
+    "type": "Json",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "status": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "errorMessage": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "createdAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": true,
+    "relation": true
+   }
+  },
+  "LoyaltyEntry": {
+   "id": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "userId": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "orderId": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "kind": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "points": {
+    "type": "Int",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "createdAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "user": {
+    "type": "User",
+    "list": false,
+    "optional": false,
+    "relation": true
+   },
+   "order": {
+    "type": "Order",
+    "list": false,
+    "optional": false,
+    "relation": true
+   }
   }
  },
  "routes": [
@@ -2069,6 +2229,7 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
   "DELETE /admin/reviews/:id",
   "DELETE /cart",
   "DELETE /cart/items/:id",
+  "GET /admin/ai-history",
   "GET /admin/categories",
   "GET /admin/dashboard",
   "GET /admin/orders",
@@ -2087,6 +2248,8 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
   "GET /categories",
   "GET /health",
   "GET /kits/options",
+  "GET /me/ai-history",
+  "GET /me/loyalty",
   "GET /me/profile",
   "GET /me/viewed",
   "GET /orders",
@@ -2162,3 +2325,21 @@ Khởi tạo mới gửi `{ scenario: null, people: null, budget: null, owned: [
 Giữ giới hạn số người 1–8 và mã lỗi `AI_PEOPLE_OUT_OF_RANGE`. Khi lỗi hoặc phản hồi không hợp lệ, giao diện giữ thông tin trước đó và cho chỉnh form. Câu trả lời bổ sung bằng nút/số không gọi Gemini. Xem [phạm vi và kiểm tra](testing/KIT-AI-EXPERIENCE.md).
 
 Triển khai backend hỗ trợ context trước frontend mới. Không cần migration, thư viện hoặc biến môi trường mới. API cũ không nhận trường context, nên không ghép frontend mới với backend cũ.
+
+## Lịch sử AI và khách hàng thân thiết
+
+- `GET /api/me/ai-history?page=1`: khách đăng nhập xem các câu hỏi và kết quả của chính mình, 20 lượt mỗi trang.
+- `GET /api/admin/ai-history?page=1`: chỉ ADMIN, xem lịch sử Guest và tài khoản.
+- `GET /api/me/loyalty?page=1`: trả `balance, pointValue: 1000, earnSpend: 100000, entries`. Các bút toán gồm EARN, REDEEM, REFUND, có liên kết đơn.
+- `POST /api/orders/preview` và `POST /api/orders` nhận thêm `pointsToUse` là số nguyên không âm, mặc định 0. Máy chủ kiểm tra số dư và tiền hàng sau voucher. Preview trả thêm `pointsUsed, pointsDiscount, pointsToEarn`.
+- Tổng tiền = subtotal - voucher.discount - pointsDiscount + shippingFee. Phí giao và ngưỡng miễn phí giữ cách tính hiện có, trước đổi điểm. Tiền dùng tích điểm là subtotal - discount - pointsDiscount, không bao gồm phí giao.
+- Đơn lưu `loyaltyEligible, pointsUsed, pointsDiscount`. Đơn cũ mặc định không đủ điều kiện. Đơn mới được cộng một lần khi PAID và chuyển DELIVERED. Mỗi 100.000đ được 1 điểm, làm tròn xuống theo đơn.
+- Điểm được trừ cùng giao dịch tạo đơn, hoàn một lần khi hủy/hết hạn. Unique(orderId,kind) và số dư không âm bảo vệ giao dịch lặp/đồng thời. Không có API cộng điểm tùy ý.
+- Đơn đã hết hạn và đã hoàn điểm không tự phục hồi khi nhận thanh toán muộn: giữ hủy, ghi PAID và REFUND_REQUIRED để đối soát/hoàn tiền. Đơn không dùng điểm giữ chính sách thanh toán muộn hiện có.
+- Đơn đổi toàn phần có tổng 0đ được xác nhận PAID/CONFIRMED ngay trong giao dịch, cập nhật tồn như đơn đã trả tiền, không gọi SePay với số tiền 0.
+- Các route AI giữ nguyên payload/response. Lưu câu hỏi, kết quả đã kiểm tra, thời gian, trạng thái và userId hoặc mã Guest trong cookie HttpOnly. Không ghi token/khóa API/header. Lỗi dịch vụ vẫn có bản ghi FAILED. Lịch sử Guest không được công khai qua API đọc ẩn danh.
+- Migration: `20261217083000_ai_history_loyalty`, áp dụng bằng `npx prisma migrate deploy` tại apps/api. Không reset hoặc seed lại dữ liệu.
+
+Hai bảng AiInteraction và LoyaltyEntry bật Row Level Security, không cấp policy đọc/ghi trực tiếp cho Supabase anon/authenticated. Backend dùng kết nối máy chủ và kiểm tra quyền ở API. Migration bảo vệ bảng: `20261217084500_activity_rls`.
+
+Bảo vệ số dư tài khoản: migration `20261217085000_loyalty_account_rls` bật RLS và thu hồi quyền truy cập trực tiếp bảng User từ anon/authenticated. Backend dùng kết nối máy chủ. Luồng Supabase Auth/OAuth tiếp tục đi qua dịch vụ Auth riêng và API của ứng dụng, không truy cập public.User từ trình duyệt.

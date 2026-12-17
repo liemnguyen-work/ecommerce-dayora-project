@@ -1,3 +1,5 @@
+import { api } from '../lib/api';
+import type { LoyaltyData } from '../components/CustomerActivity';
 /**
  * Biểu mẫu giao hàng và xác nhận đơn trên cơ sở báo giá đã kiểm tra ở máy chủ.
  */
@@ -105,6 +107,14 @@ function CheckoutForm({ user }: { user: User }) {
   const [confirm, setConfirm] = useState<Confirmation | null>(null);
   const [voucher, setVoucher] = useState(savedVoucher);
   const [voucherError, setVoucherError] = useState('');
+  const [pointsToUse, setPointsToUse] = useState(0);
+  const [pointBalance, setPointBalance] = useState<number | null>(null);
+  const [pointError, setPointError] = useState('');
+  useEffect(() => {
+    let active = true;
+    api<LoyaltyData>('/me/loyalty').then(value => { if (active) setPointBalance(value.balance); }).catch(() => { if (active) setPointError('Chưa tải được số dư điểm. Bạn vẫn có thể đặt hàng không dùng điểm.'); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -137,7 +147,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (!active) return null;
         setPreviewing(true);
         setRequestError('');
-        return previewOrder(cart, voucher, zone);
+        return previewOrder(cart, voucher, zone, pointsToUse);
       })
       .then((nextPreview) => {
         if (active && nextPreview) {
@@ -155,7 +165,7 @@ function CheckoutForm({ user }: { user: User }) {
         if (active) setPreviewing(false);
       });
     return () => { active = false; };
-  }, [cart, district, province, voucher, previewRetryCount]);
+  }, [cart, district, province, voucher, previewRetryCount, pointsToUse]);
 
   /**
    * Kiểm tra các trường giao hàng bắt buộc và định dạng trước khi gửi yêu cầu.
@@ -191,6 +201,7 @@ function CheckoutForm({ user }: { user: User }) {
         voucherCode: voucherCode || undefined,
         expected: expectedOf(orderCart),
         expectedTotal: total,
+        pointsToUse,
       }),
     });
     const body = await response.json().catch(() => ({})) as ErrorBody & { id?: string };
@@ -370,12 +381,21 @@ function CheckoutForm({ user }: { user: User }) {
                 <p><span>Tạm tính</span><strong>{formatPrice(preview.subtotal)}</strong></p>
                 <p><span>Giảm giá sản phẩm</span><strong>−{formatPrice(preview.saleDiscount)}</strong></p>
                 <p><span>Giảm giá voucher</span><strong>−{formatPrice(preview.voucher?.discount ?? 0)}</strong></p>
+                <p><span>Đổi điểm thân thiết ({preview.pointsUsed ?? 0} điểm)</span><strong>−{formatPrice(preview.pointsDiscount ?? 0)}</strong></p>
                 <p><span>Phí vận chuyển</span><strong>+{formatPrice(preview.shippingFee)}</strong></p>
                 <p className="checkout-summary-total"><span>Tổng thanh toán</span><strong>{formatPrice(preview.total)}</strong></p>
               </div>
             )}
             {voucher && preview?.voucher?.valid && (preview.voucher.discount ?? 0) > 0 && !previewing && <small>Voucher đang áp dụng: <strong>{voucher}</strong></small>}
             {voucher && voucherError && <div role="alert"><p>Mã {voucher} chưa áp dụng được: {voucherError}</p><button type="button" className="cart-button" onClick={() => { saveVoucher(''); setVoucher(''); setVoucherError(''); setPreview(null); }}>Bỏ mã</button></div>}
+          </section>
+          <section className="checkout-summary space-y-3">
+            <h2>Đổi điểm thân thiết</h2>
+            <p>{pointBalance === null ? 'Đang tải số dư điểm…' : 'Bạn có ' + pointBalance + ' điểm. 1 điểm giảm 1.000đ tiền hàng.'}</p>
+            {pointError && <p role="alert">{pointError}</p>}
+            <label className="checkout-field" htmlFor="checkout-points"><span>Số điểm muốn đổi</span><input id="checkout-points" type="number" min="0" step="1" max={pointBalance ?? 0} value={pointsToUse} disabled={pointBalance === null || sending} onChange={event => { const value = Number(event.target.value); if (Number.isSafeInteger(value) && value >= 0 && value <= (pointBalance ?? 0)) { setPointsToUse(value); setPreview(null); } }} /></label>
+            <p>Không giảm phí giao. Điểm được hoàn khi hủy hoặc hết hạn đơn.</p>
+            {preview && <p>Điểm dự kiến nhận sau khi thanh toán và giao thành công: <strong>{preview.pointsToEarn ?? 0}</strong>.</p>}
           </section>
           <section className="checkout-help">
             <p>GIAO HÀNG DAYORA</p>

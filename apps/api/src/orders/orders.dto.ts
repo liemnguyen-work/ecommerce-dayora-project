@@ -72,12 +72,22 @@ export class CreateOrderDto {
   @IsString()
   @MaxLength(30)
   voucherCode?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  pointsToUse?: number;
 }
 
 export class PreviewDto {
   @IsOptional()
   @IsString()
   voucherCode?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  pointsToUse?: number;
 
   @IsOptional()
 @IsObject()

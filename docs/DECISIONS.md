@@ -141,3 +141,7 @@ Liêm cho biết bản local chưa phù hợp và yêu cầu điều chỉnh ph�
 ### PM chấp nhận giao diện đã chỉnh và cho phép commit/push
 
 Sau khi xem khung AI theo ảnh mẫu, Liêm phản hồi “oke á” và yêu cầu commit rồi push. Chấp nhận này áp dụng phần giao diện vừa trình bày và cho phép bàn giao toàn bộ đợt cải thiện Kit AI trên nhánh feat/kit-ai-experience-20261215. Không suy thành Gemini thật hoặc môi trường triển khai đã được kiểm thử. Giữ quyết định không giao thêm QA cho đợt bổ sung. Commit/push nhánh riêng, không tự merge main, triển khai hoặc thay đổi các PR QA. Nhật ký nối mục LIEM-20261215-AI-UX-7B31-006.
+
+## Lịch sử AI và điểm khách hàng thân thiết
+
+PM Liêm xác nhận phạm vi phát sinh từ yêu cầu vấn đáp: lưu lượt hỏi/kết quả AI cho Guest và tài khoản, khách xem lịch sử riêng và Admin xem lịch sử chung. PM chốt 100.000đ tiền hàng sau giảm giá được 1 điểm và 1 điểm đổi 1.000đ. Quy tắc này thay đề xuất tích theo 1.000đ trong bước hỏi yêu cầu ban đầu. Cộng khi PAID và DELIVERED, một lần theo đơn mới. Đổi tại checkout, hoàn khi hủy/hết hạn, không tự cộng đơn cũ. Không phát sinh API cộng điểm thủ công. Thay đổi ở nhánh feat/ai-history-loyalty, không chỉnh kết quả QA cũ hoặc tự phát hành lên website. [Chi tiết và minh chứng](testing/AI-HISTORY-LOYALTY.md).

@@ -11241,3 +11241,328 @@ Codex trực tiếp xác nhận danh sách stage, commit, push thành công và 
 ### Kiểm tra và minh chứng
 
 PR #1021 ở trạng thái OPEN, MERGEABLE khi kiểm tra, commit đầu 8cd48d2b015b6dc652da43fe66ff9c201d7ec6a5. Các job CI/check, contract-check và Vercel đang chạy tại thời điểm ghi mục này; Vercel Preview Comments đã thành công. Không ghi CI đạt trước khi có kết quả và không thực hiện merge. Việc Vercel tạo preview tự động của nhánh được phân biệt với triển khai website production. Kết quả kiểm thử cục bộ 670/670 backend, 35/35 frontend và các kiểm tra khác tiếp tục được dẫn đúng nguồn ở mục 041 cùng docs/testing/VIETNAMESE-SOURCE-COMMENTS.md. Mục nhật ký này được bổ sung bằng commit tài liệu riêng để ghi nhận thao tác đã thực hiện.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-043
+
+* Thời gian ghi: 2026-12-17T02:07:45+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-042, chuẩn bị môi trường thuyết trình localhost
+
+### Công cụ
+
+Codex, Git/GitHub CLI, VS Code, Node.js 24/npm, Prisma CLI, PowerShell/Command Prompt và trình duyệt Chrome.
+
+### Mục đích
+
+Chuẩn bị VS Code để PM chạy frontend/backend, tìm mã và thực hành thay đổi giao diện trên localhost trong buổi thuyết trình.
+
+### Prompt
+
+Tóm lược yêu cầu PM: quay lại cài môi trường trong VS Code để sẵn sàng thực hiện các thao tác thầy yêu cầu khi thuyết trình.
+
+### Kết quả đề xuất
+
+Xác nhận PR #1021 đã merge, CI/check, contract-check và Vercel đều thành công. Tạo bản làm việc riêng tại .codex/worktrees/dayora-local-demo/dayora-ptud từ main bb41244, nhánh demo/vscode-local, giữ nguyên thư mục Desktop/dayora-ptud đang có tài liệu chưa commit. Cài 605 gói từ lockfile, cấu hình Node.js 24.24.0 và npm 11.20.0 riêng cho VS Code, cài ESLint 3.0.34 và Prisma extension 6.19.0. Tạo lối tắt Desktop DAYORA - Demo VS Code, tác vụ chạy API/Web và hướng dẫn tìm tệp, sửa màu/chữ, minh họa commit trong .vscode/HUONG-DAN-DEMO.md.
+
+### Phản biện
+
+Không thay Node.js toàn hệ thống hoặc mã chức năng. Giữ cấu hình bí mật trong .env được Git bỏ qua, không in giá trị vào hội thoại. Sinh JWT riêng cho localhost, tái sử dụng kết nối Supabase đã có và tắt tác vụ hết hạn đơn tự động. Terminal PowerShell thử nghiệm nạp module từ môi trường công cụ và xuất hiện câu hỏi nhà phát hành; đã đóng đúng terminal thử đó, chuyển terminal thực hành sang Command Prompt, không chấp nhận nhà phát hành hoặc hạ chính sách thực thi. PM trực tiếp cấp Trust cho thư mục VS Code. Không cấu hình giả các tích hợp đang thiếu khóa.
+
+### Quyết định của nhóm
+
+PM Liêm yêu cầu chuẩn bị môi trường trình bày. Cấu hình .env và .vscode chỉ lưu cục bộ. Chưa có yêu cầu commit/push phần chuẩn bị môi trường này hoặc thay website production. Thao tác ghi dữ liệu từ bản demo, nếu người dùng thực hiện sau đó, vẫn tác động tới Supabase đang cấu hình, không phải bản sao DB riêng.
+
+### Người kiểm tra
+
+Codex kiểm tra các tác vụ chạy trực tiếp trong hai terminal VS Code, quan sát Node.js 24.24.0 ở terminal thực hành và trang chủ localhost trong Chrome. PM xác nhận và trực tiếp thực hiện bước Trust của VS Code.
+
+### Kiểm tra và minh chứng
+
+Prisma generate/validate đạt. HTTP 200 tại localhost:5173, localhost:3000/api/health và API sản phẩm. API đọc được 6 nhóm hàng, 3 ưu đãi, tạo bộ PICNIC 3 người bằng quy tắc trả HTTP 201, 7 dòng và ruleSetVersion 1. Vite có kênh cập nhật khi lưu. Không chạy seed/migration, không tạo đơn, không ghi dữ liệu quản trị hoặc thanh toán. Chưa kiểm tra đăng nhập, AI Gemini, SePay hoặc OAuth thật ở localhost; máy hiện thiếu cấu hình tích hợp tương ứng. Kết quả cục bộ ở .vscode/DEMO-CHECKS.json và hướng dẫn ở .vscode/HUONG-DAN-DEMO.md. Chỉ nhật ký này là thay đổi tracked trong bản demo, các cấu hình bí mật và VS Code được Git bỏ qua.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-044
+
+* Thời gian ghi: 2026-12-17T02:12:57+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-043
+
+### Công cụ
+
+Codex, VS Code Integrated Browser, công cụ điều khiển cửa sổ, HTTP localhost và Git.
+
+### Mục đích
+
+Mở giao diện localhost ngay trong VS Code để PM vừa sửa mã vừa xem thay đổi trong buổi trình bày.
+
+### Prompt
+
+Tóm lược PM: muốn localhost ở bên trong cửa sổ VS Code. Trước đó PM cũng đề nghị rà các nội dung cần trình bày và cho biết dự định để máy tới sáng.
+
+### Kết quả đề xuất
+
+Xác nhận frontend và API localhost đều HTTP 200. Dùng Browser: Open Integrated Browser để mở localhost:5173, đặt trình duyệt ở nhóm editor bên phải và mở HomePage.tsx tại dòng 72 ở nhóm bên trái. Quan sát trực tiếp trang chủ DAYORA trong VS Code. Bổ sung cách mở lại khung xem trước và bố cục vào .vscode/HUONG-DAN-DEMO.md, cập nhật ghi nhận cục bộ .vscode/DEMO-CHECKS.json.
+
+### Phản biện
+
+Không thay mã, tạo đơn hoặc thao tác dữ liệu để minh họa. Chỉ mở trang và sắp xếp các nhóm editor. Không ghi một thay đổi màu/chữ đã diễn ra vì chưa thực hiện yêu cầu sửa giao diện. Phần cần khóa tích hợp thật tiếp tục giữ giới hạn đã ghi ở mục 043. Lệnh đọc cài đặt nguồn cho thấy Sleep sau 60 phút cả khi cắm sạc và dùng pin, chưa thay cài đặt hoặc bảo đảm máy thức suốt đêm.
+
+### Quyết định của nhóm
+
+PM yêu cầu xem localhost ngay trong VS Code. Cấu hình bố cục và hướng dẫn được lưu cục bộ, chưa có yêu cầu commit/push hoặc thay website production trong lượt này.
+
+### Người kiểm tra
+
+Codex quan sát trang chủ trong trình duyệt tích hợp, tệp HomePage.tsx ở nhóm editor còn lại và trạng thái HTTP 200 của Web/API.
+
+### Kiểm tra và minh chứng
+
+Web http://localhost:5173 và API http://localhost:3000/api/health trả HTTP 200. Trang chủ hiển thị tiêu đề, điều hướng, ảnh nền và các nút trong VS Code. API sản phẩm và ưu đãi vẫn đọc được trong lượt rà. Chỉ nối thêm nhật ký này trong phần tracked, các cấu hình .vscode được Git bỏ qua. Không chạy lại bộ kiểm thử nghiệp vụ vì không đổi mã hoặc cấu hình ứng dụng.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-045
+
+* Thời gian ghi: 2026-12-17T02:23:09+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / Kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-043, LIEM-20261215-AI-UX-7B31-044
+
+### Công cụ
+
+Codex, đọc mã nguồn React/NestJS/Prisma và các tệp cấu hình triển khai trong repo.
+
+### Mục đích
+
+Chuẩn bị câu trả lời thuyết trình về kiến trúc, các tệp frontend/backend/Supabase và luồng thanh toán.
+
+### Prompt
+
+Tóm lược PM: soạn câu trả lời nếu thầy hỏi kiến trúc và cấu trúc tệp, cách frontend tích hợp backend/database Supabase, và cách thanh toán hoạt động.
+
+### Kết quả đề xuất
+
+Soạn câu trả lời có thể nói trực tiếp, cây thư mục chính, bảng vai trò các thành phần, luồng catalog từ React đến PostgreSQL và các bước thanh toán SePay theo mã hiện tại. Chỉ rõ API_BASE/api trong lib/api.ts, fetch trực tiếp tại CheckoutPage.placeOrder(), schema/PrismaService/biến môi trường cho kết nối dữ liệu, cấu hình Vercel chuyển tiếp API sang Render và các tệp QR/webhook/trang đơn/kết quả thanh toán. Lưu bản chuẩn bị cục bộ tại .vscode/CAU-HOI-THUYET-TRINH.md.
+
+### Phản biện
+
+Đối chiếu bằng mã thực tế thay vì mô tả chung: không nói mọi yêu cầu FE đều dùng hàm api(), không gộp Supabase OAuth với truy vấn PostgreSQL, không dùng HTTP 200 làm bằng chứng đơn đã PAID. Phân biệt luồng đơn còn hạn với thanh toán muộn cần kiểm tra lại khả năng đáp ứng/hoàn tiền thủ công. Nhắc rõ local hiện thiếu khóa tích hợp thật và chỉ mở .env.example khi trình chiếu cấu hình. Không đọc hoặc công bố giá trị bí mật.
+
+### Quyết định của nhóm
+
+PM yêu cầu soạn tài liệu ôn trình bày. Không có yêu cầu thay mã chức năng, dữ liệu hoặc triển khai trong lượt này.
+
+### Người kiểm tra
+
+Codex đối chiếu các controller/service/schema, hàm placeOrder/pay/poll và cấu hình API/deploy với bản mã demo bb41244.
+
+### Kiểm tra và minh chứng
+
+Đã đọc apps/web/src/lib/api.ts, CatalogPage.tsx, CheckoutPage.tsx, OrderPage.tsx, PaymentResultPage.tsx, apps/api/src/main.ts, app.module.ts, prisma/prisma.service.ts, catalog/catalog.controller.ts, orders/orders.controller.ts, orders/checkout.service.ts, payments/sepay-qr.service.ts, sepay-webhook.controller.ts và sepay-webhook.service.ts, apps/api/prisma/schema.prisma, apps/api/prisma.config.ts, vercel.json và render.yaml. Không chạy lại kiểm thử hoặc tạo giao dịch vì chỉ soạn và đối chiếu tài liệu. Bản chuẩn bị ở thư mục .vscode được Git bỏ qua, nhật ký chỉ nối thêm.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-046
+
+* Thời gian ghi: 2026-12-17T07:40:05+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Kiểm tra / Khắc phục môi trường
+
+### Công cụ
+Codex, HTTP localhost, npm/NestJS và kiểm tra cổng Windows.
+
+### Mục đích
+Khôi phục khả năng tải danh sách sản phẩm khi vấn đáp.
+
+### Prompt
+PM báo localhost không lấy được sản phẩm và cung cấp ảnh lỗi kết nối.
+
+### Kết quả đề xuất
+Xác định frontend 5173 còn chạy nhưng API 3000 không lắng nghe, HTTP trả ECONNREFUSED. Khởi động lại npm run dev:api bằng Node.js 24 tại bản demo. NestJS biên dịch 0 lỗi và khởi động thành công. API products?limit=1 trả HTTP 200 với một sản phẩm.
+
+### Phản biện
+Chưa xác định nguyên nhân tiến trình API trước đó dừng. Không sửa mã, cấu hình, dữ liệu hoặc tạo giao dịch.
+
+### Quyết định của nhóm
+PM yêu cầu hỗ trợ lỗi demo. Chỉ khởi động lại backend localhost.
+
+### Người kiểm tra
+Codex kiểm tra cổng, log khởi động và phản hồi API sản phẩm thực tế.
+
+### Kiểm tra và minh chứng
+API /api/products?limit=1 trả HTTP 200, items.length bằng 1. Backend chạy ở phiên terminal 42169. Hướng dẫn PM nhấn Thử lại hoặc tải lại khung localhost.
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-047
+
+* Thời gian ghi: 2026-12-17T08:07:49+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phân tích / Làm rõ yêu cầu
+
+### Công cụ
+Codex, Git và đọc mã NestJS/React/Prisma.
+
+### Mục đích
+Làm rõ hai yêu cầu phát sinh của giảng viên trong thời lượng một giờ: lưu câu hỏi/phản hồi AI vào DB và khách hàng thân thiết với 1 điểm quy đổi 1.000đ.
+
+### Prompt
+PM đề nghị thực hiện hai yêu cầu và chủ động hỏi để lấy requirement.
+
+### Kết quả đề xuất
+Đã gửi câu hỏi về Guest/tài khoản, dữ liệu hội thoại, cách tích điểm, thời điểm cộng, sử dụng điểm tại checkout, hoàn điểm khi hủy/hết hạn, nơi hiển thị và phạm vi đơn cũ. Tạo nhánh feat/ai-history-loyalty từ bản demo, giữ nhật ký hiện có. Đã rà KitController/KitAiService, auth guard, schema User/Order, cập nhật trạng thái quản trị đơn, tài khoản và DTO đặt hàng.
+
+### Phản biện
+Đề xuất tích 1 điểm cho mỗi 1.000đ ban đầu không hợp lý khi 1 điểm được đổi 1.000đ vì tương đương hoàn 100%. Đã gửi câu hỏi thay thế và đề xuất 100.000đ tiền hàng sau giảm giá được 1 điểm, tương đương 1%, hoặc 50.000đ được 1 điểm. Giá trị đổi 1 điểm = 1.000đ được giữ theo yêu cầu thầy. Các tỷ lệ/thời điểm và phạm vi mới vẫn đang lấy ý kiến PM, chưa coi là đã được chấp nhận.
+
+### Quyết định của nhóm
+PM cho phép phân tích, làm rõ và triển khai hai chức năng mới. Các quy tắc kinh doanh đang chờ câu trả lời cho câu hỏi đã gửi, chưa áp dụng các giá trị đề xuất thành chính sách.
+
+### Người kiểm tra
+Codex rà mã và phân biệt quy định quy đổi với quy định tích điểm. Chưa ghi nhận kiểm thử chức năng mới vì chưa triển khai.
+
+### Kiểm tra và minh chứng
+Nhánh feat/ai-history-loyalty đã được tạo. Chưa có thay đổi mã chức năng hoặc schema, chưa chạy migration hoặc ghi dữ liệu cho hai tính năng. Các câu hỏi đang được trình bày qua công cụ lấy ý kiến người dùng.
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-048
+
+* Thời gian ghi: 2026-12-17T08:31:18+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Phát triển / Kiểm tra / Quyết định bổ sung
+
+### Công cụ
+Codex, React/Vite, NestJS/Prisma, Vitest, Playwright và PostgreSQL cấu hình ở bản demo.
+
+### Mục đích
+Thực hiện hai yêu cầu phát sinh khi vấn đáp: lưu câu hỏi/kết quả AI và khách hàng thân thiết có tích/đổi điểm. Bổ sung kết quả cho mục 047, không sửa nội dung lịch sử.
+
+### Prompt
+Tóm lược: PM chấp nhận lưu Guest và tài khoản, giao diện lịch sử cá nhân/quản trị, cộng điểm khi PAID/DELIVERED một lần cho đơn mới, đổi và hoàn khi hủy/hết hạn. PM chốt 100.000đ tiền hàng được 1 điểm và 1 điểm giảm 1.000đ.
+
+### Kết quả đề xuất
+Đã thêm AiInteraction, LoyaltyEntry, số dư điểm trên User và snapshot điểm trên Order bằng migration chỉ bổ sung. Nối ghi AI hai route parse/chat, lịch sử riêng có xác thực và lịch sử Admin. Bổ sung preview/checkout đổi điểm, hoàn khi hủy/hết hạn, tích khi giao đơn, xử lý tổng 0đ và tiền đến muộn sau hoàn điểm. Thêm giao diện Tài khoản, Admin, checkout, chi tiết đơn. Cập nhật README, REQUIREMENTS, API-CONTRACT, DECISIONS, hướng dẫn demo và script PostgreSQL có rollback.
+
+### Phản biện
+Giữ giá trị đổi 1 điểm = 1.000đ nhưng thay đề xuất tích 1.000đ ban đầu bằng mức PM đã xác nhận 100.000đ. Không hồi tố đơn cũ. Đơn đã hoàn điểm không tự phục hồi ưu đãi khi nhận tiền muộn. Không sửa QA cũ. UI đầu phát hiện tràn lịch sử mobile, đã sửa và kiểm tra lại. Phân biệt API giả lập với Gemini/DB thật.
+
+### Quyết định của nhóm
+PM Liêm xác nhận phạm vi và tỷ lệ ở hội thoại hiện tại. PM đã tự điền khóa Gemini vào .env riêng. Chỉ triển khai bản demo và kiểm tra trong phạm vi được giao, chưa có yêu cầu commit/push/merge hoặc phát hành đợt này.
+
+### Người kiểm tra
+Codex: 692/692 API, 35/35 frontend unit, 10/10 UI desktop/mobile, ESLint và contract strict qua. Gemini thật trả đúng 3 người/600k và tài khoản khách 4 người/800k, lưu SUCCESS đúng chủ tài khoản. PostgreSQL kiểm tra tích/đổi/hoàn và idempotency trong transaction rollback, không để lại dữ liệu thử. Không ghi PM hoặc QA đã chạy bản bổ sung khi chưa có xác nhận đó.
+
+### Kiểm tra và minh chứng
+Nhánh feat/ai-history-loyalty. Migration 20261217083000_ai_history_loyalty đã áp dụng thành công. Tệp kiểm thử mới ở src/customer-activity, src/loyalty và tests/ui/customer-activity.spec.ts. Hướng dẫn: docs/testing/AI-HISTORY-LOYALTY.md. Khóa/token/chuỗi kết nối không đưa vào mã nguồn hoặc log. API local 3000 đã khởi động lại với cấu hình do PM nhập. Chưa commit/push.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-049
+
+* Thời gian ghi: 2026-12-17T08:36:25+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bảo mật / Kiểm tra / Quyết định
+
+### Công cụ
+Codex, SQL PostgreSQL, Prisma migration và HTTP localhost.
+
+### Mục đích
+Bảo vệ lịch sử AI/số dư mới khỏi truy cập trực tiếp qua Supabase, bổ sung minh chứng cho mục 048.
+
+### Prompt
+PM đã cung cấp khóa Gemini qua .env riêng và đồng ý riêng áp dụng bảo vệ/thu hồi quyền trực tiếp User, yêu cầu kiểm tra lại đăng nhập/API.
+
+### Kết quả đề xuất
+Áp dụng migration 20261217084500_activity_rls cho hai bảng mới. Phát hiện User chưa bật RLS và anon/authenticated có quyền UPDATE. Tự động duyệt từ chối lần áp dụng thay đổi User do phạm vi toàn bảng có thể ảnh hưởng truy cập, nên đã dừng phần đó, soạn SQL cụ thể và hỏi PM. Sau khi PM đồng ý, áp dụng migration 20261217085000_loyalty_account_rls. Không thay cấu hình Supabase Auth.
+
+### Phản biện
+Không vượt bước duyệt tự động hoặc áp dụng quyền User trước xác nhận riêng. Rà frontend chỉ đi qua API, OAuth sử dụng auth/v1 riêng. Dùng ràng buộc/truy cập máy chủ để số dư không bị sửa ngoài nghiệp vụ. Không ghi khóa hoặc chuỗi kết nối trong minh chứng.
+
+### Quyết định của nhóm
+PM trả lời Đồng ý áp dụng và kiểm tra lại đăng nhập/API tại câu hỏi xác nhận bảo vệ User. Không có yêu cầu commit/push hoặc triển khai mã mới.
+
+### Người kiểm tra
+Codex xác nhận RLS ba bảng bật, anon SELECT/UPDATE User và authenticated UPDATE User đều false, hai vai trò đọc bảng AI/điểm nhận 0 dòng. Đăng nhập thật Customer/Admin và API được bảo vệ đều thành công HTTP 200, Guest đọc điểm bị 401. PostgreSQL tích/đổi/hoàn sau RLS bảng mới vẫn đúng và rollback sạch dữ liệu thử. Chưa thực hiện OAuth thật ở local do không có cấu hình OAuth.
+
+### Kiểm tra và minh chứng
+verification.json tại docs/testing/evidence/ai-history-loyalty, hướng dẫn AI-HISTORY-LOYALTY.md. 692 API, 35 frontend unit, 10 UI dùng API giả lập, lint/contract qua. Build API và web thành công. Mã nguồn vẫn chưa commit/push. Khóa Gemini do PM nhập vẫn được Git ignore.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-050
+
+* Thời gian ghi: 2026-12-17T08:43:26+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bàn giao / Git
+
+### Công cụ
+Codex, Git và GitHub CLI.
+
+### Mục đích
+Đóng gói hai chức năng đã kiểm tra thành PR để PM tích hợp và thử production.
+
+### Prompt
+PM yêu cầu commit, push và tạo PR, sau đó PM sẽ test trên production.
+
+### Kết quả đề xuất
+Rà danh sách thay đổi, đối chiếu origin/main hiện vẫn ở bb41244. Chỉ đưa mã lịch sử AI/điểm, migration, kiểm thử mới và tài liệu liên quan vào nhánh feat/ai-history-loyalty. Giữ nguyên kết quả QA cũ và không đưa .env/khóa Gemini vào Git. Ghi rõ yêu cầu backend mới trước frontend trong mô tả PR.
+
+### Phản biện
+Không tự merge hoặc coi production đã cập nhật khi mới tạo PR. Các kết quả trong verification.json ghi nhận trước phát hành, không sửa ngược trạng thái lịch sử. Không chạy lại các kiểm thử đã qua khi mã không đổi.
+
+### Quyết định của nhóm
+PM cho phép commit/push/tạo PR. Chưa có chỉ đạo tự merge.
+
+### Người kiểm tra
+Codex đối chiếu main, diff và hợp đồng API strict 0 lỗi/0 ghi chú. Kết quả chức năng đã ghi ở 048–049: 692 API, 35 unit frontend, 10 UI, build/lint và kiểm tra Gemini/DB thật.
+
+### Kiểm tra và minh chứng
+Chưa có kết quả commit/push tại thời điểm ghi mục này. Kết quả GitHub sẽ ghi bổ sung khi hoàn tất.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-051
+
+* Thời gian ghi: 2026-12-17T08:45:24+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bàn giao / Kết quả Git
+
+### Công cụ
+Codex, Git, GitHub CLI và công cụ gắn PR vào hội thoại.
+
+### Mục đích
+Ghi kết quả commit/push/tạo PR đã được PM yêu cầu, bổ sung mục 050.
+
+### Prompt
+PM yêu cầu commit, push, tạo PR để tự kiểm tra trên production sau tích hợp.
+
+### Kết quả đề xuất
+Commit b7a9821bcc7663a6880ae3693786d508c522486b đã được đẩy lên origin/feat/ai-history-loyalty. Tạo PR #1022: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1022, base main, trạng thái OPEN và MERGEABLE. Đã gắn PR vào hội thoại.
+
+### Phản biện
+PR chưa merge, không coi mã đã được cập nhật trên production. Nhắc triển khai backend trước frontend. verification.json là kết quả kiểm tra trước phát hành và giữ nguyên lịch sử đó. Tệp bí mật không nằm trong commit.
+
+### Quyết định của nhóm
+Thực hiện đúng yêu cầu commit/push/tạo PR. PM sẽ tự kiểm tra production. Không tự merge PR hoặc thao tác triển khai.
+
+### Người kiểm tra
+Codex xác minh PR/nhánh/hash trên GitHub, working tree sạch sau commit chức năng. Tại thời điểm xem, CI và contract-check đang chạy, Vercel đang dựng preview, chưa ghi nhận đã qua.
+
+### Kiểm tra và minh chứng
+PR #1022 và commit b7a9821. Có 35 tệp của tính năng/kiểm thử/tài liệu, không thay tệp kiểm thử QA cũ. Bổ sung mục nhật ký này và đường dẫn PR vào hướng dẫn bằng commit tài liệu cùng nhánh.
