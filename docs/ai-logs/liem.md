@@ -11533,3 +11533,36 @@ Codex đối chiếu main, diff và hợp đồng API strict 0 lỗi/0 ghi chú.
 
 ### Kiểm tra và minh chứng
 Chưa có kết quả commit/push tại thời điểm ghi mục này. Kết quả GitHub sẽ ghi bổ sung khi hoàn tất.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-051
+
+* Thời gian ghi: 2026-12-17T08:45:24+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Bàn giao / Kết quả Git
+
+### Công cụ
+Codex, Git, GitHub CLI và công cụ gắn PR vào hội thoại.
+
+### Mục đích
+Ghi kết quả commit/push/tạo PR đã được PM yêu cầu, bổ sung mục 050.
+
+### Prompt
+PM yêu cầu commit, push, tạo PR để tự kiểm tra trên production sau tích hợp.
+
+### Kết quả đề xuất
+Commit b7a9821bcc7663a6880ae3693786d508c522486b đã được đẩy lên origin/feat/ai-history-loyalty. Tạo PR #1022: https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1022, base main, trạng thái OPEN và MERGEABLE. Đã gắn PR vào hội thoại.
+
+### Phản biện
+PR chưa merge, không coi mã đã được cập nhật trên production. Nhắc triển khai backend trước frontend. verification.json là kết quả kiểm tra trước phát hành và giữ nguyên lịch sử đó. Tệp bí mật không nằm trong commit.
+
+### Quyết định của nhóm
+Thực hiện đúng yêu cầu commit/push/tạo PR. PM sẽ tự kiểm tra production. Không tự merge PR hoặc thao tác triển khai.
+
+### Người kiểm tra
+Codex xác minh PR/nhánh/hash trên GitHub, working tree sạch sau commit chức năng. Tại thời điểm xem, CI và contract-check đang chạy, Vercel đang dựng preview, chưa ghi nhận đã qua.
+
+### Kiểm tra và minh chứng
+PR #1022 và commit b7a9821. Có 35 tệp của tính năng/kiểm thử/tài liệu, không thay tệp kiểm thử QA cũ. Bổ sung mục nhật ký này và đường dẫn PR vào hướng dẫn bằng commit tài liệu cùng nhánh.

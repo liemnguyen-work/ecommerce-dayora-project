@@ -76,4 +76,4 @@ Bảo vệ số dư tài khoản: migration `20261217085000_loyalty_account_rls`
 
 PM Liêm đã chấp thuận riêng thay đổi quyền bảng User. Migration bảo vệ đã áp dụng thành công. Xác minh: RLS bật ở User/AiInteraction/LoyaltyEntry, anon/authenticated không có quyền cập nhật trực tiếp User và không đọc được lịch sử AI/sổ điểm. Đăng nhập khách và Admin sau thay đổi đều thành công, API điểm và lịch sử Admin trả HTTP 200. Guest đọc điểm trả 401. Chưa thử luồng đăng nhập OAuth thật tại local vì môi trường demo không có cấu hình OAuth, các tệp và endpoint Supabase Auth không bị thay đổi.
 
-Bản dựng NestJS và React/Vite đã thành công. Kết quả có cấu trúc: [verification.json](evidence/ai-history-loyalty/verification.json). Mã vẫn ở nhánh local, chưa commit/push/merge hoặc triển khai mã mới lên website.
+Bản dựng NestJS và React/Vite đã thành công. Kết quả có cấu trúc: [verification.json](evidence/ai-history-loyalty/verification.json). Mã chức năng đã được commit và push tại b7a9821, PR [#1022](https://github.com/liemnguyen-work/ecommerce-dayora-project/pull/1022). Chưa tự merge hoặc xác nhận mã đã triển khai production.
