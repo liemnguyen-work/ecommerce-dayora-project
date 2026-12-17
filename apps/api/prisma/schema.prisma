@@ -68,6 +68,9 @@ model User {
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
 
+  loyaltyPoints Int @default(0)
+  loyaltyEntries LoyaltyEntry[]
+  aiInteractions AiInteraction[]
   viewedProducts ViewedProduct[]
   cart           Cart?
   voucherUsages  VoucherUsage[]
@@ -254,6 +257,10 @@ model Order {
   discount    Int @default(0)
   shippingFee Int @default(0)
   total       Int
+  loyaltyEligible Boolean @default(false)
+  pointsUsed Int @default(0)
+  pointsDiscount Int @default(0)
+  loyaltyEntries LoyaltyEntry[]
   shippingZone String
   voucherCode  String?
   reserveExpiresAt DateTime?
@@ -385,4 +392,36 @@ model RuleChangeLog {
   createdAt DateTime @default(now())
 
   ruleSet RuleSet @relation(fields: [ruleSetId], references: [id])
+}
+
+// Lượt hỏi AI của khách đăng nhập hoặc phiên khách vãng lai, không chứa khóa dịch vụ.
+model AiInteraction {
+  id String @id @default(uuid())
+  userId String?
+  guestSessionId String?
+  kind String
+  question String
+  context Json?
+  response Json?
+  status String @default("PENDING")
+  errorMessage String?
+  createdAt DateTime @default(now())
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@index([userId, createdAt])
+  @@index([guestSessionId, createdAt])
+  @@index([createdAt])
+}
+
+// Sổ điểm bất biến theo đơn, mỗi loại bút toán chỉ được ghi một lần cho một đơn.
+model LoyaltyEntry {
+  id String @id @default(uuid())
+  userId String
+  orderId String
+  kind String
+  points Int
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  order Order @relation(fields: [orderId], references: [id])
+  @@unique([orderId, kind])
+  @@index([userId, createdAt])
 }

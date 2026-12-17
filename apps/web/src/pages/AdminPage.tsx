@@ -1,3 +1,4 @@
+import { AiHistoryPanel } from '../components/CustomerActivity';
 /**
  * Các vùng quản trị danh mục, tài khoản, ưu đãi, đơn hàng, quy tắc và đánh giá.
  */
@@ -10,7 +11,7 @@ import '../catalog.css';
 import ProductEditor, { type EditableProduct } from '../components/admin/ProductEditor';
 import CategoryDeleteButton from '../components/admin/CategoryDeleteButton';
 
-type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan' | 'danh-gia';
+type Section = 'tong-quan' | 'don-hang' | 'san-pham' | 'voucher' | 'khuyen-mai' | 'quy-tac' | 'tai-khoan' | 'danh-gia' | 'lich-su-ai';
 
 const sections: [Section, string][] = [
   ['tong-quan', 'Tổng quan'],
@@ -21,6 +22,7 @@ const sections: [Section, string][] = [
   ['quy-tac', 'Quy tắc Kit'],
   ['tai-khoan', 'Tài khoản'],
   ['danh-gia', 'Đánh giá'],
+  ['lich-su-ai', 'Lịch sử AI'],
 ];
 
 /**
@@ -1641,7 +1643,7 @@ export default function AdminPage() {
         </nav>
         <section className="admin-main" aria-labelledby="admin-section-title">
           <h1 id="admin-section-title" className="text-3xl font-extrabold">{title}</h1>
-          {section === 'don-hang'
+          {section === 'lich-su-ai' ? <AiHistoryPanel admin /> : section === 'don-hang'
             ? <Orders />
             : section === 'san-pham'
             ? <Products />

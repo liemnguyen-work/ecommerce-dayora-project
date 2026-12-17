@@ -667,3 +667,15 @@ Bổ sung dữ liệu salePrice cho một số SKU đã được đề xuất, g
 Trong phạm vi FR06–FR08, khách có thể tiếp tục điều chỉnh một chuyến đi bằng mô tả tự nhiên. Thông tin không được yêu cầu đổi phải được giữ lại. Có thao tác tạo chuyến đi mới để xóa nhu cầu cũ. Khi thiếu chuyến đi, số người, số lượng hoặc sức chứa đồ mang sẵn, hệ thống hỏi lại và chưa tạo bộ từ dữ liệu thiếu.
 
 Hiển thị bản tóm tắt chuyến đi, số người, ngân sách và đồ mang sẵn, cho chuyển tới trường cần chỉnh. Với hạng mục đã được vật dụng mang sẵn đáp ứng đủ, hiển thị Đã mang đủ và Không cần mua thêm. Không thay cách chọn hàng, giá, tồn, quy tắc và giao dịch. Phạm vi kiểm tra và quyết định không yêu cầu QA chạy thêm ghi tại [KIT-AI-EXPERIENCE](docs/testing/KIT-AI-EXPERIENCE.md).
+
+## Bổ sung theo yêu cầu vấn đáp: lịch sử AI và khách hàng thân thiết
+
+### FR19. Lưu lịch sử trao đổi với AI
+
+Lưu câu hỏi, kết quả đã kiểm tra, thời gian và trạng thái xử lý của từng lượt hỏi AI. Lượt hỏi của khách đăng nhập gắn với tài khoản đã xác thực. Lượt hỏi của Guest gắn với mã phiên ngẫu nhiên trong cookie HttpOnly. Khách đăng nhập xem lịch sử của chính mình trong Tài khoản, quản trị viên xem lịch sử toàn hệ thống. Không lưu khóa API, token đăng nhập hoặc header vào nội dung lịch sử. Lỗi dịch vụ vẫn lưu câu hỏi với trạng thái thất bại. Không công khai lịch sử Guest qua API đọc ẩn danh.
+
+### FR20. Khách hàng thân thiết, tích và đổi điểm
+
+PM Liêm chấp thuận mỗi 100.000đ tiền hàng sau giảm giá được 1 điểm, làm tròn xuống theo từng đơn. Không tính phí giao và phần đã thanh toán bằng điểm. Chỉ cộng một lần khi đơn mới đã thanh toán và chuyển sang đã giao. Không tự cộng cho đơn cũ.
+
+Khách đăng nhập được đổi 1 điểm giảm 1.000đ tại checkout, tối đa theo số dư và tiền hàng sau voucher. Phí giao không bị giảm bởi điểm. Trừ điểm cùng giao dịch tạo đơn, hoàn một lần khi đơn hủy hoặc hết hạn. Lưu số điểm và mức giảm trong đơn, không tính lại theo chính sách tương lai. Tài khoản hiển thị số dư, giá trị quy đổi và lịch sử tích/đổi/hoàn có liên kết đơn. Giao dịch đồng thời không được làm âm số dư hoặc dùng trùng điểm. Chi tiết luồng, trường hợp tổng 0đ và thanh toán muộn: [AI-HISTORY-LOYALTY](docs/testing/AI-HISTORY-LOYALTY.md).

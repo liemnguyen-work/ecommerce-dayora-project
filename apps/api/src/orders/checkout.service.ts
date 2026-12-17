@@ -3,6 +3,7 @@
  */
 
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
+import { redeemPoints, refundPoints } from '../loyalty/loyalty.js';
 import { randomUUID } from 'node:crypto';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -22,6 +23,7 @@ export type CreateOrderInput = {
   expected: ExpectedDto[];
   expectedTotal: number;
   voucherCode?: string;
+  pointsToUse?: number;
 };
 
 @Injectable()
@@ -89,6 +91,7 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
         throw new ConflictException('Không thể trả tồn kho đã giữ');
       }
     }
+    await refundPoints(tx, order);
     await tx.voucherUsage.deleteMany({ where: { orderId: id } });
     await tx.payment.updateMany({
       where: { orderId: id, status: 'UNPAID' },
@@ -175,6 +178,7 @@ export class CheckoutService implements OnModuleInit, OnModuleDestroy {
       voucherCode,
       address: dto.recipient,
       expected: dto.expected,
+      pointsToUse: dto.pointsToUse,
     });
     const shippingZone = preview.zone;
 
@@ -262,7 +266,7 @@ if (shippingZone === null) {
           if (
             pricing.subtotal !== preview.subtotal ||
             pricing.discount !== preview.voucher?.discount ||
-            pricing.merchandiseTotal + preview.shippingFee !== preview.total
+            pricing.merchandiseTotal + preview.shippingFee - (preview.pointsDiscount ?? 0) !== preview.total
           ) {
             throw new ConflictException({ code: 'CONFIRM_REQUIRED', preview });
           }
@@ -309,6 +313,9 @@ if (shippingZone === null) {
           district: dto.recipient.district ?? null,
           shippingZone,
           voucherCode: voucherId ? voucherCode : null,
+          loyaltyEligible: true,
+          pointsUsed: dto.pointsToUse ?? 0,
+          pointsDiscount: preview.pointsDiscount ?? 0,
           subtotal: preview.subtotal,
           discount,
           shippingFee: preview.shippingFee,
@@ -333,6 +340,17 @@ if (shippingZone === null) {
         },
         include: { items: true },
       });
+      await redeemPoints(tx, userId, order.id, dto.pointsToUse ?? 0);
+      // Đơn được đổi điểm toàn phần và miễn phí giao không cần tạo giao dịch chuyển khoản 0 đồng.
+      if (order.total === 0) {
+        for (const [skuId, quantity] of [...quantities].sort(([a], [b]) => a.localeCompare(b))) {
+          const paid = await tx.sku.updateMany({ where: { id: skuId, stock: { gte: quantity }, reserved: { gte: quantity } }, data: { stock: { decrement: quantity }, reserved: { decrement: quantity } } });
+          if (paid.count !== 1) throw new ConflictException({ code: 'OUT_OF_STOCK' });
+        }
+        await tx.order.update({ where: { id: order.id }, data: { status: 'CONFIRMED', paymentStatus: 'PAID' } });
+        order.status = 'CONFIRMED'; order.paymentStatus = 'PAID';
+        await tx.orderStatusLog.create({ data: { orderId: order.id, field: 'paymentStatus', fromValue: 'UNPAID', toValue: 'PAID', actorId: userId, note: 'Đổi điểm toàn phần, tổng thanh toán 0 đồng' } });
+      }
       if (voucherId) {
         await tx.voucherUsage.create({
           data: { voucherId, userId, orderId: order.id },
@@ -343,7 +361,7 @@ if (shippingZone === null) {
           orderId: order.id,
           field: 'status',
           fromValue: '',
-          toValue: 'PENDING_PAYMENT',
+          toValue: order.status,
           actorId: userId,
           note: 'Tạo đơn',
         },

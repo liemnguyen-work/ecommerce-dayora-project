@@ -8,6 +8,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 
+import { pointDiscount, EARN_SPEND } from '../loyalty/loyalty.js';
 import { resolveShippingZone } from '../pricing/shipping.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CartService } from '../cart/cart.service.js';
@@ -198,11 +199,17 @@ if (saleDiscountValue > BigInt(Number.MAX_SAFE_INTEGER)) {
 const saleDiscount = Number(saleDiscountValue);
 const shippingFee = pricing.shippingFee;
 const shippingIsEstimate = pricing.shippingEstimated;
-const total = pricing.total;
+const pointsToUse = dto.pointsToUse ?? 0;
+const balance = pointsToUse > 0 ? (await this.prisma.user.findUnique({ where: { id: userId }, select: { loyaltyPoints: true } }))?.loyaltyPoints ?? 0 : 0;
+const pointsDiscount = pointDiscount(pointsToUse, balance, pricing.merchandiseTotal);
+const total = pricing.total - pointsDiscount;
 return {
   lines,
   subtotal,
   saleDiscount,
+  pointsUsed: pointsToUse,
+  pointsDiscount,
+  pointsToEarn: Math.floor((pricing.merchandiseTotal - pointsDiscount) / EARN_SPEND),
   voucher,
   shippingFee,
   shippingIsEstimate,

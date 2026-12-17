@@ -1,3 +1,4 @@
+import { earnPoints, refundPoints } from '../loyalty/loyalty.js';
 /**
  * Quản trị đơn với bộ lọc và quy tắc chuyển trạng thái đơn, thanh toán, giao hàng.
  */
@@ -332,6 +333,7 @@ async update(
     }
 
     if (isCancel) {
+      await refundPoints(tx, order);
       for (const item of order.items) {
         if (order.paymentStatus === 'PAID') {
           await tx.sku.update({
@@ -399,6 +401,7 @@ async update(
     });
 
     if (isDelivered) {
+      await earnPoints(tx, order);
       await tx.orderStatusLog.create({
         data: {
           orderId: id,

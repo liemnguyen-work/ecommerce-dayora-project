@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-17T08:36:25+07:00",
+  "branch": "feat/ai-history-loyalty",
+  "api": {
+    "files": 70,
+    "passed": 692,
+    "failed": 0,
+    "newTests": 22
+  },
+  "webUnit": {
+    "files": 4,
+    "passed": 35,
+    "failed": 0
+  },
+  "ui": {
+    "passed": 10,
+    "failed": 0,
+    "viewports": [
+      1366,
+      390
+    ],
+    "apiMode": "mock",
+    "screenshots": "apps/web/test-results/catalog-completion/artifacts"
+  },
+  "build": {
+    "api": true,
+    "web": true
+  },
+  "lint": {
+    "api": true,
+    "web": true
+  },
+  "contract": {
+    "errors": 0,
+    "notes": 0,
+    "strictRoutes": true
+  },
+  "migration": {
+    "applied": [
+      "20261217083000_ai_history_loyalty",
+      "20261217084500_activity_rls",
+      "20261217085000_loyalty_account_rls"
+    ]
+  },
+  "liveAI": [
+    {
+      "actor": "guest",
+      "people": 3,
+      "budget": 600000,
+      "status": "SUCCESS"
+    },
+    {
+      "actor": "authenticated_demo_customer",
+      "people": 4,
+      "budget": 800000,
+      "status": "SUCCESS"
+    }
+  ],
+  "database": {
+    "realPostgres": true,
+    "earnedOnce": 3,
+    "redeemed": 2,
+    "refundedOnce": 2,
+    "finalBalance": 3,
+    "ledgerSum": 3,
+    "rolledBack": true,
+    "noTestDataPersisted": true
+  },
+  "rls": {
+    "User": true,
+    "AiInteraction": true,
+    "LoyaltyEntry": true,
+    "anonUserSelect": false,
+    "anonUserUpdate": false,
+    "authenticatedUserUpdate": false,
+    "anonHistoryRows": 0,
+    "authenticatedHistoryRows": 0
+  },
+  "authAfterSecurity": {
+    "customerLogin": true,
+    "customerLoyaltyHTTP": 200,
+    "adminLogin": true,
+    "adminHistoryHTTP": 200,
+    "anonymousLoyaltyHTTP": 401
+  },
+  "qaAttribution": "Các kiểm tra bổ sung do Codex thực hiện, không thay đổi kết quả QA cũ.",
+  "publication": {
+    "committed": false,
+    "pushed": false,
+    "deployedCode": false
+  }
+}

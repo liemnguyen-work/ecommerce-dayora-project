@@ -97,6 +97,13 @@ Giá và tổng tiền trong bộ minh họa trang chủ được ghi rõ là v�
 
 Migration chi tiết ưu đãi phải được áp trước API tương ứng. Hai script dữ liệu ưu đãi/giá giảm mặc định chỉ xem trước kế hoạch, không tự ghi đè dữ liệu quản trị. Xem [bàn giao ưu đãi/storefront](https://github.com/liemnguyen-work/ecommerce-dayora-project/blob/645185c987ac826fba27568aa0559c57d68e1297/docs/testing/STOREFRONT-DELIVERY.md).
 
+### Lịch sử AI và khách hàng thân thiết
+
+- Lưu câu hỏi, kết quả và trạng thái AI vào PostgreSQL cho Guest và tài khoản. Khách xem lịch sử riêng trong Tài khoản, Admin xem lịch sử toàn hệ thống.
+- Mỗi 100.000đ tiền hàng thực trả được 1 điểm khi đơn mới đã thanh toán và giao thành công. 1 điểm đổi 1.000đ tại checkout, không giảm phí giao. Điểm hoàn khi đơn hủy/hết hạn.
+- Tài khoản có số dư và sổ tích/đổi/hoàn điểm. Mỗi bút toán theo đơn chỉ được ghi một lần, số dư không âm. Không tự cộng cho đơn cũ.
+- Áp dụng migration `20261217083000_ai_history_loyalty` trước khi chạy backend mới. Hướng dẫn demo, tệp mã và kết quả kiểm tra: [AI-HISTORY-LOYALTY](docs/testing/AI-HISTORY-LOYALTY.md).
+
 ## 3. Công nghệ và kiến trúc
 
 | Thành phần | Công nghệ và vai trò |

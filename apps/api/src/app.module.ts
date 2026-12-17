@@ -1,3 +1,4 @@
+import { CustomerActivityModule } from './customer-activity/customer-activity.module.js';
 /**
  * Lắp ghép các mô-đun NestJS và cấu hình dùng chung của máy chủ.
  */
@@ -26,6 +27,7 @@ import { AdminOrdersModule } from './admin-orders/admin-orders.module.js';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     AuthModule,
+    CustomerActivityModule,
     CatalogModule,
     CartModule,
     AdminCatalogModule,

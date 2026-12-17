@@ -36,6 +36,8 @@ export interface Order {
   address: string;
   subtotal: number;
   discount: number;
+  pointsUsed?: number;
+  pointsDiscount?: number;
   shippingFee: number;
   total: number;
   voucherCode?: string | null;
@@ -408,6 +410,7 @@ function OrderDetails({ id }: { id: string }) {
             <dl>
               <div><dt>Tạm tính</dt><dd>{formatPrice(order.subtotal)}</dd></div>
               <div><dt>Giảm giá</dt><dd>−{formatPrice(order.discount)}</dd></div>
+              {(order.pointsDiscount ?? 0) > 0 && <div><dt>Đổi điểm ({order.pointsUsed} điểm)</dt><dd>−{formatPrice(order.pointsDiscount ?? 0)}</dd></div>}
               <div><dt>Phí vận chuyển</dt><dd>+{formatPrice(order.shippingFee)}</dd></div>
               {order.voucherCode && <div><dt>Voucher</dt><dd>{order.voucherCode}</dd></div>}
               <div className="order-total"><dt>Tổng cộng</dt><dd>{formatPrice(order.total)}</dd></div>

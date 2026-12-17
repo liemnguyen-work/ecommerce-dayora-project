@@ -1,0 +1,3 @@
+/* Giới hạn chiều rộng nội dung lịch sử, kể cả câu hỏi có chuỗi dài trên điện thoại. */
+.customer-activity { min-width: 0; width: 100%; overflow-wrap: anywhere; }
+.customer-activity article, .customer-activity p, .customer-activity details { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

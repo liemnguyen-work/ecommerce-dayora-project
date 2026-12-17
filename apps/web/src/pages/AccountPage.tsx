@@ -1,3 +1,4 @@
+import { AiHistoryPanel, LoyaltyPanel } from '../components/CustomerActivity';
 /**
  * Hồ sơ, đơn hàng, lịch sử xem và đánh giá của tài khoản đã đăng nhập.
  */
@@ -9,10 +10,10 @@ import { api } from '../lib/api';
 import { formatPrice } from '../lib/catalog';
 import '../catalog.css';
 
-type Tab = 'don-hang' | 'danh-gia' | 'ho-so' | 'da-xem';
+type Tab = 'don-hang' | 'danh-gia' | 'ho-so' | 'da-xem' | 'hoi-thoai-ai' | 'diem-thuong';
 const tabs: [Tab, string][] = [
   ['don-hang', 'Đơn hàng'], ['danh-gia', 'Chờ đánh giá'],
-  ['ho-so', 'Hồ sơ'], ['da-xem', 'Đã xem'],
+  ['ho-so', 'Hồ sơ'], ['da-xem', 'Đã xem'], ['hoi-thoai-ai', 'Lịch sử AI'], ['diem-thuong', 'Điểm thưởng'],
 ];
 
 type ReviewableItem = {
@@ -395,6 +396,8 @@ export default function AccountPage() {
           ))}
         </div>
         <section id="account-panel" role="tabpanel" aria-labelledby={`account-tab-${tab}`} tabIndex={0} className="account-panel mt-4 space-y-5 rounded-3xl border border-ink/20 bg-paper p-5 sm:p-8">
+        {tab === 'hoi-thoai-ai' && <AiHistoryPanel key={user.id} />}
+        {tab === 'diem-thuong' && <LoyaltyPanel key={user.id} />}
         {tab === 'don-hang' && <Orders key={user.id} />}
         {tab === 'danh-gia' && <Reviews key={user.id} />}
         {tab === 'ho-so' && <div aria-busy={sending} className="space-y-5">
