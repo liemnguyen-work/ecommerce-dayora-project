@@ -5,7 +5,7 @@
 export type TripScenario = 'PICNIC' | 'DATE' | 'BEACH';
 export type TripOwned = { useType: string; quantity?: number; capacityPeople?: number };
 export type AiTrip = { scenario: TripScenario | null; people: number | null; budget: number | null; owned: TripOwned[] };
-export type AiParse = AiTrip & { note: string };
+export type AiParse = AiTrip & { note: string; aiInteractionId?: string };
 export const ownedNames: Record<string, string> = { seating: 'Thảm picnic', drink_personal: 'Bình nước', tissue: 'Khăn giấy', food_container: 'Hộp đựng thức ăn', drink_cup: 'Ly hoặc cốc', utensils: 'Dụng cụ ăn uống' };
 export const scenarioNames = { PICNIC: 'Picnic ăn nhẹ', DATE: 'Hẹn hò buổi chiều', BEACH: 'Đi biển trong ngày' };
 /**

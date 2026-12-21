@@ -674,6 +674,8 @@ Hiển thị bản tóm tắt chuyến đi, số người, ngân sách và đồ
 
 Lưu câu hỏi, kết quả đã kiểm tra, thời gian và trạng thái xử lý của từng lượt hỏi AI. Lượt hỏi của khách đăng nhập gắn với tài khoản đã xác thực. Lượt hỏi của Guest gắn với mã phiên ngẫu nhiên trong cookie HttpOnly. Khách đăng nhập xem lịch sử của chính mình trong Tài khoản, quản trị viên xem lịch sử toàn hệ thống. Không lưu khóa API, token đăng nhập hoặc header vào nội dung lịch sử. Lỗi dịch vụ vẫn lưu câu hỏi với trạng thái thất bại. Không công khai lịch sử Guest qua API đọc ẩn danh.
 
+Bổ sung theo phản hồi bảo vệ: liên kết lượt tư vấn được khách sử dụng với thao tác thêm giỏ thành công, các đơn được tạo từ những dòng giỏ đó và trạng thái thanh toán được máy chủ xác nhận. Guest giữ nguồn qua bước đăng nhập bằng cookie phiên, không tự nhận lịch sử của tài khoản khác. Mua thủ công không tự gán cho AI chỉ vì cùng SKU. Dữ liệu cũ không tự bổ sung nguồn. Chi tiết: [AI-PURCHASE-ATTRIBUTION](docs/testing/AI-PURCHASE-ATTRIBUTION.md).
+
 ### FR20. Khách hàng thân thiết, tích và đổi điểm
 
 PM Liêm chấp thuận mỗi 100.000đ tiền hàng sau giảm giá được 1 điểm, làm tròn xuống theo từng đơn. Không tính phí giao và phần đã thanh toán bằng điểm. Chỉ cộng một lần khi đơn mới đã thanh toán và chuyển sang đã giao. Không tự cộng cho đơn cũ.

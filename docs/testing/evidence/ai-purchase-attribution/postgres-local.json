@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-21T18:12:17.545Z",
+  "database": "PostgreSQL 17 local 127.0.0.1:55432",
+  "realGeminiCalls": 2,
+  "guestToLogin": true,
+  "authenticatedSource": true,
+  "foreignSourceRejected": true,
+  "failedAddDoesNotConvert": true,
+  "manualLinesSeparated": true,
+  "sourceCopiedToOrder": true,
+  "unpaidOrderNotPaid": true,
+  "wrongWebhookKeyRejected": true,
+  "wrongAmountDoesNotConvert": true,
+  "paidFromVerifiedLocalWebhook": true,
+  "duplicateWebhookIdempotent": true,
+  "cancelledOrderPreserved": true,
+  "personalHistoryIsolated": true,
+  "databaseSourceConstraint": true,
+  "loyaltyBalanceUnchanged": 0,
+  "orders": [
+    {
+      "id": "8cec0d6b-cfb6-4473-bdfe-df4e44da3e08",
+      "source": "1c8bcf39-2855-4840-abc5-7b51debc6283",
+      "state": "PAID"
+    },
+    {
+      "id": "d28c8036-d0a4-463b-9f5e-720097a32c3d",
+      "source": "43b4332c-74a0-4e1a-9498-dc9146d64568",
+      "state": "CANCELLED"
+    }
+  ],
+  "productionDatabaseChanged": false,
+  "providerDelivery": "Webhook payload sent locally by test, not a SePay network transaction",
+  "localPaymentTool": {
+    "passed": true,
+    "repeatedCallDoesNotCreatePayment": true,
+    "orderId": "e6d6bfef-6432-4546-8527-935773ee77b0"
+  }
+}

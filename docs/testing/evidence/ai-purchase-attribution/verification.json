@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-22T01:18:51+07:00",
+  "api": {
+    "passed": 705,
+    "newTests": 13
+  },
+  "webUnit": {
+    "passed": 35
+  },
+  "ui": {
+    "passed": 56,
+    "newTests": 10,
+    "regression": 46,
+    "viewports": [
+      1366,
+      390
+    ],
+    "api": "mock"
+  },
+  "lint": true,
+  "build": {
+    "api": true,
+    "web": true
+  },
+  "contract": {
+    "errors": 0,
+    "notes": 0
+  },
+  "realLocalUI": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "passed": true
+  },
+  "postgresEvidence": "postgres-local.json",
+  "productionDatabaseChanged": false,
+  "productionDeployed": false,
+  "publication": {
+    "committed": false,
+    "pushed": false,
+    "pmReview": "pending localhost"
+  }
+}

@@ -32,7 +32,7 @@ export class AiHistoryInterceptor implements NestInterceptor {
       question: typeof body?.text === 'string' ? body.text.slice(0, 2000) : '',
     } });
     return next.handle().pipe(
-      mergeMap(result => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'SUCCESS', response: JSON.parse(JSON.stringify(result ?? null)) as Prisma.InputJsonValue } })).pipe(map(() => result))),
+      mergeMap(result => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'SUCCESS', response: JSON.parse(JSON.stringify(result ?? null)) as Prisma.InputJsonValue } })).pipe(map(() => ({ ...(result as Record<string, unknown>), aiInteractionId: record.id })))),
       catchError((error: unknown) => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'FAILED', errorMessage: 'Không thể xử lý yêu cầu AI. Vui lòng thử lại.' } })).pipe(mergeMap(() => { throw error; }))),
     );
   }

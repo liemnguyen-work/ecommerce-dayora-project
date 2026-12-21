@@ -74,6 +74,7 @@ export default function KitBuilderPage() {
   const [seatingCapacity, setSeatingCapacity] = useState(Number.isInteger(initialSeatingCapacity) && initialSeatingCapacity >= 1 && initialSeatingCapacity <= 99 ? String(initialSeatingCapacity) : '');
   const [ownedOpen, setOwnedOpen] = useState(false);
   const [aiActive, setAiActive] = useState(false);
+  const [aiInteractionId, setAiInteractionId] = useState<string | undefined>();
   const [hasContext, setHasContext] = useState(params.has('scenario') || params.has('people') || params.has('budget') || params.has('ownedSeatingCapacity'));
   const [scenarioConfirmed, setScenarioConfirmed] = useState(true);
   const [kit, setKit] = useState<Kit | null>(null);
@@ -95,10 +96,10 @@ export default function KitBuilderPage() {
     try { raw = sessionStorage.getItem(PENDING_KIT); }
     catch { queueMicrotask(() => setPendingMessage('Không thể đọc bộ đã lưu trên trình duyệt.')); return; }
     if (!raw) return;
-    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion?: number };
+    let payload: { items: { skuId: string; quantity: number }[]; ruleSetVersion?: number; aiInteractionId?: string };
     try {
       payload = JSON.parse(raw);
-      if (!Array.isArray(payload.items) || !payload.items.length || (payload.ruleSetVersion !== undefined && !Number.isInteger(payload.ruleSetVersion)) ||
+      if ((payload.aiInteractionId !== undefined && !/^[0-9a-f-]{36}$/i.test(payload.aiInteractionId)) || !Array.isArray(payload.items) || !payload.items.length || (payload.ruleSetVersion !== undefined && !Number.isInteger(payload.ruleSetVersion)) ||
           !payload.items.every((item) => typeof item.skuId === 'string' && item.skuId && Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 99)) throw new Error();
     } catch { queueMicrotask(() => setPendingMessage('Bộ đã lưu không hợp lệ. Vui lòng tạo lại bộ.')); return; }
     pendingStarted.current = true;
@@ -257,7 +258,8 @@ export default function KitBuilderPage() {
     const items = kit.lines.filter((line) => line.sku && line.quantity > 0).map((line) => ({ skuId: line.sku!.id, quantity: line.quantity }));
     if (!items.length) { setActionError('Hãy chọn ít nhất một món.'); return; }
     if (kit.complete && !kitInput) { setActionError('Thông tin bộ chưa sẵn sàng. Vui lòng tạo lại bộ.'); return; }
-    const payload = kit.complete ? { items, ruleSetVersion: kit.ruleSetVersion, kitSnapshot: kitInput } : { items };
+    // Giữ nguồn qua bước đăng nhập Guest. Không tự nhận nguồn cho bộ tạo hoàn toàn thủ công.
+    const payload = { ...(kit.complete ? { items, ruleSetVersion: kit.ruleSetVersion, kitSnapshot: kitInput } : { items }), ...(aiInteractionId ? { aiInteractionId } : {}) };
     if (!user) {
       try {
         sessionStorage.setItem(PENDING_KIT, JSON.stringify(payload));
@@ -300,7 +302,7 @@ export default function KitBuilderPage() {
    * Bắt đầu chuyến đi mới bằng cách xóa ngữ cảnh AI tại giao diện.
    */
   function resetAiTrip() {
-    invalidateKit(); setAiActive(false); setHasContext(false); setScenarioConfirmed(false);
+    invalidateKit(); setAiInteractionId(undefined); setAiActive(false); setHasContext(false); setScenarioConfirmed(false);
     setScenario('PICNIC'); setPeople(2); setPeopleDraft(''); setBudget(''); setOwned([]);
     setOwnedQuantities({}); setSeatingCapacity(''); setOwnedOpen(false); setKit(null); setBuildError('');
   }
@@ -309,6 +311,8 @@ export default function KitBuilderPage() {
    * liệu.
    */
   async function handleAiParsed(data: AiParse) {
+    // Câu trả lời bổ sung bằng nút không tạo lượt AI mới. Phản hồi API mới thay nguồn cũ.
+    if (Object.hasOwn(data, 'aiInteractionId')) setAiInteractionId(data.aiInteractionId);
     invalidateKit();
     setLineErrors({});
     setPendingRaise(null);

@@ -9,6 +9,8 @@ Hướng dẫn toàn dự án nằm tại [README gốc](../../README.md), [SETU
 
 Mã nguồn có giải thích tiếng Việt cho các thành phần và hàm xử lý. Xem [hướng dẫn đọc mã và luồng dữ liệu](../../docs/SOURCE-CODE-GUIDE.md) và [biên bản kiểm tra chú thích](../../docs/testing/VIETNAMESE-SOURCE-COMMENTS.md).
 
+Lịch sử AI hiển thị thêm mốc đưa bộ vào giỏ, mã đơn và trạng thái thanh toán. Mã nguồn tư vấn được giữ qua bước đăng nhập Guest. Phạm vi và cách đối chiếu: [AI-PURCHASE-ATTRIBUTION](../../docs/testing/AI-PURCHASE-ATTRIBUTION.md).
+
 ## Chạy từ thư mục gốc repo
 
 Chuẩn bị Node.js 24, cài thư viện bằng `npm ci`, tạo cấu hình từ [.env.example](.env.example). Backend và database được chuẩn bị theo SETUP.
