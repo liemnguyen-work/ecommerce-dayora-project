@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-22T00:35:39+07:00",
+  "branch": "fix/home-cards-trip-navigation",
+  "base": "7260f61",
+  "newUITests": {
+    "passed": 10,
+    "failed": 0,
+    "viewports": [
+      1366,
+      390
+    ],
+    "api": "mock"
+  },
+  "regressionUI": {
+    "passed": 46,
+    "failed": 0,
+    "suites": [
+      "catalog-completion",
+      "customer-activity"
+    ],
+    "api": "mock"
+  },
+  "webUnit": {
+    "passed": 35,
+    "failed": 0
+  },
+  "lint": true,
+  "build": true,
+  "localReadOnlySmoke": {
+    "desktop": true,
+    "mobile": true,
+    "frontend": "http://localhost:5173",
+    "api": "http://localhost:3000/api",
+    "realDatabaseWrites": false
+  },
+  "publication": {
+    "committed": false,
+    "pushed": false,
+    "deployed": false
+  },
+  "screenshots": {
+    "productsAndBestsellers": "Ảnh riêng thành phần, ẩn header/back-to-top trong lượt chụp.",
+    "tripsAnchor": "Viewport đầy đủ sau khi header và vị trí cuộn ổn định."
+  }
+}
