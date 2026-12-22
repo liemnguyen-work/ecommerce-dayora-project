@@ -1,3 +1,5 @@
+/** Kiểm tra API tạo QR theo chủ đơn, hạn giữ hàng và cấu hình SePay, kể cả khi yêu cầu được gửi lại. */
+
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -22,6 +24,7 @@ describe('POST /api/payments/sepay/:orderId', () => {
   beforeAll(async () => {
     const module = await Test.createTestingModule({ controllers: [SepayQrController], providers: [SepayQrService, JwtAuthGuard,
       { provide: AuthService, useValue: auth },
+      // Chạy giao dịch trên dữ liệu giả để kiểm tra hai lần yêu cầu QR chỉ tạo một bản ghi thanh toán.
       { provide: PrismaService, useValue: { $transaction: async (fn: (client: typeof tx) => unknown) => fn(tx) } },
     ] }).compile();
     app = module.createNestApplication(); app.setGlobalPrefix('api'); await app.init();

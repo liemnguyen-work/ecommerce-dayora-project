@@ -1,3 +1,5 @@
+/** Kiểm tra cách đối soát tiền đến sau hạn giữ hàng của đơn đã dùng điểm. */
+
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SepayWebhookService } from '../payments/sepay-webhook.service.js';
@@ -23,6 +25,7 @@ function fixture(overdue = false) {
 describe('Thanh toán muộn của đơn đã đổi điểm', () => {
   afterEach(() => vi.unstubAllEnvs());
   const payload = { id: 12345678, accountNumber: 'TEST_ACCOUNT', transferType: 'in', transferAmount: 198000, code: 'TEST-ORDER', content: 'TEST-ORDER' };
+  /** Dùng khóa và tài khoản thử trùng với dữ liệu webhook của từng ca. */
   const configure = () => { vi.stubEnv('SEPAY_WEBHOOK_KEY', 'local-test-only'); vi.stubEnv('SEPAY_ACCOUNT_NUMBER', 'TEST_ACCOUNT'); };
   it('đơn hết hạn đã hoàn điểm không tự phục hồi ưu đãi cũ khi tiền đến muộn', async () => {
     configure(); const f = fixture(); await f.service.process('Apikey local-test-only', payload);

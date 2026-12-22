@@ -16,10 +16,12 @@ import {
 } from '@nestjs/common';
 
 import { JwtAuthGuard } from '../auth/auth.guard.js';
+import { aiGuestSession } from '../customer-activity/ai-purchase-history.js';
 import { CartService } from './cart.service.js';
 import { AddItemDto, BulkDto, QuantityDto } from './cart.dto.js';
 
 type AuthRequest = {
+  headers?: { cookie?: string };
   user: {
     id: string;
   };
@@ -69,7 +71,7 @@ export class CartController {
     @Req() req: AuthRequest,
     @Body() dto: BulkDto,
   ) {
-    return this.cart.add(req.user.id, dto);
+    return this.cart.add(req.user.id, dto, aiGuestSession(req.headers?.cookie));
   }
 
   /**

@@ -1,3 +1,5 @@
+/** Đảm bảo danh sách, kết quả tìm kiếm và tổng số bản ghi phân trang chỉ tính tài khoản khách hàng. */
+
 
 import 'reflect-metadata';
 import {

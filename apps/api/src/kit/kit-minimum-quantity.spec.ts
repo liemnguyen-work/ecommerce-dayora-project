@@ -1,8 +1,13 @@
+/** Kiểm tra số lượng mua tối thiểu sau khi trừ đồ đã có hoặc đổi sang SKU có sức chứa khác. */
+
 import { describe, expect, it } from 'vitest';
 import { buildKitSnapshot, KitAdjustmentError, type KitInput, type KitRule, type KitSku } from './kit-engine';
 const shipping = { fee: 30000, freeFromValue: null };
+/** Tạo quy tắc thiết yếu với chế độ tính và định mức theo người có thể thay đổi. */
 const rule = (mode = 'personal', perPerson = 1): KitRule => ({ id: 'PICNIC:test', scenario: 'PICNIC', useType: 'test', mode, kind: 'ESSENTIAL', perPerson });
+/** Điều chỉnh quy cách hoặc sức chứa của cùng một SKU để thử cách xác định mức tối thiểu. */
 const sku = (unitQty = 1, capacityPeople = 4): KitSku => ({ id: 'sku', code: 'sku', useType: 'test', scenarios: ['PICNIC'], price: 10000, unitQty, capacityPeople, status: 'ACTIVE', stock: 100, reserved: 0 });
+/** Khai báo số người và số đồ khách đã có để tính phần còn thiếu. */
 const input = (people: number, owned = 0): KitInput => ({ scenario: 'PICNIC', people, owned: [{ useType: 'test', quantity: owned, capacityPeople: 1 }] });
 
 describe('kit lower bound uses the existing coverage calculation', () => {

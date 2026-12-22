@@ -1,3 +1,5 @@
+/** Kiểm tra quyền bật, tắt ưu đãi và việc từ chối dữ liệu sai trước khi cập nhật chương trình. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -13,6 +15,7 @@ describe('PATCH /api/admin/promotions/:id/active', () => {
   const update = vi.fn().mockImplementation((id: string, dto: { isActive: boolean }) => ({ id, ...dto }));
 
   beforeAll(async () => {
+    // Hàm canActivate gắn vai trò do từng ca chọn để kiểm tra phân quyền bằng RolesGuard.
     const moduleRef = await Test.createTestingModule({
       controllers: [AdminPromotionsController],
       providers: [RolesGuard, { provide: AdminPromotionsService, useValue: { update } }],

@@ -21,6 +21,7 @@ function sample(code, name, useType, price, unit, unitQty = 1, capacityPeople = 
   return { id: code, code, useType, price, salePrice: null, unit, unitQty, capacityPeople, stock: 100, reserved: 0, status: 'ACTIVE', product: { name, status: 'ACTIVE', scenarios } };
 }
 const skus = [sample('DAY-TM-002', 'Thảm picnic gấp gọn 4 người', 'seating', 199000, 'Tấm', 1, 4), sample('DAY-TM-001', 'Thảm picnic gấp gọn 2 người', 'seating', 129000, 'Tấm', 1, 2), sample('DAY-BL-001', 'Bình nước cá nhân 750 ml', 'drink_personal', 139000, 'Bình'), sample('DAY-HD-002', 'Hộp đựng thực phẩm 600 ml', 'food_container', 59000, 'Hộp'), sample('DAY-VS-002', 'Khăn giấy khô gói 100 tờ', 'tissue', 19000, 'Gói', 100), sample('DAY-VS-001', 'Túi thu gom rác 20 lít cuộn 20 túi', 'trash_bag', 29000, 'Cuộn', 20)];
+// Mô phỏng ba truy vấn cho bộ quy tắc thứ nhất, danh sách SKU và phí giao cố định 30.000 đồng.
 const kit = new KitService({ ruleSet: { findFirst: async () => ({ version: 1, rules }) }, sku: { findMany: async () => skus }, shippingRate: { findUnique: async () => ({ fee: 30000, freeFromValue: null }) } });
 /**
  * Gửi phản hồi JSON cho yêu cầu trong bản xem thử.

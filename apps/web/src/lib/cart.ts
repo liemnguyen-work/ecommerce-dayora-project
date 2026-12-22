@@ -120,7 +120,7 @@ export function saveVoucher(code: string): void {
     if (code) sessionStorage.setItem(VOUCHER_KEY, code);
     else sessionStorage.removeItem(VOUCHER_KEY);
   } catch {
-    // Storage can be unavailable in private or restricted browser contexts.
+    // Trình duyệt có thể chặn lưu mã ưu đãi khi bật chế độ riêng tư hoặc giới hạn bộ nhớ phiên.
   }
 }
 

@@ -1,7 +1,10 @@
+/** Kiểm tra thứ tự áp dụng giá bán, mã giảm giá và phí giao, kể cả các giá trị ở ngưỡng giới hạn. */
+
 import { describe, expect, it } from 'vitest';
 
 const now = new Date('2026-11-18T05:00:00Z');
 
+/** Tạo mã giảm 10% còn hiệu lực tại mốc thử và cho phép thay từng điều kiện ở mỗi ca. */
 function voucher(overrides: Record<string, unknown> = {}) {
   return {
     isActive: true,
@@ -22,6 +25,7 @@ function voucher(overrides: Record<string, unknown> = {}) {
 describe('calculatePricing', () => {
   it('ví dụ charter: giá hàng và voucher đúng, phí theo chính sách hiện hành', async () => {
     const { calculatePricing: calculate } = await import('./pricing.js');
+    /** Chọn biểu phí theo vùng để đối chiếu ngưỡng miễn phí giao hàng trong và ngoài TP.HCM. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const result = calculatePricing({
       items: [
@@ -41,6 +45,7 @@ describe('calculatePricing', () => {
 
   it('dùng sale, nhân số lượng, voucher sau sale, phí ngoài voucher; không sửa input', async () => {
     const { calculatePricing: calculate } = await import('./pricing.js');
+    /** Bổ sung phí giao tạm tính khi chưa có vùng giao để kiểm tra mã chỉ giảm tiền hàng. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 200_000, salePrice: 100_009, quantity: 3 }], voucher: voucher(), now };
     const original = structuredClone(input);
@@ -50,6 +55,7 @@ describe('calculatePricing', () => {
 
   it('áp trần, giảm cố định không vượt tiền hàng, chấp nhận sale 0', async () => {
     const { calculatePricing: calculate } = await import('./pricing.js');
+    /** Truyền biểu phí riêng để đối chiếu giới hạn giảm giá với tiền hàng trước phí giao. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 100_000, quantity: 1 }], now };
     expect(calculatePricing({ ...input, voucher: voucher({ percentOff: 50, maxDiscount: 20_000 }) }).discount).toBe(20_000);
@@ -60,6 +66,7 @@ describe('calculatePricing', () => {
 
   it('hiệu lực gồm thời điểm bắt đầu, loại thời điểm kết thúc; đơn tối thiểu gồm biên', async () => {
     const { calculatePricing: calculate } = await import('./pricing.js');
+    /** Cố định biểu phí theo vùng khi thay đổi thời hạn và điều kiện sử dụng mã. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const input = { items: [{ price: 100_000, quantity: 1 }], voucher: voucher({ startsAt: now, minOrderValue: 100_000 }), now };
     expect(calculatePricing(input).discount).toBe(10_000);
@@ -73,6 +80,7 @@ describe('calculatePricing', () => {
 
   it('phát hiện overflow từng dòng, cộng giỏ và tổng; phần trăm không mất chính xác', async () => {
     const { calculatePricing: calculate } = await import('./pricing.js');
+    /** Tính cả phí theo vùng để phát hiện tổng vượt giới hạn số nguyên an toàn dù từng dòng còn hợp lệ. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: input.zone === 'HCM_INNER' ? { fee: 20000, freeFromValue: 500000 } : input.zone === 'OTHER' ? { fee: 40000, freeFromValue: null } : { fee: 30000, freeFromValue: input.zone ? 500000 : null } });
     const max = Number.MAX_SAFE_INTEGER;
     expect(() => calculatePricing({ items: [{ price: max, quantity: 2 }], now })).toThrowError(expect.objectContaining({ code: 'OVERFLOW' }));
@@ -87,6 +95,7 @@ describe('calculatePricing', () => {
 describe('PRJ-P6-BD1-4.3 — đơn tối thiểu voucher', () => {
   it('báo ngưỡng và số tiền thiếu, chấp nhận đơn bằng ngưỡng', async () => {
     const { calculatePricing: calculate, PricingError } = await import('./pricing.js');
+    /** Cố định phí giao 30.000 đồng để kiểm tra chỉ tiền hàng được tính vào ngưỡng áp dụng mã. */
     const calculatePricing = (input: Omit<Parameters<typeof calculate>[0], 'shippingRate'>) => calculate({ ...input, shippingRate: { fee: 30000, freeFromValue: null } });
     const input = { items: [{ price: 298000, quantity: 1 }], voucher: voucher({ minOrderValue: 300000 }), now };
     expect.assertions(4);

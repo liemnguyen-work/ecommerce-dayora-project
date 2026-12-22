@@ -4,7 +4,8 @@ import { api } from '../lib/api';
 import { formatPrice } from '../lib/catalog';
 import './CustomerActivity.css';
 
-type AiRow = { id: string; question: string; response: unknown; status: string; createdAt: string; guestSessionId?: string; user?: { fullName: string; email: string } | null };
+type AiPurchase = { orderId: string; code: string; status: string; paymentStatus: string; createdAt: string; paidAt: string | null };
+type AiRow = { cartAddedAt?: string | null; purchases?: AiPurchase[]; id: string; question: string; response: unknown; status: string; createdAt: string; guestSessionId?: string; user?: { fullName: string; email: string } | null };
 type Ledger = { id: string; orderId: string; kind: string; points: number; createdAt: string; order: { code: string } };
 export type LoyaltyData = { balance: number; pointValue: number; earnSpend: number; entries: Ledger[] };
 
@@ -26,10 +27,11 @@ export function AiHistoryPanel({ admin = false }: { admin?: boolean }) {
     api<AiRow[]>((admin ? '/admin/ai-history' : '/me/ai-history') + '?page=' + page).then(data => { if (active) { setRows(data); setError(''); } }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'Chưa tải được lịch sử AI.'); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [admin, page, retry]);
+  /** Đặt lại trạng thái tải và yêu cầu lấy lại đúng trang đang xem sau khi gặp lỗi hoặc cập nhật đơn. */
   const reload = () => { setLoading(true); setError(''); setRetry(n => n + 1); };
   return <div className="customer-activity mt-5 space-y-4" aria-busy={loading}>
     <h2 className="text-xl font-bold">Lịch sử hỏi AI</h2>
-    <p>Câu hỏi và kết quả được lưu để bạn xem lại nhu cầu chuẩn bị chuyến đi.</p>
+    <p>Câu hỏi, kết quả và các bước mua hàng liên quan được lưu để đối chiếu quá trình tư vấn.</p>
     {loading && <p role="status">Đang tải lịch sử…</p>}
     {error && <p role="alert">{error}</p>}
     {!loading && !error && rows.length === 0 && <p>Chưa có lượt hỏi AI.</p>}
@@ -38,6 +40,16 @@ export function AiHistoryPanel({ admin = false }: { admin?: boolean }) {
       {admin && <p className="break-words">{row.user ? row.user.fullName + ' (' + row.user.email + ')' : 'Khách vãng lai - ' + (row.guestSessionId ?? '').slice(0, 8)}</p>}
       <p className="whitespace-pre-wrap break-words"><strong>Khách hỏi:</strong> {row.question}</p>
       <details><summary className="cursor-pointer font-semibold">Kết quả AI</summary><p className="mt-2 whitespace-pre-wrap break-words">{answerText(row.response)}</p></details>
+      <section className="rounded-xl bg-ink/5 p-3 space-y-2" aria-label="Từ tư vấn đến mua hàng">
+        <h3 className="font-semibold">Từ tư vấn đến mua hàng</h3>
+        <p>{row.cartAddedAt ? 'Đã thêm vào giỏ: ' + new Date(row.cartAddedAt).toLocaleString('vi-VN') : 'Chưa ghi nhận thêm vào giỏ.'}</p>
+        {!row.purchases?.length && <p>Chưa ghi nhận đơn hàng từ lượt tư vấn này.</p>}
+        {row.purchases?.map(order => <div key={order.orderId} className="border-t border-ink/15 pt-2">
+          <Link className="underline break-all" to={admin ? '/admin?muc=don-hang' : '/don-hang/' + order.orderId}>Đơn {order.code}</Link>
+          <p>Tạo đơn: {new Date(order.createdAt).toLocaleString('vi-VN')}</p>
+          <p>{order.paymentStatus === 'PAID' ? 'Đã thanh toán' + (order.paidAt ? ': ' + new Date(order.paidAt).toLocaleString('vi-VN') : '') : order.paymentStatus === 'EXPIRED' ? 'Đã hết hạn thanh toán' : 'Chưa thanh toán'}{order.status === 'CANCELLED' ? ' - Đơn đã hủy' : ''}</p>
+        </div>)}
+      </section>
     </article>)}
     <div className="flex flex-wrap gap-3"><button className="cart-button" disabled={loading || page === 1} onClick={() => { setLoading(true); setPage(n => n - 1); }}>Trang trước</button><span>Trang {page}</span><button className="cart-button" disabled={loading || rows.length < 20} onClick={() => { setLoading(true); setPage(n => n + 1); }}>Trang sau</button><button className="cart-button" disabled={loading} onClick={reload}>{error ? 'Thử lại' : 'Tải lại'}</button></div>
   </div>;

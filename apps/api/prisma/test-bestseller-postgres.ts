@@ -1,3 +1,4 @@
+/** Kiểm tra thứ tự sản phẩm bán chạy và cách hiển thị khi chưa có doanh số hợp lệ trên PostgreSQL cục bộ. */
 
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
@@ -23,11 +24,13 @@ const passed: string[] = [];
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
+/** Ghi mã ca đã đạt để đối chiếu với danh sách kết quả khi kết thúc. */
 function pass(id: string, message: string) {
   passed.push(id);
   console.log(`${id} PASS: ${message}`);
 }
 
+/** Xác nhận kết nối cục bộ rồi dựng các tình huống bán hàng trong một nhóm sản phẩm thử riêng. */
 async function main() {
   assert.equal(
     process.env.DATABASE_URL,
@@ -108,6 +111,7 @@ assert.equal(
       db as unknown as PrismaService,
     );
 
+    /** Tạo sản phẩm có thời điểm đăng và cờ nổi bật xác định để kiểm tra thứ tự khi doanh số bằng nhau. */
     async function createProduct(
       key: string,
       isFeatured: boolean,
@@ -132,6 +136,7 @@ assert.equal(
       return product;
     }
 
+    /** Tạo biến thể với trạng thái bán được chỉ định và lưu lại mã để dọn dữ liệu sau khi thử. */
     async function createSku(
       productId: string,
       key: string,
@@ -229,6 +234,7 @@ assert.equal(
       normal.id,
     ];
 
+    /** Lấy danh sách bán chạy theo giới hạn cần kiểm tra, chỉ xét nhóm hàng của lần chạy này. */
     async function getRanking(limit = 8) {
       return catalog.list({
         category: PREFIX,
@@ -237,12 +243,14 @@ assert.equal(
       });
     }
 
+    /** Tách mã sản phẩm theo đúng thứ tự trả về để so sánh với bảng xếp hạng dự kiến. */
     async function rankingIds(limit = 8) {
       const response = await getRanking(limit);
 
       return response.items.map((item) => item.id);
     }
 
+    /** Tạo đơn và các dòng hàng trong cùng giao dịch với thời gian, số lượng và trạng thái do ca thử quy định. */
     async function createOrder(
       key: string,
       paymentStatus: Prisma.OrderCreateInput['paymentStatus'],

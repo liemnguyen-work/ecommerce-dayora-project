@@ -1,3 +1,5 @@
+/** Kiểm tra mô tả mã giảm giá sau khi bỏ khoảng trắng và chặn nội dung rỗng trước khi lưu. */
+
 import { describe, expect, it, vi } from 'vitest';
 import { AdminVouchersService } from './admin-vouchers.service.js';
 

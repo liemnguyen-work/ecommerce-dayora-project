@@ -9,8 +9,10 @@ import type { Prisma } from '../generated/prisma/client.js';
 /** Ghi cả yêu cầu và kết quả AI, không lưu cookie đăng nhập hoặc khóa Gemini. */
 @Injectable()
 export class AiHistoryInterceptor implements NestInterceptor {
+  /** Dùng dịch vụ xác thực để nhận diện người hỏi trước khi lưu lịch sử qua Prisma. */
   constructor(private readonly prisma: PrismaService, private readonly auth: AuthService) {}
 
+  /** Ghi lượt hỏi khi nhận yêu cầu phân tích hoặc trò chuyện. Chỉ trả mã lượt khi đã lưu kết quả thành công. */
   async intercept(context: ExecutionContext, next: CallHandler): Promise<Observable<unknown>> {
     const req = context.switchToHttp().getRequest<Request>();
     if (req.method !== 'POST' || !/\/kits\/ai-(parse|chat)(?:\?|$)/.test(req.originalUrl)) return next.handle();
@@ -32,7 +34,8 @@ export class AiHistoryInterceptor implements NestInterceptor {
       question: typeof body?.text === 'string' ? body.text.slice(0, 2000) : '',
     } });
     return next.handle().pipe(
-      mergeMap(result => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'SUCCESS', response: JSON.parse(JSON.stringify(result ?? null)) as Prisma.InputJsonValue } })).pipe(map(() => result))),
+      // Giỏ hàng dùng mã lượt tư vấn đã lưu thành công. Nếu yêu cầu thất bại, lịch sử chỉ hiển thị thông báo chung.
+      mergeMap(result => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'SUCCESS', response: JSON.parse(JSON.stringify(result ?? null)) as Prisma.InputJsonValue } })).pipe(map(() => ({ ...(result as Record<string, unknown>), aiInteractionId: record.id })))),
       catchError((error: unknown) => from(this.prisma.aiInteraction.update({ where: { id: record.id }, data: { status: 'FAILED', errorMessage: 'Không thể xử lý yêu cầu AI. Vui lòng thử lại.' } })).pipe(mergeMap(() => { throw error; }))),
     );
   }

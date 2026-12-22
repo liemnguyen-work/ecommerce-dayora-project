@@ -1,4 +1,6 @@
-﻿import 'reflect-metadata';
+﻿/** Kiểm tra biên độ dài 3 và 300 ký tự, dữ liệu sai kiểu và lời nhắn chỉ chứa khoảng trắng. */
+
+import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { describe, expect, it } from 'vitest';

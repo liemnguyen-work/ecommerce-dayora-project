@@ -1,10 +1,14 @@
+/** Kiểm tra giới hạn ngân sách khi tăng hoặc giảm số lượng và cách tính lại số lượng khi đổi biến thể. */
+
 import { describe, expect, it } from 'vitest';
 import { buildKitSnapshot as engineBuildKitSnapshot, KitAdjustmentError, type KitInput, type KitRule, type KitSku } from './kit-engine.js';
 
+/** Tính tổng gồm phí giao 30.000 đồng để kiểm tra các trường hợp sát ngưỡng ngân sách. */
 const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };
 const sku: KitSku = { id: 'seat', code: 'seat', useType: 'seating', scenarios: ['PICNIC'], price: 10000, unitQty: 1, capacityPeople: 4, status: 'ACTIVE', stock: 10, reserved: 0 };
+/** Dựng bộ trước khi chỉnh với số lượng đã chọn để so sánh mức tăng giảm tổng tiền. */
 const previous = (quantity: number): KitInput => ({ scenario: 'PICNIC', people: 4, budget: 40000, lines: [{ ruleId: rule.id, skuId: sku.id, quantity, selected: true }] });
 
 describe('R05 quantity changes', () => {

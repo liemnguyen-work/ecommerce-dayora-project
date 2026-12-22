@@ -1,3 +1,5 @@
+/** Kiểm tra việc chọn và đổi SKU theo công dụng, tình huống, sức chứa và tồn kho sau khi trừ số đang giữ. */
+
 import 'reflect-metadata';
 import { describe, expect, it } from 'vitest';
 import { plainToInstance } from 'class-transformer';
@@ -5,6 +7,7 @@ import { validate } from 'class-validator';
 import { AdjustKitDto } from './kit.dto.js';
 import { buildKitSnapshot as engineBuildKitSnapshot, eligible, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
 
+/** Dùng phí giao cố định khi tính bộ để kết quả không phụ thuộc bảng phí bên ngoài. */
 const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };

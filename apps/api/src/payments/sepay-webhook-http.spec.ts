@@ -1,3 +1,5 @@
+/** Kiểm tra mã phản hồi HTTP khi khóa webhook sai, giao dịch chưa khớp đơn hoặc thao tác lưu thất bại. */
+
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

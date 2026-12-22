@@ -14,6 +14,10 @@
 | Đơn 0đ | Đổi hết tiền hàng và phí giao bằng 0: PAID/CONFIRMED ngay trong giao dịch, trừ tồn đúng, không tạo yêu cầu SePay 0đ. |
 | Tiền đến muộn | Đơn đã hoàn điểm giữ hủy và ghi PAID/REFUND_REQUIRED để hoàn tiền thủ công, không tự phục hồi ưu đãi đã hoàn. Đơn không dùng điểm giữ chính sách cũ. |
 
+## Bổ sung theo dõi mua hàng từ AI
+
+Lịch sử AI được nối thêm với giỏ và đơn theo [AI-PURCHASE-ATTRIBUTION](AI-PURCHASE-ATTRIBUTION.md). Mốc thêm giỏ chỉ được ghi khi giao dịch thêm hàng thành công. Trạng thái thanh toán được lấy từ đơn/backend, không nhận cờ đã mua từ trình duyệt. Quy tắc và mã xử lý điểm thưởng giữ nguyên.
+
 ## Tệp và dữ liệu
 
 | Thành phần | Tệp |

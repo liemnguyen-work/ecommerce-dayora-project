@@ -1,3 +1,5 @@
+/** Phân biệt số người sai kiểu với số nằm ngoài khoảng cho phép và kiểm tra cả hai giá trị biên. */
+
 import 'reflect-metadata';
 import { type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -10,6 +12,7 @@ describe('AI-17 và AI-18: lỗi số người', () => {
   let app: INestApplication;
   let fetchMock: ReturnType<typeof vi.fn>;
   const output = { scenario: 'PICNIC', people: 4, budget: 500000, owned: [], note: '' };
+  /** Thay riêng trường số người trong phản hồi mẫu để xác định đúng nguyên nhân báo lỗi. */
   const gemini = (people: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ ...output, people }) }] } }] }), { status: 200 });
   beforeEach(async () => {
     vi.stubEnv('GEMINI_API_KEY', 'fake-key');

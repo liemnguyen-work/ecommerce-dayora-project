@@ -1,3 +1,5 @@
+/** Kiểm tra việc chốt giá, giữ hàng, ghi lượt dùng mã giảm giá và hoàn trả khi đơn bị hủy hoặc hết hạn. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -21,6 +23,7 @@ const item = {
     product: { id: 'product-a', name: 'Thảm', status: 'ACTIVE' },
   },
 };
+/** Tạo bản xem trước riêng cho mỗi ca, gồm giá khuyến mãi của hai chiếc thảm và phí giao nội thành. */
 const preview = () => ({
   lines: [structuredClone(item)],
   subtotal: 160_000,
@@ -32,6 +35,7 @@ const preview = () => ({
   total: 180_000,
   warnings: [],
 });
+/** Mô phỏng đơn giá và tổng tiền khách đã xác nhận để phát hiện chênh lệch lúc đặt hàng. */
 const request = () => ({
   recipient: {
     name: 'Khách thử',
@@ -44,6 +48,7 @@ const request = () => ({
   expectedTotal: 180_000,
 });
 
+/** Mô phỏng đơn chờ thanh toán và các thao tác trên giỏ, tồn kho, mã giảm giá trong giao dịch. */
 function fixture() {
   const order = {
     id: 'order-a',
@@ -89,6 +94,7 @@ function fixture() {
   return { tx, prisma, orders, order };
 }
 
+/** Khởi tạo CheckoutService với bộ dữ liệu riêng để các ca không dùng chung trạng thái. */
 async function makeService() {
   const { CheckoutService } = await import('./checkout.service.js');
   const data = fixture();
@@ -320,6 +326,7 @@ describe('PRJ-P6-BD1-5.1 — địa chỉ đơn hàng', () => {
 
 describe('PRJ-P6-BD1-5.3 - kit checkout', () => {
   const snapshot = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 1 }] };
+  /** Đặt phiên bản quy tắc của bộ trong giỏ và phiên bản hiện hành để kiểm tra khi chốt đơn. */
   async function setupKit(version: number, currentVersion: number, input: unknown = snapshot) {
     const data = await makeService();
     const kitItem = { ...structuredClone(item), kitGroupId: 'kit-a', ruleSetVersion: version, kitSnapshot: input };

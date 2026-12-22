@@ -1,6 +1,9 @@
+// Kiểm tra lịch sử tư vấn theo vai trò, số dư điểm và số điểm gửi khi đặt hàng.
+
 import { test, expect, type Page } from '@playwright/test';
 
 // Chạy giao diện React thật với dữ liệu API giả lập. Không dùng các ca này làm minh chứng Gemini/DB thật.
+/** Giả lập tài khoản, lịch sử và đơn hàng để đối chiếu yêu cầu tạo đơn sau khi khách đổi điểm. */
 async function fixture(page: Page, admin = false, historyError = false) {
   const errors: string[] = [], writes: Record<string, unknown>[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -9,6 +12,7 @@ async function fixture(page: Page, admin = false, historyError = false) {
   let failure = historyError;
   await page.route('**/api/**', async route => {
     const req = route.request(), url = new URL(req.url()), endpoint = url.pathname.slice(4);
+    /** Gửi phản hồi JSON cho giao diện, gồm cả mã lỗi khi tải lịch sử thất bại. */
     const reply = (value: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
     if (endpoint === '/auth/me') return reply({ id: 'u', email: 'demo@example.test', fullName: 'Khách kiểm thử', role: admin ? 'ADMIN' : 'CUSTOMER', phone: '0900000000' });
     if (endpoint === '/me/loyalty') return reply({ balance: 3, pointValue: 1000, earnSpend: 100000, entries: [{ id: 'e1', kind: 'EARN', points: 3, orderId: 'old-order', order: { code: 'DEMO-POINTS' }, createdAt: '2026-12-17T01:00:00Z' }] });
@@ -23,9 +27,11 @@ async function fixture(page: Page, admin = false, historyError = false) {
     if (endpoint === '/orders') return reply([]);
     return reply({ message: 'Không có dữ liệu giả cho route này' }, 404);
   });
+  // recover tắt lỗi giả lập để kiểm tra nút thử lại trên chính trang đang mở.
   return { errors, writes, recover: () => { failure = false; } };
 }
 
+/** Kiểm tra các màn hình tài khoản, quản trị và thanh toán không tràn ngang. */
 async function noOverflow(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true); }
 
 test('tài khoản hiển thị số dư, giá trị quy đổi, lịch sử và hai tab mới', async ({ page }, info) => {

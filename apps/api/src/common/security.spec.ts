@@ -1,3 +1,5 @@
+/** Kiểm tra chính sách nguồn truy cập, giới hạn đăng nhập, dữ liệu gửi lên và cách ẩn chi tiết lỗi máy chủ. */
+
 import 'reflect-metadata';
 import {
     Body,
@@ -25,16 +27,19 @@ class SecurityTestDto {
 
 @Controller('security-test')
 class SecurityTestController {
+    /** Trả phản hồi thành công để kiểm tra các tiêu đề bảo mật và quyền truy cập khác nguồn. */
     @Get()
     health() {
         return { ok: true };
     }
 
+    /** Trả dữ liệu đã qua xác thực để phân biệt yêu cầu hợp lệ với yêu cầu thừa trường hoặc quá lớn. */
     @Post()
     create(@Body() dto: SecurityTestDto) {
         return dto;
     }
 
+    /** Chủ động phát sinh lỗi nội bộ để kiểm tra phản hồi công khai không lộ nguyên nhân kỹ thuật. */
     @Get('error')
     error() {
         throw new Error('PRIVATE_SQL_ERROR');

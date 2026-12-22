@@ -1,6 +1,10 @@
+// Kiểm tra việc bổ sung thông tin chuyến đi và giữ chỉnh sửa thủ công khi phản hồi AI bị chậm hoặc lỗi.
+
 import { test, expect, type Page } from '@playwright/test';
 
 const completeTrip = { scenario: 'BEACH', people: 4, budget: 800000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }, { useType: 'drink_personal', quantity: 2 }], note: '' };
+
+/** Ghi lại dữ liệu gửi cho AI và mô phỏng bộ gợi ý theo chỗ ngồi, số bình khách đã có. */
 async function fixture(page: Page) {
   const requests: Array<{ path: string; body: Record<string, unknown> }> = [];
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
@@ -9,6 +13,7 @@ async function fixture(page: Page) {
   await page.route('**/api/**', async route => {
     const request = route.request(); const path = new URL(request.url()).pathname.slice(4);
     const body = request.postDataJSON() as Record<string, unknown> | null;
+    /** Trả nội dung JSON cùng mã HTTP của từng lần phân tích hoặc điều chỉnh bộ. */
     const reply = (value: unknown, code = 200) => route.fulfill({ status: code, contentType: 'application/json', body: JSON.stringify(value) });
     if (path === '/auth/me') return reply({ message: 'Guest' }, 401);
     if (path === '/cart') return reply({ items: [], subtotal: 0, warnings: [] });
@@ -24,12 +29,17 @@ async function fixture(page: Page) {
     }
     return reply({ message: 'Unexpected route ' + path }, 404);
   });
+  // respond đặt nội dung, mã HTTP và độ trễ cho các lần phân tích tiếp theo.
   return { requests, errors, respond: (value: Record<string, unknown>, code = 201, ms = 0) => { result = value; status = code; delay = ms; } };
 }
+
+/** Nhập mô tả và gửi qua nút Điền giúp tôi để kiểm tra phản hồi như khi khách thao tác. */
 async function prompt(page: Page, text: string) {
   await page.getByLabel('Kể mình nghe kế hoạch của bạn').fill(text);
   await page.getByRole('button', { name: 'Điền giúp tôi', exact: true }).click();
 }
+
+/** Kiểm tra bố cục tạo bộ không gây cuộn ngang trên màn hình đang thử. */
 async function noOverflow(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true); }
 
 test('summary, owned coverage, follow-up context and edit controls', async ({ page }, info) => {
@@ -205,6 +215,7 @@ test('AI card matches the supplied sample before and after a request', async ({ 
   const card = page.locator('.kit-ai-bar');
   const field = page.getByLabel('Kể mình nghe kế hoạch của bạn');
   const placeholder = 'Ví dụ: 5 người đi biển Chủ nhật, tầm 800k, đã có 1 thảm 4 người';
+  /** Đối chiếu nhãn, hướng dẫn và nút gửi trước khi hỏi, sau khi nhận kết quả và sau khi làm mới. */
   const verifyCard = async () => {
     await expect(card.locator('label')).toHaveText('Kể chuyến đi của bạn');
     const label = card.locator('label');

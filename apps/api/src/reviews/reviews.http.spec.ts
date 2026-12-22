@@ -1,3 +1,5 @@
+/** Kiểm tra quyền quản trị và từ chối điểm ngoài khoảng 1 đến 5, nhận xét rỗng hoặc chứa thẻ script. */
+
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -10,6 +12,7 @@ describe('HTTP đánh giá sau mua', () => {
     const { ReviewsController } = await import('./reviews.controller.js');
     const { ReviewsService } = await import('./reviews.service.js');
     const service = { create: vi.fn().mockResolvedValue({ id: 'review-1' }), list: vi.fn(), reviewable: vi.fn() };
+    // Hàm canActivate gắn vai trò khách hàng cho cả yêu cầu đánh giá và yêu cầu đọc danh sách đánh giá của quản trị viên.
     const module = await Test.createTestingModule({
       controllers: [ReviewsController],
       providers: [{ provide: ReviewsService, useValue: service }, RolesGuard],

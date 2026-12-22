@@ -1,5 +1,8 @@
+/** Kiểm tra điều kiện đánh giá sau mua, ngăn đánh giá trùng và đối chiếu điểm trung bình công khai. */
+
 import { describe, expect, it, vi } from 'vitest';
 
+/** Mô phỏng truy vấn đơn đã mua, sản phẩm và đánh giá để kiểm tra quyền viết nhận xét. */
 function fixture() {
   const prisma = {
     order: { findFirst: vi.fn().mockResolvedValue({ id: 'order-1' }), findMany: vi.fn() },
@@ -8,6 +11,7 @@ function fixture() {
   };
   return prisma;
 }
+/** Khởi tạo dịch vụ đánh giá với dữ liệu riêng để theo dõi các truy vấn của từng ca. */
 async function makeService() {
   const { ReviewsService } = await import('./reviews.service.js');
   const prisma = fixture();

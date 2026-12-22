@@ -1,3 +1,5 @@
+/** Kiểm tra các API tạo bộ, đổi món và liệt kê lựa chọn, gồm mã lỗi và số tiền vượt ngân sách. */
+
 import {
   INestApplication,
   ValidationPipe,
@@ -168,6 +170,7 @@ describe('Kit HTTP routes', () => {
     await app?.close();
   });
 
+  /** Gửi dữ liệu JSON đến tuyến Kit Builder trên máy chủ thử để kiểm tra cả mã HTTP và nội dung trả về. */
   function post(path: string, body: unknown) {
     return fetch(`${baseUrl}/api/kits/${path}`, {
       method: 'POST',

@@ -332,6 +332,9 @@ if (shippingZone === null) {
               quantity: line.quantity,
               lineTotal: line.lineTotal,
               kitGroupId: line.kitGroupId,
+              // Nguồn đã kiểm tra ở bước thêm giỏ, không nhận mã AI từ body tạo đơn.
+              ...(cartItems.find((item) => item.id === line.id)?.aiInteractionId
+                ? { aiInteractionId: cartItems.find((item) => item.id === line.id)!.aiInteractionId } : {}),
               ruleSetVersion: cartItems.find((item) => item.id === line.id)?.ruleSetVersion ?? null,
               ...(cartItems.find((item) => item.id === line.id)?.kitSnapshot != null
                 ? { kitSnapshot: cartItems.find((item) => item.id === line.id)!.kitSnapshot as Prisma.InputJsonValue } : {}),

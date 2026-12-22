@@ -69,22 +69,35 @@ const hydrate = row => row ? { ...row, voucher: vouchers.find(v => v.id === row.
  * Kiểm tra chương trình đang bật và nằm trong thời gian hiển thị.
  */
 const active = row => row.isActive && (!row.startsAt || row.startsAt <= new Date()) && (!row.endsAt || row.endsAt > new Date());
+// Các thao tác sau chỉ đọc hoặc sửa dữ liệu trong bộ nhớ của bản xem thử.
 const prisma = {
   promotion: {
+    // Khi có điều kiện lọc, chỉ liệt kê ưu đãi còn hiệu lực.
     findMany: async ({ where } = {}) => promotions.filter(row => !where || active(row)).map(row => ({ ...row })),
+    // Trang chi tiết cần cả ưu đãi đang hoạt động và voucher liên kết.
     findFirst: async ({ where }) => hydrate(promotions.find(row => row.id === where.id && active(row))),
+    // Quản trị có thể tìm theo mã kể cả khi chương trình đã tắt.
     findUnique: async ({ where }) => promotions.find(row => row.id === where.id) ?? null,
+    // Gán mã mới và giá trị mặc định cho các trường chưa nhập.
     create: async ({ data }) => { const row = { id: randomUUID(), title: '', subtitle: null, description: null, terms: null, imageUrl: null, linkUrl: null, voucherId: null, startsAt: null, endsAt: null, isActive: true, sortOrder: 0, ...Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined)) }; promotions.push(row); return row; },
+    // Chỉ cập nhật trường được gửi và báo lỗi nếu mã chương trình không tồn tại.
     update: async ({ where, data }) => { const row = promotions.find(row => row.id === where.id); if (!row) throw Object.assign(new Error('Không tìm thấy khuyến mãi'), { status: 404 }); Object.assign(row, Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined))); return { ...row }; },
   },
+  // Tra voucher theo định danh hoặc mã khách nhập.
   voucher: { findUnique: async ({ where }) => vouchers.find(v => v.id === where.id || v.code === where.code) ?? null },
+  // Cung cấp các nhóm hàng cho bộ lọc danh mục.
   category: { findMany: async () => categories },
   product: {
+    // Trang chi tiết chỉ nhận sản phẩm khớp cả đường dẫn và trạng thái.
     findFirst: async ({ where }) => products.find(p => p.slug === where.slug && p.status === where.status) ?? null,
+    // Lọc theo nhóm, chuyến đi và từ khóa. Khi lấy gợi ý, loại sản phẩm đang xem.
     findMany: async ({ where = {} } = {}) => products.filter(p => (!where.category || p.category.code === where.category.code) && (!where.scenarios || p.scenarios.includes(where.scenarios.has)) && (!where.OR || where.OR.some(term => (p.name + ' ' + p.description).toLowerCase().includes((term.name?.contains ?? term.description?.contains ?? '').toLowerCase()))) && (!where.id || !where.id.not || p.id !== where.id.not)),
+    // Tra cứu trực tiếp theo đường dẫn hoặc mã sản phẩm.
     findUnique: async ({ where }) => products.find(p => p.slug === where.slug || p.id === where.id) ?? null,
+    // Trả tổng số sản phẩm trong bộ dữ liệu mẫu.
     count: async () => products.length,
   },
+  // Không tạo doanh số giả cho danh sách bán chạy.
   orderItem: { groupBy: async () => [] },
 };
 const publicPromotions = new PromotionsService(prisma);

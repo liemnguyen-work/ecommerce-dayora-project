@@ -79,7 +79,7 @@ export default function KitAiPrompt({ initialText = '', resetErrorVersion, input
       const result = await api<AiParse>('/kits/ai-parse', { method: 'POST', signal: requestController.signal, body: JSON.stringify({ text: normalized, context }) });
       if (stale()) return;
       if (!validAiTrip(result)) throw new Error('Invalid response');
-      await onParsed(result);
+      await onParsed({ ...result, aiInteractionId: result.aiInteractionId });
       setLastRequest(normalized);
       setText('');
       setNote('Đã cập nhật chuyến đi.');

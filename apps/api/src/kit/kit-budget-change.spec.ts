@@ -1,9 +1,13 @@
-﻿import { describe, expect, it } from 'vitest';
+﻿/** Kiểm tra quy tắc R05 khi đổi món làm tổng tiền tăng, chạm ngân sách hoặc giảm nhưng vẫn vượt mức. */
+
+import { describe, expect, it } from 'vitest';
 import { buildKitSnapshot as engineBuildKitSnapshot, KitAdjustmentError, type KitRule, type KitSku } from './kit-engine.js';
 
+/** Cố định phí giao 30.000 đồng để phần chênh lệch tổng tiền chỉ phụ thuộc vào món được đổi. */
 const buildKitSnapshot = (input: Parameters<typeof engineBuildKitSnapshot>[0], rules: Parameters<typeof engineBuildKitSnapshot>[1], skus: Parameters<typeof engineBuildKitSnapshot>[2]) => engineBuildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null });
 
 const rule: KitRule = { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 };
+/** Tạo hai lựa chọn có cùng sức chứa để so sánh theo giá bán thực tế sau giảm. */
 const sku = (id: string, price: number, salePrice: number | null = null): KitSku => ({ id, code: id, useType: 'seating', scenarios: ['PICNIC'], price, salePrice, unitQty: 1, capacityPeople: 4, status: 'ACTIVE', stock: 10, reserved: 0 });
 const skus = [sku('cheap', 10000), sku('expensive', 30000, 20000)];
 

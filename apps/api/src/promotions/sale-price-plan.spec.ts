@@ -1,6 +1,9 @@
+/** Kiểm tra kế hoạch cập nhật giá khuyến mãi chỉ tác động đến SKU đủ điều kiện và giữ nguyên giá gốc. */
+
 import { describe, expect, it } from 'vitest';
 import { planSalePrices, type ExistingSaleSku } from './sale-price-plan';
 const proposal = { code: 'DAY-TM-001', price: 149000, salePrice: 129000 };
+/** Dựng SKU đang bán, chưa giảm giá và có giá gốc khớp đề xuất để làm mốc so sánh. */
 const sku = (): ExistingSaleSku => ({ code: proposal.code, price: 149000, salePrice: null, status: 'ACTIVE', product: { status: 'ACTIVE' } });
 describe('Reviewed sale-price data guard', () => {
   it('proposes only salePrice, without changing original price or mutating input', () => {

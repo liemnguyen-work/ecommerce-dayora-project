@@ -1,6 +1,9 @@
+/** Kiểm tra bộ quy tắc lưu trữ chỉ chấp nhận chế độ tính số lượng hợp lệ và có khai báo rõ ràng. */
+
 import { describe, expect, it } from 'vitest';
 import { validateRules } from './validate-rules.js';
 
+/** Tạo quy tắc chỗ ngồi cho cả ba tình huống để từng ca thay đổi riêng trường mode. */
 function fixture() {
   return ['PICNIC', 'DATE', 'BEACH'].map(
     (scenario) => ({

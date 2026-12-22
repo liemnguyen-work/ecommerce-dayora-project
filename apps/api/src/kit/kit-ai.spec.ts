@@ -1,3 +1,5 @@
+/** Kiểm tra API phân tích và trao đổi tiếp với AI, gồm chuẩn hóa đồ mang sẵn, giới hạn lượt hỏi và lỗi Gemini. */
+
 import 'reflect-metadata';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -9,6 +11,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 const validText = 'Nhom 4 nguoi di picnic ngan sach 800k';
 const rules = [{ scenario: 'PICNIC', useType: 'drink', essential: true, mode: 'per_person', perPerson: 1 }];
 const result = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 2 }], note: 'Picnic' };
+/** Tạo phản hồi JSON giống định dạng Gemini để kiểm tra API mà không gọi dịch vụ bên ngoài. */
 const gemini = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
 
 describe('POST /api/kits/ai-parse acceptance', () => {

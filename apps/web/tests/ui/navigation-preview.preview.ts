@@ -1,3 +1,5 @@
+// Kiểm tra thanh điều hướng, giới hạn di chuyển bằng phím Tab trong menu và khóa cuộn khi video giới thiệu đang chạy.
+
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({request}) => { expect(await (await request.get('/api/health')).json()).toMatchObject({service:'dayora-promotion-preview',realDatabase:false,externalWrites:false}); });

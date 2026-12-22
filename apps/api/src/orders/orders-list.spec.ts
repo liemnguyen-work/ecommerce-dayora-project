@@ -1,3 +1,5 @@
+/** Kiểm tra danh sách đơn chỉ trả dữ liệu của khách đã đăng nhập và không kèm số điện thoại người nhận. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
@@ -17,6 +19,7 @@ describe('GET /api/orders', () => {
     { id: 'order-a', code: 'A', userId: 'user-a', createdAt: new Date('2026-01-02T00:00:00Z'), status: 'CONFIRMED', paymentStatus: 'PAID', total: 100, recipientPhone: 'private' },
     { id: 'order-b', code: 'B', userId: 'user-b', createdAt: new Date('2026-01-01T00:00:00Z'), status: 'CANCELLED', paymentStatus: 'UNPAID', total: 200, recipientPhone: 'private' },
   ];
+  /** Mô phỏng lọc đơn và chọn trường theo truy vấn để phát hiện thiếu điều kiện về chủ đơn. */
   const findMany = vi.fn(async (query: { where: { userId: string }; select: Record<string, boolean> }) => rows
     .filter((row) => row.userId === query.where.userId)
     .map((row) => Object.fromEntries(Object.entries(row).filter(([key]) => query.select[key]))));

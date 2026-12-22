@@ -1,3 +1,5 @@
+// Kiểm tra các khối dưới trang chủ trên bản xem trước, từ lọc món và mở bộ minh họa đến điều khiển hành trình, hỏi đáp và về đầu trang.
+
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({request}) => { expect(await (await request.get('/api/health')).json()).toMatchObject({ service:'dayora-promotion-preview',realDatabase:false,externalWrites:false }); });
 

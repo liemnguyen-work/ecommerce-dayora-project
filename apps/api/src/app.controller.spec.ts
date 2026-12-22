@@ -1,3 +1,5 @@
+/** Kiểm tra API tình trạng dịch vụ trả bảy ký tự đầu của mã phiên bản hoặc giá trị local khi chạy trên máy. */
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppController } from './app.controller';
 

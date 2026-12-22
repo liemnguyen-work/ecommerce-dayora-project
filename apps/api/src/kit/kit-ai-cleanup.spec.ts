@@ -1,9 +1,13 @@
-﻿import 'reflect-metadata';
+﻿/** Kiểm tra cách làm sạch ghi chú của Gemini, bỏ trường thừa và từ chối số lượng không hợp lệ. */
+
+import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KitAiService } from './kit-ai.service';
 import type { PrismaService } from '../prisma/prisma.service';
 
+/** Đóng gói dữ liệu thử theo cấu trúc phản hồi lồng nhau của Gemini. */
 const reply = (payload: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }] }), { status: 200 });
+/** Giả lập phản hồi AI và danh sách công dụng đã phát hành để kiểm tra bước lọc đầu ra. */
 const setup = (data: unknown, types = ['drink']) => {
   vi.stubEnv('GEMINI_API_KEY', 'test-key');
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reply(data)));

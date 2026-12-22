@@ -1,12 +1,16 @@
+/** Kiểm tra cách loại hàng đã có trong giỏ, lọc biến thể còn hàng và xếp tối đa bốn gợi ý khác nhau. */
+
 import 'reflect-metadata';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogService } from './catalog.service.js';
 import { CartService } from '../cart/cart.service.js';
 import type { PrismaService } from '../prisma/prisma.service.js';
 
+/** Tạo SKU với tồn thực và số lượng đang giữ để phân biệt còn hàng với hết tồn khả dụng. */
 function sku(id: string, stock = 3, reserved = 0) {
   return { id, code: id, price: 89000, salePrice: 79000, stock, reserved, lengthCm: null, widthCm: null, heightCm: null };
 }
+/** Gắn sản phẩm với nhóm hàng và tình huống để so sánh mức độ phù hợp của từng gợi ý. */
 function product(id: string, category = 'other', scenarios: string[] = []) {
   return { id, name: id, slug: id, category: { id: category }, scenarios, skus: [sku(id)], createdAt: new Date(), isFeatured: false };
 }

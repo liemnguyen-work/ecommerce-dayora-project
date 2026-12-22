@@ -1,3 +1,5 @@
+/** Kiểm tra việc giữ thông tin đã biết khi chưa chốt số người và ngăn suy đoán số đồ khách tự mang. */
+
 import 'reflect-metadata';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -11,6 +13,7 @@ describe('AI-16: chưa xác định số người', () => {
   let fetchMock: ReturnType<typeof vi.fn>;
   const rule = { id: 'BEACH:tissue', scenario: 'BEACH', useType: 'tissue', mode: 'personal', kind: 'ESSENTIAL', perPerson: 10 };
   const output = { scenario: 'BEACH', people: null, budget: 800000, owned: [{ useType: 'tissue', quantity: 10, selfProvided: true, quantitySpecified: true }], note: 'Số người chưa chốt.' };
+  /** Mô phỏng phản hồi Gemini để thử trường hợp thiếu số người, sai kiểu hoặc vượt giới hạn. */
   const gemini = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200 });
   beforeEach(async () => {
     vi.stubEnv('GEMINI_API_KEY', 'test-key');

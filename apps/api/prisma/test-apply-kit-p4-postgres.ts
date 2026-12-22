@@ -1,3 +1,5 @@
+/** Kiểm tra phát hành quy tắc Kit Builder trên PostgreSQL cục bộ, gồm hoàn tác và tranh chấp khi hai phiên cùng ghi. */
+
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -29,6 +31,7 @@ const evidencePath = join(
 
 const evidence: Record<string, unknown>[] = [];
 
+/** Lưu dần kết quả từng ca để giữ được bằng chứng nếu ca tiếp theo dừng giữa chừng. */
 function record(data: Record<string, unknown>) {
   evidence.push(data);
   writeFileSync(
@@ -37,6 +40,7 @@ function record(data: Record<string, unknown>) {
   );
 }
 
+/** Mở một kết nối Prisma riêng tới cơ sở dữ liệu thử để các phiên có thể giữ khóa độc lập. */
 function client() {
   return new PrismaClient({
     adapter: new PrismaPg({
@@ -51,6 +55,7 @@ const options = {
   timeout: 30000,
 };
 
+/** Đối chiếu mã băm và xác thực bản xem trước rồi mới dùng làm dữ liệu thử. */
 function loadPreview(): ApprovedPreview {
   const raw = readFileSync(
     join(
@@ -74,6 +79,7 @@ function loadPreview(): ApprovedPreview {
   return preview;
 }
 
+/** Đọc SKU, sản phẩm, phiên bản quy tắc và nhật ký theo thứ tự cố định để so sánh trước và sau khi ghi. */
 async function snapshot(tx: Prisma.TransactionClient) {
   return {
     skus: await tx.sku.findMany({
@@ -91,6 +97,7 @@ async function snapshot(tx: Prisma.TransactionClient) {
   };
 }
 
+/** Đọc lại bằng phiên mới để chỉ thấy dữ liệu đã được xác nhận ở cơ sở dữ liệu. */
 async function freshSnapshot() {
   const db = client();
 
@@ -103,6 +110,7 @@ async function freshSnapshot() {
 
 type Snapshot = Awaited<ReturnType<typeof snapshot>>;
 
+/** Xác nhận chỉ thuộc tính công dụng của các SKU trong bản xem trước được phép thay đổi. */
 function checkSkuChanges(
   before: Snapshot,
   after: Snapshot,
@@ -122,6 +130,7 @@ function checkSkuChanges(
   );
 }
 
+/** Kiểm tra danh sách tình huống của từng sản phẩm, kể cả sản phẩm phải giữ nguyên. */
 function checkProductChanges(
   before: Snapshot,
   after: Snapshot,
@@ -141,6 +150,7 @@ function checkProductChanges(
   );
 }
 
+/** Đối chiếu nội dung phiên bản đầu tiên và bản ghi phát hành với đúng tài khoản quản trị. */
 function checkPublished(
   state: Snapshot,
   preview: ApprovedPreview,
@@ -169,6 +179,7 @@ function checkPublished(
   assert.equal(log.action, 'PUBLISH');
 }
 
+/** Chỉ tạo dữ liệu nền khi các bảng thử đều rỗng để tránh trộn với dữ liệu của lần chạy khác. */
 async function setup(
   db: PrismaClient,
   preview: ApprovedPreview,
@@ -249,6 +260,7 @@ async function setup(
 
 type Stage = 'SKU' | 'PRODUCT' | 'RULESET';
 
+/** Chèn lỗi sau bước ghi được chỉ định để kiểm tra tính toàn vẹn của giao dịch. */
 function injectFailure(
   tx: Prisma.TransactionClient,
   stage: Stage,
@@ -257,15 +269,18 @@ function injectFailure(
   let skuWrites = 0;
   let productWrites = 0;
 
+  /** Ghi nhận trạng thái ngay trước khi phát sinh lỗi buộc giao dịch hoàn tác. */
   const fail = async () => {
     await onFailure();
     throw new Error(`INJECTED_AFTER_${stage}`);
   };
 
   return new Proxy(tx, {
+    /** Chỉ can thiệp thao tác ghi SKU, sản phẩm và bộ quy tắc trong giao dịch đang thử. */
     get(target, key) {
       if (key === 'sku') {
         return new Proxy(target.sku, {
+          /** Phát sinh lỗi sau lần cập nhật SKU thứ ba nếu ca đang kiểm tra bước này. */
           get(delegate, method) {
             if (method === 'update') {
               return async (
@@ -301,6 +316,7 @@ function injectFailure(
 
       if (key === 'product') {
         return new Proxy(target.product, {
+          /** Dừng sau lần sửa sản phẩm thứ hai để kiểm tra cả các thay đổi SKU trước đó. */
           get(delegate, method) {
             if (method === 'update') {
               return async (
@@ -336,6 +352,7 @@ function injectFailure(
 
       if (key === 'ruleSet') {
         return new Proxy(target.ruleSet, {
+          /** Gây lỗi ngay sau khi tạo phiên bản quy tắc để kiểm tra khả năng hoàn tác toàn bộ. */
           get(delegate, method) {
             if (method === 'create') {
               return async (
@@ -373,6 +390,7 @@ function injectFailure(
   });
 }
 
+/** So sánh dữ liệu trước khi ghi, trong lúc ghi và sau khi hoàn tác bằng một kết nối mới. */
 async function testRollback(
   db: PrismaClient,
   preview: ApprovedPreview,
@@ -463,6 +481,7 @@ async function testRollback(
   );
 }
 
+/** Lấy mã tiến trình PostgreSQL của phiên hiện tại để theo dõi phiên nào phải chờ khóa. */
 async function backendPid(
   tx: Prisma.TransactionClient,
 ) {
@@ -473,6 +492,7 @@ async function backendPid(
   return rows[0].pid;
 }
 
+/** Hỏi PostgreSQL trong tối đa tám giây để xác nhận đúng tiến trình đang chặn phiên thử. */
 async function waitForBlock(
   observer: PrismaClient,
   waitingPid: number,
@@ -508,6 +528,7 @@ async function waitForBlock(
   );
 }
 
+/** Cho một phiên thay đổi quy tắc hoặc SKU và kiểm tra phiên còn lại từ chối áp dụng dữ liệu đã cũ. */
 async function testConcurrency(
   db: PrismaClient,
   preview: ApprovedPreview,
@@ -631,7 +652,7 @@ async function testConcurrency(
         `${testId}: actual lock wait observed`,
       );
 
-      // Writer commits when this callback returns.
+      // Khi hàm này kết thúc thành công, phiên ghi xác nhận giao dịch và nhả khóa.
     }, options);
 
     assert.ok(pendingApply);
@@ -719,6 +740,7 @@ async function testConcurrency(
   }
 }
 
+/** Đối chiếu số SKU, sản phẩm và quy tắc đã ghi thành công với bản xem trước được duyệt. */
 async function testSuccess(
   db: PrismaClient,
   preview: ApprovedPreview,
@@ -758,6 +780,7 @@ async function testSuccess(
   );
 }
 
+/** Xác nhận đúng cơ sở dữ liệu và tài khoản thử trước khi chạy các ca hoàn tác, ghi đồng thời và phát hành. */
 async function main() {
   assert.equal(
     process.env.DATABASE_URL,

@@ -1,3 +1,5 @@
+/** Xác nhận khách đã đăng nhập vẫn bị chặn khi truy cập bộ quy tắc hoặc bảng thống kê quản trị. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -44,6 +46,7 @@ describe('Admin RuleSet và Dashboard - PRJ-P5-BD2-1', () => {
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
+        // Gắn vai trò khách hàng để kiểm tra phân quyền độc lập với xác thực JWT.
         canActivate: (ctx: {
           switchToHttp: () => {
             getRequest: () => {

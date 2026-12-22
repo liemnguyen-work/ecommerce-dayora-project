@@ -1,3 +1,5 @@
+/** Đối chiếu dữ liệu mã QR trả về cho chủ đơn, gồm tài khoản, số tiền, nội dung và thời hạn. */
+
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -18,6 +20,7 @@ describe('SePay payment HTTP contract', () => {
       .overrideProvider(AuthService).useValue({})
       .overrideProvider(MockedPrismaService).useValue({ $transaction: vi.fn() })
       .overrideProvider(SepayQrService).useValue(qr)
+      // Hàm canActivate cấp mã người dùng thử để kiểm tra tham số truyền cho dịch vụ tạo QR.
       .overrideGuard(JwtAuthGuard).useValue({ canActivate: (ctx: { switchToHttp: () => { getRequest: () => { user: { id: string } } } }) => { ctx.switchToHttp().getRequest().user = { id: 'user-1' }; return true; } }).compile();
     app = module.createNestApplication(); app.setGlobalPrefix('api'); await app.init();
   }, 20000);

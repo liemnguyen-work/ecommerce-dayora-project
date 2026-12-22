@@ -1,3 +1,5 @@
+/** Kiểm tra truy vấn danh mục, cách xếp sản phẩm bán chạy và dữ liệu công khai của từng biến thể. */
+
 import 'reflect-metadata';
 import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -14,6 +16,7 @@ vi.mock('../prisma/prisma.service.js', () => ({
   PrismaService: class PrismaService {},
 }));
 
+/** Tạo biến thể mặc định để từng ca thay riêng giá, tồn hoặc kích thước cần kiểm tra. */
 function sku(overrides: Record<string, unknown> = {}) {
   return {
     id: 'sku-1', code: 'SKU-1', color: 'green', price: 100000,
@@ -24,6 +27,7 @@ function sku(overrides: Record<string, unknown> = {}) {
   };
 }
 
+/** Dựng sản phẩm kèm biến thể mẫu cho cả danh sách và trang chi tiết. */
 function product(overrides: Record<string, unknown> = {}) {
   return {
     id: 'product-1', slug: 'leu-cam-trai', name: 'Lều cắm trại',
@@ -35,6 +39,7 @@ function product(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
+/** Thay các truy vấn sản phẩm, nhóm hàng và thống kê bán hàng bằng dữ liệu có thể kiểm soát. */
 function setup() {
   const prisma = {
     product: { findMany: vi.fn(), findFirst: vi.fn() },
@@ -190,6 +195,7 @@ describe('CatalogService', () => {
   });
   it('returns numeric dimensions consistently for list and detail', async () => {
     const { service, prisma } = setup();
+    /** Mô phỏng hai cách Decimal trả chuỗi để kiểm tra API luôn chuyển kích thước thành số. */
     const decimal = (n: string) => ({ toString: () => n, toJSON: () => n });
     const item = product({ skus: [sku({ lengthCm: decimal('12.5'), widthCm: null, heightCm: decimal('3.5') })] });
     prisma.product.findFirst.mockResolvedValue(item);

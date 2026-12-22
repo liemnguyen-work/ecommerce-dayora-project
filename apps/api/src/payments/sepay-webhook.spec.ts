@@ -1,8 +1,11 @@
+/** Kiểm tra việc đối soát tiền vào, xử lý thông báo lặp và cập nhật tồn kho khi thanh toán đến muộn. */
+
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { SepayWebhookService } from './sepay-webhook.service.js';
 
+/** Tạo đơn chờ thanh toán và các truy vấn giả để kiểm tra tác động của từng lần nhận webhook. */
 function fixture() {
   const order = { id: 'o1', userId: 'u1', status: 'PENDING_PAYMENT', paymentStatus: 'UNPAID', reserveExpiresAt: new Date(Date.now() + 60000), total: 100000, voucherCode: null as string | null, items: [{ skuId: 's1', quantity: 2 }] };
   const tx = {
@@ -21,6 +24,7 @@ function fixture() {
 const payload = { id: 123, accountNumber: '123456', transferType: 'in', transferAmount: 100000, code: 'ORDER123', content: 'ORDER123' };
 describe('SePay webhook', () => {
   afterEach(() => { vi.unstubAllEnvs(); });
+  /** Đặt khóa và số tài khoản thử để đối chiếu yêu cầu với thông tin nhận tiền. */
   function config() { vi.stubEnv('SEPAY_WEBHOOK_KEY', 'test-secret'); vi.stubEnv('SEPAY_ACCOUNT_NUMBER', '123456'); }
   it('keeps manually cancelled orders cancelled when an expired payment receives a late transfer', async () => {
     config(); const { service, tx, order } = fixture(); order.status = 'CANCELLED';

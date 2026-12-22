@@ -37,6 +37,8 @@ DAYORA phục vụ sinh viên, các cặp đôi, nhóm bạn và người đi l�
 
 Bộ seed của repo tổ chức 26 sản phẩm và 30 SKU. Số lượng đang hiển thị trên mỗi môi trường có thể thay đổi theo dữ liệu quản trị.
 
+Nhánh có bổ sung theo dõi từ tư vấn AI đến thêm giỏ, tạo đơn và thanh toán trong lịch sử AI. Xem [phạm vi, dữ liệu và kiểm tra](docs/testing/AI-PURCHASE-ATTRIBUTION.md). Điểm thưởng giữ nguyên quy tắc hiện hành.
+
 README mô tả mã nguồn tại nhánh đang xem. Website demo sử dụng phiên bản đã triển khai, có thể khác một nhánh tính năng chưa được tích hợp.
 
 ## 2. Chức năng chính

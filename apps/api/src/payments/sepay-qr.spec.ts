@@ -1,3 +1,5 @@
+/** Đối chiếu tham số trong đường dẫn QR và từ chối yêu cầu sai chủ đơn hoặc đã quá hạn. */
+
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SepayQrService } from './sepay-qr.service.js';
@@ -16,6 +18,7 @@ describe('SePay QR', () => {
       order: { findFirst: vi.fn(async ({ where }: { where: { userId: string } }) => where.userId === 'owner' ? order : null) },
       payment: { findFirst: vi.fn(async () => hasPayment ? { id: 'p1' } : null), create: vi.fn(async () => { hasPayment = true; return { id: 'p1' }; }) },
     };
+    // Dùng lại cùng dữ liệu giao dịch để kiểm tra bản ghi thanh toán đã tạo ở lần gọi trước.
     const prisma = { $transaction: async (fn: (client: typeof tx) => unknown) => fn(tx) };
     const service = new SepayQrService(prisma as unknown as PrismaService);
     const result = await service.create('owner', 'o1');

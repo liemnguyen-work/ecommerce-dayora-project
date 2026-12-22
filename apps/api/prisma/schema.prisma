@@ -173,11 +173,16 @@ model CartItem {
   kitGroupId String @default("SINGLE")
   ruleSetVersion Int?
   kitSnapshot Json?
+  // Tách dòng mua thủ công và từng lượt tư vấn, kể cả khi cùng SKU/nhóm.
+  aiSourceKey String @default("")
+  aiInteractionId String?
+  aiInteraction AiInteraction? @relation(fields: [aiInteractionId], references: [id], onDelete: Restrict)
 
   cart Cart @relation(fields: [cartId], references: [id])
   sku  Sku  @relation(fields: [skuId], references: [id])
 
-  @@unique([cartId, skuId, kitGroupId])
+  @@unique([cartId, skuId, kitGroupId, aiSourceKey], map: "CartItem_cart_sku_group_source_key")
+  @@index([aiInteractionId])
 }
 
 // Điều kiện, thời hạn, mức giảm và giới hạn sử dụng mã ưu đãi.
@@ -295,6 +300,11 @@ model OrderItem {
   ruleSetVersion Int?
   kitSnapshot    Json?
 
+  // Sao chép nguồn từ giỏ đã xác thực, không nhận nguồn mua hàng từ checkout client.
+  aiInteractionId String?
+  aiInteraction AiInteraction? @relation(fields: [aiInteractionId], references: [id], onDelete: Restrict)
+  @@index([aiInteractionId])
+
   order Order @relation(fields: [orderId], references: [id])
   sku   Sku   @relation(fields: [skuId], references: [id])
 }
@@ -406,6 +416,10 @@ model AiInteraction {
   status String @default("PENDING")
   errorMessage String?
   createdAt DateTime @default(now())
+  // Mốc đầu tiên thêm giỏ thành công, vẫn giữ sau khi xóa giỏ hoặc tạo đơn.
+  cartAddedAt DateTime?
+  cartItems CartItem[]
+  orderItems OrderItem[]
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
   @@index([userId, createdAt])
   @@index([guestSessionId, createdAt])

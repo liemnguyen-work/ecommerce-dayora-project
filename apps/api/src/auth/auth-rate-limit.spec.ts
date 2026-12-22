@@ -1,3 +1,5 @@
+/** Kiểm tra giới hạn đăng nhập sai theo email và IP, kể cả yêu cầu đồng thời và thời điểm hết khóa. */
+
 import { UnauthorizedException } from '@nestjs/common';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthRateLimit, LoginRateLimitException } from './auth-rate-limit.js';
@@ -28,6 +30,7 @@ describe('AuthRateLimit', () => {
   it('clears failures after a successful login and expires the observation window', async () => {
     vi.useFakeTimers();
     const limiter = new AuthRateLimit();
+    /** Mô phỏng sai thông tin đăng nhập để kiểm tra khi nào hệ thống xóa bộ đếm. */
     const failure = async () => { throw new UnauthorizedException(); };
     for (let i = 0; i < 4; i += 1) {
       await expect(limiter.attempt('a@example.com', failure)).rejects.toBeInstanceOf(UnauthorizedException);
@@ -80,6 +83,7 @@ describe('AuthRateLimit', () => {
 
   it('allows a new key when the storage is full of unexpired entries', async () => {
     const limiter = new AuthRateLimit();
+    /** Tạo lượt đăng nhập sai trên nhiều khóa để kiểm tra xử lý khi bộ nhớ đếm đã đầy. */
     const failure = async () => { throw new UnauthorizedException(); };
     for (let i = 0; i < 10000; i += 1) {
       try { await limiter.attempt(`192.0.2.1|user${i}@example.com`, failure); } catch (error) {

@@ -1,3 +1,5 @@
+/** Kiểm tra đăng ký, xác thực mật khẩu, phiên đăng nhập, phân quyền và đăng nhập qua OAuth. */
+
 import 'reflect-metadata';
 import { createHmac } from 'node:crypto';
 import { ConflictException, UnauthorizedException, ValidationPipe } from '@nestjs/common';
@@ -21,6 +23,7 @@ describe('Auth', () => {
     const reflector = { getAllAndOverride: vi.fn().mockReturnValue(['ADMIN']) } as unknown as Reflector;
     const guard = new RolesGuard(reflector);
     const request: { user?: { role: string } } = { user: { role: 'ADMIN' } };
+    // Mô phỏng yêu cầu HTTP và hai nơi khai báo quyền là phương thức và lớp của bộ điều khiển.
     const context = { switchToHttp: () => ({ getRequest: () => request }), getHandler: () => ({}), getClass: () => ({}) } as unknown as ExecutionContext;
     expect(guard.canActivate(context)).toBe(true);
     delete request.user;
@@ -188,8 +191,11 @@ describe('Auth', () => {
       headers: { cookie: 'access_token=token-gia' },
     };
     const context = {
+      // Chuyển sang ngữ cảnh HTTP để đọc yêu cầu có cookie của người dùng thử.
       switchToHttp: () => ({ getRequest: () => request }),
+      // Thay phương thức xử lý bằng đối tượng rỗng khi không cần quyền riêng cho tuyến.
       getHandler: () => ({}),
+      // Thay lớp điều khiển bằng đối tượng rỗng để hoàn chỉnh ngữ cảnh kiểm tra quyền.
       getClass: () => ({}),
     } as unknown as ExecutionContext;
 
@@ -235,12 +241,14 @@ describe('OAuth acceptance', () => {
     vi.stubGlobal('fetch', fetchMock);
     const module = await Test.createTestingModule({ imports: [AuthModule] })
       .overrideProvider(RuntimePrismaService).useValue({ user: { findUnique, create } })
+      // Đọc cấu hình OAuth của riêng ca đang chạy, tránh dùng thông tin xác thực thật.
       .overrideProvider(RuntimeConfigService).useValue({ get: (key: string) => values[key] }).compile();
     app = module.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
     await app.init();
   });
   afterEach(async () => { await app.close(); vi.unstubAllGlobals(); });
+  /** Tạo yêu cầu đăng nhập OAuth trên máy chủ thử để từng ca tự truyền dữ liệu xác thực. */
   const endpoint = (app: INestApplication) => request(app.getHttpServer()).post('/auth/oauth');
 
   it('validates the token DTO', async () => {

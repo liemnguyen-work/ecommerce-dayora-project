@@ -1,3 +1,5 @@
+/** Đối chiếu doanh thu đơn đã thanh toán và chưa hủy, sản phẩm bán chạy và số khách theo ngày GMT+7. */
+
 import 'reflect-metadata';
 import { BadRequestException } from '@nestjs/common';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -12,6 +14,7 @@ const prisma = {
   },
 };
 
+/** Khởi tạo dịch vụ thống kê với các truy vấn Prisma giả lập để kiểm tra cách tổng hợp số liệu. */
 async function getService() {
   const { AdminDashboardService } = await import(
     './admin-dashboard.service.js'

@@ -168,6 +168,9 @@ không tự sắp xếp lại danh sách bestseller.
 
 | Trường | Kiểu | Rỗng được |
 |---|---|---|
+| `aiSourceKey` | `String` | không |
+| `aiInteractionId` | `String` | có |
+| `aiInteraction` | `AiInteraction (quan hệ)` | có |
 | `id` | `String` | không |
 | `cartId` | `String` | không |
 | `skuId` | `String` | không |
@@ -272,6 +275,8 @@ không tự sắp xếp lại danh sách bestseller.
 
 | Trường | Kiểu | Rỗng được |
 |---|---|---|
+| `aiInteractionId` | `String` | có |
+| `aiInteraction` | `AiInteraction (quan hệ)` | có |
 | `id` | `String` | không |
 | `orderId` | `String` | không |
 | `skuId` | `String` | không |
@@ -1240,6 +1245,24 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": true,
     "relation": false
    },
+   "aiSourceKey": {
+    "type": "String",
+    "list": false,
+    "optional": false,
+    "relation": false
+   },
+   "aiInteractionId": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "aiInteraction": {
+    "type": "AiInteraction",
+    "list": false,
+    "optional": true,
+    "relation": true
+   },
    "cart": {
     "type": "Cart",
     "list": false,
@@ -1756,6 +1779,18 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": true,
     "relation": false
    },
+   "aiInteractionId": {
+    "type": "String",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "aiInteraction": {
+    "type": "AiInteraction",
+    "list": false,
+    "optional": true,
+    "relation": true
+   },
    "order": {
     "type": "Order",
     "list": false,
@@ -2166,6 +2201,24 @@ Phải áp dụng migration bổ sung trước khi triển khai API sử dụng 
     "optional": false,
     "relation": false
    },
+   "cartAddedAt": {
+    "type": "DateTime",
+    "list": false,
+    "optional": true,
+    "relation": false
+   },
+   "cartItems": {
+    "type": "CartItem",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
+   "orderItems": {
+    "type": "OrderItem",
+    "list": true,
+    "optional": false,
+    "relation": true
+   },
    "user": {
     "type": "User",
     "list": false,
@@ -2337,9 +2390,22 @@ Triển khai backend hỗ trợ context trước frontend mới. Không cần mi
 - Điểm được trừ cùng giao dịch tạo đơn, hoàn một lần khi hủy/hết hạn. Unique(orderId,kind) và số dư không âm bảo vệ giao dịch lặp/đồng thời. Không có API cộng điểm tùy ý.
 - Đơn đã hết hạn và đã hoàn điểm không tự phục hồi khi nhận thanh toán muộn: giữ hủy, ghi PAID và REFUND_REQUIRED để đối soát/hoàn tiền. Đơn không dùng điểm giữ chính sách thanh toán muộn hiện có.
 - Đơn đổi toàn phần có tổng 0đ được xác nhận PAID/CONFIRMED ngay trong giao dịch, cập nhật tồn như đơn đã trả tiền, không gọi SePay với số tiền 0.
-- Các route AI giữ nguyên payload/response. Lưu câu hỏi, kết quả đã kiểm tra, thời gian, trạng thái và userId hoặc mã Guest trong cookie HttpOnly. Không ghi token/khóa API/header. Lỗi dịch vụ vẫn có bản ghi FAILED. Lịch sử Guest không được công khai qua API đọc ẩn danh.
+- Các route AI giữ các trường phản hồi cũ và bổ sung mã nguồn như mục Theo dõi mua hàng từ tư vấn AI bên dưới. Lưu câu hỏi, kết quả đã kiểm tra, thời gian, trạng thái và userId hoặc mã Guest trong cookie HttpOnly. Không ghi token/khóa API/header. Lỗi dịch vụ vẫn có bản ghi FAILED. Lịch sử Guest không được công khai qua API đọc ẩn danh.
 - Migration: `20261217083000_ai_history_loyalty`, áp dụng bằng `npx prisma migrate deploy` tại apps/api. Không reset hoặc seed lại dữ liệu.
 
 Hai bảng AiInteraction và LoyaltyEntry bật Row Level Security, không cấp policy đọc/ghi trực tiếp cho Supabase anon/authenticated. Backend dùng kết nối máy chủ và kiểm tra quyền ở API. Migration bảo vệ bảng: `20261217084500_activity_rls`.
 
 Bảo vệ số dư tài khoản: migration `20261217085000_loyalty_account_rls` bật RLS và thu hồi quyền truy cập trực tiếp bảng User từ anon/authenticated. Backend dùng kết nối máy chủ. Luồng Supabase Auth/OAuth tiếp tục đi qua dịch vụ Auth riêng và API của ứng dụng, không truy cập public.User từ trình duyệt.
+
+
+## Theo dõi mua hàng từ tư vấn AI
+
+- Phản hồi thành công của POST /api/kits/ai-parse và POST /api/kits/ai-chat bổ sung aiInteractionId là UUID của lượt đã lưu. Câu hỏi và response gốc tiếp tục nằm trong AiInteraction.
+- POST /api/cart/items/bulk nhận aiInteractionId tùy chọn. Chỉ chấp nhận lượt SUCCESS của tài khoản đang đăng nhập hoặc lượt Guest có cookie dayora_ai_session khớp. Không nhận guestSessionId, userId, cờ mua hàng hoặc thời gian thanh toán từ body.
+- AiInteraction.cartAddedAt là mốc thêm giỏ thành công đầu tiên, được cập nhật trong cùng transaction. Lỗi SKU/tồn kho/nguồn không tạo mốc này. Xóa giỏ không xóa mốc sự kiện đã xảy ra.
+- CartItem.aiInteractionId là nguồn tư vấn đã kiểm tra. aiSourceKey là khóa nội bộ bằng mã đó hoặc chuỗi rỗng cho mua thủ công, có CHECK đối chiếu. Unique(cartId,skuId,kitGroupId,aiSourceKey) tách nguồn nhưng kiểm tra tồn vẫn cộng mọi dòng cùng SKU.
+- Checkout không nhận mã nguồn AI từ client. OrderItem.aiInteractionId được sao chép từ dòng giỏ trong transaction tạo đơn, trước khi xóa giỏ. Mã đơn, trạng thái và lịch sử thanh toán sử dụng các bảng đơn hiện có.
+- GET /api/me/ai-history và GET /api/admin/ai-history bổ sung cartAddedAt cùng purchases gồm orderId, code, status, paymentStatus, createdAt, paidAt. Nhiều dòng cùng nguồn/đơn chỉ hiển thị một đơn. paidAt lấy từ OrderStatusLog paymentStatus=PAID. Lịch sử cá nhân chỉ chọn đơn của chủ tài khoản, không trả địa chỉ/số điện thoại.
+- Guest không có API đọc lịch sử ẩn danh. Liên kết Guest được Admin đối chiếu với đơn của khách sau đăng nhập, bản ghi gốc vẫn giữ danh tính Guest. Không chuyển toàn bộ lịch sử Guest sang tài khoản.
+- Một bộ được tính là có hỗ trợ AI khi mang nguồn phản hồi đã được giao diện chấp nhận. Điều chỉnh món/số lượng hoặc bổ sung dữ liệu bằng nút giữ nguồn. Phản hồi mới thay nguồn, Làm mới xóa nguồn. Đây là liên kết hỗ trợ mua hàng, không khẳng định mọi món là đề xuất nguyên vẹn của AI hoặc AI là nguyên nhân duy nhất mua hàng.
+- Chỉ áp dụng cho giao dịch mới gửi mã nguồn. Đơn/lượt AI cũ không được suy đoán và nối tự động. Migration: 20261222010000_ai_purchase_attribution.

@@ -1,3 +1,5 @@
+/** Kiểm tra trạng thái mã tại thời điểm bắt đầu và hết hạn, số lượt dùng và kết quả phân trang sau lọc. */
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AdminVouchersService } from './admin-vouchers.service.js';
 

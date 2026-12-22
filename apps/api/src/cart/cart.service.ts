@@ -13,6 +13,7 @@ type AddCartDto = {
   ruleSetVersion?: number;
   kitSnapshot?: BuildKitDto;
   onlyIfProductAbsent?: boolean;
+  aiInteractionId?: string;
 };
 
 type CartWarning = {
@@ -128,7 +129,7 @@ export class CartService {
  * Thêm các dòng vào giỏ trong giao dịch, kiểm tra SKU, lượng mua và dữ liệu bộ thay vì tin giá từ
  * client.
  */
-async add(userId: string, dto: AddCartDto) {
+async add(userId: string, dto: AddCartDto, guestSessionId?: string) {
   if (!dto.items?.length) {
     throw new BadRequestException('Danh sách sản phẩm trống');
   }
@@ -143,6 +144,15 @@ async add(userId: string, dto: AddCartDto) {
 
   try {
   await this.prisma.$transaction(async (tx) => {
+    // Không cho gắn lượt tư vấn của tài khoản/phiên khác hoặc lượt AI thất bại.
+    const aiSourceKey = dto.aiInteractionId ?? '';
+    if (dto.aiInteractionId) {
+      const source = await tx.aiInteraction.findFirst({ where: {
+        id: dto.aiInteractionId, status: 'SUCCESS',
+        OR: [{ userId }, ...(guestSessionId ? [{ userId: null, guestSessionId }] : [])],
+      }, select: { id: true } });
+      if (!source) throw new BadRequestException('Lượt tư vấn AI không hợp lệ hoặc không thuộc phiên của bạn. Hãy hỏi AI lại hoặc tạo bộ mới.');
+    }
     const cart = await tx.cart.upsert({
       where: { userId },
       create: { userId },
@@ -214,7 +224,7 @@ async add(userId: string, dto: AddCartDto) {
       });
 
       const sameGroup = existingItems.find(
-        (item) => item.kitGroupId === kitGroupId,
+        (item) => item.kitGroupId === kitGroupId && (item.aiSourceKey ?? '') === aiSourceKey,
       );
 
       const newLineQuantity =
@@ -252,6 +262,7 @@ async add(userId: string, dto: AddCartDto) {
             cartId: cart.id,
             skuId: entry.skuId,
             kitGroupId,
+            ...(dto.aiInteractionId ? { aiInteractionId: dto.aiInteractionId, aiSourceKey } : {}),
             ruleSetVersion: dto.ruleSetVersion ?? null,
             ...(dto.kitSnapshot ? { kitSnapshot: JSON.parse(JSON.stringify(dto.kitSnapshot)) as object } : {}),
             quantity: entry.quantity,
@@ -259,6 +270,10 @@ async add(userId: string, dto: AddCartDto) {
         });
       }
     }
+    // Chỉ đánh dấu sau khi mọi dòng hợp lệ, cùng transaction để lỗi thêm giỏ không tạo chuyển đổi giả.
+    if (dto.aiInteractionId) await tx.aiInteraction.updateMany({
+      where: { id: dto.aiInteractionId, cartAddedAt: null }, data: { cartAddedAt: new Date() },
+    });
   }, dto.onlyIfProductAbsent ? { isolationLevel: 'Serializable' } : undefined);
   } catch (error: unknown) {
     if (dto.onlyIfProductAbsent && typeof error === 'object' && error !== null && 'code' in error && (error.code === 'P2034' || error.code === 'P2002')) {

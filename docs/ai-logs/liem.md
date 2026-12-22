@@ -11567,6 +11567,74 @@ Codex xác minh PR/nhánh/hash trên GitHub, working tree sạch sau commit ch�
 ### Kiểm tra và minh chứng
 PR #1022 và commit b7a9821. Có 35 tệp của tính năng/kiểm thử/tài liệu, không thay tệp kiểm thử QA cũ. Bổ sung mục nhật ký này và đường dẫn PR vào hướng dẫn bằng commit tài liệu cùng nhánh.
 
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-054
+
+* Thời gian ghi: 2026-12-22T01:18:51+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động / kiểm tra / bàn giao localhost
+* Liên quan: FR19 và phản hồi bảo vệ do PM cung cấp. Tiếp nối phạm vi mới sau mục 053.
+
+### Công cụ
+Codex, Git, Prisma, Vitest, Playwright, Gemini API thật và PostgreSQL 17 chạy riêng trên máy. Công cụ PostgreSQL Windows chỉ được cài trong thư mục .vscode bỏ qua Git, không thêm dependency ứng dụng hoặc đổi package-lock.
+
+### Mục đích
+Đối chiếu lượt hỏi AI với hành vi thêm bộ vào giỏ, tạo đơn và thanh toán. Giữ nguyên điểm thưởng và các chức năng khác, đưa localhost cho PM xem trước khi xuất bản.
+
+### Prompt
+Tóm lược: PM cung cấp nhận xét của thầy, chấp nhận hướng lưu từ AI tới thêm giỏ, tạo đơn và thanh toán. Yêu cầu giữ nguyên điểm thưởng và chức năng khác, cập nhật tài liệu, kiểm tra đầy đủ và cho PM test localhost trước.
+
+### Kết quả đề xuất
+Tạo nhánh feat/ai-purchase-attribution từ bản local đã duyệt c38d8db. Thêm quan hệ nguồn AI trên CartItem và OrderItem, khóa tách nguồn giỏ và mốc cartAddedAt. Interceptor trả mã lượt SUCCESS. Giữ mã qua đăng nhập Guest, phản hồi mới thay nguồn và Làm mới xóa nguồn. Thêm giỏ kiểm tra chủ sở hữu/phiên và ghi mốc cùng transaction. Checkout sao chép nguồn từ DB. Lịch sử truy vấn trạng thái đơn và log PAID hiện có, không sửa mã thanh toán hoặc điểm. Có script giả lập thanh toán chỉ dành cho local.
+
+### Phản biện
+Không xem nhấn nút hoặc tạo đơn là thanh toán thành công. Không gán nguồn cho dòng mua thủ công, lượt AI thất bại hoặc dữ liệu cũ. Không cho tài khoản khác nhận nguồn. Lượt chạy đầu phát hiện trường mặc định thừa ở create thủ công làm một ca hồi quy không khớp, đã giữ payload thủ công cũ và dùng default DB. Fixture checkout mới thiếu vùng giao và payload kiểm tra DB truyền thừa thuộc tính địa chỉ, đã sửa dữ liệu kiểm tra rồi chạy thành công. Bản demo dùng database local riêng, không áp dụng migration lên Supabase hoặc thay website production. Chưa có phản hồi duyệt kết quả mới của PM.
+
+### Quyết định của nhóm
+PM cho phép thực hiện đúng phạm vi trên và kiểm tra localhost trước. Chưa có yêu cầu commit, push, tạo PR hoặc triển khai cho đợt bổ sung nguồn AI này. Giữ nguyên kết quả QA cũ và không gán kiểm tra này cho QA.
+
+### Người kiểm tra
+Codex: API 705/705, frontend unit 35/35, UI 56/56 trên desktop/mobile. Lint hai app, build API/Web và đối chiếu hợp đồng strict đều qua. Xem ảnh giao diện với DB local thật trên 1440/390. PM chưa kiểm tra bản mới tại thời điểm ghi.
+
+### Kiểm tra và minh chứng
+docs/testing/AI-PURCHASE-ATTRIBUTION.md và docs/testing/evidence/ai-purchase-attribution. Gemini thật: kiểm tra lượt Guest rồi đăng nhập và lượt tài khoản. PostgreSQL local: nguồn qua giỏ/đơn, dòng thủ công tách riêng, sai chủ bị chặn, hết tồn không tạo mốc, đơn hủy giữ trạng thái, mốc PAID từ webhook local đúng khóa/số tiền, gửi lặp không trùng. Script demo thanh toán local đã chạy với đơn mới và gọi lặp không tạo giao dịch thừa. Không phải giao dịch SePay mạng và không chuyển tiền. Mã điểm thưởng không bị sửa, số dư local vẫn 0 khi các đơn mới chỉ thanh toán và chưa giao. Localhost web 5173, API 3000, PostgreSQL 55432. Chưa commit/push hoặc triển khai.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-055
+
+* Thời gian ghi: 2026-12-22T01:45:24+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định và kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-054, FR19
+
+### Công cụ
+Codex, Git, GitHub CLI, Vitest và Playwright.
+
+### Mục đích
+Ghi nhận kết quả duyệt localhost và tách phần theo dõi hành trình mua hàng từ AI để gửi PR vào main.
+
+### Prompt
+Tóm lược yêu cầu của Liêm. Duyệt bản vừa xem, yêu cầu commit, push và tạo PR riêng cho phần theo dõi từ AI đến mua hàng, giữ nguyên các phần khác.
+
+### Kết quả đề xuất
+Đã tách nhánh feat/ai-purchase-attribution từ main tại 7260f61. Đối chiếu các tệp với bản demo và cập nhật trạng thái duyệt trong docs/testing/AI-PURCHASE-ATTRIBUTION.md. Giữ lại biên bản kiểm tra gốc theo thời điểm chạy.
+
+### Phản biện
+PR #1023 về trang chủ và menu còn mở tại thời điểm tách nhánh. Giữ riêng các thay đổi đó trong bản demo, chỉ nối mục 054 và 055 vào nhật ký trên main cho PR này. Giữ nguyên mã điểm thưởng, xử lý thanh toán và các ca QA cũ.
+
+### Quyết định của nhóm
+PM Liêm đã duyệt bản localhost và cho phép commit, push, tạo PR. Xác nhận này bổ sung cho mục 054. Phạm vi chưa bao gồm merge, chạy migration trên Supabase hay triển khai production.
+
+### Người kiểm tra
+Liêm xác nhận duyệt qua trao đổi trực tiếp. Codex đối chiếu nội dung và chạy lại các ca bổ sung trên nhánh tách từ main.
+
+### Kiểm tra và minh chứng
+Trên nhánh PR, 13/13 ca API và 10/10 ca giao diện trên máy tính và điện thoại đều đạt. Đối chiếu hợp đồng API nghiêm ngặt cho kết quả 0 lỗi, 0 ghi chú. Minh chứng của lần kiểm tra trước trên bản demo được lưu ở docs/testing/evidence/ai-purchase-attribution. Webhook thanh toán được mô phỏng tại localhost.
 ---
 
 ## P6 / LIEM-20261215-AI-UX-7B31-052
@@ -11634,3 +11702,37 @@ PM Liêm xác nhận duyệt trong chat. Codex đối chiếu phạm vi và kế
 
 ### Kiểm tra và minh chứng
 Bằng chứng và giới hạn kiểm tra được lưu trong docs/testing/HOME-CARDS-TRIP-NAVIGATION.md và docs/testing/evidence/home-cards-trip-navigation. Fetch main thành công, nhánh gốc 7260f61. Commit và PR sẽ được xác nhận sau khi các lệnh xuất bản hoàn tất, không điền trước mã commit hoặc kết quả CI.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-056
+
+* Thời gian ghi: 2026-12-22T21:33:47+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động và kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-055, PR #1024, mốc đối chiếu 0558d7e
+
+### Công cụ
+Codex, Git, GitHub CLI, TypeScript, Prisma, ESLint, Vitest và Playwright.
+
+### Mục đích
+Giải thích bằng tiếng Việt các hàm mới, điều kiện kiểm thử và công cụ phục vụ DAYORA. Bảo toàn mã thực thi và các kết quả đã lưu.
+
+### Prompt
+Tóm lược yêu cầu của Liêm. Bổ sung chú thích còn thiếu cho các hàm mới, tệp kiểm thử và công cụ. Kiểm tra đầy đủ và đưa thay đổi lên PR #1024.
+
+### Kết quả đề xuất
+Bổ sung hoặc dịch chú thích trong 102 tệp, gồm 86 tệp kiểm thử và xem thử, 3 kịch bản kiểm tra PostgreSQL, 5 công cụ và 8 tệp ứng dụng. Cập nhật hướng dẫn đọc mã và biên bản kiểm tra. Giữ tên hàm, nội dung ca, dữ liệu đầu vào và điều kiện so sánh.
+
+### Phản biện
+Việc một tệp có chú thích tiếng Việt chưa chứng minh từng hàm đã có giải thích. Đã kiểm tra cả khai báo hàm và chú thích nội dòng. Giữ nguyên năm tệp mã lưu trong bộ minh chứng lịch sử và giải thích từng tệp trong hướng dẫn đọc mã để bảo toàn mã băm.
+
+### Quyết định của nhóm
+PM Liêm giao thực hiện và cho phép commit, push lên PR #1024. Phạm vi không bao gồm merge hay triển khai.
+
+### Người kiểm tra
+Codex đã đối chiếu mã và chạy kiểm thử cục bộ. Chưa ghi nhận lượt duyệt riêng của thành viên cho bản chú thích này.
+
+### Kiểm tra và minh chứng
+102/102 tệp sửa chú thích giữ nguyên cây cú pháp và kết quả biên dịch sau khi bỏ chú thích. Kiểm tra Prisma, hợp đồng API, lint và build hai ứng dụng đạt. Lượt đầu một ca danh mục vượt giới hạn thời gian. Chạy lại đủ 705 ca API đều đạt, giữ nguyên giới hạn. Kiểm thử đơn vị web 35/35, giao diện 112/112. Chi tiết tại docs/testing/VIETNAMESE-SOURCE-COMMENTS.md và docs/SOURCE-CODE-GUIDE.md. Không ghi dữ liệu lên hệ thống chung.

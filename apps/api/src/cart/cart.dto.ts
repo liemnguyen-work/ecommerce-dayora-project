@@ -9,6 +9,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  IsUUID,
   Max,
   Min,
   ValidateNested,
@@ -33,6 +34,11 @@ export class AddItemDto extends QuantityDto {
 }
 
 export class BulkDto {
+  // Chỉ là mã nguồn. Backend đối chiếu chủ tài khoản hoặc cookie Guest trước khi dùng.
+  @IsOptional()
+  @IsUUID()
+  aiInteractionId?: string;
+
   @IsArray()
   @ArrayMinSize(1)
   @ValidateNested({ each: true })
