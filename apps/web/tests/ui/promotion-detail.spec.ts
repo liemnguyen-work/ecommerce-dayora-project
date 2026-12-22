@@ -1,6 +1,11 @@
+// Đối chiếu nội dung ưu đãi từ trang quản trị đến trang khách hàng, gồm điều kiện dùng mã và liên kết mua sắm.
+
 import { test, expect, type Page } from '@playwright/test';
+/** Tạo mới ưu đãi picnic kèm mã giảm giá cho mỗi ca để thay đổi của ca trước không ảnh hưởng ca sau. */
 const promotion = () => ({ id: 'p1', title: 'Ưu đãi mùa picnic', subtitle: 'Chuẩn bị đồ cho chuyến đi cùng DAYORA.', description: 'Nội dung được quản trị cho chương trình picnic.', terms: 'Mỗi đơn sử dụng một mã. Phí giao tính theo địa chỉ.', imageUrl: '/home/trip-picnic.jpg', linkUrl: '/san-pham?scenario=PICNIC', startsAt: '2026-12-01T00:00:00+07:00', endsAt: '2027-06-30T23:59:59+07:00', isActive: true, voucherId: 'v1', voucher: { code: 'DAYORA10', description: 'Giảm 10%', percentOff: 10, amountOff: null, maxDiscount: 50000, minOrderValue: 300000, perUserLimit: 1, startsAt: '2026-12-01', endsAt: '2027-06-30', available: true } });
 type Promo = ReturnType<typeof promotion>;
+
+/** Giả lập dữ liệu quản trị và trang công khai dùng chung một ưu đãi, có thể thay đổi tình trạng mã hoặc mô phỏng lỗi tải. */
 async function fixture(page: Page, options: { failure?: boolean; missing?: boolean; voucher?: boolean; available?: boolean; hostile?: boolean } = {}) {
   const errors: string[] = []; const edits: Record<string, unknown>[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -8,9 +13,11 @@ async function fixture(page: Page, options: { failure?: boolean; missing?: boole
   if (options.hostile) data.description = '<script>window.BAD_PROMO=true</script>';
   if (options.available === false) data.voucher.available = false;
   const products = Array.from({ length: 6 }, (_, i) => ({ id: 'product-' + i, name: 'Sản phẩm picnic ' + (i + 1), slug: 'picnic-' + i, description: '', material: 'Vải', scenarios: ['PICNIC'], category: { id: 'c1', code: 'TM', name: 'Thảm picnic' }, minPrice: 129000, skus: [{ id: 'sku-' + i, code: 'DAY-TM-001', color: 'Kem', price: 149000, salePrice: 129000, effectivePrice: 129000, availableStock: 50, inStock: true, unit: 'Tấm', imageUrl: '/products/DAY-TM-001.jpg' }] }));
+  // writeText lưu mã vào trang thử để kiểm tra thao tác sao chép mà không ghi vào bộ nhớ tạm của máy.
   await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value: string) => { (window as unknown as { copiedCode: string }).copiedCode = value; } } }); });
   await page.route('**/api/**', async route => {
     const path = new URL(route.request().url()).pathname.slice(4); const method = route.request().method();
+    /** Gửi phản hồi JSON với mã HTTP để phân biệt ưu đãi không tồn tại và lỗi dịch vụ tạm thời. */
     const reply = (value: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
     if (path === '/auth/me') return reply({ id: 'admin', fullName: 'Admin mẫu', email: 'preview@dayora.local', role: 'ADMIN' });
     if (path === '/cart') return reply({ items: [], subtotal: 0, warnings: [] });
@@ -27,8 +34,11 @@ async function fixture(page: Page, options: { failure?: boolean; missing?: boole
     }
     return reply({ message: 'Không có trong fixture' }, 404);
   });
+  // recover tắt lỗi tải tạm thời để thử lại mà vẫn dùng dữ liệu ưu đãi ban đầu.
   return { errors, edits, products, recover: () => { failed = false; } };
 }
+
+/** Kiểm tra các trang ưu đãi, quản trị và sản phẩm không tràn ngang quá một điểm ảnh. */
 async function noOverflow(page: Page) { expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true); }
 
 test('home offer opens its detail, then the configured product scope', async ({ page }) => {

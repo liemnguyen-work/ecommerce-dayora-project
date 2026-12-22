@@ -1,3 +1,5 @@
+/** Đối chiếu chủ sở hữu lượt tư vấn, nguồn từng dòng giỏ và mốc thanh toán trên lịch sử đơn. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 import { validate } from 'class-validator';
@@ -11,6 +13,7 @@ import { aiGuestSession, aiPurchaseInclude, withAiPurchases } from './ai-purchas
 
 const source = 'c14385f6-f6e8-4005-aab1-f0e580cb12e9';
 const guest = 'a14385f6-f6e8-4005-aab1-f0e580cb12e9';
+/** Mô phỏng giao dịch thêm giỏ để kiểm tra việc ghi nguồn AI chỉ khi toàn bộ thao tác thành công. */
 function fixture() {
   const tx = {
     aiInteraction: { findFirst: vi.fn().mockResolvedValue({ id: source }), updateMany: vi.fn().mockResolvedValue({ count: 1 }) },
@@ -85,6 +88,7 @@ describe('Liên kết đơn và trạng thái thanh toán', () => {
     const tx={cartItem:{findMany:vi.fn().mockResolvedValue([{...lines[0],aiInteractionId:source},lines[1]]),deleteMany:vi.fn().mockResolvedValue({count:1})},shippingRate:{findUnique:vi.fn().mockResolvedValue({fee:20000,freeFromValue:null})},order:{create:vi.fn().mockResolvedValue({id:'order',total:220000,status:'PENDING_PAYMENT'})},orderStatusLog:{create:vi.fn()},$executeRaw:vi.fn().mockResolvedValue(1)};
     const db={...tx,$transaction:vi.fn(async(fn:(client:typeof tx)=>unknown)=>fn(tx))};
     const preview={lines,zone:'HCM_INNER',subtotal:200000,shippingFee:20000,total:220000,warnings:[],voucher:null};
+    // Cố định kết quả tính tiền để kiểm tra riêng việc chép nguồn AI từ giỏ sang từng dòng đơn.
     const checkout=new CheckoutService(db as never,{preview:async()=>preview} as never);
     await checkout.create('owner',{recipient:{name:'Khách',phone:'0900000000',address:'Địa chỉ',province:'Hồ Chí Minh'},expected:[{skuId:'sku',unitPrice:100000}],expectedTotal:220000});
     const saved=tx.order.create.mock.calls[0][0].data.items.create;

@@ -238,7 +238,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
         })
         .catch((error: unknown) => setNotice({ ok: false, text: error instanceof Error ? error.message : 'Chưa thêm được vào giỏ. Vui lòng thử lại.' }));
     } catch {
-      try { sessionStorage.removeItem(PENDING_ADD_KEY); } catch { /* Storage unavailable. */ }
+      try { sessionStorage.removeItem(PENDING_ADD_KEY); } catch { /* Trình duyệt chặn truy cập bộ nhớ phiên nên không thể xóa yêu cầu thêm giỏ tạm. */ }
     }
   }, [user, product]);
 

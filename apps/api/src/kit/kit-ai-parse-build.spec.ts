@@ -1,3 +1,5 @@
+/** Theo dõi số người và đồ đã mang từ lời nhắn qua API phân tích đến số lượng cần mua khi tạo bộ. */
+
 import 'reflect-metadata';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -25,8 +27,11 @@ describe('Kit AI — từ mô tả của khách đến POST /kits/build', () => 
     vi.stubGlobal('fetch', fetchMock);
     const module = await Test.createTestingModule({ imports: [KitModule] })
       .overrideProvider(PrismaService).useValue({
+        // Cố định phiên bản quy tắc để đối chiếu cách tính số lượng qua hai bước.
         ruleSet: { findFirst: async () => ({ version: 3, rules }) },
+        // Chỉ trả các biến thể có trong dữ liệu thử, gồm cả quy cách đóng gói.
         sku: { findMany: async () => skus },
+        // Giữ phí giao 30.000 đồng và không áp dụng ngưỡng miễn phí trong ca này.
         shippingRate: { findUnique: async () => ({ fee: 30000, freeFromValue: null }) },
       }).compile();
     app = module.createNestApplication();
@@ -36,10 +41,12 @@ describe('Kit AI — từ mô tả của khách đến POST /kits/build', () => 
   });
   afterEach(async () => { await app.close(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); fetchMock.mockReset(); });
 
+  /** Giả lập một phản hồi của Gemini rồi gửi lời nhắn gốc đến API phân tích. */
   function parse(text: string, modelOutput: object) {
     fetchMock.mockResolvedValueOnce(Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(modelOutput) }] } }] }));
     return request(app.getHttpServer()).post('/api/kits/ai-parse').send({ text }).expect(201);
   }
+  /** Gửi nhu cầu sau phân tích đến API tạo bộ để kiểm tra phần còn thiếu và số gói cần mua. */
   function build(scenario: string, people: number | null, budget: number, owned: { useType: string; quantity?: number; capacityPeople?: number }[]) {
     return request(app.getHttpServer()).post('/api/kits/build').send({
       scenario, people, budget, owned: owned.map(({ useType, quantity, capacityPeople }) => ({ useType, quantity, capacityPeople })),

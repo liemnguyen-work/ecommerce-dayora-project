@@ -1,4 +1,6 @@
-﻿import 'reflect-metadata';
+﻿/** Kiểm tra bộ xác thực đọc đúng cookie đã ký giữa nhiều cookie và nạp tài khoản còn hoạt động. */
+
+import 'reflect-metadata';
 import { Controller, Get, Module, Req, UseGuards } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
@@ -13,6 +15,7 @@ const findUnique = vi.fn().mockResolvedValue(activeUser);
 
 @Controller('guard-check')
 class GuardCheckController {
+  /** Trả danh tính do bộ xác thực gắn vào yêu cầu để đối chiếu với tài khoản thử. */
   @Get()
   @UseGuards(JwtAuthGuard)
   current(@Req() req: AuthRequest) { return req.user; }
@@ -22,6 +25,7 @@ class GuardCheckController {
   controllers: [GuardCheckController],
   providers: [JwtAuthGuard, AuthService,
     { provide: PrismaService, useValue: { user: { findUnique } } },
+    // Cung cấp khóa ký riêng cho ca thử để không phụ thuộc vào cấu hình của máy.
     { provide: ConfigService, useValue: { get: () => 'local-test-secret' } },
   ],
 })

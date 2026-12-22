@@ -1,6 +1,11 @@
+// Kiểm tra giới hạn giảm số lượng của từng món khi khách đổi sản phẩm hoặc khai báo đồ mang sẵn.
+
 import { test, expect, type Page } from '@playwright/test';
 const bottleName = 'Bình nước cá nhân 750 ml';
+/** Tìm đúng thẻ món theo tiêu đề để thao tác với nút và ô số lượng của món đó. */
 const card = (page: Page, name = bottleName) => page.getByRole('article').filter({ has: page.getByRole('heading', { name, exact: true }) });
+
+/** Mở bộ picnic ba người và chờ số lượng bình đạt ba trước khi thử tăng hoặc giảm. */
 async function open(page: Page) {
   await page.goto('/tao-bo?scenario=PICNIC&people=3');
   await expect(card(page).getByRole('spinbutton', { name: 'Số lượng ' + bottleName })).toHaveValue('3');

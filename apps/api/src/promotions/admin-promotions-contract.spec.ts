@@ -1,3 +1,5 @@
+/** Kiểm tra tính tương thích của trường ảnh, đường dẫn mua sắm và việc từ chối liên kết không hợp lệ. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -18,6 +20,7 @@ describe('hợp đồng API quản trị khuyến mãi', () => {
     update: vi.fn().mockImplementation(({ data }) => Promise.resolve({ ...existing, ...Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined)) })),
   } };
   beforeAll(async () => {
+    // Hàm canActivate giả lập quyền quản trị để kiểm tra dữ liệu tạo và sửa ưu đãi qua HTTP.
     const moduleRef = await Test.createTestingModule({
       controllers: [AdminPromotionsController],
       providers: [AdminPromotionsService, RolesGuard, { provide: PrismaService, useValue: prisma }],

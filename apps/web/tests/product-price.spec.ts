@@ -1,3 +1,5 @@
+// Kiểm tra giá bán và nhãn giảm giá trên thẻ sản phẩm cùng lấy từ biến thể có giá bán hợp lệ thấp nhất.
+
 import { describe, expect, it } from 'vitest';
 import { cardSku, discountLabel, hasSale } from '../src/lib/product-price';
 import type { Sku } from '../src/lib/catalog';

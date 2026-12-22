@@ -1,3 +1,4 @@
+/** Kiểm tra phạm vi cập nhật mô tả, hướng dẫn sử dụng sản phẩm và khả năng hoàn tác khi ghi lỗi. */
 
 import assert from 'node:assert/strict';
 
@@ -30,6 +31,7 @@ const slugs = contents.map(
   (item) => item.slug,
 );
 
+/** Kết nối tới PostgreSQL dành riêng cho việc kiểm thử nội dung sản phẩm. */
 function client() {
   return new PrismaClient({
     adapter: new PrismaPg({
@@ -47,6 +49,7 @@ type Reader = Pick<
   '$queryRaw'
 >;
 
+/** Đọc các bảng trong lược đồ public và sắp xếp từng tập bản ghi để so sánh ổn định. */
 async function snapshot(
   database: Reader,
 ): Promise<Snapshot> {
@@ -85,6 +88,7 @@ async function snapshot(
   return result;
 }
 
+/** Đọc lại dữ liệu qua kết nối mới sau khi giao dịch kết thúc. */
 async function freshSnapshot() {
   const db = client();
 
@@ -95,6 +99,7 @@ async function freshSnapshot() {
   }
 }
 
+/** Loại khỏi phép so sánh đúng hai trường cho phép sửa trên các sản phẩm đích. Dữ liệu khác phải giữ nguyên. */
 function protectedSnapshot(
   state: Snapshot,
 ): Snapshot {
@@ -126,6 +131,7 @@ function protectedSnapshot(
   return result;
 }
 
+/** Đặt lại nội dung của 26 sản phẩm thử và chuẩn bị thêm sản phẩm ngoài phạm vi để đối chứng. */
 async function prepareFixture(
   db: PrismaClient,
 ) {
@@ -180,6 +186,7 @@ async function prepareFixture(
   }
 }
 
+/** Giả lập lỗi sau hai lần ghi thành công để xác nhận giao dịch không để lại dữ liệu dở dang. */
 function injectFailure(
   db: PrismaClient,
   onFailure: (
@@ -191,6 +198,7 @@ function injectFailure(
   const database = {
     product: db.product,
 
+    // Dùng giao dịch thật để kiểm tra cơ chế hoàn tác của PostgreSQL.
     $transaction: async (
       callback: (
         tx: Prisma.TransactionClient,
@@ -203,9 +211,11 @@ function injectFailure(
     ) =>
       db.$transaction(async (tx) => {
         const wrapped = new Proxy(tx, {
+          /** Chỉ theo dõi thao tác ghi lên sản phẩm, chuyển tiếp các truy vấn khác đến phiên giao dịch. */
           get(target, key) {
             if (key === 'product') {
               return new Proxy(target.product, {
+                /** Đếm các lần cập nhật đúng một sản phẩm và kích hoạt lỗi ở lần thứ hai. */
                 get(delegate, method) {
                   if (method === 'updateMany') {
                     return async (
@@ -264,11 +274,13 @@ function injectFailure(
 
   return {
     database,
+    // Cho phép ca thử kiểm tra lỗi có xảy ra đúng sau hai lần ghi hay không.
     getSuccessfulWrites:
       () => successfulWrites,
   };
 }
 
+/** Xác thực môi trường thử rồi đối chiếu dữ liệu sau lần ghi thất bại và lần cập nhật thành công. */
 async function main() {
   assert.equal(
     process.env.DATABASE_URL,

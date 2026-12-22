@@ -1,3 +1,5 @@
+/** Kiểm tra bộ lọc đơn, quyền chuyển trạng thái, nhật ký thay đổi và việc hoàn tồn đúng một lần khi hủy. */
+
 import 'reflect-metadata';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -65,6 +67,7 @@ const prisma = {
   $transaction: vi.fn(),
 };
 
+/** Mặc định đơn đã xác nhận và đã thanh toán. Mỗi ca chỉ thay những trường cần đối chiếu. */
 function mockOrder(
   overrides: Partial<OrderRecord> = {},
 ): OrderRecord {
@@ -84,6 +87,7 @@ function mockOrder(
   };
 }
 
+/** Dùng dịch vụ xử lý đơn thật với Prisma giả lập để theo dõi các lệnh ghi trong giao dịch. */
 async function getService(): Promise<AdminOrdersContract> {
   const { AdminOrdersService } = await import('./admin-orders.service.js');
   return new AdminOrdersService(prisma as never) as unknown as AdminOrdersContract;
@@ -561,9 +565,13 @@ const { RolesGuard } =
     await import('./admin-orders.controller.js');
   const guard = new RolesGuard(new Reflector());
   const context = {
+    // Cung cấp lớp có khai báo quyền quản trị cho bộ kiểm tra phân quyền.
     getClass: () => AdminOrdersController,
+    // Chọn đúng phương thức liệt kê đơn để đọc yêu cầu về vai trò.
     getHandler: () => AdminOrdersController.prototype.list,
+    // Mô phỏng ngữ cảnh HTTP của yêu cầu xem danh sách đơn.
     switchToHttp: () => ({
+      // Trả tài khoản khách hàng để kiểm tra việc từ chối truy cập trang quản trị.
       getRequest: () => ({
         user: { id: 'customer-a', role: 'CUSTOMER' },
       }),

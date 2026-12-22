@@ -1,10 +1,14 @@
-﻿import type { ExecutionContext } from '@nestjs/common';
+﻿/** Kiểm tra giới hạn lượt hỏi AI theo IP, lúc bộ đếm được đặt lại và trường hợp không có địa chỉ IP. */
+
+import type { ExecutionContext } from '@nestjs/common';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KitAiRateLimitGuard } from './kit-ai-rate-limit.guard';
 
+/** Dựng yêu cầu và phản hồi để thử giới hạn truy cập mà không cần mở máy chủ. */
 function makeContext(ip?: string) {
   const response = { setHeader: vi.fn() };
   const request = { ip, socket: { remoteAddress: ip } };
+  // Cho bộ giới hạn đọc IP từ yêu cầu và ghi tiêu đề thông báo lên phản hồi giả lập.
   const context = { switchToHttp: () => ({ getRequest: () => request, getResponse: () => response }) } as unknown as ExecutionContext;
   return { context, response };
 }

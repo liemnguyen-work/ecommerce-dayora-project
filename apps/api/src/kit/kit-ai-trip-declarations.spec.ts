@@ -1,3 +1,5 @@
+/** Tách số người và ngân sách từ lời khách, tránh nhầm sức chứa thảm hay giá từng món với nhu cầu cả nhóm. */
+
 import { describe, expect, it } from 'vitest';
 import { declaredTripFields } from './kit-ai-trip-declarations';
 const current = { people: 4, budget: 800000 };

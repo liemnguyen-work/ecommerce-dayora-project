@@ -11702,3 +11702,37 @@ PM Liêm xác nhận duyệt trong chat. Codex đối chiếu phạm vi và kế
 
 ### Kiểm tra và minh chứng
 Bằng chứng và giới hạn kiểm tra được lưu trong docs/testing/HOME-CARDS-TRIP-NAVIGATION.md và docs/testing/evidence/home-cards-trip-navigation. Fetch main thành công, nhánh gốc 7260f61. Commit và PR sẽ được xác nhận sau khi các lệnh xuất bản hoàn tất, không điền trước mã commit hoặc kết quả CI.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-056
+
+* Thời gian ghi: 2026-12-22T21:33:47+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Hoạt động và kiểm tra
+* Liên quan: LIEM-20261215-AI-UX-7B31-055, PR #1024, mốc đối chiếu 0558d7e
+
+### Công cụ
+Codex, Git, GitHub CLI, TypeScript, Prisma, ESLint, Vitest và Playwright.
+
+### Mục đích
+Giải thích bằng tiếng Việt các hàm mới, điều kiện kiểm thử và công cụ phục vụ DAYORA. Bảo toàn mã thực thi và các kết quả đã lưu.
+
+### Prompt
+Tóm lược yêu cầu của Liêm. Bổ sung chú thích còn thiếu cho các hàm mới, tệp kiểm thử và công cụ. Kiểm tra đầy đủ và đưa thay đổi lên PR #1024.
+
+### Kết quả đề xuất
+Bổ sung hoặc dịch chú thích trong 102 tệp, gồm 86 tệp kiểm thử và xem thử, 3 kịch bản kiểm tra PostgreSQL, 5 công cụ và 8 tệp ứng dụng. Cập nhật hướng dẫn đọc mã và biên bản kiểm tra. Giữ tên hàm, nội dung ca, dữ liệu đầu vào và điều kiện so sánh.
+
+### Phản biện
+Việc một tệp có chú thích tiếng Việt chưa chứng minh từng hàm đã có giải thích. Đã kiểm tra cả khai báo hàm và chú thích nội dòng. Giữ nguyên năm tệp mã lưu trong bộ minh chứng lịch sử và giải thích từng tệp trong hướng dẫn đọc mã để bảo toàn mã băm.
+
+### Quyết định của nhóm
+PM Liêm giao thực hiện và cho phép commit, push lên PR #1024. Phạm vi không bao gồm merge hay triển khai.
+
+### Người kiểm tra
+Codex đã đối chiếu mã và chạy kiểm thử cục bộ. Chưa ghi nhận lượt duyệt riêng của thành viên cho bản chú thích này.
+
+### Kiểm tra và minh chứng
+102/102 tệp sửa chú thích giữ nguyên cây cú pháp và kết quả biên dịch sau khi bỏ chú thích. Kiểm tra Prisma, hợp đồng API, lint và build hai ứng dụng đạt. Lượt đầu một ca danh mục vượt giới hạn thời gian. Chạy lại đủ 705 ca API đều đạt, giữ nguyên giới hạn. Kiểm thử đơn vị web 35/35, giao diện 112/112. Chi tiết tại docs/testing/VIETNAMESE-SOURCE-COMMENTS.md và docs/SOURCE-CODE-GUIDE.md. Không ghi dữ liệu lên hệ thống chung.

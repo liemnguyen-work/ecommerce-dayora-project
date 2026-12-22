@@ -1,3 +1,5 @@
+/** Kiểm tra đầu vào của thao tác tạo và điều chỉnh bộ, gồm số người, ngân sách và thuộc tính lồng nhau. */
+
 import 'reflect-metadata';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -5,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { AdjustKitDto, BuildKitDto } from './kit.dto.js';
 
 const valid = { scenario: 'PICNIC', people: 4, budget: 800000, owned: [{ useType: 'drink', quantity: 2 }] };
+/** Chuyển dữ liệu thô thành yêu cầu tạo bộ và báo lỗi nếu có trường ngoài danh sách cho phép. */
 const check = (value: object) => validate(plainToInstance(BuildKitDto, value), { whitelist: true, forbidNonWhitelisted: true });
 
 describe('DTO Kit Builder', () => {
@@ -41,6 +44,7 @@ describe('DTO Kit Builder', () => {
 });
 
 describe('DTO Kit Builder - R05 quantity change', () => {
+  /** Ghép thay đổi cần thử vào bộ hợp lệ để tách lỗi điều chỉnh khỏi lỗi dữ liệu chuyến đi. */
   const checkChange = (change: object) =>
     validate(
       plainToInstance(AdjustKitDto, {

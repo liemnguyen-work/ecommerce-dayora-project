@@ -1,3 +1,5 @@
+/** Đối chiếu tiền hàng, phí giao và số dư điểm từ lúc xem trước đến khi tạo, hủy hoặc giao đơn. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 import { CheckoutService } from '../orders/checkout.service.js';
@@ -25,10 +27,12 @@ function fixture(price = 300000, points = 3, fee = 20000) {
     $executeRaw: vi.fn().mockResolvedValue(1),
   };
   const db = { ...tx, $transaction: vi.fn(async (fn: (value: typeof tx) => unknown) => fn(tx)) };
+  // Hàm get trả về giỏ một món để đối chiếu điểm khi thay đổi giá hoặc phí giao.
   const orders = new OrdersService(db as never, { get: async () => ({ items: [item], warnings: [] }) } as never);
   const checkout = new CheckoutService(db as never, orders);
   const recipient = { name: 'Khách thử', phone: '0900000000', address: 'Địa chỉ thử', province: 'Hồ Chí Minh', district: 'Phường Bến Nghé' };
   const input = { recipient, expected: [{ skuId: 'sku', unitPrice: price }], pointsToUse: points, expectedTotal: price + fee - points * 1000 };
+  // Đọc số dư tại thời điểm gọi để kiểm tra điểm thực tế sau khi tạo đơn.
   return { tx, db, orders, checkout, input, balance: () => balance };
 }
 

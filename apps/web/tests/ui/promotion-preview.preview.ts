@@ -1,3 +1,4 @@
+// Kiểm tra thay đổi từ trang quản trị, mã từng chương trình và cách hiển thị giá gốc cùng giá bán trên danh mục.
 // Chỉ chạy trên bản xem trước trong bộ nhớ đã được mở riêng, giữ nguyên dữ liệu website và QA.
 import { test, expect } from '@playwright/test';
 const id = '0d3797d7-c916-4e43-aead-0667f73ad032';

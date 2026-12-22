@@ -1,6 +1,10 @@
+// Kiểm tra thẻ sản phẩm trang chủ và vị trí mục Ba chuyến đi sau khi đóng menu hoặc tải dữ liệu chậm.
+
 import { test, expect, type Page } from '@playwright/test';
 
 // Dùng giao diện và ảnh thật tại local, cô lập API để không ghi giỏ/đơn trên môi trường chung.
+
+/** Giả lập danh sách sản phẩm tải chậm trên trang chủ và ghi nhận số lần khách yêu cầu thêm giỏ. */
 async function fixture(page: Page, customer = false) {
   const category = { id: 'bl', code: 'BL', name: 'Bình nước và ly', sortOrder: 1 };
   const products = Array.from({ length: 8 }, (_, i) => ({
@@ -12,6 +16,7 @@ async function fixture(page: Page, customer = false) {
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/api/**', async route => {
     const req = route.request(), path = new URL(req.url()).pathname.slice(4);
+    /** Trả kết quả JSON cho trình duyệt, gồm cả mã 401 khi chưa đăng nhập. */
     const reply = (value: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(value) });
     if (path === '/auth/me') return customer ? reply({ id: 'u', role: 'CUSTOMER', fullName: 'Khách local', email: 'test@example.test' }) : reply({ message: 'Guest' }, 401);
     if (path === '/cart') return reply({ items: [], warnings: [], subtotal: 0 });
@@ -27,11 +32,14 @@ async function fixture(page: Page, customer = false) {
   return { errors, writes };
 }
 
+/** Bỏ qua video khi nút còn hiện để ca kiểm thử có thể thao tác ngay với trang chủ. */
 async function skipIntro(page: Page) {
   await expect(page.locator('.home-opening')).toBeVisible();
   const skip = page.getByRole('button', { name: /Bỏ qua giới thiệu/ });
   if (await skip.isVisible()) await skip.click();
 }
+
+/** Đo vị trí tiêu đề trong 35 khung hình sau khi đóng menu để phát hiện hiện tượng cuộn nhảy ngược. */
 async function tripsInPlace(page: Page) {
   await expect(page.locator('#site-menu')).not.toBeVisible();
   await expect(page.locator('.home-sections')).toHaveAttribute('data-anchor-ready', 'true');

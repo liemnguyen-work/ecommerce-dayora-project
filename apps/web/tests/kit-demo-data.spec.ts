@@ -1,3 +1,5 @@
+// Đối chiếu các bộ minh họa trên trang chủ với nhu cầu thiết yếu và ngân sách. Phí giao chỉ được cộng một lần.
+
 import { describe, expect, it } from 'vitest';
 import { demoTotals, kitDemos, type DemoItem } from '../src/components/home/kit-demo-data';
 

@@ -1,3 +1,5 @@
+/** Đối chiếu dữ liệu với bản xem trước đã duyệt và chặn ghi nếu quản trị viên, SKU hoặc quy tắc bị thay đổi. */
+
 import { describe, expect, it, vi } from 'vitest';
 import type { Prisma } from '../generated/prisma/client.js';
 import {
@@ -34,6 +36,7 @@ const afterTypes = [
   'trash_bag',
 ];
 
+/** Tạo bản xem trước chưa ghi dữ liệu với mã SKU, công dụng và tình huống đã được duyệt. */
 function makePreview(): ApprovedPreview {
   return {
     mode: 'PREVIEW_ONLY',
@@ -73,6 +76,7 @@ function makePreview(): ApprovedPreview {
   };
 }
 
+/** Dựng trạng thái trước cập nhật và giao dịch giả lập để thử cả trường hợp sai lệch dữ liệu. */
 function fixture() {
   const preview = makePreview();
 
@@ -126,6 +130,7 @@ function fixture() {
     },
   };
 
+  /** Chạy bước áp dụng với bản xem trước và mã quản trị viên của ca hiện tại. */
   const run = () =>
     applyKitP4(
       tx as unknown as Prisma.TransactionClient,
@@ -133,6 +138,7 @@ function fixture() {
       adminId,
     );
 
+  /** Xác nhận không có lệnh sửa SKU, sửa sản phẩm hay tạo bộ quy tắc khi điều kiện không đạt. */
   const expectNoWrites = () => {
     expect(tx.sku.update).not.toHaveBeenCalled();
     expect(tx.product.update).not.toHaveBeenCalled();

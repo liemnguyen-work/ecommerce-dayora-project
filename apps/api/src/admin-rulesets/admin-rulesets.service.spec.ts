@@ -1,3 +1,5 @@
+/** Kiểm tra vòng đời bộ quy tắc từ tạo bản nháp, ghi thay đổi đến phát hành và lưu trữ bản cũ. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -44,6 +46,7 @@ const draft = {
   rules,
 };
 
+/** Mô phỏng phiên bản đã phát hành và các thao tác ghi trong giao dịch quản trị quy tắc. */
 function fixture() {
   const tx = {
     ruleSet: {
@@ -72,6 +75,7 @@ function fixture() {
   };
 }
 
+/** Ghép dịch vụ với một bộ dữ liệu giả lập riêng để các ca không dùng chung lịch sử truy vấn. */
 async function setup() {
   const prisma = fixture();
 

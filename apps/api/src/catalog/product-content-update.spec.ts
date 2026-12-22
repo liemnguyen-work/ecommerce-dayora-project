@@ -1,3 +1,5 @@
+/** Kiểm tra bản xem trước của 26 sản phẩm và chặn cập nhật khi dữ liệu gốc đã thay đổi. */
+
 
 import { describe, expect, it, vi } from 'vitest';
 
@@ -11,6 +13,7 @@ import {
   type ProductContentDatabase,
 } from '../../prisma/update-product-content-core.js';
 
+/** Dựng dữ liệu sản phẩm và truy vấn thử để đối chiếu các thay đổi mô tả, hướng dẫn trước khi ghi. */
 function setup() {
   const contents = getProductContents();
 

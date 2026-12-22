@@ -1,3 +1,5 @@
+/** Kiểm tra cách xác định vùng giao theo địa chỉ và áp dụng ngưỡng miễn phí trên tiền hàng sau giảm. */
+
 import { describe, expect, it } from 'vitest';
 import { resolveShippingZone, shippingFee } from './shipping.js';
 

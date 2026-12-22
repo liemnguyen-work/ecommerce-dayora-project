@@ -1,9 +1,12 @@
+/** Kiểm tra quy tắc R01 đến R05 về định mức, khấu trừ đồ mang sẵn, chọn SKU và điều chỉnh theo ngân sách. */
+
 import { describe, expect, it } from 'vitest';
 
 // Các ca được xây dựng theo TDD, mỗi ca nạp bộ tính toán riêng
 // để Vitest báo rõ trường hợp nào không nạp hoặc không chạy được.
 const loadEngine = async () => {
   const engine = await import('./kit-engine.js');
+  // Tính tổng tiền với cùng mức phí giao 30.000 đồng để so sánh các cách chọn và đổi món.
   return { ...engine, buildKitSnapshot: (input: Parameters<typeof engine.buildKitSnapshot>[0], rules: Parameters<typeof engine.buildKitSnapshot>[1], skus: Parameters<typeof engine.buildKitSnapshot>[2]) => engine.buildKitSnapshot(input, rules, skus, { fee: 30000, freeFromValue: null }) };
 };
 
@@ -14,12 +17,15 @@ const rules = [
   { id: 'PICNIC:seating', scenario: 'PICNIC', useType: 'seating', mode: 'shared', kind: 'ESSENTIAL', perPerson: 1 },
 ];
 
+/** Tạo SKU theo công dụng và cho phép thay quy cách, sức chứa hoặc lượng tồn ở từng ca. */
 const sku = (id: string, useType: string, price: number, extra: Record<string, unknown> = {}) => ({
   id, code: id, useType, scenarios: ['PICNIC'], price, salePrice: null, unitQty: 1, capacityPeople: null,
   stock: 100, reserved: 0, status: 'ACTIVE', ...extra,
 });
 const skus = [sku('drink', 'drink', 100), sku('cup', 'cup', 100), sku('paper', 'tissue', 1000, { unitQty: 100 }), sku('seat', 'seating', 1000, { capacityPeople: 4 })];
+/** Dùng chuyến picnic bốn người làm mặc định và cho phép bổ sung dữ liệu riêng của từng ca. */
 const input = (people = 4, extra: Record<string, unknown> = {}) => ({ scenario: 'PICNIC', people, ...extra });
+/** Tìm dòng theo công dụng và báo lỗi ngay nếu bộ kết quả thiếu dòng cần đối chiếu. */
 const line = (result: { lines: Array<{ useType: string }> }, type: string) => {
   const found = result.lines.find((item) => item.useType === type);
   expect(found).toBeDefined();

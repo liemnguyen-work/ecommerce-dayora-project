@@ -1,4 +1,6 @@
-﻿import 'reflect-metadata';
+﻿/** Xác nhận tài khoản đã bị khóa không thể tiếp tục dùng cookie được cấp trước đó. */
+
+import 'reflect-metadata';
 import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -19,6 +21,7 @@ describe('locked account rejects an existing cookie', () => {
       controllers: [AuthController],
       providers: [AuthService, JwtAuthGuard, AuthRateLimit,
         { provide: PrismaService, useValue: { user: { findUnique } } },
+        // Tách khóa ký thử khỏi các giá trị cấu hình khác khi xác minh cookie cũ.
         { provide: ConfigService, useValue: { get: (name: string) => name === 'JWT_SECRET' ? 'test-secret' : 'test' } },
       ],
     }).compile();

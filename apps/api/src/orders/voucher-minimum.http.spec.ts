@@ -1,4 +1,6 @@
-﻿import 'reflect-metadata';
+﻿/** Kiểm tra API xem trước trả đúng mã giảm giá, mức tối thiểu và số tiền còn thiếu. */
+
+import 'reflect-metadata';
 import { ValidationPipe, type ExecutionContext } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
@@ -20,6 +22,7 @@ describe('voucher minimum preview HTTP', () => {
     };
     const cart = { get: vi.fn().mockResolvedValue({ subtotal: 298000, warnings: [], items: [{ id: 'i1', skuId: 'sku-a', quantity: 1, sku, lineTotal: 298000 }] }) };
     const module = await Test.createTestingModule({ controllers: [OrdersController], providers: [OrdersService, { provide: CheckoutService, useValue: {} }, { provide: PrismaService, useValue: prisma }, { provide: CartService, useValue: cart }] })
+      // Hàm canActivate gắn tài khoản thử để dịch vụ tra điều kiện sử dụng mã theo khách.
       .overrideGuard(JwtAuthGuard).useValue({ canActivate: (ctx: ExecutionContext) => { ctx.switchToHttp().getRequest<{ user: { id: string } }>().user = { id: 'test-user' }; return true; } }).compile();
     const app = module.createNestApplication();
     app.setGlobalPrefix('api');

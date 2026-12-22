@@ -1,3 +1,5 @@
+/** Kiểm tra các lượt hỏi tiếp chỉ thay đổi thông tin khách yêu cầu và giữ phần còn lại của chuyến đi. */
+
 import 'reflect-metadata';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -9,8 +11,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import type { KitAiContextDto } from './kit.dto.js';
 
 const types = ['seating', 'drink_personal', 'tissue'];
+/** Tạo chuyến đi biển với ngân sách, chỗ ngồi và bình nước có sẵn để đối chiếu sau chỉnh sửa. */
 const context = (): KitAiContextDto => ({ scenario: 'BEACH', people: 4, budget: 800000, owned: [{ useType: 'seating', quantity: 1, capacityPeople: 4 }, { useType: 'drink_personal', quantity: 2 }] });
 const empty = { scenario: null, people: null, budget: null, owned: [] };
+/** Tạo phản hồi JSON của Gemini cho từng trường hợp bổ sung thông tin. */
 const gemini = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
 
 describe('trip patches preserve customer requirements', () => {

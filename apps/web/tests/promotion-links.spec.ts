@@ -1,3 +1,5 @@
+// Kiểm tra liên kết mua sắm và ảnh ưu đãi. Loại đường dẫn quay lại chính ưu đãi và giao thức không an toàn.
+
 import { describe, expect, it } from 'vitest';
 import { promotionDestination, promotionImage } from '../src/lib/promotions';
 describe('Promotion navigation boundaries', () => {

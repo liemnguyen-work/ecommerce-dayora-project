@@ -1,8 +1,11 @@
-﻿import 'reflect-metadata';
+﻿/** Kiểm tra phản hồi 503 khi thiếu khóa, Gemini quá tải hoặc quá thời gian chờ gửi và nhận dữ liệu. */
+
+import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KitAiService } from './kit-ai.service';
 import type { PrismaService } from '../prisma/prisma.service';
 
+/** Dùng quy tắc giả lập ổn định để tách lỗi kết nối Gemini khỏi lỗi đọc cơ sở dữ liệu. */
 const service = () => new KitAiService({ ruleSet: { findFirst: vi.fn().mockResolvedValue({ rules: [{ useType: 'drink' }] }) } } as unknown as PrismaService);
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 

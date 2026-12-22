@@ -1,3 +1,5 @@
+/** Kiểm tra danh sách ưu đãi công khai theo thời điểm hiệu lực, thứ tự hiển thị và các trường được phép trả về. */
+
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PrismaService } from '../prisma/prisma.service.js';

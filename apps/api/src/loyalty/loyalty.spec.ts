@@ -1,3 +1,5 @@
+/** Kiểm tra giới hạn đổi điểm, tranh chấp số dư và việc chỉ cộng hoặc hoàn điểm một lần cho mỗi đơn. */
+
 import { describe, expect, it, vi } from 'vitest';
 import type { Prisma } from '../generated/prisma/client.js';
 import { earnPoints, pointDiscount, redeemPoints, refundPoints } from './loyalty.js';
@@ -15,6 +17,7 @@ function fixture(balance = 10) {
       createMany: vi.fn(async ({ data }) => { const key = data[0].kind; if (kinds.has(key)) return { count: 0 }; kinds.add(key); return { count: 1 }; }),
     },
   };
+  // Đọc số dư mới nhất sau các lần gọi đồng thời hoặc lặp lại.
   return { tx: tx as unknown as Prisma.TransactionClient, raw: tx, balance: () => balance };
 }
 const order = { id: 'order-new', userId: 'customer-a', pointsUsed: 2, loyaltyEligible: true, subtotal: 350000, discount: 48000, pointsDiscount: 2000, paymentStatus: 'PAID' };

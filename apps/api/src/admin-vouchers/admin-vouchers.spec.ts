@@ -1,3 +1,5 @@
+/** Kiểm tra quyền quản trị mã giảm giá, giới hạn lượt dùng và đường dẫn nội bộ của chương trình ưu đãi. */
+
 import 'reflect-metadata';
 import { describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -12,6 +14,7 @@ const base = {
   minOrderValue: 0, usageLimit: 10, perUserLimit: 1,
 };
 
+/** Tạo các truy vấn giả lập để quan sát việc đọc và cập nhật mã giảm giá trong cùng giao dịch. */
 function fixture() {
   const tx = {
     voucher: {
@@ -34,6 +37,7 @@ function fixture() {
   return { ...tx, $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)) };
 }
 
+/** Trả dịch vụ cùng đối tượng Prisma giả lập để đối chiếu những trường thực sự được ghi. */
 async function voucherService() {
   const { AdminVouchersService } = await import('./admin-vouchers.service.js');
   const prisma = fixture();
@@ -77,6 +81,7 @@ describe('Admin vouchers và promotions - PRJ-P2-BD1-3', () => {
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
+        // Cho phép quản trị viên thử cập nhật mã qua HTTP mà không cần tạo phiên đăng nhập.
         canActivate: (ctx: {
           switchToHttp: () => {
             getRequest: () => {
@@ -140,6 +145,7 @@ describe('Admin vouchers và promotions - PRJ-P2-BD1-3', () => {
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
+        // Gắn vai trò quản trị để xác định yêu cầu bị từ chối do dữ liệu sai thay vì thiếu quyền.
         canActivate: (ctx: {
           switchToHttp: () => {
             getRequest: () => {
@@ -215,6 +221,7 @@ describe('Admin vouchers và promotions - PRJ-P2-BD1-3', () => {
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
+        // Mô phỏng khách đã đăng nhập nhưng không có quyền sửa mã giảm giá.
         canActivate: (ctx: {
           switchToHttp: () => {
             getRequest: () => {
@@ -410,6 +417,7 @@ describe('Admin vouchers và promotions - PRJ-P2-BD1-3', () => {
       ],
     })
       .overrideGuard(JwtAuthGuard)
+      // Gắn vai trò khách hàng cho cả hai yêu cầu quản trị mã giảm giá và chương trình ưu đãi.
       .useValue({ canActivate: (ctx: { switchToHttp: () => { getRequest: () => { user: { role: string } } } }) => {
         ctx.switchToHttp().getRequest().user = { role: 'CUSTOMER' };
         return true;

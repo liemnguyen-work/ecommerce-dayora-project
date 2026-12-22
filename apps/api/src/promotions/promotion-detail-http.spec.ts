@@ -1,3 +1,5 @@
+/** Kiểm tra quyền chỉnh sửa và khả năng hiển thị nội dung ưu đãi công khai sau khi quản trị viên cập nhật. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -27,6 +29,7 @@ describe('Promotion detail HTTP with real guards and validation, isolated Prisma
   beforeAll(async () => {
     const module = await Test.createTestingModule({ controllers: [PromotionsController, AdminPromotionsController], providers: [PromotionsService, AdminPromotionsService, JwtAuthGuard, RolesGuard,
       { provide: PrismaService, useValue: prisma },
+      // verifyToken dùng mã thử làm định danh. getUser chỉ cấp quyền quản trị cho mã admin-token.
       { provide: AuthService, useValue: { verifyToken: (token: string) => token, getUser: async (id: string) => ({ id, role: id === 'admin-token' ? 'ADMIN' : 'CUSTOMER' }) } },
     ] }).compile();
     app = module.createNestApplication(); app.setGlobalPrefix('api'); configureSecurity(app, false, 'http://localhost:5173'); await app.init();

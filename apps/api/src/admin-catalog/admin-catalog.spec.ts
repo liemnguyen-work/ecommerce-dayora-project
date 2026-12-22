@@ -1,3 +1,5 @@
+/** Kiểm tra quyền quản trị và các ràng buộc khi sửa nhóm hàng, sản phẩm, giá và tồn kho của từng SKU. */
+
 import 'reflect-metadata';
 
 import {
@@ -79,6 +81,7 @@ let app: INestApplication;
 let auth: AuthService;
 let currentRole: 'ADMIN' | 'CUSTOMER' = 'ADMIN';
 
+/** Ký mã phiên cho tài khoản thử để yêu cầu HTTP đi qua bước xác thực thật. */
 function cookie() {
   return `access_token=${auth.signToken('test-user')}`;
 }

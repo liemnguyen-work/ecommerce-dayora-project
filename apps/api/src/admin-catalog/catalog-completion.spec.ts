@@ -1,3 +1,5 @@
+/** Kiểm tra gợi ý theo giỏ riêng của khách, chỉnh sản phẩm độc lập với SKU và chỉ xóa nhóm hàng trống. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ValidationPipe, type INestApplication } from '@nestjs/common';
@@ -17,6 +19,7 @@ let app: INestApplication;
 let auth: AuthService;
 let role: 'ADMIN' | 'CUSTOMER' = 'ADMIN';
 const input = { categoryId: 'c1', slug: 'test-product', name: 'Sản phẩm thử' };
+/** Tạo cookie đã ký cho tài khoản dùng trong các ca quản trị và gợi ý giỏ hàng. */
 const cookie = () => `access_token=${auth.signToken('completion-test')}`;
 describe('catalog completion HTTP (mock database)', () => {
   beforeAll(async () => {

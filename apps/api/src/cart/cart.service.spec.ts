@@ -1,3 +1,5 @@
+/** Kiểm tra tổng tồn khả dụng theo SKU, quyền sửa từng dòng và tính nhất quán của phiên bản bộ trong giỏ. */
+
 import 'reflect-metadata';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NotFoundException } from '@nestjs/common';

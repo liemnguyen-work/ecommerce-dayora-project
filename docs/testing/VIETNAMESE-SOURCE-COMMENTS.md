@@ -1,6 +1,34 @@
 # Việt hóa chú thích và giải thích mã nguồn
 
-## Phạm vi thực hiện
+## Bổ sung trên PR #1024
+
+So sánh với [mã nguồn trước khi bổ sung](https://github.com/liemnguyen-work/ecommerce-dayora-project/commit/0558d7e47bb6fcf98553a8cacdc5ae773f8c1afe). Đợt này gồm cả tệp kiểm thử và các hàm phụ trong kịch bản kiểm tra PostgreSQL. Các kết quả ở phần sau thuộc đợt trước và dùng phạm vi thống kê khác.
+
+| Phạm vi TypeScript và JavaScript | Tệp có chú thích tiếng Việt | Hàm có tên và phương thức có giải thích | Tệp sửa chú thích |
+| --- | ---: | ---: | ---: |
+| Ứng dụng và cấu hình trong `apps/`, ngoài hai nhóm kiểm thử và thư mục Prisma bên dưới | 155/155 | 427/427 | 8 |
+| Tác vụ dữ liệu và kiểm thử trong `apps/api/prisma/` | 13/13 | 70/70 | 3 |
+| Kiểm thử API trong `apps/api/src/` | 71/71 | 85/85 | 71 |
+| Kiểm thử và xem thử trong `apps/web/tests/` | 15/15 | 27/27 | 15 |
+| Công cụ trong `scripts/` và `tools/` | 11/11 | 48/48 | 5 |
+| **Tổng** | **265/265** | **657/657** | **102** |
+
+Cách đếm dựa trên cây cú pháp TypeScript. Mỗi khai báo hàm có tên, phương thức có thân hàm hoặc biến gán trực tiếp hàm thường hay hàm mũi tên được tính một lần. Có thêm 151 vị trí có lời giải thích tiếng Việt so với mốc đối chiếu. Hàm khởi tạo, hàm ẩn danh và các thao tác giả lập gắn trực tiếp vào thuộc tính không tính riêng trong bảng. Các tên kỹ thuật và chuỗi dùng để xác định ca kiểm thử được giữ nguyên.
+
+Đã so sánh dòng mã, cây cú pháp, chỉ thị công cụ và kết quả biên dịch bỏ chú thích của 102 tệp. Tất cả đều khớp với bản gốc. Các tệp lưu trong `docs/report/evidence/` có [hướng dẫn đọc riêng](../SOURCE-CODE-GUIDE.md#đọc-lại-các-kịch-bản-lưu-cùng-báo-cáo) để bảo toàn minh chứng đã lưu.
+
+| Kiểm tra cục bộ | Kết quả |
+| --- | --- |
+| Prisma, đối chiếu hợp đồng API, ESLint, dựng API và web | Đạt. Đối chiếu hợp đồng có 0 lỗi, 0 ghi chú. |
+| Kiểm thử API | Lượt đầu đạt 704/705. Một ca `CatalogQueryPipe` vượt 5 giây. Chạy lại toàn bộ bằng `npm test -w api -- --maxWorkers=2` đạt 705/705, giữ nguyên giới hạn và điều kiện kiểm thử. |
+| Kiểm thử đơn vị web | 35/35 đạt |
+| Playwright | 112/112 đạt, gồm 56 ca ở 1366 × 900 và 56 ca ở 390 × 844. Không có ca bỏ qua. |
+
+Các ca giao diện dùng API giả lập. Đợt bổ sung chú thích không chạy tác vụ ghi PostgreSQL, gọi Gemini thật, gửi webhook SePay hay triển khai hệ thống.
+
+## Đợt Việt hóa ban đầu
+
+### Phạm vi thực hiện
 
 Đối chiếu mã nguồn từ commit `ec63e929ec2c5ed03f6c8a8382acfa31a7fd7a25`. Đợt thay đổi này phục vụ yêu cầu chú thích và giải thích mã bằng tiếng Việt của đồ án.
 
@@ -19,7 +47,7 @@ Phạm vi thống kê gồm TypeScript/JavaScript do nhóm quản lý, CSS, HTML
 
 Tên hàm/biến, mã trạng thái, URL, ví dụ cấu trúc dữ liệu, chỉ thị công cụ và chuỗi chỉ dẫn gửi AI được giữ đúng tên kỹ thuật. Đây không phải các đoạn diễn giải tiếng Anh bị bỏ sót. Mã sinh tự động, thư viện và migration đã lưu không thuộc phạm vi sửa chú thích.
 
-## Nội dung được bổ sung
+### Nội dung được bổ sung
 
 - Giới thiệu vai trò của các tệp giao diện, mô-đun API, cấu hình và công cụ vận hành.
 - Giải thích các hàm và thành phần giao diện của khách hàng, quản trị, xác thực, giỏ, checkout, đơn và ưu đãi.
@@ -28,7 +56,7 @@ Tên hàm/biến, mã trạng thái, URL, ví dụ cấu trúc dữ liệu, ch�
 - Giải thích nhu cầu, đồ mang sẵn, số lượng tối thiểu, giới hạn ngân sách và ranh giới xử lý của trợ lý AI.
 - Bổ sung [hướng dẫn đọc mã](../SOURCE-CODE-GUIDE.md), liên kết từ README gốc, README frontend và HOME. Nối mục hoạt động vào nhật ký Liêm, giữ nguyên lịch sử trước đó.
 
-## Cách kiểm tra bảo toàn mã
+### Cách kiểm tra bảo toàn mã
 
 Đối chiếu từng tệp với commit gốc, chuẩn hóa khác biệt xuống dòng LF/CRLF của Git trên Windows trước khi so sánh.
 
@@ -43,7 +71,7 @@ Tên hàm/biến, mã trạng thái, URL, ví dụ cấu trúc dữ liệu, ch�
 
 Kết quả: không phát hiện thay đổi mã thực thi, cấu trúc kiểu, quy tắc CSS, nội dung giao diện hoặc giá trị cấu hình. Danh sách tệp, kết quả đối chiếu và SHA-256 trước/sau nằm trong [bản ghi xác minh](evidence/vietnamese-source-comments/verification.json).
 
-## Kết quả kiểm tra cục bộ
+### Kết quả kiểm tra cục bộ
 
 Môi trường chạy kiểm tra: Windows, Node.js `24.24.0`, thư viện cài từ lockfile bằng `npm ci`. Không thay phiên bản phụ thuộc của dự án. Prisma validate/generate dùng địa chỉ PostgreSQL minh họa tại localhost, không mở kết nối tới cơ sở dữ liệu thật.
 

@@ -1,3 +1,5 @@
+/** Kiểm tra lưu lượt hỏi AI của khách vãng lai và thành viên, kể cả khi AI lỗi hoặc phiên đã hết hạn. */
+
 import 'reflect-metadata';
 import { Body, Controller, Post, ServiceUnavailableException, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -9,10 +11,12 @@ import { AuthService } from '../auth/auth.service.js';
 
 @Controller('kits')
 class FakeAiController {
+  /** Giả lập kết quả phân tích hoặc lỗi dịch vụ để đối chiếu trạng thái và nội dung được lưu. */
   @Post('ai-parse') parse(@Body() body: { text: string }) {
     if (body.text === 'fail') throw new ServiceUnavailableException('PRIVATE_GEMINI_ERROR');
     return { scenario: 'PICNIC', people: 3, budget: 600000, owned: [], note: 'Đã hiểu' };
   }
+  /** Trả nhu cầu đã chỉnh để kiểm tra lượt trao đổi tiếp cũng gắn với đúng tài khoản. */
   @Post('ai-chat') chat() { return { needs: { people: 4 }, changes: [], note: 'Đã cập nhật' }; }
 }
 
@@ -28,6 +32,7 @@ describe('Lưu hội thoại AI và kiểm soát lịch sử', () => {
     db.user.findUniqueOrThrow.mockResolvedValue({ loyaltyPoints: 4 }); db.loyaltyEntry.findMany.mockResolvedValue([]);
     const module = await Test.createTestingModule({ imports: [CustomerActivityModule], controllers: [FakeAiController] })
       .overrideProvider(PrismaService).useValue(db)
+      // Giả lập xác minh phiên hết hạn và tra vai trò tài khoản để kiểm tra quyền đọc lịch sử.
       .overrideProvider(AuthService).useValue({ verifyToken: (token: string) => { if (token === 'expired') throw new Error('expired'); return token; }, getUser: async (id: string) => ({ id, role: id === 'admin' ? 'ADMIN' : 'CUSTOMER', isActive: true }) }).compile();
     app = module.createNestApplication(); app.setGlobalPrefix('api'); await app.init();
   });

@@ -1,8 +1,11 @@
+/** Kiểm tra cách khôi phục số người và ngân sách khi Gemini bỏ sót, trả sai hoặc chưa hiểu yêu cầu chỉnh sửa. */
+
 import 'reflect-metadata';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { KitAiService } from './kit-ai.service';
 import type { PrismaService } from '../prisma/prisma.service';
 const current = { scenario: 'PICNIC' as const, people: 4, budget: 800000, owned: [{ useType: 'drink_personal', quantity: 2 }] };
+/** Tạo phản hồi có thể thiếu trường hoặc mang giá trị khác lời khách để kiểm tra bước đối chiếu. */
 const model = (data: unknown) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(data) }] } }] }));
 
 describe('AI literal-field regression with omitted and incorrect provider fields', () => {

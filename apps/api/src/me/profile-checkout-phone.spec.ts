@@ -1,3 +1,5 @@
+/** Kiểm tra hồ sơ và đơn hàng cùng chấp nhận số điện thoại hợp lệ với đầu số 0 hoặc +84. */
+
 import 'reflect-metadata';
 import { ValidationPipe, type ExecutionContext } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -14,6 +16,7 @@ describe('profile phone and checkout', () => {
   it('accepts a saved phone number in checkout', async () => {
     const me = { updateProfile: vi.fn(async (_id: string, dto: { phone: string }) => dto) };
     const checkout = { create: vi.fn(async (_id: string, dto: { recipient: { phone: string } }) => ({ phone: dto.recipient.phone })) };
+    // Hàm canActivate gắn cùng một tài khoản thử cho yêu cầu lưu số điện thoại và tạo đơn.
     const module = await Test.createTestingModule({
       controllers: [MeController, OrdersController],
       providers: [{ provide: MeService, useValue: me }, { provide: OrdersService, useValue: {} }, { provide: CheckoutService, useValue: checkout }],

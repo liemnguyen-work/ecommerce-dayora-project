@@ -117,9 +117,11 @@ export class KitAiContextOwnedDto {
   @IsIn(['seating', 'drink_personal', 'tissue', 'food_container', 'drink_cup', 'utensils', 'trash_bag', 'bag'])
   useType!: string;
   @IsOptional() @IsInt() @Min(1) @Max(10000)
+  // Khăn giấy được tính theo tờ nên có giới hạn 10.000. Các loại đồ khác nhận tối đa 20 đơn vị.
   @ValidateBy({ name: 'ownedQuantityLimit', validator: { validate: (value: unknown, args) => value == null || (typeof value === 'number' && value <= ((args?.object as { useType?: string })?.useType === 'tissue' ? 10000 : 20)) } })
   quantity?: number;
   @IsOptional() @IsInt() @Min(1) @Max(99)
+  // Chỉ nhận sức chứa theo số người cho vật dụng dùng làm chỗ ngồi.
   @ValidateBy({ name: 'matCapacityOnly', validator: { validate: (value: unknown, args) => value == null || (args?.object as { useType?: string })?.useType === 'seating' } })
   capacityPeople?: number;
 }
@@ -142,6 +144,7 @@ export class KitAiDto {
   @ValidateBy({
     name: 'tripDescription',
     validator: {
+      // Mô tả từ 3 đến 300 ký tự phải chứa ít nhất một ký tự khác khoảng trắng.
       validate: (value: unknown) => typeof value === 'string' && hasLength(value, 3, 300) && /\S/u.test(value),
     },
   }, { message: 'Mô tả chuyến đi phải là chuỗi từ 3 đến 300 ký tự và có nội dung.' })

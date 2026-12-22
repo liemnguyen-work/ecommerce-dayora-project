@@ -1,3 +1,5 @@
+/** Kiểm tra quyền tạo QR và bảo đảm máy chủ phân biệt đường dẫn webhook với đường dẫn theo mã đơn. */
+
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';

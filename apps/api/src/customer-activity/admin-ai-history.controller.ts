@@ -8,7 +8,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('ADMIN')
 export class AdminAiHistoryController {
+  /** Nhận dịch vụ truy vấn các lượt tư vấn và đơn hàng liên quan. */
   constructor(private readonly prisma: PrismaService) {}
+
+  /** Trả tối đa 20 lượt mới nhất của trang được chọn, kèm thông tin tài khoản nếu khách đã đăng nhập. */
   @Get()
   async list(@Query('page') raw?: string) {
     const page = Math.max(1, Math.min(10000, Math.floor(Number(raw) || 1)));

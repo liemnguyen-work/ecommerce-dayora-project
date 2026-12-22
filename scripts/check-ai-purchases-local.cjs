@@ -8,11 +8,13 @@ Object.assign(process.env,local);
 const {PrismaService}=require(root+'/apps/api/dist/prisma/prisma.service.js');
 const {hashPassword}=require(root+'/apps/api/dist/auth/password.js');
 const db=new PrismaService();
+/** Mỗi phiên thử giữ bộ cookie riêng để phân biệt khách vãng lai, người đăng nhập và quản trị viên. */
 function client(){const jar=new Map();return async(path,body,extra={})=>{
  const response=await fetch('http://localhost:3000/api'+path,{method:body===undefined?'GET':'POST',headers:{...(jar.size?{Cookie:[...jar].map(([k,v])=>k+'='+v).join('; ')}:{}),...(body===undefined?{}:{'Content-Type':'application/json'}),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});
  for(const cookie of response.headers.getSetCookie()){const pair=cookie.split(';')[0],i=pair.indexOf('=');jar.set(pair.slice(0,i),pair.slice(i+1));}
  const result=await response.json();return {status:response.status,result};
 };}
+/** Kiểm tra mã HTTP trước khi dùng dữ liệu phản hồi trong bước tiếp theo. */
 async function ok(api,path,body,extra){const response=await api(path,body,extra);assert.ok(response.status<300,path+' HTTP '+response.status+' '+JSON.stringify(response.result));return response.result;}
 (async()=>{
  await db.$connect();
@@ -30,6 +32,7 @@ async function ok(api,path,body,extra){const response=await api(path,body,extra)
  const input={scenario:parsed.scenario,people:parsed.people,budget:parsed.budget,owned:parsed.owned};
  const kit=await ok(guest,'/kits/build',input);assert.equal(kit.complete,true);
  const items=kit.lines.filter(line=>line.sku&&line.quantity>0).map(line=>({skuId:line.sku.id,quantity:line.quantity}));assert.ok(items.length);
+ // Chỉ phiên đã hỏi AI mới được gắn mã lượt vào giỏ sau khi đăng nhập.
  const forged=await other('/cart/items/bulk',{items,aiInteractionId:source.id});assert.equal(forged.status,400);
  const cartModel=await db.cart.findUnique({where:{userId:user.id}});if(cartModel)await db.cartItem.deleteMany({where:{cartId:cartModel.id}});
  await ok(guest,'/cart/items',{skuId:items[0].skuId,quantity:1});
@@ -44,18 +47,22 @@ async function ok(api,path,body,extra){const response=await api(path,body,extra)
  const order=await ok(guest,'/orders',{recipient,expected,expectedTotal:preview.total});
  const saved=await db.orderItem.findMany({where:{orderId:order.id}});
  assert.equal(saved.filter(item=>item.aiInteractionId===source.id).length,items.length);assert.equal(saved.filter(item=>item.aiInteractionId===null).length,1);
+ /** Tìm đúng lượt tư vấn trong lịch sử quản trị để đối chiếu trạng thái trước và sau thanh toán. */
  async function history(id){const rows=await ok(admin,'/admin/ai-history');const row=rows.find(item=>item.id===id);assert.ok(row);return row;}
  let historyRow=await history(source.id);assert.equal(historyRow.purchases.length,1);assert.equal(historyRow.purchases[0].paymentStatus,'UNPAID');
  const paidOrder=await db.order.findUniqueOrThrow({where:{id:order.id}}),nonce=Date.now();
  const payment={id:'LOCAL-AI-'+nonce,transferType:'in',accountNumber:local.SEPAY_ACCOUNT_NUMBER,transferAmount:paidOrder.total,content:paidOrder.code};
+ // Khóa sai phải bị từ chối. Sai số tiền cũng không được đánh dấu đơn đã thanh toán.
  assert.equal((await guest('/payments/sepay/webhook',payment,{Authorization:'Apikey invalid'})).status,401);
  await ok(guest,'/payments/sepay/webhook',{...payment,id:'LOCAL-MISMATCH-'+nonce,transferAmount:paidOrder.total-1},{Authorization:'Apikey '+local.SEPAY_WEBHOOK_KEY});
  assert.equal((await history(source.id)).purchases[0].paymentStatus,'UNPAID');
+ // Gửi hai lần cùng mã giao dịch để kiểm tra chỉ một lần thanh toán được ghi nhận.
  await ok(guest,'/payments/sepay/webhook',payment,{Authorization:'Apikey '+local.SEPAY_WEBHOOK_KEY});
  await ok(guest,'/payments/sepay/webhook',payment,{Authorization:'Apikey '+local.SEPAY_WEBHOOK_KEY});
  historyRow=await history(source.id);assert.equal(historyRow.purchases.length,1);assert.equal(historyRow.purchases[0].paymentStatus,'PAID');assert.ok(historyRow.purchases[0].paidAt);
  assert.equal(await db.paymentWebhookEvent.count({where:{txnNo:payment.id}}),1);
  assert.equal((await db.user.findUniqueOrThrow({where:{id:user.id}})).loyaltyPoints,0);
+ // Hỏi lại khi đã đăng nhập để kiểm tra quyền xem lịch sử và trường hợp đặt hàng rồi hủy.
  const authenticated=await ok(guest,'/kits/ai-parse',{text:'4 người đi biển, ngân sách 800k'});assert.equal(authenticated.people,4);
  const source2=await db.aiInteraction.findUniqueOrThrow({where:{id:authenticated.aiInteractionId}});assert.equal(source2.userId,user.id);
  const tooMuch=await guest('/cart/items/bulk',{items:[{skuId:items[0].skuId,quantity:99}],aiInteractionId:source2.id});assert.equal(tooMuch.status,400);

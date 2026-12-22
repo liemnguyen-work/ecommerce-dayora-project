@@ -1,3 +1,5 @@
+/** Kiểm tra quyền xem và xóa đánh giá của quản trị viên, kể cả khi đánh giá không còn tồn tại. */
+
 import 'reflect-metadata';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Test } from '@nestjs/testing';
@@ -12,6 +14,7 @@ describe('Quản lý đánh giá của admin', () => {
   let app: INestApplication;
   const prisma = { review: { deleteMany: vi.fn(), findMany: vi.fn() } };
   beforeAll(async () => {
+    // Hàm canActivate đọc vai trò từ x-test-role và mặc định là khách hàng nếu thiếu trường này.
     const module = await Test.createTestingModule({
       controllers: [ReviewsController],
       providers: [ReviewsService, RolesGuard, { provide: PrismaService, useValue: prisma }],

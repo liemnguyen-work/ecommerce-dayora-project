@@ -1,13 +1,18 @@
+// Theo dõi mã lượt tư vấn từ lúc tạo bộ đến khi thêm giỏ và đối chiếu các trạng thái đơn trên lịch sử AI.
+
 import { test, expect, type Page } from '@playwright/test';
 
 // Các ca UI dùng API giả lập, không đại diện cho kiểm tra Gemini/PostgreSQL thật.
 const source1='c14385f6-f6e8-4005-aab1-f0e580cb12e9';
 const source2='b14385f6-f6e8-4005-aab1-f0e580cb12e9';
+
+/** Giả lập phiên khách hoặc quản trị viên và lưu các yêu cầu thêm bộ để đối chiếu nguồn tư vấn. */
 async function fixture(page: Page, authenticated=true, admin=false) {
   let user=authenticated, id=source1, people: number|null=3, failed=false, paid=false;
   const added: Record<string,unknown>[]=[];
   await page.route('**/api/**',async route=>{
     const req=route.request(), path=new URL(req.url()).pathname.slice(4);
+    /** Trả dữ liệu JSON và mã HTTP tương ứng với lần gọi API đang kiểm tra. */
     const reply=(value:unknown,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(value)});
     if(path==='/auth/me') return user?reply({id:'owner',role:admin?'ADMIN':'CUSTOMER',fullName:'Khách demo',email:'demo@example.test'}):reply({message:'Guest'},401);
     if(path==='/cart') return reply({items:[],warnings:[],subtotal:0});
@@ -17,13 +22,19 @@ async function fixture(page: Page, authenticated=true, admin=false) {
     if(path==='/me/ai-history'||path==='/admin/ai-history') return reply([{id:source1,question:'3 người picnic 700k',response:{people:3,budget:700000},status:'SUCCESS',createdAt:'2026-12-22T01:00:00Z',cartAddedAt:'2026-12-22T01:01:00Z',guestSessionId:'guest-demo',user:null,purchases:[{orderId:'order1',code:'DEMO-AI-001',status:paid?'CONFIRMED':'PENDING_PAYMENT',paymentStatus:paid?'PAID':'UNPAID',createdAt:'2026-12-22T01:02:00Z',paidAt:paid?'2026-12-22T01:03:00Z':null},{orderId:'order2',code:'DEMO-CANCELLED',status:'CANCELLED',paymentStatus:'EXPIRED',createdAt:'2026-12-22T01:02:00Z',paidAt:null}]}]);
     return reply([]);
   });
+  // login mô phỏng đăng nhập. respond đặt mã lượt tư vấn và số người, đồng thời tắt lỗi AI.
+  // fail mô phỏng lỗi khi phân tích chuyến đi. pay chỉ chuyển đơn đầu tiên trong lịch sử sang đã thanh toán.
   return {added,login:()=>{user=true;},respond:(next:string,count:number|null=3)=>{id=next;people=count;failed=false;},fail:()=>{failed=true;},pay:()=>{paid=true;}};
 }
+
+/** Gửi mô tả chuyến picnic và đợi giao diện cho phép hỏi tiếp, kể cả khi AI trả lỗi. */
 async function ask(page:Page) {
   await page.getByLabel('Kể mình nghe kế hoạch của bạn').fill('3 người picnic 700k');
   await page.getByRole('button',{name:'Điền giúp tôi',exact:true}).click();
   await expect(page.getByRole('button',{name:'Điền giúp tôi',exact:true})).toBeEnabled();
 }
+
+/** Chờ nút thêm bộ sẵn sàng rồi nhấn để kiểm tra chuyển hướng đăng nhập hoặc yêu cầu ghi giỏ. */
 async function add(page:Page) {
   const button=page.getByRole('button',{name:'Đưa bộ vào giỏ',exact:true});
   await expect(button).toBeEnabled(); await button.click();

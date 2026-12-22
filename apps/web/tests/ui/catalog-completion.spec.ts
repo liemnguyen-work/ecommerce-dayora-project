@@ -1,10 +1,15 @@
+// Kiểm tra quản trị sản phẩm, biến thể và nhóm hàng cùng thao tác thêm món gợi ý vào giỏ đã có bộ.
+
 import { test, expect, type Page } from '@playwright/test';
 
 // Chạy giao diện React thật với API giả lập cục bộ theo từng ca, tách biệt với minh chứng triển khai và database.
 const category = { id: 'c1', name: 'Đồ picnic thử', code: 'picnic-test', sortOrder: 0 };
+/** Tạo biến thể có giá giảm và ba đơn vị khả dụng sau khi trừ hai đơn vị đang giữ. */
 const sku = (id: string) => ({ id, code: 'DAY-TM-001', color: 'Xanh', unit: 'cái', unitQty: 1, useType: 'seating', capacityPeople: 4, price: 89000, salePrice: 79000, effectivePrice: 79000, stock: 5, reserved: 2, availableStock: 3, inStock: true, imageUrl: null, status: 'ACTIVE' });
+/** Tạo sản phẩm thử có một biến thể để phân biệt với trường hợp cần chọn giữa nhiều biến thể. */
 const product = (id: string, name: string) => ({ id, name, slug: id, categoryId: 'c1', category, description: 'Dữ liệu giả cho test local', guide: 'Dùng ngoài trời', material: 'Vải', scenarios: ['PICNIC'], status: 'ACTIVE', isFeatured: false, createdAt: '2026-12-13T00:00:00Z', minPrice: 79000, skus: [sku(id + '-sku')] });
 
+/** Giả lập danh mục và giỏ theo vai trò, ghi lại các lần lưu và tính lại đơn để phát hiện yêu cầu thừa. */
 async function fixture(page: Page, options: { recommendation?: 'error' | 'empty' | 'slow'; addError?: boolean; categoryError?: number; createError?: boolean | 400; createDelay?: boolean; role?: 'ADMIN' | 'CUSTOMER' | 'GUEST' } = {}) {
   const products = [product('mat', 'Thảm picnic thử')];
   const suggestions = [product('bottle', 'Bình nước thử'), { ...product('cup', 'Ly hai biến thể'), skus: [sku('cup-blue'), sku('cup-green')] }];
@@ -19,6 +24,7 @@ async function fixture(page: Page, options: { recommendation?: 'error' | 'empty'
     const req = route.request(); const path = new URL(req.url()).pathname.slice(4); const method = req.method();
     const body = req.postDataJSON() as Record<string, unknown> | null;
     if (method !== 'GET') writes.push({ path, method, body: body ?? {} });
+    /** Trả dữ liệu JSON cùng mã HTTP do từng tình huống quản trị hoặc mua hàng quy định. */
     const reply = (data: unknown, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(data) });
     if (path === '/auth/me') return options.role === 'GUEST' ? reply({ message: 'Guest' }, 401) : reply({ id: 'u1', email: 'local@example.test', fullName: 'Kiểm thử local', role: options.role ?? 'ADMIN' });
     if (path === '/admin/categories' && method === 'GET') return reply(categories);
@@ -67,6 +73,7 @@ async function fixture(page: Page, options: { recommendation?: 'error' | 'empty'
   return { products, cart, writes, previews, browserErrors };
 }
 
+/** Kiểm tra nội dung vừa chiều ngang màn hình, cho phép sai số làm tròn một điểm ảnh. */
 async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 }

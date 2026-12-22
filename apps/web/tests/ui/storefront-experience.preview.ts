@@ -1,3 +1,4 @@
+// Đối chiếu số lượng sản phẩm trên trang chủ, thao tác hỏi đáp và phản hồi khi thêm giỏ thành công hoặc thất bại.
 // Chỉ kiểm tra giao diện cục bộ khi được chọn. Xác minh bản xem trước độc lập trước khi thao tác.
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ request }) => {

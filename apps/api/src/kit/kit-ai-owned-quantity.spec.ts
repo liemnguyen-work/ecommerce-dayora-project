@@ -1,3 +1,5 @@
+/** Kiểm tra số tờ khăn giấy đã có được trừ trước khi làm tròn số gói cần mua. */
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { KitAiService } from './kit-ai.service.js';

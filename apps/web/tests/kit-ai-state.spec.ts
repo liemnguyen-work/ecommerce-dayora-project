@@ -1,3 +1,5 @@
+// Kiểm tra cách hỏi lại thông tin còn thiếu, giữ dữ liệu khách đã xác nhận và nhận biết món mang sẵn đã đủ.
+
 import { describe, expect, it } from 'vitest';
 import { answerTripQuestion, emptyTrip, suppliedLine, tripQuestions, validAiTrip } from '../src/lib/kit-ai-state';
 

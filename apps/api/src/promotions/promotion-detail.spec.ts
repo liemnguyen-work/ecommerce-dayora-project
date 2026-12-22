@@ -1,3 +1,5 @@
+/** Kiểm tra thông tin mã giảm giá được công khai, trạng thái sử dụng và thao tác liên kết hoặc gỡ mã. */
+
 import 'reflect-metadata';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { plainToInstance } from 'class-transformer';
@@ -8,7 +10,9 @@ import { PromotionDto } from './admin-promotions.dto';
 import type { PrismaService } from '../prisma/prisma.service';
 
 const now = new Date('2026-12-16T03:00:00Z');
+/** Tạo mã còn hiệu lực tại mốc thử với một lượt đã dùng để kiểm tra giới hạn và dữ liệu được trả về. */
 const coupon = () => ({ code: 'PICNIC10', description: 'Voucher test', percentOff: 10, amountOff: null, maxDiscount: 50000, minOrderValue: 300000, perUserLimit: 1, startsAt: new Date('2026-12-01'), endsAt: new Date('2027-01-01'), isActive: true, usageLimit: 5, _count: { usages: 1 } });
+/** Dùng chung bản ghi giả cho hai dịch vụ để thử cả chương trình có mã và chương trình chưa gắn mã. */
 function setup(voucher: ReturnType<typeof coupon> | null = coupon()) {
   const row = { id: 'promo', title: 'Mùa picnic', description: 'Nội dung quản trị', terms: 'Điều kiện quản trị', voucher };
   const prisma = { promotion: { findFirst: vi.fn().mockResolvedValue(row), findUnique: vi.fn().mockResolvedValue(row), create: vi.fn().mockImplementation(({ data }) => ({ id: 'new', ...data })), update: vi.fn().mockImplementation(({ data }) => ({ ...row, ...data })) }, voucher: { findUnique: vi.fn().mockResolvedValue({ id: 'v1' }) } };

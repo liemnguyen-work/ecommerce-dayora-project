@@ -28,6 +28,7 @@ function useHomeData<T>(path: string) {
       .catch(() => { if (active) setResult({ data: null, loading: false, error: true }); });
     return () => { active = false; };
   }, [path, retry]);
+  // Khi người dùng thử lại, xóa lỗi cũ và tăng bộ đếm để tải lại đúng đường dẫn.
   return { ...result, retry: () => { setResult({ data: null, loading: true, error: false }); setRetry((value) => value + 1); } };
 }
 

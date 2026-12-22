@@ -1,3 +1,4 @@
+/** Kiểm tra số tiền dự kiến khi giá bán, vùng giao, biểu phí hoặc điều kiện của mã giảm giá thay đổi. */
 
 import 'reflect-metadata';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,6 +19,7 @@ const prisma = {
   },
 };
 
+/** Dựng giỏ một món với giá và cảnh báo do từng ca chỉ định. */
 function mockCart(price: number, warnings: unknown[] = []) {
   cart.get.mockResolvedValue({
     subtotal: price,
@@ -43,6 +45,7 @@ function mockCart(price: number, warnings: unknown[] = []) {
   });
 }
 
+/** Chạy nghiệp vụ xem trước bằng giỏ và dữ liệu giả lập để đối chiếu giá, mức giảm và phí giao. */
 async function preview(dto: Record<string, unknown>) {
   // Nạp khi chạy kiểm thử để các ca vẫn được thu thập
   // ngay cả khi OrdersService chưa được tạo.

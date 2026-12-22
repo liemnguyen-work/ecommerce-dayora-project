@@ -27,6 +27,7 @@ export function AiHistoryPanel({ admin = false }: { admin?: boolean }) {
     api<AiRow[]>((admin ? '/admin/ai-history' : '/me/ai-history') + '?page=' + page).then(data => { if (active) { setRows(data); setError(''); } }).catch((e: unknown) => { if (active) setError(e instanceof Error ? e.message : 'Chưa tải được lịch sử AI.'); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [admin, page, retry]);
+  /** Đặt lại trạng thái tải và yêu cầu lấy lại đúng trang đang xem sau khi gặp lỗi hoặc cập nhật đơn. */
   const reload = () => { setLoading(true); setError(''); setRetry(n => n + 1); };
   return <div className="customer-activity mt-5 space-y-4" aria-busy={loading}>
     <h2 className="text-xl font-bold">Lịch sử hỏi AI</h2>

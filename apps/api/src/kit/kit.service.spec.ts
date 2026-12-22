@@ -1,3 +1,5 @@
+/** Kiểm tra dịch vụ tạo bộ đọc đúng phiên bản đã phát hành, lọc SKU theo tình huống và lấy phí giao từ cấu hình. */
+
 
 import { describe, expect, it, vi } from 'vitest';
 import {
@@ -8,6 +10,7 @@ import {
 import { KitService } from './kit.service';
 import type { PrismaService } from '../prisma/prisma.service';
 
+/** Mô phỏng quy tắc, biến thể và phí giao để kiểm tra riêng cách đọc dữ liệu và tính bộ. */
 function setup(ruleset: unknown, skus: unknown[] = []) {
   const prisma = {
     shippingRate: { findUnique: vi.fn().mockResolvedValue({ fee: 30000, freeFromValue: null }) },

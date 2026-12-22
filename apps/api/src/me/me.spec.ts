@@ -1,3 +1,5 @@
+/** Kiểm tra quyền truy cập hồ sơ, đổi mật khẩu an toàn và danh sách sản phẩm đã xem của khách. */
+
 import 'reflect-metadata';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -5,6 +7,7 @@ import type { INestApplication } from '@nestjs/common';
 import type { PrismaService } from '../prisma/prisma.service.js';
 import { hashPassword, verifyPassword } from '../auth/password.js';
 
+/** Tạo các truy vấn giả để theo dõi trường dữ liệu được đọc và điều kiện cập nhật của từng tài khoản. */
 function fakeDatabase() {
   return {
     user: { findUnique: vi.fn(), update: vi.fn(), updateMany: vi.fn() },
@@ -145,6 +148,7 @@ describe('Giới hạn mật khẩu giữa đổi mật khẩu và đăng nhập
     });
     const module = await Test.createTestingModule({ imports: [MeModule] })
       .overrideProvider(Prisma).useValue(db)
+      // Cung cấp khóa thử cho dịch vụ ký và xác thực phiên khi kiểm tra đổi mật khẩu.
       .overrideProvider(ConfigService).useValue({ get: () => 'test-secret' })
       .compile();
     const app = module.createNestApplication();

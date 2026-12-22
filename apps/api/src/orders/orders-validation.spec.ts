@@ -1,3 +1,5 @@
+/** Kiểm tra dữ liệu người nhận và giá dự kiến trước khi chuyển yêu cầu tạo đơn cho dịch vụ. */
+
 import 'reflect-metadata';
 import { ValidationPipe } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
@@ -21,6 +23,7 @@ describe('POST /api/orders validates body', () => {
   };
 
   beforeAll(async () => {
+    // Hàm canActivate gắn mã khách thử để đối chiếu người yêu cầu khi tạo hoặc hủy đơn.
     const moduleRef = await Test.createTestingModule({
       controllers: [OrdersController],
       providers: [
