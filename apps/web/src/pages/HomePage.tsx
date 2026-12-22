@@ -3,7 +3,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import StaggeredText from '../components/home/StaggeredText';
 import HomeSections from '../components/home/HomeSections';
 import { HeroNumbers, HeroKitExample } from '../components/home/HeroOverview';
@@ -26,7 +26,10 @@ let introSeenThisLoad = false;
  * Ghép phần mở đầu với các khối giới thiệu, danh mục và tạo bộ.
  */
 export default function HomePage() {
-  const [ready, setReady] = useState(() => introSeenThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const { hash } = useLocation();
+  const [introReady, setReady] = useState(() => introSeenThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Liên kết tới một phần trang phải mở nội dung ngay, không phát lại video khóa cuộn.
+  const ready = introReady || Boolean(hash);
   const [introPlaying, setIntroPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 

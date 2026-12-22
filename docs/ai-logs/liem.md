@@ -11566,3 +11566,71 @@ Codex xác minh PR/nhánh/hash trên GitHub, working tree sạch sau commit ch�
 
 ### Kiểm tra và minh chứng
 PR #1022 và commit b7a9821. Có 35 tệp của tính năng/kiểm thử/tài liệu, không thay tệp kiểm thử QA cũ. Bổ sung mục nhật ký này và đường dẫn PR vào hướng dẫn bằng commit tài liệu cùng nhánh.
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-052
+
+* Thời gian ghi: 2026-12-22T00:35:39+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Điều chỉnh giao diện / Sửa lỗi / Kiểm tra
+
+### Công cụ
+Codex, Git, đọc mã React/CSS, ESLint, TypeScript/Vite, Vitest và Playwright.
+
+### Mục đích
+Làm đẹp hai khối sản phẩm trang chủ và sửa lỗi cuộn menu Ba chuyến đi.
+
+### Prompt
+Tóm lược: PM cung cấp ảnh logo bị cắt và tên/giá chưa đẹp ở Tự chọn từng món, yêu cầu áp dụng tương tự cho Bán chạy. PM cũng báo chọn Ba chuyến đi từ menu dọc có lúc lệch và giật lên, yêu cầu kiểm tra/sửa.
+
+### Kết quả đề xuất
+Tạo nhánh fix/home-cards-trip-navigation từ main 7260f61, giữ nguyên nhánh đã bàn giao. Đổi ảnh trang chủ 4/5 sang vuông/contain và hover nâng khung thay phóng ảnh. Hiển thị nhóm hàng, tăng độ rõ tên/giá, footer grid và nút thêm dùng nghiệp vụ ProductCard hiện có. Điều hướng menu sau khi dialog đóng/trả focus, chờ phần nội dung trên anchor tải xong và font sẵn sàng, hỗ trợ bấm lại cùng hash, bỏ intro khi mở anchor. Khởi động API/Web local.
+
+### Phản biện
+Không sửa ảnh gốc hoặc dữ liệu sản phẩm. Không thay công thức giá, backend hoặc database. Phân biệt ca tự động có API giả lập với lượt xem local thật. Trong khi viết test đã sửa lỗi escape regex của tệp mới trước khi chạy thành công. Chưa ghi PM đã duyệt giao diện mới hoặc QA đã kiểm thử đợt này.
+
+### Quyết định của nhóm
+PM giao sửa các chỗ được chỉ rõ trong hai ảnh. Chưa có yêu cầu commit/push/PR cho đợt này, bàn giao localhost để duyệt.
+
+### Người kiểm tra
+Codex: 10 ca UI mới, 46 ca UI hồi quy, 35 unit frontend đều qua. Lint và build frontend qua. Chụp và xem ảnh desktop/mobile; kiểm tra API health ok và điều hướng với dữ liệu local thật.
+
+### Kiểm tra và minh chứng
+apps/web/tests/ui/home-cards-navigation.spec.ts; docs/testing/HOME-CARDS-TRIP-NAVIGATION.md; docs/testing/evidence/home-cards-trip-navigation. Chỉ đọc API thật ở lượt xem Guest, không tạo giỏ/đơn thật. Local frontend 5173, API 3000. Chưa commit/push hoặc triển khai.
+
+
+---
+
+## P6 / LIEM-20261215-AI-UX-7B31-053
+
+* Thời gian ghi: 2026-12-22T00:39:40.4726903+07:00
+* Mã phiên nhật ký: LIEM-20261215-AI-UX-7B31
+* Người prompt: Liêm (PM)
+* Loại mục: Quyết định / bàn giao
+* Liên quan: LIEM-20261215-AI-UX-7B31-052
+
+### Công cụ
+Codex, Git và GitHub CLI.
+
+### Mục đích
+Ghi nhận PM duyệt giao diện localhost và chuẩn bị bàn giao đúng phạm vi thẻ sản phẩm trang chủ, điều hướng Ba chuyến đi.
+
+### Prompt
+Tóm lược: PM xác nhận duyệt bản này, yêu cầu commit rồi push tạo PR phần sửa thẻ sản phẩm trang chủ và lỗi menu Ba chuyến đi, giữ nguyên các phần khác.
+
+### Kết quả đề xuất
+Cập nhật trạng thái duyệt trong docs/testing/HOME-CARDS-TRIP-NAVIGATION.md. Chuẩn bị commit các tệp frontend thuộc phạm vi, bộ ca UI mới, ảnh minh chứng, tài liệu kiểm tra và mục log này trên nhánh fix/home-cards-trip-navigation.
+
+### Phản biện
+Đọc lại diff và danh sách tệp. Không thêm thay đổi backend, database, bộ ca QA cũ hoặc dữ liệu riêng tư. Giữ nguyên mục 052 và ảnh chụp trạng thái kiểm tra trước khi duyệt.
+
+### Quyết định của nhóm
+PM Liêm đã duyệt localhost và cho phép commit, push, tạo PR đúng phạm vi. Quyết định này bổ sung trạng thái chờ duyệt tại mục 052. Không có yêu cầu merge hoặc triển khai production trong lượt này.
+
+### Người kiểm tra
+PM Liêm xác nhận duyệt trong chat. Codex đối chiếu phạm vi và kết quả đã kiểm tra: 10/10 ca UI mới, 46/46 ca UI hồi quy, 35/35 unit frontend, lint và build đều qua. Không gán đợt kiểm tra này cho QA.
+
+### Kiểm tra và minh chứng
+Bằng chứng và giới hạn kiểm tra được lưu trong docs/testing/HOME-CARDS-TRIP-NAVIGATION.md và docs/testing/evidence/home-cards-trip-navigation. Fetch main thành công, nhánh gốc 7260f61. Commit và PR sẽ được xác nhận sau khi các lệnh xuất bản hoàn tất, không điền trước mã commit hoặc kết quả CI.

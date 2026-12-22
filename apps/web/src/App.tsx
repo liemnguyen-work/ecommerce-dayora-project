@@ -61,38 +61,38 @@ function PageTitle() {
  * Đưa trang về đầu hoặc tới phần được chỉ định khi người dùng chuyển tuyến.
  */
 function ScrollOnNavigation() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const anchorNavigation = hash ? key : undefined;
 
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return;
-    }
-
+    if (!hash) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     let id: string;
-    try {
-      id = decodeURIComponent(hash.slice(1));
-    } catch {
-      return;
-    }
-
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
     let frame = 0;
-    const observer = new MutationObserver(() => findTarget());
-    /**
-     * Tìm phần tử đích của liên kết trong trang trước khi thực hiện cuộn.
-     */
-    const findTarget = () => {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView();
-        observer.disconnect();
-      }
-    };
-    observer.observe(document.body, { childList: true, subtree: true });
-    frame = requestAnimationFrame(findTarget);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [pathname, hash]);
+    let cancelled = false;
+    let scheduled = false;
+    const observer = new MutationObserver(findTarget);
 
+    // Chờ danh mục/sản phẩm phía trên tải xong để anchor không đổi vị trí sau khi cuộn.
+    function findTarget() {
+      const target = document.getElementById(id);
+      if (!target || target.closest('[data-anchor-ready="false"]') || scheduled) return;
+      scheduled = true;
+      void document.fonts.ready.then(() => {
+        if (cancelled) return;
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => {
+            if (cancelled) return;
+            target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            observer.disconnect();
+          });
+        });
+      });
+    }
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-anchor-ready'] });
+    findTarget();
+    return () => { cancelled = true; observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [pathname, hash, anchorNavigation]);
   return null;
 }
 

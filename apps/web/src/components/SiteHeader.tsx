@@ -2,8 +2,8 @@
  * Thanh điều hướng chung, giỏ hàng và bảng menu trên thiết bị nhỏ.
  */
 
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 import { useAuth } from '../lib/auth.tsx';
 import { getCart } from '../lib/cart';
@@ -28,6 +28,9 @@ const menuNavigation = [
  */
 export default function SiteHeader() {
   const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const pendingHref = useRef<string | null>(null);
+  const navigationFrame = useRef(0);
   const accountHref = user ? '/tai-khoan' : '/dang-nhap';
   const accountLabel = loading ? 'Đang tải…' : user ? 'Tài khoản' : 'Đăng nhập';
   const [open, setOpen] = useState(false);
@@ -85,7 +88,7 @@ export default function SiteHeader() {
   }, [open]);
 
   useEffect(() => { if (drawer.current?.open) drawer.current.close(); }, [pathname]);
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+  useEffect(() => () => { window.clearTimeout(closeTimer.current); cancelAnimationFrame(navigationFrame.current); }, []);
 
   /**
    * Đóng bảng menu sau thao tác điều hướng hoặc yêu cầu đóng của người dùng.
@@ -94,6 +97,15 @@ export default function SiteHeader() {
     if (closing) return;
     setClosing(true);
     closeTimer.current = window.setTimeout(() => { setOpen(false); setClosing(false); }, reduced ? 0 : 180);
+  }
+
+  /** Đóng dialog và trả focus trước khi chuyển trang để trình duyệt không kéo ngược lên nút menu. */
+  function followMenu(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (closing) return;
+    pendingHref.current = href;
+    closeMenu();
   }
 
   return <header className={'site-header' + (pathname === '/' ? ' site-header--home' : '') + (overlay ? ' site-header--overlay' : '')}>
@@ -111,7 +123,11 @@ export default function SiteHeader() {
       </div>
     </div>
     <dialog ref={drawer} id="site-menu" aria-label="Menu điều hướng" className="site-menu" data-closing={closing}
-      onClose={() => { window.clearTimeout(closeTimer.current); setOpen(false); setClosing(false); }}
+      onClose={() => {
+        window.clearTimeout(closeTimer.current); setOpen(false); setClosing(false);
+        const href = pendingHref.current; pendingHref.current = null;
+        if (href) navigationFrame.current = requestAnimationFrame(() => navigate(href));
+      }}
       onCancel={event => { event.preventDefault(); closeMenu(); }}
       onKeyDown={event => {
         if (event.key !== 'Tab') return;
@@ -121,9 +137,9 @@ export default function SiteHeader() {
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }}
       onClick={event => { if (event.target !== event.currentTarget) return; const rect=event.currentTarget.getBoundingClientRect(); if(event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeMenu(); }}>
-      <div className="site-menu__head"><Link to="/" onClick={closeMenu} aria-label="DAYORA - Trang chủ"><img src="/brand/logo-badge-480.png" alt="" /></Link><button type="button" aria-label="Đóng menu" onClick={closeMenu} ref={closeButton}><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 16 16M22 6 6 22"/></svg></button></div>
-      <nav aria-label="Điều hướng mở rộng" className="site-menu__links">{menuNavigation.map(item => <Link key={item.href} to={item.href === '/tai-khoan' ? accountHref : item.href} onClick={closeMenu}>{item.label}<span aria-hidden="true">→</span></Link>)}{user?.role === 'ADMIN' && <Link to="/admin" onClick={closeMenu}>Quản trị<span aria-hidden="true">→</span></Link>}</nav>
-      <div className="site-menu__foot">{loading ? <span aria-busy="true">Đang tải…</span> : <Link to={accountHref} onClick={closeMenu}>{accountLabel}</Link>}<p>Gói gọn đồ dùng, mở trọn cuộc vui. Đồ dùng cho chuyến đi trong ngày.</p></div>
+      <div className="site-menu__head"><Link to="/" onClick={event => followMenu(event, '/')} aria-label="DAYORA - Trang chủ"><img src="/brand/logo-badge-480.png" alt="" /></Link><button type="button" aria-label="Đóng menu" onClick={closeMenu} ref={closeButton}><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 16 16M22 6 6 22"/></svg></button></div>
+      <nav aria-label="Điều hướng mở rộng" className="site-menu__links">{menuNavigation.map(item => <Link key={item.href} to={item.href === '/tai-khoan' ? accountHref : item.href} onClick={event => followMenu(event, item.href === '/tai-khoan' ? accountHref : item.href)}>{item.label}<span aria-hidden="true">→</span></Link>)}{user?.role === 'ADMIN' && <Link to="/admin" onClick={event => followMenu(event, '/admin')}>Quản trị<span aria-hidden="true">→</span></Link>}</nav>
+      <div className="site-menu__foot">{loading ? <span aria-busy="true">Đang tải…</span> : <Link to={accountHref} onClick={event => followMenu(event, accountHref)}>{accountLabel}</Link>}<p>Gói gọn đồ dùng, mở trọn cuộc vui. Đồ dùng cho chuyến đi trong ngày.</p></div>
     </dialog>
   </header>;
 }
